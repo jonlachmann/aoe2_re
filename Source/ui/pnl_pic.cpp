@@ -221,18 +221,6 @@ typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
 extern T6251Guid g_DPSPGUID_TCPIP_62e3b8;
 extern T6251Guid g_DPSPGUID_MODEM_62e3d8;
 
-class T4F0480Net {
-public:
-    void UnlinkToLevel_42D020(int a1);
-    void SetSessionName_42E1E0(char* text, PTRINT a2);
-    void SetMyName_42E2F0(char* name);
-    int HostSession_42E730(T6251Guid* guid, int a2, int a3);
-    void SetGuid_42F0B0(T6251Guid g);
-    void M_4320E0(unsigned char v);
-    char pad_00[0x12dc];
-    T6251Guid field_12dc;         // +0x12DC
-};
-#define NET480 ((T4F0480Net*)g_comm_handler_664520)
 
 #endif
 

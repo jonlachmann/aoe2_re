@@ -432,7 +432,7 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
         count = 7;
     int* font = (int*)g_game_6645c4->Font_41F6A0(6);
     PTRINT pal = g_game_6645c4->Sound_41F6E0(0);
-    int shape = ((S4AGetBulk*)this)->Get_4A3CD0();
+    PTRINT shape = ((S4AGetBulk*)this)->Get_4A3CD0();
     PP_4E9C20()->GetScenario_464F50();
     i = 0;
     if (i < count) {

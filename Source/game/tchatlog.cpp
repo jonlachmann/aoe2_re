@@ -25,16 +25,11 @@
 // (argument is g_game_6645c4+0x80), store it at +0x128, set +0 to the caller's
 // context pointer, zero +0x120, clear the 51-entry +0x54 array, zero +0x124 and
 // run the matched 0x422D50(0..9, 0) seed loop. Returns this.
-class TG6645L {
-public:
-    char pad_00[PAD(0x80, 176)];
-    PTRINT field_80;
-    int Get_80() const { return field_80; }   // inline getter: needed for the arg register
-};
+static inline PTRINT SoundSystem(TRIBE_Game* g) { return (PTRINT)g->soundSystem_80; }   // inline: the argument register
 class S422980Name {
 public:
     char pad_00[sizeof(S58A780)];
-    S422980Name(int a1);
+    S422980Name(PTRINT sound);
 };
 
 // 0x422A40 — helper call then release the pointer field at +0x128.
@@ -46,7 +41,7 @@ public:
 // the sender is muted in +0x2C. A leading ';' marks a system line (prefix 0x2F4C).
 typedef int (__cdecl* Sprintf3_422A80)(char* buf, const char* fmt, const char* a, const char* b, const char* c);
 typedef int (__cdecl* Sprintf2_422A80)(char* buf, const char* fmt, const char* a, const char* b);
-extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
+extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 
 // sub_422DD0 (VA 0x422DD0, 0xB bytes) - member: tail-calls the object at +0x128
 // when present, otherwise returns void.
@@ -99,7 +94,7 @@ TChatLog* TChatLog::Init_422980(PTRINT a1)
 {
     memset(chatTo_04, 0, sizeof(chatTo_04));
     memset(hidden_2c, 0, sizeof(hidden_2c));
-    S422980Name* p = new S422980Name(((TG6645L*)g_game_6645c4)->Get_80());
+    S422980Name* p = new S422980Name(SoundSystem(g_game_6645c4));
     window_00 = a1;
     display_128 = (S58A780*)p;
     wrapped_120 = 0;

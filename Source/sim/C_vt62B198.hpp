@@ -92,7 +92,7 @@ public:
     void Set_5984D0(float v, int id);
     void Save_5988C0(int fd);
     TRIBE_Master_Combat_Object* Clone_598AA0();
-    void* Make_598A20(PTRINT a1, int a2, int a3, int a4);
+    void* Make_598A20(PTRINT a1, float a2, float a3, float a4);
     void Add_5985E0(float v, int id);
     void Mul_598700(float v, int id);
     void Write_598850(int a1);

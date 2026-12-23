@@ -116,7 +116,7 @@ void* RGE_Task_List::MakeTask_58A350(short mode, int arg)
 // type (+0x0A), then by obj class (+0x08), each passing slot +0x0C; else the
 // first record for the terrain at (x, y). id -1 matches any record id.
 MATCH_FUNC(0x58A3C0)
-RGE_Task* RGE_Task_List::Find_58A3C0(RGE_Action_Object* who, PTRINT a2, RGE_Action_Object* obj, float x, float y, int a6, short id, int mode)
+RGE_Task* RGE_Task_List::Find_58A3C0(RGE_Action_Object* who, PTRINT a2, RGE_Action_Object* obj, float x, float y, float a6, short id, int mode)
 {
     if (!count_08 || mode == 2)
         return 0;

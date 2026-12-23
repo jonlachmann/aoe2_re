@@ -71,7 +71,7 @@ public:
 class TNew599130 {
 public:
     char pad_00[0xa4];
-    TNew599130(void* owner, PTRINT a1, int a2, int a3, int a4, int flag);
+    TNew599130(void* owner, PTRINT a1, float x, float y, float z, int flag);
 };
 
 // 0x5991B0 — clone: allocate a guest 0xC4-byte copy and run the copy ctor
@@ -143,7 +143,7 @@ TTbl62B224_5990B0::TTbl62B224_5990B0(int fd, void** tbl, PTRINT a3, PTRINT a4, i
 }
 
 MATCH_FUNC(0x599130)
-void* C_vt62B224::Vt_599130(PTRINT a1, int a2, int a3, int a4)
+void* C_vt62B224::Vt_599130(PTRINT a1, float a2, float a3, float a4)
 {
     return new TNew599130(this, a1, a2, a3, a4, 1);
 }

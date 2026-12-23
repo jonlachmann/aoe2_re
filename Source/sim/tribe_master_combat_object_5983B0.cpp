@@ -18,7 +18,7 @@
 class TNew598A20 {
 public:
     char pad_00[0x1ac];           // TRIBE_Combat_Object object size 0x1AC
-    TNew598A20(void* owner, PTRINT a1, int a2, int a3, int a4, int flag);
+    TNew598A20(void* owner, PTRINT a1, float x, float y, float z, int flag);
 };
 
 // 0x597A40 — type-70 load ctor (vtable 0x62B198): type-50 load ctor 0x474D90
@@ -285,7 +285,7 @@ void TRIBE_Master_Combat_Object::Save_5988C0(int fd)
 }
 
 MATCH_FUNC(0x598A20)
-void* TRIBE_Master_Combat_Object::Make_598A20(PTRINT a1, int a2, int a3, int a4)
+void* TRIBE_Master_Combat_Object::Make_598A20(PTRINT a1, float a2, float a3, float a4)
 {
     return new TNew598A20(this, a1, a2, a3, a4, 1);
 }

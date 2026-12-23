@@ -21,7 +21,7 @@ public:
     virtual char V15C();                             // +0x15C
     virtual void h8(); virtual void h9();
     virtual void v5a(); virtual void v5b(); virtual void v5c();
-    virtual void V174(int a, int b, int c, int d);   // +0x174
+    virtual void V174(float a, float b, float c, int d);   // +0x174
     VD10(j) virtual void v68();
     virtual void V1A4(int x, int y, int z);          // +0x1A4
     VD10(k0) VD10(k1) VD10(k2) VD10(k3) VD10(k4) VD10(k5) VD10(k6)

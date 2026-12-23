@@ -67,7 +67,7 @@ class C_vt61F084_449290 : public B449290_4B0F30 {
 public:
     C_vt61F084_449290(TPanel* parent);
 };
-extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);   // sprintf
+extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);   // sprintf
 typedef int (__cdecl* TSprintf449290)(char* buf, const char* fmt, long v);
 typedef int (__cdecl* TSprintf449290s)(char* buf, char* fmt, long v);
 static inline int Human449290(int i)

@@ -105,18 +105,18 @@ public:
 };
 class G4D70P68 : public G4D70Pnl {                                             // 0x5A68A0
 public:
-    G4D70P68(int a1, void* a2, int a3, void* a4);
+    G4D70P68(PTRINT a1, void* a2, int a3, void* a4);
     char pad_e0[0x194 - 0xe0];
 };
 class G4D70P74 : public G4D70Pnl {                                             // 0x5A7420
 public:
-    G4D70P74(int a1, void* a2, int a3, int a4, int a5, TShape* a6, TShape* a7,
+    G4D70P74(PTRINT a1, void* a2, int a3, int a4, int a5, TShape* a6, TShape* a7,
              TShape** a8, void* a9);
     char pad_e0[0x968 - 0xe0];
 };
 class G4D70Btn : public G4D70Pnl {                                             // 0x5A5C50
 public:
-    G4D70Btn(int a1, void* a2, PTRINT a3, int a4, int a5, int a6, TShape* a7);
+    G4D70Btn(PTRINT a1, void* a2, PTRINT a3, int a4, int a5, int a6, TShape* a7);
     char pad_e0[0x2e4 - 0xe0];
     unsigned char f_2e4;          // +0x2E4
     char pad_2e5[0x2e8 - 0x2e5];
@@ -125,7 +125,7 @@ public:
 };
 class G4D70Tim : public G4D70Pnl {                                             // 0x5AC2E0
 public:
-    G4D70Tim(int a1, G4D70Pnl* a2);
+    G4D70Tim(PTRINT a1, G4D70Pnl* a2);
     char pad_e0[0x178 - 0xe0];
 };
 class G4D70Txt : public G4D70Pnl {                                             // 0x4B9F70
@@ -135,7 +135,7 @@ public:
 };
 class G4D70Unit : public G4D70Pnl {                                            // 0x4CC540
 public:
-    G4D70Unit(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    G4D70Unit(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
               PTRINT a10, void* a11, G4D70Pnl* a12, G4D70Pnl* a13);
     char pad_e0[0x124 - 0xe0];
 };
@@ -500,7 +500,7 @@ public:
 
 // 0x4DB790 — show (or hide) the paused line in the chat panel: "<paused>
 // (<who>)" when the game is paused, else text 0x2330.
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 
 // 0x4DB890 - per-frame game-screen tick (called from the app idle tick
 // 0x5BB2D0 via app+0x149C). Rate-limited by +0x1204/+0x1208; runs the world
@@ -5911,57 +5911,15 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
 #endif
 }
 
-// WIP: 324 instructions differ (was 333; permute: ++i, duplicated merged case 0/1/2 body, decl reorder has36/has33 ok33/ok36, pads; rejected candidate 320 with break->return skipping remaining function, restored break; cleaned tmp1/pads and case formatting). Left: register/scheduling differences.
-// big-WIP 2026-12-17 (no change, 324): the original stores the four btn_1074[3]
-// hotkey fields through one eax load (a pointer local, like 0x4D70C0's buttons), but
-// `TRIBE_Panel_Button* b = btn_1074[3];` makes VC6 move the zero register to ebx (346).
-// 2026-12-18 slot wave 2 (blk 240 -> 175): `TRIBE_Panel_Button* b = btn_1074[3]` for
-// the four hotkey stores now helps (with i = 0 moved after the 0x4E4510
-// button; either alone: 261 / 233), plus a guarded do/while for the first
-// group loop (the original's latch reloads val_24c each turn). Left: the
-// frame is still one dword larger: `i` is spilled ([esp+0x28]) where the
-// original keeps it in edi (and uses that edi as the zero for the pushes of
-// the 0x4E4510/0x52C040/0x134D buttons; ralog: our const #0 web takes edi,
-// i stays in memory). Tried: i = 0 at five positions, block-scoped i, i
-// reused by every later loop (16 combos), while/latch/goto loop shapes, a
-// grp_1a8[i] pointer local: frame unchanged. The 12 short locals of
-// 0x59E300/V_36C pack into other slots than the original's (v10/v12 at 0,
-// v1a at 0xA, v22 at 0x12, v2c/v2e at 0x1C).
-// logic-check 2026-12-16: imms 0x478 vs 0x47c = codegen: frame size; calls 99/100 = codegen: the byte switch (ours: jump table) keeps a separate case-3 `[esi+0x108C]->vcall +0xF4(1)` copy, the original's compare chain loads ecx and jumps into the shared call
-// wave 6 2026-12-21 (blk 175 -> 164): the two `switch (cur)` button selections are compare chains
-// in the original (`test al,al; cmp al,1; ..` on the byte, no jump table: jtcmp showed two tables
-// too many): `if (cur == 0 || cur == 1 || cur == 2) .. else if (cur == 3) ..` and a 4-arm else-if
-// chain. The frame is now the original's 0x478; left: the #0 constant web starts at the entry and
-// takes ebx for the whole function (original: ebx = 1, edi = 0 from the 0x4E4510 test on).
-// wave 7 2026-12-22 (164 -> 79, E5 accgreedy): the M_52C040 test reads player_1214 through an inline
-// accessor (ebx = 1 / edi = 0 webs now the original's).
-// 2026-12-23 wave 10 (79): the original's i lives in edi (the #0 register: `inc edi`) and val_24c is reloaded at the
-// latch; ours CSEs the guard's val_24c load into edx for the do-while, the pointer takes edi and i is spilled
-// (`mov [esp+0x2c],edi` at i = 0). for/while forms of the loop 81, i = 0 at the guard 210, at the top 164.
-// 2026-12-23 wave 11 (79): joint grid of 170 bodies (scan loop with a hit flag, for / while, i placement, accessor,
-// button order): 79.
-// 2026-12-23 wave 11 round 2 (79 -> 65): the M_4ADC10(3) result goes into the scan loop's i (one register for both), rec filled
-// f10, fc, f14, f8, the entry flags declared ok36, ok33, special, allMil, has36. The scan loop as an inline helper: 210+.
-// Left: i still spilled in the scan loop, val_24c kept in edx there.
-// 2026-12-23 wave 12 (65 -> 47): rewritten from the control flow of the original: `if (f3) {3 buttons} if (!f3 && f9) {..}
-// if (!f3 && f9) {show, return} if (f9) goto done; if (!f3 && f7) ..`, f3 its own variable, the scan loop with a hit flag and
-// i = 0 after the 0x134D button (that loop now matches: i in edi, val_24c reloaded). Left: the original tests f3 before f9 in
-// `if (!f3 && f9)` after the second button group. Written so, all blocks are in the original's places but ebx and ebp swap for
-// the whole function (blk 196): ralog gives player 14 there against the scan pointer's 17, with f9 first 18 (and the early tail merge
-// moves the f7 loop). Player needs +4; 60 spellings (block shapes, named locals, accessors) leave the 14 unchanged.
-// 2026-12-23 wave 12 round 2 (47 -> 22): f3 is tested before f9 as in the original, every block in place. Player's missing +4 comes
-// from one more live range in the block of the owner test: nb = 0 before that test instead of after it (player 18, ebp). The binary
-// stores nb's 0 only after the test (0x4E4ED2), so nb there is a GUESS (probably another value was live in that block); an owner / sel /
-// flag local, kind copies and other places for nb do not give it. Left besides that: rec's constant stores are scheduled later, and
-// the zero register starts at the M_4ADC10(4) test (`xor ebx,ebx; cmp eax,ebx`), ours one block later. Joint grid of rec order,
-// flag order, king and the (4) / (6) results (1655 bodies): 22. Rejected: `short i` (the original's index is an int).
-WIP_FUNC(0x4E4CE0)
+// f4 is tested again after its block, so C2 counts the 0 of that test as a use: that starts the zero register at the
+// M_4ADC10(4) call and gives player the priority for ebp. rec has to be declared in the block that fills it: at function scope
+// its stores are ordered before the read of p->f_c.
+MATCH_FUNC(0x4E4CE0)
 void TRIBE_Screen_Game::M_4E4CE0()
 {
     #ifndef MATCHED_NATIVE
     char text2[0x200];
     char text[0x200];
-    SRec1224 rec;
     SGPlayer* player = (SGPlayer*)g_game_6645c4->CurrentPlayer_41F840();
     ResetButtons_4DF9A0();
     if (!player || !player_1214)
@@ -5982,8 +5940,6 @@ void TRIBE_Screen_Game::M_4E4CE0()
     }
     unsigned char kind;
     kind = player->CommonClass_4ADCB0();
-    int nb;
-    nb = 0;
     if (((SGSelObj*)player_1214)->owner_c != player)
     {
         if (kind != 10 && kind != 2)
@@ -6013,7 +5969,9 @@ void TRIBE_Screen_Game::M_4E4CE0()
         ShowButtons_4DFA20();
         return;
     }
-    int f11, f16, f7, f9, f3;
+    int f11, f16, f7, f9, f3, f4, f6;
+    int nb;
+    nb = 0;
     switch (kind)
     {
         case 2:
@@ -6090,6 +6048,7 @@ void TRIBE_Screen_Game::M_4E4CE0()
             SEntry68A0* p = ((SEntry68A0**)player->objs_74)[0xc7];
             if (p && p->b5a)
             {
+                SRec1224 rec;
                 short v12, v10, v2c, v2e, v1a, v22;
                 player->GetCost_59E300(p->id_10, 0, &v12, &v10, &v2c, &v2e, &v1a, &v22, 1.0f);
                 rec.idx_4 = p->id_10;
@@ -6130,14 +6089,15 @@ void TRIBE_Screen_Game::M_4E4CE0()
             }
         }
     }
-    if (player->M_4ADC10(4))
+    f4 = player->M_4ADC10(4);
+    if (f4)
     {
         int has36 = 0;
+        int has33 = 0;
         int ok36 = 0;
         int ok33 = 0;
         int special = 0;
         int allMil = 1;
-        int has33 = 0;
         int king = ((SGSelObj*)player_1214)->master_8->id_10 == 0x1b2;
         for (int n = 0; n < player->val_24c; n++)
         {
@@ -6297,8 +6257,9 @@ void TRIBE_Screen_Game::M_4E4CE0()
             }
         }
     }
-    else if (player->M_4ADC10(6) == 0)
-        goto done;
+    else
+        f6 = player->M_4ADC10(6);
+    if (f4 || f6)
     if (f1814 && player->val_24c > 1 && !f16 && !f9 && !f7 && !f11)
     {
         Button_4DFF50((PTRINT)shape_101c, 0xa, 0x28, 0x55, 0, 0xa03d, -1, 0, 0, 0, 0, 0);

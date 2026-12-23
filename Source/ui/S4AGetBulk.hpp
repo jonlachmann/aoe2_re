@@ -9,7 +9,7 @@ public:
     int Get_4A21A0();
     char* Get_4A3CB0();
     int Get_4A3CC0();
-    int Get_4A3CD0();
+    PTRINT Get_4A3CD0();
     PTRINT Get_4A3CE0();
     int Get_4A3D10();
     char* Get_4A3D20();

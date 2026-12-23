@@ -558,19 +558,15 @@ class T5B5D00Player;
 #include "app/T5B5D00Player.hpp"   // T5B5D00Player
 #undef V4_5B5D00
 #include "app/T5B5D00Scr.hpp"   // T5B5D00Scr
-#include "app/T5B5D00Set.hpp"   // T5B5D00Set
-#include "app/T5B5D00Comm.hpp"   // T5B5D00Comm
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 extern int g_notified_d_75fe04[9];
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
 extern unsigned char g_status_color_772224;
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
-#define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
 #define LOG_5B5D00 g_chat_log_664524
 #undef PL_5B5D00
 #undef SCR_5B5D00
-#undef COMM_5B5D00
 #undef LOG_5B5D00
 
 // Per-player accessors on the game object (callers pass ecx = g_game_6645c4).
@@ -723,7 +719,6 @@ extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // ani
 // unreachable: slot 42 of the host vtable replica (s_vt62 above) stays
 // vt62_trap, and the 32-bit +0x8C table would truncate host pointers.
 #include "sim/C_cluster_520720.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 #include "app/T5B1EB0Sound.hpp"   // T5B1EB0Sound
 
 #define SND_5B1EB0(slot, name, id) \
@@ -915,9 +910,6 @@ struct T5BA220Pack;
 // object from it (log on failure), then rebuilds the "MP Setup Screen"
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
 #include "game/C_cluster_438F10.hpp"
-#include "app/T5BB930Lobby.hpp"   // T5BB930Lobby
-#include "app/T5BB930Comm.hpp"   // T5BB930Comm
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
 typedef void (__cdecl *Log5BB930a)(int h, int lvl, char* fmt);
 typedef void (__cdecl *Log5BB930b)(int h, int lvl, char* fmt, char* a);
 typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int c);

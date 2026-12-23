@@ -348,11 +348,12 @@ void C_vt62694C::Refresh_51D500()
 // multiplayer game (or its launcher) is active, else to the "Main Menu".
 #include "ui/C_cluster_49F630.hpp"
 #include "game/C_global_66451C.hpp"
+#include "game/C_lobby_433550.hpp"
 MATCH_FUNC(0x51DFC0)
 int C_vt62694C::Msg_51DFC0(unsigned a4, int a5)
 {
     TPanel* p = g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
-    if (p && ((g_comm_handler_664520->IsLobbyLaunched_42DBB0() && *(int*)((char*)g_comm_handler_664520->lobby_15f0 + 0x17c) == 1)
+    if (p && ((g_comm_handler_664520->IsLobbyLaunched_42DBB0() && g_comm_handler_664520->lobby_15f0->field_17c == 1)
               || g_comm_handler_664520->IsLobbyLaunched_42DBB0()))
         return p->User_64(a4, a5);
     p = g_panel_system_66ea48.FindPanel_49F630("Main Menu");

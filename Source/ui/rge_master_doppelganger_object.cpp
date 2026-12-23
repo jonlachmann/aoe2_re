@@ -314,7 +314,7 @@ public:
     virtual void d184();
     virtual void d185();
     virtual void d186();
-    virtual void M_2EC(RGE_Master_Doppelganger_Object* src, void* world, float x, float y, int a5, void* t); // +0x2EC
+    virtual void M_2EC(RGE_Master_Doppelganger_Object* src, void* world, float x, float y, float a5, void* t); // +0x2EC
 };
 class T4769B0Pool {
 public:
@@ -326,7 +326,7 @@ struct T4769B0World {
 };
 class T45CEA0Object {
 public:
-    T45CEA0Object(PTRINT a1, PTRINT a2, float a3, float a4, int a5, int a6, void* t);
+    T45CEA0Object(PTRINT a1, PTRINT a2, float x, float y, float z, int a6, void* t);
     char pad_00[0xcc];
 };
 
@@ -532,7 +532,7 @@ void RGE_Master_Doppelganger_Object::Dtor_4769A0()
 // 0x4769B0 — make a type-25 unit: reuse a pool object when fb0 is set via
 // 0x5EA880(type), else new the 0xCC-byte vtable-0x6205D0 unit through 0x45CEA0.
 MATCH_FUNC(0x4769B0)
-void* RGE_Master_Doppelganger_Object::Make_4769B0(void* world, float x, float y, int a5, void* t)
+void* RGE_Master_Doppelganger_Object::Make_4769B0(void* world, float x, float y, float a5, void* t)
 {
     if (recyclable_b0) {
         T4769B0Obj* o = ((T4769B0World*)world)->pool_8c->Find_5EA880(type);

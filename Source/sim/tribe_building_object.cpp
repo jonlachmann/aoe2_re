@@ -1781,7 +1781,7 @@ MATCH_FUNC(0x52EFF0)
 void TRIBE_Building_Object::SetHp_52EFF0(float v, char id)
 {
     if (id != 0x11) {
-        SetHp_5339E0(*(int*)&v, id);
+        SetHp_5339E0(v, id);
         return;
     }
     facet_35 = (char)(int)v;

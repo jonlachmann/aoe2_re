@@ -279,7 +279,7 @@ public:
 #include <string.h>
 
 #include "sim/C_cluster_520CE0.hpp"
-#include "types/sim/C_cluster_520120.h"
+#include "sim/C_cluster_5200F0.hpp"
 #include "types/ui/C_cluster_498E00.h"
 
 class T4EE340Ctl : public T6251Ctl {
@@ -438,8 +438,6 @@ public:
     int HostSession_42E730(T6251Guid* guid, int a2, int a3);
     void SetGuid_42F0B0(T6251Guid g);
     void M_4320E0(unsigned char v);
-    char pad_00[0x12dc];
-    T6251Guid field_12dc;         // +0x12DC
 };
 #define NET480 ((T4F0480Net*)g_comm_handler_664520)
 
@@ -1807,20 +1805,20 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, PTRINT code, int p1, int 
         {
             if (g_game_6645c4->soundSystem_80)
             {
-                ((C_cluster_520120*)g_game_6645c4->soundSystem_80)->M_520410(p1 * -100, 1);
+                g_game_6645c4->soundSystem_80->M_520410(p1 * -100, 1);
                 g_game_6645c4->PlaySound_4222C0(4, 0, 0);
             }
             return 1;
         }
         if (from == slider_904 && code == 4)
         {
-            C_cluster_520120* music = ((C_cluster_520120*)g_game_6645c4->soundSystem_80);
+            TSoundMixer* music = g_game_6645c4->soundSystem_80;
             if (music)
-                musicVol = music->M_4A2060();
+                musicVol = music->Get_4A2060();
             if (g_game_6645c4->music_84)
             {
                 int vol = p1 * -100;
-                ((C_cluster_498E00*)g_game_6645c4->music_84)->SetVolume_498E00(vol, 1);
+                g_game_6645c4->music_84->SetVolume_498E00(vol, 1);
                 if (music)
                     music->M_520410(musicVol, 1);
                 if (sub->IsPlaying_5217F0(g_game_6645c4->sound_08))
@@ -1987,10 +1985,10 @@ int TRIBE_Screen_Main_Menu::OptionsPanel_4EEC90()
     field_8d8->SetActive_14(0);
     field_8dc->SetActive_14(0);
     slider_908->SetPos_4B8B20(g_game_6645c4->progInfo_24->scroll_8cc - 10);
-    void* snd = g_game_6645c4->music_84;
-    slider_904->SetPos_4B8B20(snd ? *(int*)((char*)snd + 0x254) / -100 : 99);
-    void* mus = g_game_6645c4->soundSystem_80;
-    slider_900->SetPos_4B8B20(mus ? ((TPanel*)mus)->Get_4A2060() / -100 : 99);
+    TMusic_System* snd = g_game_6645c4->music_84;
+    slider_904->SetPos_4B8B20(snd ? snd->volume_254 / -100 : 99);
+    TSoundMixer* mus = g_game_6645c4->soundSystem_80;
+    slider_900->SetPos_4B8B20(mus ? mus->Get_4A2060() / -100 : 99);
     SetHelp_4A6520((T6251Btn*)list_988, 0x7972, -1);
     SetHelp_4A6520((T6251Btn*)add_name_btn_994, 0x7973, -1);
     SetHelp_4A6520((T6251Btn*)change_name_btn_998, 0x7974, -1);
@@ -2623,7 +2621,7 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
             T4F0480Area* area = (T4F0480Area*)render_area_20;
             SCREENS->SetCurrentPanel_49F770("Main Menu", 0);
             g_game_6645c4->M_41F8A0();
-            T6251Guid cur = NET480->field_12dc;
+            T6251Guid cur = *(T6251Guid*)g_comm_handler_664520->guid_12dc;
             if (cur == g_DPSPGUID_TCPIP_62e3b8)
                 g_game_6645c4->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
             else
@@ -2828,7 +2826,7 @@ int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
         return 0;
     {
         T6251Guid cur;
-        cur = NET480->field_12dc;
+        cur = *(T6251Guid*)g_comm_handler_664520->guid_12dc;
         if (cur == g_DPSPGUID_TCPIP_62e3b8)
             g_game_6645c4->M_5B44D0(0x4c5, "scr3", 0xc385, 0);
         else
@@ -2908,7 +2906,7 @@ int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
 
         {
             T6251Guid cur;
-            cur = NET480->field_12dc;
+            cur = *(T6251Guid*)g_comm_handler_664520->guid_12dc;
             if (cur == g_DPSPGUID_TCPIP_62e3b8 && svc != -2) {
                 char flags[10];
                 char* names[10];
@@ -2995,7 +2993,7 @@ int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(PTRINT a1)
     T4F0480Area* area = (T4F0480Area*)render_area_20;
     SCREENS->SetCurrentPanel_49F770("Join Screen", 0);
     g_game_6645c4->M_41F8A0();
-    cur = NET480->field_12dc;
+    cur = *(T6251Guid*)g_comm_handler_664520->guid_12dc;
     if (cur == g_DPSPGUID_TCPIP_62e3b8)
         g_game_6645c4->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
     else

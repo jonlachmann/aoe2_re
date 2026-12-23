@@ -2,4 +2,5 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-class T5E4610 { public: void SetGame_5E4610(T425750* s); };
+class TCommunications_Handler;
+class T5E4610 { public: void SetGame_5E4610(TCommunications_Handler* s); };

@@ -16,9 +16,15 @@ the original's call target in a MATCH_FUNC, else the address in the symbol's nam
 Virtual calls, from clang's AST and vftables (Scripts/types/clangast.py): the parameter bytes
 of the slot against `ret N` of that slot in the class's own table (data/class_map.json); for a
 view of an unnamed class at least one table has to fit all the slots called through it.
+Then the types: VC6 pushes an int and a float alike, a native build passes them in different
+registers, so all calls and marked bodies of one slot have to agree on int / float for each
+parameter and the result. Tables that share functions at one slot (inheritance) form a family; a
+view belongs to the family its slots fit, and one that fits several has to disagree with all of
+them to be reported. The report shows `f` or `i` per stack dword.
 
 Not seen: bodies under #ifdef MATCHED_NATIVE, function pointers in data, arguments in the wrong order, a wrong type of the
-same size (--types lists those), a view whose slots fit some other class by chance.
+same size in a direct call (--types lists those) or between int and pointer, a slot whose only declaration is wrong, a
+function folded into several slots (no types taken from it), a view whose slots fit some other class by chance.
 Needs llvm-undname (brew install llvm) and clang++. About 15 seconds.
 
   check_args.py               # all TUs; exit 1 on an unexplained mismatch
@@ -28,6 +34,7 @@ Needs llvm-undname (brew install llvm) and clang++. About 15 seconds.
 import argparse
 import collections
 import glob
+import itertools
 import json
 import os
 import re
@@ -68,6 +75,12 @@ KNOWN_VCALL = {
     ("SGPnl", 0x104, 0): _MIXED, ("SGPnl", 0xF4, 4): _MIXED,
     ("UnitAIModule", 0xE4, 4): "slot 57 exists only in the siege weapon module, the caller's own class (0x5892D0)",
 }
+# int / float disagreements on a slot, reviewed: {(class of the view or address of the body, slot offset): reason}.
+KNOWN_KIND = {
+    ("V78I534E10", 0x78): "0x534E10 passes the float damage as its dword for VC6; MATCHED_NATIVE declares it float",
+    (0x579AF0, 0x40): "the tactical AI's own slot 16; 0x40C240 is another module class's",
+    ("TB5View40E4", 0x40): "a view of the tactical AI, the same",
+}
 COM = re.compile(r"I(DP|Unk|Lobby|DirectPlay|\d+Lobby)|TDPlay\d")   # DirectPlay interfaces: tables not in the exe
 PASSED_BY_VALUE = {"Vector3": 12, "Point3i": 12, "TRect": 16}
 THISCALL_END = M.ASM_BANDS[1][0]                 # inflater and CRT behind it use registers their own way
@@ -106,12 +119,12 @@ def split_params(s):
 
 
 def parse(decl):
-    """(convention, name, parameter types, returns a struct by value) or None"""
+    """(convention, name, parameter types, returns a struct by value, result type) or None"""
     m = SIG.search(decl)
     if not m:
         return None
     ret = re.sub(r"^(public|private|protected): |\b(virtual|static) ", "", decl[:m.start()]).strip()
-    return m[1], m[2], split_params(m[3]), bool(AGG.match(ret)) and not ret.endswith(("*", "&"))
+    return m[1], m[2], split_params(m[3]), bool(AGG.match(ret)) and not ret.endswith(("*", "&")), ret
 
 
 def width(p):
@@ -184,8 +197,8 @@ class Original:
 
 
 def uses(cpps, orig):
-    """{(callee address, symbol): {TU}}"""
-    out = collections.defaultdict(set)
+    """{(callee address, symbol): {TU}} and {address: symbol} of the marked bodies"""
+    out, marked = collections.defaultdict(set), {}
     for cpp in cpps:
         rel = os.path.relpath(cpp, M.ROOT)
         obj = os.path.join(M.OUT, os.path.splitext(rel)[0] + ".obj")
@@ -198,6 +211,7 @@ def uses(cpps, orig):
             s = M.find_symbol(plain, va)
             if isinstance(s, str):
                 out[va, s].add(rel)
+                marked[va] = s
                 if kind == "MATCH":
                     matched[s] = va
         for name, (code, rels) in objs.items():
@@ -212,7 +226,7 @@ def uses(cpps, orig):
                 elif not tgt.startswith("??"):
                     for a in C.name_addrs(tgt)[-1:]:
                         out[C.thunk_to(orig.read, a) or a, tgt].add(rel)
-    return out
+    return out, marked
 
 
 def opening(proto):
@@ -222,6 +236,22 @@ def opening(proto):
         depth += (proto[i] == ")") - (proto[i] == "(")
         if depth == 0:
             return i
+
+
+def kinds(ret, params):
+    """'f' or 'i' for the result (' ' for none or a struct without a known layout), then for each stack dword"""
+    def k(t):
+        t = re.sub(r"\b(class|struct|enum|union) ", "", t)
+        return "i" if t.endswith(("*", "&")) else "f" if re.search(r"\bfloat\b", t) else "ff" if "double" in t else \
+            "fff" if t == "Vector3" else "i" * (PASSED_BY_VALUE.get(t, 4) // 4)
+    ret = re.sub(r"\b(class|struct|enum|union) ", "", ret).strip()
+    known = ret in PASSED_BY_VALUE or re.search(r"[*&]$|\b(int|char|short|long|float|double|bool|U?PTRINT)$", ret)
+    return (k(ret)[0] if known else " ") + "".join(map(k, params))
+
+
+def disagree(a, b):
+    """do two kinds() of the same size differ between int and float?"""
+    return len(a) == len(b) and (a[1:] != b[1:] or {a[0], b[0]} == {"i", "f"})
 
 
 def member_calls(tu):
@@ -257,28 +287,87 @@ def member_calls(tu):
         while f is not None and f.kind not in ("CXXMethodDecl", "FunctionDecl", "CXXConstructorDecl", "CXXDestructorDecl"):
             f = f.parent
         who = f and re.search(r"(~?\w+) '", f.rest)
-        out.append((cls, slots.pop(), size, f"{A.src_file(n.b, M.ROOT)}:{n.b[1]} {who[1] if who else '?'}" if n.b else tu))
+        out.append((cls, slots.pop(), size, kinds(ret, params), f"{A.src_file(n.b, M.ROOT)}:{n.b[1]} {who[1] if who else '?'}" if n.b else tu))
     return out, lost
 
 
-def check_virtual(cpps, orig):
+def families(funcs):
+    """{class: representative of its family}: tables sharing at least two functions that have one slot everywhere"""
+    at, users, links = collections.defaultdict(set), collections.defaultdict(set), collections.Counter()
+    for n, t in funcs.items():
+        for i, f in enumerate(t):
+            at[f].add(i)
+            users[f].add(n)
+    for f, slots in at.items():
+        if len(slots) == 1 and 0x401000 <= f < THISCALL_END:
+            links.update(itertools.combinations(sorted(users[f]), 2))
+    up = {n: n for n in funcs}
+
+    def find(n):
+        while up[n] != n:
+            n = up[n]
+        return n
+    for (a, b), n in links.items():
+        if n >= 2:
+            up[find(a)] = find(b)
+    fam = {n: find(n) for n in funcs}
+    single = {f for f in at if len(at[f]) == 1 and len({fam[n] for n in users[f]}) == 1}   # not a folded body
+    return fam, single
+
+
+def check_kinds(funcs, tables, views, bodies, misses):
+    """prints the slots on which int and float disagree and returns their number"""
+    fam, single = families(funcs)
+    known = collections.defaultdict(lambda: collections.defaultdict(set))   # (family, slot): {kinds: {who}}
+    for n, t in funcs.items():
+        for i, f in enumerate(t):
+            if f in bodies and f in single and (f, 4 * i) not in KNOWN_KIND:
+                known[fam[n], i][bodies[f]].add(f"0x{f:X}")
+    unsure, bad = [], 0
+    for cls, called in sorted(views.items()):
+        fams = {fam[cls]} if cls in tables else {fam[n] for n, t in tables.items() if not misses(t, called)}
+        for (slot, _), per in called.items():
+            for kind, where in per.items():
+                if (cls, 4 * slot) in KNOWN_KIND:
+                    continue
+                who = {f"{cls} {w}" for w in where}
+                if len(fams) == 1:
+                    known[(*fams, slot)][kind] |= who
+                elif fams:
+                    unsure.append((cls, slot, kind, who, fams))
+    show = lambda per: "; ".join(f"({k[1:]}){'' if k[0] == ' ' else ' -> ' + k[0]} {', '.join(sorted(w)[:4])}" for k, w in sorted(per.items()))
+    for (f, slot), per in sorted(known.items()):
+        if any(disagree(a, b) for a, b in itertools.combinations(per, 2)):
+            bad += 1
+            print(f"{f} family slot +0x{4 * slot:X}: int / float disagree: {show(per)}")
+    for cls, slot, kind, who, fams in unsure:
+        others = [[k for k in known[f, slot] if len(k) == len(kind)] for f in sorted(fams)]
+        if all(ks and all(disagree(k, kind) for k in ks) for ks in others):
+            bad += 1
+            print(f"{cls} slot +0x{4 * slot:X}: int / float disagree: {show({kind: who})}; elsewhere {sorted({k[1:] for ks in others for k in ks})}")
+    return bad
+
+
+def check_virtual(cpps, orig, bodies):
     """prints the mismatches; (calls checked, calls skipped, mismatches)"""
     names = json.load(open(os.path.join(M.ROOT, "data", "types", "class_renames.json")))
-    tables = {}
+    tables, funcs = {}, {}
     for c in json.load(open(os.path.join(M.ROOT, "data", "class_map.json"))):
         if c["kind"] == "vtable":
             fs = struct.unpack("<%dI" % c["slots"], orig.read(int(c["vtable"], 16), 4 * c["slots"]))
+            funcs[names.get(c["class"], c["class"])] = fs
             tables[names.get(c["class"], c["class"])] = [orig.pops(f) for f in fs]
-    views, checked, skipped, bad = collections.defaultdict(lambda: collections.defaultdict(set)), 0, 0, 0
+    views = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(set)))
+    checked = skipped = bad = 0
     with ProcessPoolExecutor() as ex:
         for calls, lost in ex.map(member_calls, [os.path.relpath(c, M.ROOT) for c in cpps]):
             skipped += lost
-            for cls, slot, size, where in calls:
+            for cls, slot, size, kind, where in calls:
                 if COM.match(cls):
                     skipped += 1
                 else:
                     checked += 1
-                    views[cls][slot, size].add(where)
+                    views[cls][slot, size][kind].add(where)
 
     def misses(table, called):
         """a table too short for a slot misses it; pure or unreadable slots fit anything"""
@@ -292,8 +381,8 @@ def check_virtual(cpps, orig):
             bad += 1
             took = sorted({n for t in ([tables[cls]] if cls in tables else tables.values()) if slot < len(t) for n in t[slot]})
             print(f"{cls} slot +0x{4 * slot:X}: {size} bytes declared, original takes {took}  "
-                  f"[{', '.join(sorted(called[slot, size]))}]")
-    return checked, skipped, bad
+                  f"[{', '.join(sorted(set().union(*called[slot, size].values())))}]")
+    return checked, skipped, bad + check_kinds(funcs, tables, views, bodies, misses)
 
 
 def main():
@@ -303,7 +392,7 @@ def main():
     a = ap.parse_args()
     orig = Original()
     cpps = [os.path.abspath(f) for f in a.files] or M.all_marked()
-    seen = uses(cpps, orig)
+    seen, marked = uses(cpps, orig)
     decl = undname({s for _, s in seen if s.startswith("?")})
     for _, s in seen:                            # extern "C": no types, `@N` = __stdcall with N bytes
         if s.startswith("_"):
@@ -318,7 +407,7 @@ def main():
         if not p or not pops or "..." in p[2]:
             skipped += 1
             continue
-        conv, name, params, hidden = p
+        conv, name, params, hidden, _ = p
         sizes = [width(x) for x in params]
         by_value = [x for x, n in zip(params, sizes) if n is None]
         want = sum(n or 0 for n in sizes) + (4 if hidden and conv != "__cdecl" else 0)
@@ -357,7 +446,12 @@ def main():
         else:
             print(line)
     left = len({b for b in bad if b[0] not in KNOWN})
-    vchecked, vskipped, vbad = check_virtual(cpps, orig)
+    bodies = {}
+    for va, sym in marked.items():
+        p = parse(decl.get(sym, ""))
+        if p and p[0] == "__thiscall":
+            bodies[va] = kinds(p[4], p[2])
+    vchecked, vskipped, vbad = check_virtual(cpps, orig, bodies)
     print(f"{checked} declarations checked ({skipped} skipped, {known} reviewed), {vchecked} virtual calls ({vskipped} skipped), "
           f"{left + vbad} argument mismatches")
     if a.types:

@@ -221,7 +221,7 @@ static inline float LenP_48D8D0(T48D8D0Pts* p) { return p->len_18; }
 class T48DA30Zone {
 public:
     unsigned char Get_5EC090(int x, int y);
-    int Check_5EC0B0(int x0, int y0, int x1, int y1, int a5, int a6);
+    int Check_5EC0B0(int x0, int y0, int x1, int y1, float a5, int a6);
 };
 class T48DA30Zones {
 public:
@@ -302,11 +302,11 @@ public:
     char pad_14[4];
     int f18;                      // +0x18
     int state_1c;                 // +0x1C
-    int f20;                      // +0x20
+    float f20;                    // +0x20
     int f24;                      // +0x24
     char pad_28[0x34 - 0x28];
     void Reset_4A6990();
-    void Set_4A6AC0(T48EAE0Pts* p, int a5, int a1);
+    void Set_4A6AC0(T48EAE0Pts* p, float a5, int a1);
     void Set_4A6B10(T48EAE0Pts* p);
     void M_4A6B50(PTRINT a, int b);
 };
@@ -457,7 +457,7 @@ public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void v20();
-    virtual char Blocked_24(PTRINT owner, float x, float y, float z, int a5, int a6, int a7,
+    virtual char Blocked_24(PTRINT owner, float x, float y, int* found, int a5, int a6, int a7,
                             int a8, int a9, int a10, RGE_Action_Object* u, int a12);
 };
 
@@ -640,7 +640,7 @@ C_vt621A28_Dtor_48C1F0::~C_vt621A28_Dtor_48C1F0()
 // 2026-12-21 wave 4 (2 -> MATCH): one Sync after a plain if / else-if wrap; VC6 tail-duplicates
 // the Sync+return into each arm itself (the three hand-written copies were one rr pick off).
 MATCH_FUNC(0x48C240)
-void RGE_Moving_Object::Init_48C240(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
+void RGE_Moving_Object::Init_48C240(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
 {
     Reset_492210();
     Init_41A1D0(a1, a2, a3, a4, a5);
@@ -1278,7 +1278,7 @@ int RGE_Action_Object::Path_48D8D0(int id, float a2, float* out)
 // in the same land zone (or the zones connect, 0x5EC0B0).
 // Matched (W8): `int f = w->f5e;` as a named local (see 0x48E790).
 MATCH_FUNC(0x48DA30)
-int RGE_Action_Object::Path_48DA30(int id, int a2, PTRINT a3, int a4, int a5, void* a6)
+int RGE_Action_Object::Path_48DA30(int id, float a2, PTRINT a3, int a4, int a5, void* a6)
 {
     int p0[2];
     int p1[2];
@@ -1316,7 +1316,7 @@ int RGE_Action_Object::Path_48DA30(int id, int a2, PTRINT a3, int a4, int a5, vo
 // 0x48DC00 — vtable +0x1CC: pathfind (0x66FA50) to tile (a1, a2) into the
 // point list a12, with the three 0x73E28C search globals set for the call.
 MATCH_FUNC(0x48DC00)
-int RGE_Action_Object::Path_48DC00(Point3i pos, int a4, PTRINT a5, PTRINT a6, int a7, int a8, int a9, int a10, int a11, void* a12)
+int RGE_Action_Object::Path_48DC00(Point3i pos, float a4, PTRINT a5, PTRINT a6, int a7, int a8, int a9, int a10, int a11, void* a12)
 {
     if (pos.x < 0 || pos.y < 0)
         return 0;
@@ -1650,7 +1650,7 @@ float RGE_Action_Object::PathDist_48E710(Vector3 pos)
 // round-robin cursor lands like the original) and pt[0]/pt[1] in locals for
 // Check_5EC0B0 (argument load order).
 MATCH_FUNC(0x48E790)
-void* RGE_Action_Object::PathTo_48E790(int* pt, int a2, PTRINT a3)
+void* RGE_Action_Object::PathTo_48E790(int* pt, float a2, PTRINT a3)
 {
     int* zid = (&this->sound_id_70);
     if (*zid == -1) {
@@ -1733,7 +1733,7 @@ int RGE_Action_Object::PathTime_48E9F0()
 }
 
 MATCH_FUNC(0x48EAE0)
-int RGE_Action_Object::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6, int a7, int a8)
+int RGE_Action_Object::SetPath_48EAE0(int a1, float x, float y, float z, float a5, int a6, int a7, int a8)
 {
     if (!path_108) {
         path_108 = new T48EAE0Path;
@@ -1807,7 +1807,7 @@ int RGE_Action_Object::SetPath_48EAE0(int a1, float x, float y, float z, int a5,
 // 0x48EEB0 — vtable +0x250: make pts the movement path (mode 0: plain list,
 // else waypoint path), dropping any pending path at +0x10C.
 MATCH_FUNC(0x48EEB0)
-int RGE_Action_Object::SetPath_48EEB0(void* pts, int a2, int a3, int mode)
+int RGE_Action_Object::SetPath_48EEB0(void* pts, int a2, float a3, int mode)
 {
     if (!pts)
         return 0;
@@ -1839,7 +1839,7 @@ static inline RGE_Game_World* World48EFC0() { return g_game_6645c4->world_41C; }
 static inline unsigned int WorldTime48EFC0(RGE_Game_World* w) { return w->world_time_10; }
 static inline int Count48EFC0(T48EAE0Pts* p) { return p->count_0c; }
 MATCH_FUNC(0x48EFC0)
-int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
+int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, float a3, int mode)
 {
     T48EAE0Path* np = 0;
     if (!pts || Count48EFC0((T48EAE0Pts*)pts) < 2)
@@ -2500,7 +2500,7 @@ int RGE_Action_Object::FollowPath_48F990()
                 P48->state_1c = 0;
                 P48->field_2c = 10;
                 if (Mode48F990(P48) == 2 && quadUsed == 1) {
-                    np->M_4A6AC0((S4A6Child*)res, P48->field_20, P48->field_24);
+                    np->M_4A6AC0((S4A6Child*)res, P48->range_20, P48->field_24);
                     if (planned == 1)
                         np->M_4A6B50((PTRINT)P48, 1);
                     else

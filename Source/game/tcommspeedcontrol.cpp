@@ -10,12 +10,8 @@
 #include "game/C_global_66451C.hpp"
 #include "matched_mem.h"
 
-extern int __cdecl sub_5FCE14(char* dst, char* fmt, int, int, int, int, PTRINT);
-extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, int, int);
-extern int __cdecl sub_5FCE14_2(char* dst, char* fmt);
-extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, PTRINT);
-extern int __cdecl sub_5FCE14_5(char* dst, char* fmt, int, int, int);
-extern int __cdecl sub_5FCE14_6(char* dst, char* fmt, int, int, int, int);
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
+extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, PTRINT v);
 extern void __cdecl sub_4378C0_8(PTRINT, int, char*, int, int, int, int, int);
 extern "C" int __cdecl abs(int);
 
@@ -43,10 +39,8 @@ extern "C" int __cdecl abs(int);
 
 // 0x438C00 — forward 50 through the object at +0x104.
 #include "ui/S4BEF50.hpp"   // folded: T4BEFD0
-#include "game/S438C00.hpp"
 
 // ---- from Source/game/C_cluster_438ED0.cpp
-#include "C_cluster_438ED0.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 
@@ -61,40 +55,31 @@ extern void __cdecl sub_4378C0_3(PTRINT, char*, PTRINT);
 #include "matched_mem.h"
 
 struct WIN32_FIND_DATAA_439030 {
-    unsigned long dwFileAttributes;     // +0x00
-    unsigned long ftCreationTime[2];    // +0x04
-    unsigned long ftLastAccessTime[2];  // +0x0C
-    unsigned long ftLastWriteTimeLo;    // +0x14
-    unsigned long ftLastWriteTimeHi;    // +0x18
-    unsigned long nFileSizeHigh;        // +0x1C
-    unsigned long nFileSizeLow;         // +0x20
-    unsigned long dwReserved0;          // +0x24
-    unsigned long dwReserved1;          // +0x28
+    unsigned int dwFileAttributes;     // +0x00
+    unsigned int ftCreationTime[2];    // +0x04
+    unsigned int ftLastAccessTime[2];  // +0x0C
+    unsigned int ftLastWriteTimeLo;    // +0x14
+    unsigned int ftLastWriteTimeHi;    // +0x18
+    unsigned int nFileSizeHigh;        // +0x1C
+    unsigned int nFileSizeLow;         // +0x20
+    unsigned int dwReserved0;          // +0x24
+    unsigned int dwReserved1;          // +0x28
     char cFileName[260];                // +0x2C
     char cAlternateFileName[14];
 };
 #include "crt/win32_imports.hpp"
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
-extern int __cdecl sub_5FCE14_14(char* dst, char* fmt,
-    int, int, int, int, int, int, int, int, int, int, int, int);
 extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);           // _open
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // sub_438FA0 (VA 0x438FA0) - stdcall: copies a 16-byte (four dword) struct.
-struct P438FA0 {
-    int field_0;
-    int field_4;
-    int field_8;
-    int field_c;
-};
 
 
 // 0x439410 — default header: version 0x11, clear +0x14/+0x18, the ten
 // 0xA0-stride records at +0x5C4 and the name, then the GUID (an inlined
 // memset intrinsic with its own zero register). Does not use this.
-extern void __cdecl Hook_5FCE14_439410(void* a1, PTRINT a2);
 struct R439410 {
     int field_0;
     char pad_04[0xa0 - 4];
@@ -113,14 +98,14 @@ struct T439410 {
 
 #pragma pack(push, 4)
 struct WIN32_FIND_DATAA_439980 {
-    unsigned long dwFileAttributes;     // +0x00
-    unsigned long ftCreationTime[2];    // +0x04
-    unsigned long ftLastAccessTime[2];  // +0x0C
+    unsigned int dwFileAttributes;     // +0x00
+    unsigned int ftCreationTime[2];    // +0x04
+    unsigned int ftLastAccessTime[2];  // +0x0C
     unsigned __int64 ftLastWriteTime;   // +0x14
-    unsigned long nFileSizeHigh;        // +0x1C
-    unsigned long nFileSizeLow;         // +0x20
-    unsigned long dwReserved0;          // +0x24
-    unsigned long dwReserved1;          // +0x28
+    unsigned int nFileSizeHigh;        // +0x1C
+    unsigned int nFileSizeLow;         // +0x20
+    unsigned int dwReserved0;          // +0x24
+    unsigned int dwReserved1;          // +0x28
     char cFileName[260];                // +0x2C
     char cAlternateFileName[14];
 };
@@ -130,14 +115,9 @@ struct WIN32_FIND_DATAA_439980 {
 // C_cluster_439840 — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
-#include "C_cluster_439840.hpp"
 #include "matched_mem.h"
 
 // 0x439C90 — free __cdecl forwarding call with two arguments.
-class T439840 {
-public:
-    int Load_439840(void* dst, char* str);
-};
 
 // 0x438120 — constructor of the 0x1168 object: seeds the +0x108 parent pointer
 // and the +0x118..+0x240 counters, fills the five 10-entry per-slot arrays and
@@ -480,7 +460,7 @@ TCommSpeedControl* TCommSpeedControl::LatencyText_438950()
     do {
         if (comm_108->IsHumanPlayer_42D610(i)) {
             char buf[24];
-            sub_5FCE14_4(buf, g_str_p_d_d_650FE4, i, *p);
+            sub_5FCE14(buf, g_str_p_d_d_650FE4, i, *p);
             strcat((char*)this, buf);
         }
         i++;
@@ -499,7 +479,7 @@ char* TCommSpeedControl::MeOptimalText_438A00()
     int b = OptimalGran_438C10();
     int prod = a * b;
     int q = 0x3e8 / b;
-    sub_5FCE14_6(g_comm_optimal_text_6655A0, g_str_meoptimal_buf_d_gran_d_targe_650FF8,
+    sub_5FCE14(g_comm_optimal_text_6655A0, g_str_meoptimal_buf_d_gran_d_targe_650FF8,
                  a, b, q, prod);
     return g_comm_optimal_text_6655A0;
 }
@@ -536,11 +516,11 @@ char* TCommSpeedControl::PlrSpeedText_438AA0()
         if (comm_108->IsHumanPlayer_42D610(i)) {
             char buf[24];
             if (*p == 0) {
-                sub_5FCE14_2(buf, g_str_out_of_range_651080);
+                sub_5FCE14(buf, g_str_out_of_range_651080);
             } else {
                 int other = *(int*)((char*)p + 0x28);
                 unsigned int q = 0x3e8 / (unsigned int)*p;
-                sub_5FCE14_5(buf, g_str_p_d_fr_d_lat_d_65106C, i, q, other);
+                sub_5FCE14(buf, g_str_p_d_fr_d_lat_d_65106C, i, q, other);
             }
             strcat(g_plr_speed_text_6653A0, buf);
         }
@@ -580,7 +560,7 @@ int TCommSpeedControl::OptimalBuf_438B80()
 }
 
 MATCH_FUNC(0x438C00)
-int S438C00::M_438C00()
+int TCommSpeedControl::M_438C00()
 {
     return frameTimer_104->Avg_4BEFD0(50);
 }
@@ -698,18 +678,18 @@ int TCommSpeedControl::AdjustSpeed_438C50(int* a1, int* a2, int a3)
 // 0x438EB0 — log one integer through the 0x6510D0 format; the caller enters
 // this through the object's member ABI but the body ignores `this`.
 MATCH_FUNC(0x438EB0)
-void C_cluster_438ED0::M_438EB0(PTRINT a1)
+void TSavedGameList::LogSpeed_438EB0(PTRINT a1)
 {
     sub_4378C0_3(g_debug_log_669558, g_str_speed_set_v1_d_6510D0, a1);
 }
 
 MATCH_FUNC(0x438ED0)
-C_cluster_438ED0* C_cluster_438ED0::M_438ED0(T438ED0Obj* owner)
+TSavedGameList* TSavedGameList::Init_438ED0(TCommunications_Handler* comm)
 {
-    owner_0 = owner;
-    field_e54 = 0;
-    field_e58 = 0;
-    this->M_439950();
+    comm_0 = comm;
+    records_E54 = 0;
+    count_E58 = 0;
+    Setup_439950();
     return this;
 }
 
@@ -744,7 +724,7 @@ void TSavedGameList::M_438F10()
 }
 
 MATCH_FUNC(0x438FA0)
-extern "C" void __stdcall sub_438FA0(P438FA0* dst, P438FA0* src)
+void TSavedGameList::Copy_438FA0(R438F10Data* dst, R438F10Data* src)
 {
     *dst = *src;
 }
@@ -754,7 +734,7 @@ extern "C" void __stdcall sub_438FA0(P438FA0* dst, P438FA0* src)
 MATCH_FUNC(0x438FD0)
 void TSavedGameList::M_438FD0(char* dst, R438FD0Data* src)
 {
-    sub_5FCE14_14(dst, g_str_u_u_u_d_d_d_d_d_d_d_d_6510E0, src->field_0,
+    sub_5FCE14(dst, g_str_u_u_u_d_d_d_d_d_d_d_d_6510E0, src->field_0,
                   src->field_4, src->field_6, src->field_8, src->field_9,
                   src->field_a, src->field_b, src->field_c, src->field_d,
                   src->field_e, src->field_f, src->field_10);
@@ -875,7 +855,7 @@ void TSavedGameList::Default_439410(R439840Hdr* h)
     a1->field_18 = 0;
     for (int i = 0; i < 10; i++)
         a1->recs[i].field_0 = 0;
-    Hook_5FCE14_439410(a1->name_1c, (PTRINT)g_str_empty_662BE0);
+    sub_5FCE14(a1->name_1c, g_str_empty_662BE0);
     memset(a1, 0, 16);
 }
 
@@ -1015,11 +995,11 @@ int TSavedGameList::Load_439840(R439840Hdr* h, char* name)
 }
 
 MATCH_FUNC(0x439950)
-void C_cluster_438ED0::M_439950()
+void TSavedGameList::Setup_439950()
 {
-    field_4 = owner_0->field_160c;
-    this->Scan_439030();
-    this->Default_439410(&field_0c);
+    log_4 = comm_0->log_160c;
+    Scan_439030();
+    Default_439410(&header_c);
 }
 
 // 0x439980 — pick the save slot name: the first of 30 numbered files that
@@ -1043,13 +1023,13 @@ int TSavedGameList::FreeSlot_439980(char* out)
             break;
                 if (t == 0)
         {
-            ((unsigned long*)&t)[1] = ((unsigned long*)&fd.ftLastWriteTime)[1];
-            ((unsigned long*)&t)[0] = ((unsigned long*)&fd.ftLastWriteTime)[0];
+            ((unsigned int*)&t)[1] = ((unsigned int*)&fd.ftLastWriteTime)[1];
+            ((unsigned int*)&t)[0] = ((unsigned int*)&fd.ftLastWriteTime)[0];
         }
         else if (t > fd.ftLastWriteTime)
         {
-            ((unsigned long*)&t)[1] = ((unsigned long*)&fd.ftLastWriteTime)[1];
-            ((unsigned long*)&t)[0] = ((unsigned long*)&fd.ftLastWriteTime)[0];
+            ((unsigned int*)&t)[1] = ((unsigned int*)&fd.ftLastWriteTime)[1];
+            ((unsigned int*)&t)[0] = ((unsigned int*)&fd.ftLastWriteTime)[0];
             best = i;
         }
         FindClose(h);
@@ -1149,7 +1129,7 @@ int TSavedGameList::SaveAuto_439BD0(R439840Hdr* h)
 }
 
 MATCH_FUNC(0x439C90)
-int C_cluster_439840::Load_439C90(void* dst, char* str)
+int TSavedGameList::Load_439C90(R439840Hdr* h, char* name)
 {
-    return ((T439840*)this)->Load_439840(dst, str);
+    return Load_439840(h, name);
 }

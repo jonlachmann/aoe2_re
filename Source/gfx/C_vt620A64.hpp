@@ -155,7 +155,7 @@ public:
     void Copy_46A980(Vector3* src);
     float Get_46A9A0();
     void SetInt_46A9B0(int v);
-    void SetInt_46A9C0(int v);
+    void SetInt_46A9C0(float v);
     float Get_46A9D0();
     void SetInt_46A9E0(int v);
     float Get_46A9F0();

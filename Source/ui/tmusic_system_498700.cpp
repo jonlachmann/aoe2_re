@@ -115,14 +115,14 @@ int TMusic_System::Open_4988E0()
             track_count_248 = status.ret;
         if (OpenMixer_498BF0()) {
             mixer_slot_250 = (unsigned int)level_3f0 * 10000
-                        / (unsigned int)(vol_max_3ac - vol_min_3a8) - 10000;
+                        / (unsigned int)(ctrl_344.lMaximum - ctrl_344.lMinimum) - 10000;
             volume_254 = mixer_slot_250;
         }
         return 1;
     case 2:
         if (OpenMixer_498BF0()) {
             mixer_slot_250 = (unsigned int)level_3f0 * 10000
-                        / (unsigned int)(vol_max_3ac - vol_min_3a8) - 10000;
+                        / (unsigned int)(ctrl_344.lMaximum - ctrl_344.lMinimum) - 10000;
             volume_254 = mixer_slot_250;
         }
         track_count_248 = 0;
@@ -229,31 +229,31 @@ int TMusic_System::OpenMixer_498BF0()
     for (unsigned int i = 0; i < n; i++) {
         if (mixerOpen(&hmixer_280, i, 0, 0, 0) != 0)
             continue;
-        memset(&line_cb_284, 0, 0xa8);
-        line_cb_284 = 0xa8;
+        memset(&line_284, 0, sizeof(line_284));
+        line_284.cbStruct = sizeof(line_284);
         if (mode_104 == 1)
-            component_type_29c = 0x1005;
+            line_284.dwComponentType = 0x1005;
         else
-            component_type_29c = 0x1004;
-        if (mixerGetLineInfoA(hmixer_280, &line_cb_284, 3) == 0) {
-            memset(&ctrls_cb_32c, 0, 0x18);
-            memset(&ctrl_cb_344, 0, 0x94);
-            ctrls_cb_32c = 0x18;
-            ctrls_line_id_330 = line_id_290;
-            ctrl_type_334 = 0x50030001;
-            ctrl_count_338 = 1;
-            ctrl_size_33c = 0x94;
-            ctrl_ptr_340 = &ctrl_cb_344;
-            if (mixerGetLineControlsA(hmixer_280, &ctrls_cb_32c, 2) == 0) {
-                memset(&details_cb_3d8, 0, 0x18);
-                int* details = &level_3f0;
+            line_284.dwComponentType = 0x1004;
+        if (mixerGetLineInfoA(hmixer_280, &line_284, 3) == 0) {
+            memset(&ctrls_32c, 0, sizeof(ctrls_32c));
+            memset(&ctrl_344, 0, sizeof(ctrl_344));
+            ctrls_32c.cbStruct = sizeof(ctrls_32c);
+            ctrls_32c.dwLineID = line_284.dwLineID;
+            ctrls_32c.dwControlType = 0x50030001;
+            ctrls_32c.cControls = 1;
+            ctrls_32c.cbmxctrl = sizeof(ctrl_344);
+            ctrls_32c.pamxctrl = &ctrl_344;
+            if (mixerGetLineControlsA(hmixer_280, &ctrls_32c, 2) == 0) {
+                memset(&details_3d8, 0, sizeof(details_3d8));
+                unsigned int* details = &level_3f0;
                 *details = 0;
-                details_cb_3d8 = 0x18;
-                details_ctrl_id_3dc = ctrl_id_348;
-                channels_3e0 = 1;
-                details_size_3e8 = 4;
-                details_ptr_3ec = details;
-                if (mixerGetControlDetailsA(hmixer_280, &details_cb_3d8, 0) == 0) {
+                details_3d8.cbStruct = sizeof(details_3d8);
+                details_3d8.dwControlID = ctrl_344.dwControlID;
+                details_3d8.cChannels = 1;
+                details_3d8.cbDetails = 4;
+                details_3d8.paDetails = details;
+                if (mixerGetControlDetailsA(hmixer_280, &details_3d8, 0) == 0) {
                     mixer_open_27c = 1;
                     return 1;
                 }

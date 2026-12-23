@@ -156,7 +156,7 @@ Add a small `Source/platform/` interface under the engine's platform classes. Un
 2. **Window and input:** SDL events become the messages the window procedure handled: mouse, keys, focus, and IME through `SDL_StartTextInput`.
 3. **Video:** the 8-bit buffer, palette and page flip (D5), with dirty rects kept as the engine uses them, plus text (D3).
 4. **Sound:** DirectSound buffers → `SDL_AudioStream`s mixed per voice, with volume and pan as the sound driver sets them.
-5. **Music:** the game's own xaudio MP3 decoder into an SDL audio stream. The CD-audio MCI path is stubbed.
+5. **Music:** the game's own xaudio MP3 decoder into an SDL audio stream. The CD-audio MCI path is stubbed. Until the decoder runs natively, `Source/platform/mp3.cpp` stands in for its entry points and refuses every MP3, so MP3 music and speech are silent.
 6. **Network:** a small DirectPlay 4 implementation on sockets behind the comms handler (D4). The DirectPlay lobby launch is stubbed.
 7. **Intro movies:** last (D6).
 
@@ -168,6 +168,7 @@ Add a small `Source/platform/` interface under the engine's platform classes. Un
 
 - `window.cpp`: the Win32 window, message, timer, mouse, keyboard and cursor calls the game makes. SDL events become messages for the game's own window procedure. Focus changes from SDL are posted, never sent, because they can arrive while a handler runs.
 - `video.cpp`: small DirectDraw objects behind the game's existing calls, with surfaces in memory and the 8-bit primary shown through its palette. **This departs from D2:** `TDrawSystem` stays as it is, since its original code works and only a few DirectDraw calls are under it. Surface `GetDC` fails for now, so there is no text (D3).
+- `net.cpp`: the network seam. The communications object, its command queue, speed control, sync checker and lobby handler are the matched code; the game reaches DirectPlay, COM and Winsock only through the functions in this file, which report "no service" for now. A DirectPlay over sockets returns objects with the interfaces of `game/dplay.hpp` from here.
 - `Scripts/platform_test.cpp` checks events, messages and blits on SDL's dummy display in every build. `AOE_SHOT=FILE.bmp` saves the frame once a second and `AOE_QUIT_AFTER=SECONDS` presses the close button. Screenshots hold game content: never commit them.
 - `Scripts/native_varargs.pl` corrects variadic calls made through fixed-argument casts, which arm64 passes differently.
 - A vtable slot whose function has no native body now reports itself as `stub: 0xADDR (through a table)`.

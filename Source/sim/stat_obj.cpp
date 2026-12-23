@@ -1591,6 +1591,11 @@ void RGE_Static_Object::DrawOutline_527AE0(PTRINT area, short x, short y)
 // 2026-12-23 wave 12 (9): 15000 bodies of the bar block (all arm orders, sx1/sy1/sy0 spellings, digit blocks): nothing below 9.
 // ralog reading: the original spills sx1 (hp ecx, max edi, `mov eax,[sx1]` in the full arm), so the full arm is probably
 // `sx2 = sx1`; in that form (21) hp takes eax and sx1 edi. Wanted: whatever keeps hp out of eax there.
+// 2026-12-23 wave 12, agent V (9): two decisions, from `sx2 = sx1;` in the full arm (21). (1) The temp that holds master_08 for
+// `max` must colour before hp: forcing its priority 16 -> 50 gives hp ecx, max edi (21 -> 9); the sx0 + 23 temp of this body
+// has the same effect. (2) Not forced, derived: sx1 has no register piece over the sy1 / sy0 statements, so sy1 takes eax and
+// `by` edx, giving `lea eax,[edx-1]; lea edx,[eax-1]`; the early `cmp` follows from that (dec writes flags). 4300 bodies
+// (arm order and spelling, corner locals, clamp, hp / max forms): the lea pair never appears.
 WIP_FUNC(0x527B60)
 void RGE_Static_Object::DrawSel_527B60(PTRINT area, short x, short y)
 {

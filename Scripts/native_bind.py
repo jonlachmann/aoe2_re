@@ -328,14 +328,16 @@ def main():
         """the address a name stands for; xtor: also for the constructor or destructor with a marked body"""
         qual, _, args = dem[s].partition("(")
         a = split_name(qual.rpartition("::")[2])[2]
-        if a or not targets:
+        if not targets or (a and not is_xtor(s)):
             return a
         cls, _, meth = qual.rpartition("::")
         if xtor and is_xtor(s):
-            return marked.get((cls, "1" if meth[0] == "~" else "0"))
+            return marked.get((cls, "1" if meth[0] == "~" else "0")) or a
         args = args.rpartition(")")[0]
         n = len(split_args(args)) if args != "void" else 0
-        return targets.get("%s/%d" % (qual, n)) or (not dem[s].startswith("operator") and "(" not in dem[s] and targets.get(s + "/c")) or None
+        # a constructor or destructor goes where the original's calls go; the address in its class's
+        # name is only one of the two
+        return targets.get("%s/%d" % (qual, n)) or a or (not dem[s].startswith("operator") and "(" not in dem[s] and targets.get(s + "/c")) or None
     for s, files in defined.items():
         a = method_addr(s, True)
         if a:

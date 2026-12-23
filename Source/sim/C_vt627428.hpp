@@ -159,13 +159,13 @@ public:
     void Resume_538200();
     void Attach_537510(class TRIBE_Building_Object* o);
     void Detach_537590(class TRIBE_Building_Object* o);
-    void SetHp_5339E0(int a1, char a2);
+    void SetHp_5339E0(float a1, char a2);
     void AddHp_533A00(float a1, char a2);
     void MulHp_533A30(float a1, char a2);
     int GroupId_536FF0(int a1);
     bool M_537790(unsigned char id, void* a2);
     void Order_537880(void* a1, float a2, float a3, float a4, int a5, int a6);
-    char HitTarget_534E10(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6);
+    char HitTarget_534E10(TRIBE_Building_Object* a1, int a2, float a3, float a4, float a5, float a6);
     float TravelFactor_534700(TRIBE_Building_Object* a1);
     void Attack_534FB0(short* a, short* b);
     void PierceArmor_535020(short* a, short* b);

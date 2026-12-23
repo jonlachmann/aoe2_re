@@ -17,6 +17,7 @@ struct R437490Row {
     int field_18;                 // +0x18
     int state_1c;                 // +0x1C state, -1 when pending
     char pad_20[4];               // +0x20..+0x24
+    R437490Row* Init_4373F0();    // 0x4373F0 ctor: an empty row
 };
 
 // was C_cluster_437740
@@ -25,12 +26,7 @@ public:
     int last_0;                  // +0x00
     unsigned last_index_4;             // +0x04 last record index
     unsigned count;               // +0x08 bound used by 0x437740
-    int f_c;  // +0xC
-    int f_10;  // +0x10
-    int f_14;  // +0x14
-    int f_18;  // +0x18
-    int f_1c;  // +0x1C
-    char pad_20[0xEC];
+    char pad_c[0x10c - 0xc];
     int seqTurn_10c;                // +0x10C
     unsigned char seq_110;      // +0x110
     char pad_111[0x114 - 0x111];
@@ -47,9 +43,10 @@ public:
     int maxTurn_988;                // +0x988
     int field_98c;                // +0x98C
 
-    void M_437410();              // 0x437410
+    int M_437410();               // 0x437410 M_437420(0, 0): every row
+    int M_437420(unsigned int a1, unsigned int a2); // 0x437420 mark the rows of turns a1..a2
     int Resize_437210(unsigned n);
-    int MarkRecord_437740(unsigned index);
+    void MarkRecord_437740(unsigned index);
     void FlushPlayer_437490(PTRINT key);
     int Add_437520(int a1, PTRINT a2, int a3, int a4, unsigned char a5, int a6, int a7); // 0x437520
     PTRINT NextPending_437760(int* a1);        // 0x437760
@@ -58,6 +55,5 @@ public:
     TCommandQueue* Init_437100(int a1);
     void Free_4371A0();           // 0x4371A0 delete[] records
     int Tally_4376D0(int row);    // 0x4376D0 quarter of a +0x8FC tally row
-    TCommandQueue* Init_4373F0();
     void GetHighest_437710(int* a, int* b, int* c);
 };

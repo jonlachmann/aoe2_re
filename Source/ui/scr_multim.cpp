@@ -18,7 +18,7 @@
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_4BDE90.hpp"
 #include <string.h>
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);        // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);        // sprintf
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...);       // _open
 extern "C" void __cdecl sub_619980(int a, int b);
 class B500940 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
@@ -380,7 +380,7 @@ TRIBE_Screen_Multimedia* TRIBE_Screen_Multimedia::D_501100(int flags)
 // C1 symbol-counter pad (docs/matching.md "0x556D50 and the C1 symbol
 // counter"): 26 enumerators (1-3, 11 and 22-30 match) keep the cd/name spill reloads after the CD strcpy swap.
 // Retune after a change to the shared game-object headers.
-enum SymPad_501120 { kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3, kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7, kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11, kSymPad501120_12, kSymPad501120_13, kSymPad501120_14, kSymPad501120_15, kSymPad501120_16, kSymPad501120_17, kSymPad501120_18, kSymPad501120_19, kSymPad501120_20, kSymPad501120_21, kSymPad501120_22, kSymPad501120_23, kSymPad501120_24, kSymPad501120_25 };
+enum SymPad_501120 { kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3, kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7, kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11 };
 MATCH_FUNC(0x501120)
 C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     : B500940("Custom Multimedia Screen")

@@ -236,7 +236,7 @@ class T546CC0Lists { public: char pad_00[0x78]; T546CC0Sites* sites_78; T546CC0S
 class T546CC0Garrison {
 public:
     virtual void s00();
-    virtual int Accept_04(RGE_Action_Object* o, void* master, RGE_Action_Object* t, float x, float y, int a6, int a7, int a8);
+    virtual int Accept_04(RGE_Action_Object* o, void* master, RGE_Action_Object* t, float x, float y, float a6, int a7, int a8);
 };
 #include "ui/C_vt620C7C.hpp"   // folded: T546CC0Master
 #include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
@@ -308,14 +308,14 @@ class T546FF0Type {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06();
-    virtual int Make_1C(T628B7CPlayer* owner, float x, float y, int z);   // +0x1C
+    virtual int Make_1C(T628B7CPlayer* owner, float x, float y, float z);   // +0x1C
 };
 class T546FF0Unit {
 public:
     char pad_00[PAD(0x0c, 24)];
     T628B7CPlayer* owner_0c;      // +0x0C
     char pad_10[PAD(0x40 - 0x10, 72)];
-    int z_40;                     // +0x40
+    float z_40;                   // +0x40
     char Spot_532030(T546FF0Type* t, float* x, float* y);
 };
 MATCH_FUNC(0x546FF0)

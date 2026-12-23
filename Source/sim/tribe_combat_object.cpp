@@ -208,7 +208,7 @@ extern double g_dbl_0_001_61deb0;  // 0.001
 extern float g_flt_0_99_627c00;   // 0.99f
 class T4354E0 {
 public:
-    char HitTarget_4354E0(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6);
+    char HitTarget_4354E0(TRIBE_Building_Object* a1, int a2, float a3, float a4, float a5, float a6);
 };
 // The int-typed +0x78 view gives the original's store-to-a6-home + push (a
 // float param stores straight into the arg slot). The parenthesised +0x10C
@@ -217,7 +217,11 @@ public:
 class V78I534E10 {
 public:
     VS10_627428(a) VS10_627428(b) VS10_627428(c)
-    virtual void V78(int a1, PTRINT a2, int a3, void* a4, int a5, int a6);  // +0x78
+#ifdef MATCHED_NATIVE
+    virtual void V78(int a1, PTRINT a2, float a3, void* a4, int a5, int a6);  // +0x78
+#else  // the float damage as its dword: a float argument moves the fmul (0x534E10)
+    virtual void V78(int a1, PTRINT a2, int a3, void* a4, int a5, int a6);
+#endif
 };
 
 // 0x534580 — change owner (TRIBE_Combat_Object slot +0x4C): recolour the attached
@@ -389,7 +393,7 @@ struct Master536730 {
 // (v, id) to 0x52A5A0 / 0x52A680 / 0x52A710.
 class T5339Call {
 public:
-    void SetHp_52A5A0(int a1, char a2);
+    void SetHp_52A5A0(float a1, char a2);
     void AddHp_52A680(float a1, char a2);
     void MulHp_52A710(float a1, char a2);
 };
@@ -1359,7 +1363,7 @@ unsigned char TRIBE_Combat_Object::Update_5336C0()
 // and pushes that edx, while the original loads inside the branch and
 // reloads arg1 into eax. Tried float/int arg, int/float bit forms.
 MATCH_FUNC(0x5339E0)
-void TRIBE_Building_Object::SetHp_5339E0(int a1, char a2)
+void TRIBE_Building_Object::SetHp_5339E0(float a1, char a2)
 {
     if (a2 == 0x66)
         *(int*)&total_projectiles_198 = *(volatile int*)&a1;
@@ -1844,7 +1848,7 @@ done:
 }
 
 MATCH_FUNC(0x534E10)
-char TRIBE_Building_Object::HitTarget_534E10(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6)
+char TRIBE_Building_Object::HitTarget_534E10(TRIBE_Building_Object* a1, int a2, float a3, float a4, float a5, float a6)
 {
     if (!a1)
         return false;
@@ -1867,7 +1871,11 @@ char TRIBE_Building_Object::HitTarget_534E10(TRIBE_Building_Object* a1, int a2, 
             void* own = owner_0C;
             TRIBE_Master_Building_Object* g = (TRIBE_Master_Building_Object*)master_08;
             float r = f * a6;
+#ifdef MATCHED_NATIVE
+            ((V78I534E10*)a1)->V78(g->attack_count_128, ((PTRINT)(TMasterAttack*)g->attacks_12c), r, own, a2, 1);
+#else
             ((V78I534E10*)a1)->V78(g->attack_count_128, ((PTRINT)(TMasterAttack*)g->attacks_12c), *(int*)&r, own, a2, 1);
+#endif
         }
         return true;
     }
@@ -2973,7 +2981,7 @@ void TRIBE_Building_Object::Order_537880(void* a1, float a2, float a3, float a4,
         }
         if (master_08->cls_16 == 0x33 && r != 0) {
             T54C060* p = new T54C060((PTRINT)this, (PTRINT)t,
-                *(int*)&world_x_38, *(int*)&world_y_3c, -1);
+                world_x_38, world_y_3c, -1);
             if (p)
                 this->SetAction_408850(p);
             return;
@@ -3277,7 +3285,7 @@ int TRIBE_Building_Object::UseUnit_5382B0(int id, int a2)
                     }
                 } else if (master_08->cls_16 == 0x33) {
                     T54C060* p = new T54C060((PTRINT)this, (PTRINT)t,
-                        *(int*)&world_x_38, *(int*)&world_y_3c, -1);
+                        world_x_38, world_y_3c, -1);
                     if (p)
                         this->SetAction_408850(p);
                     return 0;

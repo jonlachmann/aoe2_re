@@ -551,7 +551,7 @@ int C_vt61D384::Load_40C240(char* name, int w, int h, float dx, float dy, float 
             x += off_2fc;
             y += off_300;
             z += off_304;
-            if (Find_40C8E0(*(int*)&x, *(int*)&y) == 0) {
+            if (Find_40C8E0(x, y) == 0) {
                 C_vt61D380* p = (C_vt61D380*)new N40C240(x, y, z, a4, a5, a6, d, nm);
                 p->next_6c = &list_f4;
                 p->prev_70 = list_f4.prev_70;
@@ -664,7 +664,7 @@ int C_vt61D384::TakeAt_40C7F0(float x, float y, int flag)
 
 // 0x40C880 / 0x40C8B0 — slots: count the 0x40C8E0 node's +0x7C down / up n times.
 MATCH_FUNC(0x40C880)
-void C_vt61D384::Dec_40C880(int a1, int a2, int n)
+void C_vt61D384::Dec_40C880(float a1, float a2, int n)
 {
     C_vt61D380* p = Find_40C8E0(a1, a2);
     if (p)
@@ -673,7 +673,7 @@ void C_vt61D384::Dec_40C880(int a1, int a2, int n)
 }
 
 MATCH_FUNC(0x40C8B0)
-void C_vt61D384::Inc_40C8B0(int a1, int a2, int n)
+void C_vt61D384::Inc_40C8B0(float a1, float a2, int n)
 {
     C_vt61D380* p = Find_40C8E0(a1, a2);
     if (p)
@@ -684,7 +684,7 @@ void C_vt61D384::Inc_40C8B0(int a1, int a2, int n)
 // 0x40C8E0 — node at (x, y) (float bits passed as ints) in the first list,
 // else in the second; 0 when none.
 MATCH_FUNC(0x40C8E0)
-C_vt61D380* C_vt61D384::Find_40C8E0(int a1, int a2)
+C_vt61D380* C_vt61D384::Find_40C8E0(float a1, float a2)
 {
     C_vt61D380* n;
     for (n = list_f4.next_6c; n != &list_f4 && n; n = n->next_6c)

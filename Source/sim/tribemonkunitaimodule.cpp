@@ -51,7 +51,7 @@ public:
     virtual void u18c(); virtual void u190(); virtual void u194(); virtual void u198();
     virtual void u19c(); virtual void u1a0(); virtual void u1a4(); virtual void u1a8();
     virtual void u1ac(); virtual void u1b0(); virtual void u1b4(); virtual void u1b8();
-    virtual int CanReach_1bc(int id, int a, int b, int c, int d, int e);   // +0x1BC
+    virtual int CanReach_1bc(int id, float a, int b, int c, int d, int e);   // +0x1BC
     char pad_04[0x8 - 4];
     class RGE_Master_Static_Object* type_8;    // +0x08
     RGE_Player* info_c;           // +0x0C

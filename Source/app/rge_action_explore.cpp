@@ -122,9 +122,9 @@ char RGE_Action_Explore::Update_403BD0()
 }
 
 MATCH_FUNC(0x403C90)
-int RGE_Action_Explore::M_403C90(float unused, float a1, float a2, float a3)
+int RGE_Action_Explore::M_403C90(void* target, float a1, float a2, float a3)
 {
-    (void)unused;
+    (void)target;
     if (a1 >= g_flt_0_61c584 && a2 >= g_flt_0_61c584)
     {
         this->targetX_20 = a1;

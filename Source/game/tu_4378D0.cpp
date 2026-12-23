@@ -7,6 +7,7 @@
 // TSessionList — DirectPlay session list (see header).
 #include "ptrint.h"
 #include "C_cluster_437B50.hpp"
+#include "game/dplay.hpp"
 #include "crt/win32_imports.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
@@ -15,66 +16,19 @@ extern void __cdecl sub_4378C0_2(PTRINT, char*);
 extern void __cdecl sub_4378C0_3(PTRINT, char*, PTRINT);
 extern void __cdecl sub_4378C0_4(PTRINT, char*, int, PTRINT);
 extern void __cdecl sub_4378C0_G(PTRINT, char*, G437B50);
-extern PTRINT Get_42F0A0();
-// 0x42F0A0 is called with ecx = comm (thiscall view; the shared definition is
-// a free function, so the native build forwards to it).
-#include "types/game/V437B50Comm.h"
-#ifdef MATCHED_NATIVE
-PTRINT V437B50Comm::Get_42F0A0() { return ::Get_42F0A0(); }
-#endif
 
-struct DPSESSIONDESC2_437B50 {
-    unsigned long dwSize;         // +0x00
-    unsigned long dwFlags;        // +0x04
-    G437B50 guidInstance;         // +0x08
-    G437B50 guidApplication;      // +0x18
-    unsigned long dwMaxPlayers;   // +0x28
-    unsigned long dwCurrentPlayers; // +0x2C
-    char* lpszSessionName;        // +0x30
-    char* lpszPassword;           // +0x34
-    unsigned long dwReserved1;    // +0x38
-    unsigned long dwReserved2;    // +0x3C
-    unsigned long dwUser1;        // +0x40
-    unsigned long dwUser2;        // +0x44
-    unsigned long dwUser3;        // +0x48
-    unsigned long dwUser4;        // +0x4C
-};
-
-class IDirectPlay4_437B50 {
-public:
-    virtual long __stdcall QueryInterface(void*, void**);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-    virtual long __stdcall AddPlayerToGroup(int, int);
-    virtual long __stdcall Close();
-    virtual long __stdcall CreateGroup(int, int, int, int, int);
-    virtual long __stdcall CreatePlayer(int, int, int, int, int, int);
-    virtual long __stdcall DeletePlayerFromGroup(int, int);
-    virtual long __stdcall DestroyGroup(int);
-    virtual long __stdcall DestroyPlayer(int);
-    virtual long __stdcall EnumGroupPlayers(int, int, int, int, int);
-    virtual long __stdcall EnumGroups(int, int, int, int);
-    virtual long __stdcall EnumPlayers(int, int, int, int);
-    virtual long __stdcall EnumSessions(DPSESSIONDESC2_437B50* sd, unsigned long timeout,
-                                        void* cb, void* ctx, unsigned long flags);
-};
 
 // Comm-object call used to decode a lobby-encoded session name.
 #include "game/C_global_66451C.hpp"
 
-struct S437B50Comm {
-    char pad_00[PAD(0x12dc, 4868)];
-    G437B50 guid_12dc;            // +0x12DC
-    G437B50 guid_12ec;            // +0x12EC
-};
 
 extern TCommunications_Handler* g_comm_handler_665378;
-extern IDirectPlay4_437B50* g_session_dp_66537c;
+extern IDirectPlay4A* g_session_dp_66537c;
 extern G437B50 g_session_app_guid_665380;
 extern G437B50 g_session_guid_665390;
 
-extern int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout,
-                               unsigned long flags, void* ctx);
+extern int __stdcall Cb_438080(DPSESSIONDESC2* sd, unsigned int* timeout,
+                               unsigned int flags, void* ctx);
 
 // ---- from Source/ui/C_vt6251E4.cpp
 #include "ui/C_vt6251E4.hpp"
@@ -218,19 +172,6 @@ typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
 extern T6251Guid g_DPSPGUID_TCPIP_62e3b8;
 extern T6251Guid g_DPSPGUID_MODEM_62e3d8;
 
-class T4F0480Net {
-public:
-    void UnlinkToLevel_42D020(int a1);
-    void SetSessionName_42E1E0(char* text, PTRINT a2);
-    void SetMyName_42E2F0(char* name);
-    int HostSession_42E730(T6251Guid* guid, int a2, int a3);
-    void SetGuid_42F0B0(T6251Guid g);
-    void M_4320E0(unsigned char v);
-    char pad_00[0x12dc];
-    T6251Guid field_12dc;         // +0x12DC
-};
-#define NET480 ((T4F0480Net*)g_comm_handler_664520)
-
 
 #include "game/tu_4378D0_shared2.hpp"   // G4F0D70
 #include <string.h>
@@ -303,13 +244,12 @@ struct Alias_4F1F50
 #undef REG6251
 #undef CTL340
 #undef REG340
-#undef NET480
 #undef AL4F1F50
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
 // ---- functions defined below that earlier ones call
-int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout, unsigned long flags, void* ctx);
+int __stdcall Cb_438080(DPSESSIONDESC2* sd, unsigned int* timeout, unsigned int flags, void* ctx);
 
 // 0x437B50 — constructor: log, cache the comm object, its IDirectPlay4 and
 // its two GUIDs, then clear the list.
@@ -320,9 +260,9 @@ TSessionList* TSessionList::Init_437B50(TCommunications_Handler* comm)
 {
     sub_4378C0_2(g_debug_log_669558, g_str_sessions_created_650ECC);
     g_comm_handler_665378 = comm;
-    g_session_dp_66537c = (IDirectPlay4_437B50*)((V437B50Comm*)comm)->Get_42F0A0();
-    g_session_guid_665390 = ((S437B50Comm*)g_comm_handler_665378)->guid_12dc;
-    g_session_app_guid_665380 = ((S437B50Comm*)g_comm_handler_665378)->guid_12ec;
+    g_session_dp_66537c = (IDirectPlay4A*)comm->GetDirectPlay_42F0A0();
+    g_session_guid_665390 = *(G437B50*)&g_comm_handler_665378->guid_12dc;
+    g_session_app_guid_665380 = *(G437B50*)&g_comm_handler_665378->appGuid_12ec;
     count_0 = 0;
     Clear_437C10();
     return this;
@@ -435,14 +375,14 @@ int TSessionList::Add_437D90(G437B50 inst, G437B50 app, int max, PTRINT cur,
 MATCH_FUNC(0x437FD0)
 int TSessionList::Enum_437FD0(int all, int fast)
 {
-    DPSESSIONDESC2_437B50 sd;
+    DPSESSIONDESC2 sd;
     Clear_437C10();
     memset(&sd, 0, sizeof(sd));
-    sd.dwSize = 0x50;
-    sd.guidApplication = g_session_app_guid_665380;
-    unsigned long timeout = fast ? 500 : 4000;
+    sd.size = 0x50;
+    sd.app = *(DPGuid*)&g_session_app_guid_665380;
+    unsigned int timeout = fast ? 500 : 4000;
     sub_4378C0_2(g_debug_log_669558, g_str_sessions_enumerate_available_650FA8);
-    unsigned long fl = 1;
+    unsigned int fl = 1;
     if (!all)
         fl = 0x11;
     return g_session_dp_66537c->EnumSessions(&sd, timeout, (void*)Cb_438080, this, fl);
@@ -450,14 +390,14 @@ int TSessionList::Enum_437FD0(int all, int fast)
 
 #pragma function(memset)
 MATCH_FUNC(0x438080)
-int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout,
-                        unsigned long flags, void* ctx)
+int __stdcall Cb_438080(DPSESSIONDESC2* sd, unsigned int* timeout,
+                        unsigned int flags, void* ctx)
 {
     if (flags & 1)
         return 0;
-    sub_4378C0_3(g_debug_log_669558, g_str_session_s_650FD0, (PTRINT)sd->lpszSessionName);
-    ((TSessionList*)ctx)->Add_437D90(sd->guidInstance, sd->guidApplication,
-        sd->dwMaxPlayers, sd->dwCurrentPlayers, sd->lpszSessionName,
-        sd->lpszPassword, sd->dwUser1, sd->dwUser2, sd->dwUser3, sd->dwUser4);
+    sub_4378C0_3(g_debug_log_669558, g_str_session_s_650FD0, (PTRINT)sd->name);
+    ((TSessionList*)ctx)->Add_437D90(*(G437B50*)&sd->inst, *(G437B50*)&sd->app,
+        sd->maxPlayers, sd->curPlayers, sd->name,
+        sd->password, sd->user1, sd->user2, sd->user3, sd->user4);
     return 1;
 }

@@ -131,7 +131,7 @@ struct S59A0PlayerVT {
     S59AVT4(20) S59AVT4(24) S59AVT4(28) S59AVT4(32) S59AVT4(36)
 #undef S59AVT4
     virtual void p400();
-    virtual int V41(int id, float a, float b, int c, int d);  // +0xA4
+    virtual int V41(int id, float a, float b, float c, int d);  // +0xA4
 };
 
 // 0x59A9B0 — re-seat the tile pair when it changed; validates the +8/+0xC

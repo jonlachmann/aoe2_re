@@ -198,7 +198,7 @@ public:
     V4E(0) V4E(1) V4E(2) V4E(3) V4E(4) V4E(5) V4E(6)
 #undef V4E
     virtual void v28(); virtual void v29();
-    virtual void V_78(int a1, PTRINT a2, int a3, void* a4, int a5, int a6); // +0x78
+    virtual void V_78(int a1, PTRINT a2, float a3, void* a4, int a5, int a6); // +0x78
 };
 
 // 0x435170 — vtable +0x334: fire the type's projectile (+0x144 index into the
@@ -235,7 +235,7 @@ public:
     V4E(0) V4E(1) V4E(2) V4E(3) V4E(4) V4E(5) V4E(6)
 #undef V4E
     virtual void v28(); virtual void v29();
-    virtual void V_78(int a1, PTRINT a2, int a3, void* a4, int a5, int a6); // +0x78
+    virtual void V_78(int a1, PTRINT a2, float a3, void* a4, int a5, int a6); // +0x78
 };
 
 // 0x4355E0 — vtable +0x78: take damage. Hit points drop by the slot +0x7C
@@ -295,7 +295,7 @@ public:
 // already the current kind-1 task (a3 = 0 only); 1 when queued.
 class T407460Task {
 public:
-    T407460Task(RGE_Combat_Object* o, RGE_Combat_Object* target, int a, PTRINT t);
+    T407460Task(RGE_Combat_Object* o, RGE_Combat_Object* target, float range, PTRINT t);
     ~T407460Task();
     char body[0x44];
 };
@@ -741,7 +741,6 @@ extern unsigned char g_64d4ac;
 #include "types/game/C_cluster_421880.h"
 
 #include "ui/C_cluster_49F630.hpp"
-#include "ui/C_cluster_498F00.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
@@ -904,7 +903,7 @@ C_vt61E328_434860::~C_vt61E328_434860()
 // 0x434900 — init variant (base 0x407E50): clear the sprite slots and the
 // visibility state.
 MATCH_FUNC(0x434900)
-void RGE_Combat_Object::Init_434900(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
+void RGE_Combat_Object::Init_434900(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
 {
     for (int i = 0; i < 9; i++)
         sprites_138[i] = 0;
@@ -1075,7 +1074,7 @@ bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, int a4, RGE_Comba
                     if (s > half)
                         f = (half - (s - half)) / half * f;
                     T435AD0Type* g = master_08;
-                    ((T434CB0Tgt*)o)->V_78(g->count_128, (PTRINT)g->ents_12c, *(int*)&f, owner_0c, a4, 1);
+                    ((T434CB0Tgt*)o)->V_78(g->count_128, (PTRINT)g->ents_12c, f, owner_0c, a4, 1);
                 }
             }
         }
@@ -1197,7 +1196,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, PTRINT a4)
 }
 
 MATCH_FUNC(0x4354E0)
-bool RGE_Combat_Object::HitTarget_4354E0(RGE_Combat_Object* target, int a2, int a3, int a4, int a5, float a6)
+bool RGE_Combat_Object::HitTarget_4354E0(RGE_Combat_Object* target, int a2, float a3, float a4, float a5, float a6)
 {
     if (!target)
         return false;
@@ -1216,7 +1215,7 @@ bool RGE_Combat_Object::HitTarget_4354E0(RGE_Combat_Object* target, int a2, int 
     float f = TravelFactor_10C(target);
     f *= a6;
     T435AD0Type* g = master_08;
-    ((T4354E0Tgt*)target)->V_78(g->count_128, (PTRINT)g->ents_12c, *(int*)&f, owner_0c, a2, 1);
+    ((T4354E0Tgt*)target)->V_78(g->count_128, (PTRINT)g->ents_12c, f, owner_0c, a2, 1);
     return true;
 }
 
@@ -1555,7 +1554,7 @@ void RGE_Combat_Object::OrderAttack_436220(int a, int b)
 }
 
 MATCH_FUNC(0x436240)
-int RGE_Combat_Object::Attack_436240(PTRINT id, int a2, int a3)
+int RGE_Combat_Object::Attack_436240(PTRINT id, float a2, int a3)
 {
     RGE_Combat_Object* target = ((RGE_Combat_Object*)owner_0c->world_8c->GetObject_5EA420(id));
     if (!target)

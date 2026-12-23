@@ -29,20 +29,10 @@
 // CD tracks [a1, a2] (1: seek to a5, MCI_PLAY from/to as TMSF), open and play
 // a MIDI file named `name` or music<a1>.mid (2), or stream music<N>.wav/.mp3
 // through the +0x90 sound object (3/4). a4 overrides the current track.
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern int __cdecl sub_5FDCD4(char* path, int flags);                 // _open
 struct MciSeek_4990E0 { int callback; unsigned int to; };
 struct MciOpen_4990E0 { int callback; int device; int type; char* element; char* alias; };
-
-// ---- from Source/ui/C_cluster_498F00.cpp
-// C_cluster_498F00 — the 0x498F00 UI cluster. The 0x4998B0 entry dispatches on
-// its first argument (0x1C, 0x113, 0x3B9) and drives the +0x240/+0x24C/
-// +0x260/+0x264/+0x270 state block.
-#include "Function.hpp"
-#include "ui/S498DC0.hpp"
-#include <string.h>
-
-#include "ui/C_cluster_498F00.hpp"
 
 // 0x499A60 — report the player state: mode byte, then (when a track is
 // set up) its range fields, name, and the MCI_STATUS position.
@@ -72,10 +62,10 @@ void TMusic_System::SetVolume_498E00(int a1, int a2)
     {
         if (mixer_open_27c == 0)
             return;
-        unsigned int scaled = (unsigned int)(vol_max_3ac - vol_min_3a8) *
+        unsigned int scaled = (unsigned int)(ctrl_344.lMaximum - ctrl_344.lMinimum) *
                               (unsigned int)(a1 + 0x2710) / 0x2710u;
         level_3f0 = scaled;
-        g_iat_mixerSetControlDetails_61C3D4(hmixer_280, (&this->details_cb_3d8), 0);
+        g_iat_mixerSetControlDetails_61C3D4(hmixer_280, (int*)&details_3d8, 0);
         return;
     }
     case 3:
@@ -436,7 +426,7 @@ void TMusic_System::EndFade_499850()
 // the +0x24C counter, and when it reaches 0 with +0x25C clear, clear +0x128 for
 // state 1 and run 0x4999B0. Everything else returns 0.
 MATCH_FUNC(0x4998B0)
-int C_cluster_498F00::HandleMessage_4998B0(PTRINT a1, int a2, int a3, PTRINT a4)
+int TMusic_System::HandleMessage_4998B0(PTRINT a1, int a2, int a3, PTRINT a4)
 {
     switch (a2)
     {
@@ -444,42 +434,42 @@ int C_cluster_498F00::HandleMessage_4998B0(PTRINT a1, int a2, int a3, PTRINT a4)
     {
         if (a3 != 0)
         {
-            if (field_264 == 0)
+            if (deactivated_264 == 0)
                 break;
-            if (field_260 == 0)
+            if (paused_260 == 0)
                 break;
             Resume_4995B0();
-            field_260 = 0;
-            field_264 = 0;
+            paused_260 = 0;
+            deactivated_264 = 0;
             return 0;
         }
-        if (field_264 != 0)
+        if (deactivated_264 != 0)
             break;
         Pause_499510();
-        field_260 = 1;
-        field_264 = 1;
+        paused_260 = 1;
+        deactivated_264 = 1;
         break;
     }
     case 0x113:
     {
-        if (field_270 == 0)
+        if (fading_270 == 0)
             break;
         FadeTick_499760();
         return 0;
     }
     case 0x3b9:
     {
-        unsigned char state = field_104;
+        unsigned char state = (unsigned char)mode_104;
         if (state != 1 && state != 2)
             break;
-        if (playCount_24c > 0)
-            playCount_24c--;
-        if (playCount_24c != 0)
+        if (play_count_24c > 0)
+            play_count_24c--;
+        if (play_count_24c != 0)
             break;
         if (field_25c != 0)
             break;
         if (state == 1)
-            field_128 = 0;
+            playing_128 = 0;
         TrackDone_4999B0();
         return 0;
     }

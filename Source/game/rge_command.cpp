@@ -33,14 +33,8 @@ struct T43A420Tail {
 // suppresses repeats within 500 ms and batches identical unit orders.
 extern int g_cmd_flush_busy_665638;              // batch flush in progress
 
-class TCmdComm {                  // the comm object at +0x25C0
-public:
-    void Send_426600(unsigned char* cmd, int size, int flag);
-    PTRINT CheckSettings_426420();               // next received command (0 = none)
-    int GetMe_42D470();             // own player id
-    char pad_00[PAD(0x1610, 5936)];
-    TCommandLog* cmdLog_1610; // +0x1610 command log recorder
-};
+#include "game/C_global_66451C.hpp"
+class TCmdComm : public TCommunications_Handler { };   // the comm object at +0x25C0
 
 class TCmdPlayer;
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
@@ -89,8 +83,8 @@ struct TCmdObj {
     virtual void V_09C();
     virtual void Order_0A0(void* target, float x, float y, float a4);  // +0xA0
     virtual void V_0A4();
-    virtual char Move_0A8(void* target, float x, float y, int a4);
-    virtual void Move_0AC(void* target, int a2, int a3, int a4);
+    virtual char Move_0A8(void* target, float x, float y, float a4);
+    virtual void Move_0AC(void* target, float a2, float a3, float a4);
     virtual void V_0B0();
     virtual void V_0B4();
     virtual void V_0B8();
@@ -128,7 +122,7 @@ struct TCmdObj {
     virtual void V_14C(); virtual void V_150(); virtual void V_154(); virtual void V_158();
     virtual void V_15C(); virtual void V_160(); virtual void V_164(); virtual void V_168();
     virtual void V_16C(); virtual void V_170(); virtual void V_174(); virtual void V_178();
-    virtual void MoveTo_17C(float x, float y, float z, int a4, int a5, int a6);
+    virtual void MoveTo_17C(float x, float y, float z, float a4, int a5, int a6);
     virtual void V_180(); virtual void V_184(); virtual void V_188();
     virtual void V_18C(); virtual void V_190(); virtual void V_194(); virtual void V_198();
     virtual void V_19C(); virtual void V_1A0(); virtual void V_1A4(); virtual void V_1A8();
@@ -176,7 +170,7 @@ public:
     void Add_46BCE0(int id, PTRINT a2);
     void Refresh_46CE10(int a);
     void GoNearest_46D390();
-    void Order_46DCE0(void* target, int a2, int a3);
+    void Order_46DCE0(void* target, float a2, float a3);
     void Order_46DEF0(void* target, float x, float y, int a4, int a5);
     void Link_46B1B0(int* ids, int n);
     void Remove_46BE70(int id);
@@ -222,7 +216,7 @@ public:
     virtual void V_048(); virtual void V_04C(); virtual void V_050(); virtual void V_054();
     virtual void V_058(); virtual void V_05C(); virtual void V_060(); virtual void V_064();
     virtual void V_068(); virtual void V_06C(); virtual void V_070(); virtual void V_074();
-    virtual void Slot_078(short a1, int a2, int a3);  // +0x78
+    virtual void Slot_078(short a1, float a2, int a3);  // +0x78
     char pad_04[0x24 - 0x4];
     int f24;                      // +0x24
     int f28;                      // +0x28
@@ -258,8 +252,8 @@ struct TCmd02 {                   // kind 2 command: header + unit ids
     int a_04;                     // +0x04
     unsigned char count_08;       // +0x08
     char pad_09[3];
-    int a_0c;                     // +0x0C
-    int a_10;                     // +0x10
+    float a_0c;                   // +0x0C
+    float a_10;                   // +0x10
     int ids_14[1];                // +0x14
 };
 
@@ -354,7 +348,7 @@ public:
     V4_43BC60(0) V4_43BC60(1) V4_43BC60(2) V4_43BC60(3) V4_43BC60(4) V4_43BC60(5) V4_43BC60(6)
     V4_43BC60(7) V4_43BC60(8) V4_43BC60(9)
     virtual void V_A0();
-    virtual void Slot_A4(int a1, int a2, int a3, int a4, int a5);  // +0xA4
+    virtual void Slot_A4(int a1, float a2, float a3, float a4, int a5);  // +0xA4
 };
 struct TCmd43BC60 {
     unsigned char kind_00;
@@ -362,9 +356,9 @@ struct TCmd43BC60 {
     short w_02;
     unsigned char player_04;
     char pad_05[3];
-    int a_08;
-    int a_0c;
-    int a_10;
+    float a_08;
+    float a_0c;
+    float a_10;
 };
 
 // 0x43BD10 — tribute: when player cmd[1] has amount *(cmd+4) of resource
@@ -816,7 +810,7 @@ void RGE_Command::DoOrder_43AB50(unsigned char* p)
             g_order_group_ids_6670ac.count++;
         }
         g->stamp_e0 = g_group_order_stamp_669554;
-        g->Order_46DCE0(target, *(int*)&cmd->x_0c, *(int*)&cmd->y_10);
+        g->Order_46DCE0(target, cmd->x_0c, cmd->y_10);
     }
     for (i = 0; i < g_order_group_ids_6670ac.count; i++)
     {
@@ -1242,7 +1236,7 @@ void RGE_Command::DoAddAttribute_43BCA0(unsigned char* cmd)
 {
     if (((S48F970Get*)((TCmdPlayer**)world_04->players_4c)[cmd[1]])->Get_48F970()
         || g_game_6645c4->Get9AE_421800() || g_game_6645c4->Get9B4_421850())
-        ((TCmdPlayer**)world_04->players_4c)[cmd[1]]->Slot_078(cmd[2], *(int*)(cmd + 4), 0);
+        ((TCmdPlayer**)world_04->players_4c)[cmd[1]]->Slot_078(cmd[2], *(float*)(cmd + 4), 0);
 }
 
 MATCH_FUNC(0x43BD10)
@@ -1979,7 +1973,7 @@ int RGE_Command::Submit_43D4A0(unsigned char* cmd, int size, int flag)
     Flush_43DAD0();
     int sent = !IsRepeat_43D450(cmd, size);
     if (sent)
-        comm_25c0->Send_426600(cmd, size, flag);
+        comm_25c0->NewCommand_426600((PTRINT)cmd, size, flag);
     if (last_08)
         free_5F90B0(last_08);
     last_08 = cmd;
@@ -2047,7 +2041,7 @@ void RGE_Command::SendStop_43D620(TCmdObj** units, short n)
 
 // 0x43D6D0 — send a kind-2 command for the n units on target.
 MATCH_FUNC(0x43D6D0)
-void RGE_Command::Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
+void RGE_Command::Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, float a4, float a5)
 {
     int size = n * 4 + 0x14;
     if (units == 0 || n < 1)
@@ -2075,7 +2069,7 @@ void RGE_Command::Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a
 
 // 0x43D7B0 — kind 2 command over a list of unit ids.
 MATCH_FUNC(0x43D7B0)
-void RGE_Command::Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, int a6, int a7)
+void RGE_Command::Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, float a6, float a7)
 {
     if (ids == 0 || count < 1)
         return;
@@ -2158,14 +2152,14 @@ void RGE_Command::SendAddAttribute_43D9A0(int a1, unsigned char a2, int a3)
 
 // 0x43D9E0 — send a kind-7 command.
 MATCH_FUNC(0x43D9E0)
-void RGE_Command::Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int a4)
+void RGE_Command::Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, float a4)
 {
     unsigned char* c = (unsigned char*)calloc_5F8FF0(1, 8);
     c[0] = 7;
     c[1] = (unsigned char)a1;
     c[2] = a2;
     c[3] = a3;
-    *(int*)(c + 4) = a4;
+    *(float*)(c + 4) = a4;
     Submit_43D4A0(c, 8, a1);
 }
 

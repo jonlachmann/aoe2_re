@@ -1,4 +1,3 @@
-#include "matched_mem.h"
 #include "ptrint.h"
 #include "C_cluster_51FB60.hpp"
 #include "crt/crt_callees.hpp"
@@ -10,7 +9,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
 // new(0x20) wave object; its constructor is 0x520720 (C_cluster_520720::M_520720).
 class TWave51F {
 public:
-    char pad_00[0x20];
+    char pad_00[sizeof(C_cluster_520720)];
     TWave51F(PTRINT a1, PTRINT a2, int a3);
 };
 TWave51F::TWave51F(PTRINT a1, PTRINT a2, int a3)
@@ -29,13 +28,13 @@ RGE_Sound* RGE_Sound::InitText_51FA70(void* f, short id)
 {
     id_0c = id;
     playDelay_00 = 0;
-    ((TScan1_51FA70)sub_5FE1FC)(f, (char*)ADDR(0x652e58), &count_02);
+    ((TScan1_51FA70)sub_5FE1FC)(f, "%hd", &count_02);
     if (count_02 > 0) {
         items_04 = (TSoundItem51F*)calloc_5F8FF0(count_02, sizeof(TSoundItem51F));
         for (int i = 0; i < count_02; i++) {
-            ((TScan5_51FA70)sub_5FE1FC)(f, (char*)ADDR(0x655af4), &items_04[i].resource_10, items_04[i].name_00,
+            ((TScan5_51FA70)sub_5FE1FC)(f, "%d %s %hd %hd %hd", &items_04[i].resource_10, items_04[i].name_00,
                                          &items_04[i].prob_14, &items_04[i].civ_16, &items_04[i].player_18);
-            strcat(items_04[i].name_00, (char*)ADDR(0x655478));
+            strcat(items_04[i].name_00, ".wav");
             items_04[i].wave_1c = 0;
         }
     } else {
@@ -133,7 +132,7 @@ void RGE_Sound::Reload_51FDD0(PTRINT a2)
 }
 
 MATCH_FUNC(0x51FEB0)
-void RGE_Sound::Release_51FEB0(unsigned long now)
+void RGE_Sound::Release_51FEB0(unsigned int now)
 {
     if (count_02 > 0 && cache_08 > 0) {
         for (int i = 0; i < count_02; i++) {

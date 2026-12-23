@@ -70,7 +70,7 @@ extern T5B2D00Panel* g_inventory_panel_75fc5c;
 // 0x5B2F20 — slot +0x28 override: text for (kind, id) into buf. Kinds 1 and
 // 0x64..0x69 are the game's own string tables (kind 0x66 id 0x7F..0x86 format
 // a3 into a string); anything else goes to the basegame 0x41C970.
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 
 // 0x62C1E0 accessors (the TRIBE game object).
 #include "sim/C_vt62C1E0.hpp"
@@ -85,7 +85,7 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // spri
 // last one (profile 0x464D90/0x464DB0/0x464F00). Then end the world
 // (+0xCC) and show the follow-up screen (0x5B50D0 id 1..4), or chain into
 // the +0x1254 next scenario ("%s.scn" through 0x5BA080).
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 
 // 0x5B55A0 — restart: back to "Blank Screen", drop the game/status/combat
@@ -112,7 +112,7 @@ extern int g_io_check_off_6539ac;
 
 // 0x5B5AB0 — format the frame-timing stats: +0x19B8 gets the avg (0x75FF48 == 0,
 // sums / +0x534 count) or max line, +0x430 the avg view time (+0x618 / +0x538).
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 #define U_5B5AB0(o) (*(unsigned long*)((char*)this + (o)))
 #undef U_5B5AB0
 
@@ -139,19 +139,15 @@ class T5B5D00Player;
 #include "app/T5B5D00Player.hpp"   // T5B5D00Player
 #undef V4_5B5D00
 #include "app/T5B5D00Scr.hpp"   // T5B5D00Scr
-#include "app/T5B5D00Set.hpp"   // T5B5D00Set
-#include "app/T5B5D00Comm.hpp"   // T5B5D00Comm
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 extern int g_notified_d_75fe04[9];
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
 extern unsigned char g_status_color_772224;
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
-#define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
 #define LOG_5B5D00 g_chat_log_664524
 #undef PL_5B5D00
 #undef SCR_5B5D00
-#undef COMM_5B5D00
 #undef LOG_5B5D00
 
 // Per-player accessors on the game object (callers pass ecx = g_game_6645c4).
@@ -365,7 +361,7 @@ void __cdecl sub_4BE300(char* name);
 // 0x5BB200, then runs the base parser.
 extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // fopen
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 
 // 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
 // (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
@@ -393,7 +389,6 @@ TRIBE_Game* TRIBE_Game::NewApp(void* parent, int flag)
 // unreachable: slot 42 of the host vtable replica (s_vt62 above) stays
 // vt62_trap, and the 32-bit +0x8C table would truncate host pointers.
 #include "sim/C_cluster_520720.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 #include "app/T5B1EB0Sound.hpp"   // T5B1EB0Sound
 T5B1EB0Sound::T5B1EB0Sound(PTRINT a1, const char* a2, int a3)
 {
@@ -422,7 +417,7 @@ extern int __cdecl sub_41DA70();
 // 0x5B4B10(1) and returns 0.
 // Guest-only (Win32 IAT, guest globals/screens).
 extern "C" void* __cdecl MCIWndCreate_5ECE3E(void* parent, int inst, int style, char* file); // MSVFW32 thunk
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, int mode);  // _open
 extern "C" long __stdcall WndProc_5B4AE0(void* hwnd, unsigned msg, unsigned wp, long lp);
 class T5B4B10Obj;
@@ -612,9 +607,6 @@ struct T5BA220Pack;
 // object from it (log on failure), then rebuilds the "MP Setup Screen"
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
 #include "game/C_cluster_438F10.hpp"
-#include "app/T5BB930Lobby.hpp"   // T5BB930Lobby
-#include "app/T5BB930Comm.hpp"   // T5BB930Comm
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
 typedef void (__cdecl *Log5BB930a)(int h, int lvl, char* fmt);
 typedef void (__cdecl *Log5BB930b)(int h, int lvl, char* fmt, char* a);
 typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int c);

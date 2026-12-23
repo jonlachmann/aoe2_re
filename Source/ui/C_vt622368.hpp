@@ -37,9 +37,9 @@ struct S622368Ent {
 };
 class S622368ObjVT {
 public:
-    virtual void V00(); virtual void V04(void* p); virtual void V08(int a, short b);
-    virtual void V0C(int a, short b);
-    virtual void V10(int a, short b);
+    virtual void V00(); virtual void V04(void* p); virtual void V08(float a, short b);
+    virtual void V0C(float a, short b);
+    virtual void V10(float a, short b);
     virtual void V14(int stream);
     virtual void V18();
     virtual RGE_Static_Object* V1C(void* owner, float x, float y, float z);   // master +0x1C: make a unit (0x479210)
@@ -55,7 +55,7 @@ public:
     V4O2(30) V4O2(34) V4O2(38) V4O2(42)
 #undef V4O2
     virtual void s460(); virtual void s470();
-    virtual void VC0(int a6);      // +0xC0
+    virtual void VC0(float a6);      // +0xC0
 };
 class S622368Item {
 public:
@@ -66,9 +66,9 @@ public:
     virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
     virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
     virtual void V40(); virtual void V44(); virtual void V48(); virtual void V4C();
-    virtual void V50(int a, short b);
-    virtual void V54(int a, short b);
-    virtual void V58(int a, short b);
+    virtual void V50(float a, short b);
+    virtual void V54(float a, short b);
+    virtual void V58(float a, short b);
     virtual void V5C(); virtual void V60(void* p); virtual void V64(); virtual void V68();
     virtual void V6C(); virtual void V70(); virtual void V74(); virtual void V78();
     virtual void V7C(); virtual void V80(); virtual void V84(); virtual void V88();
@@ -114,28 +114,28 @@ struct S622368Slot {
 // The +0x8C world.
 class S622368WorldSub {
 public:
-    int Queue_43DA20(int, int, int, int, int, int, int, int, int, int, int, int, int);
-    void SendOrder_43D500(int* a0, int a1, PTRINT a2, int a3, int a4);
+    int Queue_43DA20(int, int, int, int, int, int, float, float, float, float, int, int, int);
+    void SendOrder_43D500(int* a0, int a1, PTRINT a2, float a3, float a4);
     void SendAddAttribute_43D9A0(int p, int id, float v);
     void SendResign_43DC40(int p, int a, int b);
     void Send0C_43DC80(int p, int a1, PTRINT a2, int a3);
-    void Send04_43D950(int a0, short a1, int a2, int a3, int a4);
+    void Send04_43D950(int a0, short a1, float a2, float a3, float a4);
     void Send19_43E320(char p, int a, int b);
     void Send1A_43E360(char p, int a);
     void Send1D_43E400(char p, int a);
     void Send1E_43E440(char p, int a, int b);
     void Send18_43E2E0(char p, int a);
     void SendStance_43DEC0(void* a0, int a1, int a2);
-    void SendMove_43D830(void* a0, int a1, PTRINT a2, int a3, int a4);
+    void SendMove_43D830(void* a0, int a1, PTRINT a2, float a3, float a4);
     void SendPatrol_43E0C0(void* a0, int a1, int a2, PTRINT a3, PTRINT a4);
-    void Send16_43E1A0(void* a0, int a1, int a2, int a3);
+    void Send16_43E1A0(void* a0, int a1, float a2, float a3);
     void SendFormation_43E240(void* a0, int a1, char a2, int a3);
     void Send1C_43E3A0(char p, int a1, int a2, int a3, int a4, int a5, int a6);
     void SendGuard_43DF60(void* a0, int a1, PTRINT a2);
     void SendFollow_43E010(void* a0, int a1, PTRINT a2);
     void SendWaypoint_43DCF0(void* a0, int a1, int a2, int a3);
     void SendStop_43D620(void* a0, short a1);
-    void Send02_43D6D0(void* a0, int a1, void* a2, int a3, int a4);
+    void Send02_43D6D0(void* a0, int a1, void* a2, float a3, float a4);
 };
 class S45DB50 { public: void Update_45DB50(); };
 struct S622368Map34 { char pad_00[PAD(8, 16)]; int w_08; int h_0c; };
@@ -220,18 +220,18 @@ public:
     virtual int AllAllied_4AAF70();                                                  // +0x024
     virtual void Slot_028(int a1, int a2);                                           // +0x028 408050 M_408050 (TInputPanel::M_408050); TRIBE 5A1370 SetStance_5A1370
     virtual void InitAI_4AAFC0(char* ai, char* plan, char* rules, int d, int e);                     // +0x02C (TRIBE 5A13A0 InitAI_5A13A0)
-    virtual int Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12); // +0x030
+    virtual int Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, int a10, int a11, int a12); // +0x030
     virtual void Forward_4AB020(int a1, PTRINT a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, int a10, int a11, int a12); // +0x034
     virtual void Slot_038(int unused);                                               // +0x038 407C50 M_407C50 (shared stub)
     virtual int Slot_03C(int a);                                                     // +0x03C 407C60 M_407C60 (shared stub); TRIBE 5A0EB0 GetSN_5A0EB0
-    virtual void CmdOrder_4AB0B0(int a1, PTRINT a2, int a3, int a4);                    // +0x040
+    virtual void CmdOrder_4AB0B0(int a1, PTRINT a2, float a3, float a4);                    // +0x040
     virtual void Cmd0C_4AB0E0(int a1, PTRINT a2, int a3);                               // +0x044
     virtual void AddWaypoints_4AB110(int id, unsigned char* p, int n);                          // +0x048
     virtual int Slot_04C(int a1, int a2, int a3, int a4, int a5);                    // +0x04C 407C40 Nop_407C40 (TribePopUpHelp::Nop_407C40); TRIBE 5A0F30 Notify_5A0F30
     virtual void Slot_050(int a1, int a2);                                           // +0x050 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A5C20 M_5A5C20
     virtual int Slot_054(short id);                                                  // +0x054 407C60 M_407C60 (shared stub); TRIBE 5A0270 TotalCost_5A0270
     virtual void AddSN_4AA5D0(int a, int b, int c);                                      // +0x058 (TRIBE 5A2310 AddSN_5A2310)
-    virtual S622368ObjVT2* Create_4AB250(float a1, float a2, float a3, short a4, unsigned char a5, int a6); // +0x05C (TRIBE 59CD30 Create_59CD30)
+    virtual S622368ObjVT2* Create_4AB250(float a1, float a2, float a3, short a4, unsigned char a5, float a6); // +0x05C (TRIBE 59CD30 Create_59CD30)
     virtual void Slot_060(int fd);                                                   // +0x060 408650 M_408650 (RGE_Action_Object::M_408650); TRIBE 59D800 Save_59D800
     virtual void Load_4AB2C0(int fd, int* players, float a3);                        // +0x064 (TRIBE 59D890 Load_59D890) load of one player record
     virtual void LoadState_4AB560(int stream);                                       // +0x068
@@ -245,30 +245,30 @@ public:
     virtual void LoadObjTable_4AC890(int stream);                                    // +0x088
     virtual void Call_4AC9F0(int v);                                                 // +0x08C
     virtual void Slot_090();                                                         // +0x090 4378C0 M_4378C0 (shared stub); TRIBE 59FD70 Start_59FD70
-    virtual void Notify_4ACE30(short id, short cls, int a, short b);                 // +0x094 (TRIBE 5A3400 M_5A3400)
-    virtual void Notify_4ACFC0(short id, short cls, int a, short b);                 // +0x098 (TRIBE 5A3480 M_5A3480)
-    virtual void Notify_4AD150(short id, short cls, int a, short b);                 // +0x09C (TRIBE 5A3500 M_5A3500)
+    virtual void Notify_4ACE30(short id, short cls, float a, short b);                 // +0x094 (TRIBE 5A3400 M_5A3400)
+    virtual void Notify_4ACFC0(short id, short cls, float a, short b);                 // +0x098 (TRIBE 5A3480 M_5A3480)
+    virtual void Notify_4AD150(short id, short cls, float a, short b);                 // +0x09C (TRIBE 5A3500 M_5A3500)
     virtual void RetypeAll_4AD2E0(short a1, short a2);                                       // +0x0A0 (TRIBE 5A3580 RetypeAll_5A3580) table/list notify
     virtual RGE_Static_Object* Make_4AD4F0(int id, float x, float y, float z, int d);                     // +0x0A4 (TRIBE 59E600 Make_59E600)
     virtual bool GetSelected_4ADD70(PTRINT* outArr, short* outCount, short a3, short a4, short a5, short a6, char a7, char a8); // +0x0A8
     virtual void Slot_0AC();                                                         // +0x0AC 4378C0 M_4378C0 (shared stub); TRIBE 5A2640 Flags_5A2640
     virtual int Slot_0B0(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help); // +0x0B0 4ADF90 M_4ADF90 (static __stdcall M_4ADF90 below: same stack frame, ignores ecx); TRIBE 5A2800 GetHelp_5A2800
-    virtual bool CmdMove_4ADFB0(PTRINT a1, int a2, int a3);                             // +0x0B4
-    virtual bool CmdWork_4AE030(PTRINT a1, int a2, int a3);                             // +0x0B8
-    virtual bool CmdOrder_4AE130(PTRINT a1, int a2, int a3);                            // +0x0BC (TRIBE 59EC80 Build_59EC80)
-    virtual bool CmdOrder_4AE1C0(int a1, PTRINT a2, int a3, int a4);                    // +0x0C0
+    virtual bool CmdMove_4ADFB0(PTRINT a1, float a2, float a3);                             // +0x0B4
+    virtual bool CmdWork_4AE030(PTRINT a1, float a2, float a3);                             // +0x0B8
+    virtual bool CmdOrder_4AE130(PTRINT a1, float a2, float a3);                            // +0x0BC (TRIBE 59EC80 Build_59EC80)
+    virtual bool CmdOrder_4AE1C0(int a1, PTRINT a2, float a3, float a4);                    // +0x0C0
     virtual bool CmdStop_4AE200();                                                   // +0x0C4
-    virtual bool CmdCreate_4AE260(int a1, int a2, int a3, int a4);                   // +0x0C8
+    virtual bool CmdCreate_4AE260(int a1, float a2, float a3, float a4);                   // +0x0C8
     virtual bool CmdAddAttr_4AE2B0(int id, float v);                                 // +0x0CC
     virtual bool M_4AE2F0(int a1, int a2, float a3);                                 // +0x0D0
     virtual bool Slot_0D4();                                                         // +0x0D4 547EE0 M_547EE0 (RGE_Animated_Object::M_547EE0)
     virtual bool CmdResign_4AE350(int a, int b);                                     // +0x0D8
-    virtual bool Cmd10_4AE390(float a1, float a2, int a3);                           // +0x0DC
+    virtual bool Cmd10_4AE390(float a1, float a2, float a3);                           // +0x0DC
     virtual bool CmdStance_4AE410(int a1);                                           // +0x0E0
     virtual bool CmdGuard_4AE480(PTRINT a1);                                            // +0x0E4
     virtual bool CmdFollow_4AE4F0(PTRINT a1);                                           // +0x0E8
     virtual bool CmdPatrol_4AE560(int a1, PTRINT a2, PTRINT a3);                           // +0x0EC
-    virtual bool Cmd16_4AE5E0(int a1, int a2);                                       // +0x0F0
+    virtual bool Cmd16_4AE5E0(float a1, float a2);                                       // +0x0F0
     virtual bool CmdFormation_4AE650(int a1);                                        // +0x0F4
     virtual bool Cmd18_4AE6C0(int a1);                                               // +0x0F8
     virtual bool Cmd19_4AE730(int a, int b);                                         // +0x0FC
@@ -452,13 +452,13 @@ public:
     virtual void s292(); virtual void s293();
     VS4VT(33) VS4VT(37)
 #undef VS4VT
-    virtual void Build_A4(int id, float x, float y, int a, int b);  // +0xA4 (0x5C7740)
+    virtual void Build_A4(int id, float x, float y, float a, int b);  // +0xA4 (0x5C7740)
     virtual bool GetSelected_A8(void** out0, int* out1, int a2, int a3, int a4, int a5, char a6, int a7);  // +0xA8 (a6 pushed as a byte, 0x5C4C00)
     virtual void s430(); virtual void s440(); virtual void s450();
     virtual void V46();           // +0xB8
     virtual void V47();           // +0xBC
     virtual void s480(); virtual void s490();
-    virtual S622368Act2* V50(PTRINT a1, int a2, int a3, int a4);  // +0xC8
+    virtual S622368Act2* V50(PTRINT a1, float a2, float a3, float a4);  // +0xC8
 #define FILLVT(n) virtual void f##n##_();
     FILLVT(51) FILLVT(52) FILLVT(53)
     virtual bool Order_D8(int a, int b);  // +0xD8 -> 0x4AE350

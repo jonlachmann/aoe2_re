@@ -1,35 +1,18 @@
 // TLobbyHandler — the DirectPlay lobby / Zone launch object (ctor 0x433550,
 // matched below as T433550_433550, teardown 0x433750; the comm object keeps it
-// at +0x15F0, see S434530). Bodies 0x433550..0x434640; the TLobbyHandler layout
+// at +0x15F0). Bodies 0x433550..0x434640; the TLobbyHandler layout
 // is the ctor's (T433550_433550) with the fields these bodies use.
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_lobby_433550.hpp"
+#include "game/dplay.hpp"
+#include "game/C_cluster_424BC0.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "game/C_global_66451C.hpp"
 
-// 16-byte GUID copied by value.
-
-// IDirectPlayLobby at +0x08 (slot +0x24 = ReceiveLobbyMessage, +0x2C = SendLobbyMessage).
-class I433550Lobby {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8();
-    virtual long __stdcall ReceiveLobbyMessage(int flags, int app, unsigned long* msgFlags,
-                                               void* data, unsigned long* size); // +0x24
-    virtual void s10();
-    virtual long __stdcall SendLobbyMessage(int flags, int app, void* data, int size); // +0x2C
-};
-
-// 0x8-byte error reporter at +0x1C (0x424BC0 family).
-class T433550Rep {
-public:
-    void ReportError_424C20(long hr, const char* what);
-};
 
 // Lobby message header (0x28 bytes, optionally followed by data).
 struct M433550Msg {
@@ -39,11 +22,6 @@ struct M433550Msg {
     G433550 guid_18;              // +0x18
     int size_28;                  // +0x28 (data messages only)
     char data_2c[4];              // +0x2C
-};
-
-class T5BB930Game {
-public:
-    void LobbyLaunch_5BB930(int restore);
 };
 
 
@@ -96,11 +74,11 @@ struct T433550Opts {
 class T433550_433550 {
 public:
     PTRINT field_0;
-    int field_4;
-    int field_8;
+    void* field_4;
+    void* field_8;
     PTRINT field_c;
-    int field_10;
-    int field_14;
+    void* field_10;
+    void* field_14;
     unsigned char field_18;
     char pad_19[3];
     T433550Node* field_1c;        // +0x1C (released by 0x433750)
@@ -143,22 +121,15 @@ MATCH_FUNC(0x433750)
 void TLobbyHandler::Destroy_433750()
 {
     Release_433780();
-    Tr4378C0* p = (*(Tr4378C0 **)&this->errors_1c);
+    Tr4378C0* p = (Tr4378C0*)errors_1c;
     if (p) {
         p->Other_4378C0();
         free_5F90B0(p);
     }
 }
 
-#ifndef MATCHED_NATIVE
 // 0x433780 — drop the connection settings (+0x14), release the lobby
 // interface (reporting the result) and clear the lobby state.
-class ILobby433780 {
-public:
-    virtual long __stdcall QueryInterface(void* iid, void** out);
-    virtual long __stdcall AddRef();
-    virtual long __stdcall Release();
-};
 MATCH_FUNC(0x433780)
 void TLobbyHandler::Release_433780()
 {
@@ -169,17 +140,15 @@ void TLobbyHandler::Release_433780()
     }
     if (lobby_8)
     {
-        long hr = ((ILobby433780*)lobby_8)->Release();
+        int hr = lobby_8->Release();
         errors_1c->ReportError_424C20(hr, "Release");
         lobby_8 = 0;
     }
     lobbyLaunched_18 = 0;
-    field_10 = 0;
+    dplay_10 = 0;
 }
-#endif
 #pragma function(strcpy)
 
-#ifndef MATCHED_NATIVE
 typedef void (__cdecl *Log3Fn_433550)(int h, int lvl, const char* fmt);
 typedef void (__cdecl *Log4Fn_433550)(int h, int lvl, const char* fmt, int a);
 typedef void (__cdecl *Log2Fn_433550)(int h, const char* fmt);
@@ -220,32 +189,6 @@ int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name,
 // status screen counts), take IDirectPlay (IID 0x62E378) into *dp and list
 // its players. 1 on success, 0 when not lobbied / settings failed, 0xFF when
 // the connect failed.
-class IUnk433890 {
-public:
-    virtual long __stdcall QueryInterface(void* iid, void* out);
-    virtual long __stdcall AddRef();
-    virtual long __stdcall Release();
-};
-class ILobby433890 {
-public:
-    virtual long __stdcall QueryInterface(void* iid, void* out);   // +0x00
-    virtual long __stdcall AddRef();                               // +0x04
-    virtual long __stdcall Release();                              // +0x08
-    virtual long __stdcall Connect(int flags, PTRINT* dp, void* outer); // +0x0C
-    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
-    virtual long __stdcall GetConnectionSettings(int app, void* data, unsigned long* size); // +0x20
-    virtual void s24(); virtual void s28(); virtual void s2c();
-    virtual long __stdcall SetConnectionSettings(int flags, int app, void* conn); // +0x30
-    virtual void s34(); virtual void s38(); virtual void s3c(); virtual void s40(); virtual void s44();
-    virtual long __stdcall WaitForConnectionSettings(int flags); // +0x48
-};
-class IDP433890 {
-public:
-    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
-    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
-    virtual void s20(); virtual void s24(); virtual void s28(); virtual void s2c();
-    virtual long __stdcall EnumPlayers(void* guid, void* cb, void* ctx, int flags); // +0x30
-};
 class T433890Panels {
 public:
     void* FindPanel_49F630(const char* name);   // 0x49F630
@@ -254,8 +197,7 @@ public:
 extern T433890Panels g_66EA48_433890;
 extern char g_IID_IDirectPlayLobby3A_62E448[];                        // IID_IDirectPlayLobby3A
 extern char g_IID_IDirectPlay4A_62E378[];                        // IID_IDirectPlay3A
-extern "C" long __stdcall sub_5ECE44(void* guid, void* out, void* outer, void* data, unsigned long size); // DirectPlayLobbyCreateA
-extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
+extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 typedef int (__cdecl *Sprintf2Fn_433890)(char* buf, const char* fmt, int a, unsigned int b);
 int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name, unsigned int flags, void* ctx);
 // Retry loop: while (1) with the ReportError/return written in both exits
@@ -263,22 +205,22 @@ int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name, unsigned
 MATCH_FUNC(0x433890)
 unsigned char TLobbyHandler::Connect_433890(void* dp_out)
 {
-    unsigned long size = 0x29;
-    unsigned long t0;
+    unsigned int size = 0x29;
+    unsigned int t0;
     void* panel;
     char text[0x400];
     void** dp = (void**)dp_out;
     *dp = 0;
     Release_433780();
-    long hr = sub_5ECE44(0, &field_4, 0, 0, 0);
+    int hr = sub_5ECE44(0, &unknown_4, 0, 0, 0);
     errors_1c->ReportError_424C20(hr, "Lobby Create");
     if (hr < 0) {
         ((Log4Fn_433550)sub_4378C0)(log_c, 8, "LOBBY CREATE FATAL WITH %ld code", hr);
         return 0;
     }
-    hr = ((IUnk433890*)field_4)->QueryInterface(g_IID_IDirectPlayLobby3A_62E448, &lobby_8);
-    if (field_4) {
-        int rc = ((IUnk433890*)field_4)->Release();
+    hr = unknown_4->QueryInterface(g_IID_IDirectPlayLobby3A_62E448, &lobby_8);
+    if (unknown_4) {
+        int rc = unknown_4->Release();
         ((Log3iFn_433550)sub_4378C0)(g_debug_log_669558, "Release count = %d", rc);
         ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Release count = %d", rc);
     }
@@ -287,11 +229,11 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
         return 0;
     }
     field_18c = 0;
-    hr = ((ILobby433890*)lobby_8)->GetConnectionSettings(0, 0, &size);
+    hr = lobby_8->GetConnectionSettings(0, 0, &size);
     if (hr == 0x8877042e) {
         field_18c = 1;
-        ((ILobby433890*)lobby_8)->WaitForConnectionSettings(0);
-        unsigned long start = timeGetTime();
+        lobby_8->WaitForConnectionSettings(0);
+        unsigned int start = timeGetTime();
         while (field_18c) {
             if (timeGetTime() - start >= 30000)
                 break;
@@ -303,7 +245,7 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
             return 0;
         }
         ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Retrieved NEWCONNECTIONSETTINGS message on first call");
-        hr = ((ILobby433890*)lobby_8)->GetConnectionSettings(0, 0, &size);
+        hr = lobby_8->GetConnectionSettings(0, 0, &size);
     }
     if (hr < 0 && hr != 0x8877001e) {
         lobbyLaunched_18 = 0;
@@ -311,12 +253,12 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
         ((Log4Fn_433550)sub_4378C0)(log_c, 8, "GetConnectionSettings (first call) failed (%ld)", hr);
         return 0;
     }
-    connSettings_14 = (PTRINT*)new_5F8F60(size + 1);
-    hr = ((ILobby433890*)lobby_8)->GetConnectionSettings(0, connSettings_14, &size);
+    connSettings_14 = (DPLCONNECTION*)new_5F8F60(size + 1);
+    hr = lobby_8->GetConnectionSettings(0, connSettings_14, &size);
     if (hr == 0x8877042e) {
         field_18c = 1;
-        ((ILobby433890*)lobby_8)->WaitForConnectionSettings(0);
-        unsigned long start = timeGetTime();
+        lobby_8->WaitForConnectionSettings(0);
+        unsigned int start = timeGetTime();
         while (field_18c) {
             if (timeGetTime() - start >= 30000)
                 break;
@@ -328,7 +270,7 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
             return 0;
         }
         ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Retrieved NEWCONNECTIONSETTINGS message on second call");
-        hr = ((ILobby433890*)lobby_8)->GetConnectionSettings(0, connSettings_14, &size);
+        hr = lobby_8->GetConnectionSettings(0, connSettings_14, &size);
     }
     if (hr < 0) {
         lobbyLaunched_18 = 0;
@@ -338,12 +280,12 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
     }
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "LOBBY LAUNCHED GAME.");
     ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "LOBBY LAUNCHED GAME.");
-    *(int*)(connSettings_14[2] + 4) = 0x44;
-    *(int*)(connSettings_14[2] + 0x28) = 9;
-    ((ILobby433890*)lobby_8)->SetConnectionSettings(0, 0, connSettings_14);
+    connSettings_14->session->flags = 0x44;
+    connSettings_14->session->maxPlayers = 9;
+    lobby_8->SetConnectionSettings(0, 0, connSettings_14);
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Pre-connect");
     ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Pre-connect");
-    hr = ((ILobby433890*)lobby_8)->Connect(0, &field_10, 0);
+    hr = lobby_8->Connect(0, &dplay_10, 0);
     panel = g_66EA48_433890.FindPanel_49F630("Status Screen");
     t0 = timeGetTime();
     if (hr == 0x8877015e) {
@@ -356,7 +298,7 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
                 ((Sprintf2Fn_433890)sub_5FCE14)(text, "%s: (%d)", 0x4bf, (timeGetTime() - t0) / 1000);
                 ((C_vt62694C*)panel)->Show_51D400(text, 0);
             }
-            hr = ((ILobby433890*)lobby_8)->Connect(0, &field_10, 0);
+            hr = lobby_8->Connect(0, &dplay_10, 0);
             if (hr != 0x8877015e) {
                 errors_1c->ReportError_424C20(hr, "Connect");
                 return 0xff;
@@ -377,10 +319,10 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
     }
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Pre QI");
     ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Pre QI");
-    hr = ((IUnk433890*)field_10)->QueryInterface(g_IID_IDirectPlay4A_62E378, dp);
+    hr = dplay_10->QueryInterface(g_IID_IDirectPlay4A_62E378, dp);
     errors_1c->ReportError_424C20(hr, "Lobby QI");
-    if (field_10) {
-        int rc = ((IUnk433890*)field_10)->Release();
+    if (dplay_10) {
+        int rc = dplay_10->Release();
         ((Log3iFn_433550)sub_4378C0)(g_debug_log_669558, "Release count = %d", rc);
         ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Release count = %d", rc);
     }
@@ -391,10 +333,10 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
     }
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Calling enumeration of players.");
     ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Calling enumeration of players.");
-    ((IDP433890*)*dp)->EnumPlayers(0, EnumPlayer_433800, this, 0);
+    ((IDirectPlay4A*)*dp)->EnumPlayers(0, (void*)EnumPlayer_433800, this, 0);
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Post ENUMP");
     ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Post ENUMP");
-    field_17c = *(int*)(connSettings_14[2] + 0x40) != 1;
+    field_17c = connSettings_14->session->user1 != 1;
     lobbyLaunched_18 = 1;
     return 1;
 }
@@ -405,7 +347,7 @@ unsigned char TLobbyHandler::IsHost_433E50()
 {
     if (lobbyLaunched_18 == 0)
         return 0;
-    int w = *(int*)((char*)connSettings_14 + 4);
+    int w = connSettings_14->flags;
     unsigned char v = (unsigned char)w;
     v = v >> 1;
     v = v & 1;
@@ -415,16 +357,15 @@ unsigned char TLobbyHandler::IsHost_433E50()
 // 0x433E70 — when lobbied, the +0x08/+0x0C dwords of the settings' +0x0C
 // block through out params.
 MATCH_FUNC(0x433E70)
-char TLobbyHandler::Get_433E70(int* a2, int* a3)
+char TLobbyHandler::Get_433E70(char** a2, char** a3)
 {
     if (!this->lobbyLaunched_18)
         return 0;
-    *a2 = *(int*)((char*)*(int*)((char*)this->connSettings_14 + 0xc) + 8);
-    *a3 = *(int*)((char*)*(int*)((char*)this->connSettings_14 + 0xc) + 0xc);
+    *a2 = connSettings_14->player->shortName;
+    *a3 = connSettings_14->player->longName;
     return 1;
 }
 
-struct S433EA0Blk { int d[0x14]; };
 
 // 0x433EA0 — copy the 0x50-byte connection block (+0x14 -> +8) when lobbied.
 MATCH_FUNC(0x433EA0)
@@ -432,7 +373,7 @@ char TLobbyHandler::GetSettings_433EA0(void* out)
 {
     if (!lobbyLaunched_18)
         return 0;
-    *(S433EA0Blk*)out = *(S433EA0Blk*)connSettings_14[2];
+    *(DPSESSIONDESC2*)out = *connSettings_14->session;
     return 1;
 }
 
@@ -459,8 +400,8 @@ typedef void (__cdecl *Log4sFn_433ED0)(int h, int lvl, const char* fmt, char* a)
 MATCH_FUNC(0x433ED0)
 int TLobbyHandler::Receive_433ED0()
 {
-    unsigned long size;
-    unsigned long flags;
+    unsigned int size;
+    unsigned int flags;
     G433550 guid;
     char buf[0x800];
     if (!lobbyLaunched_18)
@@ -468,7 +409,7 @@ int TLobbyHandler::Receive_433ED0()
     if (!lobby_8)
         return 0;
     size = 0x800;
-    long hr = lobby_8->ReceiveLobbyMessage(0, 0, &flags, buf, &size);
+    int hr = lobby_8->ReceiveLobbyMessage(0, 0, &flags, buf, &size);
     errors_1c->ReportError_424C20(hr, "RX Lobby Messages");
     if (hr == 0x887700be)
         return 0;
@@ -599,7 +540,7 @@ void TLobbyHandler::SatisfyLaunchCriteria_434460(int what)
 // 0x434530 — when the presets arrived (+0x178), log and copy the 0x158-byte
 // AgePresetData block (+0x20) into the caller buffer; return 1, else 0.
 MATCH_FUNC(0x434530)
-int TLobbyHandler::Presets_434530(int* out)
+int TLobbyHandler::Presets_434530(void* out)
 {
     if (field_178 == 0)
         return 0;
@@ -610,7 +551,7 @@ int TLobbyHandler::Presets_434530(int* out)
 
 // 0x434570 — send the Zone a preset data request (message 7).
 MATCH_FUNC(0x434570)
-long TLobbyHandler::RequestPresets_434570()
+int TLobbyHandler::RequestPresets_434570()
 {
     if (!lobbyLaunched_18)
         return 0;
@@ -619,7 +560,7 @@ long TLobbyHandler::RequestPresets_434570()
     msg.field_4 = 0;
     msg.app_8 = g_GUID_NULL_642f88;
     msg.guid_18 = *(G433550*)((char*)g_game_6645c4->progInfo_24 + 0x920);
-    long r = lobby_8->SendLobbyMessage(0, 0, &msg, 0x28);
+    int r = lobby_8->SendLobbyMessage(0, 0, &msg, 0x28);
     if (r == 0)
         ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "SendLobbyMessage returns OK");
     errors_1c->ReportError_424C20(r, "Send Lobby Msg");
@@ -629,7 +570,7 @@ long TLobbyHandler::RequestPresets_434570()
 
 // 0x434640 — wrap `len` bytes in a data message (5) and send it to the Zone.
 MATCH_FUNC(0x434640)
-long TLobbyHandler::Send_434640(void* data, unsigned int len, G433550 guid)
+int TLobbyHandler::Send_434640(void* data, unsigned int len, G433550 guid)
 {
     if (!lobbyLaunched_18)
         return 0;
@@ -641,11 +582,10 @@ long TLobbyHandler::Send_434640(void* data, unsigned int len, G433550 guid)
     m->size_28 = len + 0x30;
     m->guid_18 = guid;
     memcpy(m->data_2c, data, len);
-    long r = lobby_8->SendLobbyMessage(0, 0, m, len + 0x30);
+    int r = lobby_8->SendLobbyMessage(0, 0, m, len + 0x30);
     free_5F90B0(m);
     if (r == 0)
         ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "SendLobbyMessage returns OK");
     errors_1c->ReportError_424C20(r, "Send Lobby Msg");
     return r;
 }
-#endif

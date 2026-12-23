@@ -506,7 +506,7 @@ class TRIBE_Panel_Unit_Info : public TRIBE_Panel_Object {
 public:
     PTRINT type_968;                 // +0x968 shown unit's type (master) record
     int field_96c;                // +0x96C player +0xA1 byte
-    TRIBE_Panel_Unit_Info* Base_5A7420(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
+    TRIBE_Panel_Unit_Info* Base_5A7420(PTRINT a1, PTRINT a2, int a3, int a4, int a5, PTRINT a6,
                             PTRINT a7, PTRINT a8, PTRINT a9);   // the TRIBE_Panel_Object ctor
     TRIBE_Panel_Unit_Info* Ctor_523A40(PTRINT a1, PTRINT a2, int a3, int a4, int a5, PTRINT a6,
                             PTRINT a7, PTRINT a8);

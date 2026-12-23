@@ -72,7 +72,6 @@ extern "C" int __cdecl _findnext(int h, Find_464AF0* fd);
 extern "C" { extern void* cv_config_ptr; }   // native config object from +0x24
 
 // Constructors/methods the menu-screen bodies call (mangled owner symbols).
-#include "game/S47C4Screen.hpp"   // native path of 0x41DE50 calls Init_425750
 #include "game/C_cluster_423AC0.hpp"
 #include "ui/C_mouseptr.hpp"
 #include "game/C_cluster_424BC0.hpp"   // TDPlayErrorReporter
@@ -81,7 +80,6 @@ extern "C" { extern void* cv_config_ptr; }   // native config object from +0x24
 // here it is a method of the screen object, not a RGE_Action_Object view.
 #include "host/matched_pe_aliases.hpp"
 #include "sim/C_cluster_5200F0.hpp"
-// S520410: see sim/C_cluster_5200F0.hpp
 #include "sim/C_cluster_520CE0.hpp"
 #include "ui/C_cluster_4BDE90.hpp"   // TRegistry
 
@@ -250,7 +248,6 @@ extern void __cdecl Hook_422980Init(void* p, PTRINT a1);
 
 #include "app/basegame_shared2.hpp"   // Rect16_425750, TGuid465
 #include "app/CfgApp.hpp"   // CfgApp
-#include "app/T425750.hpp"   // T425750
 #include "app/T5E4610.hpp"   // T5E4610
 #include "app/T5200F0.hpp"   // T5200F0
 #include "app/T4647C0.hpp"   // T4647C0
@@ -279,7 +276,6 @@ extern void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2);
 // the original VC6 EH frame is preserved on `new`. 0x5207B0 (the entry cleanup)
 // is still lifted and gets a no-op stub.
 #include "sim/C_cluster_520720.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 extern void __cdecl Hook_41E5D0Ctor(void* p, PTRINT a1, char* a2, int a3);
 // Native-only: a body visible to VC6 lets it prove the 0x41E5D0 cleanup loop
 // cannot throw and drop the original's final EH-state (-1) store.
@@ -419,7 +415,6 @@ extern int g_6642f4_4206A0;       // 0x6642F4 Shift down
 // a free __stdcall handler rather than a thiscall slot. The message payload is
 // spread across four ints: hwnd, msg, wParam, lParam.
 class TRIBE_Game;   // sim/C_vt62C1E0.hpp (derives from RGE_Base_Game)
-#include "ui/C_cluster_498F00.hpp"
 
 #ifdef MATCHED_NATIVE
 #else

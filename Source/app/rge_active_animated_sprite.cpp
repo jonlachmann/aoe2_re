@@ -143,11 +143,9 @@ typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
-#define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
 #define LOG_5B5D00 g_chat_log_664524
 #undef PL_5B5D00
 #undef SCR_5B5D00
-#undef COMM_5B5D00
 #undef LOG_5B5D00
 
 // Per-player accessors on the game object (callers pass ecx = g_game_6645c4).
@@ -248,7 +246,6 @@ extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
 
 #include "sim/C_cluster_520720.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 
 #define SND_5B1EB0(slot, name, id) \
     { T5B1EB0Sound* p = new T5B1EB0Sound(((int)this->soundSystem_80), name, id); \
@@ -411,7 +408,6 @@ PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // object from it (log on failure), then rebuilds the "MP Setup Screen"
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
 #include "game/C_cluster_438F10.hpp"
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
 
 // 0x5BBD40 — slot +0x11C override: comm/session notification ids. In mode 3
 // (lobby) a lost-connection id tears down the wait/status screens and shows a

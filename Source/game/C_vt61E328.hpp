@@ -221,7 +221,7 @@ public:
     virtual void NotifyAI_324();
     virtual void Init_328();
     virtual void Make_32C();
-    virtual void Area_330(int a1, int a2, int a3, int a4, int a5, RGE_Combat_Object* a6); // +0x330
+    virtual void Area_330(float a1, float a2, float a3, int a4, int a5, RGE_Combat_Object* a6); // +0x330
 
     int id_04;                 // +0x04, object id
     T435AD0Type* master_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
@@ -270,12 +270,12 @@ public:
     void OrderAttack_436220(int a, int b);
     int Init_407E80(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     int Init_434970(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
-    void Init_434900(PTRINT a1, PTRINT a2, int a3, int a4, int a5); // 0x434900
-    int Init_407E50(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
+    void Init_434900(PTRINT a1, PTRINT a2, float a3, float a4, float a5); // 0x434900
+    int Init_407E50(PTRINT a1, PTRINT a2, float a3, float a4, float a5);
     void Save_434B20(int fd);     // 0x434B20
     int Load_4349F0(int fd, PTRINT a2); // 0x4349F0
     int Load_407ED0(int fd, PTRINT a2);
-    int Attack_436240(PTRINT id, int a2, int a3); // 0x436240 attack
+    int Attack_436240(PTRINT id, float a2, int a3); // 0x436240 attack
     int MoveTo_4360A0(float x, float y, float z, int a4); // 0x4360A0 move
     int OrderEnter_4367C0(int id, int a2); // 0x4367C0
     int OrderGather_436500(int id, int a2); // 0x436500
@@ -290,7 +290,7 @@ public:
     void M_52AE50(PTRINT a1, int a2);
     void SetType_434BF0(PTRINT a);
     bool Area_434CB0(float x, float y, float z, int a4, RGE_Combat_Object* skip, RGE_Combat_Object* a6); // 0x434CB0 area damage
-    bool HitTarget_4354E0(RGE_Combat_Object* target, int a2, int a3, int a4, int a5, float a6);
+    bool HitTarget_4354E0(RGE_Combat_Object* target, int a2, float a3, float a4, float a5, float a6);
     void Retype_435DF0(RGE_Combat_Object* a1);
     void Attach_435A50(PTRINT a1, int a2);
     void M_436BA0(RGE_Combat_Object* target);

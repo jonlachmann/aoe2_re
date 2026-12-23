@@ -55,13 +55,13 @@ public:
     TRIBE_Dialog_Object_List* dialog_120;       // +0x120
     virtual void Delete_00();
     C_vt623C5C_4CC540(TDrawArea* area, TPanel* parent, int x, int y, int w, int h,
-                      int c0, int c1, int c2, int font, int owner, S5D40F0View* view,
+                      int c0, int c1, int c2, PTRINT font, PTRINT owner, S5D40F0View* view,
                       TPanel* panel);
 };
 MATCH_FUNC(0x4CC540)
 C_vt623C5C_4CC540::C_vt623C5C_4CC540(TDrawArea* area, TPanel* parent, int x, int y,
-                                     int w, int h, int c0, int c1, int c2, int font,
-                                     int owner, S5D40F0View* view, TPanel* panel)
+                                     int w, int h, int c0, int c1, int c2, PTRINT font,
+                                     PTRINT owner, S5D40F0View* view, TPanel* panel)
     : field_f8(owner), view_fc(view), panel_100(panel)
 {
     Btn4CC540* group[6];

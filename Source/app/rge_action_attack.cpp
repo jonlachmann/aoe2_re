@@ -789,7 +789,7 @@ char RGE_Action_Attack::Update_401930()
 }
 
 MATCH_FUNC(0x402110)
-int RGE_Action_Attack::Retarget_402110(RGE_Action_Object* t, int a2, int a3, int a4)
+int RGE_Action_Attack::Retarget_402110(RGE_Action_Object* t, float a2, float a3, float a4)
 {
     if (t != 0)
     {

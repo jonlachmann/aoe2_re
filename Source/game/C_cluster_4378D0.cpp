@@ -8,12 +8,14 @@
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "C_cluster_4378D0.hpp"
+#include "game/dplay.hpp"
+
+int __stdcall Cb_437AD0(void* guid, char* name, int major, int minor, void* ctx);
 
 // 0x4378D0 — clear the +0x2580 field and initialise the 100-record table in
 // place: each 0x60-byte record starts with the 0x662BE0 string copied through
 // inline strlen/memcpy and four zero header ints at +0x50..+0x5C, then register
 // the table with 0x437AD0 and return the object.
-extern void __stdcall sub_5ECE50(void* a1, void* a2);
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4378D0)
@@ -31,7 +33,7 @@ TServiceProviderList* TServiceProviderList::EnumProviders_4378D0()
         e->field_54 = 0;
         e++;
     } while (--n);
-    sub_5ECE50((void*)0x437ad0, this);
+    sub_5ECE50((void*)Cb_437AD0, this);
     return this;
 }
 
@@ -57,7 +59,7 @@ int* TServiceProviderList::Get_437970(int a2)
     if (a2 < 0 || a2 > this->count_2580)
         return 0;
     else
-        return (int*)((char*)this + 4 * 24 * a2);
+        return (int*)((char*)this + sizeof(R437990Row) * a2);
 }
 
 // 0x437990/0x4379E0/0x437A70 — the same 0x60-byte row table (rows 0..+0x2580).
@@ -108,17 +110,10 @@ void TServiceProviderList::SetUsable_437AA0(int i, int v)
 // it with DirectPlayCreate (0x5ECE4A) into a local that VC6 homes in the
 // dead context slot, record whether that worked at +0x5C (releasing the
 // probe object), then advance the row count.
-class IUnknown437AD0 {
-public:
-    virtual long __stdcall QueryInterface(void*, void**);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-};
-extern int __stdcall sub_5ECE4A(void* guid, IUnknown437AD0** out, void* outer);
 MATCH_FUNC(0x437AD0)
 int __stdcall Cb_437AD0(void* guid, char* name, int major, int minor, void* ctx)
 {
-    IUnknown437AD0* dp;
+    IDPUnknown* dp;
     int n = ((TServiceProviderList*)ctx)->GetCount_437950();
     ((TServiceProviderList*)ctx)->SetName_437990(n, name);
     ((TServiceProviderList*)ctx)->SetGuid_437A40(n, (PTRINT)guid);

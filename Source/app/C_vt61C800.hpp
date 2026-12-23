@@ -35,7 +35,7 @@ public:
 // vtable 0x61C800 (was C_vt61C800)
 class RGE_Action_Explore : public RGE_Action {
 public:
-    int M_403C90(float unused, float a1, float a2, float a3);  // slot +0x34   // slot body (the slot is the base's)
+    int M_403C90(void* target, float a1, float a2, float a3);  // slot +0x34   // slot body (the slot is the base's)
 
 
     RGE_Action_Explore* Init_4039B0(int a1, PTRINT a2);   // 0x4039B0 load-ctor body (type 4)

@@ -4,11 +4,11 @@
 #include "ptrint.h"
 
 #include "Function.hpp"
+#include "sim/dsound.hpp"
 
 // Sound record built by 0x5210D0 (0x2E4 bytes, zero-filled): id, flags, name,
 // path, then the DirectSound buffer description/handle and the mp3 decoder
 // state used by 0x522920.
-struct TDSoundBuf;
 struct T5210D0Rec {
     int id_0;                     // +0x000 id from 0x520F60
     int field_4;                  // +0x004 caller flags (a2)
@@ -24,44 +24,40 @@ struct T5210D0Rec {
     int read_228;                 // +0x228 data bytes streamed
     int eof_22c;                  // +0x22C end of data reached
     int eofHalf_230;              // +0x230 half (1/2) the end landed in
-    unsigned long bufSize_234;    // +0x234 whole buffer bytes
-    unsigned long halfSize_238;   // +0x238 half buffer bytes
+    unsigned int bufSize_234;    // +0x234 whole buffer bytes
+    unsigned int halfSize_238;   // +0x238 half buffer bytes
     int field_23c;                // +0x23C
     int endPos_240;               // +0x240 buffer offset of the end
-    int desc_244;                 // +0x244 DSBUFFERDESC (dwSize)
-    int flags_248;                // +0x248 DSBUFFERDESC.dwFlags
-    unsigned long bufBytes_24c;   // +0x24C DSBUFFERDESC.dwBufferBytes
-    int reserved_250;             // +0x250 DSBUFFERDESC.dwReserved
-    void* wfx_254;                // +0x254 DSBUFFERDESC.lpwfxFormat (= &tag_25c)
+    TDSBufDesc desc_244;          // +0x244 (its format is the one at +0x25C)
     TDSoundBuf* dsbuf_258;              // +0x258 IDirectSoundBuffer*
     unsigned short tag_25c;       // +0x25C WAVEFORMATEX.wFormatTag
     unsigned short channels_25e;  // +0x25E nChannels
-    unsigned long rate_260;       // +0x260 nSamplesPerSec
-    unsigned long avg_264;        // +0x264 nAvgBytesPerSec
+    unsigned int rate_260;       // +0x260 nSamplesPerSec
+    unsigned int avg_264;        // +0x264 nAvgBytesPerSec
     unsigned short align_268;     // +0x268 nBlockAlign
     unsigned short bits_26a;      // +0x26A wBitsPerSample
     unsigned short cbSize_26c;    // +0x26C cbSize
     char pad_26e[0x270 - 0x26e];
     int field_270;                // +0x270
-    unsigned long field_274;      // +0x274 half buffer bytes
-    unsigned long field_278;      // +0x278 whole buffer bytes
-    unsigned long field_27c;      // +0x27C whole buffer bytes
+    unsigned int field_274;      // +0x274 half buffer bytes
+    unsigned int field_278;      // +0x278 whole buffer bytes
+    unsigned int field_27c;      // +0x27C whole buffer bytes
     int half0Off_280;             // +0x280 streaming half 0: buffer offset
-    unsigned long half0End_284;   // +0x284 streaming half 0: last byte
+    unsigned int half0End_284;   // +0x284 streaming half 0: last byte
     int half0Size_288;            // +0x288 streaming half 0: bytes
     int half1Off_28c;             // +0x28C streaming half 1: buffer offset
-    unsigned long half1End_290;   // +0x290 streaming half 1: last byte
+    unsigned int half1End_290;   // +0x290 streaming half 1: last byte
     int half1Size_294;            // +0x294 streaming half 1: bytes
     unsigned char mp3_298;        // +0x298 name contains ".mp3"
     char pad_299[0x29c - 0x299];
     PTRINT dec_29c;                  // +0x29C mp3 decoder handle
-    char info_2a0[0x2cc - 0x2a0]; // +0x2A0 decoder info block
+    void* info_2a0[11];           // +0x2A0 input module methods (0x5F08B0)
     void* buf_2cc;                // +0x2CC 0x1000-byte buffer
     void* buf_2d0;                // +0x2D0 0x1200-byte buffer
-    unsigned long frame_2d4;      // +0x2D4 decoded frame bytes
+    unsigned int frame_2d4;      // +0x2D4 decoded frame bytes
     int frameCount_2d8;           // +0x2D8 frames in the buffer
     int frames_2dc;               // +0x2DC mp3 frames per half (refill)
-    unsigned long frames_2e0;     // +0x2E0 same
+    unsigned int frames_2e0;     // +0x2E0 same
 };
 
 // Doubly linked list node of the +0x7C sound list: {prev, next, record}.
@@ -69,6 +65,22 @@ struct T5210D0Node {
     T5210D0Node* prev_0;          // +0x00
     T5210D0Node* next_4;          // +0x04
     T5210D0Rec* rec_8;            // +0x08
+};
+
+// The second list's records: a sound with a buffer of its own. Nothing in the game adds one.
+struct T521A10Rec {
+    int id_0;                     // +0x00
+    int field_4;                  // +0x04
+    unsigned char flags_8;        // +0x08
+    char pad_09[0x2c - 9];
+    unsigned char played_2c;      // +0x2C
+    char pad_2d[0x4c - 0x2d];
+    TDSoundBuf* buf_4c;           // +0x4C
+};
+struct T521A10Node {
+    T521A10Node* prev_0;          // +0x00
+    T521A10Node* next_4;          // +0x04
+    T521A10Rec* rec_8;            // +0x08
 };
 
 // The sound manager: one 0x5C0 object, created by 0x41E070 (`new`, 0x520CC0)
@@ -85,11 +97,11 @@ public:
     int field_8;                  // +0x08
     PTRINT field_c;                  // +0x0C ctor a1 (config +0x410)
     int field_10[0x18];           // +0x10..+0x70 (0x60 bytes)
-    PTRINT dsound_70;                 // +0x70 IDirectSound* (SetInt_520F50)
+    TDSound* dsound_70;                 // +0x70 IDirectSound* (SetInt_520F50)
     int field_74;                 // +0x74
     int buf_seconds_78;                 // +0x78 selector stored by 0x521090
     T5210D0Node* sounds_7c;        // +0x7C sound list head (search gate)
-    int* buffers_80;                // +0x80 second node chain head
+    T521A10Node* buffers_80;                // +0x80 second node chain head
     char name_84[0x104];          // +0x84..+0x188 sound directory
     char name_188[0x104];         // +0x188..+0x28C
     char name_28c[0x104];         // +0x28C..+0x390
@@ -116,7 +128,7 @@ public:
     void CopyName_520E50(char* a1);           // 0x520E50 -> name_28c
     void CopyName_520E90(char* a1);           // 0x520E90 -> name_390
     void CopyName_520ED0(char* a1);           // 0x520ED0 -> name_494
-    void SetInt_520F50(int v);                // 0x520F50 -> dsound_70
+    void SetInt_520F50(TDSound* v);                // 0x520F50 -> dsound_70
     int NextId_520F60();                           // 0x520F60 next_id_59c++
     void StopAll_520F10();                          // 0x520F10
     int Seek_520F70(int id, int v);              // 0x520F70 seek (1 = done)
@@ -134,17 +146,17 @@ public:
     void FreeSounds_521870();                          // 0x521870 free the +0x7C list
     void ReleaseAll_521970();                          // 0x521970 per-entry 0x521A10
     int Stub_5EA410(PTRINT id);                  // 0x5EA410 folded `return 0` (ret 4)
-    PTRINT Find_5219B0(int a2);                  // 0x5219B0 (+0x80 chain)
-    PTRINT Find_5219E0(int a2);                  // 0x5219E0 (+0x7C list)
+    T521A10Rec* Find_5219B0(int a2);                  // 0x5219B0 (+0x80 chain)
+    T5210D0Rec* Find_5219E0(int a2);                  // 0x5219E0 (+0x7C list)
     int FreeBuffer_521A10(int a1);
     int FreeSound_521AC0(int a1);
-    int StreamPoll_521BE0(PTRINT a1);                     // 0x521BE0 stream poll (rec)
+    int StreamPoll_521BE0(T5210D0Rec* rec);                     // 0x521BE0 stream poll (rec)
     int ListPlaying_520FB0(int max, char* names, int* pos);
     int Refill0_521DC0(T5210D0Rec* rec);
     int Refill1_521F30(T5210D0Rec* rec);
     int Rewind_5220B0(T5210D0Rec* rec);
-    int Silence_522190(T5210D0Rec* rec, void* p, unsigned long n);
-    int DecodeMp3_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int half);
+    int Silence_522190(T5210D0Rec* rec, void* p, unsigned int n);
+    int DecodeMp3_5221D0(T5210D0Rec* rec, void* p, unsigned int n, int half);
     int ReadChunk_522370(T5210D0Rec* rec);
     int DecodeFrame_5223C0(T5210D0Rec* rec, void* buf);
     int OpenWav_5223E0(T5210D0Rec* rec);
@@ -152,5 +164,4 @@ public:
     int OpenMp3_522920(T5210D0Rec* rec);
     void ResetList_522C30();
     void DestroyWnd_522C50();
-    void M_5204C0();
 };

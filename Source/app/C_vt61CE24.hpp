@@ -267,7 +267,7 @@ public:
     // 0x61CE24 levels, which are folded into this class). Overrides whose body
     // is called directly (D_407D30, Destroy_407E30, SetZ_48D400, SetGraphic_48CAE0,
     // Corpse_48CB20, Less_52AE20) are non-virtual below; the slot keeps the base name.
-    virtual void Reinit_407E50(PTRINT a1, PTRINT a2, int a3, int a4, int a5); // +0x004 0x407E50
+    virtual void Reinit_407E50(PTRINT a1, PTRINT a2, float a3, float a4, float a5); // +0x004 0x407E50
     virtual unsigned char Update_4088C0();                       // +0x024 0x4088C0
     virtual void Relink_407FB0();                                     // +0x02C 0x407FB0
     virtual void Save_407FD0(void* a1);                             // +0x030 0x407FD0
@@ -323,8 +323,8 @@ public:
     virtual int Path_48D820(PTRINT id, float a2, PTRINT a3, int a4, int a5, char a6); // +0x1BC 0x48D820
     virtual int Path_48D790(Point3i pos, float a4, int a5, PTRINT a6, int a7, int a8, int a9); // +0x1C0 0x48D790
     virtual int Path_48D8D0(int id, float a2, float* out);        // +0x1C4 0x48D8D0
-    virtual int Path_48DA30(int id, int a2, PTRINT a3, int a4, int a5, void* a6); // +0x1C8 0x48DA30
-    virtual int Path_48DC00(Point3i pos, int a4, PTRINT a5, PTRINT a6, int a7, int a8,
+    virtual int Path_48DA30(int id, float a2, PTRINT a3, int a4, int a5, void* a6); // +0x1C8 0x48DA30
+    virtual int Path_48DC00(Point3i pos, float a4, PTRINT a5, PTRINT a6, int a7, int a8,
                             int a9, int a10, int a11, void* a12); // +0x1CC 0x48DC00
     virtual int Line_48DCD0(int a1, float* x, float* y, void* pts); // +0x1D0 0x48DCD0
     virtual int Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6); // +0x1DC 0x48E120
@@ -338,7 +338,7 @@ public:
     virtual void* CopyPath_48E5C0(int* out);                                     // +0x1FC 0x48E5C0
     virtual float PathDist_48E710(Vector3 pos);                                     // +0x200 0x48E710
     virtual float PathDist_48E6A0();                                     // +0x204 0x48E6A0
-    virtual void* PathTo_48E790(int* pt, int a2, PTRINT a3);                                     // +0x208 0x48E790
+    virtual void* PathTo_48E790(int* pt, float a2, PTRINT a3);                                     // +0x208 0x48E790
     virtual int ActionKey_408BD0();                                // +0x20C 0x408BD0
     virtual int PathTime_48E9F0();                                     // +0x210 0x48E9F0
     virtual void M_407C50(int unused);                           // +0x214 0x407C50
@@ -350,8 +350,8 @@ public:
     virtual PTRINT GetPath_407CE0();                                    // +0x240 0x407CE0
     virtual int CurActionType_408C00();                                // +0x244 0x408C00
     virtual int HasActionType_408C20(int a1);                                // +0x248 0x408C20
-    virtual int SetPath_48EEB0(void* pts, int a2, int a3, int mode);                                     // +0x250 0x48EEB0
-    virtual int SetPending_48EFC0(void* pts, int a2, int a3, int mode);                                     // +0x254 0x48EFC0
+    virtual int SetPath_48EEB0(void* pts, int a2, float a3, int mode);                                     // +0x250 0x48EEB0
+    virtual int SetPending_48EFC0(void* pts, int a2, float a3, int mode);                                     // +0x254 0x48EFC0
     virtual void Halt_48F170();                                     // +0x258 0x48F170
     virtual void Face_48F190(Vector3* dir, Vector3* up);         // +0x25C 0x48F190
     virtual Vector3 PathPos_48F230();                                     // +0x260 0x48F230
@@ -391,7 +391,7 @@ public:
     virtual int Clear_48DFC0(int x0, int y0, int x1, int y1, float range);                                     // +0x2F8 0x48DFC0
     virtual int Line_48DE30(int* from, int* to, float range, int* out);                                     // +0x2FC 0x48DE30
     virtual int Init_48C330(PTRINT a1, PTRINT a2, int a3, int a4, int a5); // +0x300 0x48C330
-    virtual int SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6, int a7, int a8); // +0x304 0x48EAE0
+    virtual int SetPath_48EAE0(int a1, float x, float y, float z, float a5, int a6, int a7, int a8); // +0x304 0x48EAE0
     virtual void Order_408370(void* a1, float a2, float a3, float a4, int a5, int a6); // +0x308 0x408370
     virtual void Attach_408770(short id);                        // +0x30C 0x408770
     virtual void AttachById_4087D0(int a1);                                // +0x310 0x4087D0
@@ -450,7 +450,7 @@ public:
     };
     char orders_134;                // +0x134
 
-    void Init_48C240(PTRINT a1, PTRINT a2, int a3, int a4, int a5);  // unresolved callee at 0x48C240
+    void Init_48C240(PTRINT a1, PTRINT a2, float a3, float a4, float a5);  // unresolved callee at 0x48C240
     int Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a5);  // base init 0x41A210 (RGE_Animated_Object)
     void Reset_492210();          // 0x492210
     void Set_52C120();            // 0x52C120 (RGE_Static_Object)

@@ -429,7 +429,7 @@ public:
     virtual void v10();
     virtual void v14();
     virtual void v18();
-    virtual void Create_1c(S480C20Player* pl, float x, float y, int z);
+    virtual void Create_1c(S480C20Player* pl, float x, float y, float z);
     virtual void v20();
     virtual char CheckPlacement_24(S480C20Player* pl, float x, float y, int* out_id,
                                    char a4, char a5, int a6, char a7, char a8, char a9,

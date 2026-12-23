@@ -13,7 +13,7 @@
 class RGE_Master_Doppelganger_Object : public RGE_Master_Animated_Object {
 public:
     void* Clone_476A90();
-    void* Make_4769B0(void* world, float x, float y, int a5, void* t);
+    void* Make_4769B0(void* world, float x, float y, float a5, void* t);
     int Copy_4768E0(RGE_Master_Doppelganger_Object* src);
     int Load_476900(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
     int Read_476930(void* f, PTRINT a2, PTRINT a3, int a4);

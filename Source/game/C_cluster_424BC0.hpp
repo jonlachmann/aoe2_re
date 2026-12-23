@@ -14,5 +14,5 @@ public:
     int lastError_4;                  // +0x04
     TDPlayErrorReporter* Init_424BC0(PTRINT v);  // 0x424BC0
     void Post_424BE0(int msg, int param);         // 0x424BE0 post WM_USER to the window
-    void ReportError_424C20(long hr, const char* where);   // 0x424C20
+    void ReportError_424C20(int hr, const char* where);   // 0x424C20
 };

@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_vt6258F8.cpp
 #include "ptrint.h"
+#include "sim/C_cluster_5200F0.hpp"
 #include "ui/C_vt6258F8.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -15,6 +16,7 @@ typedef int (__cdecl *Sprintf1Fn_4FD4A0)(char*, const char*, int);
 #include <string.h>
 #include "globals.hpp"
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
+#include "game/C_lobby_433550.hpp"
 
 typedef void (__cdecl *Log4Fn_4FAB10)(int, const char*, int, int);
 typedef void (__cdecl *Log5Fn_4FB500)(int, int, const char*, int, int);
@@ -502,10 +504,6 @@ public:
 // block (comm +0x15F0, 0x434530, same defaults as 0x4FF020) locks any option;
 // M_42D490 false: hide. Get4FE070 loads the source before &s (the original's
 // lea-after-load order).
-struct T4FE070Src {
-    char pad_00[0x178];
-    int field_178;                // +0x178 settings present
-};
 #pragma intrinsic(strcpy)
 static inline void Init4FE070(T4FF020Settings* s)
 {
@@ -558,8 +556,8 @@ static inline void Init4FE070(T4FF020Settings* s)
 }
 static inline int Get4FE070(T4FF020Settings* s)
 {
-    S434530* src = g_comm_handler_664520->lobby_15f0;
-    return src->GetSettings_434530(s);
+    TLobbyHandler* src = g_comm_handler_664520->lobby_15f0;
+    return src->Presets_434530(s);
 }
 
 #include "globals.hpp"               // g_str_empty_662BE0
@@ -1427,11 +1425,11 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                     g_game_6645c4->playerProfile_1C->ReadSetup2_465120();
             } else {
                 TSound_Driver* snd = g_game_6645c4->soundManager_90;
-                void* mus = g_game_6645c4->soundSystem_80;
+                TSoundMixer* mus = g_game_6645c4->soundSystem_80;
                 if (snd || mus) {
                     PTRINT vol = -10000;
                     if (mus)
-                        vol = ((TPanel*)mus)->Get_4A2060();
+                        vol = mus->Get_4A2060();
                     if (!music_pending_7e4 && vol > -9000) {
                         notify_who_7e8 = who;
                         notify_code_7ec = 1;
@@ -3827,7 +3825,7 @@ void TRIBE_Screen_MP_Setup::UpdateResetButton_4FE070()
     if (g_comm_handler_664520->IsHost_42D490()) {
         if (!g_comm_handler_664520->IsLobbyLaunched_42DBB0())
             goto fail;
-        if (!((T4FE070Src*)(S434530*)g_comm_handler_664520->lobby_15f0)->field_178)
+        if (!g_comm_handler_664520->lobby_15f0->field_178)
             goto ok;
         Init4FE070(&s);
         if (!Get4FE070(&s)) {
@@ -4155,7 +4153,7 @@ void TRIBE_Screen_MP_Setup::ReadSettings_4FF020()
     T4FF020Settings s;
     Init4FE070(&s);
 
-    if (!g_comm_handler_664520->lobby_15f0 || !g_comm_handler_664520->lobby_15f0->GetSettings_434530(&s))
+    if (!g_comm_handler_664520->lobby_15f0 || !g_comm_handler_664520->lobby_15f0->Presets_434530(&s))
         return;
 
     if (s.field_156 && !s.field_155)
