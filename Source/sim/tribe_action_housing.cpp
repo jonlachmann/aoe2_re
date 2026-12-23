@@ -20,7 +20,6 @@ public:
 extern char g_vt_628998f;
 // 0x544CF0 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x628998, code 0x7B, then the 4-byte field +0x40.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 class T628998Action {
 public:
@@ -29,7 +28,7 @@ public:
     virtual void V0();
     short code_04;                // +0x04
     short pad_06;
-    char pad_08[0x40 - 0x08];
+    char pad_08[PAD(0x40 - 0x08, 88)];
     int f40;                      // +0x40
 };
 class C_vt628998_544CF0 : public T628998Action {
@@ -43,7 +42,6 @@ C_vt628998_544CF0::C_vt628998_544CF0(int file, PTRINT unit)
     code_04 = 0x7b;
     sub_4BE980(file, &f40, 4);
 }
-#endif
 
 MATCH_FUNC(0x544D60)
 TRIBE_Action_Housing* TRIBE_Action_Housing::D_544D60(int flags)
@@ -65,7 +63,6 @@ TRIBE_Action_Housing* TRIBE_Action_Housing::Init_544D80(PTRINT a1, int a2)
 
 // 0x544DB0 — dtor: in state 6 (world not in game state 0x29) finish the job
 // through 0x544FD0 first, then the base action dtor 0x409630.
-#ifndef MATCHED_NATIVE
 class C_vt628998_544DB0 : public T628998Action {
 public:
     ~C_vt628998_544DB0();
@@ -80,7 +77,6 @@ C_vt628998_544DB0::~C_vt628998_544DB0()
             ((TRIBE_Action_Housing*)this)->Stop_544FD0();
     }
 }
-#endif
 
 // 0x544E20 — vtable +0x1C: when a, pay the cost (player attribute 1) and go
 // to code 6, or code 0xD when it cannot be paid.

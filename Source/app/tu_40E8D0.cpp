@@ -12,7 +12,6 @@ class Td40eac0 {
 public:
     void Other_40eac0();
 };
-#ifndef MATCHED_NATIVE
 // 0x40E8D0 — rule-system constructor (vtable 0x61D4E4): rule-table base
 // 0x40D830(a1..a4), the global name table (+0x34, 0x52C6B0(0x3F5)) and the
 // rule header (+0x44, 0x411900) as members, a4 per-context table slots
@@ -71,7 +70,7 @@ T_40E8D0::T_40E8D0(short a1, short a2, short a3, short a4)
     : B40E8D0(a1, a2, a3, a4), syms(0x3f5)
 {
     int i;
-    symtabs = (void**)operator new(a4 * 4);
+    symtabs = (void**)operator new(a4 * sizeof(void*));
     for (i = 0; i < a4; i++)
         symtabs[i] = 0;
     cur = line;
@@ -95,7 +94,6 @@ T_40E8D0::T_40E8D0(short a1, short a2, short a3, short a4)
     memset(cond_stack, 0, sizeof(cond_stack));
 }
 #pragma function(memset)
-#endif
 
 MATCH_FUNC(0x40EA00)
 C_vt61D4E4* C_vt61D4E4::D_40EA00(int flags)
@@ -106,7 +104,6 @@ C_vt61D4E4* C_vt61D4E4::D_40EA00(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x40EA20 / 0x40EAC0 — load ctor (rule-table base 0x40DA00(fd)) and dtor of
 // the rule system: per-context symbol tables at +0x3C (count at +0x1C).
 class B40EA20 {
@@ -141,7 +138,7 @@ public:
 MATCH_FUNC(0x40EA20)
 T_40EA20::T_40EA20(int fd) : B40EA20(fd), syms(0x3f5)
 {
-    symtabs = (S40E8D0Tab**)operator new(count_1c * 4);
+    symtabs = (S40E8D0Tab**)operator new(count_1c * sizeof(void*));
     for (int i = 0; i < count_1c; i++)
         symtabs[i] = 0;
 }
@@ -167,7 +164,6 @@ T_40EAC0::~T_40EAC0()
     field_3FC = 0;
     fn_F70 = 0;
 }
-#endif
 
 // 0x40EB90 — forward to the rule-table base 0x40DE50 (caller 0x5C92D0 runs it
 // on the world's +0x1F8 rule system).

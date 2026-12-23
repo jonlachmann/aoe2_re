@@ -44,7 +44,6 @@ void TB5View40E4::AddSN_580B30(int a1, int a2, int a3)
         r->count_0c += a3;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x59BC60 — tribe player load constructor: base player load ctor 0x4A9FD0,
 // then the tribe fields read from fd gated by the data version g_save_version_6611fc,
 // a new tech tree (0x5900E6), resource tracker (0x538660), tech-link object
@@ -60,7 +59,6 @@ void TB5View40E4::AddSN_580B30(int a1, int a2, int a3)
 // clears, memset forms.
 #include "sim/C_cluster_591BC0.hpp"
 extern char g_save_marker_75fc58;
-#endif
 
 // 0x59CE70 — TRIBE_Player save: the base player save (0x4AC4E0), then the
 // player fields, tech tree, resource tracker, the nine per-player
@@ -151,9 +149,7 @@ extern "C" int __cdecl abs(int);
 
 // 0x5A0EE0 — printf-style log through the +0x1068 view (0x411630).
 extern void __cdecl log_411630(void* m, const char* fmt, ...);
-#ifndef MATCHED_NATIVE
 typedef void (__cdecl *FnLog5A0EE0)(void* m, char* s);
-#endif
 
 // 0x5A10F0 / 0x5A1310 — allocate a 4-byte holder for a1, hand it to the
 // world's +0x68 manager (58DB40 / 43D7B0) as (id_9c, holder, 1, a2, a3, a4, a5),
@@ -193,7 +189,6 @@ extern int g_help_unit_count_75FC54;
 extern int g_class_flags_count_65ca20;              // class flag table size
 extern int g_class_flags_65c930[];            // per-class flag bits
 
-#ifndef MATCHED_NATIVE
 
 #include "app/ProgInfo.hpp"   // folded: T5A2800Opts
 
@@ -210,7 +205,6 @@ inline TCursorHelpEntry* FindEntry5A2800(TCursorHelpEntry* arr, int cnt, int id)
     return 0;
 }
 
-#endif
 
 #include "globals.hpp"
 

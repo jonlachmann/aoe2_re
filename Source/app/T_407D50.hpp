@@ -5,7 +5,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class B407D50 {
 public:
     B407D50(int fd, PTRINT a2, int a3);  // 0x48C0B0
@@ -18,4 +17,3 @@ public:
     int Load_407ED0(int fd, PTRINT a2);
     char pad_04[0x138 - 4];
 };
-#endif

@@ -10,6 +10,4 @@ public:
     int z;                 // +8
 };
 
-#ifndef MATCHED_NATIVE
 class R43E7F0 { public: float m[12]; int Reset_487580(); void Rotation_4875B0(float angle, Vector3* axis); Vector3 Mul_487670(const Vector3& v) const; };
-#endif

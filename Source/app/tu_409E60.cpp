@@ -5,11 +5,9 @@
 // ---- from Source/app/C_cluster_40F0C0.cpp
 #include "C_cluster_40F0C0.hpp"
 
-#ifndef MATCHED_NATIVE
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#endif
 
 // Call a 12-byte action descriptor with its declared number of arguments.
 typedef void (__cdecl* Op2Fn1)(int);
@@ -19,9 +17,7 @@ typedef void (__cdecl* Op2Fn4)(int, int, int, int);
 
 // 0x40ED90 — add a rule context: claim a rule set (0x40E2E0) and give it a
 // 0xD3-bucket name table (0x52C6B0) at +0x3C[index].
-#ifndef MATCHED_NATIVE
 #include "app/C_cluster_40E1C0.hpp"
-#endif
 
 // 0x40EE00 — reset rule context idx: reset its rule set (0x40E400) and
 // replace its name table with a fresh 0xD3-bucket one.

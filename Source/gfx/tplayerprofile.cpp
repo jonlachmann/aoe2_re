@@ -231,8 +231,8 @@ TPlayerProfile::TPlayerProfile(char* name, int id, char** tables, int count)
     campaign_count_110 = count;
     campaigns_114 = (PTRINT)tables;
     profile_id_118 = id;
-    slot_134 = (T463320Slot*)new_5F8F60(0x84);
-    slot_138 = (T463320Slot*)new_5F8F60(0x84);
+    slot_134 = (T463320Slot*)new_5F8F60(sizeof(T463320Slot));
+    slot_138 = (T463320Slot*)new_5F8F60(sizeof(T463320Slot));
     slot_134->field_00 = 1;
     slot_134->field_04 = 0xd;
     slot_134->field_08 = 0;
@@ -420,7 +420,7 @@ char TPlayerProfile::SelectCampaign_4642D0(int idx)
     }
     TCampaignProgress** nb = (TCampaignProgress**)calloc_5F8FF0(count_108 + 1, sizeof(void*));
     if (items_10c)
-        memcpy(nb, items_10c, count_108 * 4);
+        memcpy(nb, items_10c, count_108 * sizeof(*nb));
     free_5F90B0(items_10c);
     items_10c = nb;
     items_10c[count_108] = new TCampaignProgress(((TCampaignFile**)campaigns_114)[idx]);

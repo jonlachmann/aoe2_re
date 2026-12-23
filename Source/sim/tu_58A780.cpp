@@ -93,7 +93,7 @@ class T62AAE0XGroup;
 
 // T62AAE0X (the former view of this class) is folded into TRIBE_Command; the
 // executors below see the world and the objects through these views:
-#define world_4x ((T62AAE0XWorld*)(T62AAE0World*)world_4)
+#define world_4x ((T62AAE0XWorld*)(RGE_Game_World*)world_4)
 #define FindX(id) ((T62AAE0XObj*)Find_43A700(id))
 
 #define PB(o) (*(unsigned char*)(c + (o)))
@@ -110,7 +110,6 @@ class T62AAE0XGroup;
 // world 0x5CD1C0, 8 sync error (temp screen + save "syncerr%d.gam"), 9
 // player +0x1BFC and cancel its type-0x50 units' +0x1EE (notify 0x7D), 10
 // player 0x5A3810(3, g_flt_400_62aadc), 11 player AI settings (+0x16C4.. by +4).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "game/C_global_66451C.hpp"
@@ -119,9 +118,7 @@ class T62AAE0XGroup;
 extern int g_flt_400_62aadc;
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 #include "engine-late/C_vt62D238.hpp"   // folded: T58BA90World
-#endif
 
-#ifndef MATCHED_NATIVE   // view keeps a raw world pointer at +0x04
 // 0x58BF30 — command 108 (vtable 0x62AAE0 slot +0x14): tribute amount of
 // resource res from player from to player to; the fee (rate * amount when the
 // amount is positive) is charged on top and both are capped by the sender's
@@ -131,7 +128,6 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 // amt * Rate() loads rate first, Val(have) * rate loads *have first.
 extern double g_dbl_0_61c690;
 
-#endif
 
 #include "sim/T62AAE0XGroup.hpp"   // T62AAE0XGroup
 #include "game/C_cluster_43EB70.hpp"   // T43EB70 unit-grouping helper, T6670AC

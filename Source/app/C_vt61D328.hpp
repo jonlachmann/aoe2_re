@@ -53,7 +53,6 @@ public:
     N40B3B0* Find_40B480(PTRINT id);
 };
 
-#ifndef MATCHED_NATIVE
 // Load-ctor view of this module (0x40A5E0, defined in app/C_vt61D328.cpp):
 // match.py needs the address in the ctor's class name. Derived modules'
 // load ctors (sim 0x54FDB0) construct this base.
@@ -106,4 +105,3 @@ public:
     T_40A5E0(int a1, int fd);
     ~T_40A5E0();                  // 0x40AAA0 (as declared for derived load ctors)
 };
-#endif

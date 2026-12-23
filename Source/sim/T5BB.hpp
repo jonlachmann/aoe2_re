@@ -28,7 +28,7 @@ public:
     int Get_48F970();
     void M_5A19A0();
     void SetTwo_4ACBA0();
-    char pad_04[0x98 - 0x04];
+    char pad_04[PAD(0x98 - 0x04, 184)];
     char* field_98;               // +0x98 (session player name)
 };
 extern "C" void sub_556D50(int a1, int a2, PTRINT a3);
@@ -36,16 +36,16 @@ class T5BB_Unit { public: int IsPlaying_520C40(); void Stop_520BA0(); };
 #include "ui/C_cluster_51FB60.hpp"   // folded: T5BB_Obj
 class T5BB_Scene {
 public:
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 72)];
     short count_38;               // +0x38
     RGE_Sound** objs_3c;           // +0x3C
-    char pad_40[0x48 - 0x40];
+    char pad_40[PAD(0x48 - 0x40, 16)];
     short count_48;               // +0x48
     T5BB_Player** players_4c;     // +0x4C
-    char pad_50[0x94 - 0x50];
+    char pad_50[PAD(0x94 - 0x50, 116)];
     short field_94;               // +0x94 local player index
-    char pad_96[0x1f8 - 0x96];
-    int field_1f8;                // +0x1F8
+    char pad_96[PAD(0x1f8 - 0x96, 442)];
+    PTRINT field_1f8;                // +0x1F8
     void InitScripts_5C9A50();
     void RegisterAnims_5C9B90();
     void ResetScripts_5C9DC0();

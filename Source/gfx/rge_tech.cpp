@@ -5,6 +5,7 @@
 // ---- from Source/gfx/C_vt62094C.cpp
 // RGE_Tech — bodies moved out of free_gfx.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -98,18 +99,17 @@ typedef int(__cdecl* Sprintf5_462BA0)(char*, char*, char*, char*, char*);
 MATCH_FUNC(0x462500)
 RGE_Tech* RGE_Tech::Init_462500(int fd)
 {
-#ifndef MATCHED_NATIVE
-    *(int*)&vtbl = 0x62094c;
+    SET_VTABLE(this, 62094C);
     rge_read_4BE980(fd, &count_08, 4);
     if (count_08 > 0) {
-        techs_04 = (T4629C0Tech*)calloc_5F8FF0(count_08, 0x2c);
+        techs_04 = (T4629C0Tech*)calloc_5F8FF0(count_08, sizeof(T4629C0Tech));
         for (int i = 0; i < count_08; i++) {
             T4629C0Tech* base = techs_04;
             rge_read_4BE980(fd, base->name_02, 0x1f);   // (sic) always tech 0
             T4629C0Tech* t = &base[i];
             rge_read_4BE980(fd, &t->effect_count_24, 2);
             if (t->effect_count_24 > 0) {
-                t->effects_28 = (T4629C0Effect*)calloc_5F8FF0(t->effect_count_24, 0xc);
+                t->effects_28 = (T4629C0Effect*)calloc_5F8FF0(t->effect_count_24, sizeof(T4629C0Effect));
                 for (int j = 0; j < t->effect_count_24; j++) {
                     T4629C0Effect* e = &t->effects_28[j];
                     rge_read_4BE980(fd, &e->type_00, 1);
@@ -125,7 +125,6 @@ RGE_Tech* RGE_Tech::Init_462500(int fd)
         techs_04 = 0;
         count_08 = 0;
     }
-#endif
     return this;
 }
 
@@ -141,14 +140,12 @@ RGE_Tech* RGE_Tech::D_462650(int flags)
 MATCH_FUNC(0x462670)
 RGE_Tech* RGE_Tech::Init_462670(char* name)
 {
-#ifndef MATCHED_NATIVE
-    *(int*)&vtbl = 0x62094c;
-#endif
+    SET_VTABLE(this, 62094C);
     void* f = fopen_5FCE01(name, "r");
     if (f != 0) {
         int n;
         if (fscanf_5FE1FC(f, "%d %d", &count_08, &n) != -1) {
-            techs_04 = (T4629C0Tech*)calloc_5F8FF0(count_08, 0x2c);
+            techs_04 = (T4629C0Tech*)calloc_5F8FF0(count_08, sizeof(T4629C0Tech));
             for (int i = 0; i < n; i++) {
                 int id;
                 fscanf_5FE1FC(f, "%d", &id);
@@ -188,9 +185,7 @@ RGE_Tech* RGE_Tech::Init_462670(char* name)
 MATCH_FUNC(0x462850)
 void RGE_Tech::Dtor_462850()
 {
-#ifndef MATCHED_NATIVE
-    *(int*)&vtbl = 0x62094c;
-#endif
+    SET_VTABLE(this, 62094C);
     for (short i = 0; i < count_08; i++) {
         if (techs_04[i].effects_28)
             free_5F90B0(techs_04[i].effects_28);

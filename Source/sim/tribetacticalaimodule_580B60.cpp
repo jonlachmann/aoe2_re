@@ -45,7 +45,7 @@ public:
 
 // 0x5812A0 — this unused (called from 0x43F532): o is usable when its type
 // (+0x08) has no +0x1B1 flag and slot +0x118 is at least 0.81.
-struct T5812A0Type { char pad_00[0x1b1]; char f1b1; };
+struct T5812A0Type { char pad_00[PAD(0x1b1, 545)]; char f1b1; };
 
 // 0x581340 — form new groups (type 100 from 0x57E4E0's candidates at sn[227]%,
 // type 102 from 0x57F0E0's at sn[228]%): split list +0xCB8 with the grouping
@@ -116,12 +116,12 @@ public:
     int id_04;                    // +0x04
     RGE_Master_Static_Object* type_08;         // +0x08
     class RGE_Player* owner_0c; // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     char pad_40[0x48 - 0x40];
     unsigned char state_48;       // +0x48
-    char pad_49[0x130 - 0x49];
+    char pad_49[PAD(0x130 - 0x49, 279)];
     T582730Acts* acts_130;        // +0x130
 };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -133,26 +133,6 @@ public:
 // Garrison building view for 0x5836B0: type hit points (+0x2A) and capacity
 // (+0x30), garrison list (+0x24), hit points (+0x30), slot +0x128 range.
 #include "types/game/T5836B0Units.h"
-class T5836B0Obj {
-public:
-    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00C(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01C();
-    virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02C(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03C();
-    virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04C(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05C();
-    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06C(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07C();
-    virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08C(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09C();
-    virtual void v0A0(); virtual void v0A4(); virtual void v0A8(); virtual void v0AC(); virtual void v0B0(); virtual void v0B4(); virtual void v0B8(); virtual void v0BC();
-    virtual void v0C0(); virtual void v0C4(); virtual void v0C8(); virtual void v0CC(); virtual void v0D0(); virtual void v0D4(); virtual void v0D8(); virtual void v0DC();
-    virtual void v0E0(); virtual void v0E4(); virtual void v0E8(); virtual void v0EC(); virtual void v0F0(); virtual void v0F4(); virtual void v0F8(); virtual void v0FC();
-    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11C();
-    virtual void v120(); virtual void v124();
-    virtual float Range_128();    // +0x128
-    int id_04;                    // +0x04
-    RGE_Master_Static_Object* type_08;         // +0x08
-    char pad_0c[0x24 - 0x0c];
-    T5836B0Units* units_24;       // +0x24
-    char pad_28[0x30 - 0x28];
-    float hp_30;                  // +0x30
-};
 
 // 0x583930 — for each of the player's buildings (+0x1990) that is alive
 // (state <= 2), holds units (+0x24 list) and is not busy (slot +0x104):
@@ -162,13 +142,11 @@ public:
 // through the world's +0x68 commander (0x58E5E0).
 // Matched by reading each list id into a local before the world lookup
 // (the original evaluates the id first; fixed registers and frame slots too).
-#ifndef MATCHED_NATIVE
 class T583930Obj;
 #include "ui/T49AD80List.hpp"   // folded: AttachList627428, GarList52E420, List537610, S52AE20A, S531B00Node, T53ECA0Group, T583930Units
 #include "sim/T583930Obj.hpp"   // T583930Obj
 class T583930Cmd { public: void Order_58E5E0(T583930Obj** objs, int n, float x, float y, int kind, PTRINT target); };
 struct T583930InfoW { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
-#endif
 
 // 0x583DD0 — at most every 3 s: scatter list +0x148 (8 tiles) away from a
 // class-0x2D object id, list +0x118 (4 tiles) from anything else.
@@ -202,10 +180,8 @@ extern unsigned int g_ai_group_bit_masks_629bb8[32];   // 0x629BB8 single-bit ma
 // (orig after), the strcpy setup before the node's +0x00 store (orig after
 // +0x118), and at the end ours pops edi early and puts +0x1058/+0x1068 before
 // the +0x104C/+0x1050 edx stores (sched: edx stores lack the ebp->pop edge).
-#ifndef MATCHED_NATIVE
 #include <string.h>
 extern char g_str_no_target_659c64[];
-#endif
 
 // 0x571B70 — load constructor of the tactical AI module (vtable 0x629C5C,
 // base AI module 0x4119E0): builds the id lists, the group ring sentinel
@@ -224,10 +200,8 @@ extern char g_str_no_target_659c64[];
 // +0x1094) fix +0xD0C but move `or ecx,-1` above +0xD08 (pos_1078 through an
 // inline Zero() takes three off). The original seems to want +0xD08 chained
 // and +0xD0C not, which no count gives here; the node strcpy setup is unchanged.
-#ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
-#endif
 
 // 0x573360 — destructor of the tactical AI module: disband every group
 // (0x57FD30), free the +0xF30 nodes (0x582100); the member lists free
@@ -262,15 +236,11 @@ static inline RGE_Game_World* W573CC0() { return g_game_6645c4->world_41C; }
 
 #include "sim/C_cluster_55FA40.hpp"   // C_cluster_55FA40::Find_568DA0 (the +0x1658 object)
 
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: S4153Vec, S417A40Pt, S418930Pt, S62A544Pt, Pos55E710, Pt565B80, Int568DA0, T57C830Pt
 // local view kept: slots +0x1BC/+0x1C0 (RGE_Action_Object::Path_48D820/48D790) are declared with int
 // parameters; these calls pass a float range / a by-value tile point.
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "sim/T577890Slot.hpp"   // T577890Slot
-#endif
 
 // Local view of a Get_410F20 result for the class tests of 0x577A90/0x577B30.
 #include "types/game/M401930.h"
@@ -332,12 +302,10 @@ typedef void (__cdecl *FnLog579600)(void* self, const char* fmt, int id);
 // Notes: the accessors are macros (inline helpers exhaust VC6's inline budget here
 // and the list AddUnique/Grow stop inlining); case 0x88 written before 0x201 in
 // source (body order puts it after) fixes its register rotation.
-#ifndef MATCHED_NATIVE
 #include "sim/T579AF0Act.hpp"   // T579AF0Act
 #define Own579AF0(o) ((C_vt629C5C_World*)(o)->owner_int_0c)
 #define Type579AF0(o) ((RGE_Master_Static_Object*)(o)->master_08)
 #define Act579AF0(o) UNIT_AI(o)
-#endif
 #undef Own579AF0
 #undef Type579AF0
 #undef Act579AF0
@@ -354,9 +322,7 @@ typedef void (__cdecl *FnLog579600)(void* self, const char* fmt, int id);
 
 #include "sim/T57C4D0Retask.hpp"   // T57C4D0Retask
 
-#ifndef MATCHED_NATIVE
 #include "sim/T57CCA0Retask.hpp"   // T57CCA0Retask
-#endif
 
 // 0x57DE40 — rebuild the group set: disband empty groups, make a 0x6D
 // group per unit in +0xCB8, then grow/shrink the 0x65 groups to
@@ -388,7 +354,6 @@ extern int g_order_group_ids_6670ac;
 #include "C_cluster_411D20.hpp"
 #include "app/C_vt61CE24.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T584300Type, T583FA0Type
 
 // 0x584300 — slot 54 (update). Class 0x3B units (not type 0x2C0) that are
@@ -401,7 +366,6 @@ extern int g_order_group_ids_6670ac;
 // folds into fsubr, the original keeps fchs; fadd.
 #include "sim/C_vt627094.hpp"   // folded: T584300Found
 #include "engine-late/C_vt62D238.hpp"   // folded: T584300World
-#endif
 
 // 0x580B60 — 1 when the retasker (+0x5278, 0x59EF50) accepts unit id.
 MATCH_FUNC(0x580B60)
@@ -432,11 +396,11 @@ void TribeTacticalAIModule::AllyMessage_580BF0(int a, int b, int c)
     if (sn_coop_share_attacking_4b8 != 1)
         return;
     C_vt629C5C_Owner* p = player_f4;
-    unsigned int now = p->info_f0->clock_8c->time_10;
+    unsigned int now = p->info_f0->clock_8c->world_time_10;
     if ((int)(now - time_ec4) / 1000 < sn_coop_share_attacking_interval_4bc)
         return;
     time_ec4 = now;
-    RGE_Game_World* w = (RGE_Game_World*)(C_vt629C5C_Clock*)p->info_f0->clock_8c;
+    RGE_Game_World* w = (RGE_Game_World*)(RGE_Game_World*)p->info_f0->clock_8c;
     int i;
     if (((TRIBE_World*)w)->field_216 == 0xff) {
         int k = 0;
@@ -651,7 +615,7 @@ void TribeTacticalAIModule::Form_581340()
             g->target_id_fc = -1;
             g->f100 = -1;
             g->f44 = 0;
-            { unsigned* p = &g->flags_1a0.bits; *p |= g_ai_group_busy_flag_629d04; }
+            { unsigned* p = (unsigned*)&g->flags_1a0.bits; *p |= g_ai_group_busy_flag_629d04; }
             for (int j = 0; j < cnt; j++) {
                 if (done >= n)
                     break;
@@ -687,9 +651,8 @@ bool TribeTacticalAIModule::M_581510(int id)
 MATCH_FUNC(0x5815E0)
 void TribeTacticalAIModule::M_5815E0(int id, PTRINT target)
 {
-#ifndef MATCHED_NATIVE
     int ids[50];
-    PTRINT foes[50];
+    int foes[50];
     T5E2CF0Obj1E4* est = g_game_6645c4->world_41C->obj_1e4;
     if (!est)
         return;
@@ -846,7 +809,6 @@ void TribeTacticalAIModule::M_5815E0(int id, PTRINT target)
         }
         break;
     }
-#endif
 }
 
 // 0x581F10 — once a minute, send idle candidates (list +0x118) to the
@@ -889,7 +851,6 @@ void TribeTacticalAIModule::Rally_581F10()
 MATCH_FUNC(0x582100)
 void TribeTacticalAIModule::FreeNodes_582100()
 {
-#ifndef MATCHED_NATIVE
     T629C5CNodeF30* next;
     for (T629C5CNodeF30* n = nodes_f30.next_11c; n != &nodes_f30; n = next) {
         if (!n)
@@ -899,7 +860,6 @@ void TribeTacticalAIModule::FreeNodes_582100()
         next = n->next_11c;
         free_5F90B0(n);
     }
-#endif
 }
 
 MATCH_FUNC(0x582160)
@@ -929,7 +889,6 @@ int TribeTacticalAIModule::Near_582160(int i, RGE_Action_Object* target)
 MATCH_FUNC(0x582250)
 char TribeTacticalAIModule::Retarget_582250(unsigned int start, unsigned int budget)
 {
-#ifndef MATCHED_NATIVE
     if (player_f4->f36bc > 0)
     for (;;) {
         switch (phase_1084) {
@@ -1020,7 +979,6 @@ char TribeTacticalAIModule::Retarget_582250(unsigned int start, unsigned int bud
             return 1;
         }
     }
-#endif
     return 1;
 }
 
@@ -1104,7 +1062,6 @@ int TribeTacticalAIModule::Cost_582960(short type)
 MATCH_FUNC(0x582B90)
 void TribeTacticalAIModule::Dropsite_582B90(RGE_Action_Object* o)
 {
-#ifndef MATCHED_NATIVE
     if (o) {
         switch (o->master_08->id_10) {
         case 0x6d:
@@ -1123,7 +1080,6 @@ void TribeTacticalAIModule::Dropsite_582B90(RGE_Action_Object* o)
             break;
         }
     }
-#endif
 }
 
 // 0x582C10 — every tracked record of resource slot `slot` whose unit is
@@ -1132,7 +1088,6 @@ void TribeTacticalAIModule::Dropsite_582B90(RGE_Action_Object* o)
 MATCH_FUNC(0x582C10)
 void TribeTacticalAIModule::Reassign_582C10(int slot)
 {
-#ifndef MATCHED_NATIVE
     int tried[4];
     for (int i = 0; i < recCount_a14; i++) {
         if (recs_564[i].f4 == slot) {
@@ -1142,7 +1097,6 @@ void TribeTacticalAIModule::Reassign_582C10(int slot)
                 Keep_582CE0(&recs_564[i], tried, timeGetTime());
         }
     }
-#endif
 }
 
 // 0x582CE0 — mark e's slot tried and re-assign it (0x57CCA0); on failure
@@ -1329,22 +1283,22 @@ void TribeTacticalAIModule::Garrison_5836B0(RGE_Action_Object* b, RGE_Action_Obj
 {
     if (!b || !threat)
         return;
-    T5836B0Obj* m;
+    RGE_Static_Object* m;
     if (b->master_08->cls_16 == 0x6d)
-        m = (T5836B0Obj*)b;
+        m = (RGE_Static_Object*)b;
     else
-        m = (T5836B0Obj*)player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+        m = (RGE_Static_Object*)player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     if (!m)
         return;
-    if (!(m->type_08->hit_points_2a * 0.2f < m->hp_30))
+    if (!(m->master_08->hit_points_2a * 0.2f < m->hp_30))
         return;
     float d = UNIT(m)->Dist_52B460(UNIT(threat));
-    if (m->Range_128() - 0.5f < d)
+    if (m->GetMaxRange_128() - 0.5f < d)
         return;
-    int have = m->units_24 == 0 ? 0 : m->units_24->count_4;
+    int have = ((T49AD80List*)m->objects_24) == 0 ? 0 : ((T49AD80List*)m->objects_24)->count_4;
     int room = 20;
-    if (m->type_08->garrison_capacity_30 - have <= 20)
-        room = m->type_08->garrison_capacity_30 - have;
+    if (m->master_08->garrison_capacity_30 - have <= 20)
+        room = m->master_08->garrison_capacity_30 - have;
     int n = 0;
     RGE_Action_Object* units[20];
     T629C5CList* l = &list_f8;
@@ -1362,14 +1316,13 @@ void TribeTacticalAIModule::Garrison_5836B0(RGE_Action_Object* b, RGE_Action_Obj
         }
     }
     if (n > 0)
-        player_f4->info_f0->clock_8c->cmd_68->Order_58E4A0(units, n, 5, 0, (RGE_Action_Object*)m, -1.0f, -1.0f, -1);
+        ((T629C5CCmd*)player_f4->info_f0->clock_8c->sim_68)->Order_58E4A0(units, n, 5, 0, (RGE_Action_Object*)m, -1.0f, -1.0f, -1);
 }
 
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 MATCH_FUNC(0x583930)
 void TribeTacticalAIModule::Garrison_583930()
 {
-#ifndef MATCHED_NATIVE
     int n = player_f4->list_1990.count;
     for (int i = 0; i < n; i++) {
         int id = player_f4->list_1990.AtG(i);
@@ -1408,7 +1361,6 @@ void TribeTacticalAIModule::Garrison_583930()
             }
         }
     }
-#endif
 }
 
 // 0x583C40 — push every idle (action id -1) live unit of list within range of
@@ -1437,7 +1389,7 @@ void TribeTacticalAIModule::Scatter_583C40(RGE_Action_Object* src, T629C5CList* 
 MATCH_FUNC(0x583DD0)
 void TribeTacticalAIModule::Scatter_583DD0(PTRINT id)
 {
-    unsigned int now = player_f4->info_f0->clock_8c->time_10;
+    unsigned int now = player_f4->info_f0->clock_8c->world_time_10;
     if (now - time_109c < 3000)
         return;
     time_109c = now;
@@ -1455,7 +1407,7 @@ void TribeTacticalAIModule::Scatter_583DD0(PTRINT id)
 MATCH_FUNC(0x583E60)
 void TribeTacticalAIModule::ScatterFrom_583E60(PTRINT id)
 {
-    unsigned int now = player_f4->info_f0->clock_8c->time_10;
+    unsigned int now = player_f4->info_f0->clock_8c->world_time_10;
     if (now - time_1098 < 3000)
         return;
     time_1098 = now;
@@ -1464,7 +1416,7 @@ void TribeTacticalAIModule::ScatterFrom_583E60(PTRINT id)
         return;
     if (player_f4->info_f0->clock_8c->map_34->TerrainAt_481740((int)o->world_x_38, (int)o->world_y_alias_3c) != 2)
         return;
-    player_f4->info_f0->clock_8c->cmd_68->Order_58E5E0(&o, 1, o->world_x_38, o->world_y_alias_3c, 0, -1);
+    ((T629C5CCmd*)player_f4->info_f0->clock_8c->sim_68)->Order_58E5E0(&o, 1, o->world_x_38, o->world_y_alias_3c, 0, -1);
     Scatter_583C40(o, &list_118, 2.0f, 5.0f);
     Scatter_583C40(o, &list_f8, 2.0f, 5.0f);
 }

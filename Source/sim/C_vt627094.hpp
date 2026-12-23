@@ -38,10 +38,10 @@ struct T627094Tile {
 };
 
 struct T627094Map {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     int field_08;                 // +0x08 width
     int field_0c;                 // +0x0c height
-    char pad_10[0x8e8c - 0x10];
+    char pad_10[PAD(0x8e8c - 0x10, 36864)];
     T627094Tile** field_8e8c;     // +0x8e8c rows
     char pad_8e90[0x8e98 - 0x8e90];
     float field_8e98;             // +0x8e98
@@ -49,7 +49,7 @@ struct T627094Map {
     char pad_8ea0[0x8eb2 - 0x8ea0];
     short field_8eb2;             // +0x8eb2
     short field_8eb4;             // +0x8eb4
-    char pad_8eb6[0x8eec - 0x8eb6];
+    char pad_8eb6[PAD(0x8eec - 0x8eb6, 90)];
     class T627094Sounds* field_8eec; // +0x8eec
     void ToScreen_482270(short* sx, short* sy, float x, float y, float z, short a, short b);
     void Fill_47C740(PTRINT x0, PTRINT y0, PTRINT x1, PTRINT y1, int a);
@@ -146,7 +146,7 @@ public:
     virtual float Sum_7C(int n, struct T52B2C0Pair* p, float scale, int a4, int a5); // +0x07C 0x52B2C0
     virtual void Turn_48E940(int steps);                                       // +0x080 0x52B300 (unit 0x48E940)
     virtual bool IsReloaded_407B30();                                                   // +0x084 0x407B30
-    virtual void SetHeldAttribute_52B330(unsigned short a, float b);                          // +0x088 0x52B330
+    virtual void SetHeldAttribute_52B330(short a, float b);                          // +0x088 0x52B330
     virtual void SetAttr_52B350(float v, char add, char clamp);                // +0x08C 0x52B350
     virtual int OrderHeal_090(PTRINT, int);                                              // +0x090 627844 5357F0 (Task_5357F0: name clashes with a non-virtual body)
     virtual char Heal_94(float);                                                 // +0x094 627094 52B3A0 627844 536B20 627428 52DBA0

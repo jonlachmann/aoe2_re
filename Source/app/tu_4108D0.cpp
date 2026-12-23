@@ -20,7 +20,6 @@ public:
 // ctor 0x411450, dtor 0x4114F0) and a real id-list member (inline ctor/dtor)
 // so the EH states (0 = base, 1 = list) and the compiler vptr stores come out.
 // The inlined Add() gives the id its own register (ebp) like the original.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 class B410970 {
 public:
@@ -105,9 +104,8 @@ public:
 // stores: a dead call inside an inline member-init helper reproduces it (the
 // front end opens the EH state, the optimizer drops the call and the stores).
 // Without it VC6 SP5 drops the frame (no call after the base ctor).
-static inline C_vt61D5A8_World* Id_4108D0(C_vt61D5A8_World* w) { if (0) free_5F90B0(0); return w; }
+static inline C_vt61D5A8_World* Id_4108D0(C_vt61D5A8_World* w) { if (0) free_5F90B0((void*)0); return w; }
 
-#endif
 
 // 0x410BA0 — save: id count, then every id (read through the growing At()).
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
@@ -131,13 +129,11 @@ extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
 typedef void (__cdecl* FnLog411630_3)(AIModule* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog411630_2)(AIModule* m, char* fmt);
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4108D0)
 C_vt61D5A8_4108D0::C_vt61D5A8_4108D0(int a4, int player, C_vt61D5A8_World* w)
-    : B410970((char*)0x64d3c4, 0x3e8, player, a4), world_f0(Id_4108D0(w))
+    : B410970((char*)ADDR(0x64d3c4), 0x3e8, player, a4), world_f0(Id_4108D0(w))
 {
 }
-#endif
 
 MATCH_FUNC(0x410950)
 C_vt61D5A8* C_vt61D5A8::D_410950(int flags)
@@ -148,10 +144,9 @@ C_vt61D5A8* C_vt61D5A8::D_410950(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x410970)
 C_vt61D5A8_410970::C_vt61D5A8_410970(int player, C_vt61D5A8_World* w, int fd)
-    : B410970((char*)0x64d3c4, 0x3e8, player, 0), world_f0(w)
+    : B410970((char*)ADDR(0x64d3c4), 0x3e8, player, 0), world_f0(w)
 {
     int n;
     sub_4BE980(fd, &n, 4);
@@ -161,15 +156,12 @@ C_vt61D5A8_410970::C_vt61D5A8_410970(int player, C_vt61D5A8_World* w, int fd)
         ids.Add(id);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x410B20)
 C_vt61D5A8_410B20::~C_vt61D5A8_410B20()
 {
     world_f0 = 0;
 }
-#endif
 
 MATCH_FUNC(0x410BA0)
 int C_vt61D5A8::Save_410BA0(int fd)

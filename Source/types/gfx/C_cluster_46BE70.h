@@ -35,9 +35,9 @@ public:
     virtual void Vt_28();  // slot 28
     virtual void Vt_29();  // slot 29
     virtual int Kind_78();  // slot 30
-    char pad_4[0xAC];
+    char pad_4[PAD(0xAC, 180)];
     float f_b0;  // +0xB0 aka field_b0
-    char pad_b4[0x40];
+    char pad_b4[PAD(0x40, 104)];
     int f_f4;  // +0xF4 aka field_f4
     void Remove_46BE70(int);
     int M_46C0E0(int);

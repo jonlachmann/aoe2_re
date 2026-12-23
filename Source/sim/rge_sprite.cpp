@@ -83,13 +83,13 @@ RGE_Sprite* RGE_Sprite::Init_525080(int fd, RGE_Sound** sounds, RGE_Color_Table*
         editor_flag_75 = 0;
     sound_3c = (idx >= 0) ? sounds[idx] : 0;
     if (count_36 > 0) {
-        data_38 = (T525Delta*)calloc_5F8FF0(count_36, 0x10);
+        data_38 = (T525Delta*)calloc_5F8FF0(count_36, sizeof(T525Delta));
         sub_4BE980(fd, data_38, count_36 * 16);
     } else {
         data_38 = 0;
     }
     if (attack_sound_used_40) {
-        ents_44 = (T525Ent*)calloc_5F8FF0(count_60, 0x14);
+        ents_44 = (T525Ent*)calloc_5F8FF0(count_60, sizeof(T525Ent));
         for (int i = 0; i < count_60; i++) {
             for (int j = 0; j < 3; j++) {
                 short k;
@@ -144,7 +144,7 @@ RGE_Sprite* RGE_Sprite::Init_525300(void* f, short id, RGE_Sound** sounds)
     if (flag8)
         sequence_type_70 += 8;
     if (count_36 > 0) {
-        data_38 = (T525Delta*)calloc_5F8FF0(count_36, 0x10);
+        data_38 = (T525Delta*)calloc_5F8FF0(count_36, sizeof(T525Delta));
         for (short i = 0; i < count_36; i++) {
             fscanf_5FE1FC(f, " %hd %hd %hd %hd", &data_38[i].id_00, &data_38[i].x_08,
                 &data_38[i].y_0a, &data_38[i].frame_0c);
@@ -153,7 +153,7 @@ RGE_Sprite* RGE_Sprite::Init_525300(void* f, short id, RGE_Sound** sounds)
         data_38 = 0;
     }
     if (attack_sound_used_40) {
-    ents_44 = (T525Ent*)calloc_5F8FF0(count_60, 0x14);
+    ents_44 = (T525Ent*)calloc_5F8FF0(count_60, sizeof(T525Ent));
     for (short i = 0; i < count_60; i++) {
         for (int j = 0; j < 3; j++)
             ents_44[i].val[j] = -1;
@@ -354,14 +354,12 @@ bool RGE_Sprite::Frame_525A40(int a1, int a2, int* frame)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
 void __cdecl sub_499BC0(char** dst, char* a, char* b);   // *dst = a + b (allocated)
 void __cdecl sub_619860(int color);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "globals.hpp"
 struct S7407B0 { char pad_00[0x78]; short* field_78; };
 extern S7407B0* g_draw_list_7407b0;
-#endif
 
 // 0x525B00 — draw the record: lazily load <name>.shp (timed into app stat
 // slot 0xB), set the shared draw globals, pick the colour from table_18 or the
@@ -369,7 +367,6 @@ extern S7407B0* g_draw_list_7407b0;
 MATCH_FUNC(0x525B00)
 void RGE_Sprite::Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal, TDrawArea* area, unsigned char a7)
 {
-#ifndef MATCHED_NATIVE
     char* name = 0;
     int frame;
     if (a2 >= count_5e)
@@ -414,7 +411,6 @@ void RGE_Sprite::Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal,
             entry_1c->Draw_51EFF0(area, x, y, frame, 0);
         }
     }
-#endif
 }
 
 // 0x525D20 — draw a sprite: with a delta list, draw every child whose frame
@@ -507,7 +503,6 @@ char RGE_Sprite::Draw_525F50(int frame, int a2, int x, int y, RGE_Color_Table* p
 MATCH_FUNC(0x526060)
 int RGE_Sprite::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
 {
-#ifndef MATCHED_NATIVE
     if (entry_1c == 0) {
         if (is_loaded_14) {
             char* name = 0;
@@ -521,9 +516,6 @@ int RGE_Sprite::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
         }
     }
     return entry_1c->FrameRect_51EB90(x0, y0, x1, y1, frame);
-#else
-    return 0;
-#endif
 }
 
 // 0x526160 — the record's (minx, miny, maxx, maxy) box: lazily load
@@ -533,7 +525,6 @@ int RGE_Sprite::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
 MATCH_FUNC(0x526160)
 int RGE_Sprite::Box_526160(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2)
 {
-#ifndef MATCHED_NATIVE
     if (entry_1c == 0) {
         if (is_loaded_14) {
             char* name = 0;
@@ -571,9 +562,6 @@ int RGE_Sprite::Box_526160(short* minx, short* miny, short* maxx, short* maxy, i
     if ((*minx || *maxx) && (*miny || *maxy))
         return 1;
     return 0;
-#else
-    return 0;
-#endif
 }
 
 // 0x526350 — grow the (minx, miny, maxx, maxy) box by this record's frame
@@ -713,7 +701,6 @@ char RGE_Sprite::Hit_526470(short x, short y, int frame, int a4)
 MATCH_FUNC(0x526550)
 char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
 {
-#ifndef MATCHED_NATIVE
     int f;
     int x0, y0, x1, y1;
     if (entry_1c == 0) {
@@ -752,7 +739,6 @@ char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
     case 0:
         return 0;
     }
-#endif
     return 0;
 }
 
@@ -765,7 +751,6 @@ char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
 // (0x2C bytes, 0x41B020) when +0x70 bit0 is set, else the static one (0x18
 // bytes, 0x41AC60, shadow on). The players take (record, a2, a1). The
 // stand-in ctors give the original's EH states; bodies are VC6-only.
-#ifndef MATCHED_NATIVE
 class T526710Anim { public: T526710Anim(RGE_Sprite* g, int a2, PTRINT a3); char pad_00[0x2c]; };
 class T526710Static { public: T526710Static(RGE_Sprite* g, int a2, PTRINT a3, unsigned char shadow); char pad_00[0x18]; };
 MATCH_FUNC(0x526710)
@@ -775,7 +760,6 @@ void* RGE_Sprite::MakeSprite_526710(PTRINT a1, int a2)
         return new T526710Anim(this, a2, a1);
     return new T526710Static(this, a2, a1, 1);
 }
-#endif
 
 // 0x5267D0 — 1 when any delta child (or, without a delta list, this record)
 // has +0x29 <= 5.

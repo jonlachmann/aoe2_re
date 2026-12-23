@@ -24,7 +24,7 @@ struct ScoreItem5C30C0 {
 };
 
 class RGE_Game_World;
-struct ScorePlayer5C30C0;
+class RGE_Player;
 class RGE_Victory_Conditions;
 
 // Unit master (type record) fields the victory checks read.
@@ -49,7 +49,7 @@ struct ScoreNode5C30C0 {
     unsigned char type;           // +0x00 condition kind 0..12 (0x5D0820)
     char pad_01[3];
     int obj_type;                 // +0x04 unit type id
-    ScorePlayer5C30C0* player;    // +0x08 target player (0 = any)
+    RGE_Player* player;    // +0x08 target player (0 = any)
     float x0;                     // +0x0C area
     float y0;                     // +0x10
     float x1;                     // +0x14
@@ -72,26 +72,7 @@ struct ScoreNode5C30C0 {
 };
 
 // Player fields the score code reads.
-struct ScorePlayer5C30C0 {
-    char pad_00[0x74];
-    RGE_Master_Static_Object** masters_74; // +0x74 unit type table (0x5D15A0)
-    ScoreObjList5C30C0* objects;  // +0x78
-    char pad_7c[0x84 - 0x7c];
-    RGE_Victory_Conditions* score;      // +0x84
-    VisGrid* explore;  // +0x88
-    RGE_Game_World* world;      // +0x8C
-    char pad_90[0x9C - 0x90];
-    int id;                       // +0x9C
-    char pad_a0[0xA2 - 0xA0];
-    char state_a2;                // +0xA2 2 = resigned/defeated
-    char pad_a3;
-    int num_attributes;           // +0xA4
-    float* attributes;            // +0xA8
-    char pad_ac[0xd4 - 0xac];
-    unsigned char* diplomacy;     // +0xD4 stance to each player (0 = ally)
-    char pad_d8[0x154 - 0xd8];
-    unsigned char allied_victory; // +0x154
-};
+#include "ui/C_vt622368.hpp"   // folded: Fg5CFPlayer, T548BC0Player, T5336C0Player, ScorePlayer5C30C0
 
 #include "engine-late/C_vt62D238.hpp"   // folded: ScoreWorld5C30C0
 
@@ -101,7 +82,7 @@ public:
     PTRINT vtbl_0;                   // +0x00
     struct ScoreNode5C30C0* head_4; // +0x04 node list (0x5D0760)
     int node_count_8;                  // +0x08
-    ScorePlayer5C30C0* owner_C;   // +0x0C
+    RGE_Player* owner_C;   // +0x0C
     unsigned char state_10;       // +0x10
     char pad_11[0x14 - 0x11];
     ScoreItem5C30C0* items_14;                 // +0x14
@@ -110,8 +91,8 @@ public:
     int field_20;                 // +0x20
     int field_24;                 // +0x24
 
-    RGE_Victory_Conditions* Init_5D0370(ScorePlayer5C30C0* owner);
-    RGE_Victory_Conditions* Load_5CFFB0(ScorePlayer5C30C0* owner, int fd, int* remap, char has_ver); // 0x5CFFB0 load ctor
+    RGE_Victory_Conditions* Init_5D0370(RGE_Player* owner);
+    RGE_Victory_Conditions* Load_5CFFB0(RGE_Player* owner, int fd, int* remap, char has_ver); // 0x5CFFB0 load ctor
     bool Check_5D17D0();          // 0x5D17D0 state +0x10 == 2 (ui S4ACC84 view calls it)
     void Check_5D0620();
     unsigned char Refresh_5D0700();
@@ -121,9 +102,9 @@ public:
     bool AddCount_5D12A0(unsigned char group, int obj_type, int count, unsigned char allied);
     bool AddCountArea_5D12D0(unsigned char group, int obj_type, int count, float x0, float y0, float x1, float y1, unsigned char allied);
     bool AddKeep_5D1320(unsigned char group, RGE_Static_Object* obj);
-    bool AddLost_5D1350(unsigned char group, int obj_type, int count, ScorePlayer5C30C0* player);
-    bool AddNoneLeft_5D1390(unsigned char group, int obj_type, ScorePlayer5C30C0* player);
-    bool AddDefeated_5D13C0(unsigned char group, ScorePlayer5C30C0* player);
+    bool AddLost_5D1350(unsigned char group, int obj_type, int count, RGE_Player* player);
+    bool AddNoneLeft_5D1390(unsigned char group, int obj_type, RGE_Player* player);
+    bool AddDefeated_5D13C0(unsigned char group, RGE_Player* player);
     bool AddNear_5D13F0(unsigned char group, RGE_Static_Object* a, RGE_Static_Object* b);
     bool AddInArea_5D1430(unsigned char group, RGE_Static_Object* obj, float x0, float y0, float x1, float y1);
     bool AddAttr_5D1470(unsigned char group, int attr, int amount, unsigned char allied);

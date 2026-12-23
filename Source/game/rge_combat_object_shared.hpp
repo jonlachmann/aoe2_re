@@ -53,10 +53,8 @@ public:
     char pad_00[0x48];
 };
 
-#ifndef MATCHED_NATIVE
 class B532EB0 {
 public:
     virtual void v00();
     ~B532EB0();
 };
-#endif

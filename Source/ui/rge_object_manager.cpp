@@ -81,7 +81,6 @@ struct TObHit {                           // 16 bytes
 #include "ui/C_vt621200.hpp"   // folded: T627094Unit, TObType
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 
-#ifndef MATCHED_NATIVE
 #define TOBHELPER_FIELDS \
     void* owner_00; \
     int f_04; \
@@ -103,7 +102,6 @@ struct TObHit {                           // 16 bytes
     TPtListArrC0* c4; \
     int f_c8, f_cc, f_d0, f_d4;
 
-#endif
 
 // NOTE: 0x494680 is already matched as Path_496480_Sys::Clear_494680 in
 // ui/Path_496480.cpp; this 0xD8 helper view is the same object layout, so no
@@ -201,9 +199,7 @@ extern int g_path_cost_table_66f64c[];
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
-#endif
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 
@@ -247,7 +243,6 @@ extern PTRINT g_galloc_buf_66db6c;
 // 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
-#ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
 extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
@@ -261,7 +256,6 @@ extern int g_fade_start_73fe5c;                  // start time
 extern float g_fade_duration_sq_73fe54;                // duration squared
 extern int g_fade_percent_73fe50;                  // percent
 
-#endif
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x49AFB0)
@@ -355,11 +349,11 @@ char RGE_Object_Manager::Init_49B1D0(RGE_Game_World* w)
     fwidth_10 = (float)width_8;
     fheight_14 = (float)height_C;
     tiles_18 = (int*)new_5F8F60(height_C * width_8 * 4);
-    rows_1C = (int**)new_5F8F60(height_C * 4);
+    rows_1C = (int**)new_5F8F60(height_C * sizeof(void*));
     int i;
     for (i = 0; i < height_C; i++)
         rows_1C[i] = &tiles_18[width_8 * i];
-    memset(tiles_18, 0, height_C * width_8 * 4);
+    memset(tiles_18, 0, height_C * width_8 * sizeof(*tiles_18));
     int n = (int)((float)(height_C * width_8) * 0.25f);
     pool_1C4 = new TObPool(n, n / 2);
     int m = width_8;
@@ -378,7 +372,7 @@ char RGE_Object_Manager::Init_49B1D0(RGE_Game_World* w)
         size >>= 1;
         k *= 4;
     }
-    cells_90 = (TObCell*)new_5F8F60(cellCount_94 * 12);
+    cells_90 = (TObCell*)new_5F8F60(cellCount_94 * sizeof(TObCell));
     memset(cells_90, 0, cellCount_94 * 12);
     int base = 0;
     k = 1;
@@ -538,7 +532,7 @@ char RGE_Object_Manager::Add_49B660(RGE_Static_Object* u)
         TObCell* c = &cells_90[cell];
         if (c->count_4 >= c->cap_8) {
             c->cap_8 += 16;
-            TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * 4);
+            TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * sizeof(void*));
             if (c->items_0) {
                 if (c->count_4 > 0)
                     memcpy(p, c->items_0, c->count_4 * sizeof(void*));
@@ -716,7 +710,7 @@ void RGE_Object_Manager::Mark_49BD80(int x, int y)
     TObCell* c = &cells_90[cell];
     if (c->count_4 >= c->cap_8) {
         c->cap_8 += 16;
-        TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * 4);
+        TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * sizeof(void*));
         if (c->items_0) {
             if (c->count_4 > 0)
                 memcpy(p, c->items_0, c->count_4 * sizeof(void*));
@@ -894,7 +888,6 @@ void RGE_Object_Manager::SetMargin_49C2F0(unsigned char a, float b)
 MATCH_FUNC(0x49C310)
 char RGE_Object_Manager::Blocked_49C310(float x0, float y0, float x1, float y1, unsigned int flags, int filter, int* ids, int nids)
 {
-#ifndef MATCHED_NATIVE
     filter_1FC = filter;
     flag_1E8 = ((flags & 0x10) && hits_1DC != 0 && hitMax_1E4 > 0) ? 1 : 0;
     unsigned char point = (flags >> 5) & 1;
@@ -988,10 +981,6 @@ char RGE_Object_Manager::Blocked_49C310(float x0, float y0, float x1, float y1, 
         }
     }
     return 0;
-#else
-    (void)x0; (void)y0; (void)x1; (void)y1; (void)flags; (void)filter; (void)ids; (void)nids;
-    return 0;
-#endif
 }
 
 // 0x49C760 — any-hit sibling of Collect_49D460: returns 1 at the first
@@ -999,7 +988,6 @@ char RGE_Object_Manager::Blocked_49C310(float x0, float y0, float x1, float y1, 
 MATCH_FUNC(0x49C760)
 char RGE_Object_Manager::Any_49C760(int row, unsigned int a2, int* ids, int nids)
 {
-#ifndef MATCHED_NATIVE
     TObCell* cell = &this->cells_90[row];
     for (int i = 0; i < cell->count_4; i++) {
         TObNode* it = cell->items_0[i];
@@ -1049,10 +1037,6 @@ char RGE_Object_Manager::Any_49C760(int row, unsigned int a2, int* ids, int nids
             return 1;
     }
     return 0;
-#else
-    (void)row; (void)a2; (void)ids; (void)nids;
-    return 0;
-#endif
 }
 
 // 0x49C960 — point-query sibling of Any_49C760: 1 at the first selectable
@@ -1061,7 +1045,6 @@ char RGE_Object_Manager::Any_49C760(int row, unsigned int a2, int* ids, int nids
 MATCH_FUNC(0x49C960)
 char RGE_Object_Manager::AnyPoint_49C960(int row, unsigned int a2, int* ids, int nids)
 {
-#ifndef MATCHED_NATIVE
     TObCell* cell = &this->cells_90[row];
     for (int i = 0; i < cell->count_4; i++) {
         TObNode* it = cell->items_0[i];
@@ -1103,10 +1086,6 @@ char RGE_Object_Manager::AnyPoint_49C960(int row, unsigned int a2, int* ids, int
         return 1;
     }
     return 0;
-#else
-    (void)row; (void)a2; (void)ids; (void)nids;
-    return 0;
-#endif
 }
 
 // 0x49CB40 — map-edge hits for a pick rect that leaves the map: for each
@@ -1247,7 +1226,6 @@ void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
 MATCH_FUNC(0x49CF60)
 char RGE_Object_Manager::Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, TObNode** out, int max, int filter, int* ids, int nids)
 {
-#ifndef MATCHED_NATIVE
     this->filter_1FC = filter;
     this->flag_1E8 = ((flags & 0x10) && this->hits_1DC != 0 && this->hitMax_1E4 > 0) ? 1 : 0;
     unsigned char point = (flags >> 5) & 1;
@@ -1340,11 +1318,6 @@ char RGE_Object_Manager::Scan_49CF60(float x0, float y0, float x1, float y1, uns
         }
     }
     return 0;
-#else
-    (void)x0; (void)y0; (void)x1; (void)y1; (void)flags; (void)n; (void)out;
-    (void)max; (void)filter; (void)ids; (void)nids;
-    return 0;
-#endif
 }
 
 // Collects the selectable items of grid row `row` whose rect overlaps the
@@ -1352,7 +1325,6 @@ char RGE_Object_Manager::Scan_49CF60(float x0, float y0, float x1, float y1, uns
 MATCH_FUNC(0x49D460)
 char RGE_Object_Manager::Collect_49D460(int row, int a2, int* n, TObNode** out, int max, int* ids, int nids)
 {
-#ifndef MATCHED_NATIVE
     if (*n >= max)
         return 0;
     TObCell* cell = &this->cells_90[row];
@@ -1408,10 +1380,6 @@ char RGE_Object_Manager::Collect_49D460(int row, int a2, int* n, TObNode** out, 
         }
     }
     return 1;
-#else
-    (void)row; (void)a2; (void)n; (void)out; (void)max; (void)ids; (void)nids;
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x49D690)
@@ -1454,7 +1422,6 @@ char RGE_Object_Manager::AddHit_49D770(TObNode* it, TObPoint* p)
 MATCH_FUNC(0x49D7E0)
 char RGE_Object_Manager::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it)
 {
-#ifndef MATCHED_NATIVE
     S49D460Pt p;
     p.x = 0.0f;
     p.y = 0.0f;
@@ -1468,10 +1435,6 @@ char RGE_Object_Manager::Hit_49D7E0(float x1, float y1, float x2, float y2, TObN
         }
     }
     return hit;
-#else
-    (void)x1; (void)y1; (void)x2; (void)y2; (void)it;
-    return 0;
-#endif
 }
 
 // 0x49DB10 — does the pick line cross item `it`'s segment box (v_20 end
@@ -1484,7 +1447,6 @@ char RGE_Object_Manager::Hit_49D7E0(float x1, float y1, float x2, float y2, TObN
 MATCH_FUNC(0x49DB10)
 char RGE_Object_Manager::HitSegment_49DB10(TObNode* it)
 {
-#ifndef MATCHED_NATIVE
     char hit = 0;
     float minx = it->v_20[0] < (double)it->v_20[2] ? (it->v_20[0]) : (it->v_20[2]);
     float maxx = it->v_20[0] > it->v_20[2] ? (it->v_20[0]) : (it->v_20[2]);
@@ -1530,10 +1492,6 @@ char RGE_Object_Manager::HitSegment_49DB10(TObNode* it)
             hit = 1;
     }
     return hit;
-#else
-    (void)it;
-    return 0;
-#endif
 }
 
 // 0x49DEC0 — 0x49DB10 that stops at the first crossing edge.
@@ -1541,7 +1499,6 @@ char RGE_Object_Manager::HitSegment_49DB10(TObNode* it)
 MATCH_FUNC(0x49DEC0)
 char RGE_Object_Manager::HitSegmentAny_49DEC0(TObNode* it)
 {
-#ifndef MATCHED_NATIVE
     float minx = it->v_20[0] < (double)it->v_20[2] ? (it->v_20[0]) : (it->v_20[2]);
     float maxx = it->v_20[0] > it->v_20[2] ? (it->v_20[0]) : (it->v_20[2]);
     float miny = it->v_20[1] < (double)it->v_20[3] ? (it->v_20[1]) : (it->v_20[3]);
@@ -1580,10 +1537,6 @@ char RGE_Object_Manager::HitSegmentAny_49DEC0(TObNode* it)
             return 1;
     }
     return 0;
-#else
-    (void)it;
-    return 0;
-#endif
 }
 
 // 0x49E290 — does the pick line cross item `it`'s box (+0x30..+0x3C, grown
@@ -1594,7 +1547,6 @@ char RGE_Object_Manager::HitSegmentAny_49DEC0(TObNode* it)
 MATCH_FUNC(0x49E290)
 char RGE_Object_Manager::HitBox_49E290(TObNode* it)
 {
-#ifndef MATCHED_NATIVE
     char hit = 0;
     if (useMargin_1EA) {
         if (Hit_49D7E0(it->fx0_30 - margin_1EC, it->fy0_34 - margin_1EC,
@@ -1638,17 +1590,12 @@ char RGE_Object_Manager::HitBox_49E290(TObNode* it)
             hit = 1;
     }
     return hit;
-#else
-    (void)it;
-    return 0;
-#endif
 }
 
 // 0x49E5A0 — 0x49E290 that stops at the first crossing edge.
 MATCH_FUNC(0x49E5A0)
 char RGE_Object_Manager::HitBoxAny_49E5A0(TObNode* it)
 {
-#ifndef MATCHED_NATIVE
     if (useMargin_1EA) {
         if (Hit_49D7E0(it->fx0_30 - margin_1EC, it->fy0_34 - margin_1EC,
                        it->fx1_38 + margin_1EC, it->fy0_34 - margin_1EC, it))
@@ -1685,10 +1632,6 @@ char RGE_Object_Manager::HitBoxAny_49E5A0(TObNode* it)
             return 1;
     }
     return 0;
-#else
-    (void)it;
-    return 0;
-#endif
 }
 
 // 0x49E8D0 — point-query sibling of RGE_Object_Manager::Collect_49D460: every
@@ -1697,7 +1640,6 @@ char RGE_Object_Manager::HitBoxAny_49E5A0(TObNode* it)
 MATCH_FUNC(0x49E8D0)
 char RGE_Object_Manager::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids)
 {
-#ifndef MATCHED_NATIVE
     if (*n >= max)
         return 0;
     TObCell* c = &cells_90[cell];
@@ -1744,16 +1686,11 @@ char RGE_Object_Manager::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode**
             return 1;
     }
     return 1;
-#else
-    (void)cell; (void)a2; (void)n; (void)out; (void)max; (void)ids; (void)nids;
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x49EAE0)
 char RGE_Object_Manager::DrawShape_49EAE0(TObNode* s, int key, int color, int id)
 {
-#ifndef MATCHED_NATIVE
     RGE_Map* map = world_4->map_34;
     char ret = 1;
     int x0, y0, x1, y1, x2, y2, x3, y3;
@@ -1862,10 +1799,6 @@ char RGE_Object_Manager::DrawShape_49EAE0(TObNode* s, int key, int color, int id
         break;
     }
     return ret;
-#else
-    (void)s; (void)key; (void)color; (void)id;
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x49F150)

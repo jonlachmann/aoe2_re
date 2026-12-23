@@ -2,4 +2,4 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-struct S57BAC0Game { char pad_00[0x8c]; RGE_Game_World* world_8c; };
+struct S57BAC0Game { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };

@@ -25,18 +25,18 @@ class EJ_Player552 {
 public:
     char pad_00[0x74];
     class RGE_Master_Static_Object** types_74; // +0x74 type-object pointer array
-    char pad_78[0x84 - 0x78];
+    char pad_78[PAD(0x84 - 0x78, 24)];
     EJ_Obj84* obj_84;        // +0x84
-    char pad_88[0x9c - 0x88];
+    char pad_88[PAD(0x9c - 0x88, 40)];
     int id;                  // +0x9c
     char pad_a0[0xa2 - 0xa0];
     unsigned char fa2;       // +0xa2
     unsigned char fa3;       // +0xa3
-    char pad_a4[0xa8 - 0xa4];
+    char pad_a4[PAD(0xa8 - 0xa4, 8)];
     float* attrs;            // +0xa8 attribute/resource values
-    char pad_ac[0x155 - 0xac];
+    char pad_ac[PAD(0x155 - 0xac, 173)];
     unsigned char b155;      // +0x155
-    char pad_156[0x2d0 - 0x156];
+    char pad_156[PAD(0x2d0 - 0x156, 554)];
     short counts_2d0[754];   // +0x2d0
     short total_8b4;         // +0x8b4
     char pad_8b6[0x974 - 0x8b6];
@@ -47,9 +47,9 @@ public:
     short f101a;             // +0x101a
     short f101c;             // +0x101c
     short f101e;             // +0x101e
-    char pad_1020[0x102c - 0x1020];
+    char pad_1020[PAD(0x102c - 0x1020, 16)];
     class T59C600Tech* list_102c; // +0x102c
-    char pad_1030[0x1068 - 0x1030];
+    char pad_1030[PAD(0x1068 - 0x1030, 64)];
     char* ai_1068;           // +0x1068 AI player object
     char pad_106c[0x1674 - 0x106c];
     class S539870* tbl_1674; // +0x1674
@@ -68,13 +68,13 @@ struct EJ_Item552 { char pad_00[4]; short kind_4; char pad_06[0x10 - 6]; };
 typedef EJ_Player552 EJ_Me552;
 class EJ_World552 {
 public:
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 24)];
     unsigned time_10;        // +0x10 world time (ms)
-    char pad_14[0x48 - 0x14];
+    char pad_14[PAD(0x48 - 0x14, 76)];
     short numPlayers;        // +0x48
     char pad_4a[2];
     EJ_Player552** players;  // +0x4c
-    char pad_50[0x200 - 0x50];
+    char pad_50[PAD(0x200 - 0x50, 576)];
     int f200;                // +0x200
     EJ_Player552* Player(int i)
     {
@@ -356,11 +356,9 @@ struct EJ_HitList559 { int count; EJ_Hit559* head; };
 class EJ_Map559 { public: EJ_HitList559* Query_485620(int x, int y, int a); };
 class EJ_Info559 { public: void Init_562620(int id, EJ_HitList559* l); };
 
-#ifndef MATCHED_NATIVE
 struct EJ_Type55A010;
 class EJ_Res55A010 { public: EJ_Map559* GetQuadtree_487370(EJ_Type55A010* t); };
 #include "engine-late/C_vt62D238.hpp"   // folded: EJ_World55A010
-#endif
 
 #pragma intrinsic(memset)
 class EJ_Ctx55A110;
@@ -1966,11 +1964,7 @@ int Fact_556650(int player, int x)
 MATCH_FUNC(0x5566D0)
 int Get_5566D0(int b)
 {
-#ifndef MATCHED_NATIVE
     return g_ai_timers_741f58->TimerTriggered_411B40(*(int*)((char*)g_741f68 + 0x9c), b);
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x5566F0)
@@ -2080,15 +2074,13 @@ int Fact_556CC0(int op, int x)
 #ifdef MATCHED_NATIVE
 #define TBL_556D50(t) ((int*)ADDR(t))
 #endif
-#ifndef MATCHED_NATIVE
 #define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
 // Symbol-number pad (docs/matching.md, "0x556D50 and the C1 symbol counter"):
 // C2 orders this body's spill reloads by C1 symbol number mod 64 and only some
 // offsets give the original's. Every name declared above (here or in an
 // included header) shifts it. The enum costs enumerators + 1 numbers; size it
 // so local `a` of sub_556D50 has number mod 64 == 34 (33..44 all match).
-enum SymPad_556D50 { kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7, kSymPad556D50_8, kSymPad556D50_9 };
+enum SymPad_556D50 { kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7, kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11, kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14, kSymPad556D50_15, kSymPad556D50_16, kSymPad556D50_17, kSymPad556D50_18, kSymPad556D50_19, kSymPad556D50_20, kSymPad556D50_21, kSymPad556D50_22, kSymPad556D50_23 };
 MATCH_FUNC(0x556D50)
 void __cdecl sub_556D50(int skip, int useTable, PTRINT table)
 {
@@ -2442,7 +2434,6 @@ void __cdecl sub_556D50(int skip, int useTable, PTRINT table)
 MATCH_FUNC(0x5575D0)
 void __cdecl Vocab_5575D0(TRIBE_World* w, TAIRuleEngine* s)
 {
-#ifndef MATCHED_NATIVE
     s->AddWord_40EBA0("not", 0);
     s->AddWord_40EBA0("and", 1);
     s->AddWord_40EBA0("xor", 2);
@@ -3095,13 +3086,11 @@ void __cdecl Vocab_5575D0(TRIBE_World* w, TAIRuleEngine* s)
         s->AddOp_40ECE0("warboat-count", 1, 2, (int)Fact_556C40);
     }
     s->AddOp_40ECE0("wood-amount", 1, 2, (int)Fact_556CC0);
-#endif
 }
 
 MATCH_FUNC(0x559DE0)
 void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
 {
-#ifndef MATCHED_NATIVE
     int done = 0;
     int flags[8];
     int pass;
@@ -3155,24 +3144,20 @@ void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
         if (done >= g_ej_741f70->numPlayers - 1)
             break;
     }
-#endif
 }
 
 MATCH_FUNC(0x55A010)
 void Init_55A010()
 {
-#ifndef MATCHED_NATIVE
     RGE_Game_World* w = (RGE_Game_World*)g_ej_741f70;
     EJ_Map559* r = ((EJ_Res55A010*)w->obj_74)->GetQuadtree_487370(((EJ_Type55A010**)w->players_4c[0]->masters_74)[83]);
     Add_559DE0(r, 0, 10, 20, 2, 2);
     Add_559DE0(r, 1, 0x12, 0x1e, 3, 3);
-#endif
 }
 
 MATCH_FUNC(0x55A060)
 void SetPlayer_55A060(EJ_Player552* p)
 {
-#ifndef MATCHED_NATIVE
     g_ej_741f68 = p;
     g_ej_741f64 = (EJ_Ctx553*)(p->ai_1068 + 0x104);
     g_ej_741f60 = (EJ_Info553*)(p->ai_1068 + 0x1658);
@@ -3181,7 +3166,6 @@ void SetPlayer_55A060(EJ_Player552* p)
         g_ej_740b00[i].player = -1;
         g_ej_740b00[i].value = -1;
     }
-#endif
 }
 
 MATCH_FUNC(0x55A0C0)
@@ -3209,7 +3193,6 @@ void Set_55A0E0(int player, int row, int x)
 MATCH_FUNC(0x55A110)
 C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, TAIRuleEngine* ctx)
 {
-#ifndef MATCHED_NATIVE
     g_ej_741f9c = g_ej_62977c;
     g_ej_741f98 = g_ej_629780;
     g_ej_741f70 = w;
@@ -3219,7 +3202,6 @@ C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, TAIRuleEngine* c
     memset(g_ai_saved_values_741b58, 0, sizeof(g_ai_saved_values_741b58));
     memset(g_ai_fact_values_741758, 0, sizeof(g_ai_fact_values_741758));
     memset(g_ej_740f58, 0, sizeof(g_ej_740f58));
-#endif
     return this;
 }
 
@@ -3227,7 +3209,6 @@ C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, TAIRuleEngine* c
 MATCH_FUNC(0x55A1D0)
 C_cluster_456360* C_cluster_456360::Load_55A1D0(int fd, EJ_World552* w, TAIRuleEngine* ctx)
 {
-#ifndef MATCHED_NATIVE
     if (g_save_version_6611fc >= 10.82f) {
         sub_4BE980(fd, &g_ej_741f98, 4);
         if (EJ_VER >= 0.13f) {
@@ -3275,7 +3256,6 @@ done:
         memset(g_ai_fact_values_741758, 0, sizeof(g_ai_fact_values_741758));
         memset(g_ej_740f58, 0, sizeof(g_ej_740f58));
     }
-#endif
     return this;
 }
 
@@ -3283,19 +3263,16 @@ done:
 MATCH_FUNC(0x55A440)
 void C_cluster_456360::Free_55A440()
 {
-#ifndef MATCHED_NATIVE
     TAIScriptTimers* o = (TAIScriptTimers*)g_ej_741f58;
     if (o) {
         ((S43F8C0*)o)->Empty_43F9B0();
         free_5F90B0(o);
     }
-#endif
 }
 
 MATCH_FUNC(0x55A460)
 int C_cluster_456360::Save_55A460(int fd)
 {
-#ifndef MATCHED_NATIVE
     g_ej_741f98 = g_ej_629780;
     sub_4BEBD0(fd, &g_ej_741f98, 4);
     sub_4BEBD0(fd, &g_ej_741f9c, 4);
@@ -3318,6 +3295,5 @@ int C_cluster_456360::Save_55A460(int fd)
     for (i = 0; i < 8; i++)
         for (int j = 0; j < 256; j++)
             sub_4BEBD0(fd, &((unsigned char (*)[256])g_ej_740f58)[i][j], 1);
-#endif
     return 1;
 }

@@ -10,14 +10,12 @@
 #include "C_cluster_411D20.hpp"
 #include "S62AExpert.hpp"
 
-#ifndef MATCHED_NATIVE
 class C_vt62A70C_5888D0 : public C_cluster_411D20 {
 public:
     C_vt62A70C_5888D0(PTRINT a, int b);
     virtual void vslot_00();
 };
 
-#endif
 
 // ---- from Source/sim/C_vt62A1AC.cpp
 #include "C_vt62A1AC.hpp"
@@ -26,15 +24,12 @@ public:
 
 // Slot view of the 0x62A1AC expert for the bodies below (unit at +0x04,
 // current task at +0x28).
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"   // folded: Tbl62A1AC
 #include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "sim/C_vt627094.hpp"   // folded: Obj62A1AC, T586820Unit
 
-#endif
 
-#ifndef MATCHED_NATIVE
 
 #include "sim/T586330Row.hpp"
 #include "ui/C_vt621200.hpp"   // folded: T586330Type
@@ -44,9 +39,7 @@ public:
 // local view (Unit62A1AC's +0x128 now also takes no argument; kept as is).
 #include "sim/C_vt627094.hpp"   // folded: Obj62A1AC, T586820Unit
 
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5888D0 — TribeTowerUnitAIModule constructor: 39-entry type table.
 MATCH_FUNC(0x5888D0)
 C_vt62A70C_5888D0::C_vt62A70C_5888D0(PTRINT a, int b) : C_cluster_411D20(a, b)
@@ -98,9 +91,7 @@ C_vt62A70C_5888D0::C_vt62A70C_5888D0(PTRINT a, int b) : C_cluster_411D20(a, b)
     period_13c = 0x3e8;
     ResetTimer_416E60();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x588B70 — slot +0x4C: whether this AI may target o: both players ranked
 // (o unranked only for classes 9/0xA), not classes 1/0x2A, not a flagged
 // class-0x50 type, not type 0x32, unit +0x48 >= 2; class 0xA only type 0x7E.
@@ -128,7 +119,6 @@ int TribeTowerUnitAIModule::CanTarget_588B70(RGE_Action_Object* o)
         return id == 0x7e;
     return 1;
 }
-#endif
 
 // 0x588C00 — slot 20: unit classes this expert keeps (all but 2-4, 0x13-0x15,
 // 0x1B, 0x27, 0x31).
@@ -141,7 +131,6 @@ int TribeMonkUnitAIModule::Keeps_588C00(int cls)
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x588C40 — slot 53 (notify): 0x1F4 with no count sends 0x209 and re-arms
 // the timer (4); else 0x201 goes to every group member of another player.
 // Everything then goes to the base handler 0x417A40.
@@ -164,4 +153,3 @@ int TribeTowerUnitAIModule::Notify_588C40(S62ANote* n, unsigned long t)
     }
     return Notify_417A40((struct S417A40Notify*)n, t);
 }
-#endif

@@ -85,9 +85,9 @@ void C_cluster_4872D0::Add_487420(PTRINT a, int b)
     if (Find_4873A0(a, b))
         return;
     count++;
-    C_cluster_483790** n = (C_cluster_483790**)operator new(count * 4);
+    C_cluster_483790** n = (C_cluster_483790**)operator new(count * sizeof(void*));
     if ((UPTRINT)items > 0) {   // unsigned test: the original branches with jbe
-        memcpy(n, items, count * 4);
+        memcpy(n, items, count * sizeof(*n));
         delete items;
     }
     n[count - 1] = new C_cluster_483790(world, a, b);

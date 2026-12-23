@@ -24,7 +24,7 @@ void S4AF060Vec::Add_4AEF90(int a, int b)
             INT3_4AF060();
         if (cap_00 > 65000)
             INT3_4AF060();
-        S4AF060Pair* p = (S4AF060Pair*)calloc_5F8FF0(cap_00 * 2, 8);
+        S4AF060Pair* p = (S4AF060Pair*)calloc_5F8FF0(cap_00 * 2, sizeof(S4AF060Pair));
         memcpy(p, data_10, cap_00 * 8);
         free_5F90B0(data_10);
         data_10 = p;
@@ -46,7 +46,7 @@ void S4AF060Vec::Reset_4AF020()
     if (dirty_0c) {
         free_5F90B0(data_10);
         cap_00 = 8;
-        data_10 = (S4AF060Pair*)calloc_5F8FF0(8, 8);
+        data_10 = (S4AF060Pair*)calloc_5F8FF0(8, sizeof(S4AF060Pair));
         dirty_0c = 0;
     }
 }
@@ -57,7 +57,7 @@ S4AF060Vec* S4AF060Vec::Init_4AF060(int n)
 {
     if (n < 100)
         INT3_4AF060();
-    data_10 = (S4AF060Pair*)calloc_5F8FF0(n, 8);
+    data_10 = (S4AF060Pair*)calloc_5F8FF0(n, sizeof(S4AF060Pair));
     cap_00 = n;
     count_04 = 0;
     total_08 = 0;

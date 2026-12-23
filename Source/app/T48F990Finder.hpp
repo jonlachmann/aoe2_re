@@ -3,10 +3,8 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class T48F990Finder {
 public:
     unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Action_Object* u, float r, PTRINT target,
                               float* len, int a9, int a10, T48EAE0Pts* path, char a12);
 };
-#endif

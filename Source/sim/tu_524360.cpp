@@ -15,7 +15,6 @@
 MATCH_FUNC(0x524360)
 C_cluster_524360* C_cluster_524360::Init_524360(RGE_Game_World* w)
 {
-#ifndef MATCHED_NATIVE
     world_100 = w;
     time_104 = w->world_time_10;
     field_00 = 0;
@@ -24,7 +23,6 @@ C_cluster_524360* C_cluster_524360::Init_524360(RGE_Game_World* w)
     memset(slots_0c, 0, sizeof(slots_0c));
     slot_fc = 0;
     field_108 = 0;
-#endif
     return this;
 }
 
@@ -44,19 +42,16 @@ struct T5243D0Block {
 MATCH_FUNC(0x5243A0)
 void C_cluster_524360::FreeBlocks_5243A0()
 {
-#ifndef MATCHED_NATIVE
     while (field_00) {
         T5243D0Block* b = (T5243D0Block*)field_00;
         field_00 = b->next_1a90;
         free_5F90B0(b);
     }
-#endif
 }
 
 MATCH_FUNC(0x5243D0)
 void C_cluster_524360::Grow_5243D0()
 {
-#ifndef MATCHED_NATIVE
     T5243D0Block* b = (T5243D0Block*)operator new(sizeof(T5243D0Block));
     memset(b, 0, sizeof(T5243D0Block));
     b->next_1a90 = field_00;
@@ -65,7 +60,6 @@ void C_cluster_524360::Grow_5243D0()
         ((T5243D0Block*)field_00)->nodes[i].link_30 = field_04;
         field_04 = (T524Node*)&((T5243D0Block*)field_00)->nodes[i];
     }
-#endif
 }
 
 // 0x524420 — add an entry for sprite at (x, y) (clamped to the map): take a
@@ -77,7 +71,6 @@ static inline float SpritePeriod(RGE_Sprite* s) { return s->frame_duration_68; }
 MATCH_FUNC(0x524420)
 T524Node* C_cluster_524360::Add_524420(RGE_Sprite* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6)
 {
-#ifndef MATCHED_NATIVE
     if (x < 0.0f)
         x = 0;
     else {
@@ -152,22 +145,17 @@ T524Node* C_cluster_524360::Add_524420(RGE_Sprite* sprite, float x, float y, int
     n->slot_18 = -1;
     Play_524F30(n);
     return n;
-#else
-    return 0;
-#endif
 }
 
 // 0x524690 — 0x524420 for world sprite `id` (0 when out of range / unset).
 MATCH_FUNC(0x524690)
 T524Node* C_cluster_524360::AddId_524690(int id, float x, float y, int a3, int a4, unsigned char flags, int a6)
 {
-#ifndef MATCHED_NATIVE
     if (world_100 && id < world_100->sprite_count_40 && id >= 0) {
         RGE_Sprite* s = world_100->sprites_44[id];
         if (s)
             return Add_524420(s, x, y, a3, a4, flags, a6);
     }
-#endif
     return 0;
 }
 
@@ -176,7 +164,6 @@ T524Node* C_cluster_524360::AddId_524690(int id, float x, float y, int a3, int a
 MATCH_FUNC(0x5246F0)
 void C_cluster_524360::Remove_5246F0(T524Node* n)
 {
-#ifndef MATCHED_NATIVE
     if (n && (n->flags_40 & 4) == 4) {
         T524Node** pp = &n->owner_2c->list_18;
         n->flags_40 = 0;
@@ -211,7 +198,6 @@ void C_cluster_524360::Remove_5246F0(T524Node* n)
         field_04 = n;
         n->owner_2c = 0;
     }
-#endif
 }
 
 // 0x5247B0 — move an entry to (x, y) and re-place it (0x524C10).
@@ -247,7 +233,6 @@ void __cdecl sub_619860(int color);
 MATCH_FUNC(0x524810)
 void C_cluster_524360::Draw_524810(T524Node* n, int x, int y, TDrawArea* area, unsigned char vis)
 {
-#ifndef MATCHED_NATIVE
     for (; n; n = n->chain_3c) {
         if ((vis == 0xf || (n->flags_40 & 2)) && !(n->flags_40 & 0x10)) {
             int sx = n->x_00 + x;
@@ -268,7 +253,6 @@ void C_cluster_524360::Draw_524810(T524Node* n, int x, int y, TDrawArea* area, u
             }
         }
     }
-#endif
 }
 
 // 0x5248F0 — for each whole second elapsed: count down the current bucket's
@@ -276,7 +260,6 @@ void C_cluster_524360::Draw_524810(T524Node* n, int x, int y, TDrawArea* area, u
 MATCH_FUNC(0x5248F0)
 void C_cluster_524360::Tick_5248F0()
 {
-#ifndef MATCHED_NATIVE
     while (world_100->world_time_10 - time_104 > 1000) {
         T524Node** pp = &slots_0c[slot_fc];
         while (*pp) {
@@ -294,19 +277,16 @@ void C_cluster_524360::Tick_5248F0()
             slot_fc -= 60;
         time_104 += 1000;
     }
-#endif
 }
 
 // 0x5249A0 — resync to the world clock and remove every entry.
 MATCH_FUNC(0x5249A0)
 void C_cluster_524360::Clear_5249A0()
 {
-#ifndef MATCHED_NATIVE
     time_104 = world_100->world_time_10;
     while (field_08)
         Remove_5246F0(field_08);
     memset(slots_0c, 0, sizeof(slots_0c));
-#endif
 }
 
 // 0x5249E0 — save: the bucket clock, the live entry count, then each live
@@ -315,7 +295,6 @@ extern void __cdecl sub_4BEBD0(int fd, void* p, int n);   // write
 MATCH_FUNC(0x5249E0)
 void C_cluster_524360::Save_5249E0(int fd)
 {
-#ifndef MATCHED_NATIVE
     T524Node* n = field_08;
     int count = 0;
     while (n) {
@@ -335,7 +314,6 @@ void C_cluster_524360::Save_5249E0(int fd)
         sub_4BEBD0(fd, &n->field_24, 4);
         sub_4BEBD0(fd, &n->flags_40, 1);
     }
-#endif
 }
 
 // 0x524AB0 — load what 0x5249E0 saved, re-adding each entry (the flags byte
@@ -345,7 +323,6 @@ extern float g_save_version_6611fc;                                      // data
 MATCH_FUNC(0x524AB0)
 void C_cluster_524360::Load_524AB0(int fd)
 {
-#ifndef MATCHED_NATIVE
     int count = 0;
     unsigned char flags = 0;
     sub_4BE980(fd, &time_104, 4);
@@ -377,7 +354,6 @@ void C_cluster_524360::Load_524AB0(int fd)
         field_08->time_08 = t;
         field_08->count_10 = left;
     }
-#endif
 }
 
 // 0x524C10 — file an entry on its map tile's chain (+0x18, moving it off the
@@ -397,7 +373,6 @@ static inline float& Height524C10(T524Node* n) { return *(float*)&n->field_24; }
 MATCH_FUNC(0x524C10)
 void C_cluster_524360::Place_524C10(T524Node* n)
 {
-#ifndef MATCHED_NATIVE
     int ix = (int)n->x_1c;
     int iy = (int)n->y_20;
     float fx = n->x_1c - ix;
@@ -489,7 +464,6 @@ void C_cluster_524360::Place_524C10(T524Node* n)
     n->x_00 = (short)((fy + fx) * map->halfTileX_8eb4);
     float a = v + fy + 1.0f - fx;
     n->field_04 = (short)((a - Height524C10(n)) * world_100->map_34->halfTileY_8eb2);
-#endif
 }
 
 // 0x524F30 — play an entry's sound (flag 8) panned/attenuated by its map
@@ -502,7 +476,6 @@ extern float g_flt_2000_626f8c;
 MATCH_FUNC(0x524F30)
 void C_cluster_524360::Play_524F30(T524Node* n)
 {
-#ifndef MATCHED_NATIVE
     if ((n->flags_40 & 8) == 8) {
         RGE_Game_World* v = world_100;
         float vx = v->view_x_98;
@@ -531,7 +504,6 @@ void C_cluster_524360::Play_524F30(T524Node* n)
         if (vol > -5000)
             n->sprite_28->Sound_525880(0, 1, n->field_0c, 0, pan, vol);
     }
-#endif
 }
 
 #pragma function(memset)

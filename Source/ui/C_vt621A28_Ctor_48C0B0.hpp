@@ -5,7 +5,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 // Constructor/destructor shapes for the 0x621A28 unit, written as real C++
 // ctors/dtors so VC6 emits the EH frames. The base subobject is the 0x419FA0
 // unit (dtor 0x526980); its stand-ins only provide the calls.
@@ -96,7 +95,7 @@ public:
         f_120 = 0;
         f_124 = 0;
     }
-    char pad_04[0xa8 - 4];
+    char pad_04[PAD(0xa8 - 4, 180)];
     float f_a8, f_ac, f_b0, f_b4;               // +0xA8..+0xB4
     float angle_b8;                               // +0xB8 facing angle (0x48C240 fst)
     float f_bc;                                 // +0xBC
@@ -105,17 +104,24 @@ public:
     int f_c4, f_c8;                           // +0xC4/+0xC8
     int f_cc, f_d0;                           // +0xCC/+0xD0
     char f_d4, f_d5;                          // +0xD4/+0xD5
-    char pad_d6[2];
-    int f_d8;                                 // +0xD8
-    char pad_dc[8];
+    char pad_d6[PAD(2, 6)];
+    PTRINT f_d8;                                 // +0xD8
+    char pad_dc[PAD(8, 8)];
     float f_e4, f_e8, f_ec;                     // +0xE4..+0xEC
     float f_f0;                               // +0xF0
     int f_f4, f_f8, f_fc, f_100;              // +0xF4..+0x100
     float f_104;                              // +0x104
-    int f_108, f_10c, f_110, f_114, f_118, f_11c, f_120, f_124, f_128;
+    PTRINT f_108;
+    PTRINT f_10c;
+    PTRINT f_110;
+    int f_114;
+    int f_118;
+    int f_11c;
+    int f_120;
+    int f_124;
+    int f_128;
 };
 class C_vt621A28_Ctor_48C0B0 : public C_vt621A28_Mid {
 public:
     C_vt621A28_Ctor_48C0B0(int a1, PTRINT a2, int a3);
 };
-#endif

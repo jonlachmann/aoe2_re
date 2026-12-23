@@ -18,9 +18,9 @@
 class TRIBE_Screen_Game;                 // ui/C_scr_game.hpp
 class T4DF8F0 {
 public:
-    char pad_0000[0x1064];
-    int field_1064;               // +0x1064 (0x5B4240)
-    int field_1068;               // +0x1068 (0x5B4290)
+    char pad_0000[PAD(0x1064, 4672)];
+    PTRINT field_1064;               // +0x1064 (0x5B4240)
+    PTRINT field_1068;               // +0x1068 (0x5B4290)
 
     void SetChatText_4DF8F0(char* a, char* b);
     void SetMode_4DF1A0(int old_state, int new_state);  // 0x5B2CC0 state change

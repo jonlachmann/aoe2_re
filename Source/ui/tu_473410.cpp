@@ -60,9 +60,7 @@ extern int g_path_cost_table_66f64c[];
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
-#endif
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 
@@ -106,7 +104,6 @@ extern PTRINT g_galloc_buf_66db6c;
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
 #include "vtable.h"
-#ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
 extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
@@ -120,7 +117,6 @@ extern int g_fade_start_73fe5c;                  // start time
 extern float g_fade_duration_sq_73fe54;                // duration squared
 extern int g_fade_percent_73fe50;                  // percent
 
-#endif
 
 #pragma intrinsic(memset)
 // 0x473410 — constructor: store the row width and count, clear +0xC/+0x10,
@@ -145,7 +141,7 @@ C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
     char** bp = &buffer_14;
     *bp = (char*)new_5F8F60(size);
     memset(*bp, a3 & 0xff, size);
-    row_ptrs_18 = (char**)new_5F8F60(rows_8 * 4);
+    row_ptrs_18 = (char**)new_5F8F60(rows_8 * sizeof(void*));
     if (row_ptrs_18 != 0)
     {
         for (int i = 0, off = 0; i < rows_8; i++, off += row_width_4)

@@ -26,16 +26,16 @@ public:
     char pad_04[0x70 - 0x04];
     int f70;                   // +0x70
     class TRIBE_Master_Building_Object** types_74; // +0x74 master type table
-    char pad_78[0x8c - 0x78];
+    char pad_78[PAD(0x8c - 0x78, 40)];
     class Map531550* map_8c;   // +8C
     char pad_90[0x94 - 0x90];
     class Obs531120* obs_94;   // +94
-    char pad_98[0x9c - 0x98];
+    char pad_98[PAD(0x9c - 0x98, 8)];
     int id_9c;             // +9C
     char pad_a0[0xa1 - 0xa0];
     unsigned char fA1;     // +A1 busy flag
-    char pad_a2[0xa8 - 0xa2];
+    char pad_a2[PAD(0xa8 - 0xa2, 10)];
     Res531120* res_a8;     // +A8
-    char pad_ac[0x1674 - 0xac];
+    char pad_ac[PAD(0x1674 - 0xac, 5776)];
     class S538660* f1674;  // +0x1674 AI site tracker (0x52F8A0)
 };

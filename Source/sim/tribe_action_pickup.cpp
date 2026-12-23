@@ -7,14 +7,11 @@
 #include "ptrint.h"
 #include "C_vt628C60.hpp"
 #include "crt/crt_callees.hpp"
-#ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
-#endif
 
 // 0x547190 / 0x547240 — ctors (saved game / unit, target, target object):
 // base action 0x4095A0 / 0x409600, vptr 0x628C60, code 0x84; tell the unit's
 // sound object 0x2DB/0x277.
-#ifndef MATCHED_NATIVE
 class T547190Sound {
 public:
     void SetOrder_412BE0(int id);
@@ -34,11 +31,11 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T547190Unit* unit_08;         // +0x08
-    char pad_0c[0x20 - 0x0c];
+    char pad_0c[PAD(0x20 - 0x0c, 32)];
     float x_20;                   // +0x20
     float y_24;                   // +0x24
     float z_28;                   // +0x28
-    char pad_2c[4];
+    char pad_2c[PAD(4, 4)];
     PTRINT target_30;                // +0x30
 };
 class C_vt628C60_547190 : public T547190Action {
@@ -46,7 +43,6 @@ public:
     C_vt628C60_547190(int file, PTRINT unit);
 };
 
-#endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
 class Td5472f0 {
@@ -54,7 +50,6 @@ public:
     void Other_5472f0();
 };
 
-#ifndef MATCHED_NATIVE
 
 class C_vt628C60_547240 : public T547190Action {
 public:
@@ -67,34 +62,30 @@ class C_vt628C60_5472F0 : public T547190Action {
 public:
     ~C_vt628C60_5472F0();
 };
-#endif
 
 // 0x547380 — vtable +0x5C: store the state; state 4 queues a 0x44 move-to-
 // object action (ctor 0x407460) on the +0x34 list when the target is class 0x2A,
 // else state 0xD.
-#ifndef MATCHED_NATIVE
 class T547380Move {
 public:
     T547380Move(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, PTRINT a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
-#endif
 
 // 0x547470 — vtable update: drop vanished/dead (state >= 7) targets; 4 waits
 // on the +0x34 move to a class-0x2A target (retry after 0.5 s); 6 removes the
 // target (slot +0x70), notifies 0x8C and turns the unit into the matching
 // type for target ids 0x11D..0x12A; 13 plays 0x1F9/0x267 and returns 3.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: T547470World
 class T547470Player {
 public:
     char pad_00[0x74];
     int* types_74;                // +0x74
-    char pad_78[0x8c - 0x78];
+    char pad_78[PAD(0x8c - 0x78, 40)];
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
 };
 #include "ui/C_vt621200.hpp"   // folded: T547470Master
@@ -129,10 +120,9 @@ public:
     int id_04;                    // +0x04
     RGE_Master_Static_Object* master_08;     // +0x08
     T547470Player* owner_0c;      // +0x0C
-    char pad_10[0x48 - 0x10];
+    char pad_10[PAD(0x48 - 0x10, 80)];
     unsigned char state_48;       // +0x48
 };
-#endif
 
 // 0x5477E0 — vtable +0x30/+0x34: only class-0x2A targets: aim at t (code 4,
 // kept when already the target), otherwise code 0xD.
@@ -140,25 +130,16 @@ public:
 
 // ---- from Source/sim/C_vt628A9C.cpp
 #include "C_vt628A9C.hpp"
-#ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
-#endif
 
 // 0x5461F0 / 0x5462A0 — ctors (saved game / unit, type, target): base action
 // 0x4095A0 / 0x409600, vptr 0x628A9C, code 0x88; tell the unit's sound
 // object 0x2DB/0x277.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt627094.hpp"   // folded: T57C830Path, T5461F0Unit, U401000
 #include "sim/tribe_action_deposit_tribe_action_pickup_shared.hpp"   // T5461F0Action, C_vt628A9C_546350
 
-#endif
 
-#ifndef MATCHED_NATIVE
 
-#ifndef MATCHED_NATIVE
-C_vt628A9C_546350::~C_vt628A9C_546350();   // moved to Source/sim/tribe_action_deposit.cpp
-#endif
-#endif
 
 // 0x5463D0 — vtable +0x5C: store the state; state 4 queues a 0x44 move-to-
 // object action (ctor 0x407460) on the +0x34 list when the target is type 0x68,
@@ -169,19 +150,16 @@ C_vt628A9C_546350::~C_vt628A9C_546350();   // moved to Source/sim/tribe_action_d
 // queued move (done -> 6, blocked -> retry in 0.5 s, failed -> 0xD); state 6
 // spawns effect 0x11D on the target, plays the hit sound and sets the unit
 // state from player +0x74 +0x1F4; 0xD stops the work sound (state 2, ret 3).
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 #include "engine-late/C_vt62D238.hpp"   // folded: T5464C0World
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "sim/C_vt627094.hpp"   // folded: T5464C0Obj
-#endif
 
 // 0x546720 — vtable +0x30/+0x34: only type-0x68 targets: aim at t (code 4),
 // otherwise code 0xD and 0.
 #include "sim/TActionView.hpp"
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547190)
 C_vt628C60_547190::C_vt628C60_547190(int file, PTRINT unit)
     : T547190Action(file, unit, 1)
@@ -192,7 +170,6 @@ C_vt628C60_547190::C_vt628C60_547190(int file, PTRINT unit)
         unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
     }
 }
-#endif
 
 MATCH_FUNC(0x547220)
 TRIBE_Action_Pickup* TRIBE_Action_Pickup::D_547220(int flags)
@@ -203,7 +180,6 @@ TRIBE_Action_Pickup* TRIBE_Action_Pickup::D_547220(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547240)
 C_vt628C60_547240::C_vt628C60_547240(T547190Unit* unit, PTRINT target, PTRINT obj)
     : T547190Action(unit, 1)
@@ -221,9 +197,7 @@ C_vt628C60_547240::C_vt628C60_547240(T547190Unit* unit, PTRINT target, PTRINT ob
         unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5472F0)
 C_vt628C60_5472F0::~C_vt628C60_5472F0()
 {
@@ -232,7 +206,6 @@ C_vt628C60_5472F0::~C_vt628C60_5472F0()
         u->Notify_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
-#endif
 
 MATCH_FUNC(0x547370)
 void TRIBE_Action_Deposit::Activate_547370(int unused)
@@ -241,7 +214,6 @@ void TRIBE_Action_Deposit::Activate_547370(int unused)
     SetState_4015F0(4);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547380)
 void TRIBE_Action_Pickup::SetState_547380(unsigned char s)
 {
@@ -261,9 +233,7 @@ void TRIBE_Action_Pickup::SetState_547380(unsigned char s)
         SetState_4015F0(0xd);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547470)
 unsigned char TRIBE_Action_Pickup::Update_547470()
 {
@@ -343,7 +313,6 @@ unsigned char TRIBE_Action_Pickup::Update_547470()
     }
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x5477D0)
 int TRIBE_Action_Pickup::Get_5477D0()

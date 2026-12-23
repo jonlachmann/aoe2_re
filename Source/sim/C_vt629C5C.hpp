@@ -9,7 +9,6 @@
 
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
-#include "guest_ptr.hpp"
 #include "sim/XY55FA40.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt629C38.hpp"
@@ -33,24 +32,7 @@ public:
 };
 class C_vt629C5C_World;
 // World clock reached through info +0x8C.
-class C_vt629C5C_Clock {
-public:
-    char pad_00[0x10];
-    unsigned int time_10;         // +0x10
-    char pad_14[0x24 - 0x14];
-    float f24;                    // +0x24 (0x579AF0: x10 = notify time budget)
-    char pad_28[0x34 - 0x28];
-    RGE_Map* map_34;           // +0x34
-    char pad_38[0x48 - 0x38];
-    short count_48;               // +0x48 player count
-    char pad_4a[0x4c - 0x4a];
-    GPTR(GPTR(C_vt629C5C_World)) players_4c; // +0x4C
-    char pad_50[0x68 - 0x50];
-    T629C5CCmd* cmd_68;           // +0x68
-    // This is the game world: 0x5EA420 looks an object up by id.
-    RGE_Action_Object* GetObject_5EA420(PTRINT id);
-    int Difficulty_5EA3A0();
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: T62AAE0World, C_vt629C5C_Clock
 // Unit type (object +0x08) id.
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class RGE_Static_Object;
@@ -78,10 +60,10 @@ public:
     virtual void vb8(); virtual void vbc();
     virtual void Garrison_c0(RGE_Action_Object* u, RGE_Action_Object* t, float x, float y);  // +0xC0 (0x570BF0)
 
-    char pad_04[0x88 - 0x04];
-    GPTR(C_vt629C5C_Ratio) ratio_88; // +0x88
-    GPTR(C_vt629C5C_Clock) clock_8c; // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_04[PAD(0x88 - 0x04, 152)];
+    C_vt629C5C_Ratio* ratio_88; // +0x88
+    RGE_Game_World* clock_8c; // +0x8C
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
     int M_48F970();
 };
@@ -121,7 +103,7 @@ public:
 class T629C5CRetask {
 public:
     char pad_00[0x8c];
-    GPTR(C_vt629C5C_Clock) objects_8c; // +0x8C
+    RGE_Game_World* objects_8c; // +0x8C
     char Can_59EF50(RGE_Static_Object* o);
     char Retask_59F000(int id, int res);
 };
@@ -170,7 +152,7 @@ public:
 
 // Growable int vector (data, count, limit, cap); At() grows through 0x440A20.
 struct T629C5CList {
-    GPTR(int) data;               // +0x0
+    int* data;               // +0x0
     int count;                    // +0x4
     int limit;                    // +0x8
     int cap;                      // +0xC
@@ -210,7 +192,6 @@ struct T629C5CList {
     }
     void Grow(int n)
     {
-#ifndef MATCHED_NATIVE
         int nc;
         if (n < cap)
             nc = n;
@@ -222,7 +203,6 @@ struct T629C5CList {
         free_5F90B0(data);
         data = p;
         cap = nc;
-#endif
     }
     // Remove the first v (search bounded by cap); count floors at 0.
     void RemoveValue(PTRINT v)
@@ -258,7 +238,7 @@ struct T629C5CList {
 class C_vt629C5C_Owner {
 public:
     char pad_00[0xf0];
-    GPTR(C_vt629C5C_World) info_f0; // +0xF0
+    C_vt629C5C_World* info_f0; // +0xF0
     char pad_f4[0x104 - 0xf4];
     T629C5CBuild build_104;       // +0x104 build list (0x54FED0)
     char pad_105[0x1030 - 0x105];
@@ -279,7 +259,7 @@ public:
     char pad_36e8[0x3720 - 0x36e8];
     T629C5CRes res_3720;          // +0x3720
     char pad_3721[0x5278 - 0x3721];
-    GPTR(T629C5CRetask) retask_5278; // +0x5278
+    T629C5CRetask* retask_5278; // +0x5278
     RGE_Static_Object* Get_410F20(PTRINT id);
     RGE_Static_Object* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
                                 int g2, int unused, int b48, int f44);
@@ -312,8 +292,8 @@ struct T629C5CRec {
 // A 0x124-byte node of the +0xF30 list (links +0x11C / +0x120).
 struct T629C5CNodeF30 {
     char pad_00[0x11c];
-    GPTR(T629C5CNodeF30) next_11c; // +0x11C
-    GPTR(T629C5CNodeF30) prev_120; // +0x120
+    T629C5CNodeF30* next_11c; // +0x11C
+    T629C5CNodeF30* prev_120; // +0x120
 };
 class VisGrid;
 // engine: TribeTacticalAIModule
@@ -328,7 +308,7 @@ public:
     char pad_8C[0x10];
     int id_9c;  // +0x9C
     char pad_A0[0x54];
-    GPTR(C_vt629C5C_Owner) player_f4; // +0xF4
+    C_vt629C5C_Owner* player_f4; // +0xF4
     T629C5CList list_f8;          // +0xF8
     T629C5CList list_108;         // +0x108
     T629C5CList list_118;         // +0x118 candidate unit ids

@@ -24,6 +24,6 @@ public:
     int id_04;                       // +0x04
     M401930* master_08;           // +0x08
     RGE_Player* owner_0c;            // +0x0C
-    char pad_10[0x30 - 0x10];
+    char pad_10[PAD(0x30 - 0x10, 56)];
     float f_30;                      // +0x30
 };

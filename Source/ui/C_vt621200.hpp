@@ -2,7 +2,6 @@
 #pragma once
 #include "ptrint.h"
 #include "ui/S4781E0Entry.hpp"
-#include "guest_ptr.hpp"
 
 class RGE_Sprite;   // sprite (graphic) record, sim/C_cluster_525610.hpp
 class RGE_Sound;   // sound record, ui/C_cluster_51FB60.hpp
@@ -15,23 +14,23 @@ class RGE_Sound;   // sound record, ui/C_cluster_51FB60.hpp
 // vtable 0x621200 (was C_vt621200)
 class RGE_Master_Static_Object {
 public:
-    GPTR(void) vtbl;        // +0x00
+    void* vtbl;        // +0x00
     union {
         char type;          // +0x04
         unsigned char type_04;
     };
     char pad5[3];
-    GPTR(void) name_08;     // +0x08 name
+    void* name_08;     // +0x08 name
     short lang_name_0c;     // +0x0c language DLL name id
     short lang_creation_0e; // +0x0e language DLL creation id (data >= 10.34)
     short id_10;            // +0x10 master id
     short copy_id_12;       // +0x12 copy id (table-load source)
     short base_id_14;       // +0x14 base id
     short cls_16;           // +0x16 class
-    GPTR(RGE_Sprite) standing_graphic_18;  // +0x18
-    GPTR(RGE_Sprite) standing_graphic2_1c;    // +0x1c
-    GPTR(RGE_Sprite) dying_graphic_20;        // +0x20
-    GPTR(RGE_Sprite) undead_graphic_24;       // +0x24
+    RGE_Sprite* standing_graphic_18;  // +0x18
+    RGE_Sprite* standing_graphic2_1c;    // +0x1c
+    RGE_Sprite* dying_graphic_20;        // +0x20
+    RGE_Sprite* undead_graphic_24;       // +0x24
     char death_mode_28;     // +0x28
     char pad29;
     short hit_points_2a;    // +0x2a
@@ -41,10 +40,10 @@ public:
     float radius_x_34;      // +0x34 collision size x
     float radius_y_38;      // +0x38 collision size y
     float height_3c;        // +0x3c collision size z
-    GPTR(RGE_Sound) selection_sound_40;  // +0x40
-    GPTR(RGE_Sound) train_sound_44;      // +0x44
-    GPTR(RGE_Sound) dying_sound_48;      // +0x48
-    GPTR(RGE_Sound) damage_sound_4c;     // +0x4c
+    RGE_Sound* selection_sound_40;  // +0x40
+    RGE_Sound* train_sound_44;      // +0x44
+    RGE_Sound* dying_sound_48;      // +0x48
+    RGE_Sound* damage_sound_4c;     // +0x4c
     short dead_unit_id_50;  // +0x50
     char sort_number_52;    // +0x52
     unsigned char can_be_built_on_53;   // +0x53
@@ -81,7 +80,7 @@ public:
     char attack_reaction_99;    // +0x99
     char convert_terrain_9a;    // +0x9a
     unsigned char damage_graphic_count_9b;  // +0x9b
-    GPTR(S4781E0Entry) damage_graphics_9c;  // +0x9c
+    S4781E0Entry* damage_graphics_9c;  // +0x9c
     unsigned char occlusion_mode_a0; // +0xa0 (data >= 9.15)
     unsigned char obstruction_type_a1;   // +0xa1 (data >= 9.53)
     unsigned char obstruction_class_a2;  // +0xa2 (data >= 9.56)

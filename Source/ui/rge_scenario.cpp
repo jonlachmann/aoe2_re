@@ -6,6 +6,7 @@
 // RGE_Scenario — 4-slot class with vtable 0x623E5C (directly after RGE_Scenario_Header's
 // 3-slot table): slot 0 0x407B80, slot 1 is the deleting dtor 0x4CD5A0 (dtor
 // body 0x4CE010), slots 2-3 0x4237A0/0x4CEDF0.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -13,7 +14,6 @@
 #include "C_vt623E5C.hpp"
 #include "matched_mem.h"
 
-#ifndef MATCHED_NATIVE
 // 0x4CD4D0 — constructor: literal vtable 0x623E5C, owner a1 at +0x08, a new
 // 0x14-byte 0x595DF0 helper for it at +0x04, the five +0x1068..+0x1078 slots
 // -1, reset through 0x4CE130, then +0x0C = 1, +0x19F0 = 0 and the sixteen
@@ -32,17 +32,15 @@ public:
     char rows_0d[16][0x100];      // +0x0D
     char pad_100d[3];
     int ids_1010[16];             // +0x1010
-    char pad_1050[0x1068 - 0x1050];
+    char pad_1050[PAD(0x1068 - 0x1050, 52)];
     int slots_1068[5];            // +0x1068..+0x1078
-    char pad_107c[0x19f0 - 0x107c];
+    char pad_107c[PAD(0x19f0 - 0x107c, 2812)];
     PTRINT field_19f0;               // +0x19F0
     C_vt623E5C_4CD4D0(PTRINT a1);
 };
-#endif
 
 #include "ui/C_vt623E5C.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x4CD5C0 — load constructor (fd, owner): literal vtable, reset through
 // 0x4CE130, then read the version float (+0x18EC) and the version-gated
 // fields: player rows/ids/types, the +0x04 helper (0x595C20), the owned
@@ -102,18 +100,14 @@ public:
     C_vt623E5C_4CD5C0(int fd, int owner);
     void SetStr_4CF740(char* s, int which);
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4CE130 — reset the sixteen player slots: fetch strings 0xFAE/0xFAF
 // through the game object (slot +0x24), clear +0x1054..+0x1064, allocate the
 // zeroed 0xE0-byte +0x1050 buffer, copy string 0xFAE into the four +0x156C
 // names, then per slot clear the counters, the row name byte, allocate three
 // 0xE0-byte names (0xFAF, 0xFAE, 0x65407C) and mark the slot enabled.
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4CEDF0 — save (slot 3): the version float from 0x4CEAD0, the player rows,
 // ids and four per-player ints, the +0x0C flag, the +0x04 helper, the
 // length-prefixed strings +0x1050..+0x1064 (with the +0x1068 ids), the four
@@ -125,7 +119,6 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int sub_5FCE14(char* dst, const char* fmt, ...);
 extern "C" int __cdecl sub_5FDCD4(char* path, int flags);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-#endif
 
 // ---- from Source/ui/S4CGetBulk.cpp
 #include "S4CGetBulk.hpp"
@@ -268,12 +261,11 @@ extern void __cdecl sub_4BE860(int fd);                           // close
 // when present.
 #include "sim/C_vt62B024.hpp"
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4CD4D0)
 C_vt623E5C_4CD4D0::C_vt623E5C_4CD4D0(PTRINT a1)
 {
-    vtbl_00 = 0x623e5c;
+    SET_VTABLE(this, 623E5C);
     owner_08 = a1;
     sub_04 = new T4CD4D0Sub(owner_08);
     slots_1068[0] = -1;
@@ -291,7 +283,6 @@ C_vt623E5C_4CD4D0::C_vt623E5C_4CD4D0(PTRINT a1)
     }
 }
 #pragma function(memset)
-#endif
 
 MATCH_FUNC(0x4CD5A0)
 RGE_Scenario* RGE_Scenario::D_4CD5A0(int flags)
@@ -302,12 +293,11 @@ RGE_Scenario* RGE_Scenario::D_4CD5A0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset, strcpy)
 MATCH_FUNC(0x4CD5C0)
 C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
 {
-    vtbl_00 = 0x623e5c;
+    SET_VTABLE(this, 623E5C);
     char buf[0x1001] = "";
     char tmp[0xe0];
     short len;
@@ -555,7 +545,6 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
     }
 }
 #pragma function(memset, strcpy)
-#endif
 
 // 0x4CE010 — destructor body: delete the +0x04 helper, free the owned
 // strings (+0x1054..+0x1064 when set, +0x1050 always), destroy and free the
@@ -598,7 +587,6 @@ void RGE_Scenario::Dtor_4CE010()
     }
 }
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset, strcpy)
 MATCH_FUNC(0x4CE130)
 void RGE_Scenario::Reset_4CE130()
@@ -633,7 +621,7 @@ void RGE_Scenario::Reset_4CE130()
         strcpy(str_135c[i], str1);
         str_139c[i] = (char*)new_5F8F60(0xe0);
         memset(str_139c[i], 0, 0xe0);
-        strcpy(str_139c[i], (char*)0x65407c);
+        strcpy(str_139c[i], (char*)ADDR(0x65407c));
         b_13dc[i] = 1;
         str_13ec[i] = 0;
         str_142c[i] = 0;
@@ -644,7 +632,6 @@ void RGE_Scenario::Reset_4CE130()
     }
 }
 #pragma function(memset, strcpy)
-#endif
 
 #pragma intrinsic(strcpy)
 // 0x4CE380 — copy s into the +0x1050 owned string; a null s writes an empty
@@ -913,7 +900,6 @@ void C_cluster_4CED80::M_4CEDE0()
 }
 
 #pragma function(strcpy)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4CEDF0)
 void RGE_Scenario::Save_4CEDF0(int fd)
 {
@@ -1087,7 +1073,6 @@ void RGE_Scenario::Save_4CEDF0(int fd)
     dummy = -99;
     sub_4BEBD0(fd, &dummy, 4);
 }
-#endif
 
 #pragma intrinsic(strcpy)
 // 0x4CF690 / 0x4CF6C0 — count the 16 players with 0x4CEDC0 set (and, for

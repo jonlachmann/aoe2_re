@@ -13,7 +13,7 @@
 #include "app/C_vt61CE24.hpp"
 
 class T5336C0Master;
-class T5336C0Player;
+class RGE_Player;
 class RGE_Active_Sprite_List;
 class T5336C0Check4175B0;
 class T5336C0Check4060A0;

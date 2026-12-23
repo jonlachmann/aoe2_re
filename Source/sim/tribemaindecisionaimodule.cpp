@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt6299CC.hpp"
 #include "crt/crt_callees.hpp"
@@ -5,7 +6,6 @@
 // 0x56A880 — ctor (new computer player): the 0x61D5A8 base and the nine
 // member subsystems, parent/name wiring, then the +0x1658 unit-class lists
 // (0x566470) and the +0x1498 reset (0x40D690).
-#ifndef MATCHED_NATIVE
 extern int g_664554;
 class A56A880 {
 public:
@@ -57,7 +57,7 @@ C_vt6299CC_56A880::C_vt6299CC_56A880(int a1, int id, char* name, void* player, P
       player_5278(player), f527c(1), f5280(1), id_5284(id), f5288(0), f528c(0), f5290(0), f5294(0),
       f5298(0), f529c(0), f52a0(0), f52a4(0), f52a8(0), f52ac(0)
 {
-    vtbl_00 = (void*)0x6299cc;
+    SET_VTABLE(this, 6299CC);
     ((A56A880*)this)->SetName_411540(id, name);
     int i;
     for (i = 0; i < 10; i++)
@@ -100,7 +100,6 @@ C_vt6299CC_56A880::C_vt6299CC_56A880(int a1, int id, char* name, void* player, P
     memset(f52b0, 0, sizeof(f52b0));
 }
 #pragma function(memset)
-#endif
 
 MATCH_FUNC(0x56ABB0)
 void TribeMainDecisionAIModule::Wrap_56ABB0(int arg)
@@ -137,7 +136,6 @@ TribeMainDecisionAIModule* TribeMainDecisionAIModule::D_56AC10(int flags)
 // 0x56AC30 — load ctor (computer players, from 0x59BC60): the 0x61D5A8 base and
 // the nine member subsystems from the save file, then parent/name wiring and
 // the version-dependent tail fields.
-#ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
 extern int g_664554;
@@ -194,7 +192,7 @@ C_vt6299CC_56AC30::C_vt6299CC_56AC30(int id, char* name, void* player, int fd)
       m1658(id, fd), m3720(id, fd), m3818(id, fd), m40e4(id, fd), m5184(id, fd),
       player_5278(player), f527c(0), f5280(0), id_5284(id), f5288(0), f528c(0), f52a8(0), f52ac(0)
 {
-    vtbl_00 = (void*)0x6299cc;
+    SET_VTABLE(this, 6299CC);
     ((A56AC30*)this)->SetName_411540(id, name);
     if (g_664554)
         ((A56AC30*)this)->SetLog_4115A0(1);
@@ -245,12 +243,10 @@ C_vt6299CC_56AC30::C_vt6299CC_56AC30(int id, char* name, void* player, int fd)
     }
 }
 #pragma function(memset)
-#endif
 
 // 0x56AFA0 — destructor: the nine member subsystems in reverse order, then
 // the 0x61D5A8 base (0x410B20). Written as an address-suffixed view so the
 // vptr and EH-state stores are compiler-emitted.
-#ifndef MATCHED_NATIVE
 class B56AFA0 {
 public:
     virtual void v00();
@@ -284,7 +280,6 @@ MATCH_FUNC(0x56AFA0)
 C_vt6299CC_56AFA0::~C_vt6299CC_56AFA0()
 {
 }
-#endif
 
 // 0x56B080 — vtable slot +0x08: forward to each member subsystem's slot +0x08,
 // then the base (0x408650, empty).
@@ -293,7 +288,6 @@ class T408650 { public: void Nop_408650(PTRINT a); };
 MATCH_FUNC(0x56B080)
 void TribeMainDecisionAIModule::Slot08_56B080(PTRINT a)
 {
-#ifndef MATCHED_NATIVE
     ((Sub56B080*)((char*)this + 0x104))->V08(a);
     ((Sub56B080*)((char*)this + 0x1030))->V08(a);
     ((Sub56B080*)((char*)this + 0x1348))->V08(a);
@@ -304,7 +298,6 @@ void TribeMainDecisionAIModule::Slot08_56B080(PTRINT a)
     ((Sub56B080*)((char*)this + 0x40e4))->V08(a);
     ((Sub56B080*)((char*)this + 0x5184))->V08(a);
     ((T408650*)this)->Nop_408650(a);
-#endif
 }
 
 // 0x56B130 — vtable slot +0x30: periodic diplomacy/tribute update (initial
@@ -643,7 +636,6 @@ extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 MATCH_FUNC(0x56B990)
 int TribeMainDecisionAIModule::Save_56B990(int fd)
 {
-#ifndef MATCHED_NATIVE
     ((C_vt61D5A8*)this)->Save_410BA0(fd);
     ((Sub56B990*)((char*)this + 0x104))->V3C(fd);
     ((Sub56B990*)((char*)this + 0x1030))->V3C(fd);
@@ -669,7 +661,6 @@ int TribeMainDecisionAIModule::Save_56B990(int fd)
     int* slots = (int*)((char*)this + 0x52d4);
     for (int i = 0; i < 10; i++)
         sub_4BEBD0(fd, &slots[i], 4);
-#endif
     return 1;
 }
 
@@ -742,11 +733,9 @@ public:
 MATCH_FUNC(0x56BC00)
 int TribeMainDecisionAIModule::IsGroup_56BC00(int id, int a)
 {
-#ifndef MATCHED_NATIVE
     RGE_Action_Object* o = ((C_vt61D5A8*)this)->Get_410F20(id);
     if (o && o->master_08->cls_16 == ((V56BC00*)this)->V4C(a))
         return 1;
-#endif
     return 0;
 }
 
@@ -809,7 +798,6 @@ void TribeMainDecisionAIModule::Add_56BDF0(PTRINT a, PTRINT b, int v)
 // +0x40E4 build module, 6 runs the diplomacy-stance change on +0x1348, 7
 // stores +0x52AC and requests sn 0xD9, 8 resets +0x40E4, 9 adds to +0x104.
 // local view kept: the callee subobjects (+0x1348/+0x40E4/+0x5278) have no owner header yet.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #define VO56BE30(n) virtual void vo_##n();
 class Dip56BE30 {
@@ -822,7 +810,7 @@ class Map56BE30 { public: PTRINT Find_49A920(int type, float x, float y, int a4,
 #include "ui/C_vt622368.hpp"   // folded: Pl56BE30
 class Dip2_56BE30 { public: void Send103Sub5_58DE30(short id, unsigned char b); };
 #include "engine-late/C_vt62D238.hpp"   // folded: Table56C0A0, World56BE30
-struct Player56BE30 { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
+struct Player56BE30 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; char pad_90[PAD(0x9c - 0x90, 24)]; int id_9c; };
 struct Type56BE30 { char pad_00[0xb8]; float range_b8; float Range() { return range_b8; } };
 class Unit56BE30 {
 public:
@@ -934,7 +922,6 @@ int TribeMainDecisionAIModule::Notify_56BE30(int a1, int kind, int a3, int a4, i
     }
     return 0;
 }
-#endif
 
 // 0x56C0A0..0x56C3E0 — the per-class "current target" slots at +0x52D4 (one
 // per key unit class, 0x56C2B0) and a round-robin pick among this player's
@@ -982,9 +969,9 @@ public:
 
     int id_4;                     // +0x04
     class RGE_Master_Static_Object* type_8;    // +0x08
-    char pad_0c[0x48 - 0xc];
+    char pad_0c[PAD(0x48 - 0xc, 88)];
     unsigned char f48;            // +0x48
-    char pad_49[0x220 - 0x49];
+    char pad_49[PAD(0x220 - 0x49, 623)];
     int f220;                     // +0x220
 
     int Busy_531380(short* a, short* b);
@@ -993,9 +980,9 @@ public:
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "engine-late/C_vt62D238.hpp"   // folded: Table56C0A0, World56BE30
 struct World56C0A0 {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 152)];
     RGE_Game_World* objects_8c;      // +0x8c
-    char pad_90[0x2d0 - 0x90];
+    char pad_90[PAD(0x2d0 - 0x90, 664)];
     short counts_2d0[1];          // +0x2d0
 };
 class Ai56C0A0 {

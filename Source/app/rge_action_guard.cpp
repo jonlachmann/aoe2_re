@@ -18,7 +18,6 @@ RGE_Action_Guard* RGE_Action_Guard::Init_405680(int a1, PTRINT a2)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
@@ -58,4 +57,3 @@ void RGE_Action_Guard::M_405710(char a1)
             target_10->world_z_40, 2.0f, 0, 0, 100);
     SetState_4015F0(1);
 }
-#endif

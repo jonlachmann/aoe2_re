@@ -858,7 +858,7 @@ int TPanel::Setup_4A0460(PTRINT a1, PTRINT a2, int a3, int a4, int a5,
     mouse_captured_68 = 0;
     if (existing == 0)
     {
-        T4A2280Node* n = (T4A2280Node*)calloc_5F8FF0(1, 0xc);
+        T4A2280Node* n = (T4A2280Node*)calloc_5F8FF0(1, sizeof(T4A2280Node));
         node_54 = n;
         if (n == 0)
             return 0;

@@ -38,10 +38,10 @@ public:
     int id_04;                       // +0x04
     RGE_Master_Static_Object* master_08;        // +0x08
     RGE_Player* owner_0c;         // +0x0c
-    char pad_10[0x28];
+    char pad_10[PAD(0x28, 64)];
     float x_38, y_38, z_40;          // +0x38
     char pad_44[4];
     unsigned char state_48;          // +0x48
-    char pad_49[0x2f];
+    char pad_49[PAD(0x2f, 71)];
     int field_78;                    // +0x78
 };

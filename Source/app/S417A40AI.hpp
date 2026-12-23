@@ -38,7 +38,7 @@ public:
     S417A40Obj* unit_04;             // +0x04
     char pad_08[8];
     int field_10;                    // +0x10
-    char pad_14[0x14];
+    char pad_14[PAD(0x14, 28)];
     int order_28;                    // +0x28
     int field_2c;                    // +0x2c
     int field_30;                    // +0x30
@@ -50,14 +50,14 @@ public:
     int field_50;                    // +0x50
     char pad_54[8];
     int field_5c;                    // +0x5c
-    char pad_60[0x3c];
+    char pad_60[PAD(0x3c, 72)];
     int* arr_9c;                     // +0x9c
     int num_a0;                      // +0xa0
     char pad_a4[4];
     int max_a8;                      // +0xa8
-    char pad_ac[0xc0];
+    char pad_ac[PAD(0xc0, 196)];
     float hx_16c, hy_170;            // +0x16c
-    char pad_174[0x18];
+    char pad_174[PAD(0x18, 32)];
     int field_18c;                   // +0x18c
 
     int Contains(int v) {

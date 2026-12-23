@@ -16,7 +16,6 @@ extern char g_vt_6280B4;
 
 // 0x53CC90 — ctor (unit, type, target): base action 0x409600(unit, 1),
 // vptr 0x6280B4, code 0x6B, then aim at the target (0x409AD0).
-#ifndef MATCHED_NATIVE
 class T53CC90Action {
 public:
     T53CC90Action(PTRINT unit, int a2);
@@ -24,14 +23,13 @@ public:
     virtual void V0();
     void Hook_409AD0(PTRINT target);
     short code_04;                // +0x04
-    char pad_06[0x30 - 0x06];
+    char pad_06[PAD(0x30 - 0x06, 62)];
     PTRINT type_30;                  // +0x30
 };
 class C_vt6280B4_53CC90 : public T53CC90Action {
 public:
     C_vt6280B4_53CC90(PTRINT unit, PTRINT type, PTRINT target);
 };
-#endif
 
 // 0x53CD00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6280B4f;
@@ -66,8 +64,6 @@ extern float g_flt_999_628114;
 class T53Obj;
 class TRIBE_Player;
 
-#ifndef MATCHED_NATIVE
-
 class T53Unit;
 class T53List;
 #include "engine-late/C_visgrid.hpp"
@@ -101,7 +97,7 @@ public:
     int id_4;                     // +0x04
     RGE_Master_Static_Object* type_8;              // +0x08 type record
     TRIBE_Player* owner_c;              // +0x0C player
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float f38;                    // +0x38
     float f3c;                    // +0x3C
     float f40;                    // +0x40
@@ -161,10 +157,6 @@ public:
 
 #include "globals.hpp"
 
-#else
-
-#endif
-
 MATCH_FUNC(0x53CC60)
 TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CC60(int a1, PTRINT a2)
 {
@@ -174,7 +166,6 @@ TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CC60(int a1, PTRINT
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x53CC90)
 C_vt6280B4_53CC90::C_vt6280B4_53CC90(PTRINT unit, PTRINT type, PTRINT target)
     : T53CC90Action(unit, 1)
@@ -183,7 +174,6 @@ C_vt6280B4_53CC90::C_vt6280B4_53CC90(PTRINT unit, PTRINT type, PTRINT target)
     code_04 = 0x6b;
     Hook_409AD0(target);
 }
-#endif
 
 MATCH_FUNC(0x53CD00)
 TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CD00(PTRINT a1, RGE_Task* a2, float a3, float a4, float a5)
@@ -467,7 +457,6 @@ void C_cluster_53D4A0::M_53D4A0(PTRINT a1)
     NotifyNearby_53D4C0((T53Obj*)this->field_08, (TRIBE_Player*)a1, 1);
 }
 
-#ifndef MATCHED_NATIVE
 // 0x53D4C0 — reachable-unit lookup and a 7x7 tile scan for the same type,
 // then a recursive notification pass over matching cell objects.
 MATCH_FUNC(0x53D4C0)
@@ -535,15 +524,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, TRIBE_Player* a2, int a3)
     goto done;
 done:;
 }
-#endif
 
-#ifdef MATCHED_NATIVE
-MATCH_FUNC(0x53D4C0)
-void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, TRIBE_Player* a2, int a3)
-{
-    (void)a1; (void)a2; (void)a3;
-}
-#endif
 
 // 0x53D750 — vtable +0x2C: drop a running action (clear the list, reset the
 // position, clear the target), then state 6.

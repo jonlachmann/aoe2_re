@@ -17,7 +17,6 @@
 
 // Scalar deleting destructor wrappers.
 
-#ifndef MATCHED_NATIVE
 // 0x41B190 — load ctor: base sprite 0x41AD20(fd, a2), then the animation state.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 class B41B190 {
@@ -41,7 +40,6 @@ public:
     float speed_28;               // +0x28
     T_41B190(int fd, PTRINT a2);
 };
-#endif
 
 // 0x41B250 — save: the base sprite (0x41ADD0), then the animation state.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
@@ -82,9 +80,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 // player's type-0x50 units by their +0x1EE id into the seven +0x1C68 counters
 // (stamping +0x1C70 with timeGetTime), push the flags to the 0x75FC5C panel
 // (0x5A72E0) and tell the game screen the old / new player (0x4DF230).
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T5B2D00Master
-#endif
 
 // 0x62C1E0 accessors (the TRIBE game object).
 #include "sim/C_vt62C1E0.hpp"
@@ -99,18 +95,14 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 // last one (profile 0x464D90/0x464DB0/0x464F00). Then end the world
 // (+0xCC) and show the follow-up screen (0x5B50D0 id 1..4), or chain into
 // the +0x1254 next scenario ("%s.scn" through 0x5BA080).
-#ifndef MATCHED_NATIVE
 typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
-#endif
 
 // 0x5B55A0 — restart: back to "Blank Screen", drop the game/status/combat
 // screens, end the world (+0xCC) and restore the eight comm player types
 // (+0x1ABC). A saved game reloads <+0x18B4>.gam (else .mgl), otherwise the
 // game restarts through 0x5B7BC0 (with the +0x4C speed swapped into +0x44).
 // On failure the main menu, with string 0x961 as a message.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt622060.hpp"
-#endif
 
 // 0x5B5740 — show progress string 0x44D, drop the world, build a fresh one
 // (+0xC8) and test-load it by name (+0xC0 with cfg +0x1F8 / +0xF3), then
@@ -120,13 +112,11 @@ typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 // string 0x453, world slot +0xF0 with the +0xB44 flag cleared; on success
 // remember <name> minus its 4-char extension (0x5B2EA0) and go back to the
 // "Game Screen".
-#ifndef MATCHED_NATIVE
 
 // 0x5B59C0 — save the game through world slot +0xFC (modes 4..7 only):
 // progress string 0x450, mark every non-gaia player (0x4CE590), then back
 // to the "Game Screen".
 #include "ui/S4CGetBulk.hpp"
-#endif
 
 #define U_5B5AB0(o) (*(unsigned long*)((char*)this + (o)))
 #undef U_5B5AB0
@@ -143,7 +133,6 @@ typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 // (0x5C3260), chat-log lines when +0xB48 is set (0x422A80 on 0x664524),
 // the +0x44 message slot for the plain ones, and the per-player +0x11C
 // notify / +0xA4 calls for diplomacy and wonder events.
-#ifndef MATCHED_NATIVE
 // local view kept: the player (ui/C_vt622368.hpp) and unit (app/C_vt61CE24.hpp)
 // headers keep raw guest vptrs or disagreeing field types; these slot calls
 // need small vtable views (same pattern as T5B2D00* / T5B9DF0* in this TU).
@@ -158,7 +147,6 @@ typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 #undef PL_5B5D00
 #undef SCR_5B5D00
 #undef LOG_5B5D00
-#endif
 
 // Per-player accessors on the game object (callers pass ecx = g_game_6645c4).
 // Not the 0x62C47C tables object.
@@ -179,20 +167,16 @@ typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 // 640x480 / 800x600 (16 bpp, else 8 bpp; "8BITVIDEO" forces 8 bpp), noting
 // whether the mode changed (+0x147C) and the double-size flag (+0x1478 /
 // +0x1480). Logs the result, state 1, slot +0xB8, +0x1474 = 1.
-#ifndef MATCHED_NATIVE
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 #define DRAW_5BC550 ((TDrawSystem*)drawSystem_68)
 #undef DRAW_5BC550
-#endif
 
 // 0x5BC7C0 — end the video: restore the saved display mode (+0x1484/+0x1488,
 // 8 bpp) if it was switched, clear the primary, reapply the saved palette,
 // repaint, state 2, slot +0xBC, the arrow cursor, 0x41F8B0; clear +0x1474.
-#ifndef MATCHED_NATIVE
 #include "gfx/C_cluster_45DF20.hpp"
 #include "gfx/C_cluster_45F5C0.hpp"
-#endif
 
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 // The pump loop is `while (1)` with a top test and `continue` back edges (a
@@ -249,10 +233,8 @@ extern int g_64d3f4[];
 // 0x5B1560 — unregister every dialog/screen panel from the 0x66EA48 panel
 // list (0x49F960 by name); a1 also drops the game screens and clears +0x149C.
 // Guest-only (guest panel list); native keeps the lifted/stub resolution.
-#ifndef MATCHED_NATIVE
 #define PANELS_5B1560 (&g_panel_system_66ea48)
 #undef PANELS_5B1560
-#endif // !MATCHED_NATIVE
 
 // 0x539A60's class (body in sim/C_vt627D48.cpp); the base's non-trivial
 // destructor keeps the `new` EH frame below.
@@ -283,7 +265,6 @@ extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // repaints and plays (MCI_PLAY 0x806). Any failure ends the video via
 // 0x5B4B10(1) and returns 0.
 // Guest-only (Win32 IAT, guest globals/screens).
-#ifndef MATCHED_NATIVE
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #define PANELS_5B4590 (&g_panel_system_66ea48)
 #define VIEW_5B4590 (((T5B4590View *)this->drawSystem_68))
@@ -291,7 +272,6 @@ extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 #undef PANELS_5B4590
 #undef VIEW_5B4590
 
-#endif // !MATCHED_NATIVE
 
 // 0x5B4B10 — end-of-video / next-screen dispatcher. Closes the MCI window at
 // +0x1460 (MCIWNDM_GETMODE 0x46A; MCI_STOP 0x808 unless "stopped"; WM_CLOSE),
@@ -305,11 +285,9 @@ extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // so the two `new` sites share the test+ctor tail.
 // Guest-only (Win32 IAT, guest globals/screens): the native build keeps the
 // weak no-op stub for Hook_5B4B10 from Scripts/matched_stubs.cpp.
-#ifndef MATCHED_NATIVE
 #define PANELS_5B4B10 (&g_panel_system_66ea48)
 
 #undef PANELS_5B4B10
-#endif // !MATCHED_NATIVE
 
 // 0x5B50D0 — open the scenario-editor screens. Ends any video (+0x1474 ->
 // 0x5BC7C0), shows "Blank Screen", drops the dialog panels (0x5B1560(1)) and
@@ -319,13 +297,11 @@ extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // editor menu. A failed screen (+0xDC set) is deleted; otherwise its panel is
 // shown, vtable +0x0C(2) signalled and the pending +0x664538 message posted.
 // Guest-only (guest panel list / screens).
-#ifndef MATCHED_NATIVE
 #define PANELS_5B50D0 (&g_panel_system_66ea48)
 #define PANELREM_5B50D0 (&g_panel_system_66ea48)
 
 #undef PANELS_5B50D0
 #undef PANELREM_5B50D0
-#endif // !MATCHED_NATIVE
 
 // 0x5B7B60 — slot +0x44 override: a message for the current player beeps
 // (0x4222C0 id 3) and goes to the game screen's chat box (0x4DF960) in the
@@ -343,9 +319,7 @@ extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // slot owners from the comm object and give each world player without a slot
 // the first free one (named after the player; AI players flagged in +0x1095).
 // Starts through 0x5B9430. Failure goes back to the previous screen.
-#ifndef MATCHED_NATIVE
 #include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
-#endif // !MATCHED_NATIVE
 
 // 0x5B81B0 — start the scenario <name> (copied into +0x1254): drop the
 // "Scenario Editor Screen", set state 0; in campaign-test mode hand the
@@ -357,11 +331,9 @@ extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // player table (0x41CB00): each active slot gets the next player number,
 // its civ and default team; the first human slot is swapped into player 0.
 // Then the comm slots (1 = human, 2..n = computer, rest closed) and 0x5B7BC0.
-#ifndef MATCHED_NATIVE
 #include "game/C_cluster_423AC0.hpp"
 typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 
-#endif // !MATCHED_NATIVE
 
 // 0x5B8800 — quit the running game: stop the scenario sound, leave the
 // session (0x5BC8A0); with a +0x1254 next scenario chain into it (0x5B5360),
@@ -374,7 +346,6 @@ typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 // player-slot manager / saved-game object, randomises "random" civs, hands
 // the record to the +0x41C world's vtable +0xE8, then sets the game speed
 // tick (0x64D4C8) and caches the slot types at +0x1ABC before 0x5B9240.
-#ifndef MATCHED_NATIVE
 #include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
 #include "engine-late/C_visgrid.hpp"
 #include "game/C_cluster_423AC0.hpp"
@@ -383,34 +354,27 @@ typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 
 #undef SLOTS_5B88C0
 #undef WORLD_5B88C0
-#endif // !MATCHED_NATIVE
 
-#ifndef MATCHED_NATIVE
 typedef int (__cdecl* FnSpr5B9240_2)(char* dst, const char* fmt);
 typedef int (__cdecl* FnSpr5B9240_4)(char* dst, const char* fmt, char* a, char* b);
 typedef int (__cdecl* FnSpr5B9240_5)(char* dst, const char* fmt, char* a, char* b, char* c);
-#endif
 
 // 0x5B9430 — enter the game screen: new the 0x181C game screen (0x4D70C0) into
 // +0x149C (a failed one is deleted and the world's +0xCC slot runs), show the
 // multiplayer wait screen unless the slot manager says not to, drop the
 // pre-game menu screens, leave the old screen (0x5B9DF0) outside mode 3 and,
 // for a single-player scenario with a name, new the 0x58EA60 record.
-#ifndef MATCHED_NATIVE
 #define GAME_5B9430 ((T5B9430Game*)screen_game_149c)
 #define WORLD_5B9430 ((T5B9430World*)world_41C)
 #undef GAME_5B9430
 #undef WORLD_5B9430
-#endif // !MATCHED_NATIVE
 
 // 0x5B9740 — chat cheat codes: lower-case player `player`'s chat line, decode
 // it through 0x41B700 and compare it with the encoded cheat strings; a hit
 // hands its code (0x64..0x7C) to the world (0x5CD1A0, current player) and
 // returns 1. The first code and the 0x69..0x71 group need option +0x9A9;
 // nothing works unless option +0x9AE (cheats) is set.
-#ifndef MATCHED_NATIVE
 PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
-#endif // !MATCHED_NATIVE
 
 // 0x5B9DF0 — leave a game for the menus: show the blank screen, restore the
 // display mode (FORCE800 = 800x600 full screen), repaint, reset the scenario
@@ -420,7 +384,6 @@ PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // chat recipients, and re-centre the mouse pointer when the window is shown.
 // The catalog splits this body at 0x5B9F0F (size_overrides: 649 bytes).
 // The state test is an if/else chain (a switch gives a jump table).
-#ifndef MATCHED_NATIVE
 #include "game/C_cluster_422A40.hpp"
 #include "ui/C_mouseptr.hpp"
 #define CFG_5B9DF0 ((TCommunications_Handler*)g_comm_handler_664520)
@@ -429,7 +392,6 @@ PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 #undef CHAT_5B9DF0
 
 #include "types/ui/C_cluster_498AD0.h"
-#endif // !MATCHED_NATIVE
 
 // 0x5BA220 — pack the game options (0x4215B0) and settings (0x5BAC30) into a
 // 0x34-byte bitfield record plus the optional name and hand it to the +0x1B0
@@ -445,20 +407,16 @@ PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // settings block, loads the named saved-game header and primes the comm
 // object from it (log on failure), then rebuilds the "MP Setup Screen"
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
-#ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-#endif
 
 // 0x5BBD40 — slot +0x11C override: comm/session notification ids. In mode 3
 // (lobby) a lost-connection id tears down the wait/status screens and shows a
 // message box (0x25C9 / 0x25F6); in game modes 4/5/6 it routes chat, sync and
 // player-drop notifications to the +0x149C game screen.
-#ifndef MATCHED_NATIVE
 #include "types/game/C_global_664524.h"
 #include "gfx/C_vt6203EC.hpp"
 #define GAME_5BBD40 ((C_global_664524*)screen_game_149c)
 
-#endif // !MATCHED_NATIVE (reopened below)
 
 // ---- 0x5BD400-0x5BD510: trig-table init on the 0x75FF58 object (formerly
 // sim/free_sim.cpp); natively built.
@@ -508,11 +466,10 @@ RGE_Active_Animated_Sprite* RGE_Active_Animated_Sprite::D_41B170(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41B190)
 T_41B190::T_41B190(int fd, PTRINT a2) : B41B190(fd, a2)
 {
-    vtbl_00 = (void*)0x61deb8;
+    SET_VTABLE(this, 61DEB8);
     field_08 = 2;
     sub_4BE980(fd, &rate_18, 4);
     sub_4BE980(fd, &accum_1c, 4);
@@ -522,7 +479,6 @@ T_41B190::T_41B190(int fd, PTRINT a2) : B41B190(fd, a2)
     sub_4BE980(fd, &field_24, 1);
     sub_4BE980(fd, &speed_28, 4);
 }
-#endif
 
 MATCH_FUNC(0x41B240)
 void RGE_Active_Animated_Sprite::Init_41B240()

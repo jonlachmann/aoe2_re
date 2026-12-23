@@ -118,12 +118,12 @@ struct T593D50Effect {
 class T593D50Effects { public: T593D50Effect* M_462B20(short id); };
 struct T593D50Civ { char pad_00[0x2a]; short effect_2a; };
 struct T593D50World {
-    char pad_00[0x50];
+    char pad_00[PAD(0x50, 120)];
     short civCount_50;            // +0x50
     char pad_52[2];
     T593D50Civ** civs_54;         // +0x54
     T593D50Effects* effects_58;   // +0x58
-    char pad_5c[0x1f4 - 0x5c];
+    char pad_5c[PAD(0x1f4 - 0x5c, 528)];
     C_cluster_58F260* techs_1f4;  // +0x1F4
 };
 
@@ -217,10 +217,10 @@ TRIBE_Tech_Tree* TRIBE_Tech_Tree::Copy_591C10(TRIBE_Tech_Tree* src, int a2)
         n_18 = src->n_18;
         f_24 = src->f_24;
         f_28 = src->f_28;
-        r0_04 = (T591BC0Rec0*)calloc_5F8FF0(n_00, 0x90);
-        r1_0c = (T591BC0Rec1*)calloc_5F8FF0(n_08, 0x88);
-        r2_14 = (T591BC0Rec2*)calloc_5F8FF0(n_10, 0x7c);
-        r3_1c = (T591BC0Rec3*)calloc_5F8FF0(n_18, 0x84);
+        r0_04 = (T591BC0Rec0*)calloc_5F8FF0(n_00, sizeof(T591BC0Rec0));
+        r1_0c = (T591BC0Rec1*)calloc_5F8FF0(n_08, sizeof(T591BC0Rec1));
+        r2_14 = (T591BC0Rec2*)calloc_5F8FF0(n_10, sizeof(T591BC0Rec2));
+        r3_1c = (T591BC0Rec3*)calloc_5F8FF0(n_18, sizeof(T591BC0Rec3));
         memcpy(r0_04, src->r0_04, n_00 * sizeof(T591BC0Rec0));
         for (i = 0; i < n_00; i++) {
             if (r0_04[i].n_0c > 0) {
@@ -302,10 +302,10 @@ TRIBE_Tech_Tree* TRIBE_Tech_Tree::LoadText_592110(char* name)
     f = fopen_5FCE01(name, "r");
     if (f) {
         if (fscanf_5FE1FC(f, "%d %d %d %d", &n_00, &n_08, &n_10, &n_18) != -1) {
-            r0_04 = (T591BC0Rec0*)calloc_5F8FF0(n_00, 0x90);
-            r1_0c = (T591BC0Rec1*)calloc_5F8FF0(n_08, 0x88);
-            r2_14 = (T591BC0Rec2*)calloc_5F8FF0(n_10, 0x7c);
-            r3_1c = (T591BC0Rec3*)calloc_5F8FF0(n_18, 0x84);
+            r0_04 = (T591BC0Rec0*)calloc_5F8FF0(n_00, sizeof(T591BC0Rec0));
+            r1_0c = (T591BC0Rec1*)calloc_5F8FF0(n_08, sizeof(T591BC0Rec1));
+            r2_14 = (T591BC0Rec2*)calloc_5F8FF0(n_10, sizeof(T591BC0Rec2));
+            r3_1c = (T591BC0Rec3*)calloc_5F8FF0(n_18, sizeof(T591BC0Rec3));
             for (i = 0; i < n_00; i++) {
                 if (fscanf_5FE1FC(f, "%d %d %d %d", &r0_04[i].f_00, &r0_04[i].n_0c,
                                   &r0_04[i].n_14, &r0_04[i].n_1c) == -1) {
@@ -549,7 +549,7 @@ void TRIBE_Tech_Tree::Load_592AF0(int fd)
     } else if (g_save_version_6611fc < 10.84f) {
         sz = 0x64;
     }
-    r0_04 = (T591BC0Rec0*)calloc_5F8FF0(n_00, 0x90);
+    r0_04 = (T591BC0Rec0*)calloc_5F8FF0(n_00, sizeof(T591BC0Rec0));
     for (i = 0; i < n_00; i++) {
         sub_4BE980(fd, &r0_04[i].f_00, 4);
         sub_4BE980(fd, &r0_04[i].c_04, 1);
@@ -590,7 +590,7 @@ void TRIBE_Tech_Tree::Load_592AF0(int fd)
         if (g_save_version_6611fc >= 9.51f)
             sub_4BE980(fd, &r0_04[i].f_08, 4);
     }
-    r1_0c = (T591BC0Rec1*)calloc_5F8FF0(n_08, 0x88);
+    r1_0c = (T591BC0Rec1*)calloc_5F8FF0(n_08, sizeof(T591BC0Rec1));
     for (i = 0; i < n_08; i++) {
         sub_4BE980(fd, &r1_0c[i].f_00, 4);
         sub_4BE980(fd, &r1_0c[i].c_08, 1);
@@ -633,7 +633,7 @@ void TRIBE_Tech_Tree::Load_592AF0(int fd)
         if (g_save_version_6611fc >= 9.91f)
             sub_4BE980(fd, &r1_0c[i].f_04, 4);
     }
-    r2_14 = (T591BC0Rec2*)calloc_5F8FF0(n_10, 0x7c);
+    r2_14 = (T591BC0Rec2*)calloc_5F8FF0(n_10, sizeof(T591BC0Rec2));
     for (i = 0; i < n_10; i++) {
         sub_4BE980(fd, &r2_14[i].f_00, 4);
         sub_4BE980(fd, &r2_14[i].c_08, 1);
@@ -662,7 +662,7 @@ void TRIBE_Tech_Tree::Load_592AF0(int fd)
         if (g_save_version_6611fc >= 9.91f)
             sub_4BE980(fd, &r2_14[i].f_04, 4);
     }
-    r3_1c = (T591BC0Rec3*)calloc_5F8FF0(n_18, 0x84);
+    r3_1c = (T591BC0Rec3*)calloc_5F8FF0(n_18, sizeof(T591BC0Rec3));
     for (i = 0; i < n_18; i++) {
         sub_4BE980(fd, &r3_1c[i].f_00, 4);
         sub_4BE980(fd, &r3_1c[i].c_04, 1);

@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class T5CA7E0List {
 public:
     char pad_00[4];
@@ -11,4 +10,3 @@ public:
     int count_8;                  // +0x08
     T5CA7E0Unit* Find_49A920(int type, float x, float y, int a4, int a5, PTRINT a6);
 };
-#endif

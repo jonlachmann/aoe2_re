@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x5CF9B0, 0x5CFA40.
 
 // ---- from Source/engine-late/C_vt62C9CC.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt62C9CC.hpp"
 #include "crt/crt_callees.hpp"
@@ -78,7 +79,6 @@ extern "C" void sub_556D50(int a1, int a2, PTRINT a3);
 // .per loop keeps `any` on the stack, name pointer in edi (orig: any loaded
 // into edi at the findnext exit, names in ebx). Tried: loop var /
 // declaration orders, a separate GetMe or any local (worse), me==i.
-#ifndef MATCHED_NATIVE
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_422A40.hpp"
 #include "sim/C_vt62C47C.hpp"
@@ -101,7 +101,6 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 #define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
 #define S84(i) (P5CA(i)->score_84)
 #define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
 
 void __cdecl sub_556D50(int a, int b, PTRINT c);
 
@@ -119,14 +118,12 @@ void __cdecl sub_556D50(int a, int b, PTRINT c);
 // count, game time, result, settings, and one 0xFC-byte entry per used slot:
 // name, ids, team, human flag, score and stat counters, age times) and hand
 // it to the comm object (0x42FC30).
-#ifndef MATCHED_NATIVE
 #include "sim/S538660.hpp"
 #include "sim/C_cluster_5942E0.hpp"
 #define PZ(i) (((T5CA7E0Player**)players_4c)[i])
 #define COMMZ (((C_cluster_43D450*)sim_68)->comm_25c0)
 #undef PZ
 #undef COMMZ
-#endif
 
 // 0x5CE280 / 0x5CE3F0 — step a kind's rate (kinds 1, 0, 2, 56) up / down:
 // the first step resets it to its default, later ones add/subtract the
@@ -197,10 +194,6 @@ class T4DB790 { public: void ShowPause_4DB790(int a, PTRINT b); };
 struct Fg5CFScore {
     int Best_5D1F20(unsigned char tag);
 };
-struct Fg5CFPlayer {
-    char pad_00[0x84];
-    Fg5CFScore* score_84;         // +0x84
-};
 
 // 0x5CF810 — outside scenario games (0x421D60 != 1): reset every player's
 // team byte to 1, then give each unteamed valid player and its mutually
@@ -227,11 +220,8 @@ class Tc5E3100;
 #undef COMMZ
 
 // ---- functions defined below that earlier ones call
-#ifndef MATCHED_NATIVE
 char* __cdecl AiPath_5CEC20(char* out, char* name);
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5CE750 - save the world: base save, victory object, then the players' AI scripts: compile them to collect the
 // file list and the first error, and write each .per file with its name and size.
 // W12 (5 -> MATCH): `if (f && size > 0)`. The second test of f is threaded away, but it keeps C2 from threading the
@@ -282,7 +272,7 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
             }
         }
         if (script_1f8) {
-            delete script_1f8;
+            VDEL(script_1f8);
             script_1f8 = 0;
         }
         if (script_1fc) {
@@ -336,9 +326,7 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
     if (g_664578 == 1)
         SaveExplore_5CF1F0(name);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5CEC20)
 char* __cdecl AiPath_5CEC20(char* out, char* name)
 {
@@ -353,7 +341,6 @@ char* __cdecl AiPath_5CEC20(char* out, char* name)
     }
     return out;
 }
-#endif
 
 // Map size index for the game object (0x5BAD80) from the map width.
 // 0x5CED00 — slot +0x80: base 0x5E7710, then the map size index.
@@ -395,7 +382,6 @@ char TRIBE_World::Load_5CEE60(PTRINT a1)
 MATCH_FUNC(0x5CEFB0)
 void TRIBE_World::Load_5CEFB0(int fd, PTRINT a2, int ver)
 {
-#ifndef MATCHED_NATIVE
     int has;
     int x2;
     char path[0x108];
@@ -442,10 +428,8 @@ void TRIBE_World::Load_5CEFB0(int fd, PTRINT a2, int ver)
     }
 done:
     sub_4BE860(fd);
-#endif
 }
 
-#ifndef MATCHED_NATIVE
 // 2026-12-22 wave 9 (parked 8 -> MATCH): the two class-15 count loops as plain `for (i = 0; i < n; i++)
 // if (o[i]->..)` with the list count read once into a local n; the hand-written countdown (`for (i =
 // count; i > 0; i--, o++)`) was C2's own output and gave pl/o the wrong colour order.
@@ -531,7 +515,6 @@ void TRIBE_World::SaveExplore_5CF1F0(char* name)
         }
     fclose_5FCD00(f);
 }
-#endif
 
 MATCH_FUNC(0x5CF5D0)
 void TRIBE_World::Timeout_5CF5D0()
@@ -553,7 +536,6 @@ void TRIBE_World::Timeout_5CF5D0()
 MATCH_FUNC(0x5CF620)
 T5C8FF0Obj29C* TRIBE_World::Copy29C_5CF620(int id)
 {
-#ifndef MATCHED_NATIVE
     if (obj_29c) {
         for (int i = 1; i < entry_count_50; i++) {
             if (i == id) {
@@ -568,24 +550,23 @@ T5C8FF0Obj29C* TRIBE_World::Copy29C_5CF620(int id)
             }
         }
     }
-#endif
     return 0;
 }
 
 MATCH_FUNC(0x5CF6E0)
 int TRIBE_World::Score_5CF6E0(short id)
 {
-    Fg5CFPlayer* p = 0;
+    RGE_Player* p = 0;
     if (id > 0 && id < player_count_48)
-        p = (Fg5CFPlayer*)players_4c[id];
+        p = (RGE_Player*)players_4c[id];
     if (p == 0)
         return -1;
-    if (p->score_84 == 0)
+    if (((Fg5CFScore*)p->score_84) == 0)
         return -1;
-    p->score_84->Best_5D1F20(0);
-    int a = p->score_84->Best_5D1F20(0x1f);
-    p->score_84->Best_5D1F20(1);
-    return p->score_84->Best_5D1F20(0x50) + a;
+    ((Fg5CFScore*)p->score_84)->Best_5D1F20(0);
+    int a = ((Fg5CFScore*)p->score_84)->Best_5D1F20(0x1f);
+    ((Fg5CFScore*)p->score_84)->Best_5D1F20(1);
+    return ((Fg5CFScore*)p->score_84)->Best_5D1F20(0x50) + a;
 }
 
 // 0x5CF750 — is player `id` the sole leader of its team (team > 1): no

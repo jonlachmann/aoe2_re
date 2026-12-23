@@ -50,10 +50,8 @@ struct Mask446090 {
     char pad_04[0x14 - 4];
     Span446090* rows;             // +0x14 one span per row
 };
-#ifndef MATCHED_NATIVE
 extern int g_blit_src_x_66a9a4[];            // per-column source x of a scaled blit
 
-#endif
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
 struct TLogPal44 {
@@ -88,7 +86,6 @@ extern void __cdecl sub_446D50(void* pal);
 #include "Function.hpp"
 #include "crt/win32_imports.hpp"
 
-#ifndef MATCHED_NATIVE
 struct TBmpInfoHdr {              // BITMAPINFOHEADER
     unsigned long biSize;
     long biWidth;
@@ -129,9 +126,7 @@ static inline unsigned long DibNumColors(TBmpInfoHdr* p)
     return p->biClrUsed;
 }
 
-#ifndef MATCHED_NATIVE
 TBmpInfoHdr* __cdecl ReadDibBitmapInfo_446610(int fh);   // defined below
-#endif
 TBmpInfoHdr* __cdecl ReadDibBitmapInfo_446610(int fh);
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
@@ -157,9 +152,7 @@ static inline unsigned char* DibBits(TBmpInfoHdr* p)
     return (unsigned char*)p + p->biSize + p->biClrUsed * sizeof(TRgbQuad);
 }
 
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x445850 — blit (sx,sy,sw,sh) of the 8-bit source DIB onto (x,y,w,h) of the
 // destination, clipped to `clip` (or the bitmap) when `doclip`; 1:1 rows go
 // through memcpy, else 8.8 fixed-point scaling through the 0x66A9A4 column
@@ -231,9 +224,7 @@ void __cdecl Blit_445850(PTRINT dbmp, unsigned char* dbits, TRect* clip, int x, 
         fy += ys;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x445AC0 — Blit_445850 with a transparent colour and an optional 0x446090
 // row-span mask: a mask without clear pixels goes straight to 0x445850;
 // otherwise pixels equal to `transp` are skipped and, unflipped, only each
@@ -336,7 +327,6 @@ extern "C" void __cdecl sub_445AC0(PTRINT dbmp, unsigned char* dbits, TRect* cli
         fy += ys;
     }
 }
-#endif
 
 // 0x445E70 — clip a blit: the destination rect (*x,*y,*w,*h) against `clip`
 // (inclusive right/bottom) or the bitmap, trimming the source rect by the
@@ -591,7 +581,6 @@ void* sub_4461F0(char* name, int id, int remap)
     return hpal;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x4464E0 — open a DIB: read the file's header (0x446610), grow the block to
 // hold the bits and read them; no such file: lock the RT_BITMAP resource.
 MATCH_FUNC(0x4464E0)
@@ -623,9 +612,7 @@ void* __cdecl OpenDIB_4464E0(char* name)
     _lclose(fh);
     return lpbi;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x446610 — read a DIB's file + info headers (core headers converted), fill
 // in the image size / colour counts, allocate and lock header + palette and
 // read the palette; seek to the bits.
@@ -694,9 +681,7 @@ TBmpInfoHdr* __cdecl ReadDibBitmapInfo_446610(int fh)
         _llseek(fh, off + bf.bfOffBits, 0);
     return lpbi;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x446840 — map a locked DIB onto the palette `pal`: build an index table
 // from the DIB colours (GetNearestPaletteIndex), resize the colour table to
 // the palette's entry count (moving the bits), remap the pixels (BI_RGB 8/4,
@@ -796,7 +781,6 @@ void __cdecl sub_446840(void* dib, PTRINT pal, int remap, int keep0)
         rgb[i].rgbReserved = 0;
     }
 }
-#endif
 
 // 0x446C30 — remap n pixel bytes in place through a 256-byte table.
 MATCH_FUNC(0x446C30)
@@ -887,7 +871,6 @@ void __cdecl CopyBack_446D20(char* dst, char* src, int n)
 MATCH_FUNC(0x446D50)
 void __cdecl sub_446D50(void* hpal)
 {
-#ifndef MATCHED_NATIVE
     unsigned char sys[256][4];
     unsigned char pal[256][4];
     int sys_fail = 0;
@@ -919,15 +902,12 @@ void __cdecl sub_446D50(void* hpal)
     ReleaseDC(wnd, dc);
     ResizePalette(hpal, 256);
     SetPaletteEntries(hpal, 0, 256, sys);
-#endif
 }
 
 // 0x446E70 — release a GlobalAlloc'd block from its locked pointer.
 MATCH_FUNC(0x446E70)
 void __cdecl FreeGlobal_446E70(void* p)
 {
-#ifndef MATCHED_NATIVE
     GlobalUnlock(GlobalHandle(p));
     GlobalFree(GlobalHandle(p));
-#endif
 }

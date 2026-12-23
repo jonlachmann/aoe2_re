@@ -33,7 +33,6 @@ EmotionalAIModule* EmotionalAIModule::D_40D4B0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x40D4D0 — load ctor: AI module base (name, 0x3EC, player), the six levels
 // from the save file, the default names.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
@@ -52,20 +51,19 @@ public:
     T_40D4D0(int player, int fd);
 };
 MATCH_FUNC(0x40D4D0)
-T_40D4D0::T_40D4D0(int player, int fd) : B40D4D0((char*)0x64d344, 0x3ec, player, 0)
+T_40D4D0::T_40D4D0(int player, int fd) : B40D4D0((char*)ADDR(0x64d344), 0x3ec, player, 0)
 {
     this->player_f0 = 0;
-    this->vtbl_00 = (void*)0x61d4a0;
+    SET_VTABLE(this, 61D4A0);
     for (int i = 0; i < 6; i++)
         sub_4BE980(fd, &this->level_f4[i], 4);
-    strcpy(this->name_10c[0], (char*)0x64d338);
-    strcpy(this->name_10c[1], (char*)0x64d328);
-    strcpy(this->name_10c[2], (char*)0x64d31c);
-    strcpy(this->name_10c[3], (char*)0x64d310);
-    strcpy(this->name_10c[4], (char*)0x64d308);
-    strcpy(this->name_10c[5], (char*)0x64d2fc);
+    strcpy(this->name_10c[0], (char*)ADDR(0x64d338));
+    strcpy(this->name_10c[1], (char*)ADDR(0x64d328));
+    strcpy(this->name_10c[2], (char*)ADDR(0x64d31c));
+    strcpy(this->name_10c[3], (char*)ADDR(0x64d310));
+    strcpy(this->name_10c[4], (char*)ADDR(0x64d308));
+    strcpy(this->name_10c[5], (char*)ADDR(0x64d2fc));
 }
-#endif
 
 // 0x40D640 — destructor body: vtable 0x61D4A0, drop the player, then the AI
 // module base destructor 0x4114F0.

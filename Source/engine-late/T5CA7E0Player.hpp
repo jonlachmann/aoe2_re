@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class T5CA7E0Player {             // local view kept: players_4c entries with the slots this body calls
 public:
 #define V5CA(n) virtual void V5CA_##n();
@@ -39,4 +38,3 @@ public:
     void Res_59FCF0();
     int Get_48F970();
 };
-#endif

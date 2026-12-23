@@ -9,11 +9,9 @@
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 
-#ifndef MATCHED_NATIVE
 #include "sim/tribe_master_combat_object_tribe_master_combat_object_5983B0_shared.hpp"   // T474D10Calls, TMasterCopyBase50s
 TMasterCopyBase50s::~TMasterCopyBase50s() {}
 #include "sim/tribe_master_combat_object_tribe_master_combat_object_5983B0_shared2.hpp"   // TMasterCopy70_5979C0
-#endif
 
 // 0x598AA0 — clone this type object: allocate a guest 0x1B8-byte copy and run
 // the type-70 copy ctor 5979C0 with the copy flag set.
@@ -23,7 +21,6 @@ TMasterCopyBase50s::~TMasterCopyBase50s() {}
 
 // Scalar deleting destructor wrappers.
 
-#ifndef MATCHED_NATIVE
 // 0x597A40 — type-70 load ctor (vtable 0x62B198): type-50 load ctor 0x474D90
 // (a1, a2, a3, 0) as the EH base, the literal vtable store, then the type-70
 // load 0x597CE0 when the flag is set.
@@ -38,9 +35,7 @@ class TMasterLoad70_597A40 : public TMasterLoadBase50s {
 public:
     TMasterLoad70_597A40(int a1, PTRINT a2, PTRINT a3, int load);
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x597AB0 / 0x597B30 — type-70 text-read and table-load ctors (vtable
 // 0x62B198): type-50 ctor 0x474E00 / 0x474E80 with 0 as the EH base, the
 // literal vtable store, then the type-70 read 0x597FC0 / load 0x5981A0.
@@ -69,7 +64,6 @@ class TMasterTbl70_597B30 : public TMasterTblBase50s {
 public:
     TMasterTbl70_597B30(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
 };
-#endif
 
 // 0x597FC0 — text-read the type-70 combat block after the base read 0x475450,
 // then derive +0x184 / +0x15C as the largest type-3 / type-4 entry of the
@@ -102,15 +96,13 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/C_vt62B198.hpp"
 #include "vtable.h"
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5979C0)
 TMasterCopy70_5979C0::TMasterCopy70_5979C0(void* src, int copy) : TMasterCopyBase50s(src)
 {
-    *(int*)this = 0x62b198;
+    SET_VTABLE(this, 62B198);
     if (copy)
         ((TRIBE_Master_Combat_Object*)this)->Copy_597BB0((TRIBE_Master_Combat_Object*)src);
 }
-#endif
 
 MATCH_FUNC(0x597A20)
 TRIBE_Master_Combat_Object* TRIBE_Master_Combat_Object::D_597A20(int flags)
@@ -121,45 +113,38 @@ TRIBE_Master_Combat_Object* TRIBE_Master_Combat_Object::D_597A20(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x597A40)
 TMasterLoad70_597A40::TMasterLoad70_597A40(int a1, PTRINT a2, PTRINT a3, int load)
     : TMasterLoadBase50s(a1, a2, a3)
 {
-    *(int*)this = 0x62b198;
+    SET_VTABLE(this, 62B198);
     if (load)
         ((TRIBE_Master_Combat_Object*)this)->Load_597CE0(a1, (RGE_Sprite**)a2, (RGE_Sound**)a3);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x597AB0)
 TMasterRead70_597AB0::TMasterRead70_597AB0(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TMasterReadBase50s(f, a2, a3, a4)
 {
-    *(int*)this = 0x62b198;
+    SET_VTABLE(this, 62B198);
     if (rd)
         ((TRIBE_Master_Combat_Object*)this)->Read_597FC0(f, a2, a3, a4);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x597B30)
 TMasterTbl70_597B30::TMasterTbl70_597B30(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase50s(fd, tbl, a3, a4)
 {
-    *(int*)this = 0x62b198;
+    SET_VTABLE(this, 62B198);
     if (ld)
         ((TRIBE_Master_Combat_Object*)this)->Load_5981A0(fd, tbl, a3, a4);
 }
-#endif
 
 // 0x597BB0 — copy the type-70 (creatable) record from src after the base copy
 // 0x474F00.
 MATCH_FUNC(0x597BB0)
 int TRIBE_Master_Combat_Object::Copy_597BB0(TRIBE_Master_Combat_Object* src)
 {
-#ifndef MATCHED_NATIVE
     Copy_474F00(src);
     type_04 = 0x46;
     for (int i = 0; i < 3; i++)
@@ -181,7 +166,6 @@ int TRIBE_Master_Combat_Object::Copy_597BB0(TRIBE_Master_Combat_Object* src)
     special_ability_1b0 = src->special_ability_1b0;
     hero_mode_1b1 = src->hero_mode_1b1;
     garrison_graphic_1b4 = src->garrison_graphic_1b4;
-#endif
     return 1;
 }
 
@@ -262,7 +246,6 @@ int TRIBE_Master_Combat_Object::Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound
 MATCH_FUNC(0x597FC0)
 int TRIBE_Master_Combat_Object::Read_597FC0(void* f, PTRINT a2, PTRINT a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     short c182;
     short c190;
     int b1b0;
@@ -307,9 +290,6 @@ int TRIBE_Master_Combat_Object::Read_597FC0(void* f, PTRINT a2, PTRINT a3, int a
         }
     }
     return 1;
-#else
-    return 1;
-#endif
 }
 
 MATCH_FUNC(0x5981A0)

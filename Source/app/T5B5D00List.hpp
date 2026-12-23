@@ -2,11 +2,9 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5B5D00List {
 public:
     char pad_00[4];
     RGE_Static_Object** items_4;         // +0x04
     int count_8;                  // +0x08
 };
-#endif

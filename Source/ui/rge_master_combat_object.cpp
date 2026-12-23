@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_cluster_473C10.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -37,14 +38,13 @@ extern float g_save_version_6611fc;
 // Type 30 (moving) = RGE_Master_Moving_Object (ui/C_vt621110.hpp), type 40 (action) =
 // RGE_Master_Action_Object (ui/C_vt620C7C.hpp, with its action list TMasterActList).
 
-#ifndef MATCHED_NATIVE
 #include "ui/rge_master_action_object_shared.hpp"   // TMasterCtorCalls, TMasterCtorCalls4
 #define TMASTER_COPY_BASE(B, FN) \
     class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
+    EACH_FILE B::~B() {}
 #define TMASTER_LOAD_BASE(B, FN) \
     class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
+    EACH_FILE B::~B() {}
 TMASTER_COPY_BASE(TMasterCopyBase10, CopyCtor10)
 TMASTER_COPY_BASE(TMasterCopyBase20, CopyCtor20)
 TMASTER_COPY_BASE(TMasterCopyBase30, CopyCtor30)
@@ -72,11 +72,11 @@ public:
 };
 
 #define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
+    class B { public: B(void* f, PTRINT a2, PTRINT a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
+    EACH_FILE B::~B() {}
 #define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
+    class B { public: B(int fd, void** tbl, PTRINT a3, PTRINT a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
+    EACH_FILE B::~B() {}
 TMASTER_READ_BASE(TMasterReadBase10, ReadCtor10)
 TMASTER_READ_BASE(TMasterReadBase20, ReadCtor20)
 TMASTER_READ_BASE(TMasterReadBase30, ReadCtor30)
@@ -88,9 +88,9 @@ TMASTER_TBL_BASE(TMasterTblBase30, TblCtor30)
 TMASTER_TBL_BASE(TMasterTblBase40, TblCtor40)
 TMASTER_TBL_BASE(TMasterTblBase50, TblCtor50)
 #define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
+    class C : public B { public: C(void* f, PTRINT a2, PTRINT a3, int a4, int rd); };
 #define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
+    class C : public B { public: C(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld); };
 TMASTER_READ_CTOR(TMasterRead40_473D40, TMasterReadBase30)
 TMASTER_TBL_CTOR(TMasterTbl40_473DC0, TMasterTblBase30)
 TMASTER_READ_CTOR(TMasterRead20_4748B0, TMasterReadBase10)
@@ -103,13 +103,11 @@ TMASTER_READ_CTOR(TMasterRead60_476C20, TMasterReadBase50)
 TMASTER_TBL_CTOR(TMasterTbl60_476CA0, TMasterTblBase50)
 TMASTER_READ_CTOR(TMasterRead30_477380, TMasterReadBase20)
 TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
-#endif
 
 // 0x474050 — text-read the type-40 (action) record after the type-30 read;
 // the action list comes from the world table, +0xfc = first entry with +4 set.
 #include "sim/S589AF0.hpp"   // the action list's entries (RGE task)
 
-#ifndef MATCHED_NATIVE
 // 0x475980 — type-50 dtor body (vtable 0x620E50): free the two attack arrays,
 // then run the type-40 dtor body 0x474250.
 #include "types/ui/TMasterDtorCalls.h"
@@ -120,7 +118,6 @@ TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
 // the attack/armour entry whose class is the next byte. Other ids go to the
 // type-40 slot 0x474550 (RGE_Master_Action_Object::Add_474550).
 
-#endif
 
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
 // +0x11C object is saved as its +0x72 id (-1 when absent).
@@ -129,12 +126,10 @@ struct TMasterId72 {
     short id_72;                  // +0x72
 };
 
-#ifndef MATCHED_NATIVE
 // 0x4769B0 / 0x476A90 — type-25 master record factory and clone.
 // The returned pool object is a vtable-0x6205D0 unit; slot +0x2EC (index 187)
 // takes the type record, world, x, y, a5 and the target as stack args.
 
-#endif
 
 #include "ui/S4781E0Entry.hpp"
 #include "ui/C_vt621200.hpp"
@@ -190,7 +185,6 @@ typedef int (__cdecl* TMasterScan8s)(void* f, char* fmt, short*, short*, short*,
 // 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
 
 // 0x476F60 — install the vtable at 0x621028 then forward.
-extern char g_vt_621028;
 
 #include "ui/C_vt620C7C_views.hpp"   // forwarder views shared with host/matched_pe_aliases.cpp
 
@@ -237,16 +231,14 @@ extern T47AC40List* g_draw_list_7407b0;
 extern double g_dbl_0_61c690;
 extern double g_dbl_1_61c948;
 
-#ifndef MATCHED_NATIVE
 // 0x474D10 — type-50 copy ctor (vtable 0x620E50).
 MATCH_FUNC(0x474D10)
 TMasterCopy50_474D10::TMasterCopy50_474D10(void* src, int copy) : TMasterCopyBase40(src)
 {
-    *(int*)this = 0x620e50;
+    SET_VTABLE(this, 620E50);
     if (copy)
         ((RGE_Master_Combat_Object*)this)->Copy_474F00((RGE_Master_Combat_Object*)src);
 }
-#endif
 
 MATCH_FUNC(0x474D70)
 RGE_Master_Combat_Object* RGE_Master_Combat_Object::D_474D70(int flags)
@@ -257,62 +249,55 @@ RGE_Master_Combat_Object* RGE_Master_Combat_Object::D_474D70(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x474D90 — type-50 load ctor (vtable 0x620E50).
 MATCH_FUNC(0x474D90)
 TMasterLoad50_474D90::TMasterLoad50_474D90(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase40(fd, tbl2, tbl3)
 {
-    *(int*)this = 0x620e50;
+    SET_VTABLE(this, 620E50);
     if (load)
         ((RGE_Master_Combat_Object*)this)->Load_4750D0(fd, tbl2, tbl3);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x474E00 — type-50 text-read ctor (vtable 0x620E50).
 MATCH_FUNC(0x474E00)
 TMasterRead50_474E00::TMasterRead50_474E00(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TMasterReadBase40(f, a2, a3, a4)
 {
-    *(int*)this = 0x620e50;
+    SET_VTABLE(this, 620E50);
     if (rd)
         ((RGE_Master_Combat_Object*)this)->Read_475450(f, a2, a3, a4);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x474E80 — type-50 table-load ctor (vtable 0x620E50).
 MATCH_FUNC(0x474E80)
 TMasterTbl50_474E80::TMasterTbl50_474E80(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase40(fd, tbl, a3, a4)
 {
-    *(int*)this = 0x620e50;
+    SET_VTABLE(this, 620E50);
     if (ld)
         ((RGE_Master_Combat_Object*)this)->Load_475720(fd, tbl, a3, a4);
 }
-#endif
 
 // 0x474F00 — copy the type-50 (combat) record from src after the base copy.
 MATCH_FUNC(0x474F00)
 int RGE_Master_Combat_Object::Copy_474F00(RGE_Master_Combat_Object* src)
 {
-#ifndef MATCHED_NATIVE
     Copy_473E40(src);
     type_04 = 50;
     attack_graphic_11c = src->attack_graphic_11c;
     base_armor_120 = src->base_armor_120;
     attack_count_128 = src->attack_count_128;
     if (attack_count_128 > 0) {
-        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, 4);
-        memcpy(attacks_12c, src->attacks_12c, attack_count_128 * 4);
+        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, sizeof(TMasterAttack));
+        memcpy(attacks_12c, src->attacks_12c, attack_count_128 * sizeof(*attacks_12c));
     } else {
         attacks_12c = 0;
     }
     armor_count_122 = src->armor_count_122;
     if (armor_count_122 > 0) {
-        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, 4);
-        memcpy(armors_124, src->armors_124, armor_count_122 * 4);
+        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, sizeof(TMasterAttack));
+        memcpy(armors_124, src->armors_124, armor_count_122 * sizeof(*armors_124));
     } else {
         armors_124 = 0;
     }
@@ -334,14 +319,12 @@ int RGE_Master_Combat_Object::Copy_474F00(RGE_Master_Combat_Object* src)
     displayed_range_160 = src->displayed_range_160;
     displayed_reload_164 = src->displayed_reload_164;
     accuracy_dispersion_168 = src->accuracy_dispersion_168;
-#endif
     return 1;
 }
 
 MATCH_FUNC(0x4750D0)
 int RGE_Master_Combat_Object::Load_4750D0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
 {
-#ifndef MATCHED_NATIVE
     short s;
     int i;
 
@@ -350,14 +333,14 @@ int RGE_Master_Combat_Object::Load_4750D0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     sub_4BE980(fd, &base_armor_120, 1);
     sub_4BE980(fd, &attack_count_128, 2);
     if (attack_count_128 > 0) {
-        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, 4);
+        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, sizeof(TMasterAttack));
         sub_4BE980(fd, attacks_12c, attack_count_128 * 4);
     } else {
         attacks_12c = 0;
     }
     sub_4BE980(fd, &armor_count_122, 2);
     if (armor_count_122 > 0) {
-        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, 4);
+        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, sizeof(TMasterAttack));
         sub_4BE980(fd, armors_124, armor_count_122 * 4);
     } else {
         armors_124 = 0;
@@ -422,9 +405,6 @@ int RGE_Master_Combat_Object::Load_4750D0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     displayed_range_160 = max_range_134;
     displayed_reload_164 = reload_time_140;
     return 1;
-#else
-    return 1;
-#endif
 }
 
 // 0x475450 — text-read the type-50 (combat) record after the type-40 read:
@@ -433,7 +413,6 @@ int RGE_Master_Combat_Object::Load_4750D0(int fd, RGE_Sprite** tbl2, RGE_Sound**
 MATCH_FUNC(0x475450)
 int RGE_Master_Combat_Object::Read_475450(void* f, PTRINT a2, PTRINT a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     short s, c120, c148, c14a, c13c;
     short i;
     int j;
@@ -445,14 +424,14 @@ int RGE_Master_Combat_Object::Read_475450(void* f, PTRINT a2, PTRINT a3, int a4)
                                 &blast_width_138, &reload_time_140, &projectile_144, &accuracy_146, &c148, &c14a, &weapon_offset_x_14c, &weapon_offset_y_150, &weapon_offset_z_154,
                                 &c13c, &min_range_158, &accuracy_dispersion_168);
     if (armor_count_122 > 0) {
-        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, 4);
+        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, sizeof(TMasterAttack));
         for (i = 0; i < armor_count_122; i++)
             ((TMasterScan2)sub_5FE1FC)(f, g_str_d_d_652DAC, &armors_124[i].cls, &armors_124[i].amount);
     } else {
         armors_124 = 0;
     }
     if (attack_count_128 > 0) {
-        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, 4);
+        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, sizeof(TMasterAttack));
         for (i = 0; i < attack_count_128; i++)
             ((TMasterScan2)sub_5FE1FC)(f, g_str_d_d_652DAC, &attacks_12c[i].cls, &attacks_12c[i].amount);
     } else {
@@ -492,7 +471,6 @@ int RGE_Master_Combat_Object::Read_475450(void* f, PTRINT a2, PTRINT a3, int a4)
     }
     displayed_range_160 = max_range_134;
     displayed_reload_164 = reload_time_140;
-#endif
     return 1;
 }
 
@@ -502,7 +480,6 @@ int RGE_Master_Combat_Object::Read_475450(void* f, PTRINT a2, PTRINT a3, int a4)
 MATCH_FUNC(0x475720)
 int RGE_Master_Combat_Object::Load_475720(int fd, void** tbl, PTRINT a3, PTRINT a4)
 {
-#ifndef MATCHED_NATIVE
     Load_474160(fd, tbl, a3, a4);
     RGE_Master_Combat_Object* src = (RGE_Master_Combat_Object*)tbl[copy_id_12];
     type_04 = 50;
@@ -531,14 +508,14 @@ int RGE_Master_Combat_Object::Load_475720(int fd, void** tbl, PTRINT a3, PTRINT 
     sub_4BE980(fd, &base_armor_120, 1);
     sub_4BE980(fd, &attack_count_128, 2);
     if (attack_count_128 > 0) {
-        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, 4);
+        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, sizeof(TMasterAttack));
         sub_4BE980(fd, attacks_12c, attack_count_128 * 4);
     } else {
         attacks_12c = 0;
     }
     sub_4BE980(fd, &armor_count_122, 2);
     if (armor_count_122 > 0) {
-        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, 4);
+        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, sizeof(TMasterAttack));
         sub_4BE980(fd, armors_124, armor_count_122 * 4);
     } else {
         armors_124 = 0;
@@ -551,15 +528,13 @@ int RGE_Master_Combat_Object::Load_475720(int fd, void** tbl, PTRINT a3, PTRINT 
     sub_4BE980(fd, &max_range_134, 4);
     sub_4BE980(fd, &blast_width_138, 4);
     sub_4BE980(fd, &min_range_158, 4);
-#endif
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x475980)
 void RGE_Master_Combat_Object::Dtor_475980()
 {
-    *(int*)this = 0x620e50;
+    SET_VTABLE(this, 620E50);
     if (attacks_12c) {
         free_5F90B0(attacks_12c);
         attacks_12c = 0;
@@ -570,7 +545,6 @@ void RGE_Master_Combat_Object::Dtor_475980()
     }
     ((TMasterDtorCalls*)this)->Dtor40_474250();
 }
-#endif
 
 MATCH_FUNC(0x4759D0)
 void* RGE_Master_Combat_Object::Make_4759D0(S4778C0Arg* arg, float x, float y, float z)
@@ -585,26 +559,18 @@ void* RGE_Master_Combat_Object::Make_4759D0(S4778C0Arg* arg, float x, float y, f
     return new SNew4759D0(this, arg, x, y, z, 1);
 }
 
-#ifndef MATCHED_NATIVE
 // 0x475AA0 — clone: new 0x16C-byte type-50 record copied from this.
 MATCH_FUNC(0x475AA0)
 void* RGE_Master_Combat_Object::Clone_475AA0()
 {
-#ifndef MATCHED_NATIVE
     return new TMasterCopy50_474D10(this, 1);
-#else
-    return 0;
-#endif
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x475B10 — type-50 update-from: type-40 update 0x474480, then copy the
 // type-50 fields, reallocating the attack (+0x12C) and armour (+0x124) tables.
 MATCH_FUNC(0x475B10)
 void RGE_Master_Combat_Object::Update_475B10(RGE_Master_Combat_Object* src)
 {
-#ifndef MATCHED_NATIVE
     Update_474480(src);
     attack_graphic_11c = src->attack_graphic_11c;
     base_armor_120 = src->base_armor_120;
@@ -612,8 +578,8 @@ void RGE_Master_Combat_Object::Update_475B10(RGE_Master_Combat_Object* src)
     if (attacks_12c)
         free_5F90B0(attacks_12c);
     if (attack_count_128 > 0) {
-        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, 4);
-        memcpy(attacks_12c, src->attacks_12c, attack_count_128 * 4);
+        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, sizeof(TMasterAttack));
+        memcpy(attacks_12c, src->attacks_12c, attack_count_128 * sizeof(*attacks_12c));
     } else {
         attacks_12c = 0;
     }
@@ -621,8 +587,8 @@ void RGE_Master_Combat_Object::Update_475B10(RGE_Master_Combat_Object* src)
     if (armors_124)
         free_5F90B0(armors_124);
     if (armor_count_122 > 0) {
-        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, 4);
-        memcpy(armors_124, src->armors_124, armor_count_122 * 4);
+        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, sizeof(TMasterAttack));
+        memcpy(armors_124, src->armors_124, armor_count_122 * sizeof(*armors_124));
     } else {
         armors_124 = 0;
     }
@@ -644,11 +610,8 @@ void RGE_Master_Combat_Object::Update_475B10(RGE_Master_Combat_Object* src)
     displayed_range_160 = src->displayed_range_160;
     displayed_reload_164 = src->displayed_reload_164;
     accuracy_dispersion_168 = src->accuracy_dispersion_168;
-#endif
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x475D00 — type-50 slot +0x08: set the attribute selected by the low byte of
 // id (fields as 0x475E70); ids 8/9 set the armour/attack entry indexed by the
 // next byte of (int)v to its low byte. Other ids go to the type-40 slot 0x474510.
@@ -699,9 +662,7 @@ void RGE_Master_Combat_Object::Set_475D00(float v, int id)
         return;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x475E70)
 void RGE_Master_Combat_Object::Add_475E70(float v, int id)
 {
@@ -764,9 +725,7 @@ void RGE_Master_Combat_Object::Add_475E70(float v, int id)
         return;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x476090 — type-50 slot +0x10: the multiply counterpart of 0x475E70
 // (integer fields rounded with +0.5; ids 8/9 scale the entry by the low byte
 // of (int)v in percent). Other ids go to the type-40 slot 0x474590.
@@ -842,7 +801,6 @@ void RGE_Master_Combat_Object::Mul_476090(float v, int id)
         return;
     }
 }
-#endif
 
 // 0x476350 — write the type-50 record after the type-40 part (0x4745D0):
 // armour byte, attack and armour tables (count + entries), then the combat

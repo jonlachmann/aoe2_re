@@ -2,15 +2,10 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
-struct P403DE0 { char pad_00[0xa8]; float* field_a8; };     // owner player
-#endif
+struct P403DE0 { char pad_00[PAD(0xa8, 216)]; float* field_a8; };     // owner player
 
-#ifndef MATCHED_NATIVE
-struct U403DE0 { char pad_00[8]; M401930* master_08; P403DE0* owner_0c; };
-#endif
+struct U403DE0 { char pad_00[PAD(8, 16)]; M401930* master_08; P403DE0* owner_0c; };
 
-#ifndef MATCHED_NATIVE
 // Unit task list at [unit+0x6C] (0x52BDA0 getter), used by 0x404850.
 class I403FC0 {
 public:
@@ -31,17 +26,13 @@ public:
     int GetA_412C10();            // 0x412C10
     int GetB_412C20();            // 0x412C20
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 class N403FC0 {                   // owner +0x78 (0x49A6F0 nearest drop site)
 public:
     RGE_Static_Object* NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner,
-                                     unsigned char owner, U403FC0* ref);
+                                     unsigned char owner, RGE_Static_Object* ref);
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 class P403FC0 {                   // owner player
 public:
     virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
@@ -56,12 +47,11 @@ public:
     virtual void V_78(short type, float amount, int a3);   // +0x78
     char pad_04[0x78 - 4];
     N403FC0* field_78;            // +0x78
-    char pad_7c[0x8c - 0x7c];
+    char pad_7c[PAD(0x8c - 0x7c, 32)];
     RGE_Game_World* world_8c;            // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int player_id_9c;             // +0x9C
-    char pad_a0[0xa8 - 0xa0];
+    char pad_a0[PAD(0xa8 - 0xa0, 12)];
     float* field_a8;              // +0xA8
     int Get_48F970();             // 0x48F970
 };
-#endif

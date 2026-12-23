@@ -37,7 +37,6 @@ void C_vt6289FC::M_545090()
 // 0x5450A0 — load factory: read an action of the saved type from the file
 // (each class's load ctor (file, unit)); unknown types go to the base
 // loader 0x4058E0. Case order = body order = EH state order.
-#ifndef MATCHED_NATIVE
 class L53D850 : public TObj545850 { public: L53D850(int file, PTRINT unit); char pad_[0x44 - 4]; };
 class L546770 : public TObj545850 { public: L546770(int file, PTRINT unit); char pad_[0x50 - 4]; };
 class L54AB40 : public TObj545850 { public: L54AB40(int file, PTRINT unit); char pad_[0x48 - 4]; };
@@ -122,13 +121,11 @@ TObj545850* C_vt6289FC::Load_5450A0(int file, short type)
         return ((TObj545850*)((RGE_Action_List*)this)->Make_4058E0(file, type));
     }
 }
-#endif
 
 
 MATCH_FUNC(0x545850)
 TObj545850 *C_vt6289FC::Make_545850(TKey545850 *a1, PTRINT a2, float a3, float a4, float a5)
 {
-#ifndef MATCHED_NATIVE
     switch (a1->type_6) {
     case 101:
         if (a2)
@@ -189,9 +186,6 @@ TObj545850 *C_vt6289FC::Make_545850(TKey545850 *a1, PTRINT a2, float a3, float a
     default:
         return ((T405B70 *)this)->Make_405B70(a1, a2, a3, a4, a5);
     }
-#else
-    return 0;
-#endif
 }
 
 // 0x546180 — drop every listed object whose state is 1 or 3 (delete it and

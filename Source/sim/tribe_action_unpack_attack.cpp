@@ -3,11 +3,9 @@
 #include "ptrint.h"
 #include "C_vt629294.hpp"
 #include "crt/crt_callees.hpp"
-#ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#endif
 
 
 // Scalar deleting destructor wrappers.
@@ -30,11 +28,10 @@ TRIBE_Action_Unpack_Attack* TRIBE_Action_Unpack_Attack::D_54C040(int flags)
 // Kept after the 0x54C040 dtor: as the first function in the TU, 0x54BF70
 // gets its own EH epilogue in the >= 10.27 read branch (any emitted function
 // before it gives the original's shared exit).
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 #include "types/game/M401930.h"
-class T54C060Type { public: char pad_000[0x134]; float f134; };   // +0x134 work range (float)
+class T54C060Type { public: char pad_000[PAD(0x134, 420)]; float f134; };   // +0x134 work range (float)
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 class T54BF70Action {
@@ -47,12 +44,12 @@ public:
     short code_04;                // +0x04
     short pad_06;
     RGE_Action_Object* unit_08;         // +0x08
-    char pad_0c[0x20 - 0x0c];
+    char pad_0c[PAD(0x20 - 0x0c, 32)];
     int x_20;                     // +0x20
     int y_24;                     // +0x24
     char pad_28[4];
     int f2c;                      // +0x2C
-    char pad_30[0x40 - 0x30];
+    char pad_30[PAD(0x40 - 0x30, 28)];
 };
 class C_vt629294_54BF70 : public T54BF70Action {
 public:
@@ -133,7 +130,6 @@ C_vt629294_54C110::~C_vt629294_54C110()
         }
     }
 }
-#endif
 
 // 0x54C1A0 — vtable +0x14 save: base 0x4098D0, then +0x40 / +0x44 (1) /
 // +0x48 / +0x2C.
@@ -162,15 +158,14 @@ void TRIBE_Action_Unpack_Attack::Activate_54C1F0(unsigned char v)
 // list; 6 hands the master's pending object type (+0x1FA) to the unit (slot
 // +0x5C, keeping the +0x130 stack position) and sets the task (+0x1BC).
 // State 0xD when either cannot be done.
-#ifndef MATCHED_NATIVE
 class T54C210Stack { public: PTRINT M_406020(); void M_406060(PTRINT a); };
 class T54C210Master {
 public:
-    char pad_000[0xc8];
-    int f_c8;                     // +0xC8
-    char pad_0cc[0x1bc - 0xcc];
-    int task_1bc;                 // +0x1BC
-    char pad_1c0[0x1fa - 0x1c0];
+    char pad_000[PAD(0xc8, 264)];
+    PTRINT f_c8;                     // +0xC8
+    char pad_0cc[PAD(0x1bc - 0xcc, 296)];
+    PTRINT task_1bc;                 // +0x1BC
+    char pad_1c0[PAD(0x1fa - 0x1c0, 58)];
     short id_1fa;                 // +0x1FA
 };
 class T54C210Player { public: char pad_00[0x74]; void** types_74; };
@@ -187,7 +182,7 @@ public:
     int id_04;
     T54C210Master* master_08;     // +0x08
     T54C210Player* owner_0c;      // +0x0C
-    char pad_10[0x130 - 0x10];
+    char pad_10[PAD(0x130 - 0x10, 360)];
     T54C210Stack* stack_130;      // +0x130
 };
 class T54C210Move {
@@ -283,7 +278,7 @@ public:
     int id_04;                    // +0x04
     TRIBE_Master_Building_Object* master_08;     // +0x08
     RGE_Player* owner_0c;      // +0x0C
-    char pad_10[0x30 - 0x10];
+    char pad_10[PAD(0x30 - 0x10, 56)];
     float f30;                    // +0x30 hit points (float)
     char pad_34[4];
     float x_38;                   // +0x38
@@ -291,7 +286,7 @@ public:
     float z_40;                   // +0x40
     char pad_44[4];
     unsigned char state_48;       // +0x48
-    char pad_49[0x1c4 - 0x49];
+    char pad_49[PAD(0x1c4 - 0x49, 439)];
     T54C3D0Unit* parent_1c4;      // +0x1C4
     T54C3D0Unit* subs_1c8[4];     // +0x1C8
     float Dist_52B460(T54C3D0Unit* t);
@@ -380,4 +375,3 @@ unsigned char TRIBE_Action_Unpack_Attack::Update_54C3D0()
     }
     return 0;
 }
-#endif

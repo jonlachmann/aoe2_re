@@ -66,7 +66,7 @@ C_objlists* C_objlists::Init_5DD260(V5DD_Player* player, int n)
         cap_4 = (int*)calloc_5F8FF0(enabled_10, 4);
         count_8 = (int*)calloc_5F8FF0(enabled_10, 4);
         for (int i = 0; i < enabled_10; i++) {
-            lists_0[i] = (V5DD_Ent*)malloc_5F8F80(0x100);
+            lists_0[i] = (V5DD_Ent*)malloc_5F8F80(0x20 * sizeof(V5DD_Ent));
             cap_4[i] = 0x20;
             count_8[i] = 0;
         }
@@ -98,7 +98,7 @@ C_objlists* C_objlists::Load_5DD310(int fd, V5DD_Player* player)
         for (i = 0; i < enabled_10; i++) {
             sub_4BE980(fd, &cap_4[i], 4);
             sub_4BE980(fd, &count_8[i], 4);
-            lists_0[i] = (V5DD_Ent*)malloc_5F8F80(cap_4[i] * 8);
+            lists_0[i] = (V5DD_Ent*)malloc_5F8F80(cap_4[i] * sizeof(V5DD_Ent));
         }
         for (i = 0; i < enabled_10; i++)
             if (count_8[i] > 0)
@@ -175,7 +175,7 @@ void C_objlists::Add_5DD5F0(int id, int cls)
     if (count_8[cls] == cap_4[cls])
     {
         int cap = cap_4[cls] * 2;
-        V5DD_Ent* p = (V5DD_Ent*)malloc_5F8F80(cap * 8);
+        V5DD_Ent* p = (V5DD_Ent*)malloc_5F8F80(cap * sizeof(V5DD_Ent));
         memcpy(p, lists_0[cls], cap_4[cls] * 8);
         free_5F90B0(lists_0[cls]);
         lists_0[cls] = p;

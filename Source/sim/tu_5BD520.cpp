@@ -21,7 +21,6 @@ S5BDBD0* S5BDBD0::Init_5BD520(int** table, int a2)
     return this;
 }
 
-#ifndef MATCHED_NATIVE   // guest file I/O
 // 0x5BD550 — load ctor: the type, then 13 fields (version <= 1.0) or a
 // counted field block; missing fields stay -1.
 MATCH_FUNC(0x5BD550)
@@ -55,7 +54,6 @@ void S5BDBD0::Save_5BD600(int fd)
     sub_4BEBD0(fd, field_0c, 0x40);
 }
 
-#endif
 
 // 0x5BD640 — evaluate the condition at game time `time`: 2 when it is not
 // valid (0x5BDC20) or of an unknown type, else 1 when it holds, 0 when not.
@@ -64,36 +62,24 @@ void S5BDBD0::Save_5BD600(int fd)
 // reached, 9/17 research state 3/2, 10 timer, 11 object selected, 12 AI
 // signal, 13 player defeated, 14 object garrisoned in / of type, 15/16 unit
 // visible / not, 18 garrison count, 19 difficulty.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-class T5BD640Obj {
-public:
-    char pad_00[0x4];
-    int id_4;                                 // +0x04
-    RGE_Master_Static_Object* type_8;                      // +0x08
-    void* owner_c;                            // +0x0C
-    char pad_10[0x24 - 0x10];
-    struct T5BD640Garr { int pad_0; int count_4; }* garr_24;  // +0x24
-    char pad_28[0x38 - 0x28];
-    float x_38;                               // +0x38
-    float y_3c;                               // +0x3C
-};
+#include "sim/C_vt627094.hpp"   // folded: Obj55FA40, U403FC0, U403490, U4093F0, T48F990Obj, T4915B0Node, T5E9D50Obj, Obj55EB60, T57B7B0Obj, T5BD640Obj, TArrUnitRef, T407650Obj, U4066B0, U628D40Obj, U6291ACObj, T5836B0Obj, U53F200, T538150Obj
 class T5BD640Obst { public: int Collect_49AC80(int player, int type, int mode, int x0, int y0, int x1, int y1, int a8, PTRINT a9); };
 #include "types/sim/T59C600Tech.h"
 class T5BD640Player {
 public:
-    char pad_00[0x78];
+    char pad_00[PAD(0x78, 128)];
     T5BD640Obst* list_78;                     // +0x78
     T5BD640Obst* list_7c;                     // +0x7C
-    char pad_80[0xa2 - 0x80];
+    char pad_80[PAD(0xa2 - 0x80, 62)];
     unsigned char state_a2;                   // +0xA2
-    char pad_a3[0xa8 - 0xa3];
+    char pad_a3[PAD(0xa8 - 0xa3, 9)];
     float* attrs_a8;                          // +0xA8
-    char pad_ac[0x102c - 0xac];
+    char pad_ac[PAD(0x102c - 0xac, 4152)];
     T59C600Tech* tech_102c;                   // +0x102C
 };
-class T5BD640Sel { public: int Has_4ADC60(T5BD640Obj* o); };
+class T5BD640Sel { public: int Has_4ADC60(RGE_Static_Object* o); };
 class T5BD640View { public: char Visible_5DB240(int id, int a2); };
 class T5BD640App {
 public:
@@ -119,14 +105,14 @@ unsigned char S5BDBD0::Check_5BD640(int time, RGE_Game_World* world)
     switch (field_4) {
     case 1: {
         int x = (int)obj1->world_x_38;
-        int y = (int)((T5BD640Obj*)obj1)->y_3c;
+        int y = (int)((RGE_Static_Object*)obj1)->world_y_3c;
         if (x >= field_0c[9] && y >= field_0c[10] && x <= field_0c[11] && y <= field_0c[12])
             r = 1;
         break;
     }
     case 2: {
         int dx = (int)(obj1->world_x_38 - obj2->world_x_38);
-        int dy = (int)(((T5BD640Obj*)obj1)->y_3c - ((T5BD640Obj*)obj2)->y_3c);
+        int dy = (int)(((RGE_Static_Object*)obj1)->world_y_3c - ((RGE_Static_Object*)obj2)->world_y_3c);
         int d = (int)(obj1->master_08->radius_x_34 + obj2->master_08->radius_x_34) + 2;
         if (dx >= -d && dy >= -d && dx <= d && dy <= d)
             r = 1;
@@ -160,7 +146,7 @@ unsigned char S5BDBD0::Check_5BD640(int time, RGE_Game_World* world)
             r = 1;
         break;
     case 7:
-        if (((T5BD640Obj*)obj1)->owner_c == ((T5BD640Player*)player))
+        if (((void*)((RGE_Static_Object*)obj1)->owner_0c) == ((T5BD640Player*)player))
             r = 1;
         break;
     case 8:
@@ -176,7 +162,7 @@ unsigned char S5BDBD0::Check_5BD640(int time, RGE_Game_World* world)
             r = 1;
         break;
     case 11:
-        if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->CurrentPlayer_41F840()->Has_4ADC60(((T5BD640Obj*)obj1)))
+        if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->CurrentPlayer_41F840()->Has_4ADC60(((RGE_Static_Object*)obj1)))
             r = 1;
         break;
     case 12:
@@ -188,15 +174,15 @@ unsigned char S5BDBD0::Check_5BD640(int time, RGE_Game_World* world)
             r = 1;
         break;
     case 14: {
-        T5BD640Obj* c = ((T5BD640Obj*)obj1->ActionTarget_408A90());
+        RGE_Static_Object* c = ((RGE_Static_Object*)obj1->ActionTarget_408A90());
         if (c) {
-            if (obj2 && ((T5BD640Obj*)obj2) == c)
+            if (obj2 && ((RGE_Static_Object*)obj2) == c)
                 r = 1;
-            else if (field_0c[4] >= 0 && c->type_8->id_10 == field_0c[4])
+            else if (field_0c[4] >= 0 && c->master_08->id_10 == field_0c[4])
                 r = 1;
-            else if (field_0c[13] >= 0 && c->type_8->id_10 == field_0c[13])
+            else if (field_0c[13] >= 0 && c->master_08->id_10 == field_0c[13])
                 r = 1;
-            else if (field_0c[14] >= 0 && c->type_8->id_10 == field_0c[14])
+            else if (field_0c[14] >= 0 && c->master_08->id_10 == field_0c[14])
                 r = 1;
             else
                 r = 1;
@@ -218,7 +204,7 @@ unsigned char S5BDBD0::Check_5BD640(int time, RGE_Game_World* world)
             r = 1;
         break;
     case 18:
-        if (((T5BD640Obj*)obj1)->garr_24 && ((T5BD640Obj*)obj1)->garr_24->count_4 >= field_0c[0])
+        if (((RGE_Static_Object*)obj1)->objects_24 && ((T49AD80List*)((RGE_Static_Object*)obj1)->objects_24)->count_4 >= field_0c[0])
             r = 1;
         break;
     case 19:
@@ -232,7 +218,6 @@ unsigned char S5BDBD0::Check_5BD640(int time, RGE_Game_World* world)
     }
     return r;
 }
-#endif
 
 // 0x5BDBD0 — clear the type and set all 16 fields to -1.
 MATCH_FUNC(0x5BDBD0)
@@ -259,7 +244,6 @@ char S5BDBD0::Set_5BDBF0(int a2, int a3)
 // with a world, fields 2/3 must name live objects (except type 6), field 5 a
 // player and fields 9..12 lie inside the map. Hands back the resolved objects
 // and player.
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
 #include "engine-late/T5E5CF0Map.hpp"
 MATCH_FUNC(0x5BDC20)
@@ -333,4 +317,3 @@ char S5BDBD0::Valid_5BDC20(RGE_Game_World* world, RGE_Action_Object** obj1, RGE_
         *player = p;
     return 1;
 }
-#endif

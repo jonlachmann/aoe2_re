@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5E10Game {
 public:
 #define T5E10V(n) virtual void g##n##a(); virtual void g##n##b(); virtual void g##n##c(); \
@@ -19,4 +18,3 @@ public:
     char pad_04[0x74 - 4];
     T5E10Ctl** ctls_74;           // +0x74
 };
-#endif

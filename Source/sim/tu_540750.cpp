@@ -14,7 +14,6 @@ extern char g_vt_628448;
 
 // 0x540790 — ctor (unit, target): base action 0x409600(unit, 1), vptr
 // 0x628448, code 0x85; with a target, aim at it and clear the goal point.
-#ifndef MATCHED_NATIVE
 class T540790Action {
 public:
     T540790Action(PTRINT unit, int a2);
@@ -23,20 +22,18 @@ public:
     void Hook_409AD0(PTRINT target);
     short code_04;                // +0x04
     short pad_06;
-    char pad_08[0x20 - 0x08];
+    char pad_08[PAD(0x20 - 0x08, 44)];
     float x_20, y_24, z_28;       // +0x20
 };
 class C_vt628448_540790 : public T540790Action {
 public:
     C_vt628448_540790(PTRINT unit, PTRINT target);
 };
-#endif
 
 // 0x540820 — vtable +0x5C: store the state; 4 / 100 queue a 0x44 move-to-
 // object action (ctor 0x407460, range 2 / 0) on the +0x34 list (state 0xD
 // when it cannot be built); 6 hands the target to the unit (slot +0x338),
 // stops (state 1) and faces it (slot +0xAC).
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: T540820Obj
 class T540820Move {
 public:
@@ -44,7 +41,6 @@ public:
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
-#endif
 
 // 0x5409A0 — vtable +0x28 update: drop a vanished / dead target; states
 // 4 / 100 wait out a negative +0x2C delay, else follow the queued move's
@@ -52,11 +48,9 @@ public:
 // Matched with `break` everywhere (one shared exit) and the inner cases in
 // body order 3/4, 5, 1/2; case 4's 3/4 and 5 then cross-jump into case 100's
 // copies as in the original.
-#ifndef MATCHED_NATIVE
 #include "types/engine-late/C_cluster_5EA420.h"
 class T5409A0Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
 #include "sim/C_vt627094.hpp"   // folded: T406830, T52AF30Sub, T5409A0Obj, Tg403250, A405710, T52AF50Self, T577A90Obj, T57CCA0Obj
-#endif
 
 // ---- from Source/sim/C_cluster_403DC0.cpp
 #include "C_cluster_403DC0.hpp"
@@ -76,7 +70,6 @@ void C_cluster_403DC0::M_540780()
     ((T409630*)this)->Init_409630();
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x540790)
 C_vt628448_540790::C_vt628448_540790(PTRINT unit, PTRINT target)
     : T540790Action(unit, 1)
@@ -89,7 +82,6 @@ C_vt628448_540790::C_vt628448_540790(PTRINT unit, PTRINT target)
         z_28 = -1.0f;
     }
 }
-#endif
 
 MATCH_FUNC(0x540800)
 void C_vt628448::Activate_540800(unsigned char unused)
@@ -101,7 +93,6 @@ void C_vt628448::Activate_540800(unsigned char unused)
         SetState_4015F0(0xd);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x540820)
 void C_vt628448::SetState_540820(unsigned char s)
 {
@@ -135,9 +126,7 @@ void C_vt628448::SetState_540820(unsigned char s)
     }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5409A0)
 char C_vt628448::Update_5409A0()
 {
@@ -207,7 +196,6 @@ char C_vt628448::Update_5409A0()
     }
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x540BD0)
 int C_vt628448::Get_540BD0()

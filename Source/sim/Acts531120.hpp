@@ -8,8 +8,8 @@ public:
     virtual class Act627428* Make_08(void* task, TRIBE_Building_Object* t, float x, float y, float z); // +0x08
     virtual void v0c();
     virtual char State_10();
-    char pad_04[4];
-    int f8;                // +8
+    char pad_04[PAD(4, 8)];
+    PTRINT f8;                // +8
     void Prepend_405F00(Act531120* a);
     char M_4060A0();
     void PopFront_405FD0();

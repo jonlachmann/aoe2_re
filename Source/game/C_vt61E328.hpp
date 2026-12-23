@@ -262,7 +262,7 @@ public:
     unsigned char field_16f;      // +0x16F
     char pad_170[0x178 - 0x170];
     int field_178;                // +0x178 credited id for kind-0x3C attackers (0x4355E0)
-    char pad_17c[0x1c4 - 0x17c];
+    char pad_17c[PAD(0x1c4 - 0x17c, 96)];
     RGE_Combat_Object* inner_1C4;        // +0x1C4
 
     void Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5, int a6); // 0x4355E0 (slot +0x78)

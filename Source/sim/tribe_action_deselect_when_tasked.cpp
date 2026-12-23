@@ -26,7 +26,6 @@ TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_54105
 }
 
 // 0x541080 — vtable +0x1C: code 100, and deselect a selected unit.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"
 #include "sim/C_vt627094.hpp"   // folded: U541080
 MATCH_FUNC(0x541080)
@@ -40,7 +39,6 @@ void TRIBE_Action_Deselect_When_Tasked::Activate_541080(char a)
         actor_08->sel_group_37 = 0;
     }
 }
-#endif
 
 MATCH_FUNC(0x5410B0)
 void TRIBE_Action_Deselect_When_Tasked::SetState_5410B0(unsigned char v)

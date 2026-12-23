@@ -6,7 +6,6 @@
 
 #include "Function.hpp"
 
-#ifndef MATCHED_NATIVE
 class T4058C0Target;   // app/C_vt61CE24.hpp (unit action list)
 class Vector3;         // app/C_vt61CE24.hpp
 struct S62ANote { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
@@ -19,4 +18,3 @@ struct S62ANote { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; in
 // terrain map
 #include "sim/C_vt62B5A0.hpp"   // folded: S62APlayer
 struct S62AList { RGE_Action_Object** p_0; int n_4; };
-#endif

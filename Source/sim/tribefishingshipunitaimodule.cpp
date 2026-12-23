@@ -4,17 +4,14 @@
 #include "C_cluster_411D20.hpp"
 #include "S62AExpert.hpp"
 
-#ifndef MATCHED_NATIVE
 class C_vt62A460_587300 : public C_cluster_411D20 {
 public:
     C_vt62A460_587300(PTRINT a, int b);
     virtual void vslot_00();
 };
 
-#endif
 
 
-#ifndef MATCHED_NATIVE
 // 0x587300 — TribeFishingShipUnitAIModule constructor: 13-entry type table.
 MATCH_FUNC(0x587300)
 C_vt62A460_587300::C_vt62A460_587300(PTRINT a, int b) : C_cluster_411D20(a, b)
@@ -38,7 +35,6 @@ C_vt62A460_587300::C_vt62A460_587300(PTRINT a, int b) : C_cluster_411D20(a, b)
     }
     f169 = 0;
 }
-#endif
 
 MATCH_FUNC(0x587420)
 int TribeFishingShipUnitAIModule::M_587420(int v)
@@ -56,7 +52,6 @@ int TribeFishingShipUnitAIModule::MapTag_587440(int a1)
         return -1;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x587470 — slot 53 (notify). 0x20F: 2 when the player's stance beats a
 // percent roll, else handled like 0x1F4: record the caller (0x201/0x209
 // notifies), flag the unit; idle (or 0x48F970-player) units resume their
@@ -97,4 +92,3 @@ int TribeFishingShipUnitAIModule::Notify_587470(S62ANote* n, unsigned long t)
     Flee_A0(1, -1);
     return 3;
 }
-#endif

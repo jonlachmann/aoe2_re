@@ -20,7 +20,6 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x596C50 — helper call then three-argument call on the subobject at +0x1c2.
 #include "sim/C_vt62B198.hpp"
-#ifndef MATCHED_NATIVE
 // 0x596130 — type-80 copy ctor (vtable 0x62B0A8), written as a real C++ ctor
 // for the EH frame: type-70 copy ctor 0x5979C0 with 0 (state 0), the literal
 // vtable store, then Copy_596320 when the flag is set. The base dtor is an
@@ -86,7 +85,6 @@ class TMasterTbl80_5962A0 : public TMasterTblBase70 {
 public:
     TMasterTbl80_5962A0(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
 };
-#endif
 
 // 0x596720 — text-read the type-80 fields after the type-70 read 0x597FC0;
 // the three object ids resolve through the tables a2/a3 (id > -1).
@@ -105,7 +103,6 @@ public:
 
 // 0x596E50 — slot factory: allocate a guest 0x258-byte object and run ctor
 // 52C930 with (this, a1, a2, a3, a4, a5, 1).
-#ifndef MATCHED_NATIVE
 class TNew596E50 {
 public:
     char pad_00[0x258];           // guest object size 0x258
@@ -119,7 +116,6 @@ public:
     char pad_00[0x258];           // guest object size 0x258
     TNew596ED0(void* owner, PTRINT a1, float x, float y, float z, int flag);
 };
-#endif
 
 // 0x596F50 — clone this type object: allocate a guest 0x214-byte copy and run
 // the type-80 copy ctor 596130 with the copy flag set.
@@ -154,15 +150,13 @@ extern T596FC0List* g_7407b0_596FC0;
 #include "vtable.h"
 
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x596130)
 TMasterCopy80_596130::TMasterCopy80_596130(void* src, int copy) : TMasterCopyBase70(src)
 {
-    *(int*)this = 0x62b0a8;
+    SET_VTABLE(this, 62B0A8);
     if (copy)
         ((TRIBE_Master_Building_Object*)this)->Copy_596320((TRIBE_Master_Building_Object*)src);
 }
-#endif
 
 MATCH_FUNC(0x596190)
 TRIBE_Master_Building_Object* TRIBE_Master_Building_Object::D_596190(int flags)
@@ -173,38 +167,32 @@ TRIBE_Master_Building_Object* TRIBE_Master_Building_Object::D_596190(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5961B0)
 TMasterLoad80_5961B0::TMasterLoad80_5961B0(int a1, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase70(a1, tbl2, tbl3)
 {
-    *(int*)this = 0x62b0a8;
+    SET_VTABLE(this, 62B0A8);
     if (load)
         ((TRIBE_Master_Building_Object*)this)->Load_596480(a1, tbl2, tbl3);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x596220)
 TMasterRead80_596220::TMasterRead80_596220(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TMasterReadBase70(f, a2, a3, a4)
 {
-    *(int*)this = 0x62b0a8;
+    SET_VTABLE(this, 62B0A8);
     if (rd)
         ((T80CtorCalls*)this)->Read_596720(f, a2, a3, a4);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5962A0)
 TMasterTbl80_5962A0::TMasterTbl80_5962A0(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase70(fd, tbl, a3, a4)
 {
-    *(int*)this = 0x62b0a8;
+    SET_VTABLE(this, 62B0A8);
     if (ld)
         ((T80CtorCalls*)this)->Load_5968C0(fd, tbl, a3, a4);
 }
-#endif
 
 MATCH_FUNC(0x596320)
 int TRIBE_Master_Building_Object::Copy_596320(TRIBE_Master_Building_Object* src)
@@ -305,7 +293,6 @@ int TRIBE_Master_Building_Object::Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sou
 MATCH_FUNC(0x596720)
 int TRIBE_Master_Building_Object::Read_596720(void* f, PTRINT a2, PTRINT a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     short s1c0;
     short s1c4;
     short s1bc;
@@ -334,9 +321,6 @@ int TRIBE_Master_Building_Object::Read_596720(void* f, PTRINT a2, PTRINT a3, int
     can_burn_1ce = (char)s1ce;
     garrison_type_200 = (char)s200;
     return 1;
-#else
-    return 1;
-#endif
 }
 
 MATCH_FUNC(0x5968C0)
@@ -487,29 +471,23 @@ void TRIBE_Master_Building_Object::Save_596C80(int fd)
         sub_4BEBD0(fd, &looting_table_20e[j], 1);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x596E50)
 void* TRIBE_Master_Building_Object::Make_596E50(PTRINT a1, float a2, float a3, int a4, int a5)
 {
     return new TNew596E50(this, a1, a2, a3, a4, a5, 1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x596ED0)
 void* TRIBE_Master_Building_Object::Make_596ED0(PTRINT a1, float a2, float a3, float a4)
 {
     return new TNew596ED0(this, a1, a2, a3, a4, 1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x596F50)
 TRIBE_Master_Building_Object* TRIBE_Master_Building_Object::Clone_596F50()
 {
     return (TRIBE_Master_Building_Object*)new TMasterCopy80_596130(this, 1);
 }
-#endif
 
 // 2026-12-23 wave 11 (130 -> 0): p->x_08 read into a local before the draw key is stored; that extra live value lifts f over
 // this in the colouring order.

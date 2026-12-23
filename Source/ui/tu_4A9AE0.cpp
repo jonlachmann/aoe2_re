@@ -86,9 +86,7 @@ extern int g_path_cost_table_66f64c[];
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
-#endif
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 
@@ -124,7 +122,6 @@ extern PTRINT g_galloc_buf_66db6c;
 // 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
-#ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
 extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
@@ -138,7 +135,6 @@ extern int g_fade_start_73fe5c;                  // start time
 extern float g_fade_duration_sq_73fe54;                // duration squared
 extern int g_fade_percent_73fe50;                  // percent
 
-#endif
 
 // 0x4A9AE0 — initialise the 0x24 bitmap object: zero +0x00..+0x18, word +0x1c = 1,
 // then run the 0x4A9D80 setup with the five arguments; returns this.
@@ -157,7 +153,6 @@ C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9AE0(PTRINT a1, int a2, int a3, PTRIN
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x4A9B30 — load the bitmap header fields from a1 through 0x4BE980, force +0x10
 // to 2 when nonzero, allocate the +0x00..+0x08 buffer for positive +0x14/+0x18
 // sizes, then register the +0x0c 0x18 record through 0x446090 when a2 and +0 exist.
@@ -219,7 +214,6 @@ C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9B30(int a1, int a2)
     }
     return this;
 }
-#endif
 
 // 0x4A9CA0 — destroy the 0x24 bitmap object: if +0x10 (mode) is nonzero, free
 // the +0x0c detail structure (its +0x14 bits when the +0 field is set) then the
@@ -258,7 +252,6 @@ void C_cluster_4A9AE0::Save_4A9D00(int fd)
     }
 }
 
-#ifndef MATCHED_NATIVE
 // 0x4A9D80 — load/build the bitmap object behind +0x00/+0x04/+0x08:
 // start +0x0C=0, +0x10=1; when +0x00 is null and a2 (the 'anib' chunk id) is
 // not -1, fetch the chunk into the frame buffer through 4BE550, convert the
@@ -344,7 +337,6 @@ void C_cluster_4A9AE0::Load_4A9D80(PTRINT a1, int a2, int a3, PTRINT a4, int a5)
         field_1c = 1;
     }
 }
-#endif
 
 MATCH_FUNC(0x4A9F20)
 int S4A9F20::RoundWidth_4A9F20()

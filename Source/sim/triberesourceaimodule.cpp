@@ -33,14 +33,13 @@ TribeResourceAIModule* TribeResourceAIModule::D_56C450(int flags)
 // 0x56C470 — load constructor: module base (name "ResAI", id 0x3EF), no AI
 // player yet, read the resource count. Address-suffixed view so the EH frame
 // and vptr store are compiler-emitted.
-#ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 class B56C470 {
 public:
     virtual void v00();
     B56C470(char* name, int id, int a, int b);   // 0x411450
     ~B56C470();
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 class C_vt629AB0_56C470 : public B56C470 {
 public:
@@ -55,7 +54,6 @@ C_vt629AB0_56C470::C_vt629AB0_56C470(int a1, int fd)
 {
     sub_4BE980(fd, &count_f4, 4);
 }
-#endif
 
 MATCH_FUNC(0x56C4F0)
 void TribeResourceAIModule::Init_56C4F0()

@@ -35,22 +35,22 @@ public:
     CfgApp* cfg_24;                 // +0x24
     void* hwnd_28;                  // +0x28
     int window_active_2C;                        // +0x2C
-    char pad30[0x54 - 0x30];
+    char pad30[PAD(0x54 - 0x30, 44)];
     int spi_54;                        // +0x54 SPI mouse 0x10
     int spi_58;                        // +0x58 SPI 0x53
     char pad5c[0x60 - 0x5c];
     int errorCode_60;                   // +0x60 bring-up error code
     int timer_id_64;                        // +0x64 timer id
-    char pad68[0x80 - 0x68];
+    char pad68[PAD(0x80 - 0x68, 44)];
     T5200F0* soundSystem_80;                   // +0x80
-    char pad84[0x90 - 0x84];
+    char pad84[PAD(0x90 - 0x84, 24)];
     TSound_Driver* soundManager_90;          // +0x90 sound manager
     char pad94[0x1b0 - 0x94];
     TCommunications_Handler* comm_1b0;            // +0x1B0
     int f1b4, f1b8, f1bc, f1c0, f1c4;
-    char pad1c8[0x1d4 - 0x1c8];
+    char pad1c8[PAD(0x1d4 - 0x1c8, 28)];
     TRegistry* reg_1d4;               // +0x1D4
-    char pad1d8[0x315 - 0x1d8];
+    char pad1d8[PAD(0x315 - 0x1d8, 341)];
     char dll_315[0x41c - 0x315];    // +0x315
     T5E4610* world_41C;                  // +0x41C
     char pad420[0x9cc - 0x420];

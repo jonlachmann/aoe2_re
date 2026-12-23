@@ -13,8 +13,8 @@
 class RGE_Task;
 class TMasterActList {
 public:
-    GPTR(void) vtbl;        // +0x00
-    GPTR(GPTR(RGE_Task)) items; // +0x04
+    void* vtbl;        // +0x00
+    RGE_Task** items; // +0x04
     short count;            // +0x08
 
     void Dtor_58A150();
@@ -25,7 +25,7 @@ public:
 // vtable 0x620C7C (was C_vt620C7C)
 class RGE_Master_Action_Object : public RGE_Master_Moving_Object {
 public:
-    GPTR(TMasterActList) actions_F8; // +0xF8 action list (world table +0x18C by id)
+    TMasterActList* actions_F8; // +0xF8 action list (world table +0x18C by id)
     short default_task_FC;               // +0xFC first action entry with +4 set
     char pad_FE[2];
     float search_radius_100;              // +0x100 ('%f' in the text dump)
@@ -34,8 +34,8 @@ public:
     short drop_site2_10A;              // +0x10A
     char task_swap_group_10C;               // +0x10C
     char pad_10D[3];
-    GPTR(RGE_Sound) attack_sound_110; // +0x110 sound manager
-    GPTR(RGE_Sound) move_sound_114; // +0x114 sound manager
+    RGE_Sound* attack_sound_110; // +0x110 sound manager
+    RGE_Sound* move_sound_114; // +0x114 sound manager
     char run_pattern_118;               // +0x118
     char pad_119[3];
 

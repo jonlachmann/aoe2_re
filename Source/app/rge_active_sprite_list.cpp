@@ -64,7 +64,6 @@ void RGE_Active_Sprite_List::Load_41A480(int fd, PTRINT a2)
 class S41A4E0Plain { public: S41A4E0Plain(int fd, PTRINT a2); char pad_00[0x18]; };
 class S41A4E0Anim { public: S41A4E0Anim(int fd, PTRINT a2); char pad_00[0x2c]; };
 extern float g_save_version_6611fc;
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41A4E0)
 char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, PTRINT a2)
 {
@@ -74,7 +73,7 @@ char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, PTRINT a2)
     case 0:
         return 0;
     case 1:
-        n = (N41AAC0*)calloc_5F8FF0(0xc, 1);
+        n = (N41AAC0*)calloc_5F8FF0(sizeof(N41AAC0), 1);
         n->obj_0 = (T41AAC0*)new S41A4E0Plain(fd, a2);
         n->next_8 = list_4;
         if (g_save_version_6611fc >= 9.23)
@@ -86,7 +85,7 @@ char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, PTRINT a2)
         list_4 = n;
         break;
     case 2:
-        n = (N41AAC0*)calloc_5F8FF0(0xc, 1);
+        n = (N41AAC0*)calloc_5F8FF0(sizeof(N41AAC0), 1);
         n->obj_0 = (T41AAC0*)new S41A4E0Anim(fd, a2);
         n->next_8 = list_4;
         if (g_save_version_6611fc >= 9.23)
@@ -100,7 +99,6 @@ char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, PTRINT a2)
     }
     return 1;
 }
-#endif
 
 // 0x41A630 — save: each sprite (slot +0x08) with its group/flags/count bytes,
 // then a 0 terminator byte.
@@ -181,7 +179,7 @@ void RGE_Active_Sprite_List::Add_41A760(RGE_Sprite* g, unsigned char group, int 
         link = &p->next_8;
         p = p->next_8;
     }
-    N41AAC0* node = (N41AAC0*)calloc_5F8FF0(0xc, 1);
+    N41AAC0* node = (N41AAC0*)calloc_5F8FF0(sizeof(N41AAC0), 1);
     node->obj_0 = ((T41AAC0*)g->MakeSprite_526710((PTRINT)object_8, a5));
     node->obj_0->Init_04(a3, a4);
     node->group_4 = group;
@@ -386,8 +384,6 @@ char RGE_Active_Sprite_List::M_41AC30(PTRINT id)
 // 0x41B000 / 0x41B010 — sprite accessors through the +0x04 graphic object
 // (0x526430 byte, 20 when absent; 0x5267D0 int, 0 when absent). +0x04 holds a
 // guest pointer in an int field, so the bodies are guest-only.
-#ifndef MATCHED_NATIVE
 #include "sim/C_cluster_525610.hpp"   // folded: CC40Sprite, G41A760, S406830, T48F6A0Sub, T48F860Sub, T526430
 #include "sim/C_cluster_525610.hpp"
 
-#endif

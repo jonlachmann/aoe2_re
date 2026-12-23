@@ -91,10 +91,9 @@ struct T595E70Unit { char pad_00[0xc]; T595E70Owner* owner_c; };
 MATCH_FUNC(0x595C20)
 C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
 {
-#ifndef MATCHED_NATIVE
     short p1;
     short p2;
-    vtbl_0 = 0x62b024;
+    SET_VTABLE(this, 62B024);
     sub_4BE980(fd, &field_c, 2);
     sub_4BE980(fd, &field_e, 2);
     sub_4BE980(fd, &field_10, 4);
@@ -102,7 +101,7 @@ C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
     field_8 = 0;
     PTRINT* tail = &field_8;
     for (int i = 0; i < field_c; i++) {
-        S595FC0Rec* r = (S595FC0Rec*)calloc_5F8FF0(1, 0x30);
+        S595FC0Rec* r = (S595FC0Rec*)calloc_5F8FF0(1, sizeof(S595FC0Rec));
         sub_4BE980(fd, &r->start_0, 4);
         sub_4BE980(fd, &r->kind_4, 1);
         sub_4BE980(fd, &r->id_6, 2);
@@ -128,7 +127,6 @@ C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
         *tail = (PTRINT)r;
         tail = t2;
     }
-#endif
     return this;
 }
 
@@ -156,8 +154,7 @@ C_vt62B024* C_vt62B024::Init_595DF0(void* owner)
 MATCH_FUNC(0x595E20)
 void C_vt62B024::Dtor_595E20()
 {
-#ifndef MATCHED_NATIVE
-    vtbl_0 = 0x62b024;
+    SET_VTABLE(this, 62B024);
     while (field_8) {
         int next = ((S595E20Node*)field_8)->next_2c;
         free_5F90B0((void*)field_8);
@@ -167,13 +164,11 @@ void C_vt62B024::Dtor_595E20()
     field_10 = -1.0f;
     owner_4 = 0;
     field_c = 0;
-#endif
 }
 
 MATCH_FUNC(0x595E70)
 void C_vt62B024::Save_595E70(int fd)
 {
-#ifndef MATCHED_NATIVE
     sub_4BEBD0(fd, &field_c, 2);
     sub_4BEBD0(fd, &field_e, 2);
     sub_4BEBD0(fd, &field_10, 4);
@@ -202,10 +197,8 @@ void C_vt62B024::Save_595E70(int fd)
         sub_4BEBD0(fd, &r->s28, 2);
         sub_4BEBD0(fd, &p2, 2);
     }
-#endif
 }
 
-#ifndef MATCHED_NATIVE
 // Jump table (5 entries): 0 attach V_B4, 1 spawn V_1C + relink, 2 V_A8, 3 none, 4 V_70.
 // Both loops sit inside one `if (field_8 != 0)`; without it C2 copies the `field_10 = t` tail to every exit.
 MATCH_FUNC(0x595FC0)
@@ -264,4 +257,3 @@ void C_vt62B024::Update_595FC0()
     }
     field_10 = t;
 }
-#endif

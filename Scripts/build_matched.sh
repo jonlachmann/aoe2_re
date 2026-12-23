@@ -43,7 +43,7 @@ echo "$KEY" > "$B/flags"
 cat > "$B/ir.sh" <<'SH'
 # ir FILE OUT: the signatures of everything FILE defines and calls, for native_bind.py
 ir() {
-  "$CC" -x c++ -std=c++98 -w -O0 -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
+  "$CC" -x c++ -std=c++98 -w -O0 -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type -Wno-address-of-temporary \
     -I"$R/Source" -I"$R/Source/lifted" -I"$R/Source/host" \
     -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
     -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
@@ -70,7 +70,7 @@ rm -f "$out"
 # through LLVM IR: the signatures for native_bind.py, and calls fixed up by native_varargs.pl
 ll=${out%.o}.ll
 if "$CC" -x c++ -MMD -MF "$out.d" -MT "$out" -std=c++98 -w $OPT $SEM -DMATCHED_NATIVE \
-    -fms-extensions -Wno-cast-pointer-to-smaller-type -fno-stack-protector \
+    -fms-extensions -Wno-cast-pointer-to-smaller-type -Wno-address-of-temporary -fno-stack-protector \
     -I"$R/Source" -I"$R/Source/lifted" -I"$R/Source/host" \
     -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
     -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
@@ -94,7 +94,7 @@ echo "matched TUs compiled: $ok ok, $bad failed (objects in $B)"
 # by calling the equivalent byte-exact matched code, so callers bind to real
 # code instead of host stubs.
 if "$CC" -x c++ -std=c++98 -w -O2 \
-    -fms-extensions -Wno-cast-pointer-to-smaller-type -fno-stack-protector \
+    -fms-extensions -Wno-cast-pointer-to-smaller-type -Wno-address-of-temporary -fno-stack-protector \
     -I"$R/Source" -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
     -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
     -I"$R/Source/engine-late" \
@@ -388,7 +388,7 @@ else
 fi
 
 # Stage 3: portable guest-VA access layer (ADDR) under -DMATCHED_NATIVE.
-if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
+if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type -Wno-address-of-temporary \
     -I"$R/Source" -c "$R/Source/ui/tribe_dialog_object_list.cpp" -o "$B/va_C_vt6234C8.o" \
     2>"$B/va_compile.err" &&
    "$CC" -std=c++98 -w -O2 -Wl,-no_pie -DMATCHED_NATIVE -I"$R/Source" \

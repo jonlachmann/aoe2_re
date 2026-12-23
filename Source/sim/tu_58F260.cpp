@@ -22,9 +22,7 @@
 // then per entry its index, name ('_' read as ' ') and fields.
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 extern void __cdecl sub_499C40(void** dst, char* src);     // replace heap string
-#ifndef MATCHED_NATIVE
-extern "C" unsigned int __cdecl strlen(const char* s);
-#endif
+#include <string.h>
 
 // 0x58FB0F — write the table in the 0x58F260 layout (name last, with its
 // length + 1 as a short).
@@ -56,7 +54,6 @@ extern void __cdecl sub_55A0D0(int a1);
 // 0x580B20 — the dword at +0x3F8 (argument unused).
 #include "game/C_cluster_422A40.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x59BC60 — tribe player load constructor: base player load ctor 0x4A9FD0,
 // then the tribe fields read from fd gated by the data version g_save_version_6611fc,
 // a new tech tree (0x5900E6), resource tracker (0x538660), tech-link object
@@ -72,9 +69,7 @@ extern void __cdecl sub_55A0D0(int a1);
 // clears, memset forms.
 #include "sim/C_cluster_591BC0.hpp"
 extern char g_save_marker_75fc58;
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x59C600 — tribe player constructor (new game): base player ctor 0x4AA600,
 // cleared diplomacy/message slots, the +0x164 object (0x5DD260), the AI
 // (0x56A880, computer players on the host; rand state kept around it), the
@@ -82,7 +77,6 @@ extern char g_save_marker_75fc58;
 // to every other player, a fresh tech tree (0x59030F), tech-link object
 // (0x591C10), resource tracker (0x538660), two object sets, civ bonuses and
 // the tech refresh. Local views as for 0x59BC60.
-#endif
 
 // 0x59CE70 — TRIBE_Player save: the base player save (0x4AC4E0), then the
 // player fields, tech tree, resource tracker, the nine per-player
@@ -170,9 +164,7 @@ extern "C" int __cdecl abs(int);
 
 // 0x5A0EE0 — printf-style log through the +0x1068 view (0x411630).
 extern void __cdecl log_411630(void* m, const char* fmt, ...);
-#ifndef MATCHED_NATIVE
 typedef void (__cdecl *FnLog5A0EE0)(void* m, char* s);
-#endif
 
 // 0x5A10F0 / 0x5A1310 — allocate a 4-byte holder for a1, hand it to the
 // world's +0x68 manager (58DB40 / 43D7B0) as (id_9c, holder, 1, a2, a3, a4, a5),
@@ -211,7 +203,6 @@ extern int g_help_unit_count_75FC54;
 extern int g_class_flags_count_65ca20;              // class flag table size
 extern int g_class_flags_65c930[];            // per-class flag bits
 
-#ifndef MATCHED_NATIVE
 
 #include "app/ProgInfo.hpp"   // folded: T5A2800Opts
 
@@ -228,7 +219,6 @@ inline TCursorHelpEntry* FindEntry5A2800(TCursorHelpEntry* arr, int cnt, int id)
     return 0;
 }
 
-#endif
 
 // 0x5A4840 — diplomacy message from player: when seq matches the slot,
 // fill the slot (sender, ticks, game time, stance changes, text), bump the
@@ -249,9 +239,8 @@ extern int g_upgrade_scan_ids_75fbec[25];
 // length-prefixed string). Under /Od the local stack slots follow the names:
 // the inner counter must be `m` to land at [ebp-0xC].
 MATCH_FUNC(0x58F260)
-C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, C_cluster_58F260_Owner* owner)
+C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, T59C600Tech* owner)
 {
-#ifndef MATCHED_NATIVE
     short i;
     short len;
     short m;
@@ -303,7 +292,6 @@ C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, C_cluster_58F260_Owner* 
         recs_0 = 0;
         count_4 = 0;
     }
-#endif
     return this;
 }
 
@@ -311,7 +299,6 @@ C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, C_cluster_58F260_Owner* 
 MATCH_FUNC(0x58F65D)
 C_cluster_58F260* C_cluster_58F260::LoadText_58F65D(char* path)
 {
-#ifndef MATCHED_NATIVE
     // /Od stack slots follow the name hash (scratch probe), not declaration order.
     short id;
     short m;
@@ -353,7 +340,6 @@ C_cluster_58F260* C_cluster_58F260::LoadText_58F65D(char* path)
         }
         fclose_5FCD00(src);
     }
-#endif
     return this;
 }
 
@@ -376,19 +362,16 @@ void C_cluster_58F260::Free_58FA2F()
 MATCH_FUNC(0x58FAA3)
 bool C_cluster_58F260::Forward_58FAA3(short i, PTRINT a)
 {
-#ifndef MATCHED_NATIVE
     if (i < 0 || i > count_4)
         return false;
     if (recs_0[i].id_28 >= 0)
-        owner_8->sink_58->Put_08(recs_0[i].id_28, a);
-#endif
+        ((C_cluster_58F260_Sink*)owner_8->sink_58)->Put_08(recs_0[i].id_28, a);
     return true;
 }
 
 MATCH_FUNC(0x58FB0F)
 void C_cluster_58F260::Save_58FB0F(int fd)
 {
-#ifndef MATCHED_NATIVE
     short m;
     short len;
     short i;
@@ -423,7 +406,6 @@ void C_cluster_58F260::Save_58FB0F(int fd)
         if (len > 0)
             sub_4BEBD0(fd, recs_0[i].name_0, len);
     }
-#endif
 }
 
 // 0x58FE5A / 0x58FE93 / 0x58FECC — return record i's dword at +0x38 / +0x3C /
@@ -529,7 +511,6 @@ void C_cluster_58F260::GetCosts_58FFB4(short i, short* p0, short* p1, short* p2,
 MATCH_FUNC(0x5900E6)
 TB5Tech* TB5Tech::Load_5900E6(int fd, C_cluster_58F260* src, TRIBE_Player* player, int flag)
 {
-#ifndef MATCHED_NATIVE
     short i;
     int j;
     int k;
@@ -565,7 +546,6 @@ TB5Tech* TB5Tech::Load_5900E6(int fd, C_cluster_58F260* src, TRIBE_Player* playe
             Sweep_591290();
         }
     }
-#endif
     return this;
 }
 

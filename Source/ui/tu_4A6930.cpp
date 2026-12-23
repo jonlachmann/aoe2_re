@@ -413,7 +413,6 @@ TPt12 TPtList_4A6E60::GetAt_4A6EE0(int i)
     return t;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A6F50)
 int TPtList_4A6E60::PushFront_4A6F50(const TPt12& p)
 {
@@ -429,9 +428,7 @@ int TPtList_4A6E60::PushFront_4A6F50(const TPt12& p)
     count_0c++;
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4A6FF0 — append p at count_0c, growing the same way as PushFront; 0 when
 // an allocation fails.
 MATCH_FUNC(0x4A6FF0)
@@ -447,7 +444,6 @@ int TPtList_4A6E60::Append_4A6FF0(const TPt12& p)
     count_0c++;
     return 1;
 }
-#endif
 
 // 0x4A7060 — remove the point at index a1, shifting the rest left; 0 when the
 // index is out of range.
@@ -640,7 +636,7 @@ int TPtList_4A6E60::Reserve_4A7580(int a1)
 {
     int i = 0;
     if (a1 > 0 && (cap_10 < a1 || cap_10 <= 0)) {
-        TPt12* p = (TPt12*)new_5F8F60(a1 * 12);
+        TPt12* p = (TPt12*)new_5F8F60(a1 * sizeof(TPt12));
         if (p) {
             TPt12* q = p;
             for (int k = a1 - 1; k >= 0; k--) {

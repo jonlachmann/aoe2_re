@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 // local view kept: unit-AI (+0x6C) vtable slots +0x4C/+0xC0 are not modelled in a header.
 class T579AF0Act {
 public:
@@ -18,4 +17,3 @@ public:
 #undef S579AF0
     virtual int M_C0(int id, int a);                                     // +0xC0
 };
-#endif

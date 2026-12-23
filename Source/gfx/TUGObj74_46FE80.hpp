@@ -2,9 +2,7 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class TUGObj74_46FE80 {
 public:
     C_cluster_483790* Find_487370(void* type);
 };
-#endif

@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 // Object found by the unit's +0x78 id (0x5EB0F0).
 class O401930 {
 public:
@@ -11,4 +10,3 @@ public:
     int field_f4;                 // +0xF4
     int M_46C770(int a, PTRINT b);   // 0x46C770
 };
-#endif

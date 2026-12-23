@@ -289,7 +289,7 @@ void TSessionList::Clear_437C10()
 MATCH_FUNC(0x437C40)
 int T4EE340Join::M_437C40()
 {
-    sub_4378C0(g_debug_log_669558, (char*)0x650f04, *(int*)this);
+    sub_4378C0(g_debug_log_669558, (char*)ADDR(0x650f04), *(int*)this);
     return *(int*)this;
 }
 

@@ -8,17 +8,17 @@
 
 class T6288B8Master {             // unit +0x08
 public:
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char kind_04;        // +0x04
-    char pad_05[0x10 - 5];
+    char pad_05[PAD(0x10 - 5, 19)];
     short id_10;                  // +0x10
-    char pad_12[0x34 - 0x12];
+    char pad_12[PAD(0x34 - 0x12, 54)];
     float size_34;                // +0x34 half-width (0x543560)
     float size_38;                // +0x38 half-depth
-    char pad_3c[0x108 - 0x3c];
+    char pad_3c[PAD(0x108 - 0x3c, 248)];
     short work_id_108;            // +0x108
     short work_id_10a;            // +0x10A
-    char pad_10c[0x134 - 0x10c];
+    char pad_10c[PAD(0x134 - 0x10c, 76)];
     float f134;                   // +0x134 range (passed as bits to 0x543560)
     char pad_138[0x144 - 0x138];
     short w144;                   // +0x144
@@ -29,7 +29,7 @@ public:
 };
 class RGE_Action_Object;
 class T6288B8Arr { public: RGE_Action_Object* Find_49A6F0(int type1, int type2, float x, float y, int a5, int a6, RGE_Action_Object* ref); };
-struct T6288B8Gfx { char pad_00[0x35b4]; int f35b4; char pad_35b8[4]; int f35bc; };
+struct T6288B8Gfx { char pad_00[PAD(0x35b4, 13948)]; int f35b4; char pad_35b8[4]; int f35bc; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T6288B8World
 #include "ui/C_vt622368.hpp"   // folded: T6288B8Player
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd

@@ -13,15 +13,15 @@ class TacticalAIGroup;                 // AI unit group (sim/C_vt629C38.hpp)
 
 // Views of the objects the player methods touch (batch 15).
 struct TB5Proto {                 // master object (unit type)
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char type_04;        // +0x04
-    char pad_05[3];
+    char pad_05[PAD(3, 7)];
     PTRINT name_08;                  // +0x08
     char pad_0c[0x10 - 0x0c];
     short id_10;                  // +0x10
     char pad_12[0x16 - 0x12];
     short class_16;               // +0x16
-    char pad_18[0x2a - 0x18];
+    char pad_18[PAD(0x2a - 0x18, 38)];
     short hp_2a;                  // +0x2A max hit points
     char pad_2c[0x30 - 0x2c];
     unsigned char cap_30;         // +0x30 garrison capacity (0x5A38C0)
@@ -29,19 +29,19 @@ struct TB5Proto {                 // master object (unit type)
     float size_34;                // +0x34 half width (0x5A4A70)
     float size_38;                // +0x38 half height
     float f3c;                    // +0x3C (0x5A52C0)
-    char pad_40[0x5a - 0x40];
+    char pad_40[PAD(0x5a - 0x40, 42)];
     unsigned char b_5a;           // +0x5A (0x59ED30)
     char pad_5b[0x97 - 0x5b];
     unsigned char b_97;           // +0x97 (0x59E1F0)
-    char pad_98[0xb1 - 0x98];
+    char pad_98[PAD(0xb1 - 0x98, 33)];
     unsigned char b_b1;           // +0xB1
     char pad_b2;
     unsigned char b_b3;           // +0xB3
-    char pad_b4[0x10c - 0xb4];
+    char pad_b4[PAD(0x10c - 0xb4, 108)];
     unsigned char b_10c;          // +0x10C (0x59ED30)
-    char pad_10d[0x16c - 0x10d];
+    char pad_10d[PAD(0x16c - 0x10d, 131)];
     struct { short kind; short amount; short flag; } cost_16c[3];  // +0x16C
-    char pad_17e[0x1f8 - 0x17e];
+    char pad_17e[PAD(0x1f8 - 0x17e, 138)];
     short upgrade_1f8;            // +0x1F8 building that replaces it
     short field_1fa;              // +0x1FA
     short Class_16() { return class_16; }
@@ -109,19 +109,19 @@ public:
     unsigned char b_48;           // +0x48
     char pad_49[0x4c - 0x49];
     short civ_4c;                 // +0x4C
-    char pad_4e[0x78 - 0x4e];
+    char pad_4e[PAD(0x78 - 0x4e, 66)];
     int group_78;                 // +0x78 formation group id (0x5A0640)
-    char pad_7c[0x114 - 0x7c];
+    char pad_7c[PAD(0x114 - 0x7c, 172)];
     int time_114;                 // +0x114 (0x5A5340)
-    char pad_118[0x130 - 0x118];
+    char pad_118[PAD(0x130 - 0x118, 28)];
     class TB5Obj130* obj_130;     // +0x130 (0x5A5840)
-    char pad_134[0x184 - 0x134];
+    char pad_134[PAD(0x184 - 0x134, 128)];
     unsigned char b_184;          // +0x184 (0x5A3E70)
     char pad_185[0x18c - 0x185];
     int f_18c;                    // +0x18C
     int f_190;                    // +0x190
-    char pad_194[0x1c4 - 0x194];
-    int f_1c4;                    // +0x1C4 (0x5BE0A0)
+    char pad_194[PAD(0x1c4 - 0x194, 64)];
+    PTRINT f_1c4;                    // +0x1C4 (0x5BE0A0)
     int EjectUnit_530460(TB5Obj* o, int a, int b);
     void Set_52C120();            // 0x52C120
     void M_52C240(int* a, int* b);
@@ -377,7 +377,7 @@ struct TB5Slot {
     unsigned char b_00;           // +0x00 message sequence
     char b_01;                    // +0x01 sender (0x5A4840)
     char pad_02[2];
-    unsigned long tick_04;        // +0x04 timeGetTime
+    unsigned int tick_04;        // +0x04 timeGetTime
     unsigned int time_08;         // +0x08
     char b_0c;                    // +0x0C
     char b_0d, b_0e;              // +0x0D old/new stance (+0x16C6)

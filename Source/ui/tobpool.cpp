@@ -51,7 +51,7 @@ void TObPool::Grow_49F2F0(int n)
 {
     if (n < cap_C)
         return;
-    TObPoolNode** nb = (TObPoolNode**)new_5F8F60(n * 4);
+    TObPoolNode** nb = (TObPoolNode**)new_5F8F60(n * sizeof(void*));
     int i;
     for (i = 0; i < n; i++)
         nb[i] = 0;

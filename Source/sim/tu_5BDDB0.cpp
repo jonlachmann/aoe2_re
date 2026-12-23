@@ -29,7 +29,6 @@ S5BE940* S5BE940::Init_5BDDB0(int** table, int a2)
     return this;
 }
 
-#ifndef MATCHED_NATIVE   // guest file I/O / heap
 // 0x5BDDF0 — load ctor: type, fields (16 before version 1.0+, else counted),
 // the two texts and the unit list (one id before version 1.1).
 MATCH_FUNC(0x5BDDF0)
@@ -118,14 +117,12 @@ void S5BE940::Save_5BDFB0(int fd)
     if (field_68)
         sub_4BEBD0(fd, field_68, numSelected_1c * 4);
 }
-#endif
 
 // 0x5BE0A0 — execute: validate (0x5BEC70, which resolves the units, object
 // and players), then run the effect by type 1..23: diplomacy, research, chat,
 // sound, tribute, gate unlock / lock, trigger on / off, AI goal, create,
 // task, victory, kill, remove, view, unload, ownership, patrol, instructions
 // on / off, freeze, advanced buttons. Always 1.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "sim/C_vt62B5A0.hpp"
 #include "sim/S5BFCC0.hpp"
@@ -344,7 +341,6 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
     }
     return 1;
 }
-#endif
 
 // 0x5BE880 — reset: no type, all 23 int fields -1, free the two strings.
 MATCH_FUNC(0x5BE880)
@@ -443,7 +439,6 @@ void S5BE940::Clear_5BEA30()
 }
 
 // 0x5BEA60 — append a unit id (must exist in the world) to the +0x68 list.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: T5BEA60World
 static inline RGE_Game_World* W_5BEA60() { return g_game_6645c4->world_41C; }
@@ -461,7 +456,7 @@ char S5BE940::AddUnit_5BEA60(int id)
         n = numSelected_1c + 1;
     int* a = (int*)new_5F8F60(n * 4);
     if (field_68) {
-        memcpy(a, field_68, numSelected_1c * 4);
+        memcpy(a, field_68, numSelected_1c * sizeof(*a));
         free_5F90B0(field_68);
     }
     a[n - 1] = id;
@@ -469,7 +464,6 @@ char S5BE940::AddUnit_5BEA60(int id)
     field_68 = (void*)(PTRINT)a;
     return 1;
 }
-#endif
 
 MATCH_FUNC(0x5BEB10)
 bool S5BE940::Read_5BEB10(int index, int* out)
@@ -556,7 +550,6 @@ void S5BE940::Adjust_5BEC40(int limit)
 // field 5 an object, 7/8 players, 14/15 lie inside the map. Area effects
 // (row byte 4) without explicit units collect them from player 1's two unit
 // lists (0x49AC80). Hands back units / count / object / players.
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
 #include "engine-late/T5E5CF0Map.hpp"
 #include "ui/C_cluster_49A240.hpp"
@@ -683,4 +676,3 @@ char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int
     return 1;
 }
 #undef F_5BEC70
-#endif

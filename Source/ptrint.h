@@ -45,3 +45,27 @@ inline void WritePtrs(Write write, PTRINT fd, P* p, int n)
 #define READ_PTRS(fn, fd, p, n) fn(fd, p, (n) * 4)
 #define WRITE_PTRS(fn, fd, p, n) fn(fd, p, (n) * 4)
 #endif
+
+// The debug-build checks that the original kept: `__asm int 3`; and its one `nop` statement.
+#ifdef MATCHED_NATIVE
+#define INT3 __builtin_debugtrap();
+#define NOP ;
+#else
+#define INT3 __asm int 3
+#define NOP __asm nop
+#endif
+
+// PAD: the hidden fields of a partial class view, in bytes for VC6 and in a 64-bit build. The second
+// number is computed from the real class: Scripts/view_pads.py.
+#ifdef MATCHED_NATIVE
+#define PAD(vc6, native) native
+#else
+#define PAD(vc6, native) vc6
+#endif
+
+// EACH_FILE: a definition that several files repeat; VC6 links them apart, clang needs one kept.
+#ifdef MATCHED_NATIVE
+#define EACH_FILE __attribute__((weak))
+#else
+#define EACH_FILE
+#endif

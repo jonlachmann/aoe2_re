@@ -6,7 +6,6 @@
 #include "ptrint.h"
 
 #include "Function.hpp"
-#include "guest_ptr.hpp"
 #include "ui/T4A22A0.hpp"
 #include "ui/T51E7F0Entry.hpp"
 #include "sim/C_tpnl_btn.hpp"
@@ -47,7 +46,7 @@ struct SGPlayer {
     struct { int f0; int id_4; }* color_158; // +0x158 player colour (+4 = colour index, 0x4E1060)
     char pad_15c[0x1a4 - 0x15c];
     PTRINT id_1a4;                   // +0x1A4
-    GPTR(struct SGSelObj) grp_1a8[41]; // +0x1A8 selected objects
+    struct SGSelObj* grp_1a8[41]; // +0x1A8 selected objects
     int val_24c;                  // +0x24C selection count
     char pad_250[0x102c - 0x250];
     class TB5Tech* tech_102c;     // +0x102C tech tree (0x4E6C30)
@@ -127,12 +126,12 @@ struct SGPoint { int x; int y; };
 #include "game/S438120.hpp"            // its +0x15F8 object (SGTbl view merged)
 
 class SGScore { public: PTRINT Get_4A2060(); };   // the player's +0x84 score object (0x4A2060: +0x1C)
-class SGObj { public: char Stance_4AD440(int index); char pad[0x84]; SGScore* score_84; char pad_88[0x98 - 0x88];
+class SGObj { public: char Stance_4AD440(int index); char pad[PAD(0x84, 152)]; SGScore* score_84; char pad_88[PAD(0x98 - 0x88, 32)];
     PTRINT name_98; char pad_9c[0xa2 - 0x9c]; char state_a2;
-    char pad_a3[0x154 - 0xa3]; char b154; char pad_155[0x158 - 0x155];
+    char pad_a3[PAD(0x154 - 0xa3, 189)]; char b154; char pad_155[PAD(0x158 - 0x155, 3)];
     struct { int f0; int id_4; }* color_158;   // +0x158 player colour (+4 = colour index)
-    char pad_15c[0xa1c - 0x15c]; short sa1c; char pad_a1e[0x166c - 0xa1e]; float f166c; float f1670; };
-struct SGGameData { char pad[0x8ea8]; short count_8ea8; char pad_8eaa[0x8ecd - 0x8eaa]; unsigned char b8ecd; unsigned char b8ece; };
+    char pad_15c[PAD(0xa1c - 0x15c, 2412)]; short sa1c; char pad_a1e[PAD(0x166c - 0xa1e, 3170)]; float f166c; float f1670; };
+struct SGGameData { char pad[PAD(0x8ea8, 36920)]; short count_8ea8; char pad_8eaa[PAD(0x8ecd - 0x8eaa, 47)]; unsigned char b8ecd; unsigned char b8ece; };
 class SGCiv { public: char* Name_520030(); };
 // Player records at SGGameData+0 (stride 0x1A0), used by 0x4E1E10.
 struct SGPlyRec { char pad[0x8c]; char active_8c; char pad_8d[0xb0 - 0x8d]; SGCiv* civ_b0; char pad_b4[0xd9 - 0xb4]; unsigned char terr_d9; char pad_da[0x1a0 - 0xda]; };
@@ -173,7 +172,7 @@ struct SGSelMaster {
 };
 struct SGOrder { char pad[0x169]; unsigned char stance_169; };  // 0x52BDA0 record
 struct SGSelObj;
-struct SGSelList { GPTR(GPTR(SGSelObj)) items; int count; };
+struct SGSelList { SGSelObj** items; int count; };
 struct SGSelObj {
 #ifndef MATCHED_NATIVE
     VS4(s00) VS4(s01) VS4(s02) VS4(s03) VS4(s04) VS4(s05) VS4(s06) VS4(s07) VS4(s08) VS4(s09)
@@ -195,7 +194,7 @@ struct SGSelObj {
     SGSelMaster* master_8;        // +0x08
     void* owner_c;                // +0x0C
     char pad_10[0x24 - 0x10];
-    GPTR(struct SGSelList) list_24;  // +0x24 {items, count}
+    struct SGSelList* list_24;  // +0x24 {items, count}
     char pad_28[0x48 - 0x28];
     unsigned char b48;            // +0x48 state (0x4E6C30)
     char pad_49[0x184 - 0x49];
@@ -219,26 +218,26 @@ public:
     virtual char V_D0();
     void SendZoneScore_5CD6B0();
     int GetLimit_5CE640(unsigned char kind);
-    char pad_04[0x18 - 4];
+    char pad_04[PAD(0x18 - 4, 24)];
     unsigned f18;                 // +0x18
     char pad_1c[0x24 - 0x1c];
     float speed_24;               // +0x24 game speed (0x4E3140)
-    char pad_28[0x34 - 0x28];
+    char pad_28[PAD(0x34 - 0x28, 16)];
     SGGameData* data_34;          // +0x34
-    char pad_38[0x48 - 0x38];
+    char pad_38[PAD(0x48 - 0x38, 32)];
     short count_48;               // +0x48
     char pad_4a[0x4c - 0x4a];
     SGObj** objs_4c;          // +0x4C
-    char pad_50[0x68 - 0x50];
+    char pad_50[PAD(0x68 - 0x50, 48)];
     class SGObjMgr* mgr_68;       // +0x68 (0x4E2CD0, 0x4E3140)
     char pad_6c[0x70 - 0x6c];
     class SGCmdMap* cmd_70;       // +0x70 (0x4DF6B0)
-    char pad_74[0x94 - 0x74];
+    char pad_74[PAD(0x94 - 0x74, 44)];
     short cur_94;                 // +0x94
-    char pad_96[0x1f4 - 0x96];
+    char pad_96[PAD(0x1f4 - 0x96, 434)];
     struct { struct { int f0; char pad_04[0x2c - 4]; short w2c; char pad_2e[0x44 - 0x2e]; }* recs; }*
         tech_1f4;                 // +0x1F4 tech records (0x4E6C30)
-    char pad_1f8[0x200 - 0x1f8];
+    char pad_1f8[PAD(0x200 - 0x1f8, 16)];
     int f200;                     // +0x200 (0x4E0110)
     char pad_204[0x214 - 0x204];
     char map_shown_214;                    // +0x214 map shown

@@ -435,7 +435,7 @@ char TShape::BuildCache_51F3D0(int index)
     if (((void**)frame_buf_08)[index])
         return 1;
     unsigned char* shp = (unsigned char*)slp_0c;
-    TCache51F* rec = (TCache51F*)new_5F8F60(0x14);
+    TCache51F* rec = (TCache51F*)new_5F8F60(sizeof(TCache51F));
     int width = rows_10[index].width_10;
     int rows = rows_10[index].height_14;
     ((void**)frame_buf_08)[index] = rec;
@@ -446,7 +446,7 @@ char TShape::BuildCache_51F3D0(int index)
     PTRINT* rowbuf = (PTRINT*)new_5F8F60(n * (int)sizeof(void*));
     rec->rows_0c = rowbuf;
     g_span_pair_cap_7407c8 = (width / 100 + 1) * rows * 4;
-    g_span_pairs_7407c0 = (TSpan51F*)new_5F8F60(g_span_pair_cap_7407c8 * 8);
+    g_span_pairs_7407c0 = (TSpan51F*)new_5F8F60(g_span_pair_cap_7407c8 * sizeof(TSpan51F));
     g_span_pair_count_7407c4 = 0;
     g_span_open_7407b4 = 0;
     g_span_start_7407b8 = 0;
@@ -605,7 +605,7 @@ void TShape::AddSpan_51F910(int start, int end)
 {
     if (g_span_pair_count_7407c4 >= g_span_pair_cap_7407c8) {
         int cap = g_span_pair_cap_7407c8 * 2;
-        TSpan51F* p = (TSpan51F*)new_5F8F60(cap * 8);
+        TSpan51F* p = (TSpan51F*)new_5F8F60(cap * sizeof(TSpan51F));
         memcpy(p, g_span_pairs_7407c0, g_span_pair_count_7407c4 * 8);
         free_5F90B0(g_span_pairs_7407c0);
         g_span_pairs_7407c0 = p;
@@ -621,7 +621,7 @@ MATCH_FUNC(0x51F9B0)
 void TShape::TrimSpans_51F9B0()
 {
     if (g_span_pair_count_7407c4 < g_span_pair_cap_7407c8) {
-        TSpan51F* p = (TSpan51F*)new_5F8F60(g_span_pair_count_7407c4 * 8);
+        TSpan51F* p = (TSpan51F*)new_5F8F60(g_span_pair_count_7407c4 * sizeof(TSpan51F));
         memcpy(p, g_span_pairs_7407c0, g_span_pair_count_7407c4 * 8);
         free_5F90B0(g_span_pairs_7407c0);
         g_span_pairs_7407c0 = p;

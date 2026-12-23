@@ -19,10 +19,10 @@ struct T6280B4Tile {              // 28-byte map tile
     char pad_18[0x1c - 0x18];
 };
 struct T6280B4Map {               // world +0x34
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     int width_8;                  // +0x08
     int height_c;                 // +0x0C
-    char pad_10[0x8e8c - 0x10];
+    char pad_10[PAD(0x8e8c - 0x10, 36864)];
     T6280B4Tile** rows_8e8c;      // +0x8E8C
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T6280B4World

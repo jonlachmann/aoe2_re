@@ -5,11 +5,10 @@
 // 0x540C10 / 0x540CA0 — ctors (saved game / unit, type, target): base action
 // 0x4095A0 / 0x409600, vptr 0x628528, code 0x6C; +0x40 = one flag byte per
 // player (calloc of the world's player count).
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 #include "engine-late/C_vt62D238.hpp"   // folded: T540C10World, T540E70World
-class T540C10Owner { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
-class T540C10Unit { public: char pad_00[0xc]; T540C10Owner* owner_0c; };
+class T540C10Owner { public: char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
+class T540C10Unit { public: char pad_00[PAD(0xc, 24)]; T540C10Owner* owner_0c; };
 class T540C10Action {
 public:
     T540C10Action(int file, PTRINT unit, int a3);
@@ -20,9 +19,9 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T540C10Unit* unit_08;         // +0x08
-    char pad_0c[0x30 - 0x0c];
+    char pad_0c[PAD(0x30 - 0x0c, 48)];
     PTRINT type_30;                  // +0x30
-    char pad_34[0x40 - 0x34];
+    char pad_34[PAD(0x40 - 0x34, 24)];
     char* seen_40;                // +0x40
 };
 class C_vt628528_540C10 : public T540C10Action {
@@ -51,7 +50,6 @@ C_vt628528_540CA0::C_vt628528_540CA0(PTRINT unit, PTRINT type, PTRINT target)
     Hook_409AD0(target);
     seen_40 = (char*)calloc_5F8FF0(unit_08->owner_0c->world_8c->player_count_48, 1);
 }
-#endif
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x540D30 — five-argument constructor wrapper with fields at +0x20..+0x30.
@@ -71,7 +69,6 @@ TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(PTRINT a1, PTRINT a2
 }
 
 // 0x540D90 — vtable +0x14 save: base 0x4098D0, then the per-player flags.
-#ifndef MATCHED_NATIVE
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x540D90)
@@ -80,7 +77,6 @@ void TRIBE_Action_Discovery::Save_540D90(int file)
     Save_4098D0(file);
     sub_4BEBD0(file, seen_40, (*(T540C10Unit **)&actor_08)->owner_0c->world_8c->player_count_48);
 }
-#endif
 
 MATCH_FUNC(0x540DD0)
 void TRIBE_Action_Discovery::Activate_540DD0(unsigned char v)
@@ -100,14 +96,13 @@ void TRIBE_Action_Discovery::SetState_540DF0(unsigned char v)
 // 0x540E70 — tell every other player that has objects within the unit's
 // sight box (once per player, flag in +0x40) about the unit (slot +0x1C of
 // the player's +0x74 -> +0x288 object).
-#ifndef MATCHED_NATIVE
 class T540E70Notify {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();
     virtual void Seen_1C(class RGE_Player* who, float x, float y, float z);  // +0x1C
 };
-class T540E70Info { public: char pad_00[0x288]; T540E70Notify* notify_288; };
+class T540E70Info { public: char pad_00[PAD(0x288, 880)]; T540E70Notify* notify_288; };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class RGE_Static_Object;
 struct T540E70Tile {
@@ -176,4 +171,3 @@ void TRIBE_Action_Discovery::Reveal_540E70()
         }
     }
 }
-#endif

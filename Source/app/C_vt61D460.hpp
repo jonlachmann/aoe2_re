@@ -9,9 +9,9 @@
 
 // Per-player record in the scenario's player array (+0x4C).
 struct P61D460Rec {
-    char pad_00[0x84];
+    char pad_00[PAD(0x84, 152)];
     struct R61D460* field_84;     // +0x84 (0x4A2060 getter)
-    char pad_88[0xa2 - 0x88];
+    char pad_88[PAD(0xa2 - 0x88, 46)];
     unsigned char field_a2;       // +0xA2
 };
 struct R61D460 { PTRINT Get_4A2060(); };
