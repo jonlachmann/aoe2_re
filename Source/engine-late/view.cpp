@@ -4142,6 +4142,8 @@ int RGE_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, i
 // 2026-12-23 wave 12, L (2): only live-range ids are left: with `this`'s web given the next free id (31 for 19) in C2 the function is exact.
 // Needed: one web more, or one freed id less, before the split round that makes this / count. Extra symbols at any statement
 // and reads through inlines (sets of 1-8): 2.
+// 2026-12-23 wave 12, BB (2): about 35000 more bodies (unlink / insert / find / new node / clamp / rect tests as inlines, exits, clear
+// loops): 2. `k <= 4` in the id search gives the original's reload order but compares with 4; the original has `cmp edx,5`.
 WIP_FUNC(0x5D9B00)
 int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {
@@ -4651,6 +4653,8 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
 // 2026-12-23 wave 12, J (11): without the `pw` slot pointer it is 77. There the original keeps drag_x_170 in edx into the default arm and
 // folds world back to memory; ours gives edx to world. prioscan on that body: the `switch` value at priority 9 (ours 35)
 // gives 38, no single range matches. Getters for world, drag and the scroll (4900 bodies): identical code.
+// 2026-12-23 wave 12, BB: without `pw` (which stands for nothing in the binary) the best body is 34 (77 before): vy read before vx, edge test
+// an inline taking drag_x / drag_y by value. The need: drag_x's web has prio 5, 13 puts it in edx as in the original (forced: 60).
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
