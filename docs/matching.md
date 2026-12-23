@@ -4060,3 +4060,11 @@ force over which variable each loop uses or the order of independent increments.
   epilogues that a `return 0` in the last else merges (0x51A2E0, 17 -> 2 -> 0).
 - A byte or word slot that looks like a named count can be C2's own CSE of a field tested several times: drop the
   local (0x4598F0, 25 -> 17).
+- (agent C, later) More hits of the whole-body search: 0x5F3AB0 (50 -> 0: each mode arm sets up its own channels, no
+  `goto mono`; the shift local zeroed before the first call) and 0x5F3740 (17 -> 0: `int left = n - k;` in its own local
+  gave 17 -> 1, `int n;` declared first fixed the operand order of `lea [src+n]`).
+- **A new match can move the C1 symbol count and break pad-dependent neighbours: rescan the old pad starting at zero.**
+  0x5F3AB0's match broke 0x5F8DC0; with its SymPad deleted (0 names) the file is clean, so the pad had only made up
+  for the wrong 0x5F3AB0 body. The same happened with 0x51A2E0 after 0x5199A0.
+- A mirror can disagree with the main checkout on such count-sensitive functions (xaudio.cpp: 125/127 in a mirror, 127/127
+  in main, same source): take the mirror's baseline first and decide in the main checkout.
