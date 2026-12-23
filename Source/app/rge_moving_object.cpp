@@ -2806,7 +2806,9 @@ int RGE_Action_Object::FollowPath_48F990()
 // 10-17, tz 5-8, i 2-4) giving the original order: likely a slot shared with
 // another local, or an extra one. Park.
 // 2026-12-23 wave 11 (22): 30 hand forms and a joint grid of 314 bodies (vector locals, scopes, length and division forms): 22.
-WIP_FUNC(0x4915B0)
+// 2026-12-23 wave 11 (22 -> 0): float constants written as literals instead of the extern g_flt_* globals: C2 can then fold
+// `0 < 1e-7f` on an edge (0x5680B0), and the operands are constants for the slot sort.
+MATCH_FUNC(0x4915B0)
 int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
 {
     int hits = 0;
@@ -2824,7 +2826,7 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
         RGE_Action_Object* o = (RGE_Action_Object*)sub_48BF10((int)owner_0c->world_8c->GetObject_5EA420(n->id_04));
         if (o == 0)
             continue;
-        if (o->GetSpeed_48E2D0() > g_flt_0_61c584)
+        if (o->GetSpeed_48E2D0() > 0.0f)
             continue;
         olo.x = o->world_x_38 - o->master_08->radius_x_34;
         olo.z = o->world_y_3c - o->master_08->radius_y_38;
@@ -2834,7 +2836,7 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
             continue;
         d = p - position_E4;
         float len = d.Magnitude();
-        if (len < g_flt_1em7_61d998) {
+        if (len < 1e-7f) {
             *pos = position_E4;
             return hits;
         }
@@ -2847,32 +2849,32 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
         else
             ov.z = ohi.z - lo.z;
         float tx, tz, t;
-        if (d.x > g_flt_0_61c584)
+        if (d.x > 0.0f)
             tx = ov.x * len / (float)fabs(d.x);
         else
-            tx = g_flt_0_61c584;
-        if (d.z > g_flt_0_61c584)
+            tx = 0.0f;
+        if (d.z > 0.0f)
             tz = ov.z * len / (float)fabs(d.z);
         else
             tz = 0;
-        if (tx < g_flt_1em7_61d998 && tz < g_flt_1em7_61d998)
+        if (tx < 1e-7f && tz < 1e-7f)
             continue;
-        if ((tx < tz && tx > g_flt_1em7_61d998) || tz < g_flt_1em7_61d998)
+        if ((tx < tz && tx > 1e-7f) || tz < 1e-7f)
             t = tx;
-        else if (tz > g_flt_1em7_61d998)
+        else if (tz > 1e-7f)
             t = tz;
         else
             continue;
         t /= len;
         hits++;
-        if (t <= g_flt_0_61c584) {
+        if (t <= 0.0f) {
             p = position_E4;
         } else {
             p.x = p.x - t * d.x;
             p.z = p.z - t * d.z;
         }
         e = *pos - p;
-        if (e.Magnitude() < g_flt_1em7_61d998)
+        if (e.Magnitude() < 1e-7f)
             break;
     }
     if (hits > 0)

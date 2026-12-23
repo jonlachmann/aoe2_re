@@ -669,7 +669,9 @@ void M_569C70();
 // arm of the sum test in the original, and one jcc chain after loop 2. Tried a
 // function-scope d, pad scan 0..63 (no effect), permute.py 6x60 (87 lines).
 // 2026-12-23 wave 11 (24): joint grid of 212 bodies (d per loop or shared, counters, sum test, chain after loop 2): 24.
-WIP_FUNC(0x5680B0)
+// 2026-12-23 wave 11 (24 -> 0): float constants written as literals instead of the extern g_flt_* globals: C2 can then fold
+// `0 < 1e-7f` on an edge (0x5680B0), and the operands are constants for the slot sort.
+MATCH_FUNC(0x5680B0)
 void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, int zone,
                                  RGE_Action_Object* o, int rec)
 {
@@ -710,12 +712,12 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
         if (!first)
             first = u;
         float d = o->Get_4747F0((int)u);
-        if (d <= g_flt_1em7_61d998 && ((AI5680B0*)u->AI_52BDA0())->Knows_C0(o->id_04, 0) == 1)
+        if (d <= 1e-7f && ((AI5680B0*)u->AI_52BDA0())->Knows_C0(o->id_04, 0) == 1)
             sum += o->hp_30 * 0.1f;
         else
             sum += d / u->GetReloadTime_474800();
     }
-    if (sum < g_flt_1em7_61d998)
+    if (sum < 1e-7f)
         cands_18[count_d018].x_10 = 3.4028235e+38f;
     else
         cands_18[count_d018].x_10 = o->hp_30 / sum;
@@ -734,18 +736,18 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
             if (!v || !v->AI_52BDA0())
                 continue;
             float d = u->Get_4747F0((int)v);
-            if (d <= g_flt_1em7_61d998 && ((AI5680B0*)v->AI_52BDA0())->Knows_C0(u->id_04, 0) == 1)
+            if (d <= 1e-7f && ((AI5680B0*)v->AI_52BDA0())->Knows_C0(u->id_04, 0) == 1)
                 s += u->hp_30 * 0.1f;
             else
                 s += d / v->GetReloadTime_474800();
         }
-        if (s < g_flt_1em7_61d998) {
+        if (s < 1e-7f) {
             cands_18[count_d018].y_14 = 3.4028235e+38f;
             break;
         }
         cands_18[count_d018].y_14 += u->hp_30 / s;
     }
-    if (cands_18[count_d018].y_14 < g_flt_1em7_61d998 && list->count <= 0)
+    if (cands_18[count_d018].y_14 < 1e-7f && list->count <= 0)
         cands_18[count_d018].y_14 = 3.4028235e+38f;
     if (cands_18[count_d018].y_14 < miny_08)
         miny_08 = cands_18[count_d018].y_14;
