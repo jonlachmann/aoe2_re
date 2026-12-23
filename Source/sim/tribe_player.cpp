@@ -5248,14 +5248,9 @@ int TRIBE_Player::Count_5A4E00(int id, unsigned char a)
 // = this player's attribute 46) comes on top, the gift is capped to what
 // is left; both sides' tribute statistics (0x35/0xAF/0x66+to, 0xAB/0x9C+id)
 // are updated, then the chat notice (7) and the receiver's event 0x20A.
-// WIP: one scheduling diff: the original compares against [eax+ebp*4] and
-// only then forms lea edx for the cap subtraction (ours hoists the lea);
-// permute.py found nothing.
-// W11: `attr < fee+amount`, `-fee + attr`: no change (fcomp operand form is
-// codegen, not the scheduler). Park candidate.
-// 2026-12-21 (wave 5): accessor / slot pointer for attrs (value or pointer) at the compare or at the
-// cap, an else arm: 2..9.
-WIP_FUNC(0x5A4E90)
+// 2026-12-23 wave 11 (2 -> 0, joint grid): the compare folds [eax+ebp*4] and the cap forms the lea only with the
+// parenthesised sum on the right and the cap indexing through `&attrs[0]`; either change alone stays at 2.
+MATCH_FUNC(0x5A4E90)
 char TRIBE_Player::Tribute_5A4E90(int to, int res, float amount, int a4, float rate)
 {
     float fee = 0;
@@ -5268,8 +5263,8 @@ char TRIBE_Player::Tribute_5A4E90(int to, int res, float amount, int a4, float r
     float give = amount;
     if (amount > 0.0)
         fee = r * amount;
-    if (fee + amount > attrs[res])
-        give = attrs[res] - fee;
+    if (attrs[res] < (fee + amount))
+        give = (&attrs[0])[res] - fee;
     p->AddAttr_4AC310(res, give, 0);
     amount = give + fee;
     AddAttr_4AC310(res, -amount, 0);
