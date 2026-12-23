@@ -1862,36 +1862,13 @@ void RGE_Static_Object::DrawFrameBack_5283B0(TDrawArea* area, short x, short y)
     area->Lock_45FD90("stat_obj::draw_frame_3d_square_back", 1);
 }
 
-// 0x528570 — stat_obj::draw_frame_3d_square_front: with the game's main view
+// 0x528570 - stat_obj::draw_frame_3d_square_front: with the game's main view
 // panel, draw the two front edges of the unit's +0xB8/+0xBC footprint square
 // in white through GDI, then the hit-point bar (0x461490) above the front
 // corner at the unit's height.
-// WIP: all but the two bar FillRects match: the first needs `add ecx,-0xc`
-// (ours `sub ecx,0xc` for bx = sx0 - 12), the second loads sy0/sx0 before the
-// idiv (ours after). Tried direct expressions, an inline Bar() helper, `+ -12`,
-// short/int locals, reassigned locals.
-// Wave 5: `int sx = sx0` locals for both calls, bx = sx + -12, a w temp:
-// no gain (31).
-// W7-6: a static inline Bar(area, x, y, w, c) in 7 spellings (int/short x,y,
-// by local, x -= 12, + -12): 14..69 lines, no gain.
-// W8-7 (29 -> 25): `by = sy0 - 1` re-read for the second bar gives the
-// original's `lea ecx,[eax-1]` / `dec ecx` pair; left: the first bar's `add
-// ecx,-0xc` (ours sub) and the second bar's sy0/sx0 loads before the idiv
-// (ours after; named sx/len locals and sx0 + 12 forms did not move them).
-// W9-4: sx0 + 12 as the first bar's right edge (29), sx/c locals for the
-// second bar (25, loads still after the idiv).
-// close2 (7 -> 6): a named `half` width (`sx0 - half` twice, `+ 24`) gives the
-// first bar's `add ecx,-0xc` / `lea edx,[ecx+0x18]`; a literal folds to sub or
-// to `sx0 + 12`. Left: the second bar's sy0/sx0 loads land after the idiv
-// (sched: they hang off the call with height 44 vs the colour load's 148; the
-// original loads sy0 into eax and `lea ecx,[eax-1]`, ours `movsx ecx; dec`).
-// by2/block-scoped/function-scope by, half in bar 2, operand orders: no change.
-// 2026-12-22 wave 8 (6): the original's second bar loads sy0 into its own temp (eax) and by with `lea
-// ecx,[eax-1]`; the colour byte then reuses eax (al), and that anti-dependency is what keeps the sy0/sx0
-// loads ahead of the colour load. Ours coalesces sy0 into by (movsx ecx; dec). 7 by spellings, by-free
-// forms (10), a scoped b2: no change.
-// 2026-12-23 wave 11 (6): two joint searches (350 bodies as is, 237 with inline helpers): a second route to 6, nothing below.
-WIP_FUNC(0x528570)
+// W12 (6 -> MATCH): the bar's half width and height are locals set to constants, and both FillRects compute
+// their corners from sx0/sy0 (no `by`): the constants reach C2 as variables, so `sy0 - 1` stays a temp of its own.
+MATCH_FUNC(0x528570)
 void RGE_Static_Object::DrawFrameFront_528570(TDrawArea* area, short x, short y)
 {
     short sy0, sx0, sy1, sx1;
@@ -1929,11 +1906,10 @@ void RGE_Static_Object::DrawFrameFront_528570(TDrawArea* area, short x, short y)
             hp = 0;
         int max = master_08->hit_points_2a;
         if (max > 0) {
-            int by = sy0 - 1;
             int half = 12;
-            area->FillRect_461490(sx0 - half, by - 1, sx0 - half + 24, by, g_color_background_65e3c7);
-            by = sy0 - 1;
-            area->FillRect_461490(sx0 - 12, by - 1, hp * 24 / max + sx0 - 12, by, g_color_fill_65e3c8);
+            int height = 1;
+            area->FillRect_461490(sx0 - half, sy0 - height - 1, sx0 - half + 24, sy0 - height, g_color_background_65e3c7);
+            area->FillRect_461490(sx0 - half, sy0 - height - 1, hp * 24 / max + sx0 - half, sy0 - height, g_color_fill_65e3c8);
         }
     }
 }
