@@ -20,6 +20,7 @@ extern float g_save_version_6611fc;                                      // save
 // 0x49A3A0 — slot 0: load one item of master-object type `kind` from fd
 // (byte-identical to 0x499E70: the type's load ctor with (fd, arg, 1)).
 #ifndef MATCHED_NATIVE
+#include "sim/C_vt627094.hpp"   // RGE_Static_Object
 #include "sim/C_vt627094_526920.hpp"        // type 10
 #include "app/T_41A160.hpp"                 // type 20
 #include "gfx/C_vt6205D0_Ctor_45D110.hpp"   // type 25
@@ -243,7 +244,7 @@ TArrItem* C_vt621ECC::NearestReachable_49A6F0(int type1, int type2, float x, flo
 {
     int zone;
     if (ref && x > -1.0f && y > -1.0f)
-        zone = ref->Zone_52BDB0((int)x, (int)y);
+        zone = (unsigned char)((RGE_Static_Object*)ref)->Sound_52BDB0((int)x, (int)y);
     else
         zone = -1;
     TArrItem* best = 0;
@@ -256,7 +257,7 @@ TArrItem* C_vt621ECC::NearestReachable_49A6F0(int type1, int type2, float x, flo
             continue;
         if (x == -1.0f && y == -1.0f)
             return u;
-        if (zone > -1 && ref->Zone_52BDB0((int)u->x_38, (int)u->y_3c) != zone)
+        if (zone > -1 && (unsigned char)((RGE_Static_Object*)ref)->Sound_52BDB0((int)u->x_38, (int)u->y_3c) != zone)
             continue;
         if (ref) {
             TArrPathMap* map = ((TArrPathRes*)ref->player_c->world_8c->obj_74)->Map_487370(ref->info_8);
@@ -287,7 +288,7 @@ TArrItem* C_vt621ECC::Nearest_49A920(int type, float x, float y, char byOwner, u
 {
     int zone;
     if (x > -1.0f && y > -1.0f && ref)
-        zone = ref->Zone_52BDB0((int)x, (int)y);
+        zone = (unsigned char)((RGE_Static_Object*)ref)->Sound_52BDB0((int)x, (int)y);
     else
         zone = -1;
     TArrItem* best = 0;
@@ -300,7 +301,7 @@ TArrItem* C_vt621ECC::Nearest_49A920(int type, float x, float y, char byOwner, u
             continue;
         if (x == -1.0f || y == -1.0f)
             return u;
-        if (zone > -1 && ref->Zone_52BDB0((int)u->x_38, (int)u->y_3c) != zone)
+        if (zone > -1 && (unsigned char)((RGE_Static_Object*)ref)->Sound_52BDB0((int)u->x_38, (int)u->y_3c) != zone)
             continue;
         float dx = x - u->x_38;
         float dy = y - u->y_3c;
@@ -330,7 +331,7 @@ TArrItem* C_vt621ECC::NearestOfClass_49AAD0(int cls, float x, float y, char byOw
 {
     int zone;
     if (x > -1.0f && y > -1.0f && ref)
-        zone = ref->Zone_52BDB0((int)x, (int)y);
+        zone = (unsigned char)((RGE_Static_Object*)ref)->Sound_52BDB0((int)x, (int)y);
     else
         zone = -1;
     TArrItem* best = 0;
@@ -345,7 +346,7 @@ TArrItem* C_vt621ECC::NearestOfClass_49AAD0(int cls, float x, float y, char byOw
             continue;
         if (x == -1.0f || y == -1.0f)
             return u;
-        if (zone > -1 && ref->Zone_52BDB0((int)u->x_38, (int)u->y_3c) != zone)
+        if (zone > -1 && (unsigned char)((RGE_Static_Object*)ref)->Sound_52BDB0((int)u->x_38, (int)u->y_3c) != zone)
             continue;
         float dx = x - u->x_38;
         float dy = y - u->y_3c;

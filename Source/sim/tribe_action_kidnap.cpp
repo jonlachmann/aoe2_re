@@ -30,16 +30,11 @@ public:
 // (code 0x87): go to a type-0x6D drop site (code 8) of the unit's own
 // player when the unit carries resource 0x39, else work / move.
 #include "sim/TActionView.hpp"
-class T628280Sound;
 #include "sim/C_vt627094.hpp"   // folded: T53E9B0Obj, T5492Snd, U53F070
 // The unit as 0x53E8E0 / 0x53F0B0 / 0x53F150 see it: TActUnit's fields (sim/TActionView.hpp) plus
 // the carried resource and the +0x1C4 annex host.
 #include "app/C_vt61CE24.hpp"   // folded: U628280
-class T628280Sound {
-public:
-    void SetOrder_412BE0(int id);
-    void SetAction_412BF0(int id);
-};
+#include "app/C_vt61D890.hpp"   // UnitAIModule
 
 // 0x53E9B0 — vtable +0x5C: store the state; 4 queues a move-to-object
 // (ctor 0x407460, range 0.2) to the target, 8 finds the nearest own type-0x6D
@@ -220,7 +215,6 @@ public:
     virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v4a(); virtual void v4b();
     virtual void v4c(); virtual void v4d(); virtual void v4e(); virtual void v4f(); virtual void v50(); virtual void v51();
     virtual void Leave_148(int a);   // +0x148
-    unsigned char Scatter_52B840(int zone);
     char pad_04[0x0c - 0x04];
     RGE_Player* player_0c;           // +0x0C
     char pad_10[0x24 - 0x10];
@@ -275,8 +269,8 @@ void TRIBE_Action_Kidnap::Activate_53E8E0(char ok)
             return;
         }
         if (actor_08->GetAI_52BDA0()) {
-            ((T628280Sound*)actor_08->GetAI_52BDA0())->SetOrder_412BE0(0x2db);
-            ((T628280Sound*)actor_08->GetAI_52BDA0())->SetAction_412BF0(0x277);
+            ((UnitAIModule*)actor_08->GetAI_52BDA0())->SetOrder_412BE0(0x2db);
+            ((UnitAIModule*)actor_08->GetAI_52BDA0())->SetAction_412BF0(0x277);
         }
         RGE_Action_Object* o = (RGE_Action_Object*)target_10;
         RGE_Action_Object* p = o;
@@ -585,7 +579,7 @@ void TRIBE_Action_Kidnap::M_53F200()
             o = u->list_24->items[0];
         else
             o = 0;
-        if (u->Scatter_52B840(-1) > 0) {
+        if ((unsigned char)((RGE_Static_Object*)u)->Scatter_52B840(-1) > 0) {
             if (o) {
                 U53F200* t = ((F53F200*)o->player_0c->list_78)->Find_49A920(0x6d, -1.0f, -1.0f, 0, 0, 0);
                 if (!t) {

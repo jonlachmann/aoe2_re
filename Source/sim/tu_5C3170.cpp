@@ -7,6 +7,8 @@
 #include "crt/win32_imports.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+#include "sim/C_vt627094.hpp"   // RGE_Static_Object
+#include "app/C_vt61D890.hpp"   // UnitAIModule
 #include "game/C_vt61E8A0.hpp"
 #include "ui/C_vt622368.hpp"
 #include "sim/C_vt62AAE0.hpp"
@@ -678,7 +680,7 @@ int S5CGetBulk::Get_5C47D0()
 MATCH_FUNC(0x5C47E0)
 void C_diam_map::DrawGatherer_5C47E0(DmObj* obj, unsigned char color, int c2, int c3)
 {
-    DmAct* act = obj->Act_52BDA0();
+    UnitAIModule* act = (UnitAIModule*)((RGE_Static_Object*)obj)->GetAI_52BDA0();
     if (act) {
         int a = act->Order_412BD0();
         if (a != -1 && a == 700) {

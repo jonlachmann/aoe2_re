@@ -72,7 +72,6 @@ struct T6205D0Target {
     char pad_49[0x15c - 0x49];
     int vis_mask_15c;             // +0x15C
     unsigned char b_160;          // +0x160
-    short M_52AE00();
 };
 
 extern unsigned char g_sound_muted_7407cc;
@@ -372,7 +371,7 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
         }
         g_sound_muted_7407cc = saved;
         self->color_35 = self->target_a8->color_35;
-        self->SetColor_52ADE0(self->target_a8->M_52AE00());
+        self->SetColor_52ADE0(((RGE_Static_Object*)self->target_a8)->M_52AE00());
         T6205D0Target* tg = self->target_a8;
         self->civ_ac = tg->owner_0c->civ_158;
         self->minimap_mode_c4 = tg->type_08->minimap_mode_96;
@@ -483,7 +482,7 @@ void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, in
         }
         g_sound_muted_7407cc = saved;
         color_35 = target_a8->color_35;
-        SetColor_52ADE0(target_a8->M_52AE00());
+        SetColor_52ADE0(((RGE_Static_Object*)target_a8)->M_52AE00());
         T6205D0Target* tg = target_a8;
         civ_ac = tg->owner_0c->civ_158;
         minimap_mode_c4 = tg->type_08->minimap_mode_96;
@@ -667,3 +666,12 @@ void RGE_Doppelganger_Object::Meet_45D880()
         }
     }
 }
+
+#ifdef MATCHED_NATIVE
+// VC6 needs the short parameter to match; natively this is the base method.
+#include "sim/C_vt627094.hpp"
+void RGE_Doppelganger_Object::SetColor_52ADE0(short v)
+{
+    ((RGE_Static_Object*)this)->Call_52ADE0(v);
+}
+#endif

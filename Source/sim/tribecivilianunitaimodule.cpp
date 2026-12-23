@@ -5,6 +5,7 @@
 // ---- from Source/sim/C_vt62A0C0.cpp
 #include "C_vt62A0C0.hpp"
 #include "crt/crt_callees.hpp"
+#include "app/C_vt61D890.hpp"   // UnitAIModule
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
 #include "C_cluster_411D20.hpp"
 #include <math.h>
@@ -488,7 +489,7 @@ int TribeCivilianUnitAIModule::Board_585C50(int a)
         }
     }
 #endif
-    return Flee_416610(a, -1);
+    return ((UnitAIModule*)this)->Flee_416610(a, -1);
 }
 
 MATCH_FUNC(0x585DC0)

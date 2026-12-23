@@ -112,7 +112,6 @@ public:
     virtual void v18C(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19C(); virtual void v1A0(); virtual void v1A4(); virtual void v1A8();
     virtual void v1AC(); virtual void v1B0(); virtual void v1B4(); virtual void v1B8();
     virtual int Attack_1BC(int target, float range, int a, int b, int c, int d); // +0x1BC
-    T629C5CAction* Get_52BDA0();
     int id_04;                    // +0x04
     RGE_Master_Static_Object* type_08;         // +0x08
     class RGE_Player* owner_0c; // +0x0C
@@ -123,10 +122,12 @@ public:
     unsigned char state_48;       // +0x48
     char pad_49[0x130 - 0x49];
     T582730Acts* acts_130;        // +0x130
-    float Dist_52B460(void* o);
 };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "sim/C_vt627094.hpp"   // folded: T582730Obj
+// The unit views around here are RGE_Static_Objects; their AI module is seen as T629C5CAction.
+#define UNIT(u) ((RGE_Static_Object*)(u))
+#define UNIT_AI(u) ((T629C5CAction*)UNIT(u)->GetAI_52BDA0())
 
 // Garrison building view for 0x5836B0: type hit points (+0x2A) and capacity
 // (+0x30), garrison list (+0x24), hit points (+0x30), slot +0x128 range.
@@ -144,7 +145,6 @@ public:
     virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11C();
     virtual void v120(); virtual void v124();
     virtual float Range_128();    // +0x128
-    float Dist_52B460(void* o);
     int id_04;                    // +0x04
     RGE_Master_Static_Object* type_08;         // +0x08
     char pad_0c[0x24 - 0x0c];
@@ -335,7 +335,7 @@ typedef void (__cdecl *FnLog579600)(void* self, const char* fmt, int id);
 #include "sim/T579AF0Act.hpp"   // T579AF0Act
 #define Own579AF0(o) ((C_vt629C5C_World*)(o)->owner_int_0c)
 #define Type579AF0(o) ((RGE_Master_Static_Object*)(o)->master_08)
-#define Act579AF0(o) (((T629C5CUnit*)(o))->Get_52BDA0())
+#define Act579AF0(o) UNIT_AI(o)
 #endif
 #undef Own579AF0
 #undef Type579AF0
@@ -672,8 +672,8 @@ bool TribeTacticalAIModule::M_581510(int id)
     int t = u->ActionState_408B90();
     if (t != 0 && t != 1 && t != 2 && t != 13 && t != 3 && t != 14)
         return false;
-    if (!(u->Get_52BDA0()->Id_5BF820() == 0x267 && u->Get_52BDA0()->Target_412C00() == -1 && t == 2)) {
-        if (u->Get_52BDA0()->Id_5BF820() != -1)
+    if (!(UNIT_AI(u)->Id_5BF820() == 0x267 && UNIT_AI(u)->Target_412C00() == -1 && t == 2)) {
+        if (UNIT_AI(u)->Id_5BF820() != -1)
             return false;
     }
     int target = u->group_id_78;
@@ -693,14 +693,14 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
     if (!est)
         return;
     T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(id);
-    if (!u || id == -1 || !u->Get_52BDA0())
+    if (!u || id == -1 || !UNIT_AI(u))
         return;
     T629C5CUnit* t = (T629C5CUnit*)player_f4->Get_410F20(target);
     if (!t || target == -1 || t->master_08->id_10 == 0x30)
         return;
     int n = 1;
     foes[0] = target;
-    u->Get_52BDA0()->Candidates_417040(t->owner_0c->player_id, foes, &n, 50);
+    UNIT_AI(u)->Candidates_417040(t->owner_0c->player_id, foes, &n, 50);
     int alive = 0;
     int ranged;
     if (t->GetMaxRange_128() > 0.0f)
@@ -720,7 +720,7 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
     }
     for (i = 0; i < list_118.count && cnt < 50; i++) {
         T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(list_118.AtG(i));
-        if (!o || !o->Get_52BDA0())
+        if (!o || !UNIT_AI(o))
             continue;
         RGE_Master_Static_Object* ty = o->master_08;
         if (ty->cls_16 == 0xd) {
@@ -743,7 +743,7 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
         }
         if (!M_581510(o->id_04))
             continue;
-        float d = u->Dist_52B460(o);
+        float d = UNIT(u)->Dist_52B460(UNIT(o));
         float r = o->GetMaxRange_128();
         if (r < 10.0f)
             r = 10.0f;
@@ -757,11 +757,11 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
     int extra = 0;
     for (i = 0; i < list_f8.count && cnt < 50; i++) {
         T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(list_f8.AtG(i));
-        if (!o || !o->Get_52BDA0())
+        if (!o || !UNIT_AI(o))
             continue;
         if (!ranged && o == u)
             continue;
-        if (u->Dist_52B460(o) > 5.0f)
+        if (UNIT(u)->Dist_52B460(UNIT(o)) > 5.0f)
             continue;
         char z = o->Sound_52BDB0((int)t->world_x_38, (int)t->world_y_alias_3c);
         if (o->Sound_52BEA0() == z) {
@@ -789,7 +789,7 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
     RGE_Static_Object* site = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     float sd = 3.4028235e38f;
     if (site)
-        sd = u->Dist_52B460(site);
+        sd = UNIT(u)->Dist_52B460(UNIT(site));
     // Both arms are identical in the original too (kept apart, not merged).
     int mode;
     if (sd <= (float)sn_maximum_town_size_2d0) {
@@ -809,15 +809,15 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
         player_f4->sites_1658.Hit_5677B0(id, target);
         for (i = 0; i < total; i++) {
             T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(ids[i]);
-            if (!o || !o->Get_52BDA0())
+            if (!o || !UNIT_AI(o))
                 continue;
-            if (o->Get_52BDA0()->Id_5BF820() == 600 && o->Get_52BDA0()->Target_412C00() == target)
+            if (UNIT_AI(o)->Id_5BF820() == 600 && UNIT_AI(o)->Target_412C00() == target)
                 continue;
-            if (o->Get_52BDA0()->Id_5BF820() == 600
-                && (o->Get_52BDA0()->Id_412BD0() != 0x2bc || o->Get_52BDA0()->M_5BFA50() > 50))
+            if (UNIT_AI(o)->Id_5BF820() == 600
+                && (UNIT_AI(o)->Id_412BD0() != 0x2bc || UNIT_AI(o)->M_5BFA50() > 50))
                 continue;
             if (o->master_08->cls_16 == 4) {
-                if (o->Get_52BDA0()->Id_5BF820() == 0x262)
+                if (UNIT_AI(o)->Id_5BF820() == 0x262)
                     continue;
                 if (r > 0 && site)
                     Order_57BED0(o->id_04, site->world_x_38, site->world_y_3c, 3.0f, 100);
@@ -834,11 +834,11 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
     case 0:
         for (i = 0; i < cnt; i++) {
             T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(ids[i]);
-            if (!o || !o->Get_52BDA0())
+            if (!o || !UNIT_AI(o))
                 continue;
-            if (o->Get_52BDA0()->Id_5BF820() == 600)
+            if (UNIT_AI(o)->Id_5BF820() == 600)
                 continue;
-            if (o->Get_52BDA0()->Target_412C00() == t->id_04)
+            if (UNIT_AI(o)->Target_412C00() == t->id_04)
                 continue;
             Order_57D850(o->id_04, t->world_x_38, t->world_y_alias_3c, t->id_04,
                          t->owner_0c->player_id, 0, 0, -1, 0, 100);
@@ -870,7 +870,7 @@ void TribeTacticalAIModule::Rally_581F10()
         l->AtG(i);
         RGE_Game_World* w = g_game_6645c4->world_41C;
         T629C5CUnit* u = (T629C5CUnit*)w->GetObject_5EA420(l->data[i]);
-        if (!u || !u->Get_52BDA0())
+        if (!u || !UNIT_AI(u))
             continue;
         if (FindGroup_5800B0(u->id_04))
             continue;
@@ -911,16 +911,16 @@ int TribeTacticalAIModule::Near_582160(int i, RGE_Action_Object* target)
     T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(recs_564[i].id);
     if (!u)
         return 0;
-    if (!u->Get_52BDA0())
+    if (!UNIT_AI(u))
         return 0;
     RGE_Game_World* w = g_game_6645c4->world_41C;
-    RGE_Action_Object* o = w->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
+    RGE_Action_Object* o = w->GetObject_5EA420(UNIT_AI(u)->Target_412C00());
     if (o && o->master_08->id_10 == 0x30 && o->state_48 == 2)
         return 0;
     int id = u->id_04;
     if (list_cc8.Contains(id))
         return 0;
-    if (u->Dist_52B460(target) < 10.0f)
+    if (UNIT(u)->Dist_52B460(UNIT(target)) < 10.0f)
         return 1;
     return 0;
 }
@@ -997,7 +997,7 @@ char TribeTacticalAIModule::Retarget_582250(unsigned int start, unsigned int bud
                 if (timeGetTime() - start > budget)
                     return 0;
                 RGE_Action_Object* u = player_f4->info_f0->clock_8c->GetObject_5EA420(list_118.At(idx_1088));
-                if (u && u->state_48 <= 2 && ((T629C5CUnit*)u)->Get_52BDA0() && !FindGroup_5800B0(u->id_04)
+                if (u && u->state_48 <= 2 && UNIT_AI(u) && !FindGroup_5800B0(u->id_04)
                     && Retarget_582730((T582730Unit*)u))
                     retargeted_108c++;
             }
@@ -1011,7 +1011,7 @@ char TribeTacticalAIModule::Retarget_582250(unsigned int start, unsigned int bud
                 if (timeGetTime() - start > budget)
                     return 0;
                 RGE_Action_Object* u = player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(idx_1088));
-                if (u && u->state_48 <= 2 && ((T629C5CUnit*)u)->Get_52BDA0() && Retarget_582730((T582730Unit*)u))
+                if (u && u->state_48 <= 2 && UNIT_AI(u) && Retarget_582730((T582730Unit*)u))
                     retargeted_108c++;
             }
             return 1;
@@ -1031,25 +1031,25 @@ char TribeTacticalAIModule::Retarget_582250(unsigned int start, unsigned int bud
 MATCH_FUNC(0x582730)
 char TribeTacticalAIModule::Retarget_582730(T582730Unit* u)
 {
-    if (!u || !u->Get_52BDA0())
+    if (!u || !UNIT_AI(u))
         return 0;
     T582730Cur* a = u->acts_130->Cur_406170();
     if (a && (a->kind_4 == 0x7d || a->kind_4 == 0x7c))
         return 0;
     int cur = -1;
-    if (u->Get_52BDA0()->Id_5BF820() == 0x258) {
-        RGE_Action_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
+    if (UNIT_AI(u)->Id_5BF820() == 0x258) {
+        RGE_Action_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(UNIT_AI(u)->Target_412C00());
         if (t) {
             if (!player_f4->sites_1658.M_5605B0(t))
                 return 0;
             cur = Cost_582960(t->master_08->id_10);
         }
-    } else if (u->type_08->cls_16 != 4 && u->Get_52BDA0()->Id_5BF820() != -1
-               && u->Get_52BDA0()->Id_5BF820() != 0x262) {
+    } else if (u->type_08->cls_16 != 4 && UNIT_AI(u)->Id_5BF820() != -1
+               && UNIT_AI(u)->Id_5BF820() != 0x262) {
         return 0;
     }
     if (u->type_08->cls_16 == 4
-        && (u->Get_52BDA0()->Id_412BD0() == 0x2c6 || u->Get_52BDA0()->Id_412BD0() == 0x2bc))
+        && (UNIT_AI(u)->Id_412BD0() == 0x2c6 || UNIT_AI(u)->Id_412BD0() == 0x2bc))
         return 0;
     int id = u->id_04;
     if (list_cc8.Contains(id))
@@ -1136,8 +1136,8 @@ void TribeTacticalAIModule::Reassign_582C10(int slot)
     for (int i = 0; i < recCount_a14; i++) {
         if (recs_564[i].f4 == slot) {
             T629C5CUnit* u = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(recs_564[i].id);
-            if (u && u->Get_52BDA0() && u->state_48 <= 2 && u->Get_52BDA0()->Id_5BF820() != 0x258
-                && u->Get_52BDA0()->Id_5BF820() != 0x25a && u->Get_52BDA0()->Id_5BF820() != 0x26a)
+            if (u && UNIT_AI(u) && u->state_48 <= 2 && UNIT_AI(u)->Id_5BF820() != 0x258
+                && UNIT_AI(u)->Id_5BF820() != 0x25a && UNIT_AI(u)->Id_5BF820() != 0x26a)
                 Keep_582CE0(&recs_564[i], tried, timeGetTime());
         }
     }
@@ -1178,16 +1178,16 @@ void TribeTacticalAIModule::Retarget_582D30()
     int pad0 = 0, pad1 = 0, pad2 = 0, pad3 = 0;  // symbol-id padding (SIB order)
     for (i = 0; i < list_f8.count; i++) {
         T582730Unit* u = (T582730Unit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(i));
-        if (!u || !u->Get_52BDA0() || u->state_48 > 2)
+        if (!u || !UNIT_AI(u) || u->state_48 > 2)
             continue;
-        if (u->Get_52BDA0()->Id_412BD0() != 0x2bc)
+        if (UNIT_AI(u)->Id_412BD0() != 0x2bc)
             continue;
-        if (u->Get_52BDA0()->M_5BFA50() > 0x32)
+        if (UNIT_AI(u)->M_5BFA50() > 0x32)
             continue;
-        T582730Unit* t = (T582730Unit*)player_f4->info_f0->clock_8c->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
+        T582730Unit* t = (T582730Unit*)player_f4->info_f0->clock_8c->GetObject_5EA420(UNIT_AI(u)->Target_412C00());
         if (!t || t->type_08->cls_16 != 4)
             continue;
-        float d = m->Dist_52B460((RGE_Action_Object*)u);
+        float d = UNIT(m)->Dist_52B460(UNIT(u));
         float r = (float)sn_maximum_town_size_2d0;
         if (d > r)
             Order_57BE80(u->id_04, 100);
@@ -1198,16 +1198,16 @@ void TribeTacticalAIModule::Retarget_582D30()
     for (int j = 0; j < cnt; j++) {
         int eid = player_f4->list_36c8.AtG(j);
         T582730Unit* e = (T582730Unit*)player_f4->info_f0->clock_8c->GetObject_5EA420(eid);
-        if (!e || !e->Get_52BDA0() || e->state_48 > 2)
+        if (!e || !UNIT_AI(e) || e->state_48 > 2)
             continue;
         char h = e->Hostile_0FC(player_f4->info_f0);
         if (!h)
             continue;
         if (h == (char)0x80 && !e->type_08->fog_visibility_6d)
             continue;
-        if (e->Get_52BDA0()->Id_5BF820() != 0x25a)
+        if (UNIT_AI(e)->Id_5BF820() != 0x25a)
             continue;
-        float de = m->Dist_52B460((RGE_Action_Object*)e);
+        float de = UNIT(m)->Dist_52B460(UNIT(e));
         float re = (float)sn_maximum_town_size_2d0;
         if (de > re)
             continue;
@@ -1219,15 +1219,15 @@ void TribeTacticalAIModule::Retarget_582D30()
             if (k >= lim)
                 break;
             T582730Unit* u = (T582730Unit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(i));
-            if (!u || !u->Get_52BDA0() || u->state_48 > 2)
+            if (!u || !UNIT_AI(u) || u->state_48 > 2)
                 continue;
-            if (u->Get_52BDA0()->Id_5BF820() == 0x258)
+            if (UNIT_AI(u)->Id_5BF820() == 0x258)
                 continue;
-            if (u->Get_52BDA0()->Id_412BD0() == 0x2bc)
+            if (UNIT_AI(u)->Id_412BD0() == 0x2bc)
                 continue;
-            if (u->Get_52BDA0()->Id_412BD0() == 0x2c6)
+            if (UNIT_AI(u)->Id_412BD0() == 0x2c6)
                 continue;
-            if (!(u->Dist_52B460(e) <= 10.0f))
+            if (!(UNIT(u)->Dist_52B460(UNIT(e)) <= 10.0f))
                 continue;
             int id = u->id_04;
             if (list_cc8.Contains(id))
@@ -1248,11 +1248,11 @@ int TribeTacticalAIModule::CountOn_583290(int target)
     int n = 0;
     for (int i = 0; i < list_f8.count; i++) {
         T629C5CUnit* u = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(i));
-        if (!u || !u->Get_52BDA0())
+        if (!u || !UNIT_AI(u))
             continue;
         if (u->state_48 > 2)
             continue;
-        if (u->Get_52BDA0()->Target_412C00() == target && u->Get_52BDA0()->Id_5BF820() == 0x258)
+        if (UNIT_AI(u)->Target_412C00() == target && UNIT_AI(u)->Id_5BF820() == 0x258)
             n++;
     }
     return n;
@@ -1265,11 +1265,11 @@ int TribeTacticalAIModule::CountOn_5833D0(int target)
     int n = 0;
     for (int i = 0; i < list_118.count; i++) {
         T629C5CUnit* u = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_118.AtG(i));
-        if (!u || !u->Get_52BDA0())
+        if (!u || !UNIT_AI(u))
             continue;
         if (u->state_48 > 2)
             continue;
-        if (u->Get_52BDA0()->Target_412C00() == target && u->Get_52BDA0()->Id_5BF820() == 0x258)
+        if (UNIT_AI(u)->Target_412C00() == target && UNIT_AI(u)->Id_5BF820() == 0x258)
             n++;
     }
     return n;
@@ -1286,13 +1286,13 @@ int TribeTacticalAIModule::CountTraders_583510(int* out)
     *out = 0;
     for (int i = 0; i < list_f8.count; i++) {
         T629C5CUnit* u = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(i));
-        if (!u || !u->Get_52BDA0())
+        if (!u || !UNIT_AI(u))
             continue;
         if (u->state_48 > 2)
             continue;
-        if (u->Get_52BDA0()->Id_5BF820() != 0x25a)
+        if (UNIT_AI(u)->Id_5BF820() != 0x25a)
             continue;
-        int tid = u->Get_52BDA0()->Target_412C00();
+        int tid = UNIT_AI(u)->Target_412C00();
         RGE_Action_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
         if (t && t->master_08->cls_16 == 0x1b)
             (*out)++;
@@ -1337,7 +1337,7 @@ void TribeTacticalAIModule::Garrison_5836B0(RGE_Action_Object* b, RGE_Action_Obj
         return;
     if (!(m->type_08->hit_points_2a * 0.2f < m->hp_30))
         return;
-    float d = m->Dist_52B460(threat);
+    float d = UNIT(m)->Dist_52B460(UNIT(threat));
     if (m->Range_128() - 0.5f < d)
         return;
     int have = m->units_24 == 0 ? 0 : m->units_24->count_4;
@@ -1351,10 +1351,10 @@ void TribeTacticalAIModule::Garrison_5836B0(RGE_Action_Object* b, RGE_Action_Obj
         T629C5CUnit* u = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(l->AtG(i));
         if (!u || u->state_48 > 2)
             continue;
-        if (u->Get_52BDA0()->Id_5BF820() == 0x258
-            && (u->Get_52BDA0()->Id_412BD0() != 0x2bc || u->Get_52BDA0()->M_5BFA50() > 50))
+        if (UNIT_AI(u)->Id_5BF820() == 0x258
+            && (UNIT_AI(u)->Id_412BD0() != 0x2bc || UNIT_AI(u)->M_5BFA50() > 50))
             continue;
-        if (u->Dist_52B460((RGE_Action_Object*)m) <= 8.0f) {
+        if (UNIT(u)->Dist_52B460(UNIT(m)) <= 8.0f) {
             units[n++] = u;
             if (n >= room)
                 break;
@@ -1390,7 +1390,7 @@ void TribeTacticalAIModule::Garrison_583930()
             float range = b->Range_128();
             if (range < 1.0f)
                 range = b->type_08->line_of_sight_2c;
-            if (b->Dist_52B460(e) <= range) {
+            if (UNIT(b)->Dist_52B460(UNIT(e)) <= range) {
                 found = 1;
                 break;
             }
@@ -1419,9 +1419,9 @@ void TribeTacticalAIModule::Scatter_583C40(RGE_Action_Object* src, T629C5CList* 
         return;
     for (int i = 0; i < list->count; i++) {
         T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list->AtG(i));
-        if (!o || !o->Get_52BDA0() || o->state_48 > 2 || o->Get_52BDA0()->Id_5BF820() != -1)
+        if (!o || !UNIT_AI(o) || o->state_48 > 2 || UNIT_AI(o)->Id_5BF820() != -1)
             continue;
-        if (src->Dist_52B460(o) <= range) {
+        if (UNIT(src)->Dist_52B460(UNIT(o)) <= range) {
             float dx = o->world_x_38 - src->world_x_38;
             float dy = o->world_y_alias_3c - src->world_y_alias_3c;
             float d = dx * dx + dy * dy;

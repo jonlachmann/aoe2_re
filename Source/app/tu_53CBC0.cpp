@@ -212,10 +212,6 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 #endif
 
 // 0x53CC50 — thiscall forwarder to 0x52AC50.
-class T52AC50 {
-public:
-    void Other_52AC50(int a1);
-};
 
 #include "sim/C_vt627844.hpp"
 
@@ -257,5 +253,5 @@ T_53CBC0::T_53CBC0(int a1, int a2, int a3, int a4, int a5, int a6)
 MATCH_FUNC(0x53CC50)
 void C_vt627D4C::M_53CC50(int a1)
 {
-    ((T52AC50*)this)->Other_52AC50(a1);
+    ((RGE_Static_Object*)this)->RGE_Static_Object::SetState_52AC50((unsigned char)a1);
 }

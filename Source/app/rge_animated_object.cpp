@@ -390,10 +390,6 @@ class TRIBE_Combat_Object;
 // replaced by declared fields at the same byte offsets.
 
 // 0x41A3E0 — thiscall forwarder to 0x52A7A0 with one stacked argument.
-class T52A7A0 {
-public:
-    void SetType_52A7A0(int a1);
-};
 
 // 0x41A3B0 — helper call then three-argument call on the subobject at +0xa4.
 #include "sim/C_vt627094.hpp"
@@ -606,7 +602,7 @@ void RGE_Animated_Object::Save_41A3B0(int a1)
 MATCH_FUNC(0x41A3E0)
 void RGE_Animated_Object::SetType_41A3E0(int a1)
 {
-    ((T52A7A0*)this)->SetType_52A7A0(a1);
+    ((RGE_Static_Object*)this)->SetType_52A7A0((RGE_Master_Static_Object*)a1);
 }
 
 // 0x41A3F0 — vtable +0xCC: forward to the base slot body 0x52B400.

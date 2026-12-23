@@ -345,6 +345,7 @@ extern void sub_48CB20();
 
 class TRIBE_Combat_Object;
 
+#include "app/C_vt61D890.hpp"   // UnitAIModule
 #include "sim/C_vt627094.hpp"
 
 // sub_52AE00 (VA 0x52AE00) - member: when both +0x10 and +0x18 are set, calls
@@ -436,7 +437,7 @@ C_vt61CD2C_407510::~C_vt61CD2C_407510()
 MATCH_FUNC(0x407570)
 void RGE_Action_Move_To::Arrive_407570(int a)
 {
-    if (((T407650Unit*)actor_08)->Dist_52B460(((T407650Obj*)target_10)) <= 0.01f)
+    if (actor_08->Dist_52B460(target_10) <= 0.01f)
         SetState_4015F0(1);
     else if (((T407650Unit*)actor_08)->Speed_118() == 0.0f)
         SetState_4015F0(13);
@@ -491,8 +492,8 @@ char RGE_Action_Move_To::Update_407650()
     switch (state_0c)
     {
     case 3:
-        if (M_4079B0() == 1 && ((T407650Unit*)actor_08)->Act_52BDA0() != 0 &&
-            ((T407650Unit*)actor_08)->Act_52BDA0()->Order_412BD0() != 0x2c7)
+        if (M_4079B0() == 1 && actor_08->GetAI_52BDA0() != 0 &&
+            ((UnitAIModule*)actor_08->GetAI_52BDA0())->Order_412BD0() != 0x2c7)
         {
             SetState_4015F0(1);
             break;
@@ -507,15 +508,15 @@ char RGE_Action_Move_To::Update_407650()
             int a = 0;
             int b = -1;
             int c = 0;
-            if (((T407650Unit*)actor_08)->Act_52BDA0() != 0 && ((T407650Unit*)actor_08)->Act_52BDA0()->Order_412BD0() == 0x2c7)
+            if (actor_08->GetAI_52BDA0() != 0 && ((UnitAIModule*)actor_08->GetAI_52BDA0())->Order_412BD0() == 0x2c7)
             {
                 a = 1;
-                if (((T407650Unit*)actor_08)->Act_52BDA0()->HasPath_419810() == 1)
+                if (((T407650AI*)actor_08->GetAI_52BDA0())->HasPath_419810() == 1)
                 {
-                    int field184 = ((T407650Unit*)actor_08)->Act_52BDA0()->field_184;
-                    c = ((T407650Unit*)actor_08)->Act_52BDA0()->PathHasFlags_419960();
+                    int field184 = ((UnitAIModule*)actor_08->GetAI_52BDA0())->field_184;
+                    c = ((UnitAIModule*)actor_08->GetAI_52BDA0())->PathHasFlags_419960();
                     b = field184;
-                    ((T407650Unit*)actor_08)->Act_52BDA0()->FreePath_419980();
+                    ((UnitAIModule*)actor_08->GetAI_52BDA0())->FreePath_419980();
                 }
                 else
                 {
@@ -616,3 +617,12 @@ void RGE_Action_Move_To::Remap_407A00(M407A00* m, RGE_Task* from, RGE_Task* to)
         }
     }
 }
+
+#ifdef MATCHED_NATIVE
+// VC6 needs the int return to match; natively this is the bool getter.
+#include "app/C_vt61D890.hpp"
+int T407650AI::HasPath_419810()
+{
+    return ((UnitAIModule*)this)->HasPath_419810() ? 1 : 0;
+}
+#endif

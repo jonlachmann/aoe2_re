@@ -18,14 +18,6 @@ extern char g_vt_61D1D8;
 // 0x408F00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61D1D8f;
 
-class V61D1D8Unit {
-public:
-    char pad_00[0x40];
-    int field_40;                 // +0x40
-    float Dist_52B510(float x, float y, int a3);
-    unsigned char Zone_52BDB0(int x, int y);
-    int M_52BF20(int zone, float r);
-};
 
 // 0x408F90 — slot +0x5C set state: 4/11 queue a 0x44-byte move-to-point
 // action (0x4073F0, radius 0.3) to the stored point on the +0x34 list, giving
@@ -386,9 +378,9 @@ MATCH_FUNC(0x4092E0)
 int RGE_Action_Transport::MoveTo_4092E0(void* unit, float x, float y, float z)
 {
     target2Id_1C = 1;
-    int zone = ((V61D1D8Unit*)actor_08)->Zone_52BDB0((int)x, (int)y);
-    float d = ((V61D1D8Unit*)actor_08)->Dist_52B510(x, y, ((V61D1D8Unit*)actor_08)->field_40);
-    if (zone != -1 && ((V61D1D8Unit*)actor_08)->M_52BF20(zone, 2.0f) == 1 && d <= 2.0f) {
+    int zone = (unsigned char)actor_08->Sound_52BDB0((int)x, (int)y);
+    float d = actor_08->Dist_52B510(x, y, actor_08->world_z_40);
+    if (zone != -1 && actor_08->Sound_52BF20(zone, 0x40000000 /* the bits of 2.0f */) == 1 && d <= 2.0f) {
         targetX_20 = x;
         targetY_24 = y;
         targetZ_28 = z;
