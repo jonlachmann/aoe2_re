@@ -523,7 +523,7 @@ public:
 // Game object fields read here (app/C_vt61DF78.hpp pads).
 #define SEDGAME ((TRIBE_Game*)g_game_6645c4)
 #define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-class T51BB40Dlg { public: T51BB40Dlg(); char pad_00[0x800]; };   // "Scenario Editor Open" (ctor 0x51BB40)
+class T51BB40Dlg { public: T51BB40Dlg(); char pad_00[PAD(0x800, 2480)]; };   // "Scenario Editor Open" (ctor 0x51BB40)
 #include "globals.hpp"
 
 // 0x507160 — scenario editor screen destructor: drop the save/menu dialogs
@@ -966,7 +966,7 @@ public:
     virtual void Delete_00(int flags);
     char pad_04[PAD(0xdc - 4, 284)];
     int field_dc;                     // +0xDC error
-    char pad_e0[0x824 - 0xe0];
+    char pad_e0[PAD(0x824 - 0xe0, 2536 - 296)];
 };
 
 // 0x50DB40 — store player's diplomacy row (ally / neutral / enemy toggles
@@ -1022,7 +1022,7 @@ struct TSedMusic { char pad_00[5]; char busy_5; };
 class T513DB0Open {
 public:
     T513DB0Open();                // 0x51BB40
-    char pad_00[0x800];
+    char pad_00[PAD(0x800, 2480)];
 };
 
 // 0x513EE0 — save the scenario under its name (a nameless one goes to
@@ -1031,7 +1031,7 @@ public:
 class T513EE0Open {               // local view kept: real ctor (0x51BB40) for the new-expression EH state
 public:
     T513EE0Open();                // 0x51BB40 (TRIBE_Screen_Edit_Scenario)
-    char pad_00[0x800];
+    char pad_00[PAD(0x800, 2480)];
 };
 typedef int (__cdecl *Sprintf1_513EE0)(char* dst, const char* fmt, int a);
 class T513EE0Game { public: int M_409A10(); };
@@ -1041,7 +1041,7 @@ class T513EE0Game { public: int M_409A10(); };
 class T514140Save {               // local view kept: real ctor (0x504EB0) for the new-expression EH state
 public:
     T514140Save(int kind, char* name, int mode, int a4);   // 0x504EB0 (TRIBE_Screen_Save_Game)
-    char pad_00[0xa18];
+    char pad_00[PAD(0xa18, 3016)];
 };
 
 // 0x514260 — the scenario file name; an empty one becomes "default%d.scn".

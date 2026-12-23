@@ -318,7 +318,7 @@ int TMousePointer::CreateSurfaces_48AB80()
         surf_8 = new TDrawArea(g_str_mouse_save_area_653238, 0);
         if (surf_8 == 0)
             return 0;
-        if (surf_8->Attach_45FB60(*(int*)sys_4, width_6c, height_70, 0, 0) == 0)
+        if (surf_8->Attach_45FB60((PTRINT)sys_4->inner_0, width_6c, height_70, 0, 0) == 0)
             return 0;
     }
     if (skipPrerender_68 == 0) {
@@ -328,7 +328,7 @@ int TMousePointer::CreateSurfaces_48AB80()
                 surf_18[i] = new TDrawArea(buf, 0);
                 if (surf_18[i] == 0)
                     return 0;
-                if (surf_18[i]->Attach_45FB60(*(int*)sys_4, width_6c, height_70, 0, 0) == 0)
+                if (surf_18[i]->Attach_45FB60((PTRINT)sys_4->inner_0, width_6c, height_70, 0, 0) == 0)
                     return 0;
             }
         }

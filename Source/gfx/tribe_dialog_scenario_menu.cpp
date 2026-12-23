@@ -118,7 +118,7 @@ C_vt61FB64_44D3C0::~C_vt61FB64_44D3C0()
 #include "ui/C_scr_sed.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include <string.h>
-class T44D460Open { public: T44D460Open(); char pad_00[0x800]; };   // 0x51BB40
+class T44D460Open { public: T44D460Open(); char pad_00[PAD(0x800, 2480)]; };   // 0x51BB40
 MATCH_FUNC(0x44D460)
 int TRIBE_Dialog_Scenario_Menu::Notify_44D460(TPanel* who, int code, int a3, int a4)
 {

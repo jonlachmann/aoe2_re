@@ -1200,12 +1200,10 @@ void TPanel::EndDraw_4A0C60()
 MATCH_FUNC(0x4A0C90)
 void TPanel::Present_4A0C90()
 {
-#ifndef MATCHED_NATIVE
     if (render_area_20 && visible_70 && active_6c) {
         ((T4A0C90Surface*)render_area_20->DrawSystem_0)->Present_45EF10(clip_rect_24);
         ValidateRect(render_area_20->Wnd_4, clip_rect_24);
     }
-#endif
 }
 
 #pragma function(strcpy)

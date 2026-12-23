@@ -118,7 +118,7 @@ class T5B4420Screen {
 public:
     T5B4420Screen(char* name, char* text, char* pic, int id, int a5);   // 0x51CFE0
     void Set_51D400(char* text, int a2);
-    char pad_00[0x840];
+    char pad_00[PAD(0x840, 2592)];
 };
 
 // 0x5B4520 — call the global object method with argument 1.
@@ -401,7 +401,7 @@ class T42DBC0 { public: int CheckLobbyLaunch_42DBC0(); };                       
 #include "ui/C_vt624CD0.hpp"
 #include "ui/C_vt624AF4.hpp"
 #include "ui/C_vt6244B8.hpp"
-class T51D140 { public: char pad_00[0x840]; T51D140(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5); };
+class T51D140 { public: char pad_00[PAD(0x840, 2592)]; T51D140(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5); };
 class T4F2390 : public TEasy_Panel { public: char pad_7e4[sizeof(TRIBE_Screen_Main_Error) - sizeof(TEasy_Panel)]; T4F2390(); };
 class T4A5D40 { public: void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5); };
 class T4F4920 : public T4A5D40 { public: char pad_00[sizeof(TRIBE_Screen_MP_Setup)]; T4F4920(); };
@@ -521,7 +521,7 @@ class T5B4590Prim { public: char pad_00[0x1c]; T5B4590Surf* surf_1c; };
 class T5B4590DD { public: T5B4590Prim* prim_00; };    // [this+0x6C]
 class T5B4590Media {                                  // 0x75FF3C multimedia screen
 public:
-    char pad_00[0xb90];
+    char pad_00[PAD(0xb90, 3384)];
     T5B4590Media(char* name);                         // 0x501120
     T5B4590Media(int a, int b, int c);                // 0x500940
 };
@@ -551,8 +551,8 @@ public:
     char* GetStr_4CFA00(int a1);
 };
 class T4CFC10 { public: char pad_00[sizeof(TRIBE_Screen_Achievements)]; T4CFC10(char* title, int mode); void PlayMusic_4D3970(); };
-class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, void* a3); };
-class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
+class T51E060 { public: char pad_00[PAD(0x808, 2496)]; T51E060(char* a1, int a2, void* a3); };
+class T4D3C60 { public: char pad_00[PAD(0x7f4, 2456)]; T4D3C60(); };
 class T4E91A0 { public: char pad_00[sizeof(TRIBE_Dialog_Game_Mission)]; T4E91A0(PTRINT a1, int a2, int a3, int a4); };
 
 
@@ -767,7 +767,7 @@ class T5B9430Wait {
 public:
     T5B9430Wait();
     void SetTextId_4FFE00(int v);
-    char pad[0x7f0];
+    char pad[PAD(0x7f0, 2448)];
 };
 class T5B9430Rec {
 public:
@@ -810,9 +810,9 @@ PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 class T5BA080Edit {
 public:
     T5BA080Edit(char* name, int a2);   // 0x505C60
-    char pad_00[0xdc];
+    char pad_00[PAD(0xdc, 292)];
     int field_dc;                      // +0xDC nonzero = construction failed
-    char pad_e0[0xed4 - 0xe0];
+    char pad_e0[PAD(0xed4 - 0xe0, 5664 - 296)];
 };
 #include "types/ui/C_cluster_498AD0.h"
 
@@ -890,7 +890,7 @@ typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int 
 typedef int (__cdecl *Fn5BBD40Sprintf)(char* dst, char* fmt, char* a);
 typedef void (__cdecl *Fn5BBD40Log)(int h, char* fmt, char* a);
 #include "types/game/C_global_664524.h"
-class T5BBD40Status { public: char pad_00[0x840]; T5BBD40Status(char* a1, char* a2, char* a3, int a4, int a5); };
+class T5BBD40Status { public: char pad_00[PAD(0x840, 2592)]; T5BBD40Status(char* a1, char* a2, char* a3, int a4, int a5); };
 class T5BBD40Slots { public: void M_4321B0(); };
 class T5BBD40Msg { public: void AddChat_44EC60(int a1); };
 #include "gfx/C_vt6203EC.hpp"

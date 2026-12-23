@@ -503,6 +503,9 @@ static void Text(const char* s)
     }
 }
 
+// key names: with none from the system the game uses its own from language.dll. The scan code is only passed back.
+extern "C" unsigned MapVirtualKeyA(unsigned code, unsigned) { return code; }
+extern "C" int GetKeyNameTextA(long, char*, int) { return 0; }
 extern "C" short GetKeyState(int vk) { return g_keys[vk & 0xff]; }
 
 // ---- the queue
@@ -561,7 +564,7 @@ static void Take(SDL_Event& e)
     }
 }
 
-// For automated runs: AOE_INPUT="3 click 370,110; 5 right 400,300; 6 move 10,10; 7 key 27; 8 shot FILE.bmp"
+// For automated runs: AOE_INPUT="3 click 370,110; 5 right 400,300; 6 move 10,10; 7 key 27; 7 text Anna; 8 shot FILE.bmp"
 // does each step that many seconds after the start, in order.
 static void Script()
 {
@@ -577,8 +580,12 @@ static void Script()
             PlatformShot(arg);
         } else if (!strcmp(verb, "key")) {
             Post(KeyWindow(), WM_KEYDOWN, x, 1 | x << 16);
-            Post(KeyWindow(), WM_CHAR, x, 1 | x << 16);
+            if (x == 8 || x == 9 || x == 13 || x == 27 || x == 32 || (x >= '0' && x <= 'Z'))
+                Post(KeyWindow(), WM_CHAR, x, 1 | x << 16);
             Post(KeyWindow(), WM_KEYUP, x, 1 | x << 16 | (int)0xc0000000);
+        } else if (!strcmp(verb, "text")) {
+            for (const char* c = arg; *c; c++)
+                Post(KeyWindow(), WM_CHAR, (unsigned char)*c, 1);
         } else {
             MouseAt((float)x, (float)y);
             PostMouse(WM_MOUSEMOVE, 0);

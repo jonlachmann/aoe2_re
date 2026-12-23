@@ -935,37 +935,7 @@ T41D7F0Draw::T41D7F0Draw()
 }
 
 // 0x41DAA0 — post-window startup chain. WIP success contract.
-// 0x48A410's 0x268 registry/edit object; the real ctor is lifted, so the stub
-// below keeps a non-trivial hook ctor to preserve the original VC6 EH frame.
-// 0x48A6F0 (its five-argument setup) and 0x41F920 (the +0x1E8-based teardown)
-// are modelled as success-contract stubs here; 0x41F920 itself is matched in
-// Source/app/C_cluster_48B300_member_1E8.cpp (RGE_Base_Game::M_41F920).
-extern void __cdecl Hook_41DAA0Ctor(void* p, int a1);
 #include "app/basegame_rge_game_world_shared.hpp"   // T48A410, T422980, T51E7F0, T41E5D0Entry, T41EA60Dialog, TTextMetric41E, T422340Screen
-T48A410::T48A410(int a1)
-{
-    Hook_41DAA0Ctor(this, a1);
-}
-void __cdecl Hook_41DAA0Ctor(void* p, int a1)
-{
-    (void)p; (void)a1;
-}
-int T48A410::M_48A6F0(int a1, PTRINT a2, PTRINT a3, int a4, int a5)
-{
-    (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
-    return 1;
-}
-
-extern void __cdecl Hook_422980Init(void* p, PTRINT a1);
-T422980::T422980(PTRINT a1)
-{
-    Hook_422980Init(this, a1);
-}
-void __cdecl Hook_422980Init(void* p, PTRINT a1)
-{
-    (void)p; (void)a1;
-}
-
 // 0x41DBA0 (slot +0x098) — allocate the 0x12C object and construct it with the
 // window handle at +0x28, store the constructed pointer at 0x664524, and report
 // whether construction succeeded. `new` reproduces the original VC6 EH frame
@@ -995,16 +965,6 @@ typedef int (__cdecl *Sprintf4E2D0)(char* buf, const char* fmt, char* a, char* b
 // 0x51E7F0's 0x1C entry object: three of them are installed into the array at
 // +0x7C. The real constructor is lifted, so the shape below uses a non-trivial
 // stub ctor to keep the original VC6 EH frame on each `new`.
-extern void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2);
-T51E7F0::T51E7F0(char* a1, int a2)
-{
-    Hook_51E7F0Ctor(this, a1, a2);
-}
-void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2)
-{
-    (void)p; (void)a1; (void)a2;
-}
-
 // 0x41E5D0 — font/panel construction. WIP success contract.
 // 0x520720 is the real matched init method of the 0x20 entry object; the stub
 // ctor below forwards to it so the native bring-up builds real entries while
@@ -1050,24 +1010,6 @@ extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(PTRINT dc, TTextM
 // class shape with a non-trivial ctor (to keep the original VC6 EH frame) and
 // success-contract stubs. M_45FB60 returns 1 here so the native bring-up takes
 // the original success branch.
-extern void __cdecl Hook_422340Ctor(void* p, char* a1, int a2);
-T422340Screen::T422340Screen(char* a1, int a2)
-{
-    Hook_422340Ctor(this, a1, a2);
-}
-void __cdecl Hook_422340Ctor(void* p, char* a1, int a2)
-{
-    (void)p; (void)a1; (void)a2;
-}
-int T422340Screen::M_45FB60(PTRINT a1, int a2, int a3, int a4, int a5)
-{
-    (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
-    return 1;
-}
-void T422340Screen::M_45FA20()
-{
-}
-
 // 0x421FC0 (slot +0x58) — resize the game surface to w x h. No-op when the
 // +0x6C dimensions already match. Full-screen draw mode (+0x68 bytes 0x3C/0x3D
 // == 2): hide the cursor, rebuild the draw area via 0x45E7E0(w,h,8) and set

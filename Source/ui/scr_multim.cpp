@@ -178,7 +178,7 @@ struct T501B10Node {
 class T501EB0Scr {
 public:
     T501EB0Scr(PTRINT a1);           // 0x501120
-    char pad_00[0xb90];
+    char pad_00[PAD(0xb90, 3384)];
 };
 
 // 0x501F70 — draw the sequence list ("scr_multim::pe"): fade shape (kind 1)

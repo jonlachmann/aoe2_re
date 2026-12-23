@@ -433,9 +433,7 @@ int TListPanel::Char_4B5F60(int ch, int count)
 MATCH_FUNC(0x4B6090)
 int TListPanel::Notify_4B6090(PTRINT a1, int a2, int a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     return Notify_4BC0B0(a1, a2, a3, a4);
-#endif
 }
 
 #define Owner40() (((T4B60B0Owner *)this->parent_40))

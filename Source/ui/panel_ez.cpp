@@ -1763,14 +1763,10 @@ int TEasy_Panel::CreateTextFromId_4A44D0(int a1, void* out, int id, int a4, int 
                          int a7, int* a8, int a9, int a10, int a11, int a12,
                          int a13)
 {
-#ifndef MATCHED_NATIVE
     char buf[0x200];
     Hook_4A2140(id, buf, 0x200);
     return CreateText_11C(a1, (PTRINT)out, (PTRINT)buf, a4, a5, a6, a7, a8, a9, a10, a11,
                    a12, a13);
-#else
-    return 0;
-#endif
 }
 
 // 0x4A4570 — format the third argument into a 0x200-byte local buffer through

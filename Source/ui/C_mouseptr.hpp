@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "ptrint.h"
 
 #include "gfx/TDrawArea.hpp"  // draw surfaces (field_3C is the DD surface)
 struct TMPSurf;
@@ -12,7 +13,7 @@ struct TMPSurf;
 // IDirectDrawSurface-shaped view used by the mouseptr blits.
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 struct TMousePtrPoint {
-    long x, y;
+    int x, y;
 };
 struct TMPSurfVtbl {
     void* slot_00[5];
@@ -31,7 +32,7 @@ struct TMPSurf { TMPSurfVtbl* lpVtbl; };
 // The +0x04 owner passed to Setup 0x48A6F0: first word is the draw system
 // (its +0x3C byte gates the cursor, +0x1C/+0x10 are copied), +0x3C a word.
 struct TMousePtrSysInner {
-    char pad_00[4];
+    void* hinst_00;
     void* hwnd_4;                 // +0x04 main window
     void* pad_08[2];
     TDrawArea* draw_area_10;          // +0x10 primary draw area
@@ -48,10 +49,10 @@ struct TMousePtrSysInner {
 struct TMousePtrSys {
     TMousePtrSysInner* inner_0;   // +0x00
     void* hwnd_4;                 // +0x04
-    char pad_08[0x18 - 0x08];
+    char pad_08[PAD(0x18 - 0x08, 32)];
     int width_18;                 // +0x18
     int height_1c;                // +0x1C
-    char pad_20[0x3c - 0x20];
+    char pad_20[PAD(0x3c - 0x20, 48)];
     TMPSurf* field_3c;            // +0x3C
 };
 
