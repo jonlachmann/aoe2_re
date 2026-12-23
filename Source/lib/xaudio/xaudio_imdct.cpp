@@ -8,7 +8,6 @@
 // source first uses each literal. The DCT-32 (0x5F1F20) is with the synthesis filter in xaudio_dsp.cpp.
 #include "Function.hpp"
 
-#ifndef MATCHED_NATIVE
 struct XiHybrid {
     float a[32][18];              // +0x0000 dequantised input per subband
     float b[18][32];              // +0x0900 output (time x subband)
@@ -17,16 +16,17 @@ struct XiHybrid {
 extern float* g_xa_imdct_windows_637cc8[4];        // IMDCT windows per block type (even subbands)
 extern float* g_xa_imdct_windows_odd_637cd8[4];        // the same with odd-sample signs flipped
 
-// Bit-reservoir pair (0x24 bytes): two 0x440-byte buffers.
+// Synthesis filter state (XaSynth in xaudio_dsp.cpp, 0x24 bytes): two 0x440-byte V buffers.
 struct XaBitRes {
     int* a_0;                     // +0x00
     int* b_4;                     // +0x04
     int* cur_8;                   // +0x08
-    int fc;                       // +0x0C
-    int f10;                      // +0x10
+    float* fc;                    // +0x0C
+    float* f10;                   // +0x10
     int f14;                      // +0x14
     int f18;                      // +0x18
-    int f1c[2];
+    short* f1c;                   // +0x1C
+    int f20;                      // +0x20
 };
 
 extern void* __cdecl sub_5F8F80(int size);
@@ -45,30 +45,29 @@ extern void __cdecl sub_5F90B0(void* p);
         } \
     }
 
+struct XaMemBuf {                 // memory input, as in xaudio.cpp
+    unsigned pos_0;               // +0x00
+    unsigned size_4;              // +0x04
+};
+struct XaMemIn {
+    void* f0;                     // +0x00
+    void* f4;                     // +0x04
+    int type_8;                   // +0x08
+    XaMemBuf* p_c;                // +0x0C
+};
+
 MATCH_FUNC(0x5F0CB0)
-bool Check_5F0CB0(int* p)
+bool Check_5F0CB0(XaMemIn* o)
 {
-    return *(int*)((char*)p + 8) == 0;
+    return o->type_8 == 0;
 }
 
-class S5F0CC0Node {
-public:
-    char pad_00[4];
-    int field_4;
-};
-class S5F0CC0 {
-public:
-    char pad_00[8];
-    void* field_8;
-    S5F0CC0Node* field_c;
-};
-
 MATCH_FUNC(0x5F0CC0)
-int Get_5F0CC0(S5F0CC0* obj)
+int Get_5F0CC0(XaMemIn* obj)
 {
-    if (obj->field_8 != 0)
+    if (obj->type_8 != 0)
         return 0;
-    return obj->field_c->field_4;
+    return obj->p_c->size_4;
 }
 
 // Under VC6 (matches under VC5): only the store's SIB order differs ([edx+eax-4] original vs ours [eax+edx-4]); tried a[i], *(i+a), byte-offset loops, do-while, cached pointer.
@@ -101,7 +100,7 @@ void __cdecl XaHybridClear_5F0D30(XiHybrid* h)
 MATCH_FUNC(0x5F0D70)
 XaBitRes* __cdecl XaBitResNew_5F0D70()
 {
-    XaBitRes* r = (XaBitRes*)sub_5F8F80(0x24);
+    XaBitRes* r = (XaBitRes*)sub_5F8F80(sizeof(XaBitRes));
     if (r == 0)
         return 0;
     r->fc = 0;
@@ -364,5 +363,3 @@ void __cdecl XaHybridZero_5F1D20(XiHybrid* h, int sb)
     h->b[17][sb] = h->c[sb][17];
     h->c[sb][17] = 0;
 }
-
-#endif

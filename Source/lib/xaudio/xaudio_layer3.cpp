@@ -8,11 +8,8 @@
 // steps of 20); the header gives a number in that range. Which header the library included is not known from this.
 // Prebuilt third-party lib built with VC5 SP3 (see xaudio.cpp); match.py compiles this directory with refs/vc5sp3.
 #include "Function.hpp"
-#ifndef MATCHED_NATIVE
 #include <stdio.h>
-#endif
 
-#ifndef MATCHED_NATIVE
 struct XaHeader {                 // frame header
     int id_0;                     // +0x00
     int layer_4;                  // +0x04
@@ -38,9 +35,9 @@ struct XaBits {                   // bit reader
     int bits_1c;                  // +0x1C bits left in the current word
 };
 struct XaSynth {                  // polyphase synthesis state
-    int f0;                       // +0x00
-    int f4;                       // +0x04
-    int f8;                       // +0x08
+    float* f0;                    // +0x00
+    float* f4;                    // +0x04
+    float* f8;                    // +0x08
     float* a_c;                   // +0x0C
     float* b_10;                  // +0x10
     int f14;                      // +0x14 down-sampling shift
@@ -103,7 +100,7 @@ struct XaSfb {                    // scale-factor band (12 bytes)
     int xr_8;                     // first xr slot
 };
 extern int g_xa_samplerate_table_630fa0[][4];
-extern int g_xa_bitrate_table_630e20[][16];
+extern int g_xa_bitrate_table_630d60[9][16];   // kbit/s; three rows (layer I, II, III) for each version
 extern float g_xa_l3_antialias_cs_6378c8[8];
 extern float g_xa_l3_antialias_ca_6378e8[8];
 extern unsigned char g_xa_l3_lsf_tab_637e08[][6];
@@ -112,12 +109,16 @@ extern int g_xa_l3_lsf_nr_637ce8[][4];
 extern int g_xa_l3_lsf_nr_is_637d18[][4];
 struct XaSlen { int slen1; int slen2; };
 extern XaSlen g_xa_l3_slen_635d00[];
-extern float* g_xa_l3_gain_pow_639808;       // 2^(-x/4) table, indexed back from the global gain
-extern float g_xa_pow43_639810[];            // x^(4/3)
-extern XaHuff g_xa_l3_huff_big_642e78[];     // big-value tables
-extern XaHuff g_xa_l3_huff_count1_642f78[];  // count1 tables
-extern XaSfb g_xa_l3_long_bands_635d80[][23];    // long bands per sample rate
-extern XaSfb g_xa_l3_short_bands_636738[][40];   // short bands (13 x 3 windows + end) per sample rate
+extern float* g_xa_l3_gain_pow_639808;       // 2^(-x/4), the middle of the table below: indexed back from the global gain
+#ifdef MATCHED_NATIVE
+extern float g_xa_l3_gain_639008[512];       // by name, so that the native data has the half before the pointer too
+#define g_xa_l3_gain_pow_639808 (g_xa_l3_gain_639008 + 256)
+#endif
+extern float g_xa_pow43_639810[8207];        // x^(4/3)
+extern XaHuff g_xa_l3_huff_big_642e78[32];   // big-value tables
+extern XaHuff g_xa_l3_huff_count1_642f78[2]; // count1 tables
+extern XaSfb g_xa_l3_long_bands_635d80[9][23];   // long bands per sample rate
+extern XaSfb g_xa_l3_short_bands_636738[9][40];  // short bands (13 x 3 windows + end) per sample rate
 extern int g_xa_l3_pretab_637818[];
 extern int g_xa_l3_no_pretab_637870[];       // zeros (no preflag)
 
@@ -159,7 +160,7 @@ void __cdecl XaL3Clear_5F46A0(XaL3* s)
 MATCH_FUNC(0x5F46D0)
 int __cdecl XaL3FrameSize_5F46D0(XaHeader* h)
 {
-    int n = g_xa_bitrate_table_630e20[h->id_0 * 3 - h->layer_4][h->bitrate_c] * 144000
+    int n = g_xa_bitrate_table_630d60[h->id_0 * 3 - h->layer_4 + 3][h->bitrate_c] * 144000
             / g_xa_samplerate_table_630fa0[h->id_0][h->rate_10];
     if (h->id_0 == 0 || h->id_0 == 2)
         n /= 2;
@@ -1094,4 +1095,3 @@ void __cdecl XaL3Silence_5F70C0(XaL3* s, XaSynth* l, XaSynth* r)
                 sub_5F1E90(r);
     }
 }
-#endif

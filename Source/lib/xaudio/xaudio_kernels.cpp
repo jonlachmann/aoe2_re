@@ -4,7 +4,6 @@
 // this directory with refs/vc5sp3. Layouts are local views.
 #include "Function.hpp"
 
-#ifndef MATCHED_NATIVE
 struct XkBits;
 extern unsigned __cdecl sub_5F32C0(XkBits* b, int n);
 
@@ -36,9 +35,9 @@ struct XkL2 {                     // Layer I/II state
     float out_2db8[2][32];        // +0x2DB8 synthesis input per channel
 };
 struct XkSynth {                  // polyphase synthesis state (XaSynth in xaudio.cpp)
-    int f0;                       // +0x00
-    int f4;                       // +0x04
-    int f8;                       // +0x08
+    float* f0;                    // +0x00
+    float* f4;                    // +0x04
+    float* f8;                    // +0x08
     float* in_c;                  // +0x0C
     float* b_10;                  // +0x10
     int shift_14;                 // +0x14 down-sampling shift
@@ -46,6 +45,20 @@ struct XkSynth {                  // polyphase synthesis state (XaSynth in xaudi
 extern void __cdecl sub_5F1ED0(XkSynth* s);
 
 extern float g_xa_scalefactors_631850[];
+
+#ifdef MATCHED_NATIVE
+// The tables that only other tables point at, named so that the native data gives them the host layout.
+extern float g_xa_l2_group3_6319d0[32][3], g_xa_l2_group5_631b50[128][3], g_xa_l2_group9_632150[1024][3];
+extern XkAlloc g_xa_l2_alloc_635180, g_xa_l2_alloc_635288, g_xa_l2_alloc_635390, g_xa_l2_alloc_635498,
+    g_xa_l2_alloc_6355a0, g_xa_l2_alloc_6356a8, g_xa_l2_alloc_6357b0, g_xa_l2_alloc_6358b8, g_xa_l2_alloc_6359c0;
+extern XkAlloc *g_xa_l2_set_635ac8[27], *g_xa_l2_set_635b38[30], *g_xa_l2_set_635bb0[8], *g_xa_l2_set_635bd0[12];
+void* g_xa_l2_tables[] = {
+    g_xa_l2_group3_6319d0, g_xa_l2_group5_631b50, g_xa_l2_group9_632150,
+    &g_xa_l2_alloc_635180, &g_xa_l2_alloc_635288, &g_xa_l2_alloc_635390, &g_xa_l2_alloc_635498,
+    &g_xa_l2_alloc_6355a0, &g_xa_l2_alloc_6356a8, &g_xa_l2_alloc_6357b0, &g_xa_l2_alloc_6358b8, &g_xa_l2_alloc_6359c0,
+    g_xa_l2_set_635ac8, g_xa_l2_set_635b38, g_xa_l2_set_635bb0, g_xa_l2_set_635bd0,
+};
+#endif
 
 #define XK_SF(c) \
     switch (p->scfsi_2c[c]) { \
@@ -316,4 +329,3 @@ void __cdecl XaL2Synth_5F8460(XkL2* l, XkSynth* left, XkSynth* right)
         }
     }
 }
-#endif

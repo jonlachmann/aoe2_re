@@ -1914,9 +1914,6 @@ int TSound_Driver::OpenMp3_522920(T5210D0Rec* rec)
     PrimeMp3_522640(rec);
     if (sub_5EDA60(&rec->dec_29c) != 0)
     {
-#ifdef MATCHED_NATIVE
-        close_5FDA2B(rec->fh_214);   // the original leaves it open; without a decoder that is every mp3
-#endif
         if (rec->buf_2cc)
             free_5F90B0(rec->buf_2cc);
         if (rec->buf_2d0)
