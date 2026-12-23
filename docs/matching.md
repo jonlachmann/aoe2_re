@@ -96,8 +96,10 @@ nothing useful (see the Toolchain notes), so remaining WIPs are source-shape pro
 **XAudio** (`Source/lib/xaudio/`, `0x5EDA00–0x5F8ED0`: 139 functions; region "xaudio" in class_map/dashboard, matchable via `--next`) is a prebuilt third-party MP3 lib
 from that no-@comp.id group, built with **VC5** (cl 11.00). VC6 can't reproduce its epilogues
 (return value loaded before the pops, pops never merged across calls); VC5 does. match.py's
-`TOOLCHAINS` table compiles `Source/lib/xaudio/` with `refs/vc5` (override: `VC5_ROOT`);
-VC5 RTM and SP3 (11.00.7303) give identical output there. Measured 2026-12-09: VC5 kept all
+`TOOLCHAINS` table compiles `Source/lib/xaudio/` with `refs/vc5sp3` (override: `VC5_ROOT`);
+VC5 SP3 (c2 11.00.7303) is the right one, not RTM: the jump-table filler (`8d 49 00`) and the x87
+code differ, and SP3 reproduces the original (2026-12-23). SP3's c2 can loop forever on some x87
+bodies: compile experiments with a timeout. Measured 2026-12-09: VC5 kept all
 41 VC6-era matches and matched 14 of the 18 bodies VC6 couldn't. Put every xaudio-range
 body in that directory (the helpers once in crt/free_crt.cpp and engine-late moved there and
 all match under VC5); its remaining WIPs are ordinary source-shape diffs.
@@ -1153,7 +1155,7 @@ into `fmul [mem]`; the original loads both operands (`fld; fld; fmulp`) and hois
 `(double)` casts produce split loads but no float/double mix (all 3^8 on one block) reproduced
 the pattern. Moves the schedule: double operands, `a += b` vs `a = b + a`, term order and
 grouping, TU position, `/G6` (turns fxch scheduling off). No effect: `/G3 /G4 /G5 /GB /Op /Ox
-/Ot /Ob* /Oi- /QIfdiv- /TC`, VC5 SP3's c2 (same output as RTM), `b*w` vs `w*b`, pointer vs
+/Ot /Ob* /Oi- /QIfdiv- /TC`, `b*w` vs `w*b`, pointer vs
 global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a scheduler model.
 
 **Outcome of the unmarked-body pass (2026-12-16).** Every XAudio body now has a marker. The last
@@ -1375,9 +1377,9 @@ nine unmarked starts got C in two new TUs (existing xaudio TUs untouched):
 - VC5 (xaudio): if/else with one shared trailing return stops the neg/sbb select (0x5F0AA0); where a
   pointer increment sits between two stores decides two walked pointers vs a difference index
   (0x5F6D60). VC5 codegen depends on earlier functions in the file (0x5F3740 changes broke 0x5F6D60).
-- Open (tooling decision): 0x5F87D0/0x5F8900 are byte-exact except the 3-byte filler before the jump
-  table (original `8d 49 00`, our VC5 `90 8b ff`); every xaudio table filler in the original is
-  `8d 49 00` (0x5F3AB0 too).
+- 0x5F87D0/0x5F8900 were byte-exact except the 3-byte filler before the jump
+  table (original `8d 49 00`, VC5 RTM `90 8b ff`); every xaudio table filler in the original is
+  `8d 49 00` (0x5F3AB0 too). Closed 2026-12-23: VC5 SP3 emits it.
 - Constant-register lever: when the original holds a constant in a register and ours uses
   immediates, find a source shape with more uses of it (two `blink = 1` byte stores in an if/else +
   `break` instead of one shared call; 0x5A72E0).

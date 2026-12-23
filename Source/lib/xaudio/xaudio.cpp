@@ -3,10 +3,10 @@
 // xaudio — the XAudio MP3 decoder library ("XAUDIO", 0x5EDA00..), used by the
 // music player (sim/C_cluster_520CE0.cpp: 0x5EDA60 open, 0x5EDCC0 add module).
 // Layouts are local views of the decoder object and its private block.
-// Prebuilt third-party lib (0x5EDA00-0x5F8ED0; the CRT starts at 0x5F8EE0) built with VC5, not the game's VC6
+// Prebuilt third-party lib (0x5EDA00-0x5F8ED0; the CRT starts at 0x5F8EE0) built with VC5 SP3, not the game's VC6
 // SP3: its objects carry no Rich @comp.id, and VC5 reproduces its epilogues (return
 // value loaded before the pops, pops never merged). match.py compiles this directory
-// with refs/vc5 (TOOLCHAINS); keep it plain C-style code.
+// with refs/vc5sp3 (TOOLCHAINS); keep it plain C-style code.
 #include "Function.hpp"
 #ifndef MATCHED_NATIVE
 #include <setjmp.h>

@@ -1,8 +1,8 @@
 // xaudio_kernels — the XAudio bodies left after the main pass (xaudio.cpp):
 // Layer III scale factors / Huffman decode / requantisation, Layer I/II
 // sample decode, and the x87 IMDCT / DCT-32 kernels.
-// Prebuilt third-party lib built with VC5 (see xaudio.cpp); match.py compiles
-// this directory with refs/vc5. Layouts are local views (same offsets as the
+// Prebuilt third-party lib built with VC5 SP3 (see xaudio.cpp); match.py compiles
+// this directory with refs/vc5sp3. Layouts are local views (same offsets as the
 // XaL3/XaGr views in xaudio.cpp).
 #include "Function.hpp"
 

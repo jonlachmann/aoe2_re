@@ -1,7 +1,7 @@
 // xaudio_dsp — XAudio's x87 DSP kernels (feasibility study): polyphase
 // window/output for the down-sampled path, DCT-32 and the Layer III IMDCTs.
-// Prebuilt third-party lib built with VC5 (see xaudio.cpp); match.py compiles
-// this directory with refs/vc5.
+// Prebuilt third-party lib built with VC5 SP3 (see xaudio.cpp); match.py
+// compiles this directory with refs/vc5sp3.
 #include "Function.hpp"
 
 #ifndef MATCHED_NATIVE

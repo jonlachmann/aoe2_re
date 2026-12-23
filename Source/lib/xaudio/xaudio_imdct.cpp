@@ -1,6 +1,6 @@
 // xaudio_imdct — XAudio's Layer III IMDCTs (dct36, dct12) and the
-// polyphase DCT-32. Prebuilt third-party lib built with VC5 (see xaudio.cpp);
-// match.py compiles this directory with refs/vc5.
+// polyphase DCT-32. Prebuilt third-party lib built with VC5 SP3 (see xaudio.cpp);
+// match.py compiles this directory with refs/vc5sp3.
 //
 // These three bodies are compiler output (MSVC-style frames, dead argument
 // slots reused as spill slots, pops scheduled into the x87 code), not
@@ -37,51 +37,50 @@ extern float* g_xa_imdct_windows_odd_637cd8[4];        // the same with odd-samp
 #define COS6_1 0.8660254f
 #define COS6_2 0.5f
 
+// Constant times expression, rounded to float. Sums are parenthesised at the use; a plain subscript is not
+// (`(in[12])` changes the whole x87 schedule).
+#define MUL(k, x) ((float)((k) * x))
+#define DCT36_OUT(v, m, lo, hi) \
+    { \
+        float d = tmp##v - tmp##m; \
+        float s = tmp##m + tmp##v; \
+        ts[32 * (lo)] = ot[lo] + ((d) * (w[lo])); \
+        ts[32 * (hi)] = ot[hi] + ((d) * (w[hi])); \
+        ot[lo] = ((s) * (w[18 + (lo)])); \
+        ot[hi] = ((s) * (w[18 + (hi)])); \
+    }
+
 // 0x5F0E20 — 36-point IMDCT of one long block, windowed and overlap-added in
-// place (mpg123 dct36, NEW_DCT9: in-place pre-adds, two 9-point halves into
-// tmp0..17, then the 18 butterflies). Scalars rather than mpg123's tmp[18]
-// (the original frame is 0x44). out1 and out2 are the same buffer here, so
-// each butterfly reads the old overlap (ts stores) before writing the new one;
-// tmp[v] +- tmp[17-v] repeated instead of a tmpval local, w picked after the
-// halves (the original selects it at 0x5F1381).
-// WIP: 873 instructions differ (1031 before), x87 scheduling: the original
-// stores the first pre-adds strictly in order (in[17], in[16], ...), keeps
-// in[0] on the stack from the start, and spills a different set of butterfly
-// sums. Checked against the generated version on random inputs.
-// WIP: 724 instructions differ (was 873; permute: compound expand t2+= and t4-= kept for gain, parens in[13]/in[7]/in[3] kept for gain, temps tmp20/tmp19 kept, tmp18 cleaned, comm swap in[8]+in[16] restored, decl reorder out1/w restored for further reduction 731->724; stripped TU). Left: register/scheduling differences.
-// logic-check 2026-12-17: +0x8c field flag is false positive; original fld
-// [ecx+0x8c] at 0x867 and ours identical instruction at 0x879, just past the
-// original 2168-byte cutoff because the frame shifted 4 bytes.
-// WIP: 682 instructions differ (was 724; permute: top pads pad5/pad3/pad6/pad4, tmp1/t4 reorder, ts/out1/w/out2 decl reorder, parens in3/in5/tmp20/in10, w paren kept for gain; cleaned inner pads pad1/pad2, restored compound in9 and w paren). Left: register/scheduling differences.
-// 2026-12-22 wave 8 (682 -> 644): pads removed (banned; 683 without them); then a greedy pass of
-// IEEE-exact rewrites (scratchpad/A8/tools/x87greedy2.py: operand commutes, no-op parens, compound <->
-// plain assignment, swaps and short moves of independent statements; parens around products are
-// never dropped) with DCT36_OUT spelled out per butterfly. Outputs checked bit-exact against the
-// previous body on random inputs; same constant set. Left: VC5 x87 scheduling/spill slots.
+// place: in-place pre-adds, two 9-point halves into tmp0..17 (scalars, the
+// original frame is 0x44), then the 18 butterflies. The overlap buffer is read
+// (ts stores) before the new half is written.
+// 2026-12-23 wave 12: clean rewrite for VC5 SP3 (644 under RTM -> 279 under SP3). Every stored value has the
+// same operation tree as the original (checked with a symbolic x87 run). The previous body made SP3's c2 loop
+// forever; so do many small variants of this one, so compile changes with a timeout. Left: x87 scheduling. The
+// original loads in[0] before the first pre-add and keeps it on the stack, and spills t1 and the d/s temps.
 WIP_FUNC(0x5F0E20)
 void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
 {
     float tmp0, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7, tmp8,
         tmp9, tmp10, tmp11, tmp12, tmp13, tmp14, tmp15, tmp16, tmp17;
-    
 
     {
         float* in = h->a[sb];
         in[17] += in[16];
         in[16] += in[15];
         in[15] += in[14];
-        in[14] += (in[13]);
+        in[14] += in[13];
         in[13] += in[12];
         in[12] += in[11];
         in[11] += in[10];
         in[10] += in[9];
         in[9] += in[8];
-        in[8] += (in[7]);
+        in[8] += in[7];
         in[7] += in[6];
         in[6] += in[5];
         in[5] += in[4];
         in[4] += in[3];
-        in[3] += (in[2]);
+        in[3] += in[2];
         in[2] += in[1];
         in[1] += in[0];
         in[17] += in[15];
@@ -94,110 +93,82 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
         in[3] += in[1];
         {
             float t0, t1, t2, t3, t4, t5, t6, t7;
-            float tmp20 = COS6_2 * (in[12]);
-            t1 = tmp20;
-            t2 = COS6_2 * (in[8] + in[16] - in[4]);
-            float tmp19 = in[0] + t1;
+            t1 = MUL(0.5f, in[12]);
+            t2 = MUL(0.5f, (in[8] + in[16] - in[4]));
+            t3 = in[0] + t1;
             t4 = in[0] - t1 - t1;
             t5 = t4 - t2;
-            t0 = 0.9396926f * (in[4] + in[8]);
-            t1 = -0.17364818f * (in[8] - in[16]);
-            t3 = tmp19;
+            t0 = MUL(0.9396926f, (in[4] + in[8]));
+            t1 = MUL(-0.17364818f, (in[8] - in[16]));
             tmp4 = t4 + t2 + t2;
-            t2 = -0.76604444f * ((in[4]) + in[16]);
+            t2 = MUL(-0.76604444f, (in[4] + in[16]));
             t6 = t3 - t0 - t2;
             t0 += t3 + t1;
             t3 += t2 - t1;
-            t2 = 0.9848077f * (in[2] + in[10]);
-            t4 = -0.34202015f * (in[10] - in[14]);
-            t7 = COS6_1 * in[6];
+            t2 = MUL(0.9848077f, (in[2] + in[10]));
+            t4 = MUL(-0.34202015f, (in[10] - in[14]));
+            t7 = MUL(0.8660254f, in[6]);
             t1 = t2 + t4 + t7;
             tmp0 = t0 + t1;
             tmp8 = t0 - t1;
-            t1 = -0.64278764f * (in[2] + in[14]);
+            t1 = MUL(-0.64278764f, (in[2] + in[14]));
             t2 += t1 - t7;
             tmp3 = t3 + t2;
-            t0 = COS6_1 * (in[10] + in[14] - in[2]);
+            t0 = MUL(0.8660254f, (in[10] + in[14] - in[2]));
+            tmp5 = t3 - t2;
+            t4 -= t1 + t7;
             tmp7 = t5 + t0;
             tmp1 = t5 - t0;
-            t4 -= t1 + t7;
-            tmp5 = t3 - t2;
             tmp2 = t6 + t4;
             tmp6 = t6 - t4;
         }
         {
             float t0, t1, t2, t3, t4, t5, t6, t7;
-            t1 = COS6_2 * in[13];
-            t2 = COS6_2 * (in[9] + in[17] - in[5]);
+            t1 = MUL(0.5f, in[13]);
+            t2 = MUL(0.5f, (in[9] + in[17] - in[5]));
             t3 = in[1] + t1;
             t4 = in[1] - t1 - t1;
             t5 = t4 - t2;
-            t0 = 0.9396926f * (in[5] + in[9]);
-            t1 = -0.17364818f * (in[9] - in[17]);
-            tmp13 = (t4 + t2 + t2) * 0.70710677f;
-            t2 = -0.76604444f * (in[5] + in[17]);
+            t0 = MUL(0.9396926f, (in[5] + in[9]));
+            t1 = MUL(-0.17364818f, (in[9] - in[17]));
+            tmp13 = MUL(0.70710677f, (t4 + t2 + t2));
+            t2 = MUL(-0.76604444f, (in[5] + in[17]));
             t6 = t3 - t0 - t2;
             t0 += t3 + t1;
             t3 += t2 - t1;
-            t2 = 0.9848077f * (in[3] + in[11]);
-            t4 = -0.34202015f * (in[11] - in[15]);
-            t7 = COS6_1 * in[7];
+            t2 = MUL(0.9848077f, (in[3] + in[11]));
+            t4 = MUL(-0.34202015f, (in[11] - in[15]));
+            t7 = MUL(0.8660254f, in[7]);
             t1 = t2 + t4 + t7;
-            tmp17 = (t0 + t1) * 0.5019099f;
-            tmp9 = (t0 - t1) * 5.7368565f;
-            t1 = -0.64278764f * (in[3] + in[15]);
-            t2 = t2 + (t1 - t7);
-            tmp14 = (t3 + t2) * 0.61038727f;
-            t0 = COS6_1 * ((in[11] + in[15]) - in[3]);
-            tmp12 = (t3 - t2) * 0.8717234f;
-            t4 = t4 - (t1 + t7);
-            tmp15 = (t6 + t4) * 0.55168897f;
-            tmp16 = (t5 - t0) * 0.5176381f;
-            tmp10 = (t5 + t0) * 1.9318516f;
-            tmp11 = (t6 - t4) * 1.1831008f;
+            tmp17 = MUL(0.5019099f, (t0 + t1));
+            tmp9 = MUL(5.7368565f, (t0 - t1));
+            t1 = MUL(-0.64278764f, (in[3] + in[15]));
+            t2 += t1 - t7;
+            tmp14 = MUL(0.61038727f, (t3 + t2));
+            t0 = MUL(0.8660254f, (in[11] + in[15] - in[3]));
+            tmp12 = MUL(0.8717234f, (t3 - t2));
+            t4 -= t1 + t7;
+            tmp10 = MUL(1.9318516f, (t5 + t0));
+            tmp16 = MUL(0.5176381f, (t5 - t0));
+            tmp15 = MUL(0.55168897f, (t6 + t4));
+            tmp11 = MUL(1.1831008f, (t6 - t4));
         }
     }
     {
+        float* ot = h->c[sb];
         float* ts = &h->b[0][sb];
-        float* out1 = h->c[sb];
-        float* w = (sb & 1) ? g_xa_imdct_windows_odd_637cd8[type] : g_xa_imdct_windows_637cc8[type];
-        float* out2 = h->c[sb];
-        ts[8 * 32] = out1[8] + (tmp0 - tmp17) * (w[8]);
-        ts[9 * 32] = out1[9] + (tmp0 - tmp17) * w[9];
-        out2[8] = (tmp0 + tmp17) * w[26];
-        out2[9] = (tmp0 + tmp17) * w[27];
-        ts[7 * 32] = out1[7] + (tmp1 - tmp16) * w[7];
-        out2[7] = (tmp1 + tmp16) * w[25];
-        ts[10 * 32] = out1[10] + (tmp1 - tmp16) * w[10];
-        ts[12 * 32] = out1[12] + (tmp3 - tmp14) * w[12];
-        out2[10] = (tmp1 + tmp16) * w[28];
-        ts[6 * 32] = out1[6] + (tmp2 - tmp15) * w[6];
-        ts[11 * 32] = out1[11] + (tmp2 - tmp15) * w[11];
-        ts[5 * 32] = out1[5] + (tmp3 - tmp14) * w[5];
-        out2[6] = (tmp2 + tmp15) * w[24];
-        out2[11] = (tmp2 + tmp15) * w[29];
-        out2[5] = (tmp3 + tmp14) * w[23];
-        out2[12] = (tmp3 + tmp14) * w[30];
-        ts[3 * 32] = out1[3] + (tmp5 - tmp12) * w[3];
-        ts[4 * 32] = out1[4] + (tmp4 - tmp13) * w[4];
-        ts[13 * 32] = out1[13] + (tmp4 - tmp13) * w[13];
-        out2[4] = (tmp4 + tmp13) * w[22];
-        out2[13] = (tmp4 + tmp13) * w[31];
-        ts[14 * 32] = out1[14] + (tmp5 - tmp12) * w[14];
-        out2[3] = (tmp5 + tmp12) * w[21];
-        out2[14] = (tmp5 + tmp12) * w[32];
-        ts[2 * 32] = out1[2] + (tmp6 - tmp11) * w[2];
-        ts[15 * 32] = out1[15] + (tmp6 - tmp11) * w[15];
-        out2[2] = (tmp6 + tmp11) * w[20];
-        out2[15] = (tmp6 + tmp11) * w[33];
-        ts[1 * 32] = out1[1] + (tmp7 - tmp10) * w[1];
-        ts[16 * 32] = out1[16] + (tmp7 - tmp10) * w[16];
-        out2[1] = (tmp7 + tmp10) * w[19];
-        out2[16] = (tmp7 + tmp10) * w[34];
-        ts[0 * 32] = out1[0] + (tmp8 - tmp9) * w[0];
-        ts[17 * 32] = out1[17] + (tmp8 - tmp9) * w[17];
-        out2[0] = (tmp8 + tmp9) * w[18];
-        out2[17] = (tmp8 + tmp9) * w[35];
+        float* w;
+        w = (sb & 1) ? g_xa_imdct_windows_odd_637cd8[type]
+            : g_xa_imdct_windows_637cc8[type];
+        DCT36_OUT(0, 17, 8, 9)
+        DCT36_OUT(1, 16, 7, 10)
+        DCT36_OUT(2, 15, 6, 11)
+        DCT36_OUT(3, 14, 5, 12)
+        DCT36_OUT(4, 13, 4, 13)
+        DCT36_OUT(5, 12, 3, 14)
+        DCT36_OUT(6, 11, 2, 15)
+        DCT36_OUT(7, 10, 1, 16)
+        DCT36_OUT(8, 9, 0, 17)
     }
 }
 

@@ -91,9 +91,10 @@ def cflags(cpp):
         return list(CFLAGS)
     return m.group(1).split() + CFLAGS[CFLAGS.index("/I"):]
 # Per-directory toolchains (Source-relative prefix -> (root, bin, include)); everything
-# else uses VC6. XAudio is a prebuilt VC5 lib: no Rich @comp.id, and VC5 reproduces its
-# epilogues (return value before the pops, unmerged pops) that VC6 can't (docs/matching.md).
-VC5 = os.environ.get("VC5_ROOT", os.path.join(ROOT, "refs", "vc5"))
+# else uses VC6. XAudio is a prebuilt VC5 SP3 lib: no Rich @comp.id, and VC5 reproduces its
+# epilogues (return value before the pops, unmerged pops) that VC6 can't. SP3, not RTM: the
+# x87 code and the jump-table filler differ (docs/matching.md).
+VC5 = os.environ.get("VC5_ROOT", os.path.join(ROOT, "refs", "vc5sp3"))
 TOOLCHAINS = [("Source/lib/xaudio/", VC5, "BIN", "INCLUDE")]
 
 
