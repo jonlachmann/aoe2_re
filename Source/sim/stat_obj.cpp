@@ -1631,6 +1631,8 @@ void RGE_Static_Object::DrawOutline_527AE0(PTRINT area, short x, short y)
 // has the same effect. (2) Not forced, derived: sx1 has no register piece over the sy1 / sy0 statements, so sy1 takes eax and
 // `by` edx, giving `lea eax,[edx-1]; lea edx,[eax-1]`; the early `cmp` follows from that (dec writes flags). 4300 bodies
 // (arm order and spelling, corner locals, clamp, hp / max forms): the lea pair never appears.
+// 2026-12-23 wave 12, agent CC (9): from the `sx2 = sx1` body: half / height / width as constant locals (700), redundant guards on every
+// statement and condition of the bar block (2500) and random ablation of the whole function (1000): the lea pair never appears.
 WIP_FUNC(0x527B60)
 void RGE_Static_Object::DrawSel_527B60(PTRINT area, short x, short y)
 {
