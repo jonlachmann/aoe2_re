@@ -425,33 +425,6 @@ public:
 // the first hi[1] undone (they added an f32 no-op node: Decay's argument loads, 4 -> 0).
 static inline int GroupF4_580290(T629C5CGroup* g) { return g->count_f4; }
 
-// 0x5806B0 — find a free tile for unit id near the first 0x6D object: rings
-// of radius 10/15/20, 8 directions each; in-map, not marked in the site grid
-// (+0x1658), same terrain class as the unit (0x52BDB0 == 0x52BEA0); the
-// closest to the object wins and is marked (0x55EB20). Without one, fall
-// back to 0x565B80. xy gets the tile.
-// Remaining diff: case 5 (y += r) is its own block in the original
-// (lea ecx,[eax+ebp]) while VC6 cross-jumps it into case 6's tail here
-// (tried r + xy[1], (int)m->y_3c + r, case orders 0,2,1,.. and 0..7);
-// stack slots differ (u at [esp+0x18] / bx,by at 0x1C/0x20 in the
-// original; ours 0x20 / 0x18,0x1C) with the 0x55EAD0 argument loads.
-// `c == u->Sound_52BDB0(..)` (left operand first) fixed the cmp operand order.
-// Also tried: bx/by declared before u, by before bx, case 5 moved after
-// case 1 (-2 lines, not kept). permute.py --types: only short bx/by (wrong).
-// W5: jump table 0x580900 = 0,1->mid of 2 (`sub eax,ebp; mov [esi+4],eax`),
-// 2,3,4,5,6,7: case 1 is cross-jumped into case 2's tail in the original too;
-// only case 5 keeps `lea ecx,[eax+ebp]`. Tried xy[1] = xy[1] + r, a temp,
-// dummy x stores: no change.
-// W8-6: cases that only touch xy[1] use the forwarded ftol value in eax; orig
-// case 5 computes it into ecx (lea). A `y` local for the pre-switch store
-// forwards y into every case (133). Not fixed.
-// Bucket LAYOUT (docs/wip_analysis.md).
-// 2026-12-21 (wave 6, 26 -> 25): `by` declared/initialised before `bx` (declmove.py). Case 5 spellings
-// (`*(xy + 1) +=`, `r + xy[1]`, a py pointer, `-= -r`): 26..30.
-// 2026-12-21 (wave 6, 25 -> 24): the IsSet test reads player_f4 through an inline accessor (accgreedy.py;
-// the other six sites alone: 25..28).
-static inline C_vt629C5C_Owner* PlayerF4_5806B0(TribeTacticalAIModule* t) { return t->player_f4; }
-
 // A player of the world (the AI's info +0xF0 is one): slot +0x1C ally test,
 // +0x4C message.
 #include "ui/C_vt622368.hpp"   // folded: T580BF0Player
@@ -2626,20 +2599,18 @@ void TribeTacticalAIModule::EndAttackDelay_580680(int id)
     }
 }
 
-// 2026-12-22 wave 8 (24): pickdiff: case 5's `xy[1] += r` is a copy-hint pick into the dispatch's eax
-// (`add eax,ebp`, which then cross-jumps into case 6's tail); the original's is an rr pick (`lea
-// ecx,[eax+ebp]`, its own block). That one extra rr pick is the phase break at the Sound_52BDB0 line.
-// 11 case 5/6 spellings (plain, reversed, temp, parens, slot pointer): no change.
-// 2026-12-23 wave 11 (24 -> 18): the best tile is an int[2] (best_xy), [0] initialised first: store order exact. Left: case 5
-// is its own `lea ecx,[eax+ebp]` block in the original, ours cross-jumps it into case 6 (one rr pick less). Grid of 300
-// bodies: per-case spelling and order, y locals, continue guards, no accessor: 18.
-// 2026-12-23 wave 11 round 2 (18): case 5 is `lea ecx,[eax+ebp]` in its own block in the original; ours is `add eax,ebp` and
-// tail-merges. 1440 joint spellings of the add cases (+=, r + xy, xy + r, through a local, from m->world, store order,
-// IsSet receiver) and a population search of 300 s: 18.
-WIP_FUNC(0x5806B0)
+// 0x5806B0 - find a free tile for unit id near the first 0x6D object: rings
+// of radius 10/15/20, 8 directions each; in-map, not marked in the site grid
+// (+0x1658), same terrain class as the unit (0x52BDB0 == 0x52BEA0); the
+// closest to the unit wins and is marked (0x55EB20). Without one, fall
+// back to 0x565B80. xy gets the tile.
+// W12 (18 -> MATCH): the radius is `ring * 5`, not the loop counter: C2 strength-reduces it to the same
+// 10..25 step 5 register, but its use in case 5 is a multiply temp (`lea ecx,[eax+ebp]`). The distance is
+// measured from u, not from the 0x6D object (the slots had hidden that).
+MATCH_FUNC(0x5806B0)
 int TribeTacticalAIModule::Locate_5806B0(int id, int* xy)
 {
-    T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(id);
+    RGE_Static_Object* u = (RGE_Static_Object*)player_f4->Get_410F20(id);
     if (!u)
         return 0;
     char c = u->Sound_52BEA0();
@@ -2649,7 +2620,8 @@ int TribeTacticalAIModule::Locate_5806B0(int id, int* xy)
     best_xy[1] = -1;
     float best = -1.0f;
     if (m) {
-        for (int r = 10; r < 25; r += 5) {
+        for (int ring = 2; ring < 5; ring++) {
+            int r = ring * 5;
             for (int d = 0; d < 8; d++) {
                 xy[0] = (int)m->world_x_38;
                 xy[1] = (int)m->world_y_3c;
@@ -2683,8 +2655,8 @@ int TribeTacticalAIModule::Locate_5806B0(int id, int* xy)
                     xy[0] -= r;
                     break;
                 }
-                if (xy[0] >= 0 && xy[1] >= 0 && xy[0] < player_f4->sites_1658.Width_55F910() && xy[1] < player_f4->sites_1658.Height_55F940() && PlayerF4_5806B0(this)->sites_1658.IsSet_55EAD0(xy[0], xy[1]) != 1 && c == u->Sound_52BDB0(xy[0], xy[1])) {
-                    float dist = m->Dist_52B510((float)xy[0], (float)xy[1], m->world_z_40);
+                if (xy[0] >= 0 && xy[1] >= 0 && xy[0] < player_f4->sites_1658.Width_55F910() && xy[1] < player_f4->sites_1658.Height_55F940() && player_f4->sites_1658.IsSet_55EAD0(xy[0], xy[1]) != 1 && c == u->Sound_52BDB0(xy[0], xy[1])) {
+                    float dist = u->Dist_52B510((float)xy[0], (float)xy[1], u->world_z_40);
                     if (best == -1.0f || dist < best) {
                         best = dist;
                         best_xy[0] = xy[0];
