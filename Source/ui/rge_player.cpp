@@ -1024,47 +1024,14 @@ void RGE_Player::LoadState_4AB560(int stream)
 // read+copy while a3 >= 0x6224B8, the 4-byte tab target while a3 >= 0x6224D0,
 // the +0x84 score subobject rebuild, then the own +0x12C slot call with a3 == 1
 // when a3 >= 0x6224C8 and 0 otherwise.
-// W8: logic fix: players is read as the low short of 4-byte entries
-// (`mov cx,[eax+ecx*4]`), not a short array (signature kept, cast in the body).
-// With that, function-scope c, no n > 0 wrappers, if/else ids and a cached
-// score_84: 129 -> 70 diff lines, frame now equal. Left: register roles: the
-// original keeps flag in ebx (spill [esp+0x18]) and players in memory in the
-// item loop; ours colours players (ralog prio 29) before flag (prio 20, w 2)
-// so flag lives in memory. A gameMode local before flag: no change.
-// W9-4 (70 -> 63, permute.py): reading score_84 directly (no sc local) frees
-// the item loop: flag now ebx and the whole middle matches. Left: the original
-// keeps score_84 in edi (one load) and players in ebx for the stance loop and
-// slot call (ours edi, ebx saved only around the middle). sc local / `delete`
-// through a dtor view both give 70 (players takes ebx in the item loop again).
-// blk-near 2026-12-18: 5 tries + guided_search on improved base, best blk 23 (was 26), kept scoped sc improvement, no drop.
-// Tried function-scope short* pl = players (26), int* pl = (int*)players cast view (26), scoped S5D03A0* sc inside score_84 block (26 -> 23),
-// split flag decl/assign (23), move flag declaration before view loads (24); guided_search on improved base 23 -> 23 (22 -> 22).
-// 2026-12-21 raforce: forcing `_players$` to any priority <= -31 (below the item loop's i) is a
-// MATCH. In the colour pass that decides the item loop, the players piece (def at the item loop,
-// prio 20, tie 127) and flag (prio 20, only ebx) tie and players wins on the tie, so players keeps
-// ebx in the item loop and flag lives in memory; the original has flag in ebx (reloaded at the
-// latch) and reads players from its home. Tried: a gameMode local, players/flag test spellings,
-// the stance-loop id forms (S1/S3 53), sc forms: all 23. Needs flag +1 or the piece -1.
-// 2026-12-21 wave 3 (prio log per block): the flag piece lives blk0..the stance `flag == 0`
-// test, the players piece from the item loop to the end; both 20, players wins on tie 127/96.
-// `short k = 0;` before the stance test (or before the 0x24 read) puts k's def in the flag-test
-// block (N 3 -> 4: flag 22, players 19) and every register then matches, but VC6 hoists the
-// `xor eax,eax` above `test ebx,ebx` (blk 3); `flag == 0 && 0 < n` gives the same RA with an
-// explicit `cmp [n],bx` guard (blk 3). Named found-loop calls lower flag (18); named sc/v/players
-// copies, int* players, the found loop as for/break, score/final-call forms: no move.
-// 2026-12-21 wave 4: k-def spellings (comma test, `!flag`, k = flag, while forms), sibling 0x4AB2C0's
-// function-scope i/c and sc shape, id ternaries/defaults, accessors at every member/global site: 23 (k forms 3/12).
-// 2026-12-21 wave 5: took the `short k = 0;` before the stance test (23 -> 3; every register of the original).
-// Left: `xor eax,eax` (k = 0) is scheduled above `test ebx,ebx` and the n guard compares with bx; k = 0 inside
-// the if, k declared before the read, `!flag`, a do-while guard: 18..23.
-// 2026-12-22 wave 8: function-scope `short i` shared by both loops (i = 0 before the test): 3; for-init
-// `k = 0` after a dead `short k = 0;`: 23; contwrap/ifswap/typesw sweeps: no change.
-// 2026-12-22 wave 9 (3): natural `if (flag == 0) for (short k = 0; ..)` plus a $T/range in the flag-test
-// block (inline helper around the 0x24 read returning a value, `int* ps = st`, `int f = fd`, `int fl = flag`): 23
-// each (no new range lands in that block); armswap/contwrap/ifswap: no change.
-WIP_FUNC(0x4AB660)
+// players is read as the low short of 4-byte entries (`mov cx,[eax+ecx*4]`), hence the casts.
+// 2026-12-23 (wave 11, 3 -> 0, choice climb): flag declared at the top and set after the view reads, `short k;`
+// with k = 0 in the for, v outside the item loop, c in its if, the stances as one else-if chain, and the score_84
+// test plus the null test of the inlined delete.
+MATCH_FUNC(0x4AB660)
 void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
 {
+    int flag;
     short count;
     sub_4BE980(fd, &count, 2);
     if (count > 0) {
@@ -1083,7 +1050,7 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
     sub_4BE980(fd, &view_y_16c, 4);
     sub_4BE980(fd, &view_170, 2);
     sub_4BE980(fd, &view_172, 2);
-    int flag = 0;
+    flag = 0;
     if (g_game_6645c4->gameMode_1D8 != 7) {
         int i = 1;
         while (i < 9) {
@@ -1101,8 +1068,8 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
             flag = 1;
     after:;
     }
-    char c;
     if (a3 > g_dbl_1_61c948) {
+        char c;
         sub_4BE980(fd, &c, 1);
         if (flag == 0)
             b154 = c;
@@ -1113,10 +1080,10 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
     }
     short n;
     sub_4BE980(fd, &n, 2);
+    char v;
     for (short i = 0; i < n; i++) {
-        char v;
         sub_4BE980(fd, &v, 1);
-        if (flag != 0)
+        if (flag)
             continue;
         short id;
         if (players != 0)
@@ -1128,15 +1095,11 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
         if (id < 0)
             continue;
         diplomacy[id] = v;
-        if (id == 0) {
+        if (id == 0)
             stance_d8[id] = 0;
-            continue;
-        }
-        if (id == player_id) {
+        else if (id == player_id)
             stance_d8[id] = 1;
-            continue;
-        }
-        if (v == 0)
+        else if (v == 0)
             stance_d8[id] = 2;
         else if (v == 1)
             stance_d8[id] = 3;
@@ -1146,9 +1109,9 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
     if (a3 >= g_dbl_1_08_6224b8) {
         int st[9];
         sub_4BE980(fd, st, 0x24);
-        short k = 0;
+        short k;
         if (flag == 0) {
-            for (; k < n; k++) {
+            for (k = 0; k < n; k++) {
                 short id;
                 if (players != 0 && (short)((int*)players)[k] != -1)
                     id = (short)((int*)players)[k];
@@ -1164,10 +1127,12 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
         if (player_id != 0)
             SetTab_4ACB40((unsigned char)v);
     }
-    if (score_84) {
+    if (score_84 != 0) {
         C_cluster_5D03A0* sc = (C_cluster_5D03A0*)score_84;
-        sc->D_5D03A0();
-        free_5F90B0(sc);
+        if (sc != 0) {
+            sc->D_5D03A0();
+            free_5F90B0(sc);
+        }
     }
 #ifndef MATCHED_NATIVE
     if (a3 >= g_dbl_1_09_6224c8)
