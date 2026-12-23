@@ -12,16 +12,13 @@
 
 #include "sim/C_cluster_585FF0.hpp"
 
-#ifndef MATCHED_NATIVE
 class C_vt62A8D8_589520 : public C_cluster_411D20 {
 public:
     C_vt62A8D8_589520(PTRINT a, int b);
     virtual void vslot_00();
 };
 
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x589520 — TribeBuildingUnitAIModule constructor: 38-entry type table.
 MATCH_FUNC(0x589520)
 C_vt62A8D8_589520::C_vt62A8D8_589520(PTRINT a, int b) : C_cluster_411D20(a, b)
@@ -70,9 +67,7 @@ C_vt62A8D8_589520::C_vt62A8D8_589520(PTRINT a, int b) : C_cluster_411D20(a, b)
     }
     f169 = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5897A0 — slot 53 (notify). 0x1F4: with no count send 0x209 and re-arm
 // the timer (4); else send 0x201 to our player and to every group member of
 // another player, maybe retarget (0x417250), record the caller and flag the
@@ -117,4 +112,3 @@ int TribeBuildingUnitAIModule::Notify_5897A0(S62ANote* n, unsigned long t)
     }
     return 2;
 }
-#endif

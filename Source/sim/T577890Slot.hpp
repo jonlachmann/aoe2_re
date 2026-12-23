@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class T577890Slot {
 public:
 #define S577890(n) virtual void s##n();
@@ -15,4 +14,3 @@ public:
 #undef S577890
     virtual char Stance_FC(PTRINT owner);                                              // +0xFC
 };
-#endif

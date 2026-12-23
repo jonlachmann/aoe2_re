@@ -1,6 +1,7 @@
 // RGE_Action_Missile — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "ptrint.h"
+#include "sim/C_vt627844.hpp"   // downcasts of folded views
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61CC40.hpp"
@@ -18,7 +19,6 @@ public:
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x407300 — clear six 4-byte sub-fields through sub_4BEBD0.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
@@ -70,7 +70,6 @@ T_406460::T_406460(int fd, PTRINT a2) : BActCC40(fd, a2, 1)
         sub_4BE980(fd, &this->field_54, 4);
     this->field_5c = 0;
 }
-#endif
 MATCH_FUNC(0x406530)
 RGE_Action_Missile* RGE_Action_Missile::D_406530(int flags)
 {
@@ -79,7 +78,6 @@ RGE_Action_Missile* RGE_Action_Missile::D_406530(int flags)
         free_5F90B0(this);
     return this;
 }
-#ifndef MATCHED_NATIVE
 // 0x406550 — ctor: target a2, object a3, point (x, y, z).
 class T_406550 : public BActCC40 {
 public:
@@ -102,16 +100,14 @@ T_406550::T_406550(UCC40* unit, PTRINT a2, PTRINT a3, float x, float y, float z)
     M_409B50(a2);
     this->field_5c = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x406600 — destructor: delete the +0x5C object (0x52BC10 dtor), then the
 // action base dtor 0x409630.
 class B406600 { public: ~B406600(); virtual void V0(); };   // 0x409630
 class P406600 { public: ~P406600(); };                      // 0x52BC10
 class T_406600 : public B406600 {
 public:
-    char pad_04[0x5c - 4];
+    char pad_04[PAD(0x5c - 4, 120)];
     P406600* field_5c;            // +0x5C
     ~T_406600();
 };
@@ -121,7 +117,6 @@ T_406600::~T_406600()
     if (field_5c)
         delete field_5c;
 }
-#endif
 MATCH_FUNC(0x406670)
 // 0x406670 — slot +0x1C: gate on a bool and two -1.0f bit patterns, dispatch slot +0x5C.
 void RGE_Action_Missile::M_406670(bool a1)
@@ -141,7 +136,6 @@ void RGE_Action_Missile::M_406670(bool a1)
     else
         SetState_4015F0(4);
 }
-#ifndef MATCHED_NATIVE
 // 0x4066B0 — aim point: the stored point, scattered by a random offset that
 // grows with distance x the shooter's +0x168 spread when a percentage roll
 // beats its +0x146 accuracy (80 against a slow 0x1B/0x34/3 class target when
@@ -149,25 +143,16 @@ void RGE_Action_Missile::M_406670(bool a1)
 // unit 0x210.
 #include <math.h>
 struct M4066B0 {
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 28)];
     short field_10;               // +0x10
     char pad_12[4];
     short field_16;               // +0x16
-    char pad_18[0x34 - 0x18];
+    char pad_18[PAD(0x34 - 0x18, 48)];
     float field_34;               // +0x34
-    char pad_38[0x146 - 0x38];
+    char pad_38[PAD(0x146 - 0x38, 350)];
     short field_146;              // +0x146
     char pad_148[0x168 - 0x148];
     float field_168;              // +0x168
-};
-struct U4066B0 {
-    char pad_00[8];
-    M4066B0* master_08;           // +0x08
-    char pad_0c[0x38 - 0x0c];
-    float field_38;               // +0x38
-    float field_3c;               // +0x3C
-    char pad_40[0x164 - 0x40];
-    int field_164;                // +0x164
 };
 // The scatter spread*dist is a double local: it stays on the FPU stack through
 // the 0x164/0x210 tests (fidiv in place, one fst at the join).
@@ -177,26 +162,26 @@ void RGE_Action_Missile::GetAim_4066B0(float* x, float* y, float* z)
     *x = this->targetX_20;
     *y = this->targetY_24;
     *z = this->targetZ_28;
-    U4066B0* u = (U4066B0*)this->actor_08;
-    float dx = *x - u->field_38;
-    float dy = *y - u->field_3c;
+    RGE_Static_Object* u = (RGE_Static_Object*)this->actor_08;
+    float dx = *x - u->world_x_38;
+    float dy = *y - u->world_y_3c;
     float dist = (float)sqrt(dx * dx + dy * dy);
     float spread;
     int acc;
-    if (((U4066B0*)this->target2_14) != 0)
+    if (((RGE_Static_Object*)this->target2_14) != 0)
     {
-        spread = ((U4066B0*)this->target2_14)->master_08->field_168;
-        acc = ((U4066B0*)this->target2_14)->master_08->field_146;
+        spread = ((M4066B0*)((RGE_Static_Object*)this->target2_14)->master_08)->field_168;
+        acc = ((M4066B0*)((RGE_Static_Object*)this->target2_14)->master_08)->field_146;
     }
     else
     {
-        acc = u->master_08->field_146;
-        spread = u->master_08->field_168;
+        acc = ((M4066B0*)u->master_08)->field_146;
+        spread = ((M4066B0*)u->master_08)->field_168;
     }
-    if (((U4066B0*)this->target2_14) != 0 && ((U4066B0*)this->target_10) != 0 &&
+    if (((RGE_Static_Object*)this->target2_14) != 0 && ((RGE_Static_Object*)this->target_10) != 0 &&
         this->target2_14->master_08->cls_16 == 0x36)
     {
-        M4066B0* m = ((U4066B0*)this->target_10)->master_08;
+        M4066B0* m = ((M4066B0*)((RGE_Static_Object*)this->target_10)->master_08);
         if (m->field_34 < 1.0f)
         {
             short c = m->field_16;
@@ -208,12 +193,12 @@ void RGE_Action_Missile::GetAim_4066B0(float* x, float* y, float* z)
     {
         if (!this->mode_58)
             this->mode_58 = 1;
-        u = (U4066B0*)this->actor_08;
+        u = (RGE_Static_Object*)this->actor_08;
         double k0 = spread * dist;
-        int n = u->field_164;
+        int n = ((TRIBE_Combat_Object*)u)->field_164;
         if (n > 0)
         {
-            short id = u->master_08->field_10;
+            short id = ((M4066B0*)u->master_08)->field_10;
             if (id != 0x20f && id == 0x210)
                 k0 /= n;
         }
@@ -223,8 +208,6 @@ void RGE_Action_Missile::GetAim_4066B0(float* x, float* y, float* z)
         *y += rand_5FCA45() * k * 3.0518509e-05f - half;
     }
 }
-#endif
-#ifndef MATCHED_NATIVE
 // 0x406830 — slot +0x5C (set state): 1 stops the projectile unit (+0x74);
 // 3 launches it: aim (0x4066B0), lead a moving target (+0x110 speed capped at
 // 1.15, +0x114 heading) when the master leads (+0x16D), store the direction
@@ -232,9 +215,9 @@ void RGE_Action_Missile::GetAim_4066B0(float* x, float* y, float* z)
 // ballistic vertical speed/gravity from +0x174, and the facing frame.
 #include <math.h>
 struct M406830 {
-    char pad_00[0xc4];
+    char pad_00[PAD(0xc4, 256)];
     float speed_c4;               // +0xC4
-    char pad_c8[0x16c - 0xc8];
+    char pad_c8[PAD(0x16c - 0xc8, 216)];
     unsigned char arc_16c;        // +0x16C
     unsigned char lead_16d;       // +0x16D
     char pad_16e[0x174 - 0x16e];
@@ -333,8 +316,6 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
     }
     }
 }
-#endif
-#ifndef MATCHED_NATIVE
 // 0x406B70 — projectile action update (slot +0x28): drop dead targets, advance
 // the projectile along its direction (arc 0 straight, 3 instant) with gravity,
 // set its facing frame, then damage what the swept line hits (mode 0/1/2) and
@@ -350,24 +331,24 @@ public:
     virtual void p00(); virtual void p01(); virtual void p02(); virtual void p03();
     virtual void p04(); virtual void p05(); virtual void p06();
     virtual int IsAlly_1C(int id);                                    // +0x1C
-    char pad_04[0x8c - 4];
+    char pad_04[PAD(0x8c - 4, 160)];
     RGE_Game_World* world_8c;          // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
 };
 struct CC40Master {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char type_04;        // +0x04
-    char pad_05[0x20 - 5];
-    int sprite_20;                // +0x20
-    char pad_24[0x34 - 0x24];
+    char pad_05[PAD(0x20 - 5, 47)];
+    PTRINT sprite_20;                // +0x20
+    char pad_24[PAD(0x34 - 0x24, 20)];
     float f34;                    // +0x34
     float f38;                    // +0x38
-    char pad_3c[0x93 - 0x3c];
+    char pad_3c[PAD(0x93 - 0x3c, 103)];
     unsigned char b93;            // +0x93
-    char pad_94[0xc4 - 0x94];
+    char pad_94[PAD(0xc4 - 0x94, 60)];
     float speed_c4;               // +0xC4
-    char pad_c8[0x13c - 0xc8];
+    char pad_c8[PAD(0x13c - 0xc8, 168)];
     unsigned char b13c;           // +0x13C
     char pad_13d[0x16c - 0x13d];
     unsigned char b16c;           // +0x16C
@@ -436,13 +417,13 @@ public:
     RGE_Sprite* sprite_10;        // +0x10
     char pad_14[4];
     CC40Gfx* gfx_18;              // +0x18
-    char pad_1c[0x35 - 0x1c];
+    char pad_1c[PAD(0x35 - 0x1c, 37)];
     unsigned char player_35;      // +0x35
     char pad_36[2];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[0x170 - 0x44];
+    char pad_44[PAD(0x170 - 0x44, 392)];
     float range_170;              // +0x170
     unsigned char b174;           // +0x174
     bool M_52AD50();
@@ -648,7 +629,6 @@ char RGE_Action_Missile::Update_406B70()
     }
     return 0;
 }
-#endif
 MATCH_FUNC(0x407300)
 void RGE_Action_Missile::M_407300(void* a1)
 {

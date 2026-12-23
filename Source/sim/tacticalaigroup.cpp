@@ -13,7 +13,6 @@
 // 0x56F9C0 — unit group ctor (view class with a real vptr; guest-only).
 // +0x244..+0x24C is an int triple with its own zeroing inline ctor: that
 // sub-object places its stores before the six -1.0f floats.
-#ifndef MATCHED_NATIVE
 extern unsigned int g_ai_group_bit_masks_629bb8[32];
 class TPt_56F9C0 { public: TPt_56F9C0(int a); char pad[0x34]; };   // 0x4A6E60
 class TFl_56F9C0 { public: unsigned int bits; TFl_56F9C0() : bits(0) {} void Set(unsigned int m) { bits |= m; } };
@@ -21,7 +20,8 @@ class C_vt629C38_56F9C0 {
 public:
     virtual void v0();
     TPt_56F9C0 pts_04;            // +0x04
-    int next_38, prev_3c;
+    PTRINT next_38;
+    PTRINT prev_3c;
     int id_40, f44, type_48, f4c;
     int units_50[40];
     int count_f0, f_f4, sub_f8, target_id_fc, f100;
@@ -57,7 +57,6 @@ C_vt629C38_56F9C0::C_vt629C38_56F9C0()
     flags_1a0.bits = 0;
     flags_1a0.Set(g_ai_group_bit_masks_629bb8[5]);
 }
-#endif
 
 // Scalar deleting destructor wrappers.
 
@@ -75,7 +74,6 @@ TacticalAIGroup* TacticalAIGroup::D_56FAD0(int flags)
 }
 
 // 0x56FAF0 — destructor: vptr 0x629C38, then the embedded +0x04 object's dtor (0x4A6ED0).
-#ifndef MATCHED_NATIVE
 class TPt_56FAF0 { public: ~TPt_56FAF0(); char pad[0x34]; };   // 0x4A6ED0
 class C_vt629C38_56FAF0 {
 public:
@@ -87,7 +85,6 @@ MATCH_FUNC(0x56FAF0)
 C_vt629C38_56FAF0::~C_vt629C38_56FAF0()
 {
 }
-#endif
 
 // 0x56FB00 — load a group from a saved game; the layout depends on the save
 // version g_save_version_6611fc (dropped pre-10.86 fields are read into dummies).
@@ -236,7 +233,6 @@ int TacticalAIGroup::Save_56FF90(int fd)
 // attacking (600 = attack action) and, for attack groups (type 100/0x66),
 // send idle members after them; then prune the +0x13C target table.
 extern unsigned int g_ai_group_bit_masks_629bb8[32];
-#ifndef MATCHED_NATIVE
 extern int g_group_targets_75fad8[5];
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
@@ -269,7 +265,7 @@ public:
     int id_4;                     // +0x04
     RGE_Master_Static_Object* type_8;          // +0x08
     RGE_Player* owner_c;        // +0x0C
-    char pad_10[0x30 - 0x10];
+    char pad_10[PAD(0x30 - 0x10, 56)];
     float hp_30;                  // +0x30
     char pad_34[2];
     char b36;                     // +0x36
@@ -281,7 +277,6 @@ public:
 };
 int __cdecl sub_4A7CC0(T570150U* a, T570150U* b, Vector3 pa, Vector3 pb, float range,
                        PTRINT c, int d, int e, int f, PTRINT g, PTRINT h);
-#endif
 
 static inline void Set570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_ai_group_bit_masks_629bb8[b]; }
 static inline void Clr570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_ai_group_bit_masks_629bb8[b]; }
@@ -291,7 +286,6 @@ static inline RGE_Game_World* W570150() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x570150)
 void TacticalAIGroup::Update_570150(TribeTacticalAIModule* ai)
 {
-#ifndef MATCHED_NATIVE
     Vector3 sum;
     int n;
     int cnt;
@@ -369,7 +363,6 @@ void TacticalAIGroup::Update_570150(TribeTacticalAIModule* ai)
         Reset_571620(1);
         sub_f8 = 2;
     }
-#endif
 }
 
 // 0x570710 — group type name (types 100..109).
@@ -551,14 +544,11 @@ const char* TacticalAIGroup::TaskName_570AF0()
 // and t ebx. `if (t) {...}` instead of `if (!t) return 1;` takes the `return 1`
 // constant out of t's last block (t 81 -> 73); n assigned in both arms adds a
 // block t is live through (73 -> 72); the tie then favours the sites temp.
-#ifndef MATCHED_NATIVE
 #define OWN570BF0(u) ((C_vt629C5C_World*)(u)->owner_int_0c)
 static inline T629C5CCmd* Cmd570BF0() { return (T629C5CCmd*)g_game_6645c4->world_41C->sim_68; }
-#endif
 MATCH_FUNC(0x570BF0)
 int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player, int task, int force)
 {
-#ifndef MATCHED_NATIVE
     T629C5CUnit* u;
     T629C5CUnit* t;
     ai->Log_4378C0(id_40, "Entering task:  taskID=%d, oCA=%d.", task, force);
@@ -667,7 +657,7 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
             pt2[1] = (int)target_y_108 + 7;
             player->sites_1658.Clamp_564E20(pt2);
             player->sites_1658.Add_5654B0(0, pt[0], pt[1], pt2[0], pt2[1], player->info_f0->id_9c,
-                                          OWN570BF0(t)->id_9c, 0, 0, player->info_f0->clock_8c->time_10, -1);
+                                          OWN570BF0(t)->id_9c, 0, 0, player->info_f0->clock_8c->world_time_10, -1);
             ai->Log_4378C0(id_40, "      Tasking group to attack targetID=%d.", t->id_04);
             if (f10 > 2) {
                 int n;
@@ -729,9 +719,6 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
     }
     ai->Log_4378C0(id_40, "  Task ID %d (Type %s) doesn't actually need any tasking.", task, TypeName_570710());
     return 0;
-#else
-    return 0;
-#endif
 }
 
 // 0x571540 — 0 when any member stands farther from the group target than the

@@ -121,22 +121,22 @@ public:
     float tx_3c, ty_40, tz_44;       // +0x3c
     char pad_48[8];
     int field_50;                    // +0x50
-    char pad_54[0x48];
+    char pad_54[PAD(0x48, 84)];
     S412C30List ids_9c;              // +0x9c
-    char pad_ac[0x88];
-    unsigned long t_134;             // +0x134
-    unsigned long t_138;             // +0x138
-    unsigned long t_13c;             // +0x13c
-    unsigned long t_140;             // +0x140
-    unsigned long t_144;             // +0x144
-    unsigned long t_148;             // +0x148
+    char pad_ac[PAD(0x88, 132)];
+    unsigned int t_134;             // +0x134
+    unsigned int t_138;             // +0x138
+    unsigned int t_13c;             // +0x13c
+    unsigned int t_140;             // +0x140
+    unsigned int t_144;             // +0x144
+    unsigned int t_148;             // +0x148
     float px_14c, py_150, pz_154;    // +0x14c
-    char pad_158[0x10];
+    char pad_158[PAD(0x10, 20)];
     char mode_168;                   // +0x168
     char pad_169[3];
     float hx_16c, hy_170;            // +0x16c
     float timer_174;                 // +0x174
-    char pad_178[0x14];
+    char pad_178[PAD(0x14, 28)];
     int field_18c;                   // +0x18c
 };
 
@@ -154,7 +154,7 @@ struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; in
 struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y_18, z_1c, r_20; };
 class RGE_Action_Object;
 class S413Grp { public: int F_46E810(int a); int F_46C770(int id, PTRINT b); void F_46FA60(int id, int a, PTRINT caller, int b, int c); char pad_00[0xf4]; int field_f4; };
-struct S413MapDim { char pad_00[8]; int w_8; int h_c; };
+struct S413MapDim { char pad_00[PAD(8, 16)]; int w_8; int h_c; };
 // Memory record (0x34 bytes) of the unit AI's +0x60 ring (sentinel + count).
 #include "sim/S4199Rec.hpp"
 extern int __cdecl Classify_411C30(int id, int kind);
@@ -167,7 +167,6 @@ extern int __cdecl Classify_411C30(int id, int kind);
 // T_411F80 is a local view of the same object (vtable 0x61D890), named with the
 // dtor address so match.py finds ??1T_411F80. Excluded natively so the local
 // vtable/dummy slots don't affect the native layout or link.
-#ifndef MATCHED_NATIVE
 struct S9CArray {
     int* data_00;                     // +0x00
     int count_04;                     // +0x04
@@ -192,9 +191,9 @@ public:
     void* f_18;                       // +0x18
     char pad_1c[0x24 - 0x1c];
     void* f_24;                       // +0x24
-    char pad_28[0x9c - 0x28];
+    char pad_28[PAD(0x9c - 0x28, 128)];
     S9CArray arr_9c;                  // +0x9c
-    char pad_ac[0x160 - 0xac];
+    char pad_ac[PAD(0x160 - 0xac, 176)];
     void* f_160;                      // +0x160
     char pad_164[0x180 - 0x164];
     TPtList_4A6E60* f_180;            // +0x180
@@ -205,7 +204,6 @@ public:
     ~T_411F80();
 };
 
-#endif
 
 // 0x412080 — slot +0x04: save the unit AI to fd (0x4BEBD0 writes): the
 // scalar state, the order (+0x18) and notify (+0x24) lists, the +0x9C ids,
@@ -219,7 +217,6 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int len);
 // once each), an obsolete 0x1C8-byte record before g_flt_10_85_61d98c, the path list
 // (new 0x4A6E60, then 0x4A7440) when present, the +0x60 memory ring (rebuilt
 // through 0x419EB0), and the later fields with their defaults.
-#ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 extern float g_save_version_6611fc;
 extern float g_flt_10_85_61d98c, g_flt_10_48_61d988, g_flt_10_5_61d984, g_flt_11_04_61d980, g_flt_11_05_61d97c, g_flt_11_14_61d978, g_flt_11_44_61d974;
@@ -228,7 +225,6 @@ class T412530 : public UnitAIModule {
 public:
     void Load_412530(int fd);
 };
-#endif
 
 // 0x413810 — pick a target near pt: score the remembered enemies (+0x60 ring,
 // last 60 s) per class, feed the current target, the given ids and the
@@ -299,7 +295,7 @@ struct S415Rec { int id_0; unsigned char dist_4; };
 // 0x416100 — move to (x, y, z): clamp the point to the map, try up to five
 // random nudges (+-0..3 tiles) until the unit's slot +0x134 accepts it, then
 // order slot +0x17C and remember it (0x262, 0x416D50).
-struct M416100 { char pad_00[8]; int w_08; int h_0c; };
+struct M416100 { char pad_00[PAD(8, 16)]; int w_08; int h_0c; };
 
 #include <math.h>
 // Inline world getter (0x416610/0x419B20: keeps the original eax/ecx/edx rotation).
@@ -408,7 +404,7 @@ public:
     void F_419850_alias();           // also 0x419850 (identical body, linker-folded)
 
     S418930Obj* unit_04;             // +0x04
-    char pad_08[0x20];
+    char pad_08[PAD(0x20, 40)];
     int order_28;                    // +0x28
     char pad_2c[4];
     int field_30;                    // +0x30
@@ -417,13 +413,13 @@ public:
     float tx_3c, ty_40, tz_44;       // +0x3c
     float range_48;                  // +0x48
     int field_4c;                    // +0x4c
-    char pad_50[0x48];
+    char pad_50[PAD(0x48, 84)];
     unsigned int last_98;            // +0x98
-    char pad_9c[0xcd];
+    char pad_9c[PAD(0xcd, 213)];
     char mode_169;                   // +0x169
     char pad_16a[2];
     float hx_16c, hy_170;            // +0x16c
-    char pad_174[0xc];
+    char pad_174[PAD(0xc, 16)];
     S418930Map* map_180;             // +0x180
     char pad_184[4];
     unsigned int interval_188;       // +0x188
@@ -448,12 +444,10 @@ public:
 
 // C_vt62A628 — AI expert-family class (vtable 0x62A628, base C_cluster_411D20).
 
-#ifndef MATCHED_NATIVE
 // VC6-only vtable view of the +0x04 unit object: slot +0x4C takes one
 // pointer. (The native build omits these slot bodies like the ctor.)
 #include "app/C_vt61CE24.hpp"   // folded: SGHit_4E43A0, VtU588830
 
-#endif
 
 // ---- from Source/app/C_cluster_416ED0.cpp
 // C_cluster_416ED0 — bodies moved out of free_app.cpp by owner evidence
@@ -466,7 +460,6 @@ extern char g_str_noattack_64D48C[];
 extern char g_str_standground_64D498[];
 extern char g_str_unknown_64D074[];
 
-#ifndef MATCHED_NATIVE
 // 0x411D20 ctor. The stores before the 0x61D890 vptr store are member inits
 // (mem-init list; list_9c via S411List's inline ctor).
 // 2026-12-23 wave 11: matched by clearing both vectors of the ring record through Zero() (S4199Rec.hpp): the
@@ -498,9 +491,7 @@ C_cluster_411D20::C_cluster_411D20(PTRINT a, int b)
     ResetTimer_416E60();
     F_416E90_416E90(1000);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x411F60 — scalar deleting destructor: run the complete dtor, free this when
 // the low bit of the delete flag is set, and return this.
 MATCH_FUNC(0x411F60)
@@ -511,9 +502,7 @@ UnitAIModule* UnitAIModule::DeletingDtor_411F60(int flags)
         free_5F90B0(this);
     return this;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x411F80 — complete destructor: free the +0x18/+0x24/+0x160/+0x180/+0x19C
 // buffers (clearing the +0x180 point list through its +0x4A6ED0 thunk), clear the
 // +0x194/+0x198 event counts and the +0x8c ring via 419F20, then free +0x9C and
@@ -550,7 +539,6 @@ T_411F80::~T_411F80()
     ((UnitAIModule*)this)->ClearRing_419F20();
     unit_04 = 0;
 }
-#endif
 
 MATCH_FUNC(0x412080)
 void UnitAIModule::Save_412080(int fd)
@@ -627,7 +615,6 @@ void UnitAIModule::Save_412080(int fd)
     sub_4BEBD0(fd, &flag_190, 1);
 }
 
-#ifndef MATCHED_NATIVE
 // logic-check 2026-12-17: +0x10/+0x14 field flags are false positives; ours
 // writes those offsets on the record pointer, original writes [ebx+4]/[ebx+8]
 // through ebx=rec+0xc, both reaching the same fields.
@@ -761,7 +748,6 @@ void T412530::Load_412530(int fd)
     else
         flag_190 = 0;
 }
-#endif
 
 MATCH_FUNC(0x412BC0)
 PTRINT UnitAIModule::GetOwner_412BC0()
@@ -1649,7 +1635,6 @@ int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp,
     return bestId;
 }
 
-#ifndef MATCHED_NATIVE
 // Each reject has its own `ids[n++] = ..; k++; continue;`: C2 merges the three copies after register allocation, but their
 // references set the slot order (k first), the registers of cur / this and the spill of o.
 MATCH_FUNC(0x415160)
@@ -1728,9 +1713,7 @@ int UnitAIModule::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
     }
     return -1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4153F0)
 int UnitAIModule::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
 {
@@ -1805,7 +1788,6 @@ int UnitAIModule::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
     }
     return 0;
 }
-#endif
 
 // 0x4156B0 — append an (x, y) position pair to the 8-entry +0xAC ring
 // (wrapping to 0 at 8) and bump the +0x12C count; always returns 1.
@@ -2631,7 +2613,6 @@ int UnitAIModule::HasOrderType_417220(int a1)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x417250)
 void UnitAIModule::CallForHelp_417250(int id)
 {
@@ -2674,10 +2655,8 @@ void UnitAIModule::CallForHelp_417250(int id)
         }
     }
 }
-#endif
 
 #pragma function(memset)
-#ifndef MATCHED_NATIVE
 // 0x4174A0 — method_001: store the stance byte and the unit's x/y as the
 // +0x16C/+0x170 floats, then on stance 3 with either of the two town
 // coordinates call slot +0x54(1) and reset the snapshot.
@@ -2693,7 +2672,6 @@ void UnitAIModule::SetStance_4174A0(char a1)
         ClearTarget_416D20();
     }
 }
-#endif
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4174F0)
@@ -3488,7 +3466,7 @@ int UnitAIModule::AddEvent_419200(int a, int t)
         int nc = eventCap_198 * 2;
         if (nc <= 0)
             nc = 10;
-        S413Ent* p = (S413Ent*)new_5F8F60(nc * 8);
+        S413Ent* p = (S413Ent*)new_5F8F60(nc * sizeof(S413Ent));
         if (p == 0)
             return 0;
         int i = 0;
@@ -3526,7 +3504,7 @@ int UnitAIModule::AddOrder_419350(int a1, int a2, int a3, int a4, float a5, floa
 {
     int i;
     if (orderCap_14 == norders_10) {
-        S413Ord* p = (S413Ord*)new_5F8F60(orderCap_14 * 2 * 0x24);
+        S413Ord* p = (S413Ord*)new_5F8F60(orderCap_14 * 2 * sizeof(S413Ord));
         if (!p)
             return 0;
         for (i = 0; i < norders_10; i++) {

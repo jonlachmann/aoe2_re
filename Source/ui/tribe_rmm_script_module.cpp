@@ -67,12 +67,10 @@ extern int g_rms_log_73fe44;                                       // RmsParser 
 // RGE_RMM_Script_Module methods: the 0x4C5540 ctor clears the +0x2884C/
 // +0x2884D frame flags these bodies set, and 0x4CC4F0 is a slot of the derived
 // 0x623BA8 class (ctor 0x4CBD40 runs 0x4C5540). Guest-only (guest globals).
-#ifndef MATCHED_NATIVE
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_rms_log_73fe44;
 
-#endif // MATCHED_NATIVE
 
 // --- interior alias fragments ---------------------------------------------
 // 0x4C8204 / 0x4C8222 are catalog `alias` fragments of sub_4C81C0 (size 143).
@@ -260,7 +258,6 @@ char TRIBE_RMM_Script_Module::PlaceLands_4CBFC0()
 }
 
 #pragma function(strcmp)
-#ifndef MATCHED_NATIVE
 // 0x4CC4F0 — after the 4C8B20 state update, mark the current 0x2C-byte record
 // (indexed by +0x2F44C) when not inside a brace and the command id is 0x2B.
 // Returns the base handler's char result (kept in eax throughout, which is why
@@ -278,4 +275,3 @@ char RGE_RMM_Script_Module::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
         *(int*)(rec + 0x23c5c) = 1;
     return r;
 }
-#endif

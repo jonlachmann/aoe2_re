@@ -19,7 +19,7 @@ extern char g_ai_grid_b_7519C8;
 // Structure pass 2: guest data the reconstructed bodies reached through ADDR(0x...), named from their use
 // (string contents, callers); the address stays in the name (check_calls, the native guest-global sync).
 extern char g_vt_623E50[];                                   // 0x623E50 vtable
-extern char g_vt_623E5C[];                                   // 0x623E5C vtable
+extern void* g_vt_623E5C[];                                  // 0x623E5C vtable
 extern char g_DPSPGUID_TCPIP_62E3B8[];                       // 0x62E3B8 GUID {36E95EE0-8577-11CF-960C-0080C7534E82}: the DirectPlay TCP/IP service provider
 extern char g_str_unknown_64D074[];                          // 0x64D074 string "Unknown"
 extern char g_str_none_64D100[];                             // 0x64D100 string "None"

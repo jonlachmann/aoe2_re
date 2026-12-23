@@ -14,8 +14,8 @@ public:
     V_AT(2c) V_AT(2d) V_AT(2e) V_AT(2f) V_AT(30) V_AT(31) V_AT(32) V_AT(33)
     V_AT(34) V_AT(35) V_AT(36) V_AT(37) V_AT(38)
     virtual void VE4();                                        // +0xE4
-    char pad_04[0x0c - 4];
+    char pad_04[PAD(0x0c - 4, 16)];
     AttachOwner627428* f0c;       // +0x0C
-    char pad_10[0x20 - 0x10];
-    int f20;                      // +0x20
+    char pad_10[PAD(0x20 - 0x10, 32)];
+    PTRINT f20;                      // +0x20
 };

@@ -198,6 +198,56 @@ def forward(name, view, body_name, body, xtor=False, method=False):
     return "\n".join([head] + f.lines + ["}"]), None
 
 
+def class_vtables(exe, named):
+    """class -> address of its vtable in the exe: the `// vtable 0x...` comment above the class, the
+    table its constructor or destructor stores, or the address in its name"""
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    word = lambda va: int.from_bytes(exe.get_data(va - 0x400000, 4), "little")
+
+    def table(va):
+        return 0x61C000 <= va < 0x64D000 and 0x401000 <= word(va) < 0x61C000
+
+    def stored(fn, first):
+        """the table fn stores at `this`: its first (destructor) or last (constructor) such store"""
+        this, slot, found = {"ecx"}, set(), []
+        for i in md.disasm(exe.get_data(fn - 0x400000, 0x1000), fn):
+            ops = [o.strip() for o in i.op_str.split(",")]
+            if i.mnemonic == "ret":
+                break
+            if i.mnemonic == "call":
+                this -= {"eax", "ecx", "edx"}
+            if i.mnemonic != "mov" or len(ops) != 2:
+                continue
+            dst, src = ops
+            m = re.fullmatch(r"dword ptr \[(\w+)\]", dst)
+            if m and m.group(1) in this and src.startswith("0x") and table(int(src, 16)):
+                found.append(int(src, 16))
+            elif src in this or src in slot:
+                (slot if "[" in dst else this).add(dst)
+            else:
+                this.discard(dst)
+        return (found[0] if first else found[-1]) if found else None
+
+    out = {}
+    for va, (cls, kind, _, _) in match.xtor_markers().items():
+        t = stored(va, kind == "1")
+        if t:
+            out.setdefault(cls, t)
+    for s, va in named.items():
+        cls = s.rpartition("/")[0].rpartition("::")
+        t = cls[0] not in out and stored(va, cls[2].startswith("~"))
+        if t:
+            out[cls[0]] = t
+    for p in glob.glob(ROOT + "/Source/**/*.?pp", recursive=True):
+        if "/lifted/" not in p:
+            for m in re.finditer(r"^// vtable 0x([0-9A-F]{6})\b[^\n]*\n(?:(?://|#)[^\n]*\n|\n)*(?:class|struct) (\w+)[^;{]*\{",
+                                 open(p, encoding="latin1").read(), re.M):
+                if table(int(m.group(1), 16)):
+                    out[m.group(2)] = int(m.group(1), 16)
+    return out, table
+
+
 def abi_report(sigs, dem):
     """calls that already link, but where caller and body disagree about pointers or floats"""
     kind = lambda t: t if t in ("ptr", "i64", "float", "double") else "int"
@@ -253,7 +303,8 @@ def main():
     # the most telling declaration: a type of known size, then the most common
     wanted = {s: max(data[s], key=lambda t: (not t.startswith("[0 x"), "ptr" in t, data[s][t], t))
               for s in need if s in data and not s.startswith(("_ZTV", "_ZTI"))}
-    need = [s for s in need if s not in wanted]
+    cxx = [s for s in need if s.startswith(("_ZTV", "_ZTI")) and "__cxxabiv1" not in s]
+    need = [s for s in need if s not in wanted and s not in cxx]
     imports = {s[6:-7] for s in wanted if s.startswith("g_iat_")}
     need = sorted(set(need) | {i for i in imports if i not in defined and i not in allow})
     dem = demangle(["_" + s for s in set(need) | set(defined)])
@@ -345,6 +396,17 @@ def main():
         return "native_unbound_%06X" % va
 
     globs = native_data.Data(args.exe, wanted, func_at)
+    vts, table = class_vtables(exe, {k: v for k, v in targets.items() if (lambda c: c[2].lstrip("~") == c[0])(k.rpartition("/")[0].rpartition("::"))})
+    unknown = []
+    for s in cxx:
+        cls = re.sub(r"^_ZT[VI]\d+", "", s)
+        m = re.search(r"(?:^|_)vt([0-9A-F]{6})", cls)
+        va = vts.get(cls) or (m and table(int(m.group(1), 16)) and int(m.group(1), 16))
+        if s.startswith("_ZTV") and va:
+            globs.cxx_vtable(s, va)
+        else:
+            globs.out.append('@"%s" = constant [64 x ptr] zeroinitializer, align 16' % s)
+            unknown += [cls] if s.startswith("_ZTV") else []
     data_ir = globs.finish()
     bodies = {result[s]["symbol"] for s in need if result[s]["body"] and result[s]["symbol"]} | {f for f in globs.funcs if not f.startswith("native_unbound_")}
     stubs = [s for s in need if not result[s]["body"]]
@@ -386,6 +448,8 @@ def main():
     open(B + "/globals_overlap.txt", "w").write("\n".join(globs.notes) + "\n")
     print("globals that contain other named globals: %d (globals_overlap.txt)" % len(globs.notes))
     print("linked calls whose result type disagrees with the body: %d (abi.txt)" % len(rep))
+    print("%d class vtables from the exe; %d classes without a known one (no slots): %s"
+          % (sum(s.startswith("_ZTV") for s in cxx) - len(unknown), len(unknown), " ".join(sorted(unknown))))
     print("stubs left, by reason (stubs.txt):")
     for w, n in collections.Counter(re.sub(r" \d+ for \d+| \w+ for \w+$", "", result[s]["why"]) for s in stubs).most_common():
         print("  stub: %-40s %d" % (w, n))

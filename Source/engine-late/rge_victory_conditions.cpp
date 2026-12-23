@@ -18,7 +18,7 @@ extern char g_vt_62C5A4;
 // and from version 1.0 the +0x1C/+0x18 score items (2.0 adds +0x20/+0x24).
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
 MATCH_FUNC(0x5CFFB0)
-RGE_Victory_Conditions* RGE_Victory_Conditions::Load_5CFFB0(ScorePlayer5C30C0* owner, int fd, int* remap,
+RGE_Victory_Conditions* RGE_Victory_Conditions::Load_5CFFB0(RGE_Player* owner, int fd, int* remap,
                                                  char has_ver)
 {
     int o24;
@@ -39,7 +39,7 @@ RGE_Victory_Conditions* RGE_Victory_Conditions::Load_5CFFB0(ScorePlayer5C30C0* o
     ScoreNode5C30C0** link = &head_4;
     owner_C = owner;
     for (i = 0; i < node_count_8; i++) {
-        ScoreNode5C30C0* n = (ScoreNode5C30C0*)calloc_5F8FF0(1, 0x34);
+        ScoreNode5C30C0* n = (ScoreNode5C30C0*)calloc_5F8FF0(1, sizeof(ScoreNode5C30C0));
         rge_read_4BE980(fd, &n->type, 1);
         rge_read_4BE980(fd, &n->obj_type, 4);
         rge_read_4BE980(fd, &pid, 4);
@@ -61,8 +61,8 @@ RGE_Victory_Conditions* RGE_Victory_Conditions::Load_5CFFB0(ScorePlayer5C30C0* o
         *link = n;
         link = &n->next_30;
         if (o24 >= 0) {
-            for (int j = 0; j < owner_C->world->player_count_48; j++) {
-                n->obj_24 = ((ScorePlayer5C30C0**)owner_C->world->players_4c)[j]->objects->Find_49AA90(o24);
+            for (int j = 0; j < owner_C->world_8c->player_count_48; j++) {
+                n->obj_24 = ((ScoreObjList5C30C0*)((RGE_Player**)owner_C->world_8c->players_4c)[j]->list_78)->Find_49AA90(o24);
                 if (n->obj_24)
                     break;
             }
@@ -70,14 +70,14 @@ RGE_Victory_Conditions* RGE_Victory_Conditions::Load_5CFFB0(ScorePlayer5C30C0* o
         if (o24 >= 0 && !n->obj_24)
             *kind = 3;
         if (o28 >= 0)
-            n->obj_28 = owner_C->objects->Find_49AA90(o28);
+            n->obj_28 = ((ScoreObjList5C30C0*)owner_C->list_78)->Find_49AA90(o28);
         if (pid >= 0) {
             if (remap)
                 pid = remap[pid];
             if (pid >= 0) {
-                n->player = ((ScorePlayer5C30C0**)owner_C->world->players_4c)[pid];
+                n->player = ((RGE_Player**)owner_C->world_8c->players_4c)[pid];
                 if (n->player && !n->obj_28 && o28 >= 0)
-                    n->obj_28 = n->player->objects->Find_49AA90(o28);
+                    n->obj_28 = ((ScoreObjList5C30C0*)n->player->list_78)->Find_49AA90(o28);
             } else
                 *kind = 3;
         } else
@@ -123,7 +123,7 @@ RGE_Victory_Conditions* RGE_Victory_Conditions::Load_5CFFB0(ScorePlayer5C30C0* o
 }
 
 MATCH_FUNC(0x5D0370)
-RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5D0370(ScorePlayer5C30C0* owner)
+RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5D0370(RGE_Player* owner)
 {
     owner_C = owner;
     SET_VTABLE(this, 62CBAC);
@@ -171,7 +171,7 @@ void RGE_Victory_Conditions::Save_5D03F0(int fd)
     int o28;
     for (ScoreNode5C30C0* n = head_4; n; n = n->next_30) {
         if (n->player)
-            pid = n->player->id;
+            pid = n->player->player_id;
         else
             pid = -1;
         if (n->obj_24)
@@ -285,17 +285,14 @@ done:
 
 // 0x5D0700 — refresh every live item (+0x14 list, vslot 0) and node (+0x04
 // list, vslot 1; kinds 1 and 3 are skipped), then settle +0x10 (0x5D0620).
-#ifndef MATCHED_NATIVE
 class V5D0700 {
 public:
     virtual void Item(ScoreItem5C30C0* it);
     virtual void Node(ScoreNode5C30C0* n);
 };
-#endif
 MATCH_FUNC(0x5D0700)
 unsigned char RGE_Victory_Conditions::Refresh_5D0700()
 {
-#ifndef MATCHED_NATIVE
     ScoreItem5C30C0* it;
     for (it = items_14; it; it = it->next_24)
         if (it->disabled != 3 && it->disabled != 1)
@@ -305,7 +302,6 @@ unsigned char RGE_Victory_Conditions::Refresh_5D0700()
         if (n->kind_2e != 3 && n->kind_2e != 1)
             ((V5D0700*)this)->Node(n);
     Check_5D0620();
-#endif
     return state_10;
 }
 
@@ -377,15 +373,15 @@ void RGE_Victory_Conditions::Destroy_5D08E0(ScoreNode5C30C0* n)
         return;
     }
     if (n->kind_2e == 0) {
-        if (((ScorePlayer5C30C0*)o->owner_0c) == owner_C
-            || (n->allied_2d && owner_C->allied_victory
-                && owner_C->diplomacy[o->owner_0c->player_id] == 0
-                && ((ScorePlayer5C30C0*)o->owner_0c)->diplomacy[owner_C->id] == 0
+        if (((RGE_Player*)o->owner_0c) == owner_C
+            || (n->allied_2d && owner_C->b154
+                && ((unsigned char*)owner_C->diplomacy)[o->owner_0c->player_id] == 0
+                && ((unsigned char*)((RGE_Player*)o->owner_0c)->diplomacy)[owner_C->player_id] == 0
                 && o->owner_0c->b154))
             n->kind_2e = 2;
     } else if (n->kind_2e == 2) {
-        if (((ScorePlayer5C30C0*)o->owner_0c) != owner_C
-            && (!n->allied_2d || owner_C->diplomacy[o->owner_0c->player_id] != 0))
+        if (((RGE_Player*)o->owner_0c) != owner_C
+            && (!n->allied_2d || ((unsigned char*)owner_C->diplomacy)[o->owner_0c->player_id] != 0))
             n->kind_2e = 0;
     }
 }
@@ -395,9 +391,9 @@ void RGE_Victory_Conditions::Destroy_5D08E0(ScoreNode5C30C0* n)
 MATCH_FUNC(0x5D09A0)
 void RGE_Victory_Conditions::Count_5D09A0(ScoreNode5C30C0* n)
 {
-    ScorePlayer5C30C0* me = owner_C;
+    RGE_Player* me = owner_C;
     int cnt = 0;
-    ScoreObjList5C30C0* l = me->objects;
+    ScoreObjList5C30C0* l = ((ScoreObjList5C30C0*)me->list_78);
     RGE_Static_Object** objs = l->objs;
     int count = l->count;
     int j;
@@ -406,15 +402,15 @@ void RGE_Victory_Conditions::Count_5D09A0(ScoreNode5C30C0* n)
         if (o->master_08->copy_id_12 == n->obj_type && o->object_state_48 == 2)
             cnt++;
     }
-    if (n->allied_2d && me->allied_victory) {
-        RGE_Game_World* w = me->world;
-        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)w->players_4c);
+    if (n->allied_2d && me->b154) {
+        RGE_Game_World* w = me->world_8c;
+        RGE_Player** pl = ((RGE_Player**)w->players_4c);
         int np = w->player_count_48;
         for (int i = 1; i < np; i++) {
-            if (me->diplomacy[i] == 0) {
-                ScorePlayer5C30C0* p = pl[i];
-                if (p->diplomacy[me->id] == 0 && i != me->id && p->allied_victory) {
-                    l = p->objects;
+            if (((unsigned char*)me->diplomacy)[i] == 0) {
+                RGE_Player* p = pl[i];
+                if (((unsigned char*)p->diplomacy)[me->player_id] == 0 && i != me->player_id && p->b154) {
+                    l = ((ScoreObjList5C30C0*)p->list_78);
                     objs = l->objs;
                     count = l->count;
                     for (j = 0; j < count; j++) {
@@ -437,8 +433,8 @@ MATCH_FUNC(0x5D0AC0)
 void RGE_Victory_Conditions::CountArea_5D0AC0(ScoreNode5C30C0* n)
 {
     int cnt = 0;
-    ScorePlayer5C30C0* me = owner_C;
-    ScoreObjList5C30C0* l = me->objects;
+    RGE_Player* me = owner_C;
+    ScoreObjList5C30C0* l = ((ScoreObjList5C30C0*)me->list_78);
     RGE_Static_Object** objs = l->objs;
     int count = l->count;
     int j;
@@ -448,15 +444,15 @@ void RGE_Victory_Conditions::CountArea_5D0AC0(ScoreNode5C30C0* n)
             && o->world_x_38 >= n->x0 && o->world_x_38 <= n->x1 && o->world_y_3c >= n->y0 && o->world_y_3c <= n->y1)
             cnt++;
     }
-    if (n->allied_2d && me->allied_victory) {
-        RGE_Game_World* w = me->world;
-        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)w->players_4c);
+    if (n->allied_2d && me->b154) {
+        RGE_Game_World* w = me->world_8c;
+        RGE_Player** pl = ((RGE_Player**)w->players_4c);
         int np = w->player_count_48;
         for (int i = 1; i < np; i++) {
-            if (me->diplomacy[i] == 0) {
-                ScorePlayer5C30C0* p = pl[i];
-                if (p->diplomacy[me->id] == 0 && i != me->id && p->allied_victory) {
-                    l = p->objects;
+            if (((unsigned char*)me->diplomacy)[i] == 0) {
+                RGE_Player* p = pl[i];
+                if (((unsigned char*)p->diplomacy)[me->player_id] == 0 && i != me->player_id && p->b154) {
+                    l = ((ScoreObjList5C30C0*)p->list_78);
                     objs = l->objs;
                     count = l->count;
                     for (j = 0; j < count; j++) {
@@ -502,7 +498,7 @@ void RGE_Victory_Conditions::Lost_5D0C80(ScoreNode5C30C0* n)
     int count;
     int j;
     if (n->player) {
-        l = n->player->objects;
+        l = ((ScoreObjList5C30C0*)n->player->list_78);
         objs = l->objs;
         count = l->count;
         for (j = 0; j < count; j++) {
@@ -511,10 +507,10 @@ void RGE_Victory_Conditions::Lost_5D0C80(ScoreNode5C30C0* n)
                 n->amount_20++;
         }
     } else {
-        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
-        for (int i = 0; i < owner_C->world->player_count_48; i++) {
-            if (owner_C->diplomacy[i]) {
-                l = pl[i]->objects;
+        RGE_Player** pl = ((RGE_Player**)owner_C->world_8c->players_4c);
+        for (int i = 0; i < owner_C->world_8c->player_count_48; i++) {
+            if (((unsigned char*)owner_C->diplomacy)[i]) {
+                l = ((ScoreObjList5C30C0*)pl[i]->list_78);
                 objs = l->objs;
                 count = l->count;
                 for (j = 0; j < count; j++) {
@@ -538,7 +534,7 @@ void RGE_Victory_Conditions::NoneLeft_5D0D60(ScoreNode5C30C0* n)
     int count;
     int j;
     if (n->player) {
-        l = n->player->objects;
+        l = ((ScoreObjList5C30C0*)n->player->list_78);
         objs = l->objs;
         count = l->count;
         for (j = 0; j < count; j++) {
@@ -550,13 +546,13 @@ void RGE_Victory_Conditions::NoneLeft_5D0D60(ScoreNode5C30C0* n)
         n->kind_2e = 2;
         return;
     }
-    ScorePlayer5C30C0* me = owner_C;
-    RGE_Game_World* w = me->world;
-    ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)w->players_4c);
+    RGE_Player* me = owner_C;
+    RGE_Game_World* w = me->world_8c;
+    RGE_Player** pl = ((RGE_Player**)w->players_4c);
     int np = w->player_count_48;
     for (int i = 0; i < np; i++) {
-        if (me->diplomacy[i] != 0 && i != me->id) {
-            l = pl[i]->objects;
+        if (((unsigned char*)me->diplomacy)[i] != 0 && i != me->player_id) {
+            l = ((ScoreObjList5C30C0*)pl[i]->list_78);
             objs = l->objs;
             count = l->count;
             for (j = 0; j < count; j++) {
@@ -574,9 +570,9 @@ void RGE_Victory_Conditions::NoneLeft_5D0D60(ScoreNode5C30C0* n)
 MATCH_FUNC(0x5D0E60)
 void RGE_Victory_Conditions::Defeated_5D0E60(ScoreNode5C30C0* n)
 {
-    ScorePlayer5C30C0* p = n->player;
+    RGE_Player* p = n->player;
     if (p) {
-        if (p->state_a2 != 2)
+        if (p->b_a2 != 2)
             n->kind_2e = 0;
         else
             n->kind_2e = 2;
@@ -638,16 +634,16 @@ void RGE_Victory_Conditions::Near_5D0F00(ScoreNode5C30C0* n)
 MATCH_FUNC(0x5D0FD0)
 void RGE_Victory_Conditions::Attr_5D0FD0(ScoreNode5C30C0* n)
 {
-    ScorePlayer5C30C0* me = owner_C;
+    RGE_Player* me = owner_C;
     if (me == 0)
         return;
-    float v = me->attributes[n->amount_1c];
-    if (n->allied_2d && me->allied_victory) {
-        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)me->world->players_4c);
-        for (int i = me->world->player_count_48 - 1; i >= 0; i--) {
-            if (me->diplomacy[i] == 0 && pl[i]->diplomacy[me->id] == 0
-                && i != me->id && pl[i]->allied_victory)
-                v += pl[i]->attributes[n->amount_1c];
+    float v = me->attrs[n->amount_1c];
+    if (n->allied_2d && me->b154) {
+        RGE_Player** pl = ((RGE_Player**)me->world_8c->players_4c);
+        for (int i = me->world_8c->player_count_48 - 1; i >= 0; i--) {
+            if (((unsigned char*)me->diplomacy)[i] == 0 && ((unsigned char*)pl[i]->diplomacy)[me->player_id] == 0
+                && i != me->player_id && pl[i]->b154)
+                v += pl[i]->attrs[n->amount_1c];
         }
     }
     if (v >= (float)n->amount_20)
@@ -665,13 +661,13 @@ void RGE_Victory_Conditions::Explored_5D1080(ScoreNode5C30C0* n)
         return;
     if (owner_C == 0)
         return;
-    if (n->allied_2d && owner_C->allied_victory) {
-        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
-        for (int i = owner_C->world->player_count_48 - 1; i >= 0; i--) {
-            if ((owner_C->diplomacy[i] == 0 && pl[i]->diplomacy[owner_C->id] == 0
-                 && pl[i]->allied_victory)
-                || i == owner_C->id) {
-                if (pl[i]->explore->Ratio_5DDCF0() * 100.0f >= (float)n->amount_20) {
+    if (n->allied_2d && owner_C->b154) {
+        RGE_Player** pl = ((RGE_Player**)owner_C->world_8c->players_4c);
+        for (int i = owner_C->world_8c->player_count_48 - 1; i >= 0; i--) {
+            if ((((unsigned char*)owner_C->diplomacy)[i] == 0 && ((unsigned char*)pl[i]->diplomacy)[owner_C->player_id] == 0
+                 && pl[i]->b154)
+                || i == owner_C->player_id) {
+                if (((VisGrid*)pl[i]->visible_88)->Ratio_5DDCF0() * 100.0f >= (float)n->amount_20) {
                     n->kind_2e = 2;
                     return;
                 }
@@ -679,7 +675,7 @@ void RGE_Victory_Conditions::Explored_5D1080(ScoreNode5C30C0* n)
         }
         return;
     }
-    if (owner_C->explore->Ratio_5DDCF0() * 100.0f >= (float)n->amount_20)
+    if (((VisGrid*)owner_C->visible_88)->Ratio_5DDCF0() * 100.0f >= (float)n->amount_20)
         n->kind_2e = 2;
 }
 
@@ -691,12 +687,12 @@ void RGE_Victory_Conditions::Score_5D1170(ScoreNode5C30C0* n)
         return;
     PTRINT total = total_1C;
     int cnt = 1;
-    if (n->allied_2d && owner_C->allied_victory) {
-        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
-        for (int i = owner_C->world->player_count_48 - 1; i >= 0; i--) {
-            if (owner_C->diplomacy[i] == 0 && pl[i]->diplomacy[owner_C->id] == 0
-                && i != owner_C->id && pl[i]->allied_victory) {
-                total += pl[i]->score->Get_4A2060();
+    if (n->allied_2d && owner_C->b154) {
+        RGE_Player** pl = ((RGE_Player**)owner_C->world_8c->players_4c);
+        for (int i = owner_C->world_8c->player_count_48 - 1; i >= 0; i--) {
+            if (((unsigned char*)owner_C->diplomacy)[i] == 0 && ((unsigned char*)pl[i]->diplomacy)[owner_C->player_id] == 0
+                && i != owner_C->player_id && pl[i]->b154) {
+                total += ((RGE_Victory_Conditions*)pl[i]->score_84)->Get_4A2060();
                 cnt++;
             }
         }
@@ -712,7 +708,7 @@ void RGE_Victory_Conditions::Score_5D1170(ScoreNode5C30C0* n)
 MATCH_FUNC(0x5D1230)
 ScoreNode5C30C0* RGE_Victory_Conditions::NewNode_5D1230(unsigned char group, unsigned char allied)
 {
-    ScoreNode5C30C0* n = (ScoreNode5C30C0*)calloc_5F8FF0(1, 0x34);
+    ScoreNode5C30C0* n = (ScoreNode5C30C0*)calloc_5F8FF0(1, sizeof(ScoreNode5C30C0));
     if (n) {
         n->kind_2e = 0;
         n->group_2c = group;
@@ -733,7 +729,7 @@ bool RGE_Victory_Conditions::AddDestroy_5D1270(unsigned char group, RGE_Static_O
     if (n) {
         n->type = 0;
         n->obj_28 = obj;
-        n->player = ((ScorePlayer5C30C0*)obj->owner_0c);
+        n->player = ((RGE_Player*)obj->owner_0c);
         return true;
     }
     return false;
@@ -780,7 +776,7 @@ bool RGE_Victory_Conditions::AddKeep_5D1320(unsigned char group, RGE_Static_Obje
     if (n) {
         n->type = 2;
         n->obj_28 = obj;
-        n->player = ((ScorePlayer5C30C0*)obj->owner_0c);
+        n->player = ((RGE_Player*)obj->owner_0c);
         return true;
     }
     return false;
@@ -788,7 +784,7 @@ bool RGE_Victory_Conditions::AddKeep_5D1320(unsigned char group, RGE_Static_Obje
 
 // 0x5D1350 — condition 3: player loses `count` units of type `obj_type`.
 MATCH_FUNC(0x5D1350)
-bool RGE_Victory_Conditions::AddLost_5D1350(unsigned char group, int obj_type, int count, ScorePlayer5C30C0* player)
+bool RGE_Victory_Conditions::AddLost_5D1350(unsigned char group, int obj_type, int count, RGE_Player* player)
 {
     ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
     if (n) {
@@ -803,7 +799,7 @@ bool RGE_Victory_Conditions::AddLost_5D1350(unsigned char group, int obj_type, i
 
 // 0x5D1390 — condition 9: player has no units of type `obj_type` left.
 MATCH_FUNC(0x5D1390)
-bool RGE_Victory_Conditions::AddNoneLeft_5D1390(unsigned char group, int obj_type, ScorePlayer5C30C0* player)
+bool RGE_Victory_Conditions::AddNoneLeft_5D1390(unsigned char group, int obj_type, RGE_Player* player)
 {
     ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
     if (n) {
@@ -817,7 +813,7 @@ bool RGE_Victory_Conditions::AddNoneLeft_5D1390(unsigned char group, int obj_typ
 
 // 0x5D13C0 — condition 10: player defeated.
 MATCH_FUNC(0x5D13C0)
-bool RGE_Victory_Conditions::AddDefeated_5D13C0(unsigned char group, ScorePlayer5C30C0* player)
+bool RGE_Victory_Conditions::AddDefeated_5D13C0(unsigned char group, RGE_Player* player)
 {
     ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
     if (n) {
@@ -837,7 +833,7 @@ bool RGE_Victory_Conditions::AddNear_5D13F0(unsigned char group, RGE_Static_Obje
         n->type = 5;
         n->obj_24 = a;
         n->obj_28 = b;
-        n->player = ((ScorePlayer5C30C0*)b->owner_0c);
+        n->player = ((RGE_Player*)b->owner_0c);
         return true;
     }
     return false;
@@ -865,7 +861,7 @@ bool RGE_Victory_Conditions::AddInArea_5D1430(unsigned char group, RGE_Static_Ob
 MATCH_FUNC(0x5D1470)
 bool RGE_Victory_Conditions::AddAttr_5D1470(unsigned char group, int attr, int amount, unsigned char allied)
 {
-    if (owner_C && attr >= 0 && attr < owner_C->num_attributes) {
+    if (owner_C && attr >= 0 && attr < owner_C->attr_count) {
         ScoreNode5C30C0* n = NewNode_5D1230(group, allied);
         if (n) {
             n->type = 6;
@@ -947,11 +943,11 @@ char* RGE_Victory_Conditions::Describe_5D15A0(ScoreNode5C30C0* n)
         sprintf(buf, "Capture %s", ((char*)(void*)n->obj_24->master_08->name_08));
         break;
     case 1:
-        sprintf(buf, "Create %d %s", n->amount_1c, ((char*)(void*)n->player->masters_74[n->obj_type]->name_08));
+        sprintf(buf, "Create %d %s", n->amount_1c, ((char*)(void*)((RGE_Master_Static_Object**)n->player->masters_74)[n->obj_type]->name_08));
         break;
     case 8:
         sprintf(buf, "Create %d %s in area (%f, %f) - (%f, %f)", n->amount_1c,
-                ((char*)(void*)n->player->masters_74[n->obj_type]->name_08), (double)n->x0, (double)n->y0,
+                ((char*)(void*)((RGE_Master_Static_Object**)n->player->masters_74)[n->obj_type]->name_08), (double)n->x0, (double)n->y0,
                 (double)n->x1, (double)n->y1);
         break;
     case 2:
@@ -959,11 +955,11 @@ char* RGE_Victory_Conditions::Describe_5D15A0(ScoreNode5C30C0* n)
         break;
     case 3:
         sprintf(buf, "Destroy %d %s of player %d", n->amount_1c,
-                ((char*)(void*)n->player->masters_74[n->obj_type]->name_08), n->player->id);
+                ((char*)(void*)((RGE_Master_Static_Object**)n->player->masters_74)[n->obj_type]->name_08), n->player->player_id);
         break;
     case 9:
-        sprintf(buf, "Destroy all %s of player %d", ((char*)(void*)n->player->masters_74[n->obj_type]->name_08),
-                n->player->id);
+        sprintf(buf, "Destroy all %s of player %d", ((char*)(void*)((RGE_Master_Static_Object**)n->player->masters_74)[n->obj_type]->name_08),
+                n->player->player_id);
         break;
     case 4:
         sprintf(buf, "Bring %s to area (%f, %f) - (%f, %f)", ((char*)(void*)n->obj_24->master_08->name_08),
@@ -1016,7 +1012,7 @@ ScoreItem5C30C0* RGE_Victory_Conditions::NewItem_5D17E0(unsigned char tag2, unsi
 #ifdef MATCHED_NATIVE
     return 0;   // the +0x14 list keeps guest pointers in an int field
 #else
-    ScoreItem5C30C0* it = (ScoreItem5C30C0*)calloc_5F8FF0(1, 0x28);
+    ScoreItem5C30C0* it = (ScoreItem5C30C0*)calloc_5F8FF0(1, sizeof(ScoreItem5C30C0));
     if (it) {
         it->disabled = 0;
         it->attr = -1;
@@ -1041,7 +1037,6 @@ ScoreItem5C30C0* RGE_Victory_Conditions::NewItem_5D17E0(unsigned char tag2, unsi
 MATCH_FUNC(0x5D1840)
 void RGE_Victory_Conditions::RemoveItem_5D1840(ScoreItem5C30C0* it)
 {
-#ifndef MATCHED_NATIVE
     ScoreItem5C30C0** link = &items_14;
     ScoreItem5C30C0* p;
     for (p = items_14; p; p = p->next_24) {
@@ -1053,13 +1048,12 @@ void RGE_Victory_Conditions::RemoveItem_5D1840(ScoreItem5C30C0* it)
         }
         link = &p->next_24;
     }
-#endif
 }
 
 MATCH_FUNC(0x5D1880)
 bool RGE_Victory_Conditions::AddCat0_5D1880(unsigned char tag4, unsigned char tag2, int attr, int divisor, int points)
 {
-    if (owner_C && attr >= 0 && attr < owner_C->num_attributes) {
+    if (owner_C && attr >= 0 && attr < owner_C->attr_count) {
         ScoreItem5C30C0* it = NewItem_5D17E0(tag2, tag4);
         if (it) {
             it->type = 0;
@@ -1075,8 +1069,8 @@ bool RGE_Victory_Conditions::AddCat0_5D1880(unsigned char tag4, unsigned char ta
 MATCH_FUNC(0x5D18D0)
 bool RGE_Victory_Conditions::AddCat7_5D18D0(unsigned char tag4, unsigned char tag2, int attr, int attr2, int divisor, int points)
 {
-    if (owner_C && attr >= 0 && attr < owner_C->num_attributes
-        && attr2 >= 0 && attr2 < owner_C->num_attributes) {
+    if (owner_C && attr >= 0 && attr < owner_C->attr_count
+        && attr2 >= 0 && attr2 < owner_C->attr_count) {
         ScoreItem5C30C0* it = NewItem_5D17E0(tag2, tag4);
         if (it) {
             it->type = 7;
@@ -1093,7 +1087,7 @@ bool RGE_Victory_Conditions::AddCat7_5D18D0(unsigned char tag4, unsigned char ta
 MATCH_FUNC(0x5D1930)
 bool RGE_Victory_Conditions::AddCat3_5D1930(unsigned char tag4, unsigned char tag2, int attr, int divisor, int points)
 {
-    if (owner_C && attr >= 0 && attr < owner_C->num_attributes) {
+    if (owner_C && attr >= 0 && attr < owner_C->attr_count) {
         ScoreItem5C30C0* it = NewItem_5D17E0(tag2, tag4);
         if (it) {
             it->type = 3;
@@ -1109,7 +1103,7 @@ bool RGE_Victory_Conditions::AddCat3_5D1930(unsigned char tag4, unsigned char ta
 MATCH_FUNC(0x5D1980)
 bool RGE_Victory_Conditions::AddCat4_5D1980(unsigned char tag4, unsigned char tag2, int attr, int divisor, int points)
 {
-    if (owner_C && attr >= 0 && attr < owner_C->num_attributes) {
+    if (owner_C && attr >= 0 && attr < owner_C->attr_count) {
         ScoreItem5C30C0* it = NewItem_5D17E0(tag2, tag4);
         if (it) {
             it->type = 4;
@@ -1126,7 +1120,7 @@ MATCH_FUNC(0x5D19D0)
 void RGE_Victory_Conditions::UpdateAttr_5D19D0(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        int v = (int)owner_C->attributes[it->attr];
+        int v = (int)owner_C->attrs[it->attr];
         int n;
         it->best = (float)v;
         if (it->divisor == 0 || (n = v / it->divisor) < 0)
@@ -1143,9 +1137,9 @@ MATCH_FUNC(0x5D1A30)
 void RGE_Victory_Conditions::UpdateDiff_5D1A30(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        int a = (int)owner_C->attributes[it->attr];
+        int a = (int)owner_C->attrs[it->attr];
         it->best = (float)a;
-        int b = (int)owner_C->attributes[it->attr2];
+        int b = (int)owner_C->attrs[it->attr2];
         int n;
         it->best2 = (float)b;
         if (it->divisor == 0 || (n = (a - b) / it->divisor) < 0)
@@ -1165,17 +1159,17 @@ MATCH_FUNC(0x5D1AC0)
 void RGE_Victory_Conditions::UpdateCat1_5D1AC0(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        ScorePlayer5C30C0* o = owner_C;
+        RGE_Player* o = owner_C;
         int off = it->attr * 4;
-        int v = (int)*(float*)((char*)o->attributes + off);
+        int v = (int)*(float*)((char*)o->attrs + off);
         int pts = it->points;
-        ScorePlayer5C30C0** players = ((ScorePlayer5C30C0**)o->world->players_4c);
+        RGE_Player** players = ((RGE_Player**)o->world_8c->players_4c);
         it->best = (float)v;
         int thr = it->divisor;
         if (v < thr)
             return;
-        for (int i = 0; i < owner_C->world->player_count_48; i++) {
-            if (i != owner_C->id && (float)thr <= *(float*)((char*)players[i]->attributes + off)) {
+        for (int i = 0; i < owner_C->world_8c->player_count_48; i++) {
+            if (i != owner_C->player_id && (float)thr <= *(float*)((char*)players[i]->attrs + off)) {
                 it->disabled = 1;
                 return;
             }
@@ -1195,21 +1189,21 @@ MATCH_FUNC(0x5D1B90)
 void RGE_Victory_Conditions::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        int v = (int)owner_C->attributes[it->attr];
+        int v = (int)owner_C->attrs[it->attr];
         float f = (float)v;
         int s = it->points;
         it->best = f;
-        ScorePlayer5C30C0** players = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
+        RGE_Player** players = ((RGE_Player**)owner_C->world_8c->players_4c);
         if (v < it->divisor)
             s = 0;
         else {
-            for (int i = 1; i < owner_C->world->player_count_48; i++) {
-                if (i != owner_C->id) {
-                    if (players[i]->attributes[it->attr] > f) {
+            for (int i = 1; i < owner_C->world_8c->player_count_48; i++) {
+                if (i != owner_C->player_id) {
+                    if (players[i]->attrs[it->attr] > f) {
                         s = 0;
                         break;
                     }
-                    if (players[i]->attributes[it->attr] == f)
+                    if (players[i]->attrs[it->attr] == f)
                         s = it->value;
                 }
             }
@@ -1227,21 +1221,21 @@ MATCH_FUNC(0x5D1C80)
 void RGE_Victory_Conditions::UpdateCat3_5D1C80(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        int v = (int)owner_C->attributes[it->attr];
+        int v = (int)owner_C->attrs[it->attr];
         float f = (float)v;
         int s = it->points;
         it->best = f;
-        ScorePlayer5C30C0** players = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
+        RGE_Player** players = ((RGE_Player**)owner_C->world_8c->players_4c);
         if (v < it->divisor)
             s = 0;
         else {
-            for (int i = 1; i < owner_C->world->player_count_48; i++) {
-                if (i != owner_C->id) {
-                    if (players[i]->attributes[it->attr] < f) {
+            for (int i = 1; i < owner_C->world_8c->player_count_48; i++) {
+                if (i != owner_C->player_id) {
+                    if (players[i]->attrs[it->attr] < f) {
                         s = 0;
                         break;
                     }
-                    if (players[i]->attributes[it->attr] == f)
+                    if (players[i]->attrs[it->attr] == f)
                         s = it->value;
                 }
             }
@@ -1259,15 +1253,15 @@ MATCH_FUNC(0x5D1D70)
 void RGE_Victory_Conditions::UpdateMost_5D1D70(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        int v = (int)owner_C->attributes[it->attr];
+        int v = (int)owner_C->attrs[it->attr];
         float f = (float)v;
         if (f > it->best)
             it->best = f;
-        ScorePlayer5C30C0** players = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
-        for (int i = 1; i < owner_C->world->player_count_48; i++) {
-            if (i != owner_C->id) {
-                if ((float)it->divisor <= players[i]->attributes[it->attr])
-                    it->divisor = (int)players[i]->attributes[it->attr];
+        RGE_Player** players = ((RGE_Player**)owner_C->world_8c->players_4c);
+        for (int i = 1; i < owner_C->world_8c->player_count_48; i++) {
+            if (i != owner_C->player_id) {
+                if ((float)it->divisor <= players[i]->attrs[it->attr])
+                    it->divisor = (int)players[i]->attrs[it->attr];
             }
         }
         int s;
@@ -1288,7 +1282,7 @@ MATCH_FUNC(0x5D1E60)
 void RGE_Victory_Conditions::UpdateRatio_5D1E60(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        float f = (float)(int)owner_C->attributes[it->attr];
+        float f = (float)(int)owner_C->attrs[it->attr];
         if (f > it->best)
             it->best = f;
         int s = (int)(it->best / (float)it->divisor) * it->points;

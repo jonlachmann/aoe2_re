@@ -60,16 +60,7 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: TArrWorld
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 // The reference unit of 0x49A6F0.
-class TArrUnitRef {
-public:
-    char pad_00[8];
-    RGE_Master_Static_Object* info_8;                     // +0x08
-    RGE_Player* player_c;                 // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38;                           // +0x38
-    float y_3c;                           // +0x3C
-    unsigned char Zone_52BDB0(int x, int y);
-};
+#include "sim/C_vt627094.hpp"   // folded: Obj55FA40, U403FC0, U403490, U4093F0, T48F990Obj, T4915B0Node, T5E9D50Obj, Obj55EB60, T57B7B0Obj, T5BD640Obj, TArrUnitRef, T407650Obj, U4066B0, U628D40Obj, U6291ACObj, T5836B0Obj, U53F200, T538150Obj
 
 class C_vt621ECC {
 public:
@@ -87,7 +78,7 @@ public:
     void Remove_49A310(TArrItem* p, TArrItem** slot);
     void LoadItem_49A3A0(unsigned char kind, int fd, PTRINT arg); // 0x49A3A0 slot 0
     void Save_49A610(int fd);
-    TArrItem* NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner, unsigned char owner, TArrUnitRef* ref);
+    TArrItem* NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner, unsigned char owner, RGE_Static_Object* ref);
     TArrItem* Nearest_49A920(int type, float x, float y, char byOwner, unsigned char owner, TArrZoneRef* ref);
     TArrItem* Find_49AA90(int id);
     TArrItem* NearestOfClass_49AAD0(int cls, float x, float y, char byOwner, unsigned char owner, TArrZoneRef* ref);

@@ -13,7 +13,7 @@ public:
     VD10(a) VD10(b) VD10(c) virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
     virtual void d4(); virtual void d5(); virtual void d6();
     virtual int Reset_94(int a);                     // +0x94
-    char pad_04[0xc4 - 0x4];
+    char pad_04[PAD(0xc4 - 0x4, 188)];
     int id_c4;                    // +0xC4
     int field_c8;                 // +0xC8
     int count_d0_pad;             // +0xCC

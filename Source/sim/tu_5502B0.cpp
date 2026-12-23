@@ -11,7 +11,6 @@
 MATCH_FUNC(0x5502B0)
 int T5502B0List::UnitCreated_5502B0(T5502B0Unit* u, int flag)
 {
-#ifndef MATCHED_NATIVE
     if (((T5502B0Info*)ai_5c0->info_1658)->M_5605B0(u))
         ((T6296A0List*)ai_5c0->list_1030)->UnitPlaced_5513B0(u, 1);
     if (!flag) {
@@ -27,7 +26,6 @@ int T5502B0List::UnitCreated_5502B0(T5502B0Unit* u, int flag)
             }
         }
     }
-#endif
     return 0;
 }
 
@@ -37,7 +35,6 @@ int T5502B0List::UnitCreated_5502B0(T5502B0Unit* u, int flag)
 MATCH_FUNC(0x550380)
 int T5502B0List::BindUnit_550380(T5502B0Unit* u, int key)
 {
-#ifndef MATCHED_NATIVE
     int done = 0;
     T5502B0Node* n = sentinel_f0.next_6c;
     while (n != &sentinel_f0 && n && !done) {
@@ -66,7 +63,6 @@ int T5502B0List::BindUnit_550380(T5502B0Unit* u, int key)
         } else
             n = n->next_6c;
     }
-#endif
     return 1;
 }
 
@@ -75,7 +71,6 @@ int T5502B0List::BindUnit_550380(T5502B0Unit* u, int key)
 MATCH_FUNC(0x550560)
 int T5502B0List::RemoveNode_550560(int key)
 {
-#ifndef MATCHED_NATIVE
     int done = 0;
     T5502B0Node* n = sentinel_f0.next_6c;
     while (n != &sentinel_f0 && n && !done) {
@@ -93,14 +88,12 @@ int T5502B0List::RemoveNode_550560(int key)
         } else
             n = n->next_6c;
     }
-#endif
     return 1;
 }
 
 // 0x550600 — a build order was placed/answered (kind -1..10): mark the
 // placement area in the AI stats (around the node at (x, y), or a 4x4 box),
 // update the +0x1030 list and reset the node with id `id`.
-#ifndef MATCHED_NATIVE
 class T550600List {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -114,13 +107,11 @@ public:
     T5502B0Node* Find_40C8E0(float x, float y);
 };
 struct T550600Ai { char pad_00[0x1030]; T550600List list_1030; };
-#endif
 // 2026-12-23 wave 11 (50 -> 0): case -1 and default set `build = 0` again. The stores fold away (edi is still 0) but
 // their references lift build above key for edi. mark lands in the dead a7 slot by itself.
 MATCH_FUNC(0x550600)
 int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, PTRINT id, int a7)
 {
-#ifndef MATCHED_NATIVE
     if (a7 != -1)
         ai_5c0->M_56BC40(a7);
     int mark = 0;
@@ -170,7 +161,6 @@ int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, PTRINT id
         if (n->Type_48F970() == 0x114)
             ai_5c0->f4e14 = 0;
     }
-#endif
     return 1;
 }
 
@@ -179,7 +169,6 @@ int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, PTRINT id
 MATCH_FUNC(0x550870)
 int T5502B0List::Add_550870(int type, int arg)
 {
-#ifndef MATCHED_NATIVE
     if (ai_5c0->diplo_f0->types_74[type]->type != 0x50)
         return 0;
     if (counts_5c4[type] > 0)
@@ -187,9 +176,6 @@ int T5502B0List::Add_550870(int type, int arg)
     count_f24++;
     counts_5c4[type]++;
     return Add_40B1A0(ai_5c0->diplo_f0, type, 0, -1, 1, arg);
-#else
-    return 0;
-#endif
 }
 
 // 0x5508F0 — the per-type count at +0x5C4 (rule-engine context 0x741F64

@@ -30,9 +30,9 @@ public:
         if (free_cap <= n)
         {
             free_cap = free_cap + n * 2;
-            char** nl = (char**)operator new(free_cap * 4);
+            char** nl = (char**)operator new(free_cap * sizeof(void*));
             if (free_list != 0)
-                memcpy(nl, free_list, free_count * 4);
+                memcpy(nl, free_list, free_count * sizeof(*nl));
             operator delete(free_list);
             free_list = nl;
         }

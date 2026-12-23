@@ -103,9 +103,9 @@ void TClipSpan::Begin_523060()
     this->M_522E90();
     memset(row_heads_3c, 0, height_50 * (int)sizeof(void*));
     memset(row_tails_40, 0, height_50 * (int)sizeof(void*));
-    memset(row_min_44, 0, height_50 * 4);
-    memset(row_max_48, 0, height_50 * 4);
-    memset(row_counts_4c, 0, height_50 * 4);
+    memset(row_min_44, 0, height_50 * sizeof(*row_min_44));
+    memset(row_max_48, 0, height_50 * sizeof(*row_max_48));
+    memset(row_counts_4c, 0, height_50 * sizeof(*row_counts_4c));
 }
 #include "sim/S522E10Node.hpp"
 #include "sim/S522E10.hpp"

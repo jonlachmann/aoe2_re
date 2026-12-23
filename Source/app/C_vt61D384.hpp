@@ -35,7 +35,6 @@ public:
     C_vt61D384* D_40B7B0(int flags);   // 0x40B7B0 scalar deleting dtor (slot 0)
 };
 
-#ifndef MATCHED_NATIVE
 // Load-ctor view of this module (0x40B7D0, defined in app/C_vt61D384.cpp):
 // match.py needs the address in the ctor's class name. sim 0x550950 builds
 // on it (C_vt6296A0_550950 there).
@@ -90,4 +89,3 @@ public:
 
     T_40B6B0(int a1, int a2);
 };
-#endif

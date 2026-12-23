@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 // Point list (TPtList_4A6E60, 0x34 bytes) used as path output.
 class T48D8D0Pts {
 public:
@@ -10,10 +9,9 @@ public:
     ~T48D8D0Pts();                // 0x4A6ED0
     void Len_4A70C0();            // 0x4A70C0 computes +0x18
     Vector3 GetAt_4A6EE0(int i);
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 20)];
     int count_0c;                 // +0x0C
-    char pad_10[0x18 - 0x10];
+    char pad_10[PAD(0x18 - 0x10, 16)];
     float len_18;                 // +0x18
     char pad_1c[0x34 - 0x1c];
 };
-#endif

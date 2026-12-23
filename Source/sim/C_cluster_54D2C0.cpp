@@ -11,7 +11,6 @@
 // fn(player, a, b) for the first matching player, -201..-205 for every
 // matching one (players 1..count-1 of the world at g_world_7409f4; stance is the
 // AI player's 0x4AD440 diplomacy byte: 0 ally, 1 neutral, 3 enemy).
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"   // folded: T54D820Player
 #include "engine-late/C_vt62D238.hpp"   // folded: T54D820World
 typedef void (__cdecl* T54D2C0Fn)(int player, int a);
@@ -289,7 +288,6 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
         break;
     }
 }
-#endif
 
 #include "globals.hpp"
 MATCH_FUNC(0x54DDE0)

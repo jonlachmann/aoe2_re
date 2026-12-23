@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt621E20.hpp"
 #include "crt/crt_callees.hpp"
@@ -54,11 +55,10 @@ public:
 };
 
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x497DA0)
 RGE_Master_Player* RGE_Master_Player::Read_497DA0(void* f)
 {
-    *(int*)this = 0x621e20;
+    SET_VTABLE(this, 621E20);
     player_type_29 = 0;
     sub_5FE1FC(f, "%s %hd %hd %hd", name_04, &tech_tree_2a, &team_bonus_2c, &attr_count_20);
     if (attr_count_20 > 0)
@@ -80,7 +80,6 @@ RGE_Master_Player* RGE_Master_Player::Read_497DA0(void* f)
     objs_1c = 0;
     return this;
 }
-#endif
 
 MATCH_FUNC(0x497E70)
 RGE_Master_Player* RGE_Master_Player::D_497E70(int flags)
@@ -91,11 +90,10 @@ RGE_Master_Player* RGE_Master_Player::D_497E70(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x497E90)
 RGE_Master_Player* RGE_Master_Player::LoadCtor_497E90(int fd)
 {
-    *(int*)this = 0x621e20;
+    SET_VTABLE(this, 621E20);
     sub_4BE980(fd, name_04, 0x14);
     sub_4BE980(fd, &attr_count_20, 2);
     sub_4BE980(fd, &tech_tree_2a, 2);
@@ -113,7 +111,6 @@ RGE_Master_Player* RGE_Master_Player::LoadCtor_497E90(int fd)
     sub_4BE980(fd, &icon_set_28, 1);
     return this;
 }
-#endif
 
 // 0x497F40 — reset body called by the deleting dtor: release both streams
 // (+0x24 array / +0x1C object array). Each object is deleted via its slot-0
@@ -121,8 +118,7 @@ RGE_Master_Player* RGE_Master_Player::LoadCtor_497E90(int fd)
 MATCH_FUNC(0x497F40)
 void RGE_Master_Player::Clear_497F40()
 {
-#ifndef MATCHED_NATIVE
-    *(int*)this = 0x621e20;
+    SET_VTABLE(this, 621E20);
     if (attr_count_20 > 0 && attrs_24 != 0) {
         free_5F90B0(attrs_24);
         attrs_24 = 0;
@@ -140,7 +136,6 @@ void RGE_Master_Player::Clear_497F40()
         objs_1c = 0;
         count_18 = 0;
     }
-#endif
 }
 
 // 0x497FC0 — vtable +0x04: load the object count, the nonzero-id array, and
@@ -168,7 +163,6 @@ void RGE_Master_Player::Load_497FC0(int fd, int a2, int a3)
 MATCH_FUNC(0x498060)
 void RGE_Master_Player::Make_498060(int a1, unsigned char type, PTRINT a3, PTRINT a4, short idx)
 {
-#ifndef MATCHED_NATIVE
     switch (type) {
     case 0x0a:
         objs_1c[idx] = new T477DF0(a1, a3, a4, 1);
@@ -192,7 +186,6 @@ void RGE_Master_Player::Make_498060(int a1, unsigned char type, PTRINT a3, PTRIN
         objs_1c[idx] = new T476770(a1, a3, a4, 1);
         break;
     }
-#endif
 }
 
 // 0x498320 — vtable +0x0C: store the new object count and, when positive,
@@ -210,7 +203,6 @@ void RGE_Master_Player::SetCount_498320(short n)
 MATCH_FUNC(0x498350)
 void RGE_Master_Player::Make2_498350(PTRINT a1, unsigned char type, PTRINT a3, PTRINT a4, int idx)
 {
-#ifndef MATCHED_NATIVE
     switch (type) {
     case 0x0a:
         objs_1c[(short)idx] = new T498350A(a1, a3, a4, idx, 1);
@@ -234,7 +226,6 @@ void RGE_Master_Player::Make2_498350(PTRINT a1, unsigned char type, PTRINT a3, P
         objs_1c[(short)idx] = new T498350F(a1, a3, a4, idx, 1);
         break;
     }
-#endif
 }
 
 // 0x498630 — vtable +0x14: read the fixed state, the +0x20 array with its

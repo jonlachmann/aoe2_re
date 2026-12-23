@@ -37,14 +37,13 @@ extern float g_save_version_6611fc;
 // Type 30 (moving) = RGE_Master_Moving_Object (ui/C_vt621110.hpp), type 40 (action) =
 // RGE_Master_Action_Object (ui/C_vt620C7C.hpp, with its action list TMasterActList).
 
-#ifndef MATCHED_NATIVE
 #include "ui/rge_master_action_object_shared.hpp"   // TMasterCtorCalls, TMasterCtorCalls4
 #define TMASTER_COPY_BASE(B, FN) \
     class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
+    EACH_FILE B::~B() {}
 #define TMASTER_LOAD_BASE(B, FN) \
     class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
+    EACH_FILE B::~B() {}
 TMASTER_COPY_BASE(TMasterCopyBase10, CopyCtor10)
 TMASTER_COPY_BASE(TMasterCopyBase20, CopyCtor20)
 TMASTER_COPY_BASE(TMasterCopyBase30, CopyCtor30)
@@ -72,11 +71,11 @@ public:
 };
 
 #define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
+    class B { public: B(void* f, PTRINT a2, PTRINT a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
+    EACH_FILE B::~B() {}
 #define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
+    class B { public: B(int fd, void** tbl, PTRINT a3, PTRINT a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
+    EACH_FILE B::~B() {}
 TMASTER_READ_BASE(TMasterReadBase10, ReadCtor10)
 TMASTER_READ_BASE(TMasterReadBase20, ReadCtor20)
 TMASTER_READ_BASE(TMasterReadBase30, ReadCtor30)
@@ -88,9 +87,9 @@ TMASTER_TBL_BASE(TMasterTblBase30, TblCtor30)
 TMASTER_TBL_BASE(TMasterTblBase40, TblCtor40)
 TMASTER_TBL_BASE(TMasterTblBase50, TblCtor50)
 #define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
+    class C : public B { public: C(void* f, PTRINT a2, PTRINT a3, int a4, int rd); };
 #define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
+    class C : public B { public: C(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld); };
 TMASTER_READ_CTOR(TMasterRead40_473D40, TMasterReadBase30)
 TMASTER_TBL_CTOR(TMasterTbl40_473DC0, TMasterTblBase30)
 TMASTER_READ_CTOR(TMasterRead20_4748B0, TMasterReadBase10)
@@ -103,13 +102,11 @@ TMASTER_READ_CTOR(TMasterRead60_476C20, TMasterReadBase50)
 TMASTER_TBL_CTOR(TMasterTbl60_476CA0, TMasterTblBase50)
 TMASTER_READ_CTOR(TMasterRead30_477380, TMasterReadBase20)
 TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
-#endif
 
 // 0x474050 — text-read the type-40 (action) record after the type-30 read;
 // the action list comes from the world table, +0xfc = first entry with +4 set.
 #include "sim/S589AF0.hpp"   // the action list's entries (RGE task)
 
-#ifndef MATCHED_NATIVE
 // 0x475980 — type-50 dtor body (vtable 0x620E50): free the two attack arrays,
 // then run the type-40 dtor body 0x474250.
 #include "types/ui/TMasterDtorCalls.h"
@@ -120,7 +117,6 @@ TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
 // the attack/armour entry whose class is the next byte. Other ids go to the
 // type-40 slot 0x474550 (RGE_Master_Action_Object::Add_474550).
 
-#endif
 
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
 // +0x11C object is saved as its +0x72 id (-1 when absent).
@@ -129,12 +125,10 @@ struct TMasterId72 {
     short id_72;                  // +0x72
 };
 
-#ifndef MATCHED_NATIVE
 // 0x4769B0 / 0x476A90 — type-25 master record factory and clone.
 // The returned pool object is a vtable-0x6205D0 unit; slot +0x2EC (index 187)
 // takes the type record, world, x, y, a5 and the target as stack args.
 
-#endif
 
 #include "ui/S4781E0Entry.hpp"
 #include "ui/C_vt621200.hpp"
@@ -210,7 +204,6 @@ extern void sub_474AB0();
 // 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
 
 // 0x476F60 — install the vtable at 0x621028 then forward.
-extern char g_vt_621028;
 
 #include "ui/C_vt620C7C_views.hpp"   // forwarder views shared with host/matched_pe_aliases.cpp
 
@@ -271,16 +264,14 @@ extern T47AC40List* g_draw_list_7407b0;
 extern double g_dbl_0_61c690;
 extern double g_dbl_1_61c948;
 
-#ifndef MATCHED_NATIVE
 // 0x473C10 — type-40 copy ctor (vtable 0x620C7C).
 MATCH_FUNC(0x473C10)
 TMasterCopy40_473C10::TMasterCopy40_473C10(void* src, int copy) : TMasterCopyBase30(src)
 {
-    *(int*)this = 0x620c7c;
+    SET_VTABLE(this, 620C7C);
     if (copy)
         ((RGE_Master_Action_Object*)this)->Copy_473E40((RGE_Master_Action_Object*)src);
 }
-#endif
 
 MATCH_FUNC(0x473C70)
 float RGE_Master_Moving_Object::GetTurnRadius_473C70()
@@ -315,41 +306,35 @@ RGE_Master_Action_Object* RGE_Master_Action_Object::D_473CB0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x473CD0 — type-40 load ctor (vtable 0x620C7C).
 MATCH_FUNC(0x473CD0)
 TMasterLoad40_473CD0::TMasterLoad40_473CD0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase30(fd, tbl2, tbl3)
 {
-    *(int*)this = 0x620c7c;
+    SET_VTABLE(this, 620C7C);
     if (load)
         ((RGE_Master_Action_Object*)this)->Load_473EE0(fd, tbl2, tbl3);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x473D40 — type-40 text-read ctor (vtable 0x620C7C).
 MATCH_FUNC(0x473D40)
 TMasterRead40_473D40::TMasterRead40_473D40(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TMasterReadBase30(f, a2, a3, a4)
 {
-    *(int*)this = 0x620c7c;
+    SET_VTABLE(this, 620C7C);
     if (rd)
         ((RGE_Master_Action_Object*)this)->Read_474050(f, a2, a3, a4);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x473DC0 — type-40 table-load ctor (vtable 0x620C7C).
 MATCH_FUNC(0x473DC0)
 TMasterTbl40_473DC0::TMasterTbl40_473DC0(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase30(fd, tbl, a3, a4)
 {
-    *(int*)this = 0x620c7c;
+    SET_VTABLE(this, 620C7C);
     if (ld)
         ((RGE_Master_Action_Object*)this)->Load_474160(fd, tbl, a3, a4);
 }
-#endif
 
 // 0x473E40 — copy the type-40 (action) record from src after the base copy.
 MATCH_FUNC(0x473E40)
@@ -373,7 +358,6 @@ int RGE_Master_Action_Object::Copy_473E40(RGE_Master_Action_Object* src)
 MATCH_FUNC(0x473EE0)
 int RGE_Master_Action_Object::Load_473EE0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
 {
-#ifndef MATCHED_NATIVE
     short a;
     short b;
 
@@ -404,15 +388,11 @@ int RGE_Master_Action_Object::Load_473EE0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     }
     actions_F8 = ((TMasterActList**)*(char**)(((char *)g_game_6645c4->world_41C) + 0x18c))[id_10];
     return 1;
-#else
-    return 1;
-#endif
 }
 
 MATCH_FUNC(0x474050)
 int RGE_Master_Action_Object::Read_474050(void* f, PTRINT a2, PTRINT a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     short c10c, a, b, c118;
     RGE_Sound** tbl3 = (RGE_Sound**)a3;
 
@@ -431,7 +411,6 @@ int RGE_Master_Action_Object::Read_474050(void* f, PTRINT a2, PTRINT a3, int a4)
             break;
         }
     }
-#endif
     return 1;
 }
 
@@ -455,12 +434,7 @@ int RGE_Master_Action_Object::Load_474160(int fd, void** tbl, PTRINT a3, PTRINT 
         move_sound_114 = src->move_sound_114;
         run_pattern_118 = src->run_pattern_118;
     }
-#ifdef MATCHED_NATIVE
-    // world (app +0x41C) action-list table +0x18C, 4-byte guest pointers
-    actions_F8.va = ((unsigned int*)ADDR(*(unsigned int*)((char*)ADDR(((unsigned int)g_game_6645c4->world_41C)) + 0x18c)))[id_10];
-#else
     actions_F8 = ((TMasterActList**)*(char**)(((char *)g_game_6645c4->world_41C) + 0x18c))[id_10];
-#endif
     sub_4BE980(fd, &search_radius_100, 4);
     sub_4BE980(fd, &work_rate_104, 4);
     return 1;
@@ -496,11 +470,7 @@ void* RGE_Master_Action_Object::Make_4742C0(S4778C0Arg* arg, float x, float y, f
 MATCH_FUNC(0x474390)
 RGE_Master_Action_Object* RGE_Master_Action_Object::Clone_474390()
 {
-#ifndef MATCHED_NATIVE
     return (RGE_Master_Action_Object*)new TMasterCopy40_473C10(this, 1);
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x474400)

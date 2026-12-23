@@ -2,11 +2,8 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 struct Vec568DA0 { float x, y, z; };
-#endif
 
-#ifndef MATCHED_NATIVE
 // The 0x52BDA0 unit AI object: slot +0xC0 asks whether it may target id.
 class AI568DA0 {
 public:
@@ -20,4 +17,3 @@ public:
     virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
     virtual int Knows_C0(int id, int a2);   // +0xC0
 };
-#endif

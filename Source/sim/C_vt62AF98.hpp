@@ -3,6 +3,7 @@
 // carries the 5-byte tail-jump thunk into 0x462850 and the per-tech effect applier.
 #pragma once
 
+#include "ptrint.h"
 #include "Function.hpp"
 
 class TRIBE_Player;
@@ -20,7 +21,7 @@ struct T595AE0Effect {           // 0xC bytes
 };
 
 struct T595AE0Tech {             // 0x2C bytes
-    char pad_00[0x24];
+    char pad_00[PAD(0x24, 56)];
     short effect_count_24;       // +0x24
     T595AE0Effect* effects_28;   // +0x28
 };

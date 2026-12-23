@@ -15,11 +15,11 @@ public:
     int id_04;
     RGE_Master_Static_Object* type_08;
     RGE_Player* player_0c;
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38;
     float y_3c;
     float z_40;
-    char pad_44[0x15c - 0x44];
+    char pad_44[PAD(0x15c - 0x44, 316)];
     unsigned int mask_15c;
     unsigned char seen_160;
 };
@@ -36,7 +36,7 @@ public:
 };
 class TrkPlayerInfo45DB {
 public:
-    char pad_00[0x3cc];
+    char pad_00[PAD(0x3cc, 1204)];
     TrkView45DB* view_3cc;
 };
 #include "ui/C_vt622368.hpp"   // folded: TrkPlayer45DB
@@ -168,10 +168,10 @@ void C_cluster_45DAB0::Grow_45DCB0(int by)
     unsigned int** m = (unsigned int**)calloc_5F8FF0(cap_04, sizeof(void*));
     unsigned int* pv = (unsigned int*)calloc_5F8FF0(cap_04, 4);
     int* id = (int*)calloc_5F8FF0(cap_04, 4);
-    memcpy(o, objs_0c, count_08 * 4);
-    memcpy(m, masks_10, count_08 * 4);
-    memcpy(pv, prev_14, count_08 * 4);
-    memcpy(id, ids_18, count_08 * 4);
+    memcpy(o, objs_0c, count_08 * sizeof(*o));
+    memcpy(m, masks_10, count_08 * sizeof(*m));
+    memcpy(pv, prev_14, count_08 * sizeof(*pv));
+    memcpy(id, ids_18, count_08 * sizeof(*id));
     free_5F90B0(objs_0c);
     free_5F90B0(masks_10);
     free_5F90B0(prev_14);

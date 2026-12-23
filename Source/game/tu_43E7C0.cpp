@@ -17,7 +17,6 @@ extern S43E7D0 g_formation_points_667958[0x200];
 
 void sub_43E7D0();
 
-#ifndef MATCHED_NATIVE
 #include <math.h>
 #include "sim/C_cluster_5CFC50.hpp"
 extern int g_formation_point_count_667150;              // points in g_formation_points_667958 (0x43E7F0 fills them)
@@ -29,7 +28,6 @@ extern int g_formation_point_count_667150;              // points in g_formation
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 extern Vector3 g_667958_43E7F0[0x200];
 
-#endif
 
 #include "game/S43F8C0.hpp"
 
@@ -38,7 +36,6 @@ extern Vector3 g_667958_43E7F0[0x200];
 
 #include "game/S43FAB0.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x43FAC0 / 0x4400F0 — the world +0x1E4 formation planner T5E2CF0Obj1E4
 // (game/T5E2CF0Obj1E4.hpp; ctor 0x43FAB0 above, a 1-byte object). Both build
 // slot records (S43F8C0) on the ring of points 0x43E7F0 lays around a box.
@@ -50,7 +47,6 @@ extern Vector3 g_667958_43E7F0[0x200];
 #include "game/T5E2CF0Obj1E4.hpp"
 #include "ui/C_vt621200.hpp"   // folded: T43FAC0Master
 
-#endif
 
 #include "game/S438120.hpp"
 #include "game/Sc439CB0.hpp"
@@ -66,9 +62,7 @@ extern Vector3 g_667958_43E7F0[0x200];
 #include "game/C_global_66451C.hpp"   // comm object (was S432Accessors)
 
 #include "game/C_cluster_437740.hpp"
-#ifndef MATCHED_NATIVE
 #include "gfx/C_vt61E948.hpp"   // folded: C440C40
-#endif
 
 // 0x43E7C0 — tail-call forwarder to the array clear.
 MATCH_FUNC(0x43E7C0)
@@ -90,7 +84,6 @@ void sub_43E7D0()
     } while (--n);
 }
 
-#ifndef MATCHED_NATIVE
 // 2026-12-21 MATCH: every loop indexes g_667958_43E7F0 directly. The old `Vector3* pts =
 // g_667958_43E7F0;` alias (constant-propagated, but its +8 field offset stays out of the induction
 // pointer) anchored edge 2's pointer temps on .x and the remove loop on .x+4; with the global the
@@ -157,9 +150,7 @@ void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x43EA90 — index of the g_formation_points_667958 point nearest to *p (-1 when none).
 MATCH_FUNC(0x43EA90)
 int __cdecl sub_43EA90(C_cluster_5CFC50* p)
@@ -177,4 +168,3 @@ int __cdecl sub_43EA90(C_cluster_5CFC50* p)
     }
     return best;
 }
-#endif

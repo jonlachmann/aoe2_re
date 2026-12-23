@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5DF7Ctl {
 public:
     virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
@@ -10,4 +9,3 @@ public:
     virtual void c8(); virtual void c9();
     virtual void Prep_28(float* x, float* y, void* table, int flag);  // +0x28
 };
-#endif

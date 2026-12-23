@@ -54,7 +54,7 @@ public:
     virtual int V_E8(int a);   // +0xE8 (Board_585C50)
 
     class TRIBE_Building_Object* unit_04;   // +0x04
-    char pad_08[0x28 - 8];
+    char pad_08[PAD(0x28 - 8, 40)];
     int order_28;                 // +0x28
     int f2c;                      // +0x2C
     int task_30;                  // +0x30
@@ -64,18 +64,18 @@ public:
     float range_48;                    // +0x48 range
     char pad_4c[0x5c - 0x4c];
     int f5c;                      // +0x5C
-    char pad_60[0x9c - 0x60];
+    char pad_60[PAD(0x9c - 0x60, 72)];
     int* arr_9c;                  // +0x9C ids seen
     int num_a0;                   // +0xA0
     char pad_a4[4];
     int max_a8;                   // +0xA8
-    char pad_ac[0x168 - 0xac];
+    char pad_ac[PAD(0x168 - 0xac, 192)];
     char f168;                    // +0x168
     char f169;                    // +0x169 (C_cluster_411D20 layout)
     char pad_16a[2];
     float hx_16c, hy_170;           // +0x16C home point (UnitAIModule base; x87)
     float timer_174;                // +0x174
-    char pad_178[0x180 - 0x178];
+    char pad_178[PAD(0x180 - 0x178, 12)];
     void* path_180;                 // +0x180 (UnitAIModule TPtList_4A6E60*)
     char pad_184[0x19c - 0x184];
     void* events_19C;               // +0x19C (UnitAIModule S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory

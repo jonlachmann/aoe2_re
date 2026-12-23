@@ -10,7 +10,6 @@
 #include "ptrint.h"
 
 #include "Function.hpp"
-#include "guest_ptr.hpp"
 
 class S5BFCC0;
 class T5BF470 {
@@ -19,16 +18,16 @@ public:
     unsigned char loop_4;      // +0x04
     unsigned char active_5;      // +0x05 active
     char pad_06[2];
-    PTRINT order_8;                // +0x08 objective order / time
+    int order_8;                // +0x08 objective order / time
     void* text_c;                // +0x0C description text
     int textId_10;               // +0x10 description string id
     void* name_14;               // +0x14 name string
-    GPTR(int) array_18;         // +0x18 conditions
-    GPTR(int) condOrder_1c;     // +0x1C condition order
+    PTRINT* array_18;         // +0x18 conditions
+    int* condOrder_1c;     // +0x1C condition order
     int count_20;               // +0x20 condition count
     int field_24;               // +0x24
-    GPTR(int) array_28;         // +0x28 effects
-    GPTR(int) effOrder_2c;      // +0x2C effect order
+    PTRINT* array_28;         // +0x28 effects
+    int* effOrder_2c;      // +0x2C effect order
     int count_30;               // +0x30 effect count
     int field_34;               // +0x34
     int timer_38;               // +0x38

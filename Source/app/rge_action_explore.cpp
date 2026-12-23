@@ -49,7 +49,6 @@ void RGE_Action_Explore::M_403A20(int unused)
 MATCH_FUNC(0x403A40)
 void RGE_Action_Explore::SetState_403A40(unsigned char s)
 {
-#ifndef MATCHED_NATIVE
     subActions_34->Clear_4058C0();
     state_0c = s;
     do {
@@ -89,7 +88,6 @@ void RGE_Action_Explore::SetState_403A40(unsigned char s)
             goto done;
         }
     } while (0);
-#endif
 }
 
 // 0x403BD0 — slot +0x28 (update). Case 13 re-reads unit_08 for every use (no
@@ -97,7 +95,6 @@ void RGE_Action_Explore::SetState_403A40(unsigned char s)
 MATCH_FUNC(0x403BD0)
 char RGE_Action_Explore::Update_403BD0()
 {
-#ifndef MATCHED_NATIVE
     switch (state_0c) {
     case 13: {
         actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, ((T61C800Sub*)actor_08->GetAI_52BDA0())->Get_5BF820(), 0, 0);
@@ -121,7 +118,6 @@ char RGE_Action_Explore::Update_403BD0()
     case 1:
         return 1;
     }
-#endif
     return 0;
 }
 

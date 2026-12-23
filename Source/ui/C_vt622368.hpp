@@ -7,7 +7,6 @@
 
 #include "Function.hpp"
 #include "matched_mem.h"
-#include "guest_ptr.hpp"
 
 class T5DDB90;
 class RGE_Static_Object;
@@ -28,11 +27,11 @@ struct S622368Obj;
 class S622368Owner;
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 struct S622368Ent {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_4;                     // +0x04
     RGE_Master_Static_Object* rec_8;            // +0x08 type record (0x4AE030 reads +0x2C)
     S622368Owner* owner_c;        // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float f38;                    // +0x38
     float f3c;                    // +0x3C
 };
@@ -78,14 +77,14 @@ public:
     int id_4;                     // +0x04 object id
     S622368Obj* type_8;           // +0x08
     S622368Owner* owner_c;        // +0x0C (58BA90 cmd 9 notification target)
-    char pad_10[0x36 - 0x10];
+    char pad_10[PAD(0x36 - 0x10, 62)];
     unsigned char b36;            // +0x36 update flags of 0x4AE6C0
     unsigned char b37;            // +0x37 clamped stance byte
     char pad_38[0x48 - 0x38];
     unsigned char b48;            // +0x48 entry kind (4ADD70 scans kind 2)
-    char pad_49[0x78 - 0x49];
+    char pad_49[PAD(0x78 - 0x49, 71)];
     int linked_78;                // +0x78 linked owner id compared by 4AE6C0
-    char pad_7c[0x1ee - 0x7c];
+    char pad_7c[PAD(0x1ee - 0x7c, 494)];
     short notify_1ee;             // +0x1EE pending notify id (58BA90 cmd 9)
 };
 struct S622368Unit {
@@ -139,8 +138,8 @@ public:
     void Send02_43D6D0(void* a0, int a1, void* a2, float a3, float a4);
 };
 class S45DB50 { public: void Update_45DB50(); };
-struct S622368Map34 { char pad_00[8]; int w_08; int h_0c; };
-class S622368Owner { public: char pad_00[0x9c]; int player_id; };
+struct S622368Map34 { char pad_00[PAD(8, 16)]; int w_08; int h_0c; };
+class S622368Owner { public: char pad_00[PAD(0x9c, 200)]; int player_id; };
 class S622368Act {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -177,24 +176,24 @@ public:
 
 // Master-object (unit type) record reached through the +0x74 table.
 struct S622368Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char type;           // +0x04
-    char pad_05[0x10 - 0x05];
+    char pad_05[PAD(0x10 - 0x05, 19)];
     short s10;                    // +0x10 (4ADD70 class filter)
     short s12;                    // +0x12, base type id
     short s14;                    // +0x14
     short s16;                    // +0x16, class (0..99)
-    char pad_18[0x2c - 0x18];
+    char pad_18[PAD(0x2c - 0x18, 40)];
     float r_2C;                   // +0x2C radius scaled by g_flt_0_5_61C588 in 4AE030
-    char pad_30[0x5a - 0x30];
+    char pad_30[PAD(0x5a - 0x30, 58)];
     unsigned char b5a;            // +0x5A
     char pad_5b[0x95 - 0x5b];
     unsigned char b95;            // +0x95 (4ADD70 tier filter)
     char pad_96;
     char b97;                     // +0x97
-    char pad_98[0x180 - 0x98];
+    char pad_98[PAD(0x180 - 0x98, 296)];
     short s180;                   // +0x180
-    char pad_182[0x1c6 - 0x182];
+    char pad_182[PAD(0x1c6 - 0x182, 84)];
     short s1c6;                   // +0x1C6
     char pad_1c8[0x1d0 - 0x1c8];
     short s1d0;                   // +0x1D0
@@ -322,7 +321,7 @@ public:
     RGE_Game_World* world_8c;       // +0x8C
     S45DB50* field_90;            // +0x90 owner object (0x45DB50 Update_45DB50)
     class C_global_772278* obj_94; // +0x94 (world 0x5E5CF0 calls its Refresh_437030)
-    GPTR(char) str_98;            // +0x98 name string read by 4AB560
+    char* str_98;            // +0x98 name string read by 4AB560
     int player_id;                // +0x9C
     unsigned char f_a0;  // +0xA0 aka b_a0 (0x5EA1F0 compares it with an int id: unsigned)
     char f_a1;  // +0xA1 aka b_a1

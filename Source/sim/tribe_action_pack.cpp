@@ -6,7 +6,6 @@
 // 0x548120 / 0x548220 — ctors (saved game / unit, target): base action
 // 0x4095A0 / 0x409600, vptr 0x628E24, code 0x7C; tell the unit's sound
 // object 0x2DB/0x277. Saves before 10.27 lack the +0x2C progress.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T548120Sound {
@@ -27,9 +26,9 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T548120Unit* unit_08;         // +0x08
-    char pad_0c[0x2c - 0x0c];
+    char pad_0c[PAD(0x2c - 0x0c, 44)];
     float progress_2c;            // +0x2C
-    char pad_30[0x40 - 0x30];
+    char pad_30[PAD(0x40 - 0x30, 28)];
     int target_40;                // +0x40
     unsigned char b44;            // +0x44
 };
@@ -54,7 +53,6 @@ C_vt628E24_548120::C_vt628E24_548120(int file, PTRINT unit)
     }
 }
 
-#endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
 class Td5482b0 {
@@ -70,7 +68,6 @@ TRIBE_Action_Pack* TRIBE_Action_Pack::D_548200(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 
 class C_vt628E24_548220 : public T548120Action {
 public:
@@ -144,13 +141,13 @@ public:
     int id_04;                    // +0x04
     TRIBE_Master_Building_Object* master_08;           // +0x08
     RGE_Player* owner_0c;            // +0x0C
-    char pad_10[0x30 - 0x10];
+    char pad_10[PAD(0x30 - 0x10, 56)];
     int f30;                      // +0x30
     char pad_34[0x38 - 0x34];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[0x1c8 - 0x44];
+    char pad_44[PAD(0x1c8 - 0x44, 508)];
     K5482B0* att_1c8[4];          // +0x1C8
 };
 static inline RGE_Game_World* W5482B0() { return g_game_6645c4->world_41C; }
@@ -185,7 +182,6 @@ C_vt628E24_5482B0::~C_vt628E24_5482B0()
         }
     }
 }
-#endif
 
 // 0x548400 — vtable +0x14 save: base 0x4098D0, then +0x40 / +0x44 (1) / +0x2C.
 #include "sim/TActionView.hpp"
@@ -207,7 +203,7 @@ public:
     virtual void SetGraphic_40(PTRINT g);                        // +0x40
     int id_04;                    // +0x04
     TRIBE_Master_Building_Object* master_08;           // +0x08
-    char pad_0c[0x1c8 - 0x0c];
+    char pad_0c[PAD(0x1c8 - 0x0c, 592)];
     K548440* att_1c8[4];          // +0x1C8
 };
 MATCH_FUNC(0x548400)

@@ -120,18 +120,18 @@ struct ViewRectSrc {
 struct ViewWorld {
     char pad_00[0x74];
     class RGE_Master_Moving_Object** objs_74;   // +0x74 master objects by id (0x5D5210)
-    char pad_78[0x88 - 0x78];
+    char pad_78[PAD(0x88 - 0x78, 32)];
     VisGrid* vis;              // +0x88
-    char pad_8c[0x9c - 0x8c];
+    char pad_8c[PAD(0x9c - 0x8c, 32)];
     int f9c;                      // +0x9C (0x5D5C70 slot +0x118 arg)
     char pad_a0[0xac - 0xa0];
     ViewRectSrc rect_ac;          // +0xAC
-    char pad_ad[0x158 - 0xad];
-    int player_color_158;                     // +0x158 player colour (0x5D5210)
-    char pad_15c[0x168 - 0x15c];
+    char pad_ad[PAD(0x158 - 0xad, 183)];
+    PTRINT player_color_158;                     // +0x158 player colour (0x5D5210)
+    char pad_15c[PAD(0x168 - 0x15c, 16)];
     float view_x;                 // +0x168 view centre (tiles)
     float view_y;                 // +0x16C
-    char pad_170[0x1a4 - 0x170];
+    char pad_170[PAD(0x1a4 - 0x170, 56)];
     struct ViewObject* sel_1a4;   // +0x1A4 current selection
 
     int Sel_4AD680(struct ViewObject* o, int a);     // 0x4AD680 add to selection
@@ -145,12 +145,12 @@ struct ViewWorld {
 #include "sim/C_vt627094.hpp"   // folded: ViewObjRef
 
 struct ViewObject {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_04;                    // +0x04
 
     RGE_Master_Static_Object* f8;           // +0x08
     ViewWorld* owner_0c;          // +0x0C owning player
-    char pad_10[0x28 - 0x10];
+    char pad_10[PAD(0x28 - 0x10, 48)];
     short screen_x_28;                    // +0x28 screen offset x (0x5DA460)
     short f2a;                    // +0x2A
     char pad_2c[0x35 - 0x2c];
@@ -161,7 +161,7 @@ struct ViewObject {
     float f3c;                    // +0x3C
     char pad_40[0x48 - 0x40];
     unsigned char f48;            // +0x48
-    char pad_49[0x1c4 - 0x49];
+    char pad_49[PAD(0x1c4 - 0x49, 439)];
     RGE_Static_Object* f1c4;             // +0x1C4
 
     char Hit_52B670(short sx, short sy, short ax, short ay, short px, short py);

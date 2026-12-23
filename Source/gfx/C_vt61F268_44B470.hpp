@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class C_vt61F268_44B470 : public B44B470_4B11A0 {
 public:
     T44B470Child* child_904;
@@ -12,4 +11,3 @@ public:
     virtual void vslot_00();
     ~C_vt61F268_44B470();
 };
-#endif

@@ -2,6 +2,4 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5B9430Scen { public: char* M_4CE690(); };
-#endif

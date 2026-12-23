@@ -52,9 +52,9 @@ public:
     int last_time_10;             // +0x10
     int target_14;                // +0x14 last targeted object id
     int target_18;                // +0x18 its secondary id
-    unsigned long time_1c;        // +0x1C last re-target time
-    unsigned long time_20;        // +0x20 last target time
-    unsigned long time_24;        // +0x24 last repeated-order re-target time
+    unsigned int time_1c;        // +0x1C last re-target time
+    unsigned int time_20;        // +0x20 last target time
+    unsigned int time_24;        // +0x24 last repeated-order re-target time
     short w_28;                   // +0x28 (saved, 2 bytes)
     char pad_2a[2];
     int i_2c;                     // +0x2C (saved; read from version 11.39)

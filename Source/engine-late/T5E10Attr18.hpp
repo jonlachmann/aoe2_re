@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5E10Attr18 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -10,4 +9,3 @@ public:
     virtual void Set_1c(void* a, short v);                       // +0x1C
     unsigned char Min_41ABD0();
 };
-#endif

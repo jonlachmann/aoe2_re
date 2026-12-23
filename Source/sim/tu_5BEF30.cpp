@@ -40,7 +40,6 @@ extern void __cdecl rge_read_4BE980(int fd, void* p, int n);
 // local view kept: the item load ctors as real C++ ctors (EH frame around `new`).
 class T5BDDF0Eff { public: T5BDDF0Eff(int fd, unsigned char** table, int index); char pad_00[0x74]; };
 class T5BD550Cond { public: T5BD550Cond(int fd, unsigned char** table, int index); char pad_00[0x4c]; };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BEF80)
 Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
 {
@@ -80,7 +79,7 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     int i;
     rge_read_4BE980(fd, &count_30, 4);
     if (count_30 > 0) {
-        array_28 = (PTRINT*)operator new(count_30 * 4);
+        array_28 = (PTRINT*)operator new(count_30 * sizeof(void*));
         effOrder_2c = (int*)operator new(count_30 * 4);
     }
     field_34 = count_30;
@@ -95,7 +94,7 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     }
     rge_read_4BE980(fd, &count_20, 4);
     if (count_20 > 0) {
-        array_18 = (PTRINT*)operator new(count_20 * 4);
+        array_18 = (PTRINT*)operator new(count_20 * sizeof(void*));
         condOrder_1c = (int*)operator new(count_20 * 4);
     }
     field_24 = count_20;
@@ -109,7 +108,6 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
             condOrder_1c[i] = i;
     }
 }
-#endif
 
 // Trigger condition / effect views (sim/S5BDBD0.hpp, sim/S5BE940.hpp) and
 // the trigger system owner (+0x3C).
@@ -136,7 +134,6 @@ extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
 
 // 0x5BF270 — teardown: free the texts, remove every effect and condition and
 // free the arrays.
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BF270)
 void T5BF470::Free_5BF270()
 {
@@ -234,7 +231,6 @@ void T5BF470::Tick_5BF470(int n)
         }
     }
 }
-#endif
 
 // 0x5BF570 / 0x5BF830 — append a new condition (S5BDBD0, ctor 0x5BD520) /
 // effect (S5BE940, ctor 0x5BDDB0) built over the owner's field table, growing
@@ -242,18 +238,17 @@ void T5BF470::Tick_5BF470(int n)
 // local view kept: the item ctors as real C++ ctors (EH frame around `new`).
 class T5BF570Cond { public: T5BF570Cond(unsigned char** table, int index); char pad_00[0x4c]; };
 class T5BF830Eff { public: T5BF830Eff(unsigned char** table, int index); char pad_00[0x74]; };
-#ifndef MATCHED_NATIVE   // guest array_18 store; VC6-only like its neighbours
 MATCH_FUNC(0x5BF570)
 void* T5BF470::AddCond_5BF570(int a1)
 {
     T5BF570Cond* c = new T5BF570Cond(OWNER_5BF470->Names08_47D9F0(), count_20);
     if (c) {
         while (count_20 >= field_24) {
-            PTRINT* ni = (PTRINT*)operator new((field_24 + 10) * 4);
+            PTRINT* ni = (PTRINT*)operator new((field_24 + 10) * sizeof(void*));
             int* no = (int*)operator new((field_24 + 10) * 4);
             if (field_24 > 0) {
                 memcpy(ni, array_18, field_24 * sizeof(int*));
-                memcpy(no, condOrder_1c, field_24 * 4);
+                memcpy(no, condOrder_1c, field_24 * sizeof(*no));
                 free_5F90B0(array_18);
                 free_5F90B0(condOrder_1c);
             }
@@ -267,7 +262,6 @@ void* T5BF470::AddCond_5BF570(int a1)
     }
     return c;
 }
-#endif
 
 MATCH_FUNC(0x5BF6B0)
 PTRINT T5BF470::Get_5BF6B0(int index)
@@ -279,7 +273,6 @@ PTRINT T5BF470::Get_5BF6B0(int index)
 
 // 0x5BF6D0 / 0x5BF990 — delete condition / effect index: free it, compact
 // the array and the order list, renumber the order entries.
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BF6D0)
 bool T5BF470::Remove_5BF6D0(int index)
 {
@@ -333,7 +326,6 @@ int T5BF470::Move_5BF790(int from, int to)
     }
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x5BF820)
 int T5BF470::Get_5BF820()
@@ -341,18 +333,17 @@ int T5BF470::Get_5BF820()
     return this->count_30;
 }
 
-#ifndef MATCHED_NATIVE   // guest array_28 store; VC6-only like its neighbours
 MATCH_FUNC(0x5BF830)
 void* T5BF470::AddEff_5BF830(int a1)
 {
     T5BF830Eff* e = new T5BF830Eff(OWNER_5BF470->Names0C_47DA00(), count_30);
     if (e) {
         while (count_30 >= field_34) {
-            PTRINT* ni = (PTRINT*)operator new((field_34 + 10) * 4);
+            PTRINT* ni = (PTRINT*)operator new((field_34 + 10) * sizeof(void*));
             int* no = (int*)operator new((field_34 + 10) * 4);
             if (field_34 > 0) {
                 memcpy(ni, array_28, field_34 * sizeof(int*));
-                memcpy(no, effOrder_2c, field_34 * 4);
+                memcpy(no, effOrder_2c, field_34 * sizeof(*no));
                 free_5F90B0(array_28);
                 free_5F90B0(effOrder_2c);
             }
@@ -366,7 +357,6 @@ void* T5BF470::AddEff_5BF830(int a1)
     }
     return e;
 }
-#endif
 
 MATCH_FUNC(0x5BF970)
 PTRINT T5BF470::Get_5BF970(int index)
@@ -376,7 +366,6 @@ PTRINT T5BF470::Get_5BF970(int index)
     return array_28[index];
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BF990)
 bool T5BF470::Remove_5BF990(int index)
 {
@@ -406,7 +395,6 @@ bool T5BF470::Remove_5BF990(int index)
     }
     return true;
 }
-#endif
 
 MATCH_FUNC(0x5BFA50)
 int* T5BF470::Get_5BFA50()
@@ -414,7 +402,6 @@ int* T5BF470::Get_5BFA50()
     return this->effOrder_2c;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BFA60)
 int T5BF470::Move_5BFA60(int from, int to)
 {
@@ -437,7 +424,6 @@ int T5BF470::Move_5BFA60(int from, int to)
     }
     return 0;
 }
-#endif
 
 // 0x5BFAF0 — assign the +0x14 name string (0x499C40).
 MATCH_FUNC(0x5BFAF0)
@@ -467,7 +453,6 @@ void T5BF470::SetText_5BFB30(PTRINT text, int id)
 }
 
 // 0x5BFB50 — set the state; an active objective trigger posts 0x8A once.
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BFB50)
 void T5BF470::SetState_5BFB50(int state)
 {
@@ -479,7 +464,6 @@ void T5BF470::SetState_5BFB50(int state)
         }
     }
 }
-#endif
 
 MATCH_FUNC(0x5BFBA0)
 void T5BF470::SetByte_5BFBA0(unsigned char v)
@@ -520,7 +504,6 @@ char T5BF470::Get_5BFC00()
 }
 
 // 0x5BFC10 — a trigger was removed: fix the effects' trigger indices.
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BFC10)
 void T5BF470::FixIndex_5BFC10(int removed)
 {
@@ -546,4 +529,3 @@ char T5BF470::Check_5BFC40()
     }
     return 1;
 }
-#endif

@@ -16,7 +16,7 @@ public:
 // vtable 0x6295D8 (was C_vt6295D8)
 class TribeBuildAIModule {
 public:
-    char pad_0_2[0x5C0];
+    char pad_0_2[PAD(0x5C0, 1496)];
     int f_5c0;  // +0x5C0 aka f5c0
     int tbl_5c4[0x258];           // +0x5C4
     int f24;                      // +0xF24

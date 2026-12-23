@@ -10,7 +10,7 @@
 
 class TListItem {
 public:
-    virtual ~TListItem();
+    VDTOR(TListItem);
     int id_4;                             // +0x04 key (0x499E40)
 };
 
@@ -41,7 +41,7 @@ void C_vt621EC8::Dtor_499CC0()
     TListNode* n = head_4;
     while (n) {
         TListNode* next = n->next_4;
-        delete n->data_0;
+        VDEL(n->data_0);
         n = next;
     }
     while (head_4) {
@@ -59,7 +59,7 @@ void C_vt621EC8::DeleteAll_499D10()
     TListNode* n = head_4;
     while (n) {
         TListNode* next = n->next_4;
-        delete n->data_0;
+        VDEL(n->data_0);
         n = next;
     }
     head_4 = 0;
@@ -144,7 +144,6 @@ TListItem* C_vt621EC8::Find_499E40(int key)
 // 40/50, cases in body order) loaded from fd through that type's load ctor
 // (fd, a3, 1). Written void: the original leaves the new object in eax only
 // as the ctor's return (no zeroing on the default/null paths).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt627094_526920.hpp"        // type 10
 #include "app/T_41A160.hpp"                 // type 20
 #include "gfx/C_vt6205D0_Ctor_45D110.hpp"   // type 25
@@ -152,11 +151,9 @@ TListItem* C_vt621EC8::Find_499E40(int key)
 #include "ui/C_vt621518_487970.hpp"         // type 60
 #include "app/T_407D50.hpp"                 // type 40
 #include "game/C_vt61E328_4347F0.hpp"       // type 50
-#endif
 MATCH_FUNC(0x499E70)
 void C_vt621EC8::Create_499E70(unsigned char kind, int fd, PTRINT a3)
 {
-#ifndef MATCHED_NATIVE
     switch (kind) {
     case 10:
         new C_vt627094_526920(fd, a3, 1);
@@ -179,9 +176,6 @@ void C_vt621EC8::Create_499E70(unsigned char kind, int fd, PTRINT a3)
     case 50:
         new C_vt61E328_4347F0(fd, a3, 1);
     }
-#else
-    (void)kind; (void)fd; (void)a3;
-#endif
 }
 
 // 0x49A0E0 — move the item's node to just after the node at position index.

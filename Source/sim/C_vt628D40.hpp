@@ -25,7 +25,7 @@ public:
     void SetState_547980(unsigned char s);       // slot +0x5C
     PTRINT Value_547EF0();
     PTRINT Value_547F20();
-    int MoveTo_547F60(U628D40Obj* o, float x, float y, float z);   // slot +0x30
-    int Work_548060(U628D40Obj* o, float x, float y, float z);   // slot +0x34
+    int MoveTo_547F60(RGE_Static_Object* o, float x, float y, float z);   // slot +0x30
+    int Work_548060(RGE_Static_Object* o, float x, float y, float z);   // slot +0x34
     void SetInt_548110(int v);    // +0x40
 };

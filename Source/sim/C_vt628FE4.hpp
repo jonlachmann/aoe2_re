@@ -18,10 +18,10 @@ public:
 };
 class T628FE4Map {
 public:
-    char pad_00[0x08];
+    char pad_00[PAD(0x08, 16)];
     int w_08;                     // +0x08
     int h_0c;                     // +0x0C
-    char pad_10[0x8e8c - 0x10];
+    char pad_10[PAD(0x8e8c - 0x10, 36864)];
     T628FE4Tile** rows_8e8c;      // +0x8E8C
 };
 class T628FE4Obj;
@@ -42,12 +42,12 @@ public:
     virtual void AddAttr_78(short res, float amount, int flag);  // +0x78
     char pad_04[0x78 - 0x04];
     T628FE4List* objects_78;      // +0x78
-    char pad_7c[0x88 - 0x7c];
+    char pad_7c[PAD(0x88 - 0x7c, 24)];
     VisGrid* vis_88;           // +0x88
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int f9c;                      // +0x9C
-    char pad_a0[0xa8 - 0xa0];
+    char pad_a0[PAD(0xa8 - 0xa0, 12)];
     float* attrs_a8;              // +0xA8 attribute amounts
     int IsHuman_48F970();
 };
@@ -82,9 +82,9 @@ public:
     int id_04;
     RGE_Master_Action_Object* master_08;     // +0x08
     T628FE4Player* owner_0c;      // +0x0C
-    char pad_10[0x20 - 0x10];
+    char pad_10[PAD(0x20 - 0x10, 32)];
     T628FE4Obj* holder_20;        // +0x20
-    char pad_24[0x38 - 0x24];
+    char pad_24[PAD(0x38 - 0x24, 24)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
@@ -92,7 +92,7 @@ public:
     unsigned char state_48;       // +0x48
     char pad_49[0x4c - 0x49];
     short res_4c;                 // +0x4C
-    char pad_4e[0x170 - 0x4e];
+    char pad_4e[PAD(0x170 - 0x4e, 382)];
     short carry_170[5];           // +0x170 (indexed by 0x536FF0)
     short Group_536FF0(int res);  // 0x536FF0 (TRIBE_Building_Object)
     int DropId() {

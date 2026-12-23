@@ -17,7 +17,6 @@
 // 0x5DE830 — scalar deleting destructor: dtor body 0x5C3200, then free.
 
 // 0x62CEE8 minimap input slots 28..45 (mouse down/move/up over the diamond).
-#ifndef MATCHED_NATIVE
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 class V62CEE8_Player {
 public:
@@ -34,12 +33,9 @@ public:
 #undef V4
 static inline ProgInfo* Cfg62CEE8() { return g_game_6645c4->progInfo_24; }
 
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
 
-#endif
 
 // ---- from Source/sim/C_diam_map.cpp
 #include "sim/C_diam_map.hpp"
@@ -64,7 +60,6 @@ extern PTRINT g_game_sound_id_740680;
 // two edi-using blocks with no common single-exit region keep `push edi` in the
 // prologue, where one shared block got it shrink-wrapped.
 
-#ifndef MATCHED_NATIVE
 extern unsigned char g_minimap_color_65DD04;    // minimap palette bytes
 extern unsigned char g_minimap_color_65DD05;
 extern unsigned char g_minimap_color_65DD06;
@@ -73,7 +68,6 @@ extern unsigned char g_minimap_color_65DD16;
 extern unsigned char g_minimap_color_65DD17;
 extern unsigned char g_minimap_color_65DD18;
 extern unsigned char g_minimap_color_65DD19;
-#endif
 
 // 0x5C42D0 — draw one map tile (x, y) into the minimap: pick the terrain colour
 // by elevation shape (or the passed colour), let a kind-4 object on any of the
@@ -129,7 +123,6 @@ C_diam_map* C_diam_map::D_5DE830(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x5DE850 — slot 28 mouse down: only over a map tile, then the panel base.
 MATCH_FUNC(0x5DE850)
 int TRIBE_Diamond_Map::Slot28_5DE850(int button, int x, int y, int ctrl, int shift)
@@ -140,9 +133,7 @@ int TRIBE_Diamond_Map::Slot28_5DE850(int button, int x, int y, int ctrl, int shi
         return 0;
     return MouseDown_4A16C0(button, x, y, ctrl, shift);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5DE8A0 — slot 37: in game modes 4..7, 0x4456A0 at the point when cfg
 // +0x8E0 == 2 outside the 0x6D/0x6F/0x82..0x88 screens, else capture the mouse.
 MATCH_FUNC(0x5DE8A0)
@@ -165,9 +156,7 @@ int TRIBE_Diamond_Map::Slot37_5DE8A0(int x, int y, int c, int d)
     }
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5DE970 — slots 39/44: release a held drag when blocked, else drag (0x445750).
 MATCH_FUNC(0x5DE970)
 int TRIBE_Diamond_Map::Slot39_5DE970(int x, int y, int c, int d)
@@ -188,9 +177,7 @@ int TRIBE_Diamond_Map::Slot39_5DE970(int x, int y, int c, int d)
     }
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5DE9E0 — slot 40: end a drag, else act on the picked tile by game
 // screen (0: slot 67 unless cfg +0x8E0 == 2, 4: slot 68, 5: slot 69).
 MATCH_FUNC(0x5DE9E0)
@@ -223,9 +210,7 @@ int TRIBE_Diamond_Map::Slot40_5DE9E0(int x, int y, int c, int d)
     }
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5DEB00 — slot 42: 0x4456A0 at the point unless cfg +0x8E0 == 2, where
 // game modes 4/6/7 capture the mouse instead.
 MATCH_FUNC(0x5DEB00)
@@ -245,9 +230,7 @@ int TRIBE_Diamond_Map::Slot42_5DEB00(int x, int y, int c, int d)
     }
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5DEB80 — slot 45: end a drag; with +0xF0 in 1..2 and cfg +0x8E0 == 2 on
 // screen 0 either slot 67 (d == 0) or player +0xDC at the picked tile centre;
 // otherwise game slot 4 (screen != 0) or player 0x4AD800.
@@ -288,21 +271,17 @@ int TRIBE_Diamond_Map::Slot45_5DEB80(int x, int y, int c, int d)
     }
     return 0;
 }
-#endif
 
 // 0x5DED00 — game minimap (vtable 0x62C634) slot 12: diam_map::draw 0x444370
 // timed into app stat 7.
 MATCH_FUNC(0x5DED00)
 void C_diam_map::Draw_5DED00()
 {
-#ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();
     Draw_444370();
     g_game_6645c4->Add_41C800(7, timeGetTime() - t0);
-#endif
 }
 
-#ifndef MATCHED_NATIVE
 // 0x5DED30 — slot 67: player command +0xBC at the centre of the picked tile.
 MATCH_FUNC(0x5DED30)
 int TRIBE_Diamond_Map::Slot67_5DED30(int x, int y)
@@ -316,9 +295,7 @@ int TRIBE_Diamond_Map::Slot67_5DED30(int x, int y)
         r = player_fc->Cmd_BC(r, (float)col + 0.5f, (float)row + 0.5f);
     return r;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5DEDC0 — slot 68: player command +0xB4 at the picked tile, then game slot 4.
 MATCH_FUNC(0x5DEDC0)
 int TRIBE_Diamond_Map::Slot68_5DEDC0(int x, int y)
@@ -333,9 +310,7 @@ int TRIBE_Diamond_Map::Slot68_5DEDC0(int x, int y)
     g_game_6645c4->slot_004(0, 0);
     return r;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5DEE60 — slot 69: player command +0xB8 at the picked tile, then game slot 4.
 MATCH_FUNC(0x5DEE60)
 int TRIBE_Diamond_Map::Slot69_5DEE60(int x, int y)
@@ -350,4 +325,3 @@ int TRIBE_Diamond_Map::Slot69_5DEE60(int x, int y)
     g_game_6645c4->slot_004(0, 0);
     return r;
 }
-#endif

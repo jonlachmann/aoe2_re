@@ -53,7 +53,7 @@ extern int g_exclude_ids_66dfe4[128];
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 class S48BPath {
 public:
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 20)];
     int count_0c;                 // +0x0C
     Vector3 GetAt_4A6EE0(int i);
     void RemoveAt_4A7060(int i);
@@ -104,9 +104,7 @@ extern int g_path_cost_table_66f64c[];
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
-#endif
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 
@@ -142,7 +140,6 @@ extern PTRINT g_galloc_buf_66db6c;
 // 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
-#ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
 extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
@@ -156,7 +153,6 @@ extern int g_fade_start_73fe5c;                  // start time
 extern float g_fade_duration_sq_73fe54;                // duration squared
 extern int g_fade_percent_73fe50;                  // percent
 
-#endif
 
 // 0x48BAC0 — tail-call forwarder to the three-global init.
 MATCH_FUNC(0x48BAC0)

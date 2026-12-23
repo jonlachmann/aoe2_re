@@ -21,14 +21,14 @@ public:
     char pad_04[0x70 - 4];
     int nkinds_70;                // +0x70 (0x5E1F30)
     E5E2Kind** kinds_74;          // +0x74
-    char pad_78[0x88 - 0x78];
+    char pad_78[PAD(0x88 - 0x78, 32)];
     class VisGrid* map_88;     // +0x88
-    char pad_8c[0x9c - 0x8c];
+    char pad_8c[PAD(0x9c - 0x8c, 32)];
     int id_9c;                    // +0x9C (0x5E1470)
-    char pad_a0[0x168 - 0xa0];
+    char pad_a0[PAD(0x168 - 0xa0, 220)];
     float x_168;                  // +0x168 view centre
     float y_16c;                  // +0x16C
-    char pad_170[0x1a4 - 0x170];
+    char pad_170[PAD(0x1a4 - 0x170, 56)];
     E5E2Obj* sel_1a4;                  // +0x1A4 selection
     E5E2Obj* sels_1a8[(0x24c - 0x1a8) / 4];   // +0x1A8 (0x5E1470)
     int nsel_24c;                 // +0x24C

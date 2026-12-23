@@ -10,7 +10,6 @@
 
 // 0x54AB40 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x6290C4, code 0x67; reads the tech id (+0x40) and +0x44.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 class T54AB40Action {
 public:
@@ -18,7 +17,7 @@ public:
     ~T54AB40Action();
     virtual void V0();
     short code_04;                // +0x04
-    char pad_06[0x40 - 0x06];
+    char pad_06[PAD(0x40 - 0x06, 90)];
     short type_40;                // +0x40
     short pad_42;
     int f44;                      // +0x44
@@ -27,7 +26,6 @@ class C_vt6290C4_54AB40 : public T54AB40Action {
 public:
     C_vt6290C4_54AB40(int file, PTRINT unit);
 };
-#endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
 class Td54ac20 {
@@ -42,14 +40,12 @@ extern char g_vt_6290C4f;
 // 0x54AC20 — dtor: an unfinished research in a running game is cancelled
 // in the tech tree (0x5910EE), reported (0x65) and refunded (owner slot
 // +0x178); cancel sound; base action dtor 0x409630.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 class C_vt6290C4_54AC20 : public T54AB40Action {
 public:
     ~C_vt6290C4_54AC20();
 };
-#endif
 
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
@@ -57,7 +53,6 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // ---- from Source/sim/C_vt61C9D4.cpp
 #include "C_vt61C9D4.hpp"
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54AB40)
 C_vt6290C4_54AB40::C_vt6290C4_54AB40(int file, PTRINT unit)
     : T54AB40Action(file, unit, 1)
@@ -66,7 +61,6 @@ C_vt6290C4_54AB40::C_vt6290C4_54AB40(int file, PTRINT unit)
     sub_4BE980(file, &type_40, 2);
     sub_4BE980(file, &f44, 4);
 }
-#endif
 
 MATCH_FUNC(0x54ABC0)
 TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::D_54ABC0(int flags)
@@ -88,7 +82,6 @@ TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::Init_54ABE0(PTRINT a1, int a2, i
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54AC20)
 C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
 {
@@ -103,7 +96,6 @@ C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
         }
     }
 }
-#endif
 
 // 0x54AD00 — helper then appends at +0x40 (size 2) and +0x44 (size 4).
 MATCH_FUNC(0x54AD00)
@@ -114,7 +106,6 @@ void TRIBE_Action_Make_Tech::Save_54AD00(PTRINT a1)
     sub_4BEBD0(a1, (char*)this + 0x44, 4);
 }
 
-#ifndef MATCHED_NATIVE
 // 0x54AD30 — vtable +0x1C: start researching (state 6) when the tech tree
 // accepts it, else refund through owner slot +0x178 and stop (state 1).
 MATCH_FUNC(0x54AD30)
@@ -131,7 +122,6 @@ void TRIBE_Action_Make_Tech::Start_54AD30(char ok)
         SetState_4015F0(1);
     }
 }
-#endif
 
 MATCH_FUNC(0x54ADD0)
 void RGE_Action_Guard::SetByte_54ADD0(unsigned char v)
@@ -139,7 +129,6 @@ void RGE_Action_Guard::SetByte_54ADD0(unsigned char v)
     this->state_0c = v;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x54ADE0 — vtable +0x28 update: state 6 advances the research (difficulty-
 // scaled for human players, instant with the cheat flag); when it completes,
 // stop, report (0x64) and finish through owner slot +0x17C.
@@ -175,9 +164,7 @@ char TRIBE_Action_Make_Tech::Update_54ADE0()
     }
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x54AF10 — cancel the research: stop, cancel in the tech tree, report
 // (0x65), refund (owner slot +0x178), cancel sound.
 MATCH_FUNC(0x54AF10)
@@ -190,7 +177,6 @@ int TRIBE_Action_Make_Tech::Cancel_54AF10()
     actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
     return 1;
 }
-#endif
 
 // 0x54AFA0 — report the tech being researched and its progress in percent
 // (100 in state 1).

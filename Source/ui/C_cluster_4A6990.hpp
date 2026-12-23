@@ -8,7 +8,7 @@ public:
     char pad_00[4];
     char* list_4;             // +0x04
     char pad_08[0x10 - 0x08];
-    int entry_10;             // +0x10
+    PTRINT entry_10;             // +0x10
     int entryId_14;             // +0x14
 
     int M_4A69F0();

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61D890.cpp, Source/sim/C_cluster_456360.cpp, Source/sim/C_vt62B5A0.cpp, Source/sim/C_vt62B750.cpp, Source/ui/C_vt622368.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt62B5A0.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt62B5A0.hpp"
 #include "ui/C_mouseptr.hpp"
@@ -53,7 +54,7 @@ public:
     void Add_499D90(T5A0F60Obj* obj);
 };
 struct T5A0F60Game {
-    char pad_00[0x29];
+    char pad_00[PAD(0x29, 49)];
     unsigned char mode_29;        // +0x29
 };
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
@@ -74,7 +75,6 @@ extern void __cdecl sub_55A0D0(int a1);
 #include "game/C_cluster_422A40.hpp"
 #include "crt/win32_imports.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x59BC60 — tribe player load constructor: base player load ctor 0x4A9FD0,
 // then the tribe fields read from fd gated by the data version g_save_version_6611fc,
 // a new tech tree (0x5900E6), resource tracker (0x538660), tech-link object
@@ -100,13 +100,13 @@ public:
     B59BC60(int fd, T59BC60Game* g, int a3);   // 0x4A9FD0 base player load ctor
     virtual ~B59BC60();                         // 0x4AAB20
     int f_04;                     // +0x04
-    char pad_08[0x98 - 8];
+    char pad_08[PAD(0x98 - 8, 180)];
     char* name_98;                // +0x98
     int id_9c;                    // +0x9C
     unsigned char b_a0;           // +0xA0
     char pad_a1[0xa8 - 0xa1];
     float* attr_a8;               // +0xA8
-    char pad_ac[0x102c - 0xac];
+    char pad_ac[PAD(0x102c - 0xac, 4152)];
 };
 class C_vt62B5A0_59BC60 : public B59BC60 {
 public:
@@ -161,14 +161,12 @@ public:
     int f_1c2c;                   // +0x1C2C
     int f_1c30;                   // +0x1C30
 };
-#endif
 
 class Td59cbe0 {
 public:
     void Other_59cbe0();
 };
 
-#ifndef MATCHED_NATIVE
 // 0x59C600 — tribe player constructor (new game): base player ctor 0x4AA600,
 // cleared diplomacy/message slots, the +0x164 object (0x5DD260), the AI
 // (0x56A880, computer players on the host; rand state kept around it), the
@@ -178,15 +176,15 @@ public:
 // the tech refresh. Local views as for 0x59BC60.
 class T59C600Civ { public: void M_595B60(short civ, void* p); };
 struct T59C600World {
-    char pad_00[0x34];
-    int f_34;                     // +0x34
-    char pad_38[0x48 - 0x38];
+    char pad_00[PAD(0x34, 64)];
+    PTRINT f_34;                     // +0x34
+    char pad_38[PAD(0x48 - 0x38, 32)];
     short count_48;               // +0x48 player count
-    char pad_4a[0x58 - 0x4a];
+    char pad_4a[PAD(0x58 - 0x4a, 30)];
     T59C600Civ* civ_58;           // +0x58
-    char pad_5c[0x1f4 - 0x5c];
+    char pad_5c[PAD(0x1f4 - 0x5c, 528)];
     void* techsrc_1f4;            // +0x1F4
-    char pad_1f8[0x29c - 0x1f8];
+    char pad_1f8[PAD(0x29c - 0x1f8, 176)];
     void* links_29c;              // +0x29C
 };
 struct T59C600Info { char pad_00[0x2a]; short civ_2a; };
@@ -210,13 +208,13 @@ public:
     char pad_84[4];
     T59C600Obj88* obj_88;         // +0x88
     T59C600World* world_8c;       // +0x8C
-    char pad_90[0x98 - 0x90];
+    char pad_90[PAD(0x98 - 0x90, 16)];
     char* name_98;                // +0x98
     int id_9c;                    // +0x9C
     unsigned char b_a0;           // +0xA0
-    char pad_a1[0x164 - 0xa1];
+    char pad_a1[PAD(0x164 - 0xa1, 211)];
     T59C600Obj164* obj_164;       // +0x164
-    char pad_168[0x102c - 0x168];
+    char pad_168[PAD(0x102c - 0x168, 3952)];
 };
 class C_vt62B5A0_59C600 : public B59C600 {
 public:
@@ -277,8 +275,6 @@ public:
     int f_1c2c;                   // +0x1C2C
     int f_1c30;                   // +0x1C30
 };
-#endif
-#ifndef MATCHED_NATIVE
 // 0x59CBE0 — destructor body: free the tech tree (+0x102C, dtor 0x590381),
 // the +0x16C0 object (dtor 0x592960), the AI (+0x1068, virtual), the
 // resource tracker (+0x1674, dtor 0x5387B0), the two +0x1BD8/+0x1C00 lists
@@ -286,13 +282,13 @@ public:
 // base player dtor 0x4AAB20.
 class T59CBE0Tech { public: ~T59CBE0Tech(); };      // 0x590381
 class T59CBE0Obj16C0 { public: ~T59CBE0Obj16C0(); };   // 0x592960
-class T59CBE0Ai { public: virtual ~T59CBE0Ai(); };
+class T59CBE0Ai { public: VDTOR(T59CBE0Ai); };
 class T59CBE0Res { public: ~T59CBE0Res(); };        // 0x5387B0
 class T59CBE0List { public: ~T59CBE0List(); void Clear_499D50(); };   // 0x499CC0
 class B59CBE0 {
 public:
     virtual ~B59CBE0();           // 0x4AAB20
-    char pad_04[0x102c - 4];
+    char pad_04[PAD(0x102c - 4, 4368)];
 };
 class C_vt62B5A0_59CBE0 : public B59CBE0 {
 public:
@@ -305,13 +301,12 @@ public:
     T59CBE0Res* res_1674;         // +0x1674
     char pad_1678[0x16c0 - 0x1678];
     T59CBE0Obj16C0* obj_16c0;     // +0x16C0
-    char pad_16c4[0x1bd8 - 0x16c4];
+    char pad_16c4[PAD(0x1bd8 - 0x16c4, 1304)];
     T59CBE0List* list_1bd8;       // +0x1BD8
     char pad_1bdc[0x1c00 - 0x1bdc];
     T59CBE0List* list_1c00;       // +0x1C00
     ~C_vt62B5A0_59CBE0();
 };
-#endif
 
 // 0x59CD30 — create an object of master id at (x, y, z) through the
 // master's slot +0x1C (ids reserved for scenario/terrain objects give 0):
@@ -378,11 +373,11 @@ public:
 #include "sim/C_vt62AF98.hpp"
 class T59D890Scen { public: int M_5C1A30(int a); void ApplyPlayerLists_5C21F0(TRIBE_Player* p); };
 struct T59D890World {
-    char pad_00[0x58];
+    char pad_00[PAD(0x58, 136)];
     TRIBE_Tech* civ_58;           // +0x58
-    char pad_5c[0x6c - 0x5c];
+    char pad_5c[PAD(0x6c - 0x5c, 32)];
     T59D890Scen* scen_6c;         // +0x6C
-    char pad_70[0x1f4 - 0x70];
+    char pad_70[PAD(0x1f4 - 0x70, 488)];
     void* techsrc_1f4;            // +0x1F4
 };
 
@@ -443,33 +438,27 @@ struct T59E740Item {              // 0x28 bytes
 // ---- command senders 0x59EF10..0x59F250: queue a world command (+0x8C +0x68).
 // Local views: the player's selection getter (vtable +0xA8) and the command
 // object's slot +0x18.
-#ifndef MATCHED_NATIVE
 class T59F250Cmd {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(); virtual void V14();
     virtual void Cmd_18(int player, int a1, int a2, float a3, float a4);   // +0x18
 };
-#endif
 
 // 0x59ED30 — queue master object id (0x58DA50) for the selection; 0xC7 uses
 // selection kind 0x15, the rest kind 4 plus the slot +0x30 hook of type 0xD4
 // (leader type +0x10C == 2) or 0x76.
-#ifndef MATCHED_NATIVE
 class T59ED30Proto { public: virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C(); virtual void V20();
     virtual void V24(); virtual void V28(); virtual void V2C(); virtual void Hook_30(TRIBE_Player* p); };
-#endif
 
 // 0x59F2A0 — repair command: our / allied / gaia damaged buildings (type
 // 0x50), or mutually allied damaged objects of the repairable classes, with
 // +0x48 < 3; the selection leader's slot +0xC8 result gets slot +0x30(this),
 // then command 0x58E330.
-#ifndef MATCHED_NATIVE
 class T59F400Res { public: virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C(); virtual void V20();
     virtual void V24(); virtual void V28(); virtual void V2C(); virtual void Bind_30(TRIBE_Player* p); };
-#endif
 static inline int Hurt59F2A0(TB5Obj* t) { return (float)t->proto_08->hp_2a > t->hp_30; }
 
 // 0x59FD70 — place the player's start: with no objects yet, drop a town
@@ -504,14 +493,14 @@ extern "C" int __cdecl abs(int);
 
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 struct T5A02F0Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_04;                    // +0x04
     RGE_Master_Static_Object* proto_08;       // +0x08
     void* owner_0c;               // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    char pad_40[0xa8 - 0x40];
+    char pad_40[PAD(0xa8 - 0x40, 128)];
     int f_a8;                     // +0xA8
 };
 struct T5A02F0Tile {              // 0x1C bytes
@@ -560,14 +549,14 @@ public:
     int f_04;                     // +0x04
     char pad_08[0x78 - 8];
     T5A02F0List* list_78;         // +0x78
-    char pad_7c[0x88 - 0x7c];
+    char pad_7c[PAD(0x88 - 0x7c, 24)];
     VisGrid* vis_88;           // +0x88
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x98 - 0x90];
+    char pad_90[PAD(0x98 - 0x90, 16)];
     char* name_98;                // +0x98
     int id_9c;                    // +0x9C
     unsigned char b_a0;           // +0xA0
-    char pad_a1[0x1068 - 0xa1];
+    char pad_a1[PAD(0x1068 - 0xa1, 4243)];
     T5A02F0Ai* ai_1068;           // +0x1068
     void MakeAi_5A02F0();
 };
@@ -596,9 +585,7 @@ public:
 
 // 0x5A0EE0 — printf-style log through the +0x1068 view (0x411630).
 extern void __cdecl log_411630(void* m, const char* fmt, ...);
-#ifndef MATCHED_NATIVE
 typedef void (__cdecl *FnLog5A0EE0)(void* m, char* s);
-#endif
 
 // 0x5A10F0 / 0x5A1310 — allocate a 4-byte holder for a1, hand it to the
 // world's +0x68 manager (58DB40 / 43D7B0) as (id_9c, holder, 1, a2, a3, a4, a5),
@@ -637,7 +624,6 @@ extern int g_help_unit_count_75FC54;
 extern int g_class_flags_count_65ca20;              // class flag table size
 extern int g_class_flags_65c930[];            // per-class flag bits
 
-#ifndef MATCHED_NATIVE
 
 struct T5A2800Player {
     char pad_00[0x9C];
@@ -696,19 +682,18 @@ public:
     virtual void VA0(); virtual void VA4(); virtual void VA8();
     virtual void Vac_AC();        // slot +0xAC
 
-    char pad_04[0x8C - 4];
+    char pad_04[PAD(0x8C - 4, 160)];
     RGE_Game_World* world_8C;       // +0x8C
-    char pad_90[0x9C - 0x90];
+    char pad_90[PAD(0x9C - 0x90, 24)];
     int player_9C;                // +0x9C
-    char pad_A0[0xA8 - 0xA0];
+    char pad_A0[PAD(0xA8 - 0xA0, 12)];
     T5A2800Res* res_A8;           // +0xA8
-    char pad_AC[0xD8 - 0xAC];
+    char pad_AC[PAD(0xD8 - 0xAC, 48)];
     int stance_D8[0x5C];          // +0xD8
     int flags_248;                // +0x248
     int alt_24C;                  // +0x24C
 };
 
-#endif
 
 // 0x5A19C0 — player notification (vtable): codes 0x201/0x212 raise or
 // refresh an "under attack" alert node (+0x105C list, merged within 10
@@ -761,18 +746,18 @@ class EJ_Player552 {
 public:
     char pad_00[0x74];
     class RGE_Master_Static_Object** types_74; // +0x74 type-object pointer array
-    char pad_78[0x84 - 0x78];
+    char pad_78[PAD(0x84 - 0x78, 24)];
     EJ_Obj84* obj_84;        // +0x84
-    char pad_88[0x9c - 0x88];
+    char pad_88[PAD(0x9c - 0x88, 40)];
     int id;                  // +0x9c
     char pad_a0[0xa2 - 0xa0];
     unsigned char fa2;       // +0xa2
     unsigned char fa3;       // +0xa3
-    char pad_a4[0xa8 - 0xa4];
+    char pad_a4[PAD(0xa8 - 0xa4, 8)];
     float* attrs;            // +0xa8 attribute/resource values
-    char pad_ac[0x155 - 0xac];
+    char pad_ac[PAD(0x155 - 0xac, 173)];
     unsigned char b155;      // +0x155
-    char pad_156[0x2d0 - 0x156];
+    char pad_156[PAD(0x2d0 - 0x156, 554)];
     short counts_2d0[754];   // +0x2d0
     short total_8b4;         // +0x8b4
     char pad_8b6[0x974 - 0x8b6];
@@ -783,9 +768,9 @@ public:
     short f101a;             // +0x101a
     short f101c;             // +0x101c
     short f101e;             // +0x101e
-    char pad_1020[0x102c - 0x1020];
+    char pad_1020[PAD(0x102c - 0x1020, 16)];
     class T59C600Tech* list_102c; // +0x102c
-    char pad_1030[0x1068 - 0x1030];
+    char pad_1030[PAD(0x1068 - 0x1030, 64)];
     char* ai_1068;           // +0x1068 AI player object
     char pad_106c[0x1674 - 0x106c];
     class S539870* tbl_1674; // +0x1674
@@ -803,13 +788,13 @@ public:
 typedef EJ_Player552 EJ_Me552;
 class EJ_World552 {
 public:
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 24)];
     unsigned time_10;        // +0x10 world time (ms)
-    char pad_14[0x48 - 0x14];
+    char pad_14[PAD(0x48 - 0x14, 76)];
     short numPlayers;        // +0x48
     char pad_4a[2];
     EJ_Player552** players;  // +0x4c
-    char pad_50[0x200 - 0x50];
+    char pad_50[PAD(0x200 - 0x50, 576)];
     int f200;                // +0x200
     EJ_Player552* Player(int i)
     {
@@ -1077,10 +1062,8 @@ extern int g_ej_62977c;
 extern int g_ej_740b58[256];
 extern int g_ej_740f58[512];
 
-#ifndef MATCHED_NATIVE
 struct EJ_Type55A010;
 #include "engine-late/C_vt62D238.hpp"   // folded: EJ_World55A010
-#endif
 
 #pragma intrinsic(memset)
 class EJ_Ctx55A110;
@@ -1130,7 +1113,7 @@ extern int g_flt_40_62B570;
 // the 18-float -1 table and two -1 sentinels).
 class B5A4350 {
 public:
-    char pad_00[0x1C34];
+    char pad_00[PAD(0x1C34, 7496)];
     B5A4350(PTRINT a1, PTRINT a2, int a3, PTRINT a4, int a5, int a6,
             int a7, PTRINT a8, PTRINT a9, PTRINT a10);
     ~B5A4350();                   // gives the ctor its EH unwind frame
@@ -1166,7 +1149,7 @@ class S5A44B0Base {
 public:
     virtual void Vt_00();          // polymorphic by +0; dtor stays non-virtual
     ~S5A44B0Base();               // non-virtual base dtor call (masked)
-    char pad_04[0x1C34 - 4];
+    char pad_04[PAD(0x1C34 - 4, 7488)];
 };
 class C_vt62B750_5A44B0 : public S5A44B0Base {
 public:
@@ -1182,9 +1165,9 @@ public:
 // >= 9.97: timing block and the -1 table; > 9.98: the +0x1CE8.. block).
 class B5A40D0 {
 public:
-    char pad_00[0xa0];
+    char pad_00[PAD(0xa0, 204)];
     unsigned char b_a0;           // +0xA0
-    char pad_a1[0x1C34 - 0xa1];
+    char pad_a1[PAD(0x1C34 - 0xa1, 7291)];
     B5A40D0(int fd, PTRINT a2, int a3);   // 0x59BC60
     ~B5A40D0();                   // gives the ctor its EH unwind frame
 };
@@ -1269,11 +1252,9 @@ extern int __cdecl Classify_411C30(int id, int kind);
 // once each), an obsolete 0x1C8-byte record before g_flt_10_85_61d98c, the path list
 // (new 0x4A6E60, then 0x4A7440) when present, the +0x60 memory ring (rebuilt
 // through 0x419EB0), and the later fields with their defaults.
-#ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;
 extern float g_flt_10_85_61d98c, g_flt_10_48_61d988, g_flt_10_5_61d984, g_flt_11_04_61d980, g_flt_11_05_61d97c, g_flt_11_14_61d978, g_flt_11_44_61d974;
 #include "app/S4116E0_4116E0.hpp"
-#endif
 
 // 0x413810 — pick a target near pt: score the remembered enemies (+0x60 ring,
 // last 60 s) per class, feed the current target, the given ids and the
@@ -1545,7 +1526,6 @@ extern "C" double __cdecl sqrt(double v);
 // +0x170/+0x172 words.
 #include "ui/C_vt622368.hpp"
 
-#ifndef MATCHED_NATIVE
 // The 9.17 and 9.18 clears are 5-int loops (C2 unrolls them into fresh-xor [ebp+disp] stores).
 // 2026-12-23 wave 11 (26 -> 0): the slot loop and the 9.17 clear each have their own counter; one shared `i`
 // carried a zero web from loop to loop and cost the `lea ecx,[ebx+eax]` exit test.
@@ -1732,7 +1712,6 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
     attr_a8[7] = 0.0f;
 }
 #pragma function(memset)
-#endif
 
 MATCH_FUNC(0x59C5E0)
 TRIBE_Player* TRIBE_Player::D_59C5E0(int flags)
@@ -1743,7 +1722,6 @@ TRIBE_Player* TRIBE_Player::D_59C5E0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x59C600)
 C_vt62B5A0_59C600::C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3, PTRINT a4,
@@ -1859,9 +1837,7 @@ C_vt62B5A0_59C600::C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3,
     alerts_105c = 0;
 }
 #pragma function(memset)
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x59CBE0)
 C_vt62B5A0_59CBE0::~C_vt62B5A0_59CBE0()
 {
@@ -1874,7 +1850,7 @@ C_vt62B5A0_59CBE0::~C_vt62B5A0_59CBE0()
         obj_16c0 = 0;
     }
     if (ai_1068) {
-        delete ai_1068;
+        VDEL(ai_1068);
         ai_1068 = 0;
     }
     if (res_1674) {
@@ -1897,7 +1873,6 @@ C_vt62B5A0_59CBE0::~C_vt62B5A0_59CBE0()
         chain_105c = next;
     }
 }
-#endif
 
 MATCH_FUNC(0x59CD30)
 TB5Obj* TRIBE_Player::Create_59CD30(float x, float y, float z, short id, unsigned char state, float hp)
@@ -1930,7 +1905,6 @@ TB5Obj* TRIBE_Player::Create_59CD30(float x, float y, float z, short id, unsigne
 MATCH_FUNC(0x59CE70)
 void TRIBE_Player::Save_59CE70(int fd)
 {
-#ifndef MATCHED_NATIVE
     this->RGE_Player::Save_4AC4E0(fd);
     sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
     sub_4BEBD0(fd, P59CE70(0xa0), 1);
@@ -2025,7 +1999,6 @@ void TRIBE_Player::Save_59CE70(int fd)
         }
     }
     sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
-#endif
 }
 
 MATCH_FUNC(0x59D370)
@@ -2145,7 +2118,6 @@ void TRIBE_Player::Save_59D800(int fd)
 MATCH_FUNC(0x59D890)
 void TRIBE_Player::Load_59D890(int fd, PTRINT a2, float ver)
 {
-#ifndef MATCHED_NATIVE
     Load_4AB2C0(fd, a2, ver);
     if (tech_102c)
         delete (T59D890Tech*)tech_102c;
@@ -2172,7 +2144,6 @@ void TRIBE_Player::Load_59D890(int fd, PTRINT a2, float ver)
             ((T59D890World*)world_8c)->scen_6c->ApplyPlayerLists_5C21F0(this);
     }
     tech_102c->Sweep_591290();
-#endif
 }
 
 // relation (+0xD4) onto the +0x16C6 stance bytes (0 -> 4, 1 -> 3, 3 -> 2).
@@ -2201,7 +2172,6 @@ void TRIBE_Player::LoadGated_59DAC0(int a1, PTRINT a2, float a3)
 MATCH_FUNC(0x59DB40)
 void TRIBE_Player::LoadObjs_59DB40(int fd)
 {
-#ifndef MATCHED_NATIVE
     int kind;
     B5_MARK(fd);
     if (g_save_version_6611fc >= 9.28f) {
@@ -2249,13 +2219,11 @@ void TRIBE_Player::LoadObjs_59DB40(int fd)
             set_1c00->Add_499D90(o);
     }
     B5_MARK(fd);
-#endif
 }
 
 MATCH_FUNC(0x59DF30)
 void TRIBE_Player::LoadMaster_59DF30(int fd, short i, char kind, PTRINT a, PTRINT b)
 {
-#ifndef MATCHED_NATIVE
     if (g_save_version_6611fc >= 10.8f) {
         switch (kind) {
         case 0x46:
@@ -2287,7 +2255,6 @@ void TRIBE_Player::LoadMaster_59DF30(int fd, short i, char kind, PTRINT a, PTRIN
             break;
         }
     }
-#endif
 }
 
 // 0x59E300 — cost of master object id scaled by mult into three
@@ -2471,7 +2438,7 @@ void TRIBE_Player::List_59E740(T59E740Item** out, short* count, short kind)
     *count = n;
     if (n == 0)
         return;
-    *out = (T59E740Item*)calloc_5F8FF0(n, 0x28);
+    *out = (T59E740Item*)calloc_5F8FF0(n, sizeof(T59E740Item));
     short j = 0;
     for (i = 0; i < tech_102c->count_04; i++) {
         if (((short*)(tech_102c->table_00 + (i << 4)))[2] == 1 && recs[i].w30 == kind) {
@@ -2523,7 +2490,7 @@ void TRIBE_Player::List_59E910(T59E740Item** out, short* count, short kind)
     *count = n;
     if (n == 0)
         return;
-    *out = (T59E740Item*)calloc_5F8FF0(n, 0x28);
+    *out = (T59E740Item*)calloc_5F8FF0(n, sizeof(T59E740Item));
     short j = 0;
     for (i = 0; i < obj_count; i++) {
         if (P59E910(i) && P59E910(i)->type_04 >= 0x46 && P59E910(i)->b_5a &&
@@ -2580,7 +2547,6 @@ char TRIBE_Player::Build_59EC80(TB5Obj* o, float a2, float a3)
 MATCH_FUNC(0x59ED30)
 char TRIBE_Player::Cmd_59ED30(short id, float x, float y, int a4)
 {
-#ifndef MATCHED_NATIVE
     TB5Proto* p = ((TB5Proto**)masters_74)[id];
     if (p && (p->b_5a || id == 0x26d)) {
         TB5Obj** objs;
@@ -2599,7 +2565,6 @@ char TRIBE_Player::Cmd_59ED30(short id, float x, float y, int a4)
             return 1;
         }
     }
-#endif
     return 0;
 }
 
@@ -2608,7 +2573,6 @@ char TRIBE_Player::Cmd_59ED30(short id, float x, float y, int a4)
 MATCH_FUNC(0x59EE50)
 char TRIBE_Player::Cmd_59EE50(short id, int a2, int a3, int a4, int a5)
 {
-#ifndef MATCHED_NATIVE
     TB5Proto* p = ((TB5Proto**)masters_74)[id];
     if (!p || !p->b_5a)
         return 0;
@@ -2622,9 +2586,6 @@ char TRIBE_Player::Cmd_59EE50(short id, int a2, int a3, int a4, int a5)
         ((T59ED30Proto*)((TB5Proto**)masters_74)[0x76])->Hook_30(this);
     ((TB5World68*)world_8c->sim_68)->SendWall_58DBF0(objs, n, id, a2, a3, a4, a5);
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // 0x59EF10 — command 0x65 for the +0x1A4 object when it is a building.
@@ -2657,7 +2618,6 @@ char TRIBE_Player::Cmd_59EF50(TB5Obj* o)
 MATCH_FUNC(0x59EF90)
 char TRIBE_Player::Cmd_59EF90(int a)
 {
-#ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
     if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, -1, -1, 5, 0, 0)) {
@@ -2665,7 +2625,6 @@ char TRIBE_Player::Cmd_59EF90(int a)
         ((TB5World68*)world_8c->sim_68)->Send109_58E230(objs, n, a);
         return 1;
     }
-#endif
     return 0;
 }
 
@@ -2681,7 +2640,6 @@ char TRIBE_Player::Cmd_59F000(int a, int b)
 MATCH_FUNC(0x59F030)
 char TRIBE_Player::Cmd_59F030(int a, int b)
 {
-#ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
     if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, -1, -1, 4, 0, 0)) {
@@ -2689,7 +2647,6 @@ char TRIBE_Player::Cmd_59F030(int a, int b)
         ((TB5World68*)world_8c->sim_68)->SendAttackGround_58E0E0(objs, n, a, b);
         return 1;
     }
-#endif
     return 0;
 }
 
@@ -2699,7 +2656,6 @@ char TRIBE_Player::Cmd_59F030(int a, int b)
 MATCH_FUNC(0x59F0A0)
 char TRIBE_Player::Cmd_59F0A0()
 {
-#ifndef MATCHED_NATIVE
     TB5Obj** objs;
     short n;
     if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)((int*)&n), 4, -1, -1, -1, 0, 0)) {
@@ -2745,7 +2701,6 @@ char TRIBE_Player::Cmd_59F0A0()
     ((TB5World68*)world_8c->sim_68)->SendUnitOrder_58E4A0(objs, n, 6, 0, 0, -1.0f, -1.0f, -1);
     return 1;
     }
-#endif
     return 0;
 }
 
@@ -2755,16 +2710,13 @@ char TRIBE_Player::Cmd_59F250(int a1, int a2, float a3, float a4)
 {
     if (a2 == -1 || a3 == 0.0f)
         return 0;
-#ifndef MATCHED_NATIVE
     ((T59F250Cmd*)world_8c->sim_68)->Cmd_18(player_id, a1, a2, a3, a4);
-#endif
     return 1;
 }
 
 MATCH_FUNC(0x59F2A0)
 char TRIBE_Player::Repair_59F2A0(TB5Obj* t)
 {
-#ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
     if (((t->owner_0c == this || this->IsSelf_4AAEE0(t->owner_0c->player_id)
@@ -2787,7 +2739,6 @@ char TRIBE_Player::Repair_59F2A0(TB5Obj* t)
             return 1;
         }
     }
-#endif
     return 0;
 }
 
@@ -2796,7 +2747,6 @@ char TRIBE_Player::Repair_59F2A0(TB5Obj* t)
 MATCH_FUNC(0x59F400)
 char TRIBE_Player::Cmd_59F400(PTRINT a)
 {
-#ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
     if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, -1, -1, -1, 0, 0)) {
@@ -2806,7 +2756,6 @@ char TRIBE_Player::Cmd_59F400(PTRINT a)
         ((TB5World68*)world_8c->sim_68)->SendUnitOrder_58E4A0(objs, n, 5, 0, a, -1.0f, -1.0f, -1);
         return 1;
     }
-#endif
     return 0;
 }
 
@@ -2814,7 +2763,6 @@ char TRIBE_Player::Cmd_59F400(PTRINT a)
 MATCH_FUNC(0x59F490)
 char TRIBE_Player::Cmd_59F490(int a1, int a2)
 {
-#ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
     if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, -1, -1, 7, 0, 0)) {
@@ -2822,7 +2770,6 @@ char TRIBE_Player::Cmd_59F490(int a1, int a2)
         ((TB5World68*)world_8c->sim_68)->SendUnload_58E5E0(objs, n, a1, a2, 0, -1);
         return 1;
     }
-#endif
     return 0;
 }
 
@@ -2832,7 +2779,6 @@ char TRIBE_Player::Cmd_59F490(int a1, int a2)
 MATCH_FUNC(0x59F500)
 char TRIBE_Player::Cmd_59F500(TB5Obj* t)
 {
-#ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
     if (selected_1a4 && attrs[0x52] > 0.0f) {
@@ -2859,7 +2805,6 @@ char TRIBE_Player::Cmd_59F500(TB5Obj* t)
             return 1;
         }
     }
-#endif
     return 0;
 }
 
@@ -2983,7 +2928,6 @@ char TRIBE_Player::CanAfford_59F7F0(short id, short* why, float mult, int noPop,
 MATCH_FUNC(0x59F980)
 char TRIBE_Player::Can_59F980(int id, float f, int b)
 {
-#ifndef MATCHED_NATIVE
     if (CanAfford_59F7F0(id, 0, f, b, 0, 0))
     {
         RGE_Master_Static_Object* t = (RGE_Master_Static_Object*)masters_74[(short)id];
@@ -2999,9 +2943,6 @@ char TRIBE_Player::Can_59F980(int id, float f, int b)
         return 1;
     }
     return 0;
-#else
-    return 0;
-#endif
 }
 
 #pragma function(memset)
@@ -3023,11 +2964,7 @@ void TRIBE_Player::AddCost_59FA00(short id)
 MATCH_FUNC(0x59FA60)
 char TRIBE_Player::Can_59FA60(PTRINT id, PTRINT a, int b, int c)
 {
-#ifndef MATCHED_NATIVE
     return ((EJ_Player552*)this)->list_102c->CanAfford_590AFF(id, a, b, c);   // TRIBE_Player +0x102C
-#else
-    return 0;
-#endif
 }
 
 #pragma function(memset)
@@ -3391,13 +3328,11 @@ int TRIBE_Player::GetSN_5A0EB0(int a)
 MATCH_FUNC(0x5A0EE0)
 void __cdecl Log_5A0EE0(TRIBE_Player* p, const char* fmt, ...)
 {
-#ifndef MATCHED_NATIVE
     char buf[1024];
     if (p->view_1068) {
         vsprintf_5FD11E(buf, fmt, (char*)(&fmt + 1));
         ((FnLog5A0EE0)log_411630)(p->view_1068, buf);
     }
-#endif
 }
 
 // 0x5A0F30 — forward five command args to the +0x1068 view entry 0x56BE30;
@@ -3563,7 +3498,6 @@ void TRIBE_Player::SetStance_5A1370(int a1, int a2)
 MATCH_FUNC(0x5A13A0)
 void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
 {
-#ifndef MATCHED_NATIVE
     char path[224];
     char rname[224];
     char sel[256];
@@ -3642,7 +3576,6 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
             view_1068->obj_1658.Learn_565670(file);
     }
     srand_5FCA3B(seed);
-#endif
 }
 
 // 0x5A19A0 — when the +0x1068 view exists, tail-forward to the object embedded
@@ -3650,13 +3583,9 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
 MATCH_FUNC(0x5A19A0)
 int TRIBE_Player::Load_5A19A0()
 {
-#ifndef MATCHED_NATIVE
     if (view_1068 == 0)
         return 0;
     return view_1068->plan_3818.Load_56F3B0();
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x5A19C0)
@@ -3708,7 +3637,7 @@ void TRIBE_Player::Notify_5A19C0(PTRINT a1, int a2, int code, PTRINT a4, int a5,
                     }
                 }
                 if (!n) {
-                    TB5Alert* p = (TB5Alert*)new_5F8F60(0x1c);
+                    TB5Alert* p = (TB5Alert*)new_5F8F60(sizeof(TB5Alert));
                     p->flags_14 = kind + 4;
                     p->count_04 = 0xf;
                     p->x_0c = x;
@@ -4037,7 +3966,6 @@ void TRIBE_Player::Flags_5A2640()
 WIP_FUNC(0x5A2800)
 int TRIBE_Player::GetHelp_5A2800(int a1, PTRINT a2, int a3, int a4, int a5, int* cursor, int* help)
 {
-#ifndef MATCHED_NATIVE
     T5A2800Self* self = (T5A2800Self*)this;
     int mode = g_game_6645c4->game_state_1DC;
     int base = 0;
@@ -4415,9 +4343,6 @@ garrison:
         *cursor = 14;
     *help = str + bonus;
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // 0x5A3480 / 0x5A3500 — wrap base 0x4ACFC0 / 0x4AD150 with 0x537610 before
@@ -4713,7 +4638,6 @@ void TRIBE_Player::AllClear_5A3C10(int id)
 MATCH_FUNC(0x5A3E00)
 void TRIBE_Player::BackToWork_5A3E00()
 {
-#ifndef MATCHED_NATIVE
     TB5Obj** objs;
     short n;
     if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)((int*)&n), -1, -1, -1, -1, 0, 0)) {
@@ -4723,7 +4647,6 @@ void TRIBE_Player::BackToWork_5A3E00()
                 ((TB5World68*)world_8c->sim_68)->SendBackToWork_58EA20(o);
         }
     }
-#endif
 }
 
 // 0x5A3E70 — type-0x50 object o: for each contained type-0x46 class-4 object
@@ -4763,7 +4686,6 @@ void TRIBE_Player::Unload_5A3E70(TB5Obj* o)
 MATCH_FUNC(0x5A3EE0)
 void TRIBE_Player::ToggleTownBell_5A3EE0()
 {
-#ifndef MATCHED_NATIVE
     TB5Obj** objs;
     short n;
     if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)((int*)&n), -1, -1, -1, -1, 0, 0)) {
@@ -4777,13 +4699,11 @@ void TRIBE_Player::ToggleTownBell_5A3EE0()
             }
         }
     }
-#endif
 }
 
 MATCH_FUNC(0x5A3F60)
 void TRIBE_Player::Reveal_5A3F60()
 {
-#ifndef MATCHED_NATIVE
     if (attrs[3] < 400.0f)
         return;
     if (!g_game_6645c4->Get_5BB150())
@@ -4809,14 +4729,13 @@ void TRIBE_Player::Reveal_5A3F60()
             }
         }
     }
-#endif
 }
 
 MATCH_FUNC(0x5A40D0)
 C_vt62B750_5A40D0::C_vt62B750_5A40D0(int fd, PTRINT a2, int a3)
     : B5A40D0(fd, a2, a3)
 {
-    *(int*)this = 0x62B750;
+    SET_VTABLE(this, 62B750);
     b_a0 = 2;
     b_1C8C = 0;
     sub_4BE980(fd, &time_1C34, 4);
@@ -4875,7 +4794,7 @@ MATCH_FUNC(0x5A4350)
 C_vt62B750_5A4350::C_vt62B750_5A4350(PTRINT a1, PTRINT a2, int a3, PTRINT a4, int a5)
     : B5A4350(a1, a2, a3, a4, a5, 0, 1, 0, 0, 0)
 {
-    *(int*)this = 0x62B750;
+    SET_VTABLE(this, 62B750);
     *(unsigned char*)((char*)this + 0xa0) = 2;
     b_1C8C = 0;
     time_1C34 = 0.0f;
@@ -5567,7 +5486,6 @@ void TRIBE_Player::Apply_5A56C0(int k, TB5Obj* o)
 MATCH_FUNC(0x5A5840)
 void TRIBE_Player::M_5A5840(int a, TB5Obj* o)
 {
-#ifndef MATCHED_NATIVE
     TB5Obj130Res* r = o->obj_130->FindByType_406180(0x83);
     if (r) {
         r->SetInt_548110(a);
@@ -5577,7 +5495,6 @@ void TRIBE_Player::M_5A5840(int a, TB5Obj* o)
     r = o->obj_130->FindByType_406180(0x83);
     if (r)
         r->SetInt_548110(a);
-#endif
 }
 
 // 0x5A5890 — on resigning (state 2, not +0xA3 == 1): the other player with
@@ -5695,7 +5612,6 @@ MATCH_FUNC(0x5A5B90)
 int TRIBE_Player::M_5A5B90()
 {
     int total = 0;
-#ifndef MATCHED_NATIVE
     for (int i = 1; i < world_8c->player_count_48; i++) {
         if (i != player_id && !world_8c->players_4c[i]->b_a2) {
             if (!this->IsSelf_4AAEE0(i)
@@ -5703,7 +5619,6 @@ int TRIBE_Player::M_5A5B90()
                 total += (int)world_8c->players_4c[i]->attrs[0x25];
         }
     }
-#endif
     return total;
 }
 

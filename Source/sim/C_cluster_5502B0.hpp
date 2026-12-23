@@ -55,7 +55,7 @@ public:
     virtual int Ally_1c(int player);              // +0x1C
     char pad_04[0x74 - 4];
     class RGE_Master_Static_Object** types_74;               // +0x74 unit types (kind byte +4)
-    char pad_78[0x9c - 0x78];
+    char pad_78[PAD(0x9c - 0x78, 72)];
     int id_9c;                                    // +0x9C
 };
 class T5502B0Stats { public: void Dropsite_582B90(PTRINT v); void MoveBeside_5754B0(int key, float x0, float y0, float x1, float y1); };
@@ -78,7 +78,7 @@ public:
     V5502B0(00) V5502B0(01) V5502B0(02) V5502B0(03) V5502B0(04) V5502B0(05) V5502B0(06)
     virtual int Ally_1c(int player);              // +0x1C
     int Active_48F970();
-    char pad_04[0x1068 - 4];
+    char pad_04[PAD(0x1068 - 4, 4440)];
     char* ai_1068;                                // +0x1068
 };
 class T6296A0List {
@@ -115,11 +115,11 @@ class T5502B0List {
 public:
     char pad_00[0xf0];
     T5502B0Node sentinel_f0;      // +0xF0 (head = +0x15C)
-    char pad_160[0x2a9 - 0x160];
+    char pad_160[PAD(0x2a9 - 0x160, 333)];
     char name_2a9[0x40];          // +0x2A9
     char pad_2e9[0x5ac - 0x2e9];
     int id_5ac;                   // +0x5AC
-    char pad_5b0[0x5c0 - 0x5b0];
+    char pad_5b0[PAD(0x5c0 - 0x5b0, 28)];
     T5502B0Ai* ai_5c0;            // +0x5C0
     int counts_5c4[(0xf24 - 0x5c4) / 4]; // +0x5C4 per-type counts
     int count_f24;                // +0xF24

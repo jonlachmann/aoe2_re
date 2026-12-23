@@ -198,6 +198,18 @@ class Data:
             at += size(e, True)
         return "%s %s" % (text(t), ("<{ %s }>" if t[1] else "{ %s }") % ", ".join(out))
 
+    def slots(self, va):
+        """the functions of the vtable at va, as initializers"""
+        out, end = [], self.next_symbol(va)
+        while (va + len(out) * 4 < end or not out) and TEXT[0] <= self.dword(va + len(out) * 4) < TEXT[1]:
+            out.append(self.pointer(self.dword(va + len(out) * 4)))
+        return out
+
+    def cxx_vtable(self, name, va):
+        """the exe's vtable at va under the name clang gives a class's table: two words, then the slots"""
+        s = ["ptr null", "ptr null"] + self.slots(va)
+        self.out.append('@"%s" = constant { [%d x ptr] } { [%d x ptr] [%s] }, align 16' % (name, len(s), len(s), ", ".join(s)))
+
     def emit(self, name):
         va = next((a for a, n in self.at.items() if n == name), None)
         m = ADDR.search(name)
@@ -214,9 +226,7 @@ class Data:
             self.out.append('@"%s" = global ptr @"%s", align 16' % (name, imp))
             return
         if name.startswith("g_vt_") and va:
-            slots, end = [], self.next_symbol(va)
-            while va + len(slots) * 4 < end and TEXT[0] <= self.dword(va + len(slots) * 4) < TEXT[1]:
-                slots.append(self.pointer(self.dword(va + len(slots) * 4)))
+            slots = self.slots(va)
             self.out.append('@"%s" = global [%d x ptr] [%s], align 16' % (name, len(slots), ", ".join(slots)))
             return
         t = parse(self.types[name])

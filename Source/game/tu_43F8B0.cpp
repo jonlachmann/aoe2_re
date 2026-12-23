@@ -18,7 +18,6 @@ extern "C" void* cv_config_ptr;
 #include "game/Com_hand_shared.hpp"   // S43E7D0, R43E7F0
 extern S43E7D0 g_formation_points_667958[0x200];
 
-#ifndef MATCHED_NATIVE
 #include <math.h>
 #include "sim/C_cluster_5CFC50.hpp"
 extern int g_formation_point_count_667150;              // points in g_formation_points_667958 (0x43E7F0 fills them)
@@ -29,14 +28,9 @@ extern int g_formation_point_count_667150;              // points in g_formation
 // points its +0x130 test rejects are removed.
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 extern Vector3 g_667958_43E7F0[0x200];
-#ifndef MATCHED_NATIVE
 void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_Action_Object* obj, PTRINT a6, int a7, R43E7F0* rot, Vector3 d, int mode);   // moved to Source/game/tu_43E7C0.cpp
-#endif
 
-#ifndef MATCHED_NATIVE
 int __cdecl sub_43EA90(C_cluster_5CFC50* p);   // moved to Source/game/tu_43E7C0.cpp
-#endif
-#endif
 
 #include "game/S43F8C0.hpp"
 
@@ -45,7 +39,6 @@ int __cdecl sub_43EA90(C_cluster_5CFC50* p);   // moved to Source/game/tu_43E7C0
 
 #include "game/S43FAB0.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x43FAC0 / 0x4400F0 — the world +0x1E4 formation planner T5E2CF0Obj1E4
 // (game/T5E2CF0Obj1E4.hpp; ctor 0x43FAB0 above, a 1-byte object). Both build
 // slot records (S43F8C0) on the ring of points 0x43E7F0 lays around a box.
@@ -86,7 +79,6 @@ struct V4400F0 {                  // static axis vectors (empty dtors 0x440750/0
     V4400F0(float a, float b, float c) { x = a; y = b; z = c; }
     ~V4400F0() {}
 };
-#endif
 
 #include "game/S438120.hpp"
 #include "game/Sc439CB0.hpp"
@@ -104,11 +96,9 @@ struct V4400F0 {                  // static axis vectors (empty dtors 0x440750/0
 #pragma intrinsic(strcpy)
 
 #include "game/C_cluster_437740.hpp"
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)   // Name80's inline ctor (0x425750); reset after it
 #include "gfx/C_vt61E948.hpp"   // folded: C440C40
 extern TDebugLog* g_669558o;
-#endif
 
 // 0x43F8B0 — record vector ctor: empty, no storage.
 MATCH_FUNC(0x43F8B0)
@@ -191,7 +181,6 @@ S43FAB0* S43FAB0::Self_43FAB0()
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x43FAC0 — plan slots around target t for the n units ids of group grp:
 // the target's footprint box (walls widened by one tile), a start point (the
 // group position, or walked back along the path out of the box, or the
@@ -282,7 +271,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(RGE_Unit_Group* grp, int* ids, int n, RGE_Action
         c.y = g_flt_0_61c584 / f;
         c.z /= f;
     }
-    memcpy(g_formation_ids_669158, ids, n * 4);
+    memcpy(g_formation_ids_669158, ids, n * sizeof(*g_formation_ids_669158));
     g_formation_ids_669158[n] = t->id_04;
     int cnt = n + 1;
     if (t->master_08->cls_16 == 0x27) {
@@ -345,9 +334,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(RGE_Unit_Group* grp, int* ids, int n, RGE_Action
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4400F0)
 void T5E2CF0Obj1E4::Plan_4400F0(RGE_Unit_Group* grp, RGE_Unit_Group* tgt, S43F8C0* out,
                                  T43FAC0Path* path, float range)
@@ -389,7 +376,7 @@ void T5E2CF0Obj1E4::Plan_4400F0(RGE_Unit_Group* grp, RGE_Unit_Group* tgt, S43F8C
                 c.z += 1.0f;
         }
     }
-    memcpy(g_formation_ids_669158, grp->ids_D8, grp->count_D0 * 4);
+    memcpy(g_formation_ids_669158, grp->ids_D8, grp->count_D0 * sizeof(*g_formation_ids_669158));
     for (i = 0; i < tgt->count_D0; i++)
         g_formation_ids_669158[grp->count_D0 + i] = tgt->ids_D8[i];
     static V4400F0 axis(1.0f, 0, 0);
@@ -455,4 +442,3 @@ void T5E2CF0Obj1E4::Plan_4400F0(RGE_Unit_Group* grp, RGE_Unit_Group* tgt, S43F8C
         }
     }
 }
-#endif

@@ -18,7 +18,6 @@ extern char g_vt_6291ACf;
 // 0x54AFE0 / 0x54B0F0 — ctors (saved game / unit, target, target object):
 // base action 0x4095A0 / 0x409600, vptr 0x6291AC, code 0x6F. +0x40/+0x44
 // (saves >= 10.07) and +0x48..+0x50 (saves >= 10.04) default to -1.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T54AFE0Obj {
@@ -32,7 +31,7 @@ public:
     char pad_44[4];
     unsigned char state_48;       // +0x48
 };
-class T54AFE0Unit { public: char pad_00[0x0c]; int owner_0c; };
+class T54AFE0Unit { public: char pad_00[PAD(0x0c, 24)]; PTRINT owner_0c; };
 class T54AFE0Action {
 public:
     T54AFE0Action(T54AFE0Unit* unit, int a2);
@@ -44,13 +43,13 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T54AFE0Unit* unit_08;         // +0x08
-    char pad_0c[0x20 - 0x0c];
+    char pad_0c[PAD(0x20 - 0x0c, 32)];
     float x_20;                   // +0x20
     float y_24;                   // +0x24
     float z_28;                   // +0x28
-    char pad_2c[4];
+    char pad_2c[PAD(4, 4)];
     PTRINT target_30;                // +0x30
-    char pad_34[0x40 - 0x34];
+    char pad_34[PAD(0x40 - 0x34, 20)];
     float f40;                    // +0x40
     float f44;                    // +0x44
     unsigned char b48;            // +0x48
@@ -62,13 +61,10 @@ class C_vt6291AC_54AFE0 : public T54AFE0Action {
 public:
     C_vt6291AC_54AFE0(int file, PTRINT unit);
 };
-#endif
-#ifndef MATCHED_NATIVE
 class C_vt6291AC_54B0F0 : public T54AFE0Action {
 public:
     C_vt6291AC_54B0F0(T54AFE0Unit* unit, PTRINT target, T54AFE0Obj* obj);
 };
-#endif
 
 // 0x54B210 — vtable +0x14 save: base 0x4098D0, then +0x48 (1) / +0x4C /
 // +0x50 / +0x40 / +0x44.
@@ -87,7 +83,6 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 // else plays 0x203 -> 13; 101 credits the load by distance (|d| minus twice
 // the site size, min 0.1) as kind 3 and 0x65 to the player.
 #include <math.h>
-#ifndef MATCHED_NATIVE
 #define T54B2B0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
 class RGE_Action_Object;
 class T54B2B0Map { public: RGE_Action_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, RGE_Action_Object* u); };
@@ -113,7 +108,6 @@ public:
 };
 #undef T54B2B0_P8
 #undef T54B2B0_P4
-#endif
 
 // 0x54B9D0 — vtable update (gatherer-style action): drop vanished/dead
 // targets; a target now owned by the unit's own player ends the action
@@ -125,7 +119,6 @@ public:
 // case 8's SetState(8) at 0x54BC51 (dupB move-up target), shifting the case
 // 11 jumps. Tried break/return mixes, goto-shared SetState(2)/(8), if/else
 // timers, case reorder, an explicit default arm.
-#ifndef MATCHED_NATIVE
 class T54B9D0List {
 public:
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
@@ -161,24 +154,15 @@ public:
     float timer_2c;               // +0x2C
     char pad_30[4];
     T54B9D0List* actions_34;      // +0x34
-    char pad_38[4];
+    char pad_38[PAD(4, 8)];
     unsigned char quiet_3c;       // +0x3C
     unsigned char Update_54B9D0();
 };
-#endif
 
 // 0x54BE20 / 0x54BEB0 — vtable +0x30 / +0x34: a drop site of the unit's
 // player whose type matches the unit type's +0x108 (code 8 via slot +0x58);
 // else move to the point (code 0xB) / work a live (state 2) object (code 4).
-class U6291ACMaster { public: char pad_00[0x10]; short id_10; char pad_12[0x108 - 0x12]; short drop_108; };
-class U6291ACObj {
-public:
-    char pad_00[8];
-    U6291ACMaster* master_08;     // +0x08
-    void* player_0c;              // +0x0C
-    char pad_10[0x48 - 0x10];
-    unsigned char state_48;       // +0x48
-};
+class U6291ACMaster { public: char pad_00[PAD(0x10, 28)]; short id_10; char pad_12[PAD(0x108 - 0x12, 310)]; short drop_108; };
 
 #undef T54B2B0_P4
 #undef T54B2B0_P8
@@ -189,7 +173,6 @@ public:
 
 // 0x403CF0 / 0x403DE0 — the type-5 action ctors (real C++ ctors over the
 // BActApp view of the 0x409600 action base; formerly app/free_app.cpp).
-#ifndef MATCHED_NATIVE
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
 #include "ui/C_cluster_51FB60.hpp"
@@ -197,8 +180,6 @@ public:
 #include <math.h>
 #include <stdlib.h>
 #include "app/C_vt61C524.hpp"
-#endif
-#ifndef MATCHED_NATIVE
 #include "types/game/M401930.h"
 #include "app/C_vt61CAB4.hpp"
 #include "sim/rge_action_gather_tribe_action_trade_shared.hpp"   // P403DE0, U403DE0, I403FC0, N403FC0, P403FC0
@@ -223,7 +204,6 @@ public:
     int field_4c;                 /* +0x4C */ \
     unsigned char field_50;       /* +0x50 */ \
     unsigned char field_51;       /* +0x51 */
-#endif
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x403EF0 — five-argument constructor wrapper with fields at +0x20..+0x30.
@@ -231,10 +211,9 @@ extern char g_vt_61C8E4f;
 
 extern void __stdcall sub_4098D0(void* a1);
 
-#ifndef MATCHED_NATIVE
 // Type-5 (gather) action view used by its slots 0x403FC0 / 0x405440.
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
-class U403FC0;
+class RGE_Static_Object;
 class P403FC0;
 #include "sim/C_vt627094.hpp"   // folded: R403FC0, T4053A0Data
 #include "engine-late/C_vt62D238.hpp"   // folded: W403FC0
@@ -244,9 +223,7 @@ class P403FC0;
 #include "sim/S589AF0.hpp"   // folded: D403FC0 (task record)
 // Movement object at [action+0x34]: slot +0x10 reports the move result.
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x404850 — type-5 (gather) action update (slot +0x28): drop dead targets,
 // then run the state machine (3 search drop site, 4 approach, 6 start work,
 // 7 gather, 8 return, 0xB/0xF/0xF2 move, 0xD done).
@@ -269,7 +246,6 @@ class P403FC0;
 // logic-check 2026-12-16: imm 5, calls 83/87 = codegen: 5 is a jump-table byte (tables counted past ret); extra calls are per-site `V_5C(k); return` copies (v+0x5C 23/26, 0x48F970 4/5) the original cross-jumps
 // W13: goto-shared L_f2 f2 tails from case0xb/case6/case8 -> 111; guided baseline no gain.
 static inline int Active_404850(RGE_Action_Object* p) { return p->owner_0c->Get_48F970(); }
-#endif
 
 // 0x4053A0 / 0x4053F0 — the work-rate pickers called from the 0x4040D0
 // slot (ecx = this): the target record's alternate value while the unit
@@ -280,7 +256,6 @@ static inline int Active_404850(RGE_Action_Object* p) { return p->owner_0c->Get_
 #include "sim/C_vt627094.hpp"   // folded: R403FC0, T4053A0Data
 #include "vtable.h"
 
-#ifndef MATCHED_NATIVE
 // Matches only in this TU: compiled alone the >= 10.07 read branch shares
 // one exit instead of getting its own EH epilogue (per-TU VC6 state).
 MATCH_FUNC(0x54AFE0)
@@ -305,7 +280,6 @@ C_vt6291AC_54AFE0::C_vt6291AC_54AFE0(int file, PTRINT unit)
         f44 = -1.0f;
     }
 }
-#endif
 
 MATCH_FUNC(0x54B0D0)
 TRIBE_Action_Trade* TRIBE_Action_Trade::D_54B0D0(int flags)
@@ -316,7 +290,6 @@ TRIBE_Action_Trade* TRIBE_Action_Trade::D_54B0D0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54B0F0)
 C_vt6291AC_54B0F0::C_vt6291AC_54B0F0(T54AFE0Unit* unit, PTRINT target, T54AFE0Obj* obj)
     : T54AFE0Action(unit, 1)
@@ -339,7 +312,6 @@ C_vt6291AC_54B0F0::C_vt6291AC_54B0F0(T54AFE0Unit* unit, PTRINT target, T54AFE0Ob
     f40 = -1.0f;
     f44 = -1.0f;
 }
-#endif
 
 MATCH_FUNC(0x54B1A0)
 TRIBE_Action_Trade* TRIBE_Action_Trade::Init_54B1A0(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
@@ -391,7 +363,6 @@ void TRIBE_Action_Trade::Activate_54B270(char a)
         SetState_4015F0(3);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54B2B0)
 void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
 {
@@ -533,9 +504,7 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
     }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11 (4 -> 0): case 8's last test as `if (!target2_14)` (the register picks alternate over the whole
 // switch: eax for SetState(8), edx for 0x65) plus one exit as `break` (single and joint return/break/goto search).
 MATCH_FUNC(0x54B9D0)
@@ -670,7 +639,6 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
     }
     return 0;
 }
-#endif
 
 // 0x54BDB0 — speed value with a zero-guarded fallback.
 MATCH_FUNC(0x54BDB0)
@@ -706,12 +674,12 @@ int RGE_Action_Gather::M_54BE10()
 }
 
 MATCH_FUNC(0x54BE20)
-int TRIBE_Action_Trade::MoveTo_54BE20(U6291ACObj* o, float x, float y, float z)
+int TRIBE_Action_Trade::MoveTo_54BE20(RGE_Static_Object* o, float x, float y, float z)
 {
     if (o) {
-        U6291ACObj* u = (U6291ACObj*)actor_08;
-        if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
-            if (o == (U6291ACObj*)target2_14 && state_0c == 8)
+        RGE_Static_Object* u = (RGE_Static_Object*)actor_08;
+        if (((void*)o->owner_0c) == ((void*)u->owner_0c) && ((U6291ACMaster*)o->master_08)->id_10 == ((U6291ACMaster*)u->master_08)->drop_108) {
+            if (o == (RGE_Static_Object*)target2_14 && state_0c == 8)
                 return 1;
             SetTarget2_409B50((RGE_Action_Object*)o);
             SetState_4015F0(8);
@@ -727,13 +695,13 @@ int TRIBE_Action_Trade::MoveTo_54BE20(U6291ACObj* o, float x, float y, float z)
 }
 
 MATCH_FUNC(0x54BEB0)
-int TRIBE_Action_Trade::Work_54BEB0(U6291ACObj* o, float x, float y, float z)
+int TRIBE_Action_Trade::Work_54BEB0(RGE_Static_Object* o, float x, float y, float z)
 {
-    if (o && o->state_48 == 2) {
-        if (o == (U6291ACObj*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
+    if (o && o->object_state_48 == 2) {
+        if (o == (RGE_Static_Object*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
             return 1;
-        U6291ACObj* u = (U6291ACObj*)actor_08;
-        if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
+        RGE_Static_Object* u = (RGE_Static_Object*)actor_08;
+        if (((void*)o->owner_0c) == ((void*)u->owner_0c) && ((U6291ACMaster*)o->master_08)->id_10 == ((U6291ACMaster*)u->master_08)->drop_108) {
             SetTarget2_409B50((RGE_Action_Object*)o);
             SetState_4015F0(8);
             return 1;

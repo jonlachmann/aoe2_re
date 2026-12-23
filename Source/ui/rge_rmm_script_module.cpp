@@ -20,7 +20,7 @@ extern void __cdecl sub_4378C0_2(int, const char*);         // empty debug log
 class B6239A8 {
 public:
     void* vtbl_00;               // +0x00
-    char pad_04[0x38 - 4];
+    char pad_04[PAD(0x38 - 4, 88)];
     B6239A8(PTRINT a1, PTRINT a2, char a3);
     ~B6239A8();
 };
@@ -29,20 +29,20 @@ public:
     char buf_38[0x104];          // +0x38..+0x13C string buffer
     int field_13c;               // +0x13C
     int pad_140;
-    int field_144;               // +0x144
-    int field_148;               // +0x148
-    int field_14c;               // +0x14C
-    int field_150;               // +0x150
-    int field_154;               // +0x154
-    int field_158;               // +0x158
-    char pad_15c[0x2884c - 0x15c];
+    PTRINT field_144;               // +0x144
+    PTRINT field_148;               // +0x148
+    PTRINT field_14c;               // +0x14C
+    PTRINT field_150;               // +0x150
+    PTRINT field_154;               // +0x154
+    PTRINT field_158;               // +0x158
+    char pad_15c[PAD(0x2884c - 0x15c, 165616)];
     unsigned char b_2884c;       // +0x2884C
     unsigned char b_2884d;       // +0x2884D
     unsigned char b_2884e;       // +0x2884E
     unsigned char b_2884f;       // +0x2884F
     unsigned char b_28850;       // +0x28850
-    int field_28854;             // +0x28854
-    int field_28858;             // +0x28858
+    PTRINT field_28854;             // +0x28854
+    PTRINT field_28858;             // +0x28858
     int field_2885c;             // +0x2885C
     int field_28860;             // +0x28860
     int field_28864;             // +0x28864
@@ -63,7 +63,7 @@ class SdBase5640 {
 public:
     virtual void Vt_00();
     ~SdBase5640();
-    char pad_04[0x28854 - 4];
+    char pad_04[PAD(0x28854 - 4, 166032)];
 };
 class C_vt6239A8_4C5640 : public SdBase5640 {
 public:
@@ -123,7 +123,6 @@ static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_rms_log_73fe4
 // RGE_RMM_Script_Module methods: the 0x4C5540 ctor clears the +0x2884C/
 // +0x2884D frame flags these bodies set, and 0x4CC4F0 is a slot of the derived
 // 0x623BA8 class (ctor 0x4CBD40 runs 0x4C5540). Guest-only (guest globals).
-#ifndef MATCHED_NATIVE
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_rms_log_73fe44;
@@ -131,7 +130,6 @@ extern int g_rms_log_73fe44;
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, char* a3);   // fixed arity
 extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, char* a3, char* a4);
-extern void __cdecl sub_4378C0_2(PTRINT a1, char* a2);               // fixed arity
 extern void __cdecl sub_4378C0_3(int a1, char* a2, char* a3);
 
 // Vtable-slot view of RGE_RMM_Script_Module for the frame-handler and SetLand vcalls (the
@@ -163,7 +161,6 @@ extern int __cdecl sub_5FE1FC(char* buf, char* fmt, char* val);
 // 0x4C70E0 — format the token into a 100-byte buffer, look it up as a label,
 // store it through `out`, and log when neither a label nor a remark exists.
 
-#endif // MATCHED_NATIVE
 
 // --- interior alias fragments ---------------------------------------------
 // 0x4C8204 / 0x4C8222 are catalog `alias` fragments of sub_4C81C0 (size 143).
@@ -325,7 +322,6 @@ void RGE_RMM_Script_Module::Init_4C5A50()
 
 #pragma function(memset)
 #pragma intrinsic(strcpy)
-#ifndef MATCHED_NATIVE
 // 0x4C5AF0 — finish the RMS land/area tables before generation: number the
 // teams (player i joins the team of the first lower player it is allied with),
 // run slot +0x08, place every land without a position at random inside its
@@ -509,9 +505,7 @@ void RGE_RMM_Script_Module::PrepareLands_4C5AF0()
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4C6240 — vtable slot +0x08: place the player lands round the map edge.
 // The usable rectangle is the map less each player land's border/clumping
 // margin; the lands of the 8 teams (in a random team order) get equally
@@ -605,9 +599,7 @@ char RGE_RMM_Script_Module::PlaceLands_4C6240()
     }
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4C65B0 — register the built-in RMS command names (string ids 0x2134..0x2191,
 // command ids 0..0x5D with their argument types) into the sorted list at
 // +0x28854 through 0x4C7620, then balance the list into a tree (0x4C7730).
@@ -711,9 +703,7 @@ void RGE_RMM_Script_Module::DefineCommands_4C65B0()
     AddCommand_4C7620(0x2191, 0x5d, 2, 0, 0, 0);
     cmds_28854 = BalanceTree_4C7730(cmds_28854, 0x5e, 1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4C6DE0 — load the named 'anib' chunk for arg1 into a 0x100 buffer, convert
 // the stored int through 5FCD00, parse the buffer through 4C6E50(buf, 1), then
 // release it through 5FCC68. The second argument is unused.
@@ -730,9 +720,7 @@ void RGE_RMM_Script_Module::LoadScript_4C6DE0(int a, char* s)
         unlink_5FCC68(buf);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4C6E50 — entry guard for parsing one RMS line: bump the +0x2EF8C include
 // depth, scan the 0x104-byte slot strings at +0x289FC for the same line (log and
 // bail on hit), else format/tokenize the line, resolve labels into commands,
@@ -761,22 +749,22 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
             found = true;
     }
     if (found)
-        sub_4378C0_3(g_rms_log_73fe44, (char*)0x653c8c, s);
+        sub_4378C0_3(g_rms_log_73fe44, (char*)ADDR(0x653c8c), s);
     else
     {
         if (a != 0)
-            sub_5FCE14_3(line, (char*)0x64d2b8, s);
+            sub_5FCE14_3(line, (char*)ADDR(0x64d2b8), s);
         else
-            sub_5FCE14_4(line, (char*)0x64d6a4,
+            sub_5FCE14_4(line, (char*)ADDR(0x64d6a4),
                 (g_game_6645c4->progInfo_24->dir_187b), s);
-        sub_5FCE14_3(temp, (char*)0x64d2b8, s);
-        tok = (char*)fopen_5FCE01(line, (char*)0x64d2b4);
+        sub_5FCE14_3(temp, (char*)ADDR(0x64d2b8), s);
+        tok = (char*)fopen_5FCE01(line, (char*)ADDR(0x64d2b4));
         slot = slot_str_289fc[slot_depth_2ef8c];
         strcpy(slot, s);
         if (tok != 0)
         {
             sub_4378C0_2(g_rms_log_73fe44, g_str_empty_662BE0);
-            sub_4378C0_3(g_rms_log_73fe44, (char*)0x653c70, s);
+            sub_4378C0_3(g_rms_log_73fe44, (char*)ADDR(0x653c70), s);
             sub_4378C0_2(g_rms_log_73fe44, g_str_empty_662BE0);
             cmd = 0;
             while (ReadLabel_4C70E0(tok, &cmd))
@@ -787,35 +775,31 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
             fclose_5FCD00(tok);
             if (remark_depth_28860 > 0)
             {
-                sub_4378C0_2(g_rms_log_73fe44, (char*)0x653c44);
+                sub_4378C0_2(g_rms_log_73fe44, (char*)ADDR(0x653c44));
                 remark_depth_28860 = 0;
             }
             sub_4378C0_2(g_rms_log_73fe44, g_str_empty_662BE0);
-            sub_4378C0_3(g_rms_log_73fe44, (char*)0x653c28, temp);
+            sub_4378C0_3(g_rms_log_73fe44, (char*)ADDR(0x653c28), temp);
             sub_4378C0_2(g_rms_log_73fe44, g_str_empty_662BE0);
         }
         else
-            sub_4378C0_3(g_rms_log_73fe44, (char*)0x653c04, s);
+            sub_4378C0_3(g_rms_log_73fe44, (char*)ADDR(0x653c04), s);
     }
     return --slot_depth_2ef8c;
 }
 #pragma function(strcmp)
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4C70C0 — format a token through the "%s" helper (0x64D2B8) and report
 // whether the CRT-wrapped formatter succeeded (result != -1). A char return
 // with an explicit 0/1 tail gives the original's direct `setne al`.
 MATCH_FUNC(0x4C70C0)
 char RGE_RMM_Script_Module::ReadWord_4C70C0(PTRINT tok, char* out)
 {
-    if (sub_5FE1FC((char*)tok, (char*)0x64d2b8, out) == -1)
+    if (sub_5FE1FC((char*)tok, (char*)ADDR(0x64d2b8), out) == -1)
         return 0;
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C70E0)
 char RGE_RMM_Script_Module::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
@@ -830,13 +814,11 @@ char RGE_RMM_Script_Module::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
     }
     *out = label_28858;
     if (!label_28858 && !remark_depth_28860)
-        sub_4378C0(g_rms_log_73fe44, (char*)0x653cb4, buf);
+        sub_4378C0(g_rms_log_73fe44, (char*)ADDR(0x653cb4), buf);
     label_28858 = 0;
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4C7190 — same token-to-buffer formatting as 4C70E0, but resolves a command
 // label and converts the word to an int through the atoi helper when the label
 // is not a plain name.
@@ -857,9 +839,7 @@ char RGE_RMM_Script_Module::ReadInt_4C7190(PTRINT tok, int* out)
     return 1;
 }
 #pragma function(memset)
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4C7220 — read a possibly quoted string argument: tokens are joined with
 // spaces until the closing quote; an unquoted first token is copied as is.
 // The two return-0 blocks (call failed / label hit) sit after the final
@@ -922,9 +902,7 @@ fail_label:
 fail_call:
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7420)
 char RGE_RMM_Script_Module::ReadName_4C7420(PTRINT tok, char* out)
 {
@@ -939,9 +917,7 @@ char RGE_RMM_Script_Module::ReadName_4C7420(PTRINT tok, char* out)
     strcpy(out, buf);
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C74C0)
 char RGE_RMM_Script_Module::ReadCommand_4C74C0(PTRINT tok, RmsCmd_4C7900** out)
 {
@@ -956,15 +932,13 @@ char RGE_RMM_Script_Module::ReadCommand_4C74C0(PTRINT tok, RmsCmd_4C7900** out)
     }
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7540)
 void RGE_RMM_Script_Module::DefineLabel_4C7540(char* s, int a, int b, int c, int d, int e, int f)
 {
     if (!s)
         return;
-    RmsCmd_4C7900* node = (RmsCmd_4C7900*)calloc_5F8FF0(1, 0x78);
+    RmsCmd_4C7900* node = (RmsCmd_4C7900*)calloc_5F8FF0(1, sizeof(RmsCmd_4C7900));
     strcpy(node->name_00, s);
     node->kind_64 = (unsigned char)a;
     node->id_68 = b;
@@ -998,23 +972,19 @@ void RGE_RMM_Script_Module::DefineLabel_4C7540(char* s, int a, int b, int c, int
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7620)
 void RGE_RMM_Script_Module::AddCommand_4C7620(int a, int b, int c, int d, int e, int f)
 {
     InsertSorted_4C7660(g_game_6645c4->GetStringStatic_020(a), 0, b, c, d, e, f);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7660)
 void RGE_RMM_Script_Module::InsertSorted_4C7660(char* s, int a, int b, int c, int d, int e, int f)
 {
     if (!s)
         return;
-    RmsCmd_4C7900* node = (RmsCmd_4C7900*)calloc_5F8FF0(1, 0x78);
+    RmsCmd_4C7900* node = (RmsCmd_4C7900*)calloc_5F8FF0(1, sizeof(RmsCmd_4C7900));
     strcpy(node->name_00, s);
     node->kind_64 = (unsigned char)a;
     node->id_68 = b;
@@ -1040,9 +1010,7 @@ void RGE_RMM_Script_Module::InsertSorted_4C7660(char* s, int a, int b, int c, in
         pp = &(*pp)->right_74;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7730)
 RmsCmd_4C7900* RGE_RMM_Script_Module::BalanceTree_4C7730(RmsCmd_4C7900* p, int n, char dir)
 {
@@ -1071,9 +1039,7 @@ RmsCmd_4C7900* RGE_RMM_Script_Module::BalanceTree_4C7730(RmsCmd_4C7900* p, int n
     }
     return p;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C77F0)
 int RGE_RMM_Script_Module::CompareNames_4C77F0(char* a, char* b)
 {
@@ -1088,9 +1054,7 @@ int RGE_RMM_Script_Module::CompareNames_4C77F0(char* a, char* b)
         return 0;
     return a[i] ? 1 : -1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7870)
 RmsCmd_4C7900* RGE_RMM_Script_Module::FindCommand_4C7870(char* s)
 {
@@ -1106,9 +1070,7 @@ RmsCmd_4C7900* RGE_RMM_Script_Module::FindCommand_4C7870(char* s)
     }
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C78B0)
 void RGE_RMM_Script_Module::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 {
@@ -1119,9 +1081,7 @@ void RGE_RMM_Script_Module::FreeTree_4C78B0(RmsCmd_4C7900** pp)
     free_5F90B0(*pp);
     *pp = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4C7900 - run one script command: read its (up to 4) arguments, handle remarks, random blocks and if / elseif /
 // else / endif, then the general commands; everything else goes to the handler of the current section.
 MATCH_FUNC(0x4C7900)
@@ -1384,9 +1344,7 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(PTRINT tok, RmsCmd_4C7900* cmd)
     }
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4C81C0 — enter a frame of reference: remember the id at +0x2885C and
 // flag/reset that section's state.
 MATCH_FUNC(0x4C81C0)
@@ -1420,7 +1378,6 @@ void RGE_RMM_Script_Module::SetFrame_4C81C0(int id)
         break;
     }
 }
-#endif
 
 MATCH_FUNC(0x4C8204)
 void RGE_RMM_Script_Module::Init_4C8204(int unused)
@@ -1442,11 +1399,10 @@ char RGE_RMM_Script_Module::PlayerSetup_4C82B0(RmsCmd_4C7900* a1)
 {
     int v = a1->id_68;
     if (v < 0xc || v > 0x10)
-        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653d04));
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C82E0)
 char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
 {
@@ -1477,14 +1433,14 @@ char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
             base_terrain_28834 = (unsigned char)arg_cmd_2f97c[0]->id_68;
             return 1;
         default:
-            sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
+            sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653d04));
             return 1;
         }
     }
     int last;
     if (land_first_2f2b4 < 0 || (last = land_last_2f2b8) < 0)
     {
-        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e28);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653e28));
         return 1;
     }
     switch (c->id_68)
@@ -1496,7 +1452,7 @@ char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
             land_27414[land_first_2f2b4].y_0c = arg_int_2f7dc[1] * height / 100;
             return 1;
         }
-        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653ed8);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653ed8));
         return 1;
     case 0x12:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
@@ -1575,12 +1531,12 @@ char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
             int v = arg_int_2f7dc[0];
             if (v < 0 && v > 9)
             {
-                sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653eb4);
+                sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653eb4));
                 return 1;
             }
             if (v >= world_140->player_count_48)
             {
-                sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e84);
+                sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653e84));
                 if (single_land_2f2bd)
                 {
                     land_count_28830--;
@@ -1594,14 +1550,13 @@ char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
                 pos_2691c[land_first_2f2b4].land_id_08 = 1;
             return 1;
         }
-        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e58);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653e58));
         return 1;
     default:
-        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653d04));
         return 1;
     }
 }
-#endif
 
 // 0x4C8A60 — fill the 52-byte record +0x27414 and the +0x26924/+0x26928 pair
 // for index a1 (typed land/pos fields; the earlier char* casts let VC6 hoist
@@ -1660,7 +1615,7 @@ char RGE_RMM_Script_Module::TerrainGeneration_4C8B20(RmsCmd_4C7900* a1)
         }
     }
     else if (terrain_cur_2f44c < 0)
-        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e28);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653e28));
     else
         switch (a1->id_68)
         {
@@ -1699,7 +1654,7 @@ char RGE_RMM_Script_Module::TerrainGeneration_4C8B20(RmsCmd_4C7900* a1)
             terr_23c34[terrain_cur_2f44c].flat_only_28 = 1;
             break;
         default:
-            sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
+            sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653d04));
             break;
         }
     return ok;
@@ -1724,7 +1679,7 @@ char RGE_RMM_Script_Module::CliffGeneration_4C8E20(RmsCmd_4C7900* a1)
     case 5: this->cliff_spacing_26f68 = b[0]; return 1;
     case 6: this->cliff_terrain_dist_26f64 = b[0]; return 1;
     default:
-        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653d04));
         return 1;
     }
 }
@@ -1761,7 +1716,7 @@ char RGE_RMM_Script_Module::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
         }
     }
     else if (terrain_cur_2f44c < 0)
-        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e28);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653e28));
     else
         switch (a1->id_68)
         {
@@ -1839,7 +1794,7 @@ char RGE_RMM_Script_Module::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
             obj_25370[obj_cur_2f648].f34 = arg_int_2f7dc[0];
             break;
         default:
-            sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
+            sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653d04));
             break;
         }
     return ok;
@@ -1874,7 +1829,7 @@ char RGE_RMM_Script_Module::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
     char ok = 1;
     if (in_brace_28864 == 0) {
         if (a1->id_68 < 0x3f || a1->id_68 > 0x42)
-            sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
+            sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653d04));
         else {
             connect_cur_2f64c = connect_count_23c30++;
             for (int i = 0; i < 40; i++) {
@@ -1887,7 +1842,7 @@ char RGE_RMM_Script_Module::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
         }
     }
     else if (connect_cur_2f64c < 0)
-        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e28);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653e28));
     else
         switch (a1->id_68 - 0x52) {
         case 0: {
@@ -1954,7 +1909,7 @@ char RGE_RMM_Script_Module::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
         }
     }
     else if (this->elev_first_2f4b4 < 0 || this->elev_last_2f4b8 < 0)
-        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e28);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653e28));
     else
         switch (a1->id_68 - 0x13)
         {
@@ -1988,7 +1943,7 @@ char RGE_RMM_Script_Module::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
         case 58:
             break;
         default:
-            sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
+            sub_4378C0_2(g_rms_log_73fe44, (const char*)ADDR(0x653d04));
             break;
         }
     return ok;

@@ -46,7 +46,6 @@ void RGE_RMM_Connection_Generator::Dtor_4C99C0()
 MATCH_FUNC(0x4C99D0)
 char RGE_RMM_Connection_Generator::Build_4C99D0()
 {
-#ifndef MATCHED_NATIVE
     ClearLinks_4BF840();
     for (int g = 0; g < group_count; g++)
         for (int i = 0; i < recs[g].count; i++)
@@ -54,7 +53,6 @@ char RGE_RMM_Connection_Generator::Build_4C99D0()
                 Connect_4C9C30(g, i, j);
     ((S47E630*)map)->GrowTerrain_47E630(0, 0, width, height, 1);
     MarkShore_4C9AA0();
-#endif
     return 1;
 }
 

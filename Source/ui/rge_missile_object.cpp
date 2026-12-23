@@ -8,7 +8,6 @@
 #include "C_vt621518.hpp"
 #include <string.h>
 
-#ifndef MATCHED_NATIVE
 class T4878C0Base {             // 0x434740 (RGE_Combat_Object ctor)
 public:
     T4878C0Base(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
@@ -19,7 +18,7 @@ public:
 class C_vt621518_4878C0 : public T4878C0Base {
 public:
     C_vt621518_4878C0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
-    char pad_04[0x4e - 4];
+    char pad_04[PAD(0x4e - 4, 86)];
     unsigned char f4e;          // +0x4E
 };
 
@@ -33,7 +32,6 @@ C_vt621518_4878C0::C_vt621518_4878C0(PTRINT a1, PTRINT a2, int a3, int a4, int a
         ((RGE_Missile_Object*)this)->Init_487A50(a1, a2, a3, a4, a5);
     f4e = 0x3c;
 }
-#endif // MATCHED_NATIVE
 
 // 0x487950 — deleting dtor: dtor 0x4879E0, free when flags & 1.
 class Td4879e0 {
@@ -49,7 +47,6 @@ RGE_Missile_Object* RGE_Missile_Object::D_487950(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621518_487970.hpp"
 
 // 0x487AA0 — load: +0x174 = 1, base load 0x4349F0, +0x4E = 60, then the
@@ -86,7 +83,6 @@ C_vt621518_4879E0::~C_vt621518_4879E0()
 {
     Restore_488120();
 }
-#endif // MATCHED_NATIVE
 
 // 0x487A30 — two chained helper calls.
 #include "app/C_vt61CE24.hpp"
@@ -97,7 +93,6 @@ void RGE_Missile_Object::M_487A30()
     ((RGE_Action_Object*)this)->Destroy_407E30();
 }
 
-#ifndef MATCHED_NATIVE
 // 0x487A50 — init: +0x174 = 1, no target, base init 0x434970, +0x4E = 60,
 // shared master.
 MATCH_FUNC(0x487A50)
@@ -110,9 +105,7 @@ int RGE_Missile_Object::Init_487A50(PTRINT a1, PTRINT a2, int a3, int a4, int a5
     own_master_17c = 0;
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x487AA0)
@@ -141,7 +134,6 @@ int RGE_Missile_Object::Load_487AA0(int fd, PTRINT a2)
     }
     return 1;
 }
-#endif
 
 // 0x487BD0 — tail-call forwarder to 0x407FB0.
 MATCH_FUNC(0x487BD0)
@@ -152,7 +144,6 @@ void RGE_Missile_Object::Relink_487BD0()
 
 // 0x487BE0 — save: base save 0x434B20, +0x170, the target id, the private-
 // master flag and, when set, the master record itself (its slot +0x18).
-#ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 class T487BE0Master {
 public:
@@ -170,7 +161,6 @@ void RGE_Missile_Object::Save_487BE0(int fd)
     if (own_master_17c)
         (*(T487BE0Master **)&master_08)->Save_18(fd);
 }
-#endif
 
 // 0x487C40 — tail-call forwarder to 0x435AD0.
 #include "game/C_vt61E328.hpp"
@@ -180,7 +170,6 @@ unsigned char RGE_Missile_Object::Update_487C40()
     return ((RGE_Combat_Object*)this)->RGE_Combat_Object::Update_435AD0();
 }
 
-#ifndef MATCHED_NATIVE
 // Views for the projectile methods (0x487C50-0x488120).
 class T621518Master {           // master object type (+0x08)
 public:
@@ -339,7 +328,7 @@ int RGE_Missile_Object::MakePrivateMaster_488030(RGE_Missile_Object* src)
             free_5F90B0(master_08->list_12c);
         if (master_08->count_128 > 0) {
             master_08->list_12c = (int*)calloc_5F8FF0(master_08->count_128, 4);
-            memcpy(master_08->list_12c, sm->list_12c, master_08->count_128 * 4);
+            memcpy(master_08->list_12c, sm->list_12c, master_08->count_128 * sizeof(*master_08->list_12c));
         }
     }
     return 1;
@@ -357,4 +346,3 @@ void RGE_Missile_Object::RestoreMaster_488120()
             m->D_00(1);
     }
 }
-#endif

@@ -11,7 +11,6 @@
 
 // 0x53E870 — ctor (unit, target): base action 0x409600(unit, 1), vptr
 // 0x628280, code 0x87, then target via 0x409AD0.
-#ifndef MATCHED_NATIVE
 class B53E870Action {
 public:
     B53E870Action(void* unit, int a2);   // 0x409600
@@ -24,7 +23,6 @@ class C_vt628280_53E870 : public B53E870Action {
 public:
     C_vt628280_53E870(void* unit, void* target);
 };
-#endif
 
 // 0x53E8E0 / 0x53F0B0 / 0x53F150 — slot overrides of the 0x628280 action
 // (code 0x87): go to a type-0x6D drop site (code 8) of the unit's own
@@ -41,7 +39,6 @@ public:
 // drop site (0x49A6F0) when carrying resource 0x39 and moves there, 0xB moves
 // to the goal point (ctor 0x4073F0); 1/2/6/7/13/14 hand a task id to the unit
 // (slot +0x40); failures go to state 0xD (4, 2) or 2 (8, 0xB).
-#ifndef MATCHED_NATIVE
 #define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 class T53E9B0Sites { public: void* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, PTRINT a7); };
@@ -53,7 +50,6 @@ public:
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
-#endif
 
 // 0x53ECA0 — vtable +0x28 update: drop vanished / dead / foreign-held
 // targets, then: 4 follows the move (done -> 6), 6 waits until the target is
@@ -71,7 +67,6 @@ public:
 // inverted / if-else / break, case 7 SetState(8)+return, labels/goto fail.
 // W11: an inline Fail() member for the five fail copies, case 7 SetState(8)
 // + return 0: identical output (92).
-#ifndef MATCHED_NATIVE
 class T53ECA0Obj;
 #include "engine-late/C_vt62D238.hpp"   // folded: T53ECA0World
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -163,7 +158,6 @@ public:
     T53ECA0List* actions_34;      // +0x34
     char Update_53ECA0();
 };
-#endif
 
 // 0x53F020 — helper test then nested field at +0xc8.
 #include "app/C_vt61C62C.hpp"
@@ -186,45 +180,15 @@ public:
 // nearest type-0x6D (else class-3) site of that unit's player; otherwise
 // every garrisoned unit is ejected (slots +0xE4, +0x70). Then drop the cargo
 // (unit slot +0x88).
-class U53F200;
+class RGE_Static_Object;
 class F53F200 {
 public:
-    U53F200* Find_49A920(int type, float x, float y, int a4, int a5, PTRINT a6);
-    U53F200* Find_49AAD0(int cls, float x, float y, int a4, int a5, PTRINT a6);
+    RGE_Static_Object* Find_49A920(int type, float x, float y, int a4, int a5, PTRINT a6);
+    RGE_Static_Object* Find_49AAD0(int cls, float x, float y, int a4, int a5, PTRINT a6);
 };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "vtable.h"
-struct L53F200 { U53F200** items; int count; };
-class U53F200 {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
-    virtual void Eject2_70();   // +0x70
-    virtual void v1d(); virtual void v1e(); virtual void v1f(); virtual void v20(); virtual void v21();
-    virtual void Drop_88(int a, float b);   // +0x88
-    virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void MoveTo_A0(int a, float x, float y, float d);   // +0xA0
-    virtual void v29(); virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d(); virtual void v2e();
-    virtual void v2f(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
-    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
-    virtual void Eject_E4();   // +0xE4
-    virtual void v3a(); virtual void v3b(); virtual void v3c(); virtual void v3d(); virtual void v3e(); virtual void v3f();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
-    virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v4a(); virtual void v4b();
-    virtual void v4c(); virtual void v4d(); virtual void v4e(); virtual void v4f(); virtual void v50(); virtual void v51();
-    virtual void Leave_148(int a);   // +0x148
-    char pad_04[0x0c - 0x04];
-    RGE_Player* player_0c;           // +0x0C
-    char pad_10[0x24 - 0x10];
-    L53F200* list_24;             // +0x24 garrisoned units
-    char pad_28[0x38 - 0x28];
-    float x_38, y_3c;             // +0x38
-    char pad_40[0x4c - 0x40];
-    short res_4c;                 // +0x4C
-};
+struct L53F200 { RGE_Static_Object** items; int count; };
 
 MATCH_FUNC(0x53E820)
 TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::Init_53E820(int a1, PTRINT a2)
@@ -244,7 +208,6 @@ TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::D_53E850(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x53E870)
 C_vt628280_53E870::C_vt628280_53E870(void* unit, void* target)
     : B53E870Action(unit, 1)
@@ -252,7 +215,6 @@ C_vt628280_53E870::C_vt628280_53E870(void* unit, void* target)
     code_04 = 0x87;
     M_409AD0(target);
 }
-#endif
 
 MATCH_FUNC(0x53E8D0)
 void TRIBE_Action_Kidnap::Init_53E8D0()
@@ -289,7 +251,6 @@ void TRIBE_Action_Kidnap::Activate_53E8E0(char ok)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x53E9B0)
 void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
 {
@@ -357,9 +318,7 @@ void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
         break;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // MATCH (2026-12-23): case 7 is one if / else if with a shared break; which SetState / Notify copy survives
 // cross-jumping, and where the shared `xor al,al` sits, follows from each exit's break / `return 0` choice
 // (found by sampling the split over all exits together, not one at a time).
@@ -485,7 +444,6 @@ char C_vt628280_53ECA0::Update_53ECA0()
     }
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x53F020)
 int TRIBE_Action_Kidnap::M_53F020()
@@ -502,7 +460,7 @@ int TRIBE_Action_Kidnap::M_53F040()
     int r = ((RGE_Action_Bird*)this)->M_409A10();
     if (r)
         return r;
-    return ((Cb53F040*)this->actor_08->master_08)->field_18;
+    return (PTRINT)((RGE_Master_Static_Object*)this->actor_08->master_08)->standing_graphic_18;
 }
 
 MATCH_FUNC(0x53F060)
@@ -573,35 +531,35 @@ int TRIBE_Action_Kidnap::Work_53F150(RGE_Action_Object* o, float x, float y, flo
 MATCH_FUNC(0x53F200)
 void TRIBE_Action_Kidnap::M_53F200()
 {
-    U53F200* u = (U53F200*)actor_08;
-    if (u->res_4c == 0x39) {
-        U53F200* o;
-        if (u->list_24 && u->list_24->count > 0)
-            o = u->list_24->items[0];
+    RGE_Static_Object* u = (RGE_Static_Object*)actor_08;
+    if (u->attribute_type_held_4c == 0x39) {
+        RGE_Static_Object* o;
+        if (u->objects_24 && ((L53F200*)u->objects_24)->count > 0)
+            o = ((L53F200*)u->objects_24)->items[0];
         else
             o = 0;
         if ((unsigned char)((RGE_Static_Object*)u)->Scatter_52B840(-1) > 0) {
             if (o) {
-                U53F200* t = ((F53F200*)o->player_0c->list_78)->Find_49A920(0x6d, -1.0f, -1.0f, 0, 0, 0);
+                RGE_Static_Object* t = ((F53F200*)o->owner_0c->list_78)->Find_49A920(0x6d, -1.0f, -1.0f, 0, 0, 0);
                 if (!t) {
-                    t = ((F53F200*)o->player_0c->list_78)->Find_49AAD0(3, -1.0f, -1.0f, 0, 2, 0);
+                    t = ((F53F200*)o->owner_0c->list_78)->Find_49AAD0(3, -1.0f, -1.0f, 0, 2, 0);
                     if (!t)
                         goto DROP;
                 }
-                o->Leave_148(1);
-                o->MoveTo_A0(0, t->x_38, t->y_3c, 0);
+                o->SetByte_48E330(1);
+                o->OrderTask_408060(0, t->world_x_38, t->world_y_3c, 0);
             }
         } else {
-            L53F200* l = ((U53F200*)actor_08)->list_24;
+            L53F200* l = ((L53F200*)((RGE_Static_Object*)actor_08)->objects_24);
             if (l && l->count > 0) {
                 for (int i = l->count - 1; i >= 0; i--) {
-                    U53F200* g = ((U53F200*)actor_08)->list_24->items[i];
-                    g->Eject_E4();
-                    g->Eject2_70();
+                    RGE_Static_Object* g = ((L53F200*)((RGE_Static_Object*)actor_08)->objects_24)->items[i];
+                    g->Ungarrison_52AF30();
+                    g->Kill_408030();
                 }
             }
         }
     }
 DROP:
-    ((U53F200*)actor_08)->Drop_88(-1, 0);
+    ((RGE_Static_Object*)actor_08)->SetHeldAttribute_52B330(-1, 0);
 }

@@ -7,7 +7,7 @@
 
 #include "Function.hpp"
 
-class U403FC0;   // unit / target view (sim/C_vt61C8E4.cpp)
+class RGE_Static_Object;   // unit / target view (sim/C_vt61C8E4.cpp)
 class RGE_Task;  // task record
 class RGE_Action_List;   // movement object at +0x34
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61C8E4_Base
@@ -28,8 +28,8 @@ public:
     void Clear_403F50(void* a1);
     RGE_Action_Gather* Init_403EF0(PTRINT a1, RGE_Task* a2, float x, float y, float z);
     void Restart_403FC0(char a1);
-    int SetTarget_405440(U403FC0* t, float x, float y, float z);
-    int SetWorkTarget_405510(U403FC0* t, float x, float y, float z);
+    int SetTarget_405440(RGE_Static_Object* t, float x, float y, float z);
+    int SetWorkTarget_405510(RGE_Static_Object* t, float x, float y, float z);
     char Update_404850();
     void SetState_4040D0(unsigned char st);
     PTRINT M_4053A0();

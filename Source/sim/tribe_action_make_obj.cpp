@@ -7,7 +7,6 @@
 
 // 0x546850 — ctor (unit, type, a3, prepaid): base action 0x409600(unit, 1),
 // vptr 0x628B7C, code 0x66; tells the unit's sound object 0x2CF/0x26B.
-#ifndef MATCHED_NATIVE
 class T546850Sound {
 public:
     void SetOrder_412BE0(int id);
@@ -26,7 +25,7 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T546850Unit* unit_08;         // +0x08
-    char pad_0c[0x3c - 0x0c];
+    char pad_0c[PAD(0x3c - 0x0c, 72)];
     unsigned char paid_3c;        // +0x3C
     char pad_3d[3];
     short type_40;                // +0x40
@@ -61,7 +60,6 @@ C_vt628B7C_546770::C_vt628B7C_546770(int file, PTRINT unit)
     }
 }
 
-#endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
 class Td546900 {
@@ -77,7 +75,6 @@ TRIBE_Action_Make_Obj* TRIBE_Action_Make_Obj::D_546830(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 
 MATCH_FUNC(0x546850)
 C_vt628B7C_546850::C_vt628B7C_546850(T546850Unit* unit, short type, int a3, char prepaid)
@@ -97,12 +94,10 @@ C_vt628B7C_546850::C_vt628B7C_546850(T546850Unit* unit, short type, int a3, char
         unit_08->Get_52BDA0()->SetAction_412BF0(0x26b);
     }
 }
-#endif
 
 // 0x546900 — dtor: an unfinished make (state 6/10) in a running game gives
 // back the type's count and attribute 0x51 (and its reservation when it
 // was not prepaid); stop the work sound; base action dtor 0x409630.
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
 class C_vt628B7C_546900 : public T546850Action {
 public:
@@ -124,7 +119,6 @@ C_vt628B7C_546900::~C_vt628B7C_546900()
     if (self->actor_08->AI_52BDA0())
         self->actor_08->Notify_407BF0(self->actor_08->id_04, self->actor_08->id_04, 0x1fa, 0x26b, 0, 0);
 }
-#endif
 
 // 0x5469F0 — vtable +0x14 save: base 0x4098D0, then +0x40 (2) / +0x44 / +0x48.
 #include "sim/TActionView.hpp"
@@ -234,7 +228,6 @@ char TRIBE_Action_Make_Obj::Update_546BA0()
 // static helper and permute.py (6x40, no gain). W8-6: v and the site type as
 // one int variable, u reused as v: both still ebp-only (VC6 splits the webs).
 // The store looks like the write-back of a memory-homed local cached in ebp.
-#ifndef MATCHED_NATIVE
 class RGE_Action_Object;
 class T546CC0Sites { public: RGE_Action_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, PTRINT a7); };
 class T546CC0Lists { public: char pad_00[0x78]; T546CC0Sites* sites_78; T546CC0Sites* sites_7c; };
@@ -307,7 +300,6 @@ char TRIBE_Action_Make_Obj::Finish_546CC0()
     }
     return 1;
 }
-#endif
 
 // 0x546FF0 — place the made object: type 0x53 becomes 0x125 half of the
 // time; find a spot next to the unit (0x532030), then create it there
@@ -320,9 +312,9 @@ public:
 };
 class T546FF0Unit {
 public:
-    char pad_00[0x0c];
+    char pad_00[PAD(0x0c, 24)];
     T628B7CPlayer* owner_0c;      // +0x0C
-    char pad_10[0x40 - 0x10];
+    char pad_10[PAD(0x40 - 0x10, 72)];
     float z_40;                   // +0x40
     char Spot_532030(T546FF0Type* t, float* x, float* y);
 };

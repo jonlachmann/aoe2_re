@@ -105,7 +105,7 @@ TZoneMap_5EB500::TZoneMap_5EB500(TZoneWorldMap* map, float* costs, int n)
     }
     cost_count_514 = n;
     costs_510 = (float*)calloc_5F8FF0(n, 4);
-    memcpy(costs_510, costs, cost_count_514 * 4);
+    memcpy(costs_510, costs, cost_count_514 * sizeof(*costs_510));
     pool_528 = new TZonePool;
     pool_528->Set_487740(0xc, 0x100, 1);
     Refresh_5EB770();
@@ -503,7 +503,7 @@ int TZoneMapList::Add_5EC4B0(float* costs, int n)
     }
     TZoneMap** list = (TZoneMap**)calloc_5F8FF0(count_4 + 1, sizeof(void*));
     if (maps_0) {
-        memcpy(list, maps_0, count_4 * 4);
+        memcpy(list, maps_0, count_4 * sizeof(*list));
         operator delete(maps_0);
     }
     list[count_4] = new TZoneMap(map_8, costs, n);
@@ -526,7 +526,7 @@ TZoneMap* TZoneMapList::Get_5EC5D0(float* costs, int n, int* index)
     }
     TZoneMap** list = (TZoneMap**)calloc_5F8FF0(count_4 + 1, sizeof(void*));
     if (maps_0) {
-        memcpy(list, maps_0, count_4 * 4);
+        memcpy(list, maps_0, count_4 * sizeof(*list));
         operator delete(maps_0);
     }
     list[count_4] = new TZoneMap(map_8, costs, n);

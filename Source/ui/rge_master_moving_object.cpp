@@ -36,14 +36,13 @@ extern float g_save_version_6611fc;
 // Type 30 (moving) = RGE_Master_Moving_Object (ui/C_vt621110.hpp), type 40 (action) =
 // RGE_Master_Action_Object (ui/C_vt620C7C.hpp, with its action list TMasterActList).
 
-#ifndef MATCHED_NATIVE
 #include "ui/rge_master_action_object_shared.hpp"   // TMasterCtorCalls, TMasterCtorCalls4
 #define TMASTER_COPY_BASE(B, FN) \
     class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
+    EACH_FILE B::~B() {}
 #define TMASTER_LOAD_BASE(B, FN) \
     class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
+    EACH_FILE B::~B() {}
 TMASTER_COPY_BASE(TMasterCopyBase10, CopyCtor10)
 TMASTER_COPY_BASE(TMasterCopyBase20, CopyCtor20)
 TMASTER_COPY_BASE(TMasterCopyBase30, CopyCtor30)
@@ -70,11 +69,11 @@ public:
 };
 
 #define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
+    class B { public: B(void* f, PTRINT a2, PTRINT a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
+    EACH_FILE B::~B() {}
 #define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
+    class B { public: B(int fd, void** tbl, PTRINT a3, PTRINT a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
+    EACH_FILE B::~B() {}
 TMASTER_READ_BASE(TMasterReadBase10, ReadCtor10)
 TMASTER_READ_BASE(TMasterReadBase20, ReadCtor20)
 TMASTER_READ_BASE(TMasterReadBase30, ReadCtor30)
@@ -86,9 +85,9 @@ TMASTER_TBL_BASE(TMasterTblBase30, TblCtor30)
 TMASTER_TBL_BASE(TMasterTblBase40, TblCtor40)
 TMASTER_TBL_BASE(TMasterTblBase50, TblCtor50)
 #define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
+    class C : public B { public: C(void* f, PTRINT a2, PTRINT a3, int a4, int rd); };
 #define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
+    class C : public B { public: C(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld); };
 TMASTER_READ_CTOR(TMasterRead40_473D40, TMasterReadBase30)
 TMASTER_TBL_CTOR(TMasterTbl40_473DC0, TMasterTblBase30)
 TMASTER_READ_CTOR(TMasterRead20_4748B0, TMasterReadBase10)
@@ -101,13 +100,11 @@ TMASTER_READ_CTOR(TMasterRead60_476C20, TMasterReadBase50)
 TMASTER_TBL_CTOR(TMasterTbl60_476CA0, TMasterTblBase50)
 TMASTER_READ_CTOR(TMasterRead30_477380, TMasterReadBase20)
 TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
-#endif
 
 // 0x474050 — text-read the type-40 (action) record after the type-30 read;
 // the action list comes from the world table, +0xfc = first entry with +4 set.
 #include "sim/S589AF0.hpp"   // the action list's entries (RGE task)
 
-#ifndef MATCHED_NATIVE
 // 0x475980 — type-50 dtor body (vtable 0x620E50): free the two attack arrays,
 // then run the type-40 dtor body 0x474250.
 #include "types/ui/TMasterDtorCalls.h"
@@ -118,7 +115,6 @@ TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
 // the attack/armour entry whose class is the next byte. Other ids go to the
 // type-40 slot 0x474550 (RGE_Master_Action_Object::Add_474550).
 
-#endif
 
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
 // +0x11C object is saved as its +0x72 id (-1 when absent).
@@ -127,12 +123,10 @@ struct TMasterId72 {
     short id_72;                  // +0x72
 };
 
-#ifndef MATCHED_NATIVE
 // 0x4769B0 / 0x476A90 — type-25 master record factory and clone.
 // The returned pool object is a vtable-0x6205D0 unit; slot +0x2EC (index 187)
 // takes the type record, world, x, y, a5 and the target as stack args.
 
-#endif
 
 #include "ui/S4781E0Entry.hpp"
 #include "ui/C_vt621200.hpp"
@@ -228,7 +222,6 @@ public:
 // 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
 
 // 0x476F60 — install the vtable at 0x621028 then forward.
-extern char g_vt_621028;
 
 #include "ui/C_vt620C7C_views.hpp"   // forwarder views shared with host/matched_pe_aliases.cpp
 
@@ -267,7 +260,6 @@ extern T47AC40List* g_draw_list_7407b0;
 extern double g_dbl_0_61c690;
 extern double g_dbl_1_61c948;
 
-#ifndef MATCHED_NATIVE
 // 0x477240 — type-30 copy ctor (vtable 0x621110): range defaults, then copy.
 MATCH_FUNC(0x477240)
 TMasterCopy30_477240::TMasterCopy30_477240(void* src, int copy) : TMasterCopyBase20(src)
@@ -278,11 +270,10 @@ TMasterCopy30_477240::TMasterCopy30_477240(void* src, int copy) : TMasterCopyBas
     self->max_yaw_stationary_F4 = 3.402823466e+38F;
     self->turn_radius_E4 = 0;
     self->stationary_yaw_time_F0 = 0;
-    *(int*)this = 0x621110;
+    SET_VTABLE(this, 621110);
     if (copy)
         self->Copy_4774C0((RGE_Master_Moving_Object*)src);
 }
-#endif
 
 MATCH_FUNC(0x4772D0)
 RGE_Master_Moving_Object* RGE_Master_Moving_Object::D_4772D0(int flags)
@@ -293,7 +284,6 @@ RGE_Master_Moving_Object* RGE_Master_Moving_Object::D_4772D0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x4772F0 — type-30 load ctor (vtable 0x621110): range defaults, then load.
 MATCH_FUNC(0x4772F0)
 TMasterLoad30_4772F0::TMasterLoad30_4772F0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load)
@@ -305,13 +295,11 @@ TMasterLoad30_4772F0::TMasterLoad30_4772F0(int fd, RGE_Sprite** tbl2, RGE_Sound*
     self->max_yaw_stationary_F4 = 3.402823466e+38F;
     self->turn_radius_E4 = 0;
     self->stationary_yaw_time_F0 = 0;
-    *(int*)this = 0x621110;
+    SET_VTABLE(this, 621110);
     if (load)
         self->Load_477570(fd, tbl2, tbl3);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x477380 — type-30 text-read ctor (vtable 0x621110): range defaults, then read.
 MATCH_FUNC(0x477380)
 TMasterRead30_477380::TMasterRead30_477380(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
@@ -323,13 +311,11 @@ TMasterRead30_477380::TMasterRead30_477380(void* f, PTRINT a2, PTRINT a3, int a4
     self->max_yaw_stationary_F4 = 3.402823466e+38F;
     self->turn_radius_E4 = 0;
     self->stationary_yaw_time_F0 = 0;
-    *(int*)this = 0x621110;
+    SET_VTABLE(this, 621110);
     if (rd)
         self->Read_4776E0(f, a2, a3, a4);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x477420 — type-30 table-load ctor (vtable 0x621110): range defaults, then load.
 MATCH_FUNC(0x477420)
 TMasterTbl30_477420::TMasterTbl30_477420(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
@@ -341,11 +327,10 @@ TMasterTbl30_477420::TMasterTbl30_477420(int fd, void** tbl, PTRINT a3, PTRINT a
     self->max_yaw_stationary_F4 = 3.402823466e+38F;
     self->turn_radius_E4 = 0;
     self->stationary_yaw_time_F0 = 0;
-    *(int*)this = 0x621110;
+    SET_VTABLE(this, 621110);
     if (ld)
         self->Load_4777D0(fd, tbl, a3, a4);
 }
-#endif
 
 // 0x4774C0 — copy the type-30 (moving) record from src after the base copy;
 // the range floats reset to their defaults and v50 recomputes them.
@@ -374,7 +359,6 @@ int RGE_Master_Moving_Object::Copy_4774C0(RGE_Master_Moving_Object* src)
 MATCH_FUNC(0x477570)
 int RGE_Master_Moving_Object::Load_477570(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
 {
-#ifndef MATCHED_NATIVE
     short a;
     short b;
 
@@ -405,9 +389,6 @@ int RGE_Master_Moving_Object::Load_477570(int fd, RGE_Sprite** tbl2, RGE_Sound**
     max_yaw_stationary_F4 = 3.402823466e+38F;
     ((C_vt620D6C_VT*)this)->InitTurning_50();
     return 1;
-#else
-    return 1;
-#endif
 }
 
 // 0x4776E0 — text-read the type-30 (moving) record after the type-20 read;
@@ -415,7 +396,6 @@ int RGE_Master_Moving_Object::Load_477570(int fd, RGE_Sprite** tbl2, RGE_Sound**
 MATCH_FUNC(0x4776E0)
 int RGE_Master_Moving_Object::Read_4776E0(void* f, PTRINT a2, PTRINT a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     short a, b, c, d, e;
     void** tbl = (void**)a2;
 
@@ -433,7 +413,6 @@ int RGE_Master_Moving_Object::Read_4776E0(void* f, PTRINT a2, PTRINT a3, int a4)
     stationary_yaw_time_F0 = 0;
     max_yaw_stationary_F4 = 3.402823466e+38F;
     ((C_vt620D6C_VT*)this)->InitTurning_50();
-#endif
     return 1;
 }
 

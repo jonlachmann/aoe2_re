@@ -274,11 +274,11 @@ public:
 #include "ui/C_cluster_51FB60.hpp"
 #include "ui/C_vt621200.hpp"   // folded: S622368QRec
 struct S622368QOwner {
-    char pad_00[0x9c];
+    char pad_00[PAD(0x9c, 200)];
     int player_id;                // +0x9C
     char pad_a0;
     unsigned char b_a1;           // +0xA1
-    char pad_a2[0x155 - 0xa2];
+    char pad_a2[PAD(0x155 - 0xa2, 191)];
     unsigned char civ_155;           // +0x155
 };
 extern int g_772248;
@@ -583,7 +583,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
     attr_count = info->attr_count_20;
     if (attr_count > 0) {
         attrs = (float*)calloc_5F8FF0(attr_count, 4);
-        memcpy(attrs, info->attrs_24, attr_count * 4);
+        memcpy(attrs, info->attrs_24, attr_count * sizeof(*attrs));
     } else
         attrs = 0;
     b_a1 = info->b_28;
@@ -910,7 +910,6 @@ S622368ObjVT2* RGE_Player::Create_4AB250(float a1, float a2, float a3, short a4,
 // W8: matched after the flag-test logic fix, `int flag = 0` placed after the
 // view reads, and the score_84 pointer cached in a local.
 MATCH_FUNC(0x4AB2C0)
-#ifndef MATCHED_NATIVE
 void RGE_Player::Load_4AB2C0(int fd, int* players, float a3)
 {
     if (a3 > g_dbl_1_05_6224c0)
@@ -994,7 +993,6 @@ void RGE_Player::Load_4AB2C0(int fd, int* players, float a3)
     }
     this->NewScore_4AE9A0(fd, (PTRINT)pl, 0);
 }
-#endif
 
 // 0x4AB560 — stream-load the player state block: the +0x98 name with a
 // two-byte length prefix, the +0x168/+0x16C move floats, the +0x170/+0x172
@@ -1041,14 +1039,10 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
     if (count > 0) {
         char* buf = (char*)calloc_5F8FF0(count, 1);
         sub_4BE980(fd, buf, count);
-#ifndef MATCHED_NATIVE
         if ((PTRINT)str_98 == 0)
             str_98 = buf;
         else
             free_5F90B0(buf);
-#else
-        free_5F90B0(buf);
-#endif
     }
     sub_4BE980(fd, &view_x_168, 4);
     sub_4BE980(fd, &view_y_16c, 4);
@@ -1138,12 +1132,10 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
             free_5F90B0(sc);
         }
     }
-#ifndef MATCHED_NATIVE
     if (a3 >= g_dbl_1_09_6224c8)
         this->NewScore_4AE9A0(fd, (PTRINT)players, 1);
     else
         this->NewScore_4AE9A0(fd, (PTRINT)players, 0);
-#endif
 }
 
 MATCH_FUNC(0x4AB9A0)
@@ -2752,17 +2744,13 @@ void RGE_Player::FreeVisible_4AE920()
 MATCH_FUNC(0x4AE9A0)
 void RGE_Player::NewScore_4AE9A0(int a1, PTRINT a2, int a3)
 {
-#ifndef MATCHED_NATIVE
     score_84 = new TNew4AE9A0(this, a1, a2, a3);
-#endif
 }
 
 MATCH_FUNC(0x4AEA10)
 void RGE_Player::NewScore_4AEA10()
 {
-#ifndef MATCHED_NATIVE
     score_84 = new TNew4AEA10(this);
-#endif
 }
 
 // 0x4AEA70 — add delta to the +0x2D0 counters for type id: resolve the base

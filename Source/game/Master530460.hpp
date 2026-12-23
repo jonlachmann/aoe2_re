@@ -4,8 +4,8 @@
 
 class Master530460 {
 public:
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char kind_4;         // +0x04
-    char pad_05[0xf8 - 5];
+    char pad_05[PAD(0xf8 - 5, 311)];
     Handler530460* f8;            // +0xF8
 };

@@ -33,10 +33,8 @@ extern TPalFix446D50 g_6521d8_446D50[];   // = g_palette_fixes_6521d8 (typed TPa
 // +8 height, negative = top-down; 0x446050 gives stride/height/direction).
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
-#ifndef MATCHED_NATIVE
 extern int g_blit_src_x_66a9a4[];            // per-column source x of a scaled blit
 
-#endif
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
 extern TPalFix44 g_palette_fixes_6521d8[];
@@ -60,7 +58,6 @@ public:
 
 // Scalar deleting destructor wrappers.
 
-#ifndef MATCHED_NATIVE
 // 0x440760 — stdcall combat estimate between two unit-id lists (called from
 // the AI at 0x581BA9): for each side, total hit points of the other side over
 // the summed damage rate (unit +0x120 attack value / target +0x11C, or 0.1*hp
@@ -102,12 +99,11 @@ public:
     virtual float Get_11C();                    // +0x11C
     virtual float Get_120(T440760Unit* other);  // +0x120
     int field_04;                 // +0x04 owning player
-    char pad_08[0x30 - 0x08];
+    char pad_08[PAD(0x30 - 0x08, 76)];
     float field_30;               // +0x30 hit points
     T440760AI* AI_52BDA0();       // 0x52BDA0: returns +0x6C
 };
 
-#endif
 
 // 0x440A20 — growable pointer array: reallocate the +0x00 table to hold n
 // entries (or 32 more than now when n only just outgrows it), keeping the
@@ -139,7 +135,6 @@ void M_440750()
 {
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x440760)
 void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, float* outB)
 {
@@ -201,7 +196,6 @@ void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, flo
     else
         *outB = hpA / sumB;
 }
-#endif
 
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // w3 sweep (all still c->edi, p->ebx; the store order follows the registers):

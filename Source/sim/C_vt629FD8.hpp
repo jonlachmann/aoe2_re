@@ -23,11 +23,11 @@ public:
     virtual int V_58(int id, int f);   // +0x58
 
     RGE_Action_Object* unit_04;             // +0x04
-    char pad_08[0x34 - 8];
+    char pad_08[PAD(0x34 - 8, 52)];
     int target_34;                   // +0x34
-    char pad_38[0x13c - 0x38];
+    char pad_38[PAD(0x13c - 0x38, 276)];
     int period_13c;                  // +0x13C
-    char pad_140[0x1a0 - 0x140];
+    char pad_140[PAD(0x1a0 - 0x140, 112)];
     int f1a0;                        // +0x1A0
 
     void ResetTimer_416E60();

@@ -70,7 +70,7 @@ def main():
             clash.append({"from": a, "to": b, "casts": n, "fields": d})
     clash.sort(key=lambda c: -c["casts"])
     per = collections.Counter(c[0] for c in cuts)
-    json.dump({"cuts": sorted(cuts), "clash": clash, "layout": {k: {hex(o): v for o, v in sorted(d.items())} for k, d in lay.items()}},
+    json.dump({"cuts": sorted(cuts), "clash": clash, "pairs": sorted([a, b, n] for (a, b), n in pairs.items()), "layout": {k: {hex(o): v for o, v in sorted(d.items())} for k, d in lay.items()}},
               open(R + "/build/matched/audit64.json", "w"), indent=1)
     print("pointer <-> 32-bit casts: %d in %d files" % (len(cuts), len(per)))
     print("  worst: " + ", ".join("%s %d" % (k.replace("Source/", ""), v) for k, v in per.most_common(12)))

@@ -145,13 +145,13 @@ struct TCmdObj {
     int id_04;                    // +0x04
     RGE_Master_Action_Object* type_08;         // +0x08
     RGE_Player* owner_0c;       // +0x0C
-    char pad_10[0x36 - 0x10];
+    char pad_10[PAD(0x36 - 0x10, 62)];
     unsigned char b36;            // +0x36
     char pad_37;
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[0x78 - 0x44];
+    char pad_44[PAD(0x78 - 0x44, 76)];
     int group_78;                 // +0x78 unit group id (-1 = none)
 };
 class TCmdGroup {                 // unit group (world 0x5EB0F0)
@@ -175,7 +175,7 @@ public:
     void Link_46B1B0(int* ids, int n);
     void Remove_46BE70(int id);
     void Reset_46E290();
-    char pad_04[0xc4 - 0x4];
+    char pad_04[PAD(0xc4 - 0x4, 188)];
     int id_c4;                    // +0xC4
     int field_c8;                 // +0xC8
     int count_d0_pad;             // +0xCC
@@ -293,10 +293,10 @@ struct TCmdPlayerSet {            // player settings command (0x43D210)
 // Command layout compared by 0x43D310 (kinds 0/2/3: target, count, point, ids).
 struct TCmdSame {
     unsigned char kind_00;
-    char pad_01[3];
-    int a_04;
+    char pad_01[PAD(3, 7)];
+    PTRINT a_04;
     unsigned char count_08;
-    char pad_09[3];
+    char pad_09[PAD(3, 7)];
     float x_0c;
     float y_10;
     int ids_14[1];

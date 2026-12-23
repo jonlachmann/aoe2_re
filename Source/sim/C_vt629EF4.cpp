@@ -20,7 +20,6 @@
 #include "app/C_vt61D890.hpp"   // base unit AI (0x419B20)
 #include "globals.hpp"
 
-#ifndef MATCHED_NATIVE
 class C_vt629EF4_584580 : public C_cluster_411D20 {
 public:
     C_vt629EF4_584580(RGE_Action_Object* unit, int b);
@@ -101,13 +100,11 @@ int TribeBoarUnitAIModule::Update_584770(int a1)
     }
     return 5;
 }
-#endif
 
 // ---- TribeSoldierUnitAIModule (vtable 0x62A544) ----
-#ifndef MATCHED_NATIVE
 class T62A544Player { public: int F_48F970(); };
 #include "sim/C_vt62B198.hpp"   // folded: Type55FA40, T62A544Type
-struct T62A544Unit { char pad_00[8]; TRIBE_Master_Combat_Object* type_08; T62A544Player* owner_0c; };
+struct T62A544Unit { char pad_00[PAD(8, 16)]; TRIBE_Master_Combat_Object* type_08; T62A544Player* owner_0c; };
 
 class C_vt62A544_5876D0 : public C_cluster_411D20 {
 public:
@@ -186,13 +183,13 @@ struct S62A544Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_1
 class T62A544Owner {
 public:
     int F_48F970();
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     RGE_Game_World* world_8c;          // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                       // +0x9C
-    char pad_a0[0x1028 - 0xa0];
+    char pad_a0[PAD(0x1028 - 0xa0, 4164)];
     char f1028;                      // +0x1028
-    char pad_1029[0x16c5 - 0x1029];
+    char pad_1029[PAD(0x16c5 - 0x1029, 1720)];
     unsigned char f16c5;             // +0x16C5
 };
 // VC6 view of the unit's vtable slots used here (RGE_Action_Object names them slot_NNN).
@@ -234,15 +231,15 @@ public:
     int id_04;                       // +0x04
     TRIBE_Master_Combat_Object* type_08;            // +0x08
     T62A544Owner* owner_0c;          // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38, y_3c, z_40;          // +0x38
     char pad_44[0x4c - 0x44];
     unsigned short f4c;              // +0x4C
-    char pad_4e[0x78 - 0x4e];
+    char pad_4e[PAD(0x78 - 0x4e, 66)];
     int field_78;                    // +0x78
-    char pad_7c[0x130 - 0x7c];
+    char pad_7c[PAD(0x130 - 0x7c, 204)];
     T4058C0Target* actions_130;      // +0x130
-    char pad_134[0x21d - 0x134];
+    char pad_134[PAD(0x21d - 0x134, 333)];
     char f21d;                       // +0x21D
 };
 extern int g_6642E0;
@@ -489,4 +486,3 @@ int TribeSoldierUnitAIModule::Update_588090(int a1)
     }
     return 5;
 }
-#endif

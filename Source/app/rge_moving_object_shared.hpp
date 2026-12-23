@@ -2,10 +2,8 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class S4D6D40Area {
 public:
     void CopyPalette_461C70(PaletteEntry* dest);
     void SetPalette_461CA0(PaletteEntry* pal);
 };
-#endif

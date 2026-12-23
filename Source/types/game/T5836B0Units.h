@@ -3,8 +3,4 @@
 // 1 conflicts (docs/type_layouts.md)
 #pragma once
 
-class T5836B0Units {
-public:
-    int data;  // +0x0 aka field_0, p_0, pad_0
-    int count_4;  // +0x4 aka count, field_04, n_4
-};
+#include "ui/T49AD80List.hpp"   // folded: T5836B0Units

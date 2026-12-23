@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x52C6A0.
 
 // ---- from Source/sim/C_vt627094.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt627094.hpp"
 #include "ui/C_cluster_49B030.hpp"   // RGE_Object_Manager, TObNode
@@ -60,7 +61,7 @@ public:
 // recycled (+0xb0 clear or 0x5EA770 refuses) are deleted outright.
 class T627094Cells { public: void Notify_5D0760(RGE_Static_Object* o); };
 #include "ui/T49AD80List.hpp"   // +0x24 attached-object list (unit pointers)
-class T627094Del { public: virtual ~T627094Del(); };
+class T627094Del { public: VDTOR(T627094Del); };
 extern float g_flt_1_61c598;              // 1.0f
 
 // 0x526980 — destructor body (vtable 0x627094 re-installed by the compiler):
@@ -257,7 +258,7 @@ public:
     virtual void s18();
     virtual void V64(RGE_Player* p, float x, float y, float z, RGE_Static_Object* o);  // +0x64
 };
-struct T627094PlayerSub { char pad_00[0x3cc]; T627094Handler* field_3cc; };
+struct T627094PlayerSub { char pad_00[PAD(0x3cc, 1204)]; T627094Handler* field_3cc; };
 class T627094Notify { public: void Remove_45DAB0(RGE_Static_Object* o); int Add_45DA00(RGE_Static_Object* o, unsigned int* cell); };
 
 // 0x52AD70 — the current frame's box: through the sprite player when there
@@ -287,12 +288,12 @@ public:
     virtual void s08();
     virtual char CanPlace(RGE_Player* o, float x, float y, int a3, int a4, int a5, int a6,
                           int a7, int a8, int a9, int a10, int a11);       // +0x24
-    char pad_04[0x34 - 4];
+    char pad_04[PAD(0x34 - 4, 76)];
     float f34;                    // +0x34 half width
     float f38;                    // +0x38 half height
 };
 struct T52BDA0Pos {
-    char pad_00[0x16c];
+    char pad_00[PAD(0x16c, 400)];
     float x_16c;                  // +0x16C
     float y_170;                  // +0x170
     void Set(float x, float y) { x_16c = x; y_170 = y; }
@@ -304,7 +305,6 @@ struct T52BDA0Pos {
 // stack). When logging is on (0x664560) and the unit's player passes the
 // filter (0x64D4D4, -1 = all), append to c:\aoeunit.txt (opened on first use
 // with a world-time header).
-#ifndef MATCHED_NATIVE
 typedef int (__cdecl* Fn627094Vsprintf)(char* buf, char* fmt, void* args);
 typedef int (__cdecl* Fn627094Printf3)(void* f, const char* fmt, int a);
 typedef int (__cdecl* Fn627094Printf5)(void* f, const char* fmt, int a, int b, char* c);
@@ -312,7 +312,6 @@ extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
 extern int g_664560;
 extern int g_debug_object_id_64d4d4;
 extern void* g_unit_log_file_7408e4;
-#endif
 
 // 0x52BDB0 — test the unit's terrain sound at (a, b); the sound handle is
 // created on first use and cached in field_70.
@@ -385,11 +384,9 @@ extern float g_flt_neg1_61c5a8;
 
 #include "app/C_vt61D704.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x407D50 — unit load ctor: base 0x48C0B0(fd, a2, 0), then the unit's own
 // saved fields (0x407ED0) when a3 is set.
 #include "app/T_407D50.hpp"
-#endif
 
 // 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the
 // id itself as the class key.
@@ -432,7 +429,6 @@ extern float g_flt_quarter_pi_620b10;
 // 0x48D550 — after the update: mark this unit in the obstruction map
 // (g_object_manager_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
-#ifndef MATCHED_NATIVE
 
 extern int g_skip_id_66dfd4;
 extern int g_scan_count_66e3f4;
@@ -443,9 +439,7 @@ extern int g_scan_count_66e3f4;
 // before the owner chain); the rest matches.
 // W8: not retried (scheduler priority, see 0x48D580). Park with 0x48D580.
 extern int g_skip_id_66dfcc;
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 
@@ -459,7 +453,6 @@ extern int g_path_arg7_73e28c;
 extern int g_path_arg8_73e290;
 extern int g_path_arg9_73e294;
 
-#endif
 
 // 0x48E120 — vtable +0x1DC: first tile on the line whose terrain is a4 or a5
 // and (a6 == 1) is standable -> out, 1; else 0.
@@ -473,10 +466,8 @@ extern int g_path_arg9_73e294;
 
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
-#endif
 #include "ui/C_cluster_4A6990.hpp"
 // 0x48E5C0 — vtable +0x1FC: copy the current path's point list into a new
 // list; *out gets the last path node's +0x18 value.
@@ -491,20 +482,17 @@ extern int g_path_arg9_73e294;
 // once and reuses it: fld z; ... fld st(1); fmul st(2) / fld st(0); fmulp),
 // plus edx/ecx swaps in the second GetAt call and the flag updates. Tried: a
 // float dz local, field = g | field forms, volatile flags.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 #include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
 #include "app/T48EAE0Pts.hpp"   // T48EAE0Pts
 extern unsigned int g_path_category_bit0_6219a8;
 extern unsigned int g_path_category_bit1_6219ac;
-#endif
 // x87 shape: `double dz` keeps d.z on the stack for the first length, an
 // inline Z() accessor called twice gives the second square from the stack,
 // and the GetAt index in a named local fixes the scratch-register rotation.
 static inline float Z_48EAE0(const Vector3& v) { return v.z; }
 
-#ifndef MATCHED_NATIVE
 // 0x48F990 — follow the movement path (+0x108, a chain of C_cluster_4A6990
 // segments over world point lists); reached through the slot +0x2A4 jmp at
 // 0x48F980. Count down the wait time (+0x28), measure the target (+0x24, a
@@ -555,7 +543,6 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 #undef P48
 #undef OW48
 #undef CLS48
-#endif
 
 #include "sim/C_vt627844.hpp"
 
@@ -615,7 +602,6 @@ public:
 // Left: loop `xor edx` (prio 32 tie with the B52CD90x +0x23C store, IL order).
 // Tried: f1c8 via pointer/sub-object ctor, +0x1FC group via pointer or a
 // sub-object, B52CD90x store orders, {f23c,f240}/{f240,f244}/One(f240) splits.
-#ifndef MATCHED_NATIVE
 extern char g_vt_627428;
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -625,7 +611,6 @@ extern char g_vt_627428;
 // shorts +0x1E0..+0x1E4 in a sub-object (S52C930v).
 #pragma pack(push, 2)
 #pragma pack(pop)
-#endif
 
 #include "globals.hpp"
 
@@ -683,16 +668,12 @@ class T548220;
 // lists (0x531050), delete +0x1E8, free +0x1DC, drop the +0x214 group entry,
 // the type-0x165 notice (0x531470), re-place the footprint, then the
 // 0x627844 destructor 0x532EB0.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-#endif
 
 // 0x52D170 — reset on death/conversion: clear the three action lists and the
 // carried list, drop the +0x214 group entry, the type-0x165 / blocked
 // type-0x32 notice (0x531470), clear +0x224..+0x248, then base 0x407E30.
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"
-#endif
 
 #include "game/Cells52D2E0.hpp"   // Cells52D2E0
 #include "ui/C_vt622368.hpp"   // folded: Own52D2E0, T538150Own, Own5371A0, S537710Owner
@@ -733,7 +714,6 @@ class RGE_Action_Object;
 // +0x93 and unregisters from the obstruction map; 0x52F510 deletes the clone,
 // restores the owner's type (+0x74[id]) and re-registers the map cell.
 // Local vptr-carrying view (the shared header has no vtable); guest-only.
-#ifndef MATCHED_NATIVE
 extern char g_str_tribebuildingobj_roo_655c58;
 #define VF52F(n) virtual void vf_##n();
 #define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
@@ -744,7 +724,6 @@ extern char g_str_tribebuildingobj_roo_655c58;
 // how many were found.
 #include "sim/C_vt627094.hpp"
 
-#endif
 
 // 0x52F8A0 — take damage (slot +0x78): forwarded to the +0x1C4 object when
 // a6 is set; otherwise the RGE_Combat_Object base applies it (at least 1 hp), and a
@@ -785,7 +764,6 @@ extern float g_flt_inv_32767_61cca0;
 // +0x240 is set; 0x531D80 scans the obstruction grid between the ends
 // (skipping this and both ends, margin 0.4) for live units and counts those
 // the owner treats as allied (vtable +0x1C == 1). Guest-only (g_object_manager_66db74 view).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
@@ -793,20 +771,16 @@ extern float g_flt_1em7_61d998;
 extern int g_skip_ids_7408ec[3];
 extern int g_scan_ids_7408fc[];
 
-#endif
 
 // 0x533170 — load (TRIBE_Combat_Object, called by the 0x532DE0 stream ctor): base
 // load 0x4349F0, +0x4E = 0x46, then the version-gated +0x170.. state; the
 // +0x195 own-master flag reads a private type-70 (0x597A40) or type-80
 // (0x5961B0) master against the owner's tables, a set +0x6C flag re-inits
 // the AI (slot +0x374) and loads it.
-#ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;                                         // save version
-#endif
 
 // 0x535EE0 — (re)build the unit's AI object at +0x6C: delete the old one,
 // then pick the AI class by the master's class (+0x16) and id (+0x10).
-#ifndef MATCHED_NATIVE
 class RGE_Action_Object;
 struct T62A544Unit;
 #define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
@@ -823,8 +797,7 @@ AI535EE0(C_vt62A70C_5888D0, 0x1a0, C_vt62A70C_5888D0(int a, int b))
 AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
 AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
 AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
-class Del535EE0 { public: virtual ~Del535EE0(); };
-#endif
+class Del535EE0 { public: VDTOR(Del535EE0); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 
 extern Dir655C70 g_build_dirs_655c70[];
@@ -993,11 +966,9 @@ extern RGE_Action_Object* g_object_74098c;
 
 extern float g_flt_flt_max_61dd2c;
 
-#ifndef MATCHED_NATIVE
 // 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
 // vtable (0x61DA40); a3 != 0 also runs the 0x41A280 load.
 #include "app/T_41A160.hpp"
-#endif
 
 // 0x41A210 — slot +0x2E8 init: base init 0x526E10, object kind 0x14, then
 // create the sprite (slot +0x238) and reset the graphic (slot +0x40) when
@@ -1009,9 +980,7 @@ extern float g_flt_flt_max_61dd2c;
 #include "sim/C_vt627094.hpp"   // folded: C_vt61DA40_Init
 #undef V41A210_S8
 
-#ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
 #include "app/C_cluster_41A150.hpp"
-#endif
 
 MATCH_FUNC(0x526890)
 C_vt627094_526890* C_vt627094_526890::Init_526890(RGE_Master_Static_Object* u, RGE_Player* o, float x, float y, float z, int init)
@@ -1050,7 +1019,6 @@ RGE_Static_Object* RGE_Static_Object::D_526900(int flags)
 MATCH_FUNC(0x526920)
 C_vt627094_526920* C_vt627094_526920::Init_526920(int fd, RGE_Player* o, int load)
 {
-#ifndef MATCHED_NATIVE
     RGE_Static_Object* t = (RGE_Static_Object*)this;
     t->sound_id_70 = -1;
     t->sprite_10 = 0;
@@ -1070,7 +1038,6 @@ C_vt627094_526920* C_vt627094_526920::Init_526920(int fd, RGE_Player* o, int loa
     t->owner_node_58 = 0;
     if (load)
         t->Load_526FD0(fd, o);
-#endif
     return this;
 }
 
@@ -1086,7 +1053,7 @@ C_vt627094_526980::~C_vt627094_526980()
             ((T627094Cells*)t->owner_0c->score_84)->Notify_5D0760(t);
     }
     if (t->sprite_list_18) {
-        delete (T627094Del*)t->sprite_list_18;
+        VDEL((T627094Del*)t->sprite_list_18);
         t->sprite_list_18 = 0;
     }
     if (t->owner_0c) {
@@ -1120,7 +1087,7 @@ C_vt627094_526980::~C_vt627094_526980()
             g->Remove_46BE70(t->id_04);
     }
     if (t->ai_6c) {
-        delete t->ai_6c;
+        VDEL(t->ai_6c);
         t->ai_6c = 0;
     }
     if (t->id_list_5c) {
@@ -1217,7 +1184,7 @@ void RGE_Static_Object::Destroy_526CA0()
             objects_24 = 0;
         }
         if (ai_6c) {
-            delete ai_6c;
+            VDEL(ai_6c);
             ai_6c = 0;
         }
         Set_52C120();
@@ -1289,7 +1256,6 @@ int RGE_Static_Object::Init_526E10(RGE_Master_Static_Object* u, RGE_Player* o, f
 MATCH_FUNC(0x526FD0)
 int RGE_Static_Object::Load_526FD0(int fd, RGE_Player* o)
 {
-#ifndef MATCHED_NATIVE
     RGE_Game_World* w = (RGE_Game_World*)o;
     unsigned char player;
     short id;
@@ -1402,7 +1368,6 @@ int RGE_Static_Object::Load_526FD0(int fd, RGE_Player* o)
     }
     objects_24 = 0;
     selected_36 = 0;
-#endif
     return 1;
 }
 
@@ -1640,11 +1605,7 @@ void RGE_Static_Object::DrawSel_527B60(PTRINT area, short x, short y)
     int id, n;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     if (id_04 == g_debug_sel_id_655bc0)
-#ifndef MATCHED_NATIVE
-        __asm int 3
-#else
-        ;
-#endif
+        INT3
     float w, h, z;
     unsigned char color;
     if (g_game_6645c4->field_70 == 3)
@@ -3045,7 +3006,7 @@ void RGE_Static_Object::Turn_52B300(int d)
 }
 
 MATCH_FUNC(0x52B330)
-void RGE_Action_Object::SetHeldAttribute_52B330(unsigned short a, float b)
+void RGE_Action_Object::SetHeldAttribute_52B330(short a, float b)
 {
     attribute_type_u_4c = a;
     attribute_amount_held_44 = b;
@@ -3347,7 +3308,7 @@ MATCH_FUNC(0x52BC40)
 void S52BC00::Push_52BC40(PTRINT a, int b, int c, char d)
 {
     T52BC00Node** head = (T52BC00Node**)this;
-    T52BC00Node* n = (T52BC00Node*)calloc_5F8FF0(1, 0x14);
+    T52BC00Node* n = (T52BC00Node*)calloc_5F8FF0(1, sizeof(T52BC00Node));
     n->next_10 = *head;
     n->a_00 = a;
     n->b_04 = b;
@@ -3371,7 +3332,6 @@ void RGE_Action_Object::SetByte_52BC90(unsigned char v)
 MATCH_FUNC(0x52BCA0)
 void RGE_Static_Object::Log_52BCA0(char* fmt, ...)
 {
-#ifndef MATCHED_NATIVE
     char buf[0x400];
     if (!g_664560)
         return;
@@ -3388,7 +3348,6 @@ void RGE_Static_Object::Log_52BCA0(char* fmt, ...)
         ((Fn627094Printf5)sub_5FD58E)(g_unit_log_file_7408e4, "UNIT #%5d (U=%ld): %s\n", id_04, owner_0c->world_8c->world_time_10, buf);
     else
         ((Fn627094Printf3)sub_5FD58E)(g_unit_log_file_7408e4, "UNIT #%5d\n", id_04);
-#endif
 }
 
 // 0x52BDA0 — the unit's action/AI object (+0x6C).
@@ -3637,7 +3596,6 @@ S41A0D0Triple RGE_Animated_Object::Copy_52C430()
 MATCH_FUNC(0x52C470)
 void RGE_Animated_Object::Face_52C470(const V3_52C470& dir, PTRINT unused)
 {
-#ifndef MATCHED_NATIVE   // calls out (acos, Cross, SetFacing); keeps the TU probe-linkable
     V3_52C470 v = dir;
     v.y = 0.0f;
     v.Normalize();
@@ -3667,7 +3625,6 @@ void RGE_Animated_Object::Face_52C470(const V3_52C470& dir, PTRINT unused)
     if (!pos)
         k = n - k;
     SetFacing_52C200(k);
-#endif
 }
 
 MATCH_FUNC(0x52C610)
