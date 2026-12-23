@@ -1547,21 +1547,11 @@ extern "C" double __cdecl sqrt(double v);
 #include "ui/C_vt622368.hpp"
 
 #ifndef MATCHED_NATIVE
-// W11 (247): first real miss is the 9.17/9.18 buffer clears: the orig zeroes
-// them with a local `xor ecx/eax` + [ebp+disp] stores, ours with the ebx
-// zero register, which forces an `xor ebx,ebx` at the end of the 9.13 arm and
-// shifts the rest. memset fixes the ebx part but adds `lea edx` (318);
-// unsigned/float stores and a POD struct assign: no change or worse.
-// 2026-12-22 (wave 7, 93 -> 26): the 9.18 clear as a 5-int loop (C2 unrolls it into fresh-xor
-// [ebp+disp] stores like the original; cf. 0x59C600), the 9.17 clear as memset. Both
-// clears as loops (98) give exactly the original's clear bytes, but the 9.13 loop's exit test
-// then reads `add eax,ebx` (orig `lea ecx,[ebx+eax]`, a split piece of the i-reconstruct temp
-// while the ebx zero web still reaches the 9.18 clear) and every later rr pick is one off.
-// Lever still needed: that split without the zero web (loop1 alone: 72; memset 9.17 + loop: 26).
+// The 9.17 and 9.18 clears are 5-int loops (C2 unrolls them into fresh-xor [ebp+disp] stores).
+// 2026-12-23 wave 11 (26 -> 0): the slot loop and the 9.17 clear each have their own counter; one shared `i`
+// carried a zero web from loop to loop and cost the `lea ecx,[ebx+eax]` exit test.
 #pragma intrinsic(memset)
-// 2026-12-22 wave 8 (26): ifswap's `if (version < 9.13f) {memsets} else {loop}` scores 17 but lays the
-// memset arm first (the original jumps to it after the loop arm, as written now): not taken.
-WIP_FUNC(0x59BC60)
+MATCH_FUNC(0x59BC60)
 C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
     : B59BC60(fd, g, a3), view_1068(0)
 {
@@ -1602,7 +1592,7 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
     if (g_save_version_6611fc >= 10.55f)
         sub_4BE980(fd, &g_save_marker_75fc58, 1);
     if (g_save_version_6611fc >= 9.13f) {
-        for (i = 0; i < 9; i++) {
+        for (int i = 0; i < 9; i++) {
             unsigned char len;
             sub_4BE980(fd, &stance_16c6[i], 1);
             sub_4BE980(fd, &b_16cf[i], 1);
@@ -1640,7 +1630,8 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
         sub_4BE980(fd, buf_1bae, 0x14);
     else
     {
-        memset(buf_1bae, 0, 0x14);
+        for (int j = 0; j < 5; j++)
+            ((int*)buf_1bae)[j] = 0;
     }
     if (g_save_version_6611fc >= 9.18f)
         sub_4BE980(fd, buf_1bc2, 0x14);
