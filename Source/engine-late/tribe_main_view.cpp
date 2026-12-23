@@ -555,38 +555,17 @@ int TRIBE_Main_View::Update_5DF020()
 }
 
 #ifndef MATCHED_NATIVE
-// WIP (full size). TU-state sensitive like 0x5DF040: here VC6 sinks `elapsed =
-// now - last` into the else arm (the `(elapsed = 0, 1)` trick does not hold it);
-// as the first function of a TU it stays ahead as in the orig. Left then: the
-// orig calls the first +0x1A4 Move through `o` (esi; condition temp in eax), ours
-// through the CSE'd condition temp (ecx); and the orig loads +0x8B0 into ebp
-// (`mov ecx,ebp` before the call), ours into ecx. Tried: o in the condition /
-// o->Move first (coalesces into esi), o at function/block scope, a reassigned
-// view local or inline helper for the +0x8B0 redraw, SP3, permute --climb 6.
-// W7-9: SymPad scan (0..63 enumerators right above it): constant 61 lines, so
-// not the C1 symbol counter; the TU dependence comes from earlier bodies.
-// W9 (56): plain `if (!scrolling_8c8)` and a cached `scr` flag local: no change.
-// 2026-12-22 wave 8 (25): a first-function effect, not these bodies: with all four functions above it
-// removed (scratch) it is 10; any one function before it (even `int f() { return 0; }`) brings the sink
-// back (25). 0x5DF040 placed right before it as the TU's first function matches, and 0x5DF370 is 25 again,
-// so the two cannot both get first-function state in one TU.
-// 2026-12-23 wave 11 (25 -> 10): the not-scrolling test through a flag tested after it (threaded away late) keeps
-// `elapsed` above the branch without the comma trick, TU position no longer matters. Left: o in esi copied to ecx for the
-// first Move (ours the condition's temp), child_8b0 in ebp (ours ecx). 9 forms of the child_8b0 tail, 7 of o: 10..41.
-// 2026-12-23 wave 11 (10): the first Move through o (13), accessors for obj_1a4 / child_8b0, inline redraw helpers: 10.
-// 2026-12-23 wave 12 (10): about 2200 joint variants, no gain. Left: the receivers of the first Move (`mov ecx, esi`) and of
-// child_8b0->SetRedraw (`mov ecx, ebp`) have no ecx preference in the original.
-WIP_FUNC(0x5DF370)
+// `moved` lives inside the guard (its priority decides the receivers' registers); `starting` holds `elapsed` above the test.
+MATCH_FUNC(0x5DF370)
 int E5DF_KView::KeyScroll_5DF370()
 {
-    int moved = 0;
     int mode;
     if (!g_game_6645c4->Hook_41F660(0)
         && ((mode = g_game_6645c4->gameMode_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)
         && GetForegroundWindow() == this->area->hwnd_4
         && this->f78) {
-    {
         unsigned char keys[256];
+        int moved = 0;
         GetKeyboardState(keys);
         short dx = 0;
         short dy = 0;
@@ -594,7 +573,7 @@ int E5DF_KView::KeyScroll_5DF370()
         if (g_game_6645c4->game_state_1DC == 0x12 && this->world && this->world->obj_1a4) {
             E5DF_KObj* o = ((E5DF_KObj*)this->world->obj_1a4);
             if (keys[0x26] > 1) {
-                ((E5DF_KObj*)this->world->obj_1a4)->Move(o->x + cfg->objStep_8dc, o->y - cfg->objStep_8dc, 0);
+                o->Move(o->x + cfg->objStep_8dc, o->y - cfg->objStep_8dc, 0);
                 moved = 1;
             }
             if (keys[0x28] > 1) {
@@ -654,16 +633,14 @@ int E5DF_KView::KeyScroll_5DF370()
         }
         if (!dx && !dy)
             this->scrolling_8c8 = 0;
+        if (moved) {
+            this->SetRedraw(1);
+            if (this->child_8b0)
+                this->child_8b0->SetRedraw(1);
+        }
+        return moved;
     }
-    if (moved) {
-        this->SetRedraw(1);
-        E5DF_Panel* p = this->child_8b0;
-        if (p)
-            p->SetRedraw(1);
-    }
-    return moved;
-    }
-    this->scrolling_8c8 = moved;
+    this->scrolling_8c8 = 0;
     return 0;
 }
 #endif
