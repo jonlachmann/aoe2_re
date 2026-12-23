@@ -3555,6 +3555,8 @@ int RGE_Unit_Group::Step_470EA0(int* done)
     return 0;
 }
 
+static inline void SetFlag_4712D0(unsigned& flags, unsigned bit) { flags |= bit; }
+
 #pragma function(memcpy)
 // 2026-12-22 (wave 7, still 20): two misses. (1) The original zeroes t right before `if (field_350 == 1)`
 // and e (ebp, plus its [esp+0x14] home) only after that arm: `t = 0; if (..==1) t = ..; e = 0; if
@@ -3565,6 +3567,8 @@ int RGE_Unit_Group::Step_470EA0(int* done)
 // gives the original's RPO (A, T_A, B, T_B), but cross-jumping keeps T_B (the then-arm's return jump is
 // created first, so it is the jumper): 48..66 for inverted/dup/goto/label/no-else forms.
 // 2026-12-23 wave 11, 20: zero-initialised t/e with plain ifs gives 29 blk but 52 flat (vs 20/63); all if/else/goto/do-while tail copies 29..166.
+// 2026-12-23 wave 11 (20 -> 16): the four `flags_FC |= bit3` through one inline helper taking the flag word by
+// reference (by pointer: same; helper on the group, `a = a | b`: 20). Joint grid over t/e init, ifs, form loop: 16.
 WIP_FUNC(0x4712D0)
 int RGE_Unit_Group::AttackStep_4712D0(int* done)
 {
@@ -3616,18 +3620,18 @@ int RGE_Unit_Group::AttackStep_4712D0(int* done)
         int in = rk->InRange_469E10(t, (rk->radius_1c), 0.0f);
         if (Done_488680() == 1 && in == 1) {
             slot_32();
-            flags_FC |= g_group_flag_bit3_620964;
+            SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
         } else if (Done_488680() == 0 && M_4886C0() == 0 && in == 1) {
             slot_32();
-            flags_FC |= g_group_flag_bit3_620964;
+            SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
         } else if (field_368 == 0) {
             slot_32();
-            flags_FC |= g_group_flag_bit3_620964;
+            SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
         }
     } else if (Done_488680() == 0 && rk->radius_1c < dist) {
         if (field_368 != 1 && !(dist > 1.0f)) {
             if ((flags_FC & g_group_flag_bit3_620964) <= 0)
-                flags_FC |= g_group_flag_bit3_620964;
+                SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
             slot_32();
         } else {
             if (t) {
