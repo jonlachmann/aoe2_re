@@ -4429,6 +4429,7 @@ done:
 // y1 in the frame (ours: IV edi, hx ebx, hy in the frame, y1 esi), and one more frame slot in ours. Order x0 before
 // y1 is structurally closer (30 against 35 lines) at blk 81. A joint search over 18 choices (an inlined box test,
 // a shared flag, declaration and compare order, own loop variables): 75.
+// prioscan on this body: forcing the cell IV above x0 (loop 2) or y0 (loop 1) gives 63 / 68, best pair 56.
 WIP_FUNC(0x4596A0)
 int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 {

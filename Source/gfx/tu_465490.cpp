@@ -1705,6 +1705,10 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
 // 2026-12-23 wave 11 round 2 (67, no gain): a 24-dimension body search on the structure score finds nothing better.
 // Left: the row offset is in ebp and j in edi in the original, the other way round in ours, and its zeroes come
 // from two registers (edx, esi) in the entry block.
+// Later the same day, a better starting shape (blk 73, not applied): `int n = 0;` declared between `pts` and `rows`, and
+// `if (i + 1 < n)` in the draw loop. Same length as the original; left are ebp/edi swapped (orig: ebp = row offset, v
+// and c; edi = j) and the zero in edx (ours ebp). prioscan: j above v alone gives 33. A redundant `j > 0` in the
+// second arm gives 41, but it leaves a `jle` the original does not have. A joint search without it: 73.
 WIP_FUNC(0x4688C0)
 void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
 {
