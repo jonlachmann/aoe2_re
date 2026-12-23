@@ -1030,6 +1030,7 @@ int C_global_751A28::Grow_568CF0(int n)
 // 2026-12-22 wave 9 (150 -> 63): the shore x-loop skips an off-map column with `continue` instead of wrapping
 // the y-loop in `if (x in map)` (B8 cwgreedy, 150 -> 68), and the j-loop as `if (g->f138 > 0) for (int j =
 // g->f138 - 1; ..)` (the original's `lea ebp,[eax-1]; test ebp,ebp; jl` re-test, 68 -> 63).
+// 2026-12-23 wave 10 (63 -> 61): the candidate record read as recs_2bc[i] at each use, no `r` pointer local (E unnameg).
 WIP_FUNC(0x568DA0)   // 3599 vs 3611 B, logic complete; from +0x600 (track ring, candidate loop) only frame offsets and `add eax,-900000` (orig `sub eax,900000`; every spelling tried gives add); before that register roles: orig keeps g in esi only up to the static init (reloaded after), the 0x400 counter and j in ebp and no zero/one constant registers, and `this` in ebx across the shore x-loop (hit byte in memory); ours g in ebp, zero const in esi, hit in bl (tried: static as real C++ statics, j/x/y/o scopes, hit types, loop forms, permute 6x40)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigned int start, int* found,
                                          int otherZone, int boat, int* ok)
@@ -1088,12 +1089,11 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
         g_find_cands_751a28.count_d018 = 0;
         g_find_cands_751a28.count_e020 = 0;
         for (int i = 0; i < count_2b8; i++) {
-            Rec55FA40* r = &recs_2bc[i];
-            if (r->id_0 == -1)
+            if (recs_2bc[i].id_0 == -1)
                 continue;
-            if (r->b_b != player && player != -1)
+            if (recs_2bc[i].b_b != player && player != -1)
                 continue;
-            Unit568DA0* o = (Unit568DA0*)player_100->Get_410F20(r->id_0);
+            Unit568DA0* o = (Unit568DA0*)player_100->Get_410F20(recs_2bc[i].id_0);
             if (!o)
                 continue;
             if (o->info_c->b_a2 == 2)
