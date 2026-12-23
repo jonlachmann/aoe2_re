@@ -183,15 +183,6 @@ void __cdecl sub_54FCF0(char* ai);
 #include "crt/win32_imports.hpp"
 typedef int (__cdecl *Sprintf10_629B74)(char*, char*, char*, char*, int, char*, char*, char*, int, char*);
 typedef int (__cdecl *Sprintf8_629B74)(char*, char*, char*, char*, int, char*, char*, char*);
-// List55FA40::Ref with the original's [index + data] address order (the
-// second sns_338 read in the 0x56CBD0 loop).
-static inline int& Ref_56E5E0(List55FA40& l, int i)
-{
-    if (i > l.cap - 1)
-        l.Grow(i + 1);
-    return *(i + l.data);
-}
-
 // 0x56EF40 — save: the module fields, the strategy name (length + bytes) and
 // the three strategic-number lists (count, then each entry).
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
@@ -590,14 +581,9 @@ C_vt629B74_56E4F0::~C_vt629B74_56E4F0()
 {
 }
 
-// 2026-12-23 wave 11 (5): local copies of the list helpers with `new int[nc]` and an inline max(cap + 32, n) give 3 (not applied:
-// duplicated helpers). Left there: `add ecx,0x20; cmp; mov ebx,ecx` vs our lea into ebx; about 1500 bodies.
-// 2026-12-23 wave 12 (5): the add/lea choice is a preference count. The matched twin 0x56A470 (first AddInline) has `add edx,0x20`
-// because its const #0 fails to colour between the colouring of the count - 1 test's cap piece (prio 24) and of the cap + 32 temp
-// (prio 16): that split re-runs the priority pass, which gives the temp a hint for cap's register. Here the #0 piece over blk 0-58
-// survives until `pick` takes edi (last). Wanted: something that kills it when nc takes ebx. 17000 bodies (list helpers, both
-// loops, call site, first block, panel block): never `add ecx,0x20`; the two SIB orders are fixable (3) with local helper copies.
-WIP_FUNC(0x56E5E0)
+// 2026-12-23 wave 12: MATCH. The timing arm ends in its own `return 1;`, and the inlined list helpers have the shape of
+// their out-of-line copies: Ref through At (0x56F940), Contains(const int&) (0x567FC0), Grow over Resize.
+MATCH_FUNC(0x56E5E0)
 int TribeStrategyAIModule::Update_56E5E0(int a1)
 {
     char file[16];
@@ -647,7 +633,7 @@ int TribeStrategyAIModule::Update_56E5E0(int a1)
     }
     for (int k = 0; k < this->sns_338.count; k++) {
         if (this->sn_368.Check_56CB60(this->ai_f0->player_5278, this->sns_338.Ref(k)) == -1)
-            this->sn_368.Apply_56CBD0(this->ai_f0->player_5278, this->f0f4, Ref_56E5E0(this->sns_338, k));
+            this->sn_368.Apply_56CBD0(this->ai_f0->player_5278, this->f0f4, this->sns_338.Ref(k));
     }
     SetPlayer_55A060((EJ_Player552*)this->ai_f0->player_5278);
     sub_54FCF0((char*)this->ai_f0->player_5278);
@@ -709,6 +695,7 @@ int TribeStrategyAIModule::Update_56E5E0(int a1)
             unsigned long t = timeGetTime();
             this->rules_72c->Run_40E530(this->ctx_730, &this->f734);
             this->f738 = timeGetTime() - t;
+            return 1;
         }
     }
     return 1;
