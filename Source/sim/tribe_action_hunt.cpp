@@ -215,6 +215,12 @@ void TRIBE_Action_Hunt::Done_543480(unsigned char ok)
 // !o and d >= 30 SetState(0xc) copies are edx (rr: the original has one pick fewer before each; pickwhatif
 // @58-1 @62-1 gives eax but the merged copy then survives at case 6's last site, the original keeps case 4's
 // at 0x30A), case 7's task/actor load order, the tmp1 spill (dropping tmp1: 50).
+// 2026-12-23 wave 10 (39 -> 13): B9's elsewrap (greedy): case 6's `if (!o) {fail}` as `if (o) {rest} else
+// {fail}` (21; its SetState(0xc) now cross-jumps) and case 11/15's `if (a) {queue} else {fail}` (13). Left:
+// the merged SetState(0xc) survives at case 6's owner test (jumps.sh: L287 -> !o -> owner), the original
+// keeps case 4's copy and also sends d >= 30 there; case 11/15's fail copy goes to the end. A shared fail
+// after case 6's `if (o) {.. if (!(d >= 30)) {..}}` drops tmp1 but keeps the case-6 survivor (18); break /
+// return spellings of the case 4 / owner exits: no change.
 WIP_FUNC(0x543560)
 void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
 {
@@ -259,14 +265,15 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
     case 15: {
         timer_2C = 0;
         T6288B8MovePt* a = new T6288B8MovePt(actor_08, targetX_20, targetY_24, targetZ_28, task_30->workRange_24, M_544960());
-        if (!a) {
+        if (a) {
+            a->f3d = 1;
+            a->SetByte_409E10(1);
+            subActions_34->Prepend_405F00(a);
+            return;
+        } else {
             SetState_4015F0(0xd);
             return;
         }
-        a->f3d = 1;
-        a->SetByte_409E10(1);
-        subActions_34->Prepend_405F00(a);
-        return;
     }
     case 4: {
         timer_2C = 0;
@@ -323,35 +330,36 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
                 o = actor_08->owner_0c->world_8c->GetObject_5EA420(id_48);
             else
                 o = ((T6288B8Arr*)t->owner_0c->list_78)->Find_49A6F0(0x6d, 0x44, t->world_x_38, t->world_y_3c, 1, 2, 0);
-            if (!o) {
-                SetState_4015F0(0xc);
-                return;
-            }
-            id_48 = o->id_04;
-            float d = target_10->Dist_52B460(o);
-            if (d <= 3.0f) {
-                SetState_4015F0(0xc);
-                return;
-            }
-            if (f44) {
+            if (o) {
+                id_48 = o->id_04;
+                float d = target_10->Dist_52B460(o);
+                if (d <= 3.0f) {
+                    SetState_4015F0(0xc);
+                    return;
+                }
+                if (f44) {
+                    SetState_4015F0(0xa);
+                    return;
+                }
+                if (d >= 30.0f) {
+                    SetState_4015F0(0xc);
+                    return;
+                }
+                float tmp1 = o->world_y_3c;
+                if (!target_10->ActionTarget_408A90() && target_10->TargetX_407BB0() == -1.0f)
+                    target_10->MoveTo_408200(o, o->world_x_38, tmp1, o->world_z_40);
+                else
+                    f44 = 1;
+                if (!f44) {
+                    f44 = 1;
+                    Collect_544AE0((T544AE0Unit*)target_10, (T544AE0Unit*)o);
+                }
                 SetState_4015F0(0xa);
                 return;
-            }
-            if (d >= 30.0f) {
+            } else {
                 SetState_4015F0(0xc);
                 return;
             }
-            float tmp1 = o->world_y_3c;
-            if (!target_10->ActionTarget_408A90() && target_10->TargetX_407BB0() == -1.0f)
-                target_10->MoveTo_408200(o, o->world_x_38, tmp1, o->world_z_40);
-            else
-                f44 = 1;
-            if (!f44) {
-                f44 = 1;
-                Collect_544AE0((T544AE0Unit*)target_10, (T544AE0Unit*)o);
-            }
-            SetState_4015F0(0xa);
-            return;
         }
         t = ((RGE_Action_Object*)target_10);
         if (t && t->master_08->id_10 == 0x252) {
