@@ -1284,6 +1284,11 @@ void RGE_Master_Static_Object::SaveAll_479B10(int fd)
 // fcom, fstp st) like the original. No behaviour difference to the old body or the binary. Left: `this` in ebx, bx0/bx1 in
 // ebp/ebx and `map` spilled over the perimeter (here esi, ebx, ebp), and 1.0 is loaded as a dword (a qword here).
 // Rejected: 151 with bottom as char (cuts the coordinate) and foundation_a_60 tested twice (not in the binary).
+// 2026-12-23 wave 12, agent Z (173 -> 65, unmatched instructions 68 -> 16): the four border coordinates are declared together
+// before the first scan, and the foundation arm converts y straight into a border row (each change alone is worse); the diagonal
+// test asks for the equal ids first. `this` is now in ebx, bx0/bx1 in ebp/ebx. Left: `map` is spilled from the entry on in the
+// original (ebp here), which turns the slot order; the foundation arm holds its row in edi (`mov di, ax`, x0 reloaded after
+// it; ebx here); the default height is a dword 1.0 (a qword here). Forcing priorities does not give it: a shape is still open.
 WIP_FUNC(0x47A080)
 char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
                                                      char check_visible, char check_terrain, int unused6,
@@ -1317,21 +1322,22 @@ char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, floa
             by0 = y0;
             by1 = y1;
         } else {
-            short ty = (short)y;
+            by1 = (short)y;
             short tx = (short)x;
-            short terrain = map->rows_8E8C[ty][tx].terrain_05;
+            short terrain = map->rows_8E8C[by1][tx].terrain_05;
             if (terrain != foundation_a_60 && terrain != foundation_b_62)
                 return 1;
+            by0 = by1;
             bx0 = tx;
             bx1 = bx0;
-            by0 = ty;
-            by1 = by0;
         }
         char found_a = 0;
         char found_b = 0;
         if (border_terrain_a_5C >= 0 || border_terrain_b_5E >= 0) {
             short left = bx0 - 1;
             short top = by0 - 1;
+            short right = bx1 + 1;
+            short bottom = by1 + 1;
             unsigned char t;
             if (top >= 0) {
                 for (i = bx0; i <= bx1; i++) {
@@ -1342,7 +1348,6 @@ char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, floa
                         found_b = 1;
                 }
             }
-            short right = bx1 + 1;
             if (right < map->width_08) {
                 for (i = by0; i <= by1; i++) {
                     t = map->rows_8E8C[i][right].terrain_05;
@@ -1352,7 +1357,6 @@ char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, floa
                         found_b = 1;
                 }
             }
-            short bottom = by1 + 1;
             if (bottom < map->height_0C) {
                 for (i = bx1; i >= bx0; i--) {
                     t = map->rows_8E8C[bottom][i].terrain_05;
@@ -1380,11 +1384,13 @@ char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, floa
         short high = elevation + 1;
         for (i = x0; i <= x1; i++) {
             for (j = y0; j <= y1; j++) {
-                if (id_10 != 0x299 && id_10 != 0x29a) {
-                    if ((id_10 == 0x2a1 || id_10 == 0x2a2) && x1 - i != j - y0)
+                if (id_10 == 0x299 || id_10 == 0x29a) {
+                    if (i - x0 != j - y0)
                         continue;
-                } else if (i - x0 != j - y0)
-                    continue;
+                } else if (id_10 == 0x2a1 || id_10 == 0x2a2) {
+                    if (x1 - i != j - y0)
+                        continue;
+                }
                 if (terrain_ok[map->rows_8E8C[j][i].terrain_05] <= 0.05f)
                     return 2;
                 if (check_visible) {
