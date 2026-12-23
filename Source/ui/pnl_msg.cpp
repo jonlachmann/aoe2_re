@@ -40,6 +40,7 @@ public:
 // draw area, stop the +0x384 sound on the game's sound manager, free the
 // +0x38C chain (next link at +0x240), then the panel-base destructor.
 #include "sim/C_cluster_520CE0.hpp"
+#include "gfx/C_cluster_45DF20.hpp"
 #include "sim/C_vt62C1E0.hpp"   // g_game_6645c4 (TRIBE_Game)
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 class C_pnl_msg_4B69C0 : public C_pnl_msg_Base {
@@ -439,9 +440,9 @@ void C_cluster_4B7720::Draw_4B7170()
             unsigned long shadow;
             if (playerColors_318)
             {
-                GetPaletteEntries(*(void**)((char*)g_game_6645c4->drawSystem_68 + 8), color_314, 1, pe);
+                GetPaletteEntries(g_game_6645c4->drawSystem_68->gdi_pal_08, color_314, 1, pe);
                 color = RGB_4B7170(pe[0], pe[1], pe[2]);
-                GetPaletteEntries(*(void**)((char*)g_game_6645c4->drawSystem_68 + 8), shadow_315, 1, pe);
+                GetPaletteEntries(g_game_6645c4->drawSystem_68->gdi_pal_08, shadow_315, 1, pe);
                 shadow = RGB_4B7170(pe[0], pe[1], pe[2]);
             }
             else
@@ -507,9 +508,9 @@ void TMessagePanel::GetRect_4B75E0(int* out)
 {
     if (drawArea_334 && render_area_20 && this->visible_70 && this->active_6c
         && hasText_2fc)
-        *(TRect*)out = *(TRect*)((char*)this + 0x358);
+        *(TRect*)out = *(TRect*)textRect_358;
     else
-        *(TRect*)out = *(TRect*)((char*)this + 0x90);
+        *(TRect*)out = *(TRect*)&rect_l_90;
 }
 
 // 0x4B7650 — pnl_msg vtable slot +0x4C (idle tick). While the panel is
@@ -650,9 +651,9 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
     unsigned long shadow;
     if (playerColors_318)
     {
-        GetPaletteEntries(*(void**)((char*)g_game_6645c4->drawSystem_68 + 8), color_314, 1, pe);
+        GetPaletteEntries(g_game_6645c4->drawSystem_68->gdi_pal_08, color_314, 1, pe);
         color = RGB_4B7170(pe[0], pe[1], pe[2]);
-        GetPaletteEntries(*(void**)((char*)g_game_6645c4->drawSystem_68 + 8), shadow_315, 1, pe);
+        GetPaletteEntries(g_game_6645c4->drawSystem_68->gdi_pal_08, shadow_315, 1, pe);
         shadow = RGB_4B7170(pe[0], pe[1], pe[2]);
     }
     else

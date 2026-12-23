@@ -98,7 +98,6 @@ struct T4A2D50Sys {
 typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 
 // 0x4A2F30 — thiscall forwarder to 0x4A0C10.
-#include "ui/S4A0C10.hpp"   // T4A0C10
 
 // 0x4A2F40 — two flag bytes at +0xF6/+0xF7: reset the +0x480 subobject on
 // the first flag, then drive vtable slot 0xFC from the second. S4A2F40 is a
@@ -918,7 +917,7 @@ int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
             M_4A3430(bg1Pic, bg1PicId);
             M_4A35A0(bg1Pal, bg1PalId);
         }
-        ((C_cluster_4A3BB0*)this)->SetCount_4A3BB0(shadeId);
+        SetShade_4A3BB0(shadeId);
         M_4A3760(palName, palId);
         SetAltBackground_4A38A0(cursorName, cursorId);
         SetInt_4A3910(scalar1);
@@ -1104,7 +1103,7 @@ void TEasy_Panel::SetupShadowArea_4A2D50(int force)
 MATCH_FUNC(0x4A2F30)
 void TEasy_Panel::M_4A2F30(int a1)
 {
-    ((T4A0C10*)this)->Other_4A0C10(a1);
+    BeginDraw_4A0C10(a1);
 }
 
 MATCH_FUNC(0x4A2F40)
@@ -1527,54 +1526,54 @@ void TEasy_Panel::LoadButtonShape_4A3A50(char* name, int id)
 // object, construct it with (+0x20, +0x464, 0, buffer) and store the result at
 // +0x460. Finally, when +0x78 is set, dispatch slot 8 with 2.
 MATCH_FUNC(0x4A3BB0)
-void C_cluster_4A3BB0::SetCount_4A3BB0(int a1)
+void TEasy_Panel::SetShade_4A3BB0(int a1)
 {
     char buf[0x400];
     if (a1 == -1)
-        count_464 = 0;
+        shade_id_464 = 0;
     else
-        count_464 = a1;
-    T460Obj* old = (T460Obj*)owned_460;
+        shade_id_464 = a1;
+    T460Obj* old = (T460Obj*)bg_remap_460;
     if (old != 0)
     {
         old->slot_000(1);
-        owned_460 = 0;
+        bg_remap_460 = 0;
     }
-    if (field_210 != 0 && count_464 > 0)
+    if (palette_210 != 0 && shade_id_464 > 0)
     {
-        if (g_iat_GetPaletteEntries_61C05C(field_210, 0, 0x100, buf) != 0)
+        if (g_iat_GetPaletteEntries_61C05C((void*)palette_210, 0, 0x100, buf) != 0)
         {
-            T4233E0_4233E0* obj = new T4233E0_4233E0(field_20, count_464, 0, buf);
-            owned_460 = obj;
+            T4233E0_4233E0* obj = new T4233E0_4233E0((PTRINT)render_area_20, shade_id_464, 0, buf);
+            bg_remap_460 = (PTRINT)obj;
         }
     }
-    if (field_78 != 0)
+    if (have_focus_78 != 0)
         SetRedraw_20(2);
 }
 
 #pragma function(strcpy)
 MATCH_FUNC(0x4A3CB0)
-char* S4AGetBulk::Get_4A3CB0()
+char* TEasy_Panel::GetPicName_4A3CB0()
 {
-    return (char*)this + 0x100;
+    return name_100;
 }
 
 MATCH_FUNC(0x4A3CC0)
-int S4AGetBulk::Get_4A3CC0()
+int TEasy_Panel::GetPicId_4A3CC0()
 {
-    return *(int*)((char*)this + 0x204);
+    return bg_id_204;
 }
 
 MATCH_FUNC(0x4A3CD0)
-int S4AGetBulk::Get_4A3CD0()
+TShape* TEasy_Panel::GetPic_4A3CD0()
 {
-    return *(int*)((char*)this + 0x208);
+    return bg_pic_208;
 }
 
 MATCH_FUNC(0x4A3CE0)
-PTRINT S4AGetBulk::Get_4A3CE0()
+PTRINT TEasy_Panel::GetPalette_4A3CE0()
 {
-    return *(int*)((char*)this + 0x210);
+    return palette_210;
 }
 
 MATCH_FUNC(0x4A3CF0)
@@ -1585,21 +1584,21 @@ void TEasy_Panel::Get_4A3CF0(int* a, int* b)
 }
 
 MATCH_FUNC(0x4A3D10)
-int S4AGetBulk::Get_4A3D10()
+int TEasy_Panel::GetTextStyle_4A3D10()
 {
-    return *(int*)((char*)this + 0x350);
+    return text_style_350;
 }
 
 MATCH_FUNC(0x4A3D20)
-char* S4AGetBulk::Get_4A3D20()
+char* TEasy_Panel::GetButtonPicName_4A3D20()
 {
-    return (char*)this + 0x354;
+    return name_354;
 }
 
 MATCH_FUNC(0x4A3D30)
-int S4AGetBulk::Get_4A3D30()
+int TEasy_Panel::GetButtonPicId_4A3D30()
 {
-    return *(int*)((char*)this + 0x458);
+    return btn_shape_id_458;
 }
 
 #pragma intrinsic(strcpy)

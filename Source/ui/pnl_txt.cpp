@@ -78,7 +78,6 @@ public:
 typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 
 // 0x4A2F30 — thiscall forwarder to 0x4A0C10.
-#include "ui/S4A0C10.hpp"   // T4A0C10
 
 extern PTRINT __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 extern int __cdecl sub_5FCD56(char* str, char* fmt, ...);
@@ -681,7 +680,7 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
         }
         if (this->visible_70 != 0)
         {
-            R4BA410 r = *(R4BA410*)((char*)this + 0x24);
+            R4BA410 r = *(R4BA410*)clip_rect_24;
             r.r = this->rect_l_90 + this->field_178 - 0xa;
             if (r.r > this->clip_rect_24[2])
                 r.r = this->clip_rect_24[2];

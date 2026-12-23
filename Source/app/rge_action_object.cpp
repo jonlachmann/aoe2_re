@@ -464,7 +464,6 @@ public:
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-#include "ui/S4A0C10.hpp"   // S4A0C10 / T4A0C10
 
 // 0x45A670 — setup: panel base setup (0x4A0460), no border, then new the
 // text panel inside a (28, 13) margin (8 px on the right, 13 at the bottom;
