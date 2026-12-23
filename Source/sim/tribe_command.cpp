@@ -941,10 +941,12 @@ struct Cmd117_58C420 {
     int range_14;
     int ids_18[1];
 };
-// 2026-12-23 wave 12 (59 -> 48): no goto (a flag in the kind 6 scan, gone in the code), the group lookup as in 0x43B200, the group
-// id in a local (the original loads id_c4 before it compares the count with 40). The rr phase is right up to the V308 call.
-// Left: the original keeps n in ebx up to the Build_43ECC0 call and stores and compares 0 as an immediate, ours gives the constant 0
-// ebx there and spills n. No effect: Order_46E6D0's last argument as float (its real type), Refresh_46CE10's as char, nested ifs.
+// 2026-12-23 wave 12 (59 -> 10): no goto (a flag in the kind 6 scan, gone in the code); the two list tests as two ifs, the group
+// lookup as nested ifs, and the ids (group, listed group, unit) read into locals before the lookup: n now keeps ebx up to the
+// Build_43ECC0 call and #0 no longer takes it. The rr phase is right everywhere.
+// Left: the order in which this / target and target / c are reloaded at the unit loop and the last loop (the original is the
+// reverse of ours), and the listed-group loop loads `this` into ecx, not eax (without the id local it is ecx, but then the rr phase is
+// one pick short from there on). No effect: real argument types (float range, char force), m / c spellings, shared loop variables.
 WIP_FUNC(0x58C420)
 void TRIBE_Command::Do117_58C420(unsigned char* c)
 {
@@ -973,11 +975,19 @@ void TRIBE_Command::Do117_58C420(unsigned char* c)
         for (i = 0; i < g_unit_grouper_665660.groupCount_A8; i++) {
             int* gids = g_unit_grouper_665660.Ids_43EC20(i);
             int gcnt = g_unit_grouper_665660.Count_43EC00(i);
-            if (gids == 0 || gcnt <= 0)
+            if (gids == 0)
+                continue;
+            if (gcnt <= 0)
                 continue;
             T62AAE0XGroup* g;
             int gid = world_4x->FindGroup_5EB290(gids, gcnt);
-            if (gid == -1 || ((g = world_4x->Group_5EB0F0(gid)) != 0 && g->count_d0 != gcnt))
+            if (gid != -1) {
+                g = world_4x->Group_5EB0F0(gid);
+                if (g == 0)
+                    continue;
+                if (g->count_d0 != gcnt)
+                    g = world_4x->NewGroup_5EB120(1);
+            } else
                 g = world_4x->NewGroup_5EB120(1);
             if (g == 0)
                 continue;
@@ -997,13 +1007,15 @@ void TRIBE_Command::Do117_58C420(unsigned char* c)
             g->Order_46E6D0(0x2713, target, target->x_38, target->y_3c, 0);
         }
         for (i = 0; i < g_order_group_ids_6670ac.count; i++) {
-            T62AAE0XGroup* g = world_4x->Group_5EB0F0(g_order_group_ids_6670ac.ids[i]);
+            int id = g_order_group_ids_6670ac.ids[i];
+            T62AAE0XGroup* g = world_4x->Group_5EB0F0(id);
             if (g)
                 g->Link_46B1B0(g_order_group_ids_6670ac.ids, g_order_group_ids_6670ac.count);
         }
         g_group_order_stamp_669554++;
         for (int j = 0; j < g_unit_grouper_665660.unitCount_04; j++) {
-            T62AAE0XObj* u = world_4x->Get_5EA420(g_unit_grouper_665660.Unit_43EBB0(j));
+            int id = g_unit_grouper_665660.Unit_43EBB0(j);
+            T62AAE0XObj* u = world_4x->Get_5EA420(id);
             if (u == 0)
                 continue;
             if (u->group_78 != -1) {
