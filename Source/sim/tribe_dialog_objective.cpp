@@ -87,20 +87,9 @@ public:
     void SetInt_4A38F0(int v);
 };
 
-// WIP (992 vs 985): in this TU only a scratch-register rotation is left: the
-// two slot +0x14 calls use edx/eax (original eax/edx) and the 0x41F6A0 colour
-// loads ecx/edx/eax (original eax/ecx/edx, stored in call order). Alone in a
-// scratch TU &p_804/&p_810 also swap edi/ebp. Tried: all 6 orders of the
-// p_810/p_814/p_804 zero stores, named GetStr result, world local, void 4AF870.
-// w8: the original makes one more rr pick between GetStr and Show (both
-// Show and colour picks are one ahead); == 0 test, W() getter, direct p_80c
-// stores: no gain.
-// close2: ralog -l: GetStr's g_game_6645c4/world loads are rr picks edx, eax
-// (cursor 1 at the first Show; orig needs 0, i.e. one rr pick fewer there or
-// two more). world local (34), world + obj locals (57), `== 0` (17): no hit.
-// pickwhatif 2026-12-17: rr cursor -1 just before the first Show_14 vptr (pick 10) alone matches, Font colours included (pure count).
-// WIP 2026-12-17 goto-join study (20 tries, build/study/goto_join_log.txt): best 17 (baseline), no drop. Inverted/no-Show tail copies shift Show vptrs but copies do not merge and the extra block swaps colored p_810/p_804 registers (43-91); full-tail if/else variants 43-46.
-WIP_FUNC(0x58EA60)
+// 2026-12-23 wave 11: the world pointer in a local fixes the scratch rotation (one rr pick fewer before the Show
+// calls); the font pointer in a local (colors[i] = font[0]) puts &p_804 before &p_810 in the colour order (edi/ebp).
+MATCH_FUNC(0x58EA60)
 C_vt62AC80_58EA60::C_vt62AC80_58EA60(TPanel* parent)
     : B58EA60_4B0F30("Objective Dialog")
 {
@@ -149,7 +138,8 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(TPanel* parent)
     p_810->SetRadioGroup_4AF400(&p_810, 2);
     p_814->SetRadioGroup_4AF400(&p_810, 2);
     p_810->SelectRadio_4AF870();
-    if (!((T58EA60Obj6C*)g_game_6645c4->world_41C->obj_6c)->GetStr_4CFA00(1)) {
+    RGE_Game_World* world = g_game_6645c4->world_41C;
+    if (!((T58EA60Obj6C*)world->obj_6c)->GetStr_4CFA00(1)) {
         p_810->Show_14(0);
         p_814->Show_14(0);
     }
@@ -158,12 +148,15 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(TPanel* parent)
     b->f_2ac = 0;
     b->f_2b0 = 0;
     b->f_2b4 = 0;
-    colors[0] = *(int*)g_game_6645c4->Font_41F6A0(0x16);
-    colors[1] = *(int*)g_game_6645c4->Font_41F6A0(0x1c);
-    colors[2] = *(int*)g_game_6645c4->Font_41F6A0(0x16);
-    int* e = (int*)g_game_6645c4->Font_41F6A0(0x16);
-    colors[3] = e[0];
-    p_804->SetFont_4BB990(colors, e[1], e[2]);
+    int* font = (int*)g_game_6645c4->Font_41F6A0(0x16);
+    colors[0] = font[0];
+    font = (int*)g_game_6645c4->Font_41F6A0(0x1c);
+    colors[1] = font[0];
+    font = (int*)g_game_6645c4->Font_41F6A0(0x16);
+    colors[2] = font[0];
+    font = (int*)g_game_6645c4->Font_41F6A0(0x16);
+    colors[3] = font[0];
+    p_804->SetFont_4BB990(colors, font[1], font[2]);
     M_58EF30(0);
     tabs[0] = p_80c;
     tabs[1] = p_804;
