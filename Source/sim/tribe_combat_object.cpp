@@ -2192,7 +2192,7 @@ int TRIBE_Building_Object::OrderTrade_535CE0(int id, int a2)
 }
 
 MATCH_FUNC(0x535E70)
-bool __stdcall TRIBE_Building_Object::M_535E70(int id)
+bool TRIBE_Building_Object::M_535E70(int id)
 {
     if (id == 0x32 || id == 0x2d)
         return true;

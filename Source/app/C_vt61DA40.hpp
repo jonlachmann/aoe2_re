@@ -59,7 +59,7 @@ public:
     float field_40;               // +0x40
 
     void M_41A030(int a, int b, int c, int d);
-    static int __stdcall M_41A040(int a1, float a2, float a3, float a4, int* out);
+    int M_41A040(int a1, float a2, float a3, float a4, int* out);
     bool M_41A050(int a, float b, float c, float d);
     PTRINT Get_41A060(int a, float b, float c, float d);
     int M_41A070(int a, int b, int c, float d, int e, int f, int g, int h, int i);

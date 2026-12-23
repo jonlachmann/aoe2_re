@@ -46,19 +46,19 @@ MATCH_FUNC(0x411AF0)
 void TAIScriptTimers::DisableTimer_411AF0(int a, int b)
 {
     int idx = b + a * 10;
-    *(int*)((char*)this + idx * 4 - 0x28) = -1;
+    *(int*)((char*)this + idx * 4 - OFF(TAIScriptTimers, 0x28, 0x24)) = -1;
 }
 
 MATCH_FUNC(0x411B10)
 void TAIScriptTimers::EnableTimer_411B10(int a, int b, int c)
 {
-    *(int*)((char*)this + (b + a * 10) * 4 - 0x28) = (*(T411B40**)this)->field_10 + c * 1000;
+    *(int*)((char*)this + (b + a * 10) * 4 - OFF(TAIScriptTimers, 0x28, 0x24)) = (*(T411B40**)this)->field_10 + c * 1000;
 }
 
 MATCH_FUNC(0x411B40)
 int TAIScriptTimers::TimerTriggered_411B40(int a, int b)
 {
-    unsigned int v = *(unsigned int*)((char*)this + (b + a * 10) * 4 - 0x28);
+    unsigned int v = *(unsigned int*)((char*)this + (b + a * 10) * 4 - OFF(TAIScriptTimers, 0x28, 0x24));
     if (v == (unsigned int)-1)
         return 0;
     return (*(T411B40**)this)->field_10 >= v;

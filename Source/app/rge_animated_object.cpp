@@ -394,7 +394,7 @@ void RGE_Animated_Object::M_41A030(int a, int b, int c, int d)
 }
 
 MATCH_FUNC(0x41A040)
-int __stdcall RGE_Animated_Object::M_41A040(int a1, float a2, float a3, float a4, int* out)
+int RGE_Animated_Object::M_41A040(int a1, float a2, float a3, float a4, int* out)
 {
     (void)a1; (void)a2; (void)a3; (void)a4;
     *out = 0;

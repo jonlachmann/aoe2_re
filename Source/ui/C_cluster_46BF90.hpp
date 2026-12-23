@@ -7,7 +7,7 @@ class C_cluster_46BF90 {
 public:
     char pad_00[PAD(52 * 4, 236)];
     int count;                    // 0x0D0
-    char pad_D4[PAD(232 * 4 - 52 * 4 - 4, 808)];
+    char pad_D4[PAD(232 * 4 - 52 * 4 - 4, 816)];
     float* values;                // 0x3A0
 
     int FillPositiveInf_472A70();

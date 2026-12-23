@@ -8,7 +8,7 @@
 
 #include "Function.hpp"
 
-struct T411B40 { char pad_00[0x10]; unsigned int field_10; };   // world: +0x10 time
+struct T411B40 { char pad_00[PAD(0x10, 24)]; unsigned int field_10; };   // world: +0x10 time
 // engine: AI script timer table ("enable-timer" / "disable-timer" / "timer-triggered")
 // was S411A40
 class TAIScriptTimers {

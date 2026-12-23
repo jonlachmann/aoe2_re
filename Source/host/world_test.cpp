@@ -8,6 +8,7 @@
 // AOE_TEST_UNITS=N lists the units of the computer players every N seconds with their actions.
 // AOE_TEST_SPOT=x,y draws the objects around a tile at the end.
 // AOE_TEST_STOP=N stops in the debugger after N seconds.
+// AOE_TEST_LEVEL is the difficulty: 0 hardest, 2 moderate, 4 easiest.
 // AOE_TEST_MAP, AOE_TEST_SIZE and AOE_TEST_PLAYERS change the map type, its size and the player count.
 #include <signal.h>
 #include <math.h>
@@ -68,6 +69,9 @@ static void PrintPlayers(RGE_Game_World* w)
                p->civ_155, p->list_78->count, p->list_7c->count, p->list_80->count);
         for (int k = 0; k < 4 && k < p->attr_count; k++)
             printf(" %g", p->attrs[k]);
+        printf("; stance");   // 0 ally, 1 neutral, 3 enemy
+        for (int k = 0; k < w->player_count_48; k++)
+            printf(" %d", p->diplomacy[k]);
         printf("\n");
     }
 }
@@ -185,6 +189,7 @@ static void Run()
     g->Set9AE_421B40(0);
     g->SetByte_5BB180(0);
     g->SetByte_5BB170(1);
+    g->Set9BE_421C20(Env("AOE_TEST_LEVEL", 2));
     g->Set9BF_421710(0);
     g->SetByte_5BB1D0(0);
     g->SetByte_5BB1E0(0);

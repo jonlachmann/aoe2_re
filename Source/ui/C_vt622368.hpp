@@ -382,7 +382,7 @@ public:
 
     int Get_48F970();                     // 0x48F970 (linker-folded `return field_4`, shared with other classes)
     unsigned char State_4ACD30();  // 0x4ACD30 state 0 playing / 1 won / 2 lost
-    static int __stdcall GetHelp_4ADF90(int a1, int a2, int a3, int a4, int a5,
+    int GetHelp_4ADF90(int a1, int a2, int a3, int a4, int a5,
                                   int* p6, int* p7);
     void FreeVisible_4AE920();
     void ResetSelection_4AD530();

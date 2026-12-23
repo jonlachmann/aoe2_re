@@ -33,7 +33,7 @@ extern float g_save_version_6611fc;                     // data file version
 #include "gfx/B46A700_488160.hpp"   // B46A700_488160
 class M46A700_130 { public: M46A700_130(); ~M46A700_130(); char pad[PAD(0x44, 80)]; };
 class M46A700_174 { public: __declspec(nothrow) M46A700_174(); ~M46A700_174(); char pad[PAD(0x1bc, 464)]; };
-class M46A700_340 { public: M46A700_340(); ~M46A700_340(); int a, b, c; };
+class M46A700_340 { public: M46A700_340(); ~M46A700_340(); int a, b; PTRINT c; };
 struct V46A700 {
     float x, y, z;
     V46A700() { x = 0; y = 0; z = 0; }
@@ -159,7 +159,7 @@ class B46AB90_488350 {
 public:
     virtual void vslot_00();
     ~B46AB90_488350();            // 0x488350
-    char pad_04[PAD(0x130 - 4, 352)];
+    char pad_04[PAD(0x130 - 4, 360)];
 };
 struct M46AB90_4695B0 {
     ~M46AB90_4695B0();            // 0x4695B0 formation path list
@@ -171,7 +171,7 @@ struct M46AB90_46A280 {
 };
 struct M46AB90_43F8C0 {
     ~M46AB90_43F8C0();            // 0x43F8C0 saved formation list
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 16)];
 };
 struct TUGEff46AB90 { char pad_00[PAD(0xd0, 236)]; int count_d0; char pad_d4[PAD(4, 8)]; int* ids_d8; };
 class C_vt620A64_46AB90 : public B46AB90_488350 {
@@ -2587,7 +2587,7 @@ void RGE_Unit_Group::Save_46E8B0(int fd)
         sub_4BEBD0(fd, &arr_330[j], 12);
     sub_4BEBD0(fd, &order_33C, 4);
     ((S46A650*)&target_34C)->Save_46A650(fd);
-    ((S408650Nop*)saved_340)->M_408650(fd);
+    ((S408650Nop*)&saved_340)->M_408650(fd);
     sub_4BEBD0(fd, &field_368, 4);
     sub_4BEBD0(fd, &timer_36C, 4);
     sub_4BEBD0(fd, &event_count_394, 4);
@@ -2722,7 +2722,7 @@ void RGE_Unit_Group::Load_46ECF0(int fd)
         sub_4BE980(fd, &tmp, 4);
     else
         ((S46A650*)&target_34C)->Load_46A6A0(fd);
-    ((S408650Nop*)saved_340)->M_408650(fd);
+    ((S408650Nop*)&saved_340)->M_408650(fd);
     if (g_save_version_6611fc >= 10.18f)
         sub_4BE980(fd, &field_368, 4);
     else
@@ -3424,7 +3424,7 @@ int RGE_Unit_Group::Step_470EA0(int* done)
                     if ((rk->radius_1c) >= 7.0f)
                         Order_471E30(g_pick_ids_66d4c0, n, t->id_04, 1);
                     else {
-                        TFormSaved* sv = (TFormSaved*)saved_340;
+                        TFormSaved* sv = (TFormSaved*)&saved_340;
                         planner->Plan_43FAC0(this, g_pick_ids_66d4c0, n, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, (rk->radius_1c));
                         if (sv->count_00 <= 0)
                             Order_471E30(g_pick_ids_66d4c0, n, t->id_04, 1);
@@ -3460,7 +3460,7 @@ int RGE_Unit_Group::Step_470EA0(int* done)
                     }
                     int n = count_D0;
                     memcpy(g_pick_ids_66d4c0, ids_D8, n * sizeof(*g_pick_ids_66d4c0));
-                    TFormSaved* sv = (TFormSaved*)saved_340;
+                    TFormSaved* sv = (TFormSaved*)&saved_340;
                     planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, range_360);
                     if (sv->count_00 <= 0)
                         Order_471E30(g_pick_ids_66d4c0, n, t->id_04, 1);
@@ -3588,13 +3588,13 @@ int RGE_Unit_Group::AttackStep_4712D0(int* done)
                 unsigned* f = &flags_FC;
                 *f &= ~g_group_flag_bit4_620968;
             }
-            TFormSaved* sv = (TFormSaved*)saved_340;
+            TFormSaved* sv = (TFormSaved*)&saved_340;
             T5E2CF0Obj1E4* planner = World()->obj_1e4;
             if (field_350 == 1)
                 planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, 0.0f);
             else
                 planner->Plan_4400F0(this, e, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, 0.0f);
-            if (!saved_340[2] || sv->count_00 <= 0) {
+            if (!saved_340.recs || sv->count_00 <= 0) {
                 Vector3 p = *(Vector3*)pos_354;
                 Reset_471BE0();
                 M_46DEF0(0, p.x, p.z, 0, 0);
