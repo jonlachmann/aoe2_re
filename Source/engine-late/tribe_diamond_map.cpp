@@ -102,6 +102,7 @@ extern unsigned char g_minimap_color_65DD19;
 
 #include "sim/S5CGetBulk.hpp"
 #include "sim/S5CSetBulk.hpp"
+#include "vtable.h"
 
 // 0x5C4B20 / 0x5C4B90 — mouse down on the map: in game modes 4..7 try the
 // map click (0x5C4C00, 1 = left / 0 = right), else the base handler.
@@ -113,7 +114,7 @@ MATCH_FUNC(0x5DE810)
 TRIBE_Diamond_Map* TRIBE_Diamond_Map::Init_5DE810()
 {
     Init_443970();
-    *(int*)this = 0x62cee8;   // vptr
+    SET_VTABLE(this, 62CEE8);   // vptr
     field_c4 = 0;
     return this;
 }

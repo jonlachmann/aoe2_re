@@ -48,6 +48,7 @@ struct S595FC0Player {
     S595FC0Unit** units_74;       // +0x74
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: S595FC0World
+#include "vtable.h"
 #define V4F(n) virtual void f##n##_a(); virtual void f##n##_b(); virtual void f##n##_c(); virtual void f##n##_d();
 class S595FC0Unit {
 public:
@@ -145,7 +146,7 @@ MATCH_FUNC(0x595DF0)
 C_vt62B024* C_vt62B024::Init_595DF0(void* owner)
 {
     owner_4 = (RGE_Game_World*)owner;
-    vtbl_0 = 0x62b024;
+    SET_VTABLE(this, 62B024);
     field_8 = 0;
     field_c = 0;
     field_e = 0;

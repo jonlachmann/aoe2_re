@@ -2,6 +2,7 @@
 #include "C_vt62B224.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_vt621200.hpp"
+#include "vtable.h"
 
 // 0x598F10 — copy/load ctor of vtable 0x62B224 over the 0x621200 type-10 base:
 // base copy ctor 477DA0(src, copy) inside the EH frame, the literal derived
@@ -88,7 +89,7 @@ MATCH_FUNC(0x598F10)
 TLoad62B224_598F10::TLoad62B224_598F10(RGE_Master_Static_Object* src, int copy)
     : TBase62B224(src)
 {
-    *(int*)this = 0x62b224;
+    SET_VTABLE(this, 62B224);
     if (copy) {
         ((RGE_Master_Static_Object*)this)->Copy_477EA0(src);
         *((char*)this + 4) = 0xf;
@@ -114,7 +115,7 @@ MATCH_FUNC(0x598FB0)
 TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load)
     : TBase62B224Load(fd, tbl2, tbl3)
 {
-    *(int*)this = 0x62b224;
+    SET_VTABLE(this, 62B224);
     if (load) {
         ((RGE_Master_Static_Object*)this)->Load_4781E0(fd, tbl2, tbl3);
         *((char*)this + 4) = 0xf;

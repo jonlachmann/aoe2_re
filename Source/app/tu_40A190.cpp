@@ -13,6 +13,7 @@
 // ---- from Source/app/C_vt61D328.cpp
 #include "C_vt61D328.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
+#include "vtable.h"
 
 #ifndef MATCHED_NATIVE
 // 0x40A480 — "Build AI" module constructor (vtable 0x61D328, id 0x3E9): AI
@@ -82,7 +83,7 @@ C_vt61D324* C_vt61D324::Init_40A190()
     field_8c = -1;
     field_90 = -1;
     field_a4 = -1;
-    vtbl_00 = (void*)0x61d324;
+    SET_VTABLE(this, 61D324);
     field_94 = -1;
     field_98 = -1;
     return this;
@@ -118,7 +119,7 @@ C_vt61D324* C_vt61D324::Init_40A220(int a1, int a2, int a3, int a4, int a5, int 
     this->field_a8 = 0;
     this->field_ac = 0;
     this->field_94 = a12;
-    this->vtbl_00 = (void*)0x61d324;
+    SET_VTABLE(this, 61D324);
     this->field_98 = a13;
     return this;
 }
@@ -126,7 +127,7 @@ C_vt61D324* C_vt61D324::Init_40A220(int a1, int a2, int a3, int a4, int a5, int 
 MATCH_FUNC(0x40A2F0)
 void C_vt61D324::Init_40A2F0()
 {
-    *(int*)((char*)this) = 0x61d324;
+    SET_VTABLE(this, 61D324);
     this->field_6c = 0;
     this->field_70 = 0;
     SetVt_40A0C0();

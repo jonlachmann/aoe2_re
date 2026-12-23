@@ -100,6 +100,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // Address order.
 #include "Function.hpp"
 #include "sim/C_vt62B198.hpp"
+#include "vtable.h"
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5979C0)
@@ -350,6 +351,6 @@ int TRIBE_Master_Combat_Object::Load_5981A0(int fd, void** tbl, PTRINT a3, PTRIN
 MATCH_FUNC(0x598350)
 void TRIBE_Master_Combat_Object::Init_598350()
 {
-    *(int*)((char*)this) = 0x62b198;
+    SET_VTABLE(this, 62B198);
     Dtor_475980();
 }

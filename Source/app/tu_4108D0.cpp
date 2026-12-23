@@ -117,6 +117,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include <string.h>
+extern char g_str_error_d_is_an_unrecognized_a_64D3D8[];
 
 typedef int (__cdecl* Fn5FD11E)(char* buf, char* fmt, void* args); // vsprintf
 typedef int (__cdecl* Fn5FD58E_3)(void* f, const char* fmt, int a);
@@ -289,7 +290,7 @@ RGE_Action_Object* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player,
 MATCH_FUNC(0x4111C0)
 int AIModule::M_4111C0(int a1)
 {
-    Log_411630(this, (char*)0x64d3d8, a1);
+    Log_411630(this, g_str_error_d_is_an_unrecognized_a_64D3D8, a1);
     return -1;
 }
 

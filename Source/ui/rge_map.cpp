@@ -526,7 +526,7 @@ public:
     char pad[0x210];
 };
 struct S47C270Map {
-    int vt_00;
+    PTRINT vt_00;
     M6213Tile* tiles;         // +0x04
     int width;                  // +0x08
     int height;                 // +0x0C

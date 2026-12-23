@@ -387,7 +387,6 @@ public:
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "game/T503350Ctl.hpp"   // T503350Ctl
 #define CTL503350(p) ((T503350Ctl*)(p))
@@ -403,34 +402,26 @@ public:
 #include "ui/S4AGetBulk.hpp"
 #include "ui/T4A5920Ctl.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int g_str_ptr_1997_1999_64d4b0;
-extern int g_str_ptr_1995_1999_64d4b4;
+extern char* g_str_ptr_1997_1999_64d4b0;
+extern char* g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_cluster_498F00.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-#endif
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-#endif
-#ifndef MATCHED_NATIVE
 #include "game/rge_combat_object_shared2.hpp"   // B448960_4B11A0
 #include "game/rge_combat_object_shared6.hpp"   // C_vt61EEA0_448960
 #ifndef MATCHED_NATIVE
 C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_config.cpp
 #endif
-#endif
-#ifndef MATCHED_NATIVE
 // 0x448B70 — Config Dialog notify (slot +0xC4): OK applies hotkeys, the
 // check box, game speed, mouse buttons, volumes and the screen size, then
 // returns to the game screen (or the main menu); the sliders apply volume
@@ -446,8 +437,6 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-#endif
-#ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
 // optional rows from the game state (multiplayer / scenario / host flags),
 // centre the 316x326 frame, then one 220x30 button per row from y (0x18,
@@ -461,16 +450,12 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#endif
-#ifndef MATCHED_NATIVE
 #include "game/rge_combat_object_shared3.hpp"   // B44C170_4B11A0
 #include "game/rge_combat_object_shared7.hpp"   // C_vt61F5B8_44C170
 #ifndef MATCHED_NATIVE
 C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_menu.cpp
 #endif
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x44C1E0 — menu button handler: save (1, 13 = save and quit; the
 // multiplayer save screen outside 0x4217B0 mode), load (2), quit-and-load
 // (3), back to the game (8), quit (4), options (5, 0x447E00), achievements
@@ -479,7 +464,6 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_me
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
 extern int g_close_requested_74067C;
-#endif
 
 // Global app object at 0x6645C4 as used by 0x4A3DE0: font lookup and the
 // text colour table.
@@ -687,7 +671,6 @@ public:
 // 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
 #include "ui/T4A5920Ctl.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x4A5CE0..0x4A6160 — the message-box family: look the message up by
 // string id (0x4A2140, 0x200 bytes) or take it as text, create the named
 // dialog screen (0x814 bytes, ctor 0x44C790; default names "OKDialog",
@@ -716,24 +699,19 @@ public:
     void SetInt_48A850(int v);
 };
 
-#endif  // MATCHED_NATIVE
 
 #pragma intrinsic(abs)
 
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_472E50.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "game/T504110Hk.hpp"   // T504110Hk
 #define Hk504110(p) ((T504110Hk*)(p))
-#endif
 
 #include "game/T504560Hk.hpp"   // T504560Hk
 #define Lst504560(p) ((TListPanel*)(p))
@@ -754,10 +732,8 @@ public:
 // in-place row/col, declaration order, permute.py; w6: separate v/row/col
 // locals (45 lines). w6 also fixed `#ifndef MATCHED_NATIVE#pragma intrinsic`
 // on one line (the strcpy pragma was swallowed; strcpy is now inline).
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 #define Lst5049E0(p) ((TListPanel*)(p))
-#endif
 
 // 0x504BB0 — slot +0x58 (key): Enter starts waiting for a key; while
 // waiting, Esc, an unnamed key, F10 and 0..9 cancel, Ctrl/Alt/Shift pass to
@@ -1020,7 +996,7 @@ MATCH_FUNC(0x4A2C00)
 C_vt622060_4A2C00::~C_vt622060_4A2C00()
 {
 #ifdef MATCHED_NATIVE
-    *(int*)((char*)this + 0) = 0x622060;
+    SET_VTABLE(this, 622060);
 #endif
     ((TEasy_Panel*)this)->Teardown_4A2C70();
     int* head;
@@ -1087,7 +1063,6 @@ void TEasy_Panel::Teardown_4A2C70()
 MATCH_FUNC(0x4A2D50)
 void TEasy_Panel::SetupShadowArea_4A2D50(int force)
 {
-#ifndef MATCHED_NATIVE
     char name[256];
     if (bg_shape_480 != 0 && force == 0)
         return;
@@ -1120,7 +1095,6 @@ void TEasy_Panel::SetupShadowArea_4A2D50(int force)
         }
     }
     ((T4A2D50Sys*)render_area_20->DrawSystem_0)->flags_28 = saved;
-#endif
 }
 
 MATCH_FUNC(0x4A2F30)
@@ -2387,7 +2361,6 @@ void* T4A5C10::Other_4A5C10(int a2)
     return result;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A5CE0)
 void TEasy_Panel::MessageBoxId_4A5CE0(int text, PTRINT a2, int a3, int a4, int a5)
 {
@@ -2395,9 +2368,7 @@ void TEasy_Panel::MessageBoxId_4A5CE0(int text, PTRINT a2, int a3, int a4, int a
     Hook_4A2140(text, buf, 0x200);
     MessageBox_4A5D40(buf, a2, a3, a4, a5);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4A5D40)
 void TEasy_Panel::MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5)
@@ -2413,9 +2384,7 @@ void TEasy_Panel::MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a
     d->Setup_44C870(this, name_354, btn_shape_id_458, a3, a4, 0, text, 0x78, 0x1e, a5);
 }
 #pragma function(strcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A5E50)
 int TEasy_Panel::YesNoBoxId_4A5E50(int text, char* name, int w, int h)
 {
@@ -2423,9 +2392,7 @@ int TEasy_Panel::YesNoBoxId_4A5E50(int text, char* name, int w, int h)
     Hook_4A2140(text, buf, 0x200);
     return YesNoBox_4A5EA0(buf, name, w, h);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A5EA0)
 int TEasy_Panel::YesNoBox_4A5EA0(char* text, char* name, int w, int h)
 {
@@ -2436,9 +2403,7 @@ int TEasy_Panel::YesNoBox_4A5EA0(char* text, char* name, int w, int h)
         d = new T4A5D40Dlg("YesNoDialog");
     return d->Setup_44C870(this, name_354, btn_shape_id_458, w, h, 2, text, 0x78, 0x1e, 1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A5F70)
 int TEasy_Panel::M_4A5F70(char* text, int a2, char* name, int w, int h)
 {
@@ -2449,9 +2414,7 @@ int TEasy_Panel::M_4A5F70(char* text, int a2, char* name, int w, int h)
         d = new T4A5D40Dlg("YesNoDialog");
     return d->Setup_44C870(this, name_354, btn_shape_id_458, w, h, 2, text, 0x78, 0x1e, 1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A6040)
 int TEasy_Panel::YesNoCancelId_4A6040(int text, char* name, int w, int h)
 {
@@ -2459,9 +2422,7 @@ int TEasy_Panel::YesNoCancelId_4A6040(int text, char* name, int w, int h)
     Hook_4A2140(text, buf, 0x200);
     return YesNoCancel_4A6090(buf, name, w, h);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A6090)
 int TEasy_Panel::YesNoCancel_4A6090(char* text, char* name, int w, int h)
 {
@@ -2472,18 +2433,14 @@ int TEasy_Panel::YesNoCancel_4A6090(char* text, char* name, int w, int h)
         d = new T4A5D40Dlg("YesNoCancelDialog");
     return d->Setup_44C870(this, name_354, btn_shape_id_458, w, h, 4, text, 0x78, 0x1e, 1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A6160)
 void TEasy_Panel::M_4A6160(PTRINT a1, char* a2, int a3, int a4, int a5)
 {
     if (a2 && *a2)
         new T4A6160Dlg(this, a1, a2, a3, a4, a5);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A61E0)
 void TEasy_Panel::BusyOn_4A61E0()
 {
@@ -2493,9 +2450,7 @@ void TEasy_Panel::BusyOn_4A61E0()
     saved_hot_rect_488 = g_game_6645c4->mousePtr_1E8->GetHotRect_48A860();
     g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(0);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A6240)
 void TEasy_Panel::BusyOff_4A6240()
 {
@@ -2504,7 +2459,6 @@ void TEasy_Panel::BusyOff_4A6240()
     g_game_6645c4->SetCursor_41FAA0(0);
     g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(saved_hot_rect_488);
 }
-#endif
 
 // 0x4A6290 — consume the +0x470 pending-cursor flag: when set, clear it,
 // restore the arrow cursor through the app (0x41FA40 with LoadCursorA

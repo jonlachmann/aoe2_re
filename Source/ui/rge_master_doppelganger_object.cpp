@@ -439,6 +439,7 @@ extern float g_flt_1_61c598;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 #include "ui/rge_master_action_object_shared2.hpp"   // T47AC40List
+#include "vtable.h"
 extern T47AC40List* g_draw_list_7407b0;
 
 extern double g_dbl_0_61c690;
@@ -542,7 +543,7 @@ int RGE_Master_Doppelganger_Object::Load_476970(int fd, void** tbl, PTRINT a3, P
 MATCH_FUNC(0x4769A0)
 void RGE_Master_Doppelganger_Object::Dtor_4769A0()
 {
-    *(void**)this = (void*)0x620F40;
+    SET_VTABLE(this, 620F40);
     sub_474AB0();
 }
 

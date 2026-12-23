@@ -74,11 +74,12 @@ LOADCLS(406230, 0x44)   // type 0x15
 // alias in host/matched_pe_aliases.cpp binds to that name). `? true : false`
 // keeps the value in eax (mov/test/setne, no xor eax).
 #include "app/S4060A0.hpp"
+#include "vtable.h"
 
 MATCH_FUNC(0x405790)
 C_cluster_405790* C_cluster_405790::Init_405790(int v)
 {
-    vtbl_0 = (void*)0x61cab4;
+    SET_VTABLE(this, 61CAB4);
     field_4 = v;
     field_8 = 0;
     return this;

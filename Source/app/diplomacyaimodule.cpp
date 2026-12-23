@@ -256,6 +256,8 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 class TRIBE_Combat_Object;
 
 #include "sim/C_vt627094.hpp"
+#include "vtable.h"
+extern char g_str_diplomacy_ai_64D2EC[];
 
 // sub_52AE00 (VA 0x52AE00) - member: when both +0x10 and +0x18 are set, calls
 // virtual slot 4 of the +0x18 object with field_10 and returns its short; else 0.
@@ -266,8 +268,8 @@ class TRIBE_Combat_Object;
 MATCH_FUNC(0x40CA70)
 DiplomacyAIModule* DiplomacyAIModule::Init_40CA70(int a1, int a2)
 {
-    this->Init_411450((char*)0x64d2ec, 0x3eb, a2, a1);
-    this->vtbl_00 = (void*)0x61d460;
+    this->Init_411450(g_str_diplomacy_ai_64D2EC, 0x3eb, a2, a1);
+    SET_VTABLE(this, 61D460);
     this->player_f0 = 0;
     for (int i = 0; i <= 9; i++)
     {
@@ -306,7 +308,7 @@ T_40CAF0::T_40CAF0(int player, int fd) : B40CAF0((char*)0x64d2ec, 0x3eb, player,
 MATCH_FUNC(0x40CBA0)
 void DiplomacyAIModule::Dtor_40CBA0()
 {
-    this->vtbl_00 = (void*)0x61d460;
+    SET_VTABLE(this, 61D460);
     this->player_f0 = 0;
     Dtor_4114F0();
 }

@@ -222,7 +222,7 @@ static inline C_vt629C5C_Owner* AcG5787C0_31(TribeTacticalAIModule* p) { return 
 class T57B7B0Action { public: int Id_412BD0(); };
 class T57B7B0Obj {
 public:
-    int vtbl_00;
+    PTRINT vtbl_00;
     int id_4;                     // +0x4
     RGE_Master_Static_Object* type_8;          // +0x8
     char pad_0c[0x40 - 0x0c];

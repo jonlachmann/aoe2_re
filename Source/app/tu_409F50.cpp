@@ -4,6 +4,7 @@
 
 // 0x409F50 — default constructor: ids -1, point/ints zero, empty name.
 #include "globals.hpp"
+#include "vtable.h"
 MATCH_FUNC(0x409F50)
 C_vt61D320* C_vt61D320::Init_409F50()
 {
@@ -17,7 +18,7 @@ C_vt61D320* C_vt61D320::Init_409F50()
     this->field_60 = 0;
     this->field_64 = 0;
     this->field_68 = 0;
-    this->vtbl_00 = (void*)0x61d320;
+    SET_VTABLE(this, 61D320);
     strcpy(this->name_10, g_str_empty_662BE0);
     return this;
 }
@@ -47,7 +48,7 @@ C_vt61D320* C_vt61D320::Init_409FD0(int a1, int a2, int a3, char* name, float x,
     this->field_60 = a9;
     this->field_64 = a10;
     this->field_68 = 0;
-    this->vtbl_00 = (void*)0x61d320;
+    SET_VTABLE(this, 61D320);
     strncpy_5FCB40(this->name_10, name, 0x3f);
     return this;
 }
@@ -66,7 +67,7 @@ C_vt61D320* C_vt61D320::Copy_40A040(C_vt61D320* src)
     this->field_60 = src->field_60;
     this->field_64 = src->field_64;
     this->field_68 = src->field_68;
-    this->vtbl_00 = (void*)0x61d320;
+    SET_VTABLE(this, 61D320);
     strcpy(this->name_10, src->name_10);
     return this;
 }
@@ -74,7 +75,7 @@ C_vt61D320* C_vt61D320::Copy_40A040(C_vt61D320* src)
 MATCH_FUNC(0x40A0C0)
 void C_vt61D320::SetVt_40A0C0()
 {
-    *(int*)&this->vtbl_00 = 0x61d320;
+    SET_VTABLE(this, 61D320);
 }
 
 // 0x40A0D0..0x40A180 — accessors: the +0x10 name, the +0x50..+0x64 floats

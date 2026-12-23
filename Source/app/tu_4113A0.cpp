@@ -280,6 +280,7 @@ extern void sub_48CB20();
 class TRIBE_Combat_Object;
 
 #include "sim/C_vt627094.hpp"
+#include "vtable.h"
 
 // sub_52AE00 (VA 0x52AE00) - member: when both +0x10 and +0x18 are set, calls
 // virtual slot 4 of the +0x18 object with field_10 and returns its short; else 0.
@@ -291,7 +292,7 @@ MATCH_FUNC(0x4113A0)
 C_vt61D604* C_vt61D604::Init_4113A0(char* name, int id)
 {
     this->field_04 = id;
-    this->vtbl_00 = (void*)0x61d604;
+    SET_VTABLE(this, 61D604);
     if (name != 0)
         strncpy_5FCB40(this->name_08, name, 0x3f);
     else
@@ -311,7 +312,7 @@ C_vt61D604* C_vt61D604::D_411400(int flags)
 MATCH_FUNC(0x411420)
 void C_vt61D604::SetVt_411420()
 {
-    *(int*)&this->vtbl_00 = 0x61d604;
+    SET_VTABLE(this, 61D604);
 }
 
 MATCH_FUNC(0x411430)

@@ -150,6 +150,7 @@ extern int g_group_order_stamp_669554;              // group order stamp
 // kind-6 loop; the original keeps n in ebx through the Build call and only
 // then zeroes ebx for i (ours: i/zero coalesced into ebx at `target = 0`).
 
+extern char g_str_silence_659E78[];
 MATCH_FUNC(0x58A780)
 S58A780* S58A780::Init_58A780(int a1)
 {
@@ -242,7 +243,7 @@ int S58A780::M_58A9D0(PTRINT a1)
 {
     for (int i = 0; i < 4; i++)
     {
-        S58AObj* p = new S58AObj(a1, 0x659e78, -1);
+        S58AObj* p = new S58AObj(a1, (PTRINT)g_str_silence_659E78, -1);
         *(PTRINT*)((char*)this + i * sizeof(void*)) = (PTRINT)p;
     }
     return 1;

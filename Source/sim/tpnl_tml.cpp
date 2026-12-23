@@ -138,6 +138,7 @@ extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);     // sprintf
 // 0x5AE710 — slot +0x30 draw: base draw, clear the redraw state; when
 // drawable, pre-draw, the six graph/legend passes, post-draw.
 #include "ui/C_vt621F6C.hpp"
+#include "vtable.h"
 
 // 0x5AE770 — draw the graph axes: five filled bars (colours +0x140/+0x141)
 // around the graph area (+0x19C wide, +0x1A0 high) offset from the panel
@@ -394,7 +395,7 @@ C_vt62C064_5AD270::C_vt62C064_5AD270()
     items_1e0 = 0;
     count_1e4 = 0;
     items_1e8 = 0;
-    field_00 = 0x62c064;
+    SET_VTABLE(this, 62C064);
     handle_mouse_80 = 0;
     groups_1a8 = 0xc;
     f1bc = 0;

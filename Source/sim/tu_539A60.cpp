@@ -15,6 +15,7 @@
 // g_game_6645c4+0x41C to the 0x539B00 helper, then clear through 0x472B20(0,0).
 #include "ui/C_cluster_472AA0.hpp"
 #include "sim/C_539A60.hpp"
+#include "vtable.h"
 S472AA0Base::~S472AA0Base()
 {
 }
@@ -25,7 +26,7 @@ S472AA0Base::S472AA0Base(int a1, int a2)
 MATCH_FUNC(0x539A60)
 C_539A60::C_539A60(int a1, int a2) : S472AA0Base(a1, a2)
 {
-    *(int*)((char*)this) = 0x627d48;
+    SET_VTABLE(this, 627D48);
     PTRINT v = ((PTRINT)g_game_6645c4->world_41C);
     InitHotkeys_539B00(v);
     ((C_cluster_472AA0*)this)->LoadPlayer_472B20(0, 0);
@@ -48,6 +49,6 @@ extern void sub_472AF0();
 MATCH_FUNC(0x539AF0)
 void C_vt627D48::Dtor_539AF0()
 {
-    *(void**)this = (void*)0x627D48;
+    SET_VTABLE(this, 627D48);
     sub_472AF0();
 }

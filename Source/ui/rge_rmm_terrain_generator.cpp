@@ -13,6 +13,7 @@ public:
     char M_5EC090(int x, int y);
 };
 #include "ui/S47E630.hpp"
+#include "vtable.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -43,7 +44,7 @@ MATCH_FUNC(0x4CAE20)
 RGE_RMM_Terrain_Generator* RGE_RMM_Terrain_Generator::Init_4CAE20(PTRINT a1, int a2, void* src)
 {
     Init_4BF1C0(a1, a2, 1);
-    *(int*)((char*)this) = 0x623b20;
+    SET_VTABLE(this, 623B20);
     memcpy((char*)this + 0x38, src, 0x5cf * 4);
     this->field_24 = 2.0f;
     return this;

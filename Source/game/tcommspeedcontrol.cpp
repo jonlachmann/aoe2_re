@@ -95,7 +95,7 @@ struct P438FA0 {
 // 0x439410 — default header: version 0x11, clear +0x14/+0x18, the ten
 // 0xA0-stride records at +0x5C4 and the name, then the GUID (an inlined
 // memset intrinsic with its own zero register). Does not use this.
-extern void __cdecl Hook_5FCE14_439410(void* a1, int a2);
+extern void __cdecl Hook_5FCE14_439410(void* a1, PTRINT a2);
 struct R439410 {
     int field_0;
     char pad_04[0xa0 - 4];
@@ -144,6 +144,7 @@ public:
 // and the +0x118..+0x240 counters, fills the five 10-entry per-slot arrays and
 // the 10x20 +0x244 table (0x1E), then `new`s two 0x2BC 0x4BEF50 panels into
 // +0x104/+0x100 (EH states 0/1 -> the 0x4BEF50 call is an out-of-line ctor).
+extern char g_str_empty_662BE0[];
 MATCH_FUNC(0x438120)
 TCommSpeedControl* TCommSpeedControl::Init_438120(TCommunications_Handler* a1)
 {
@@ -875,7 +876,7 @@ void TSavedGameList::Default_439410(R439840Hdr* h)
     a1->field_18 = 0;
     for (int i = 0; i < 10; i++)
         a1->recs[i].field_0 = 0;
-    Hook_5FCE14_439410(a1->name_1c, 0x662be0);
+    Hook_5FCE14_439410(a1->name_1c, (PTRINT)g_str_empty_662BE0);
     memset(a1, 0, 16);
 }
 

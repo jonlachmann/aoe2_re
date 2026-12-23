@@ -6,6 +6,7 @@
 
 
 #include "ui/C_cluster_4BF6B0.hpp"   // folded: T4BF1C0_4C0AE0, T4BF1C0_62388C
+#include "vtable.h"
 
 // The +0x0C target object's 481BA0/47E630 drawing methods (thiscall, ecx set
 // by the caller).
@@ -24,7 +25,7 @@ MATCH_FUNC(0x4C3030)
 RGE_RMM_Land_Generator* RGE_RMM_Land_Generator::Init_4C3030(PTRINT a1, int a2, void* a3)
 {
     ((RGE_RANDOM_MAP_MODULE*)this)->Init_4BF1C0(a1, a2, 1);
-    *(int*)((char*)this) = 0x62388c;
+    SET_VTABLE(this, 62388C);
     this->f24 = 1.0f;
     if (a3 != 0)
         memcpy((char*)this + 0x38, a3, 0x1438);

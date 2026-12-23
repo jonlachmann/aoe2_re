@@ -16,7 +16,7 @@ extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
 
 // Helpers for 0x5AC4A0 (same panel draw-device shapes as 0x4B6AA0).
 struct S5AC4Area20 {
-    int field_00;                  // +0x00
+    PTRINT field_00;                  // +0x00
     char pad_04[0x14];
     int field_18;                  // +0x18 width
 };

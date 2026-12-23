@@ -467,6 +467,7 @@ PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // ---- 0x5BD400-0x5BD510: trig-table init on the 0x75FF58 object (formerly
 // sim/free_sim.cpp); natively built.
 #include <math.h>
+#include "vtable.h"
 
 #define G41B020 ((C_vt61DEB8_Gfx*)sprite_04)
 MATCH_FUNC(0x41B020)
@@ -474,7 +475,7 @@ RGE_Active_Animated_Sprite* RGE_Active_Animated_Sprite::Ctor_41B020(int gfx, int
 {
     ((RGE_Active_Sprite*)this)->Ctor_41AC60(gfx, a2, a3, 0);
     speed_28 = 0;
-    *(int*)this = 0x61deb8;
+    SET_VTABLE(this, 61DEB8);
     kind_08 = 2;
     prev_frame_20 = 0;
     rate_18 = G41B020->frame_time;
@@ -530,7 +531,7 @@ T_41B190::T_41B190(int fd, int a2) : B41B190(fd, a2)
 MATCH_FUNC(0x41B240)
 void RGE_Active_Animated_Sprite::Init_41B240()
 {
-    *(int*)((char*)this) = 0x61deb8;
+    SET_VTABLE(this, 61DEB8);
     ((RGE_Active_Sprite*)this)->Init_41ADA0();
 }
 

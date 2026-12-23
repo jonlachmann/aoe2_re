@@ -2,9 +2,7 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T4EE340Svcs {
 public:
     T6251Guid M_4379E0(int i);
 };
-#endif

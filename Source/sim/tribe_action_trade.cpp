@@ -278,6 +278,7 @@ static inline int Active_404850(RGE_Action_Object* p) { return p->owner_0c->Get_
 #include "sim/S589AF0.hpp"   // folded: T4053A0Node (native: the include above is guest-only)
 // Data at [this+0x08] used by the same guards.
 #include "sim/C_vt627094.hpp"   // folded: R403FC0, T4053A0Data
+#include "vtable.h"
 
 #ifndef MATCHED_NATIVE
 // Matches only in this TU: compiled alone the >= 10.07 read branch shares
@@ -359,7 +360,7 @@ MATCH_FUNC(0x54B1F0)
 void TRIBE_Action_Trade::Init_54B1F0()
 {
     int* p = ((int *)this->actor_08);
-    *(int*)((char*)this) = 0x6291ac;
+    SET_VTABLE(this, 6291AC);
     *(int*)((char*)p + 0x44) = 0;
     *(short*)((char*)(((void *)this->actor_08)) + 0x4c) = -1;
     Dtor_409630();

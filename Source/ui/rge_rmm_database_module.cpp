@@ -29,6 +29,7 @@ typedef int (__cdecl* Scan12_4C0AE0)(void* f, char* fmt, void*, void*, void*, vo
 struct TerrBlk_4C0AE0 { int n; S6237E0MapTerr* p; };
 struct SpotBlk_4C0AE0 { int n; S6237E0MapSpot* p; };
 #include "ui/C_cluster_4BF6B0.hpp"   // folded: T4BF1C0_4C0AE0, T4BF1C0_62388C
+#include "vtable.h"
 
 MATCH_FUNC(0x4C0AE0)
 RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4)
@@ -41,7 +42,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(PTRINT a1, PTRINT 
     int i;
 
     ((RGE_RANDOM_MAP_MODULE*)this)->Init_4BF1C0(0, 0, 0);
-    vtbl_00 = (void*)0x6237e0;
+    SET_VTABLE(this, 6237E0);
     world_38 = 0;
     map_type_3c = -1;
     player_count_40 = 0;
@@ -297,7 +298,7 @@ public:
 MATCH_FUNC(0x4C1160)
 void RGE_RMM_Database_Module::Destroy_4C1160()
 {
-    vtbl_00 = (void*)0x6237e0;
+    SET_VTABLE(this, 6237E0);
     if (map_count_5718 > 0 && maps_571c) {
         for (int i = 0; i < map_count_5718; i++) {
             if (maps_571c[i].n_28 > 0)

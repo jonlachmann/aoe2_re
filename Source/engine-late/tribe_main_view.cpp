@@ -454,6 +454,7 @@ extern int g_color_fill_65e3c8;
 // Interior tiles take a straight-line fast path. Returns the shape index from
 // the byte table at +0x1B4.
 #include "globals.hpp"
+#include "vtable.h"
 
 extern ViewNb g_terrain_neighbours_65e4d8[8];
 extern int g_terrain_blend_table_65e474[][5];
@@ -504,7 +505,7 @@ MATCH_FUNC(0x5DEF00)
 TRIBE_Main_View* TRIBE_Main_View::Init_5DEF00()
 {
     Init_5D1F50();
-    *(int*)this = 0x62d080;   // vptr
+    SET_VTABLE(this, 62D080);   // vptr
     field_c4 = 10;
     child_8b0 = 0;
     last_8b4 = 0;

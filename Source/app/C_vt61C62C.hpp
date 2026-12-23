@@ -13,7 +13,7 @@ class T402AF0Ref;
 class T402AF0Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
 class T402AF0Unit {
 public:
-    int vtable_00;
+    PTRINT vtable_00;
     int id_04;                    // +0x04
     char pad_08[4];
     T402AF0Player* owner_0c;      // +0x0c

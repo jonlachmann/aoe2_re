@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt62B214.hpp"
 
 extern int __stdcall sub_58A5C0(TlTask62B214* t);   // base task lookup delegate
@@ -7,9 +8,10 @@ extern int __stdcall sub_58A5C0(TlTask62B214* t);   // base task lookup delegate
 // literal vtable 0x62B214. No caller in the catalog, no `this` read => free
 // function; kept in the owning class TU, before 5C2370 in address order.
 #include "sim/C_vt62AA3C.hpp"   // S58A130
+#include "vtable.h"
 class TBase598360 {
 public:
-    int vtbl_0;
+    PTRINT vtbl_0;
     int field_4;
     unsigned short field_8;
     TBase598360() { ((S58A130*)this)->Init_58A130(); }
@@ -18,7 +20,7 @@ public:
 TBase598360::~TBase598360() {}
 class TNew598360 : public TBase598360 {
 public:
-    TNew598360() { *(int*)this = 0x62b214; }
+    TNew598360() { SET_VTABLE(this, 62B214); }
 };
 MATCH_FUNC(0x598360)
 C_vt62B214* Create_598360()

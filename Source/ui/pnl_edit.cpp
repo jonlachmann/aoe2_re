@@ -259,6 +259,7 @@ public:
 
 // ---- from Source/ui/C_cluster_4B4550.cpp
 #include "C_cluster_4B4550.hpp"
+#include "vtable.h"
 
 extern "C" int __stdcall ImmGetOpenStatus(void*);
 extern void (*g_pfn_61c0b0)();
@@ -273,7 +274,7 @@ MATCH_FUNC(0x4B2D50)
 TEditPanel* TEditPanel::Init_4B2D50()
 {
     this->Hook_4A0270();
-    *(int*)((char*)this) = 0x622934;
+    SET_VTABLE(this, 622934);
     handle_mouse_80 = 1;
     hwnd_f8 = 0;
     text_100 = 0;
@@ -316,7 +317,7 @@ MATCH_FUNC(0x4B2E30)
 C_pnl_edit_4B2E30::~C_pnl_edit_4B2E30()
 {
 #ifdef MATCHED_NATIVE
-    *(int*)this = 0x622934;
+    SET_VTABLE(this, 622934);
 #endif
     if (field_f8 != 0 && field_108 == 0)
     {

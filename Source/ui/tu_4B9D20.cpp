@@ -80,6 +80,7 @@ public:
 
 // 0x4B9E60 — install the vtable at 0x6231A4 and forward to 0x4B9D70.
 #include "ui/S4B88A0.hpp"   // S4B88A0 / T4B88A0 / S4B9D70 / T4B9D70
+#include "vtable.h"
 
 MATCH_FUNC(0x4B9D20)
 C_vt6230B0* C_vt6230B0::Init_4B9D20()
@@ -87,7 +88,7 @@ C_vt6230B0* C_vt6230B0::Init_4B9D20()
     this->Init_4B8730();
     field_1c8 = 1;
     field_1cc = 0;
-    *(void**)this = (void*)0x6230b0;
+    SET_VTABLE(this, 6230B0);
     return this;
 }
 
@@ -103,7 +104,7 @@ C_vt6230B0* C_vt6230B0::D_4B9D50(int flags)
 MATCH_FUNC(0x4B9D70)
 void S4B9D70::M_4B9D70()
 {
-    *(void**)this = (void*)0x6230B0;
+    SET_VTABLE(this, 6230B0);
     ((T4B88A0*)this)->Other_4B88A0();
 }
 
@@ -135,7 +136,7 @@ MATCH_FUNC(0x4B9E20)
 PTRINT C_cluster_443970::Ctor_4B9E20()
 {
     ((T4B9D20*)this)->Init_4B9D20();
-    *(void**)this = (void*)0x6231A4;
+    SET_VTABLE(this, 6231A4);
     return (PTRINT)this;
 }
 
@@ -151,7 +152,7 @@ C_vt6231A4* C_vt6231A4::D_4B9E40(int flags)
 MATCH_FUNC(0x4B9E60)
 void C_vt6231A4::Dtor_4B9E60()
 {
-    *(void**)this = (void*)0x6231A4;
+    SET_VTABLE(this, 6231A4);
     ((T4B9D70*)this)->Other_4B9D70();
 }
 

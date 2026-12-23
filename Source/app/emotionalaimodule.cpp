@@ -5,13 +5,14 @@
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include <string.h>
+#include "vtable.h"
 
 MATCH_FUNC(0x40D370)
 EmotionalAIModule* EmotionalAIModule::Init_40D370(int a1, int a2)
 {
     this->Init_411450(g_str_emotional_ai_64D344, 0x3ec, a2, a1);
     this->player_f0 = 0;
-    this->vtbl_00 = (void*)0x61d4a0;
+    SET_VTABLE(this, 61D4A0);
     for (int i = 0; i < 6; i++)
         this->level_f4[i] = 0x31;
     strcpy(this->name_10c[0], g_str_aggressive_64D338);
@@ -71,7 +72,7 @@ T_40D4D0::T_40D4D0(int player, int fd) : B40D4D0((char*)0x64d344, 0x3ec, player,
 MATCH_FUNC(0x40D640)
 void EmotionalAIModule::Dtor_40D640()
 {
-    this->vtbl_00 = (void*)0x61d4a0;
+    SET_VTABLE(this, 61D4A0);
     this->player_f0 = 0;
     Dtor_4114F0();
 }

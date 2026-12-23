@@ -466,6 +466,11 @@ public:
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "matched_mem.h"
+extern char g_str_aggressive_64D338[];
+extern char g_str_defend_64D4A4[];
+extern char g_str_noattack_64D48C[];
+extern char g_str_standground_64D498[];
+extern char g_str_unknown_64D074[];
 
 // 0x416ED0 — stdcall call with a constant zero argument.
 extern void __stdcall sub_419700(int a1);
@@ -2734,11 +2739,11 @@ MATCH_FUNC(0x417560)
 char* UnitAIModule::Name_417560(int a1)
 {
     switch (a1) {
-    case 0: return (char*)0x64d338;
-    case 1: return (char*)0x64d4a4;
-    case 2: return (char*)0x64d498;
-    case 3: return (char*)0x64d48c;
-    default: return (char*)0x64d074;
+    case 0: return g_str_aggressive_64D338;
+    case 1: return g_str_defend_64D4A4;
+    case 2: return g_str_standground_64D498;
+    case 3: return g_str_noattack_64D48C;
+    default: return g_str_unknown_64D074;
     }
 }
 

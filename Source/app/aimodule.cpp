@@ -27,6 +27,7 @@ typedef void (__cdecl* FnLog411630_2)(AIModule* m, char* fmt);
 // ---- from Source/app/C_vt61D328.cpp
 #include "C_vt61D328.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
+#include "vtable.h"
 
 #ifndef MATCHED_NATIVE
 // 0x40A480 — "Build AI" module constructor (vtable 0x61D328, id 0x3E9): AI
@@ -85,7 +86,7 @@ AIModule* AIModule::Init_411450(char* name, int id, int player, int a4)
     this->field_e4 = 5;
     this->field_e8 = 0x32;
     this->field_ec = 0;
-    this->vtbl_00 = (void*)0x61d608;
+    SET_VTABLE(this, 61D608);
     strcpy(this->name_50, g_str_unknown_64D074);
     this->field_a4 = 0;
     return this;
@@ -94,7 +95,7 @@ AIModule* AIModule::Init_411450(char* name, int id, int player, int a4)
 MATCH_FUNC(0x4114F0)
 void AIModule::Dtor_4114F0()
 {
-    this->vtbl_00 = (void*)0x61d608;
+    SET_VTABLE(this, 61D608);
     if (this->field_9c != 0 && g_ai_log_file_662BE8 != 0) {
         fclose_5FCD00(g_ai_log_file_662BE8);
         g_ai_log_file_662BE8 = 0;

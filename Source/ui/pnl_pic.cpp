@@ -96,8 +96,8 @@ public:
 typedef void* HKEY_;
 
 extern char g_vt_6251E4;
-extern int g_str_ptr_1997_1999_64d4b0;
-extern int g_str_ptr_1995_1999_64d4b4;
+extern char* g_str_ptr_1997_1999_64d4b0;
+extern char* g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
@@ -323,6 +323,7 @@ struct Alias_4F1F50
 #endif
 
 #include "ui/T4A22A0.hpp"
+#include "vtable.h"
 
 // 0x4B7F20 — panel-picture reset constructor: run the base 0x4A0270 init and
 // clear the +0x200/+0x208..+0x240 block (keeping +0x204 = 1), write the
@@ -351,7 +352,7 @@ TPicturePanel* TPicturePanel::Init_4B7F20()
     field_23c = 0;
     field_23d = 0;
     field_240 = 0;
-    *(int*)this = 0x622D6C;
+    SET_VTABLE(this, 622D6C);
     panel_type_f2 = 2;
     resId_1fc = -1;
     return this;
@@ -370,7 +371,7 @@ MATCH_FUNC(0x4B7FF0)
 C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
 {
 #ifdef MATCHED_NATIVE
-    *(int*)this = 0x622D6C;
+    SET_VTABLE(this, 622D6C);
 #endif
     ((TPicturePanel*)this)->FreePicture_4B83D0();
 #ifdef MATCHED_NATIVE

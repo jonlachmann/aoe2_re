@@ -2,6 +2,7 @@
 // Bodies moved out of gfx/free_gfx.cpp by owner evidence: the constructor
 // 0x440A90 writes the literal vtable and every body below is called on the
 // same object. Raw vtbl_00 stays an int so the native layout is unchanged.
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt61E948.hpp"
 #include "crt/win32_imports.hpp"
@@ -52,19 +53,18 @@ extern int g_str_has_been_deactivated_6514E4;
 MATCH_FUNC(0x440A90)
 TDebugLog* TDebugLog::Init_440A90()
 {
-    PTRINT zero = 0;
-    PTRINT* f = (PTRINT*)this;
-    f[0x24 / 4] = zero;
-    f[0x28 / 4] = zero;
-    f[0] = 0x61e948;
-    f[0x0c / 4] = zero;
-    f[0x10 / 4] = zero;
-    f[0x20 / 4] = zero;
-    f[0x1c / 4] = zero;
-    *(unsigned char*)&this->probe_name[0] = 0;
-    *(unsigned char*)&this->probe_path[0] = 0;
-    f[0xce8 / 4] = zero;
-    f[0x2c / 4] = zero;
+    int zero = 0;
+    start_ms_24 = zero;
+    seq_no_28 = zero;
+    SET_VTABLE(this, 61E948);
+    to_file_0c = zero;
+    to_output_10 = zero;
+    fallback_20 = zero;
+    opened_1c = zero;
+    probe_name[0] = 0;
+    probe_path[0] = 0;
+    file_ce8 = 0;
+    logger_2c = zero;
     SetSequence_440D00(zero);
     SetTimestamp_440BC0(zero);
     SetDateTime_440C00(zero);

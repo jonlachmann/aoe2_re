@@ -77,6 +77,7 @@ typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 // `j++, p = &rows[j][x0]` step (VC6 then loads the next row before the test,
 // as orig); the box bounds are shared function-scope locals.
 #include "ui/RmMap_4C2790.hpp"
+#include "vtable.h"
 
 
 // 0x4C25B0 — vtable-0x623804 constructor: base init 4BF1C0(a1,a2,1), copy the
@@ -87,7 +88,7 @@ MATCH_FUNC(0x4C25B0)
 RGE_RMM_Elevation_Generator* RGE_RMM_Elevation_Generator::Init_4C25B0(PTRINT a1, int a2, PTRINT a3)
 {
     this->Init_4BF1C0(a1, a2, 1);
-    *(int*)((char*)this) = 0x623804;
+    SET_VTABLE(this, 623804);
     memcpy((char*)this + 0x38, (void*)a3, 0x3e0 * 4);
     this->field_24 = 1.5f;
     return this;

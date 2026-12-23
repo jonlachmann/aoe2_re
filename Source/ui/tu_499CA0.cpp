@@ -4,6 +4,7 @@
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt621EC8.hpp"
+#include "vtable.h"
 
 
 class TListItem {
@@ -23,7 +24,7 @@ struct TListNode {
 MATCH_FUNC(0x499CA0)
 C_vt621EC8* C_vt621EC8::Init_499CA0()
 {
-    vtbl_0 = (void*)0x621ec8;
+    SET_VTABLE(this, 621EC8);
     (*(int*)&head_4) = 0;
     (*(unsigned short*)&count_8) = 0;
     (*(int*)&cur_C) = 0;
@@ -35,7 +36,7 @@ C_vt621EC8* C_vt621EC8::Init_499CA0()
 MATCH_FUNC(0x499CC0)
 void C_vt621EC8::Dtor_499CC0()
 {
-    vtbl_0 = (void*)0x621ec8;
+    SET_VTABLE(this, 621EC8);
     TListNode* n = head_4;
     while (n) {
         TListNode* next = n->next_4;

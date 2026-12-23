@@ -143,7 +143,7 @@ struct P4_9710 { float x, y, z, w; };
 
 class C_vt6222D4_4A9710 {
 public:
-    int vtbl_00;
+    PTRINT vtbl_00;
     int field_04;
     int field_08;
     int field_0c;
@@ -813,7 +813,7 @@ int __cdecl sub_4A9630(int a1, int a2, int a3, int a4)
     int dy = a4 - a2;
     int smaller = dx < dy ? dx : dy;
     int larger = dx < dy ? dy - dx : dx - dy;
-    return ((int*)(0x66f64c))[smaller & 0xff] + (larger << 4);
+    return g_path_cost_table_66f64c[smaller & 0xff] + (larger << 4);
 #endif
 }
 

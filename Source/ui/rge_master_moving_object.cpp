@@ -262,6 +262,7 @@ extern float g_flt_1_61c598;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 #include "ui/rge_master_action_object_shared2.hpp"   // T47AC40List
+#include "vtable.h"
 extern T47AC40List* g_draw_list_7407b0;
 
 extern double g_dbl_0_61c690;
@@ -469,7 +470,7 @@ int RGE_Master_Moving_Object::Load_4777D0(int fd, void** tbl, PTRINT a3, PTRINT 
 MATCH_FUNC(0x4778B0)
 void RGE_Master_Moving_Object::Dtor_4778B0()
 {
-    *(void**)this = (void*)0x621110;
+    SET_VTABLE(this, 621110);
     sub_474AB0();
 }
 

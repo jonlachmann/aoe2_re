@@ -237,6 +237,8 @@ inline TCursorHelpEntry* FindEntry5A2800(TCursorHelpEntry* arr, int cnt, int id)
 #include "ui/C_scr_game.hpp"
 
 #include <math.h>
+extern char g_str_empty_75FBE4[];
+extern char g_str_empty_75FBE8[];
 
 // 0x5A5340 — upgrade an object to its +0x1FA type (slot +0x5C); live
 // objects (+0x3C > 0) then refresh (slot +0x74) the up to 25 objects 0x531D80
@@ -465,7 +467,7 @@ MATCH_FUNC(0x58FF3F)
 char* C_cluster_58F260::GetName_58FF3F(short i)
 {
     if (i < 0 || i > count_4)
-        return (char*)0x75fbe4;
+        return g_str_empty_75FBE4;
     return recs_0[i].name_0;
 }
 
@@ -1107,7 +1109,7 @@ MATCH_FUNC(0x591761)
 char* TB5Tech::Name_591761(short idx)
 {
     if (idx < 0 || idx >= count_04)
-        return (char*)0x75fbe8;
+        return g_str_empty_75FBE8;
     return src_08->recs_0[idx].name_0;
 }
 

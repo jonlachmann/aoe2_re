@@ -236,6 +236,7 @@ public:
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_cluster_472E50.hpp"  // hotkey grid view (0x53B9E0)
+#include "vtable.h"
 
 // 0x4731E0 — bounded pointer-table lookup, 0 for invalid/missing.
 
@@ -287,7 +288,7 @@ C_pnl_btn_4AF0E0::C_pnl_btn_4AF0E0()
     disabled_2c8 = 0;
     soundId_2cc = -1;
     rightEnable_2d0 = 0;
-    field_00 = 0x6224e4;
+    SET_VTABLE(this, 6224E4);
     panel_type_f2 = 3;
     for (int i = 0; i < 9; i++) {
         notifyId1_f8[i] = 0;
@@ -319,7 +320,7 @@ TButtonPanel* TButtonPanel::D_4AF250(int flags)
 MATCH_FUNC(0x4AF270)
 void TButtonPanel::Destroy_4AF270()
 {
-    *(int*)this = 0x6224E4;
+    SET_VTABLE(this, 6224E4);
     for (int i = 0; i < 9; i++)
     {
         if (text1_1a4[i] != 0)

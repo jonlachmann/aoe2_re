@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_tpnl_per.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -16,7 +17,7 @@ public:
 class C_tpnl_per_5AC0F0 : public B5AC0F0 {
 public:
     C_tpnl_per_5AC0F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    int vptr_00;                   // +0x00 (written as a literal)
+    PTRINT vptr_00;                   // +0x00 (written as a literal)
     char pad_04[0xdc - 4];
     int field_dc;                  // +0xDC
     char pad_e0[0xf8 - 0xe0];

@@ -6,7 +6,6 @@
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 #include "app/C_vt61CAB4.hpp"
 // 0x53E820 — three-argument constructor wrapper with type word 0x87.
-extern char g_vt_628280;
 
 // Scalar deleting destructor wrappers.
 
@@ -194,6 +193,7 @@ public:
     U53F200* Find_49AAD0(int cls, float x, float y, int a4, int a5, int a6);
 };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
+#include "vtable.h"
 struct L53F200 { U53F200** items; int count; };
 class U53F200 {
 public:
@@ -230,7 +230,7 @@ MATCH_FUNC(0x53E820)
 TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::Init_53E820(int a1, int a2)
 {
     Init_4095A0(a1, a2, 1);
-    *(void**)this = &g_vt_628280;
+    SET_VTABLE(this, 628280);
     this->actionType_04 = 0x87;
     return this;
 }
@@ -257,7 +257,7 @@ C_vt628280_53E870::C_vt628280_53E870(void* unit, void* target)
 MATCH_FUNC(0x53E8D0)
 void TRIBE_Action_Kidnap::Init_53E8D0()
 {
-    *(int*)((char*)this) = 0x628280;
+    SET_VTABLE(this, 628280);
     Dtor_409630();
 }
 

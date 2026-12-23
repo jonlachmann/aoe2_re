@@ -320,7 +320,7 @@ class VisGrid;
 // vtable 0x629C5C (was C_vt629C5C)
 class TribeTacticalAIModule {
 public:
-    int vtbl_00;                  // +0x00 0x629C5C
+    PTRINT vtbl_00;                  // +0x00 0x629C5C
     char pad_4[0x48];
     int f_4c;  // +0x4C aka players_4c
     char pad_50[0x38];

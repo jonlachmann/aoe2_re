@@ -101,7 +101,7 @@ class T4AA600Obj_45D960 { public: T4AA600Obj_45D960(void* p, int n); char pad_00
 class T4AA600Obj_436E30 { public: T4AA600Obj_436E30(void* p); char pad_00[0x14]; };
 // One field list for the player-ctor views (0x4A9FD0 load, 0x4AA600 new).
 #define C622368_VIEW_FIELDS \
-    int vt_00; \
+    PTRINT vt_00; \
     int field_4; \
     int field_8; \
     int field_c; \
@@ -371,6 +371,7 @@ struct T4ABBD0Civ { char pad_00[0x1c]; int set_1c; };
 
 // Local view of the +0x8C world for the 4ACBC0/4ACC80 scans.
 #include "engine-late/C_vt62D238.hpp"   // folded: S4ACC60World
+#include "vtable.h"
 
 #pragma intrinsic(memset)
 // 0x4A9FD0 — player load constructor (fd, world, id): the same mem-init,
@@ -385,7 +386,7 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
 {
     short len;
     char tab;
-    vt_00 = 0x622368;
+    SET_VTABLE(this, 622368);
     field_8 = g_64d4cc;
     memset(shared_fc, 0, sizeof(shared_fc));
     b_a0 = 0;
@@ -508,7 +509,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
       f1020(100), f1024(100), f1028(1)
 {
     int i;
-    vt_00 = 0x622368;
+    SET_VTABLE(this, 622368);
     field_8 = g_64d4cc;
     memset(shared_fc, 0, sizeof(shared_fc));
     field_24 = 2;

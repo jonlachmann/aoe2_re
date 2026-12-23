@@ -9,7 +9,7 @@
 // vtable 0x61E948 (was C_vt61E948)
 class TDebugLog {
 public:
-    int vtbl_00;                  // +0x00 vtable 0x61E948
+    PTRINT vtbl_00;                  // +0x00 vtable 0x61E948
     int timestamp_04;
     int date_time_08;
     int to_file_0c;

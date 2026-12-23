@@ -265,7 +265,7 @@ public:
 };
 class T570150U {
 public:
-    int vtbl_00;
+    PTRINT vtbl_00;
     int id_4;                     // +0x04
     RGE_Master_Static_Object* type_8;          // +0x08
     RGE_Player* owner_c;        // +0x0C

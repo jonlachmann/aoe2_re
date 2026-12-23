@@ -7,6 +7,7 @@
 
 // ---- from Source/app/C_cluster_40F0C0.cpp
 #include "C_cluster_40F0C0.hpp"
+#include "vtable.h"
 
 #ifndef MATCHED_NATIVE
 #include <stdio.h>
@@ -37,7 +38,7 @@ C_vt61D6C4* C_vt61D6C4::Init_411840(int n)
     this->field_04 = 0;
     this->field_08 = 0;
     this->count_6c = n;
-    this->vtbl_00 = (void*)0x61d6c4;
+    SET_VTABLE(this, 61D6C4);
     for (i = 0; i < this->count_6c; i++)
     {
         if (i >= 8)
@@ -58,7 +59,7 @@ C_vt61D6C4* C_vt61D6C4::Init_411840(int n)
 MATCH_FUNC(0x4118B0)
 void C_vt61D6C4::Init_4118B0()
 {
-    *(int*)((char*)this) = 0x61d6c4;
+    SET_VTABLE(this, 61D6C4);
     this->field_08 = 0;
     this->field_04 = 0;
 }

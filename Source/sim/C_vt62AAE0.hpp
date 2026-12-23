@@ -69,7 +69,7 @@ class T58B5F0Player;   // view in sim/C_vt62AAE0.cpp
 // vtable 0x62AAE0 (was C_vt62AAE0)
 class TRIBE_Command {
 public:
-    int vtable_00;   // +0x0
+    PTRINT vtable_00;   // +0x0
     GPTR(T62AAE0World) world_4;   // +0x04
     GPTR(void) f_8;               // +0x08 (deref)
     char pad_C[0x10];

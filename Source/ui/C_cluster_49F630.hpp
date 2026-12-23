@@ -45,7 +45,7 @@ struct S49FA50Node {
 // was C_cluster_49F630
 class TPanelSystem {
 public:
-    int field_00;                 // +0x00 vtable 0x621F64 (see above)
+    PTRINT field_00;                 // +0x00 vtable 0x621F64 (see above)
     PTRINT capturePanel_04;                 // +0x04 mouse-capture panel (0x48F970 get, 0x5BE8D0 set)
     int field_08;                 // +0x08 panel slot (0x47D9F0 get)
     PTRINT focusPanel_0c;                 // +0x0C panel slot (0x47DA00 get; 0x49F8E0 mirror of +0x10)

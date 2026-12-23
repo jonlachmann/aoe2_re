@@ -35,6 +35,7 @@ public:
 };
 
 #include "types/ui/C_cluster_4C25F0.h"
+#include "vtable.h"
 
 // 0x4C02F0 — vtable-0x6236D0 constructor: base init 4BF1C0(a1,a2,1), copy
 // the 0x4C4-byte block arg3 to +0x38, literal vtable store, +0x24 = 1.75f.
@@ -42,7 +43,7 @@ MATCH_FUNC(0x4C02F0)
 RGE_RMM_Cliff_Generator* RGE_RMM_Cliff_Generator::Init_4C02F0(int a1, int a2, T4C02F0Data data)
 {
     this->Init_4BF1C0(a1, a2, 1);
-    *(int*)((char*)this) = 0x6236d0;
+    SET_VTABLE(this, 6236D0);
     memcpy((char*)this + 0x38, &data, 0x4c4);
     this->field_24 = 1.75f;
     return this;

@@ -3921,9 +3921,7 @@ int RGE_Base_Game::M_41F3A0()
     {
         PTRINT found;
         cfg = (PTRINT)this->progInfo_24;
-        // 0x61C2F0 = the IAT entry of USER32!FindWindowA (declared above with pointer parameters)
-        found = (*(int (__stdcall**)(int, char*))ADDR(0x61c2f0))(
-            cfg, (char*)(cfg + 0x7a));
+        found = (PTRINT)FindWindowA((char*)cfg, (char*)(cfg + 0x7a));
         if (found != 0)
         {
             if (M_422180(g_str_lobby_64D8E8))

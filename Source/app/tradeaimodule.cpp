@@ -1,5 +1,7 @@
 #include "C_vt61D7C0.hpp"
 #include "crt/crt_callees.hpp"
+#include "vtable.h"
+extern char g_str_trade_ai_64D480[];
 
 
 // Scalar deleting destructor wrappers.
@@ -7,9 +9,9 @@
 MATCH_FUNC(0x411B70)
 TradeAIModule* TradeAIModule::Init_411B70(int a1, int a2)
 {
-    this->Init_411450((char*)0x64d480, 0x3f2, a2, a1);
+    this->Init_411450(g_str_trade_ai_64D480, 0x3f2, a2, a1);
     this->field_f0 = 0;
-    this->vtbl_00 = (void*)0x61d7c0;
+    SET_VTABLE(this, 61D7C0);
     return this;
 }
 
@@ -27,9 +29,9 @@ TradeAIModule* TradeAIModule::D_411BB0(int flags)
 MATCH_FUNC(0x411BD0)
 TradeAIModule* TradeAIModule::Init_411BD0(int player, int unused)
 {
-    this->Init_411450((char*)0x64d480, 0x3f2, player, 0);
+    this->Init_411450(g_str_trade_ai_64D480, 0x3f2, player, 0);
     this->field_f0 = 0;
-    this->vtbl_00 = (void*)0x61d7c0;
+    SET_VTABLE(this, 61D7C0);
     return this;
 }
 
@@ -38,7 +40,7 @@ TradeAIModule* TradeAIModule::Init_411BD0(int player, int unused)
 MATCH_FUNC(0x411C00)
 void TradeAIModule::Dtor_411C00()
 {
-    vtbl_00 = (void*)0x61d7c0;
+    SET_VTABLE(this, 61D7C0);
     field_f0 = 0;
     Dtor_4114F0();
 }

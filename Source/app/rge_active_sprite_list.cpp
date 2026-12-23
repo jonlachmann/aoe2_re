@@ -4,12 +4,13 @@
 
 // 0x41A740 — call the thiscall helper then store the argument at +4.
 #include "app/C_vt61DDB0.hpp"
+#include "vtable.h"
 
 // 0x41A420 — ctor: vtable 0x61DDB0, empty list, owner v (caller 0x527500).
 MATCH_FUNC(0x41A420)
 RGE_Active_Sprite_List* RGE_Active_Sprite_List::Init_41A420(PTRINT v)
 {
-    *(int*)this = 0x61ddb0;
+    SET_VTABLE(this, 61DDB0);
     list_4 = 0;
     object_8 = (RGE_Static_Object*)v;
     return this;
@@ -28,7 +29,7 @@ RGE_Active_Sprite_List* RGE_Active_Sprite_List::D_41A440(int flags)
 MATCH_FUNC(0x41A460)
 void RGE_Active_Sprite_List::Dtor_41A460()
 {
-    *(int*)this = 0x61ddb0;
+    SET_VTABLE(this, 61DDB0);
     Clear_41A690();
     list_4 = 0;
     object_8 = 0;

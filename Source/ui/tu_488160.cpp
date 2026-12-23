@@ -554,6 +554,7 @@ static inline TFlags20 PathFlags488930(TUGPath_488930* p) { return p->flags_20; 
 
 // ---- from Source/ui/C_cluster_489C60.cpp
 #include "C_cluster_489C60.hpp"
+#include "vtable.h"
 
 extern double g_dbl_1em7_61c590;           // |d| epsilon (1e-7f)
 
@@ -644,7 +645,7 @@ MATCH_FUNC(0x488350)
 void C_vt6218FC::Other_488350()
 {
     TUGOrder* p = a8;
-    *(int*)this = 0x6218fc;
+    SET_VTABLE(this, 6218FC);
     if (p)
         delete p;
 }

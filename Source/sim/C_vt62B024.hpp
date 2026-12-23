@@ -11,7 +11,7 @@
 class RGE_Game_World;
 class C_vt62B024 {
 public:
-    int vtbl_0;                   // +0x00
+    PTRINT vtbl_0;                   // +0x00
     RGE_Game_World* owner_4;                // +0x04 world (time +0x10, players +0x4C)
     PTRINT field_8;                  // +0x08 record chain
     short field_c;                // +0x0C

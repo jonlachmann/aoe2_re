@@ -51,11 +51,12 @@ extern void sub_472DE0();
 // Scalar deleting destructor wrappers.
 
 #include "ui/C_vt620B74.hpp"
+#include "vtable.h"
 
 MATCH_FUNC(0x472AA0)
 C_cluster_472AA0* C_cluster_472AA0::Init_472AA0(int a1, int a2)
 {
-    *(void**)this = (void*)0x620b74;
+    SET_VTABLE(this, 620B74);
     Clear_472B00();
     this->LoadPlayer_472B20(a1, a2);
     return this;
@@ -73,7 +74,7 @@ C_vt620B74* C_vt620B74::D_472AD0(int flags)
 MATCH_FUNC(0x472AF0)
 void C_vt620B74::M_472AF0()
 {
-    *(void**)this = (void*)0x620B74;
+    SET_VTABLE(this, 620B74);
     sub_472DE0();
 }
 

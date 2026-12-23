@@ -12,7 +12,6 @@
 #include "crt/crt_callees.hpp"
 #include "C_pnl_msg.hpp"
 
-#ifndef MATCHED_NATIVE
 // Constructor shape written as a real C++ ctor so VC6 emits the EH frame; the
 // base subobject is the panel base (ctor 0x4A0270).
 #include "ui/TField20Obj.hpp"
@@ -75,14 +74,12 @@ public:
     int field_394;                // +0x394
 };
 
-#endif
 
 class Td4b69c0 {
 public:
     void Other_4b69c0();
 };
 
-#ifndef MATCHED_NATIVE
 // 0x4B69C0 — destructor body: release the +0x330 GDI object and the +0x334
 // draw area, stop the +0x384 sound on the game's sound manager, free the
 // +0x38C chain (next link at +0x240), then the panel-base destructor.
@@ -100,9 +97,7 @@ public:
     char pad_388[4];
     int chainHead_38c;                // +0x38C chain head
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 
 // 0x4B6AA0 — vtable slot +0x0C: configure the message panel's rect, cull the
 // old draw area and create the 0x208 one, then copy the rect or clear the two
@@ -115,16 +110,13 @@ public:
 };
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "ui/C_pnl_msg.hpp"   // folded: S4B6AAVT
-#endif
 
 // sub_4B6C30 (VA 0x4B6C30) - member: stores three args at +0x324, +804, +808.
 
-#ifndef MATCHED_NATIVE
 // 0x4B75E0 — the visible text rect: the +0x358 one when the +0x334 draw area
 // exists and the panel is drawable with text (+0x2FC), else the +0x90 rect.
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
-#endif
 
 // ---- from Source/ui/C_cluster_4B7720.cpp
 #include "C_cluster_4B7720.hpp"
@@ -178,8 +170,9 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, 
 // `test ecx,ecx; jge` (ours `jns`) and places the field_328 == 1 arm out of
 // line after the ret (0x657). Tried: text/clip locals, x/y/w/h order, switch.
 #include "ui/T51E7F0Entry.hpp"
+#include "vtable.h"
+extern char g_str_message_panel_653750[];
 
-#ifndef MATCHED_NATIVE
 // 0x4B6890 — constructor: panel base, keep a1/a2/a3 at +0x308/+0x30C/+0x310,
 // clear the message state (+0x304 = 10000, +0x324 = 2, three -1 fields),
 // vtable 0x622C74, then the base 0x4A07A0(0).
@@ -213,12 +206,11 @@ C_pnl_msg_4B6890::C_pnl_msg_4B6890(int a1, int a2, int a3)
     chainHead_38c = 0;
     field_390 = 0;
     field_394 = 0;
-    *(int*)this = 0x622c74;
+    SET_VTABLE(this, 622C74);
     field_fc = 0;
     field_80 = 0;
     SetActive_4A07A0(0);
 }
-#endif
 
 MATCH_FUNC(0x4B69A0)
 TMessagePanel* TMessagePanel::D_4B69A0(int flags)
@@ -229,7 +221,6 @@ TMessagePanel* TMessagePanel::D_4B69A0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B69C0)
 C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
 {
@@ -258,9 +249,7 @@ C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
         free_5F90B0((void*)n);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B6AA0)
 void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
 {
@@ -280,7 +269,7 @@ void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
         free_5F90B0((void*)old);
         drawArea_334 = 0;
     }
-    p = new S4B6AAArea208((char*)0x653750, 0);
+    p = new S4B6AAArea208(g_str_message_panel_653750, 0);
     drawArea_334 = (PTRINT)p;
     ((TDrawArea*)p)->Attach_45FB60(((PTRINT)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
     areaWidth_368 = width_14;
@@ -300,7 +289,6 @@ tail:
     need_restore_f7 = 1;
     this->SetRedraw_20(1);
 }
-#endif
 
 MATCH_FUNC(0x4B6C30)
 void TMessagePanel::M_4B6C30(int a, int b, int c)
@@ -561,7 +549,6 @@ void C_cluster_4B7720::Draw_4B7170()
     P4B7170->EndDraw_2C();
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B75E0)
 void TMessagePanel::GetRect_4B75E0(int* out)
 {
@@ -571,7 +558,6 @@ void TMessagePanel::GetRect_4B75E0(int* out)
     else
         *(TRect*)out = *(TRect*)((char*)this + 0x90);
 }
-#endif
 
 // 0x4B7650 — pnl_msg vtable slot +0x4C (idle tick). While the panel is
 // active (+0x6C, +0x2FC) with no pending id and in state 1/3/4, fire 0x4B70F0
@@ -859,7 +845,6 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
     return field_370;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x4B7EE0 — set the message (a1) with its two parameters; on change mark
 // dirty (+0xF7) and redraw (slot +0x20).
 MATCH_FUNC(0x4B7EE0)
@@ -874,4 +859,3 @@ void TMessagePanel::SetText_4B7EE0(int a1, int a2, int a3)
         this->SetRedraw_20(1);
     }
 }
-#endif

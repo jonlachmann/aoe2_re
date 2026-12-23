@@ -134,8 +134,10 @@ struct T45BF80Msg {
 // `char* pb`, buf declared inside/at-top/after-lat, `ADDR`. All still ecx; the
 // eax/ecx rotation is intrinsic to the allocator phase (docs/matching.md 190).
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
-typedef int (__cdecl* Sprintf2_45BFD0)(char*, int);
-typedef int (__cdecl* Sprintf3_45BFD0)(char*, int, int);
+extern char g_str_dashes_6527B8[];
+extern char g_str_d_64DAF4[];
+typedef int (__cdecl* Sprintf2_45BFD0)(char*, char*);
+typedef int (__cdecl* Sprintf3_45BFD0)(char*, char*, int);
 
 // 0x45C100 — per-tick vote check: refresh the rows; when every other comm
 // player has left or dropped and the host's vote count holds, close the
@@ -392,8 +394,8 @@ public:
 #include "ui/S4AGetBulk.hpp"
 #include "ui/T4A5920Ctl.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int g_str_ptr_1997_1999_64d4b0;
-extern int g_str_ptr_1995_1999_64d4b4;
+extern char* g_str_ptr_1997_1999_64d4b0;
+extern char* g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
@@ -789,10 +791,10 @@ void TRIBE_Dialog_Vote::RefreshRows_45BFD0()
         TCommunications_Handler* g = g_comm_handler_664520;
         int lat = g->turnTiming_15f8->Latency_438910(i + 1);
         if (state_8e4[i + 1] == 5) {
-            ((Sprintf2_45BFD0)sub_5FCE14)(&buf[0], 0x6527b8);
+            ((Sprintf2_45BFD0)sub_5FCE14)(&buf[0], g_str_dashes_6527B8);
             ((TTextPanel*)arr_830[i])->SetActive_14(1);
         } else if (lat >= 0 && i != g_comm_handler_664520->GetMe_42D470() - 1) {
-            ((Sprintf3_45BFD0)sub_5FCE14)(buf, 0x64daf4, lat);
+            ((Sprintf3_45BFD0)sub_5FCE14)(buf, g_str_d_64DAF4, lat);
             ((TTextPanel*)arr_830[i])->SetActive_14(1);
         } else {
             buf[0] = 0;

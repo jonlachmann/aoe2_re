@@ -98,7 +98,7 @@ struct ScorePlayer5C30C0 {
 // was C_cluster_5C30C0
 class RGE_Victory_Conditions {
 public:
-    int vtbl_0;                   // +0x00
+    PTRINT vtbl_0;                   // +0x00
     struct ScoreNode5C30C0* head_4; // +0x04 node list (0x5D0760)
     int node_count_8;                  // +0x08
     ScorePlayer5C30C0* owner_C;   // +0x0C

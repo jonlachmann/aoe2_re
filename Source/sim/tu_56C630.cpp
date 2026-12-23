@@ -2,6 +2,7 @@
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt629B74.hpp"
 #include "sim/C_vt629C5C.hpp"
+#include "vtable.h"
 
 
 // Scalar deleting destructor wrappers.
@@ -10,7 +11,7 @@
 MATCH_FUNC(0x56C630)
 C_vt629B70* C_vt629B70::Init_56C630()
 {
-    this->vtbl_00 = (void*)0x629b70;
+    SET_VTABLE(this, 629B70);
     for (int i = 0; i < 0xef; i++)
         this->sn_04[i] = -1;
     this->sn_04[0] = 34;   // +0x4
@@ -209,7 +210,7 @@ C_vt629B70* C_vt629B70::D_56CB30(int flags)
 MATCH_FUNC(0x56CB50)
 void C_vt629B70::SetVt_56CB50()
 {
-    *(int*)&this->vtbl_00 = 0x629b70;
+    SET_VTABLE(this, 629B70);
 }
 
 // 0x56CB60 — -2 for the listed result codes (1, 2, 12-14, 16-18, 21-49), else 0.

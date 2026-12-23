@@ -57,6 +57,7 @@ public:
 
 // ---- from Source/ui/C_cluster_49A240.cpp
 #include "C_cluster_49A240.hpp"
+#include "vtable.h"
 
 #ifndef MATCHED_NATIVE
 
@@ -71,7 +72,7 @@ public:
 MATCH_FUNC(0x49A160)
 C_vt621ECC* C_vt621ECC::Ctor_49A160(int cap, int grow)
 {
-    vtbl_0 = (void*)0x621ecc;
+    SET_VTABLE(this, 621ECC);
     cap_C = cap;
     grow_10 = grow;
     items_4 = (TArrItem**)new_5F8F60(cap * 4);

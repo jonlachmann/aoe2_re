@@ -4,6 +4,7 @@
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "matched_mem.h"
+#include "vtable.h"
 
 // ---- 0x523A40-0x523AD0: the unit-info panel (vtable 0x626E04, derived from
 // this panel; formerly in sim/free_sim.cpp).
@@ -17,7 +18,7 @@ TRIBE_Panel_Unit_Info* TRIBE_Panel_Unit_Info::Ctor_523A40(int a1, int a2, int a3
                               int a7, int a8)
 {
     Base_5A7420(a1, a2, a3, a4, a5, 0, a6, a7, a8);
-    *(void**)this = (void*)0x626E04;
+    SET_VTABLE(this, 626E04);
     type_968 = 0;
     field_96c = 0;
     return this;
@@ -40,7 +41,7 @@ extern void sub_5A77A0();
 MATCH_FUNC(0x523AC0)
 void TRIBE_Panel_Unit_Info::Dtor_523AC0()
 {
-    *(void**)this = (void*)0x626E04;
+    SET_VTABLE(this, 626E04);
     sub_5A77A0();
 }
 

@@ -369,6 +369,7 @@ struct S599Obj {
 // through a mutual ally go into +0x128 / +0x12C. Finally refresh the game's
 // +0x2C and +0x30 objects (slot +0x20 with 2).
 #include "ui/C_vt622368.hpp"
+#include "vtable.h"
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599220)
@@ -436,7 +437,7 @@ C_vt62B308_599570::C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int
 MATCH_FUNC(0x5995B0)
 void TRIBE_Map::Init_5995B0()
 {
-    *(int*)((char*)this) = 0x62b308;
+    SET_VTABLE(this, 62B308);
     Dtor_47BC70();
 }
 

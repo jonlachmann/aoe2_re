@@ -5,6 +5,7 @@
 // Owner header created by the S6 structure pass; S7 folded the TU-local view
 // TPalMap4233E0 into it. The vtable word is a plain field (the ctors store it).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -14,7 +15,7 @@ class PaletteEntry;            // game/PalEntry422FF0.hpp
 // vtable 0x61E15C (was C_vt61E15C)
 class RGE_Color_Table {
 public:
-    int vptr_00;                 // +0x00 vtable word
+    PTRINT vptr_00;                 // +0x00 vtable word
     int type_04;                 // +0x04 type
     unsigned char* map_08;        // +0x08 256-entry nearest-colour table
     int f_0C, f_10, f_14, f_18, color_1c_i, f_20, f_24, f_28, f_2C, f_30;   // +0x0C..+0x30

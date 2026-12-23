@@ -1,6 +1,7 @@
 #include "C_vt62B4E8.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt62B450.hpp"
+#include "vtable.h"
 
 // Scalar deleting destructor wrappers.
 
@@ -32,7 +33,7 @@ MATCH_FUNC(0x59B830)
 TRIBE_Master_Player* TRIBE_Master_Player::Init_59B830(int a1)
 {
     ((C_cluster_497DA0*)this)->Init_497DA0(a1);
-    *(int*)((char*)this) = 0x62b450;
+    SET_VTABLE(this, 62B450);
     *(unsigned char*)((char*)this + 0x29) = 1;
     return this;
 }
@@ -52,7 +53,7 @@ MATCH_FUNC(0x59B870)
 TRIBE_Master_Player* TRIBE_Master_Player::Init_59B870(int a1)
 {
     ((C_cluster_497DA0*)this)->Init_497E90(a1);
-    *(int*)((char*)this) = 0x62b450;
+    SET_VTABLE(this, 62B450);
     *(unsigned char*)((char*)this + 0x29) = 1;
     return this;
 }
@@ -60,7 +61,7 @@ TRIBE_Master_Player* TRIBE_Master_Player::Init_59B870(int a1)
 MATCH_FUNC(0x59B890)
 void TRIBE_Master_Player::Init_59B890()
 {
-    *(int*)((char*)this) = 0x62b450;
+    SET_VTABLE(this, 62B450);
     ((RGE_Master_Player*)this)->Clear_497F40();
 }
 

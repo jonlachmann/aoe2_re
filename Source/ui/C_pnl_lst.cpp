@@ -328,6 +328,7 @@ public:
 #include "ui/Tc4BD7A0.hpp"
 
 #include "ui/C_pnl_lst_pnl_txt_shared.hpp"   // TLstNode
+#include "vtable.h"
 
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.
@@ -339,7 +340,7 @@ MATCH_FUNC(0x4B1230)
 TDropDownPanel* TDropDownPanel::Ctor_4B1230()
 {
     Hook_4A0270();
-    *(int*)this = 0x622744;
+    SET_VTABLE(this, 622744);
     text_f8 = 0;
     button_fc = 0;
     list_100 = 0;

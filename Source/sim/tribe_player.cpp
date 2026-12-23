@@ -1415,7 +1415,7 @@ extern PTRINT g_selected_ids_73e29c[];            // 4ADD70 collected-entry tabl
 #include "sim/tribe_player_rge_player_shared2.hpp"   // T4AA600World, T4AA600Vec_4AF060
 // One field list for the player-ctor views (0x4A9FD0 load, 0x4AA600 new).
 #define C622368_VIEW_FIELDS \
-    int vt_00; \
+    PTRINT vt_00; \
     int field_4; \
     int field_8; \
     int field_c; \

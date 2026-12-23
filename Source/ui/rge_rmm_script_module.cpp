@@ -101,6 +101,7 @@ public:
     virtual void Slot_2C();
 };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+#include "vtable.h"
 static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_rms_log_73fe44; }
 
 // RMS parser bodies (moved from ui/free_ui.cpp): they keep the /Oi default
@@ -174,7 +175,7 @@ MATCH_FUNC(0x4C5540)
 C_vt6239A8_4C5540::C_vt6239A8_4C5540(char* s, int v)
     : B6239A8(0, 0, 0)
 {
-    vtbl_00 = (void*)0x6239a8;
+    SET_VTABLE(this, 6239A8);
     field_13c = v;
     buf_38[0] = 0;
     if (s != 0)

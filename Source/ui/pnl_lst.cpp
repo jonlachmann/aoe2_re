@@ -86,6 +86,7 @@ extern "C" int __cdecl toupper(int c);
 #undef Owner40
 
 #include "ui/Tc4BD7A0.hpp"
+#include "vtable.h"
 
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.
@@ -100,7 +101,7 @@ C_cluster_443970* C_cluster_443970::Ctor_4B5950()
 {
     this->Hook_4B9F70();
     field_1bc = 1;
-    vtbl_0 = 0x622B50;
+    SET_VTABLE(this, 622B50);
     field_c4 = 0;
     field_1ac = 0;
     field_1b4 = 0;
@@ -131,7 +132,7 @@ TListPanel* TListPanel::D_4B59D0(int flags)
 MATCH_FUNC(0x4B59F0)
 void TListPanel::Destroy_4B59F0()
 {
-    *(void**)this = (void*)0x622B50;
+    SET_VTABLE(this, 622B50);
     ((T4BA100*)this)->Other_4BA100();
 }
 

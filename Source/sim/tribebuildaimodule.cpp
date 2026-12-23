@@ -2,6 +2,7 @@
 #include "C_vt6295D8.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/S54SetBulk.hpp"
+#include "vtable.h"
 
 // Scalar deleting destructor wrappers.
 
@@ -137,7 +138,7 @@ C_vt6295D8_54FDB0::C_vt6295D8_54FDB0(int a1, int file)
 MATCH_FUNC(0x54FE50)
 void TribeBuildAIModule::Init_54FE50()
 {
-    *(int*)((char*)this) = 0x6295d8;
+    SET_VTABLE(this, 6295D8);
     ((T40AAA0*)this)->Init_40AAA0();
 }
 

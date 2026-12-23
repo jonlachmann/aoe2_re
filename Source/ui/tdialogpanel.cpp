@@ -14,7 +14,6 @@
 #include "ui/C_vt621F6C.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x4B0F30 — constructor: panel_ez ctor (0x4A2370) with the name argument,
 // zero +0x7E4/+0x7E8/+0x7EC/+0x7FC, +0x7F0..+0x7F8 = 11, then install the
 // 0x6225E0 vtable word. The class name carries the address for the ctor symbol.
@@ -64,7 +63,6 @@ public:
     ~C_vt6225E0_4B11A0();
 };
 
-#endif
 
 class Td4b11a0 {
 public:
@@ -147,7 +145,6 @@ int TDialogPanel::Setup_4B10C0(TDrawArea* area, TPanel* owner, int w, int h,
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 
 MATCH_FUNC(0x4B11A0)
 C_vt6225E0_4B11A0::~C_vt6225E0_4B11A0()
@@ -160,7 +157,6 @@ C_vt6225E0_4B11A0::~C_vt6225E0_4B11A0()
         field_40->SetCurrChild_4A1DD0(prev_focus_7e8);
     }
 }
-#endif
 
 // 0x4B1220 — thiscall forwarder to 0x4A5C10.
 #include "ui/C_vt621F6C.hpp"

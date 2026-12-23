@@ -337,6 +337,7 @@ public:
 // place one of four corner types (0x29B/0x293/0x40/0x58, each at most once)
 // at the region's middle.
 #include "ui/C_vt623920.hpp"
+#include "vtable.h"
 extern float g_flt_1_61c598;           // 1.0f
 struct S4C52D0Node {
     char pad_00[4];
@@ -370,7 +371,7 @@ C_vt623920_4C3A50::C_vt623920_4C3A50(PTRINT a1, int a2, S4C3Map* map, void* src,
                                      unsigned char paint)
     : B4C3A50(a1, a2, 1)
 {
-    vtbl_00 = (void*)0x623920;
+    SET_VTABLE(this, 623920);
     map_38 = map;
     if (src != 0)
     {

@@ -45,6 +45,7 @@ public:
 };
 #endif
 #include "sim/S55SetBulk.hpp"
+#include "vtable.h"
 
 // 0x550B60 — walk the tiles from (x0, y0) to (x1, y1) one step per axis and
 // count the object's slot +0x24 path results: out[0] = 5s, out[1] = 0s.
@@ -142,7 +143,7 @@ C_vt6296A0_550950::C_vt6296A0_550950(int a1, int fd)
 MATCH_FUNC(0x550980)
 void TribeConstructionAIModule::Init_550980()
 {
-    *(int*)((char*)this) = 0x6296a0;
+    SET_VTABLE(this, 6296A0);
     ((T40BCE0*)this)->Init_40BCE0();
 }
 

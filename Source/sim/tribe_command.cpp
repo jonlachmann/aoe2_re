@@ -788,7 +788,7 @@ public:
 struct T58BF30World { char pad_00[0x4c]; T58BF30Player** players_4c; };
 class Cv_58BF30 {
 public:
-    int vt_00;
+    PTRINT vt_00;
     T58BF30World* world_4;        // +0x04
     void Do108_58BF30(T58BF30Cmd* c);
 };

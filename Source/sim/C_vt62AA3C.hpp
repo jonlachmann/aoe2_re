@@ -3,6 +3,7 @@
 // This TU carries the single byte-verified word comparison. The original is a
 // plain __stdcall entry point, so it stays static.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -10,7 +11,7 @@
 // by the 0x62B214 factory 0x598360 (sim/C_vt62B214.cpp). Guest layout (int vptr).
 class S58A130 {
 public:
-    int vtbl_0;
+    PTRINT vtbl_0;
     int field_4;
     unsigned short field_8;
     S58A130* Init_58A130();

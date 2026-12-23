@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 struct T4EF220Find {
     unsigned attrib;
     long time_create;
@@ -11,4 +10,3 @@ struct T4EF220Find {
     unsigned long size;
     char name[260];               // +0x14
 };
-#endif

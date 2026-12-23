@@ -16,6 +16,7 @@
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "matched_mem.h"
+#include "vtable.h"
 
 // 0x4C99C0 — tail-call forwarder to 0x4BF2A0.
 extern void sub_4BF2A0();
@@ -28,7 +29,7 @@ MATCH_FUNC(0x4C9980)
 RGE_RMM_Connection_Generator* RGE_RMM_Connection_Generator::Ctor_4C9980(PTRINT a1, int a2, void* src)
 {
     this->Init_4BF1C0(a1, a2, 1);
-    *(int*)((char*)this) = 0x623A5C;
+    SET_VTABLE(this, 623A5C);
     this->field_24 = 2.1f;
     memcpy((char*)this + 0x38, src, 0x8ad6 * 4);
     return this;

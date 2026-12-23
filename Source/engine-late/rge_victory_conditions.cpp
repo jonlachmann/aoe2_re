@@ -9,6 +9,7 @@ extern char g_vt_62C5A4;
 // = "research a tech" (+0x20 tech id, met once the owner's tech tree +0x102C
 // reports state 3); other types go to the base switch 0x5D0820.
 #include "types/sim/T59C600Tech.h"
+#include "vtable.h"
 // TRIBE_Victory_Conditions is declared in C_cluster_5C30C0.hpp.
 
 // 0x5CFFB0 — load constructor: version (when `has_ver`), node count and
@@ -27,7 +28,7 @@ RGE_Victory_Conditions* RGE_Victory_Conditions::Load_5CFFB0(ScorePlayer5C30C0* o
     int i;
     unsigned char* kind;
     float ver;
-    vtbl_0 = 0x62cbac;
+    SET_VTABLE(this, 62CBAC);
     if (has_ver == 1)
         rge_read_4BE980(fd, &ver, 4);
     else
@@ -125,7 +126,7 @@ MATCH_FUNC(0x5D0370)
 RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5D0370(ScorePlayer5C30C0* owner)
 {
     owner_C = owner;
-    vtbl_0 = 0x62cbac;
+    SET_VTABLE(this, 62CBAC);
     node_count_8 = 0;
     head_4 = 0;
     items_14 = 0;
@@ -141,7 +142,7 @@ RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5D0370(ScorePlayer5C30C0* o
 MATCH_FUNC(0x5D03A0)
 void RGE_Victory_Conditions::Reset_5D03A0()
 {
-    vtbl_0 = 0x62cbac;
+    SET_VTABLE(this, 62CBAC);
     while (head_4)
         Update_5D1540(head_4);
     while (items_14)

@@ -142,14 +142,16 @@ def plain(t):
     return (t[0] + " " + t[1]).strip()
 
 
-def forward(name, view, body_name, body, xtor=False):
+def forward(name, view, body_name, body, xtor=False, method=False):
     """(IR text, None) or (None, reason). xtor: name is a constructor or destructor; arm64 macOS
     has those return `this`, which the body may not"""
     (_, vret, vargs, vvar, _), (_, bret, bargs, bvar, _) = view, body
     if vvar or bvar:
         return None, "variadic"
     f, vals = Fn(), []
-    if [a[0] for a in vargs] == [a[0] for a in bargs]:
+    if method and [a[0] for a in vargs[1:]] == [a[0] for a in bargs]:   # the body is a free function: it never reads `this`
+        vals = ["%%a%d" % (i + 1) for i in range(len(bargs))]
+    elif [a[0] for a in vargs] == [a[0] for a in bargs]:
         vals = ["%%a%d" % i for i in range(len(vargs))]
     else:
         vw, bw = [words(a[0]) for a in vargs], [words(a[0]) for a in bargs]
@@ -288,12 +290,24 @@ def main():
         if a:
             by_addr[a].append((s, files))
 
+    import pefile
+    exe = pefile.PE(args.exe, fast_load=True)
     text, result = [], {}
     needset = set(need)
     for s in need:
         views = sigs.get(s, {})
         view = max(views.values(), key=lambda g: RANK.get(g[1][0], 3)) if views else None
         a, why, body = method_addr(s), "no address in the name", None
+        if not a:
+            m = re.search(r"_([0-9A-F]{6})_\w{1,4}$", dem[s].partition("(")[0])   # Hook_4378C0_V: one more view of 0x4378C0
+            a = int(m.group(1), 16) if m else None
+        if a and exe.get_data(a - 0x400000, 1) in (b"\xc3", b"\xc2"):   # the original only returns: whatever it is given
+            _, ret, vargs, var, _ = view or (0, ("void", ""), [], False, 0)
+            text.append("define %s %s(%s) {\n  ret %s\n}" % (
+                (ret[1] + " " + ret[0]).strip(), q(s), ", ".join([plain(t) for t in vargs] + (["..."] if var else [])),
+                "void" if ret[0] == "void" else ret[0] + " zeroinitializer"))
+            result[s] = {"name": dem[s], "users": sorted(users[s]), "body": "(empty in the original)", "why": None, "symbol": None, "pointer_as_int": False}
+            continue
         if view is None:
             why = "no signature"
         elif a:
@@ -306,7 +320,7 @@ def main():
                 if any(c in needset and method_addr(c) == a for c in g[4]):
                     why = "body forwards to an unbound name"
                     continue
-                ir, why = forward(s, view, d, g, is_xtor(s))
+                ir, why = forward(s, view, d, g, is_xtor(s), "::" in dem[s].partition("(")[0] and "::" not in dem[d].partition("(")[0])
                 if ir:
                     body = d
                     text.append(ir)
@@ -330,7 +344,7 @@ def main():
 
     globs = native_data.Data(args.exe, wanted, func_at)
     data_ir = globs.finish()
-    bodies = {result[s]["symbol"] for s in need if result[s]["body"]} | {f for f in globs.funcs if not f.startswith("native_unbound_")}
+    bodies = {result[s]["symbol"] for s in need if result[s]["body"] and result[s]["symbol"]} | {f for f in globs.funcs if not f.startswith("native_unbound_")}
     stubs = [s for s in need if not result[s]["body"]]
     decl = ['declare i32 @"%s"()' % i for i in sorted(imports) if i not in need]
     for d in sorted(bodies):

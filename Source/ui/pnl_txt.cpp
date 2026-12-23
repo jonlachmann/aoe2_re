@@ -322,11 +322,9 @@ extern int (__stdcall *g_pfn_61c0d0)(char a1);
 
 #include "ui/C_pnl_inp_views.hpp"   // T4BD6A0Registry / TPnlInpParent49F620
 
-#ifndef MATCHED_NATIVE
 // 0x4B4570 — pnl_inp constructor: pnl_txt ctor 0x4B9F70, caret blink time,
 // empty text state, then the 0x622A28 vtable word, panel kind 7 and +0x124 = 5.
 // The class name carries the address for the ctor symbol.
-#endif
 
 // 0x4B4630 — pnl_inp destructor: reinstall the 0x622A28 vtable, free both text
 // buffers (+0x1C4/+0x1C8), clear the current-buffer pointer, re-enable the
@@ -459,7 +457,6 @@ extern int g_wrap_time_73F35C;
 // Guest-only for now: the bodies need lifted-only callees (0x4BA6E0, 0x4BCBC0)
 // and CRT entries the native link lacks; natively Hook_4BA810 stays the weak
 // stub it was, and nothing native calls DrawRow_4BC750.
-#ifndef MATCHED_NATIVE
 
 // 0x4BC750 — slot +0x114: draw one row (a3) on DC a1. Fetch the row's text and
 // font-run list through 0x4BD4E0 (colours seeded from +0x140/+0x144/+0x134 when
@@ -501,7 +498,6 @@ struct T4BD030Node {
     T4BD030Node* next_24;         // +0x24
 };
 
-#endif  // MATCHED_NATIVE
 
 #undef I32
 
@@ -532,7 +528,7 @@ void C_cluster_4BAE20::Other_4A2140(int a1, char* a2, int a3)
 // its address.
 extern char g_str_empty_73e354[];
 struct T4BD560Node {
-    int field_00;
+    PTRINT field_00;
     int field_04;                 // +0x04 returned slot
     char pad_08[0x24 - 0x08];
     T4BD560Node* next;            // +0x24
@@ -543,10 +539,12 @@ extern int __stdcall sub_4BD5B0(int a1);
 #include "ui/S4BD5A0.hpp"
 
 #include "ui/S4BD5E0.hpp"
+#include "vtable.h"
 
 // 0x4B9F70 — TTextPanel constructor. Call the base ctor at 0x4A0270 (installing
 // the 0x621F6C base vtable), zero the +0xF8..+0x1A4 extension in the observed
 // order, then install the TTextPanel vtable 0x623318 at +0 and set +0xF2 = 1.
+extern char g_str_empty_662BE0[];
 MATCH_FUNC(0x4B9F70)
 C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
 {
@@ -602,7 +600,7 @@ C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
     field_110 = 0;
     field_114 = 0;
     fillColor_168 = 0xff;
-    field_00 = 0x623318;
+    SET_VTABLE(this, 623318);
     panel_type_f2 = 1;
 }
 
@@ -619,7 +617,7 @@ MATCH_FUNC(0x4BA100)
 C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
 {
 #ifdef MATCHED_NATIVE
-    *(int*)((char*)this + 0) = 0x623318;
+    SET_VTABLE(this, 623318);
 #endif
     ((TInputPanel*)this)->ClearLines_4BD5F0();
     if (bgShape_15c != 0)
@@ -807,12 +805,12 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
     {
         if (*(short*)((char*)this + 0x150) == 0)
             return;
-        ((C_cluster_4BAE20*)this)->AddLine_4BCF90(0x662be0, 0, 0);
+        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)g_str_empty_662BE0, 0, 0);
         return;
     }
     if (*a1 == 0)
     {
-        ((C_cluster_4BAE20*)this)->AddLine_4BCF90(0x662be0, 0, 0);
+        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)g_str_empty_662BE0, 0, 0);
         return;
     }
     if (this->f_12c == 0 &&
@@ -926,7 +924,6 @@ int TInputPanel::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
 }
 
 #define I32(o) (*(int*)((char*)this + o))
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 // 2026-12-23 wave 12 (98 -> 53), rewritten from the assembly: the newline exit of the first loop is written out at
 // both tests (the compiler merges them), the walk back has its own cursor `q`, `width + 1` is spelled out at every
@@ -1135,7 +1132,6 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     return 1;
 }
 #pragma function(memset)
-#endif
 
 // 0x4BADD0 — build a 0x1000-byte stack buffer, pass it through the 0x4A2140
 // capture helper, then hand it to vtable slot 0xFC with the zero mode.
@@ -1158,7 +1154,7 @@ void TListPanel::SetTextArray_4BAE20(int* a1, short a2)
     if (a2 == 0)
     {
         if (field_150 != 0)
-            AddLine_4BCF90(0x662be0, 0, 0);
+            AddLine_4BCF90((PTRINT)g_str_empty_662BE0, 0, 0);
         return;
     }
     if (a2 <= 0)
@@ -1519,7 +1515,6 @@ PTRINT TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     return (PTRINT)head;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BB930)
 void TTextPanel::SetFontId_4BB930(int index)
 {
@@ -1542,7 +1537,6 @@ void TTextPanel::SetFontId_4BB930(int index)
     v[3] = a;
     SetFont_4BB990(v, b, c);
 }
-#endif
 
 // 0x4BB990 — copy four dwords into +0x108, store the +0x118/+0x11C pair,
 // then drive 0x4BBD30 and vtable slot 0x20 with the constant one.
@@ -2085,7 +2079,6 @@ void TTextPanel::DrawBorder_4BC560()
 
 extern "C" __declspec(dllimport) int __stdcall SetTextColor(void* dc, int color);
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
-#ifndef MATCHED_NATIVE
 // 0x4BC750 - draw one row: the text of column 1 run by run (each run has its own font), then column 2. `style`
 // 0..3 is plain, shadow, inverse shadow, outline. The GDI calls are dllimport ones: an import address is a constant
 // for the compiler and counts as a live range, a call through a g_iat_ variable does not (y / x order in ebx).
@@ -2223,9 +2216,7 @@ void TInputPanel::DrawRow_4BC750(PTRINT dc, int a2, short row, unsigned char fla
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4BCBC0 — place row `row` (a2 = visible slot index) into the 16-byte rect
 // a4. Column 2 (a6) takes the +0x128 alignment and the 0x4BD560 text, column 1
 // the +0x124 alignment and the slot +0x11C text (both picked by ternaries:
@@ -2321,7 +2312,6 @@ void TInputPanel::MeasureRow_4BCBC0(PTRINT dc, short a2, short row, void* rect, 
         *(int*)a5 = w1;
 }
 #pragma function(memset)
-#endif
 
 MATCH_FUNC(0x4BCE20)
 int TInputPanel::LeftDown_4BCE20(int a, int b, int c, int d)
@@ -2457,7 +2447,6 @@ void C_cluster_4BAE20::InsertLineText_4BD000(int a, PTRINT b, int c, PTRINT d)
     InsertLine_118(a, b, 0, c, d);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BD030)
 int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5)
 {
@@ -2555,7 +2544,6 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
     SetRedraw_20(1);
     return 1;
 }
-#endif
 
 // 0x4BD260 — capture a 0x100-byte string for string id a2, then feed that
 // buffer to slot +0x118 (via 0x4BD000) under row a1 with the pair a3/a4.

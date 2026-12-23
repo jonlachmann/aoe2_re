@@ -12,6 +12,7 @@
 #include "matched_mem.h"
 #include "game/PalEntry422FF0.hpp"
 #include "gfx/TDrawArea.hpp"
+#include "vtable.h"
 extern void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target,
                                  int percent, int a5, int a6);
 
@@ -44,7 +45,7 @@ void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target, int
 MATCH_FUNC(0x423260)
 RGE_Color_Table* RGE_Color_Table::Init_423260(int fd)
 {
-    *(int*)this = 0x61e15c;
+    SET_VTABLE(this, 61E15C);
     rge_read_4BE980(fd, &type_04, 4);
     rge_read_4BE980(fd, &f_0C, 4);
     rge_read_4BE980(fd, &f_10, 4);
@@ -91,7 +92,7 @@ RGE_Color_Table* RGE_Color_Table::D_423360(int flags)
 MATCH_FUNC(0x423380)
 RGE_Color_Table* RGE_Color_Table::Init_423380(void* f, int type)
 {
-    *(int*)this = 0x61e15c;
+    SET_VTABLE(this, 61E15C);
     type_04 = type;
     ((Fscanf8Fn_423380)sub_5FE1FC)(f, "%d %d %d %d %d %d %d %d", &f_0C, &f_10, &f_14, &f_18,
                                    &color_1c_i, &f_20, &f_24, &f_28);
@@ -114,7 +115,7 @@ RGE_Color_Table* RGE_Color_Table::Init_4233E0(TDrawArea* area, int percent, Pale
     PaletteEntry blended[256];
     int i, k, best, bestd, d, r, g, b, dr, dg, db;
 
-    *(int*)this = 0x61e15c;
+    SET_VTABLE(this, 61E15C);
     if (src == 0)
     {
         area->CopyPalette_461C70((int*)pal);
@@ -191,7 +192,7 @@ MATCH_FUNC(0x4235C0)
 void RGE_Color_Table::Other_4235c0()
 {
     void* p = map_08;
-    vptr_00 = 0x61e15c;
+    SET_VTABLE(this, 61E15C);
     if (p)
     {
         free_5F90B0(p);

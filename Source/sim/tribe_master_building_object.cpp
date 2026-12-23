@@ -151,6 +151,7 @@ extern T596FC0List* g_7407b0_596FC0;
 // (0x492350) unless it is the builder's own target; returns 6 when any
 // object was in the way, else 0.
 #include "app/C_vt61CE24.hpp"   // folded: T597680Obj
+#include "vtable.h"
 
 
 #ifndef MATCHED_NATIVE
@@ -377,7 +378,7 @@ int TRIBE_Master_Building_Object::Load_5968C0(int fd, void** tbl, PTRINT a3, PTR
 MATCH_FUNC(0x596A60)
 void TRIBE_Master_Building_Object::Init_596A60()
 {
-    *(int*)((char*)this) = 0x62b0a8;
+    SET_VTABLE(this, 62B0A8);
     Init_598350();
 }
 

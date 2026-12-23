@@ -71,7 +71,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 class C_pnl_btn_5A5C50base {
 public:
-    int field_00;                  // +0x00 vtable
+    PTRINT field_00;                  // +0x00 vtable
     char pad_04[0xdc - 0x04];
     int field_dc;                  // +0xDC
     char pad_e0[0x19c - 0xe0];
@@ -120,6 +120,7 @@ public:
 #endif // !MATCHED_NATIVE
 
 #include "sim/S5AGetBulk.hpp"
+#include "vtable.h"
 
 // 0x5A6830 — state setter on the object with a vtable at +0: update the two
 // +0x600/+0x2F0 targets together, reset +0x38, then notify slot +0x20.
@@ -155,7 +156,7 @@ C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(PTRINT a1, PTRINT a2, PTRINT a3, int a4, in
     field_618 = 0;
     field_61c = 0;
     bg_shape_2e8 = a7;
-    field_00 = 0x62b970;
+    SET_VTABLE(this, 62B970);
     elapsed_threshold_60c = 100;
     running_total_620 = -1;
     if (!M_4AF2E0(a1, a2, 0, 0, 0, 0, 1, a3, 1, -1))

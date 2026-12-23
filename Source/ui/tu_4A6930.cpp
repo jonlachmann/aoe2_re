@@ -252,9 +252,8 @@ void C_cluster_4A6990::M_4A6B10(S4A6Child* obj)
 MATCH_FUNC(0x4A6B50)
 void C_cluster_4A6990::M_4A6B50(PTRINT a, int b)
 {
-    PTRINT* f = (PTRINT*)this;
-    f[4 / 4] = a;
-    f[8 / 4] = b;
+    field_04 = (C_cluster_4A6990*)a;
+    field_08 = b;
 }
 
 MATCH_FUNC(0x4A6B70)

@@ -8,7 +8,7 @@
 
 class C_cluster_443970 {
 public:
-    int vtbl_0;                  // +0x00 vtable pointer
+    PTRINT vtbl_0;                  // +0x00 vtable pointer
     char pad_04[0x80 - 0x04];     // +0x04..+0x80
     int field_80;                 // +0x80
     char pad_84[0xc4 - 0x84];     // +0x84..+0xC4

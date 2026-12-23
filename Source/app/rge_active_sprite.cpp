@@ -29,6 +29,7 @@ struct G41ADD0 { char pad_00[0x72]; short id_72; };
 
 // 0x41A740 — call the thiscall helper then store the argument at +4.
 #include "app/C_vt61DDB0.hpp"
+#include "vtable.h"
 
 extern float g_save_version_6611fc;
 
@@ -53,7 +54,7 @@ extern float g_save_version_6611fc;
 MATCH_FUNC(0x41AC60)
 RGE_Active_Sprite* RGE_Active_Sprite::Ctor_41AC60(PTRINT gfx, int a2, PTRINT a3, unsigned char shadow)
 {
-    *(int*)this = 0x61de70;
+    SET_VTABLE(this, 61DE70);
     *((unsigned char*)this + 8) = 1;
     sprite_04 = (RGE_Sprite*)gfx;
     x_0C = 0;
@@ -84,7 +85,7 @@ MATCH_FUNC(0x41AD20)
 RGE_Active_Sprite* RGE_Active_Sprite::Load_41AD20(int fd, PTRINT* gfx_table)
 {
     short id;
-    *(int*)this = 0x61de70;
+    SET_VTABLE(this, 61DE70);
     *((unsigned char*)this + 8) = 1;
     sub_4BE980(fd, &id, 2);
     if (id >= 0)
@@ -101,7 +102,7 @@ RGE_Active_Sprite* RGE_Active_Sprite::Load_41AD20(int fd, PTRINT* gfx_table)
 MATCH_FUNC(0x41ADA0)
 void RGE_Active_Sprite::Init_41ADA0()
 {
-    *(int*)((char*)this) = 0x61de70;
+    SET_VTABLE(this, 61DE70);
     this->sprite_04 = 0;
 }
 

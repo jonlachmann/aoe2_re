@@ -3,6 +3,7 @@
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
+#include "vtable.h"
 
 
 // Scalar deleting destructor wrappers.
@@ -16,7 +17,7 @@ TribeResourceAIModule* TribeResourceAIModule::Init_56C410(int a1, int a2, int co
     this->Init_411450(g_str_resource_ai_64D460, 0x3ef, a2, a1);
     this->ai_f0 = 0;
     this->count_f4 = count;
-    this->vtbl_00 = (void*)0x629ab0;
+    SET_VTABLE(this, 629AB0);
     return this;
 }
 
@@ -59,7 +60,7 @@ C_vt629AB0_56C470::C_vt629AB0_56C470(int a1, int fd)
 MATCH_FUNC(0x56C4F0)
 void TribeResourceAIModule::Init_56C4F0()
 {
-    *(int*)((char*)this) = 0x629ab0;
+    SET_VTABLE(this, 629AB0);
     Dtor_4114F0();
 }
 

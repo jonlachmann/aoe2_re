@@ -105,6 +105,7 @@ extern PTRINT g_galloc_buf_66db6c;
 // 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
+#include "vtable.h"
 #ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
@@ -139,7 +140,7 @@ C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
     rows_8 = a2;
     origin_x_c = 0;
     origin_y_10 = 0;
-    *(int*)this = 0x620BF8;
+    SET_VTABLE(this, 620BF8);
     int pad0 = 0, pad1 = 0;  // symbol-id padding: bp gets id 8
     char** bp = &buffer_14;
     *bp = (char*)new_5F8F60(size);
@@ -169,7 +170,7 @@ C_vt620BF8* C_vt620BF8::D_4734B0(int flags)
 MATCH_FUNC(0x4734D0)
 void C_vt620BF8::Dtor_4734D0()
 {
-    *(int*)this = 0x620bf8;
+    SET_VTABLE(this, 620BF8);
     if (buffer_14)
         free_5F90B0(buffer_14);
     if (row_ptrs_18)

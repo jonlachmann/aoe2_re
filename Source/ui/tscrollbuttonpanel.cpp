@@ -84,6 +84,7 @@ public:
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "matched_mem.h"
+#include "vtable.h"
 
 // 0x4B2C40 — tail-call forwarder to 0x4AF270.
 extern void sub_4AF270();
@@ -92,7 +93,7 @@ MATCH_FUNC(0x4B2C00)
 C_pnl_btn_4B2C00::C_pnl_btn_4B2C00(int a1)
 {
     int v = a1;
-    field_00 = 0x622838;
+    SET_VTABLE(this, 622838);
     owner_2d4 = v;
 }
 

@@ -29,7 +29,7 @@ class C_view_CtorBase {
 public:
     C_view_CtorBase();                // 0x4A0270
     ~C_view_CtorBase();
-    int vtbl_00;
+    PTRINT vtbl_00;
 };
 class C_view_Ctor_5D1F50 : public C_view_CtorBase {
 public:

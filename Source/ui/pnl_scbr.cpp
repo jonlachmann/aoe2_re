@@ -112,6 +112,7 @@ extern void sub_4B9600();
 #include "Function.hpp"
 #include "C_vt622F54.hpp"
 #include "ui/C_vt622060.hpp"   // panel_ez TEasy_Panel (0x4B9B60 forwards to M_4A23E0)
+#include "vtable.h"
 
 MATCH_FUNC(0x4B8730)
 TScrollBarPanel* TScrollBarPanel::Init_4B8730()
@@ -153,7 +154,7 @@ TScrollBarPanel* TScrollBarPanel::Init_4B8730()
     bevelColor3_1c3 = 0;
     bevelColor4_1c4 = 0;
     bevelColor5_1c5 = 0;
-    *(int*)this = 0x622E60;
+    SET_VTABLE(this, 622E60);
     panel_type_f2 = 5;
     move_tolerance_c4 = 0;
     SetRect(upRect_168, 0, 0, 0, 0);
@@ -176,7 +177,7 @@ TScrollBarPanel* TScrollBarPanel::D_4B8880(int flags)
 MATCH_FUNC(0x4B88A0)
 void S4B88A0::M_4B88A0()
 {
-    *(void**)this = (void*)0x622E60;
+    SET_VTABLE(this, 622E60);
     ((T4A03B0*)this)->Other_4A03B0();
 }
 

@@ -2,9 +2,7 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T4EE340Join {
 public:
     int M_437C40();
 };
-#endif

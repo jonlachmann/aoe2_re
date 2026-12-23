@@ -4,6 +4,7 @@
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "S62AExpert.hpp"
 #include "sim/S589AF0.hpp"
+#include "vtable.h"
 
 // 0x58A160 — load the record table from fd: free the old one (0x58A2F0),
 // read the short count, then per entry a short kind, build the record
@@ -28,7 +29,7 @@ public:
 MATCH_FUNC(0x58A130)
 S58A130* S58A130::Init_58A130()
 {
-    vtbl_0 = 0x62aa3c;
+    SET_VTABLE(this, 62AA3C);
     field_8 = 0;
     field_4 = 0;
     return this;

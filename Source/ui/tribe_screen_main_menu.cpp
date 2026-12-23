@@ -46,8 +46,8 @@ typedef void* HKEY_;
 #include "crt/win32_imports.hpp"
 
 extern char g_vt_6251E4;
-extern int g_str_ptr_1997_1999_64d4b0;
-extern int g_str_ptr_1995_1999_64d4b4;
+extern char* g_str_ptr_1997_1999_64d4b0;
+extern char* g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
@@ -275,7 +275,6 @@ public:
 // checkboxes act on the app; a click on one of the nine mode buttons switches
 // the menu mode (0x4EFD70), on one of the sub-panel buttons runs 0x4F0480;
 // +0x8A0 stops the menu sounds. Everything else goes to the base 0x4A6360.
-#ifndef MATCHED_NATIVE
 #include <string.h>
 
 #include "sim/C_cluster_520CE0.hpp"
@@ -339,7 +338,6 @@ public:
     void Nop_4378C0();            // 0x4378C0 (empty)
 };
 
-#endif
 
 // 0x4EDC50 — tail-call forwarder to 0x4B9BA0.
 extern void sub_4B9BA0();
@@ -367,7 +365,6 @@ public:
 // list from the sessions (string 0x2402 prefix for flagged ones) keeping the
 // selection, or show string 0x2403. Returns whether the list is valid.
 
-#ifndef MATCHED_NATIVE
 
 // 0x4EE0A0 — main-menu key handler (slot +0xBC): with Ctrl, 'S' shows the CPU
 // speed estimate, 'L' test-loads the game world (message 0x7D7 on failure) and
@@ -375,7 +372,6 @@ public:
 #include "ui/C_vt624614.hpp"
 extern double __cdecl CpuSpeed_4BD830();
 
-#endif
 
 // 0x4EEC90 — mode 7 (options) sub-panel: title 0x2522, hide the other
 // sub-panel controls, set the scroll-speed / sound / music sliders from the
@@ -402,7 +398,6 @@ extern double __cdecl CpuSpeed_4BD830();
 // the scenario dir has only aoecomb.scn/default*, and the load button when
 // there is no saved game (*.gam) or recorded game (*.mgl). The enabled ones
 // become the tab order (slot +0xD8), +0x854 gets the focus, then redraw.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt6251E4_tribe_screen_main_menu_shared.hpp"   // T4EF220Find
 extern "C" long __cdecl _findfirst(const char* spec, T4EF220Find* fd);
 extern "C" int __cdecl _findnext(long h, T4EF220Find* fd);
@@ -416,16 +411,13 @@ static inline int Usable_4EF220(T6251Ctl* c)
     return c->active_6c && !c->f_2c8;
 }
 
-#endif
 
 // 0x4EF780 — multiplayer sub-panel: rescan the saved multiplayer games,
 // clear the nine comm player slots, title 0x251D, lay out and label the four
 // buttons (+0x854.., strings 0x2411..0x2414), show the service list; without
 // a loadable saved game the fourth button is hidden and the third moves to
 // its place. Help strings, service notify (0x4EE340), tab ring, redraw.
-#ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-#endif
 
 // 0x4F0480 — run a main-menu sub-panel button (a1 = button index): set the
 // game-mode flags and open the scenario / campaign / saved-game / editor /
@@ -433,7 +425,6 @@ static inline int Usable_4EF220(T6251Ctl* c)
 // destroyed), join a multiplayer service (9: TCP/IP-aware session create via
 // closedpw.exe, then "MP Setup Screen" or "Create Dialog"), or launch the
 // browser command line (+0xA08).
-#ifndef MATCHED_NATIVE
 typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
 extern T6251Guid g_DPSPGUID_TCPIP_62e3b8;
 extern T6251Guid g_DPSPGUID_MODEM_62e3d8;
@@ -485,7 +476,6 @@ class T4F0480CEd { public: T4F0480CEd(); char pad[0x830]; };        // 0x4D3F90
 class T4F0480MPLoad { public: T4F0480MPLoad(); char pad[0x808]; };  // 0x4F25D0
 class T4F0480Credits { public: T4F0480Credits(); char pad[0xc28]; }; // 0x4D6120
 
-#endif
 
 #include "game/tu_4378D0_shared2.hpp"   // G4F0D70
 class T4F0D70Svc {
@@ -541,11 +531,9 @@ extern void __cdecl sub_4EE2D0();
 // errors 0x2F52..0x2F56); for the matchmaking service remember the session
 // in the registry's ten RecentGameName/Addr slots (newest last), then pass
 // the session name to the comm object and wait for the launch (+0xC0C/+0xC10).
-#ifndef MATCHED_NATIVE
 typedef void (__cdecl* Log4F1440a)(int h, int lvl, const char* fmt, int a, int b, int c);
 typedef void (__cdecl* Log4F1440b)(int h, int lvl, const char* fmt, char* a, int b);
 typedef int (__cdecl* Sprintf4F1440)(char* dst, const char* fmt, int a);
-#endif
 
 // 0x4F1C80 — host the saved multiplayer game `a1`: show the "Join Screen"
 // status text (0x4C3 for the matchmaking service), run closedpw.exe around
@@ -553,13 +541,11 @@ typedef int (__cdecl* Sprintf4F1440)(char* dst, const char* fmt, int a);
 // session to the comm object and host it (0x42E730); on success open the
 // "MP Setup Screen" for it, else return to the main menu (message 0x25AD
 // unless cancelled).
-#ifndef MATCHED_NATIVE
 class T4F1C80Setup {              // local view kept: the 0x4F3460 setup-screen ctor for the new-expression EH state
 public:
     T4F1C80Setup(char* name);
     char pad[0x1c24];
 };
-#endif
 
 // 0x4F1F50 — slot +0x64 (WM_USER) of the main menu: 0x17C1 (lobby launch)
 // opens the "MP Setup Screen", for a saved game found by its session guid
@@ -568,7 +554,6 @@ public:
 // SP5 cross-jumps the identical tails of the two `new` arms, the two 0x2418
 // error boxes and the 0x17B1/0x17B2 drop paths unless one copy calls its
 // callees by a second name (Alias_4F1F50).
-#ifndef MATCHED_NATIVE
 #include "ui/C_scr_game_views.hpp"
 // Second names for callees the identical arms share (batch 43 trick): call
 // targets are masked, but SP5 no longer cross-jumps the arms.
@@ -581,7 +566,6 @@ struct Alias_4F1F50
     void Box_4A5CE0(int t, PTRINT a2, int a3, int a4, int a5);   // = MessageBoxId_4A5CE0
 };
 #define AL4F1F50(p) ((Alias_4F1F50*)(p))
-#endif
 
 #include "ui/T4A22A0.hpp"
 extern void __cdecl sub_4EE210();
@@ -629,6 +613,8 @@ double __cdecl CpuSpeed_4BD830();   // defined in Source/ui/C_vt6251E4.cpp
 // binary order, the 0x6645C4 +0x6C argument read into a local first and the
 // +0x174 clear through an inline setter (both only fix VC6's register choice
 // for later temps), and `rect.x1 - field_c + k` for the two x positions.
+extern char g_str_stream_open_mp3_654658[];
+extern char g_str_stream_town_mp3_654648[];
 MATCH_FUNC(0x4EB4B0)
 C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
 {
@@ -1375,7 +1361,6 @@ void TRIBE_Screen_Main_Menu::ActivateButtons_4ED630(int a1)
         field_8c8->SetTextColor_4BBA80(0xfafafa, 0);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4ED7C0)
 C_vt6251E4_4ED7C0::~C_vt6251E4_4ED7C0()
 {
@@ -1467,7 +1452,6 @@ C_vt6251E4_4ED7C0::~C_vt6251E4_4ED7C0()
     Destroy_4A2120(&list_988);
     Destroy_4A2120(&field_98c);
 }
-#endif
 
 MATCH_FUNC(0x4EDC50)
 void __cdecl sub_4EDC50()
@@ -1517,10 +1501,7 @@ int TRIBE_Screen_Main_Menu::M_4EDC70()
     return ((TPicturePanel*)this)->Idle_4A1160();
 }
 
-#ifndef MATCHED_NATIVE
 #define CTL340(p) ((T4EE340Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EDD40)
 int TRIBE_Screen_Main_Menu::RefreshSessions_4EDD40()
 {
@@ -1628,10 +1609,8 @@ int TRIBE_Screen_Main_Menu::RefreshSessions_4EDD40()
     session_list_valid_a04 = 1;
     return ok;
 }
-#endif
 
 #define SCREENS (&g_panel_system_66ea48)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EE0A0)
 int TRIBE_Screen_Main_Menu::Key_4EE0A0(int key, int a2, int alt, int ctrl, int shift)
 {
@@ -1665,7 +1644,6 @@ int TRIBE_Screen_Main_Menu::Key_4EE0A0(int key, int a2, int alt, int ctrl, int s
     }
     return 0;
 }
-#endif
 
 // 0x4EE210 — do nothing when the +0x90 subobject is null; otherwise fill the
 // +0x08/+0x0C fields with 0x521090(0x654658/0x654648, 0, 0, 8) while they equal
@@ -1679,9 +1657,9 @@ void Free_4EE210()
     if (sub == 0)
         return;
     if ((((T4EE210Global*)ADDR(g_game_6645c4)))->field_8 == -1)
-        (((T4EE210Global*)ADDR(g_game_6645c4)))->field_8 = sub->LoadEx_521090(0x654658, 0, 0, 8);
+        (((T4EE210Global*)ADDR(g_game_6645c4)))->field_8 = sub->LoadEx_521090((PTRINT)g_str_stream_open_mp3_654658, 0, 0, 8);
     if ((((T4EE210Global*)ADDR(g_game_6645c4)))->field_c == -1)
-        (((T4EE210Global*)ADDR(g_game_6645c4)))->field_c = sub->LoadEx_521090(0x654648, 0, 0, 8);
+        (((T4EE210Global*)ADDR(g_game_6645c4)))->field_c = sub->LoadEx_521090((PTRINT)g_str_stream_town_mp3_654648, 0, 0, 8);
     if (g_740690 != 0)
         return;
     if ((((T4EE210Global*)ADDR(g_game_6645c4)))->field_84 != 0)
@@ -1722,10 +1700,7 @@ void sub_4EE2D0()
     }
 }
 
-#ifndef MATCHED_NATIVE
 #define REG340 g_registry_66451C
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EE340)
 int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
 {
@@ -1989,9 +1964,7 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
 base:
     return M_4A6360(from, code, p1, p2);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EEC90)
 int TRIBE_Screen_Main_Menu::OptionsPanel_4EEC90()
 {
@@ -2044,7 +2017,6 @@ int TRIBE_Screen_Main_Menu::OptionsPanel_4EEC90()
     SetCurrChild_4A1DD0((T6251Ctl*)list_988);
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x4EEFC0)
 int TRIBE_Screen_Main_Menu::ZonePanel_4EEFC0()
@@ -2101,7 +2073,6 @@ void TRIBE_Screen_Main_Menu::FillNameList_4EF0D0()
     field_8f4->SetPicture_FC((PTRINT)g_game_6645c4->M_41CE60(), 0);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EF220)
 int TRIBE_Screen_Main_Menu::Setup_4EF220()
 {
@@ -2200,9 +2171,7 @@ have_scn:
     SetRedraw_20(1);
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EF780)
 int TRIBE_Screen_Main_Menu::MultiplayerPanel_4EF780()
 {
@@ -2271,7 +2240,6 @@ found:
     SetRedraw_20(1);
     return 0;
 }
-#endif
 
 // 0x4EFB00 — mode 2 sub-panel: title string 0x2520, then three buttons
 // +0x854..+0x85C in a column at x=0x1DC (strings 0x242E/0x242F/0x2431, ids
@@ -2510,10 +2478,7 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
 done:;
 }
 
-#ifndef MATCHED_NATIVE
 #define NET480 ((T4F0480Net*)g_comm_handler_664520)
-#endif
-#ifndef MATCHED_NATIVE
 // Matched with: cases in body-address order, the 0x62E3B8 GUID test as an
 // if/else with the 0x5B44D0 call in both arms (a ternary gives cmpsb + sbb),
 // a 100-byte text buffer, and the +0x20 area read before the screen switch.
@@ -2699,7 +2664,6 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
         break;
     }
 }
-#endif
 
 MATCH_FUNC(0x4F0D70)
 void TRIBE_Screen_Main_Menu::FillServiceList_4F0D70()
@@ -2765,7 +2729,6 @@ void TRIBE_Screen_Main_Menu::SetTabRing_4F0F70(int a1)
     SetTabRing_D8(list, n);
 }
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strlen)
 MATCH_FUNC(0x4F1010)
 void TRIBE_Screen_Main_Menu::HostService_4F1010()
@@ -2809,9 +2772,7 @@ void TRIBE_Screen_Main_Menu::HostService_4F1010()
     RefreshSessions_4EDD40();
 }
 #pragma function(strlen)
-#endif
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4F1280)
 void TRIBE_Screen_Main_Menu::JoinNamed_4F1280(char* name)
@@ -2831,9 +2792,7 @@ void TRIBE_Screen_Main_Menu::JoinNamed_4F1280(char* name)
     RefreshSessions_4EDD40();
 }
 #pragma function(strcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F1390)
 void TRIBE_Screen_Main_Menu::Join_4F1390(PTRINT a1)
 {
@@ -2849,9 +2808,7 @@ void TRIBE_Screen_Main_Menu::Join_4F1390(PTRINT a1)
         HostSavedGame_4F1C80(a1);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy, strcat, strlen, strcmp)
 // The registry block has three arms with their own copies of the strcpy pair
 // and `flags[9] = 1` (newest entry already ours / shift the ten entries down /
@@ -3025,9 +2982,7 @@ int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
     return 0;
 }
 #pragma function(strcpy, strcat, strlen, strcmp)
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F1C80)
 int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(PTRINT a1)
 {
@@ -3080,12 +3035,8 @@ int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(PTRINT a1)
     }
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 #define AL4F1F50(p) ((Alias_4F1F50*)(p))
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F1F50)
 int TRIBE_Screen_Main_Menu::Msg_4F1F50(unsigned msg, int wp)
 {
@@ -3161,7 +3112,6 @@ int TRIBE_Screen_Main_Menu::Msg_4F1F50(unsigned msg, int wp)
     }
     return ((T4364F0*)this)->Other_4364F0(msg, wp);
 }
-#endif
 
 #pragma intrinsic(strcat)
 #pragma intrinsic(strcmp)

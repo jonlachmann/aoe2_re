@@ -223,6 +223,7 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 class TRIBE_Combat_Object;
 
 #include "sim/C_vt627094.hpp"
+#include "vtable.h"
 
 // sub_52AE00 (VA 0x52AE00) - member: when both +0x10 and +0x18 are set, calls
 // virtual slot 4 of the +0x18 object with field_10 and returns its short; else 0.
@@ -234,7 +235,7 @@ MATCH_FUNC(0x4107F0)
 InformationAIModule* InformationAIModule::Init_4107F0(int a4, int player)
 {
     Init_411450(g_str_infai_64D3BC, 0x3ed, player, a4);
-    vtbl_00 = (void*)0x61d4e8;
+    SET_VTABLE(this, 61D4E8);
     return this;
 }
 

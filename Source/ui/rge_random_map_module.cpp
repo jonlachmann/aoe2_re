@@ -70,6 +70,7 @@ typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 // `j++, p = &rows[j][x0]` step (VC6 then loads the next row before the test,
 // as orig); the box bounds are shared function-scope locals.
 #include "ui/RmMap_4C2790.hpp"
+#include "vtable.h"
 
 
 // 0x4BF1C0 — vtable-0x62363C grid constructor: store the literal vtable, the
@@ -79,7 +80,7 @@ typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 MATCH_FUNC(0x4BF1C0)
 RGE_RANDOM_MAP_MODULE* RGE_RANDOM_MAP_MODULE::Init_4BF1C0(PTRINT a1, PTRINT a2, char a3)
 {
-    *(int*)((char*)this) = 0x62363c;
+    SET_VTABLE(this, 62363C);
     field_04 = (RGE_RANDOM_MAP_MODULE*)a2;
     map = (void*)a1;
     if (a1)
@@ -133,7 +134,7 @@ MATCH_FUNC(0x4BF2A0)
 void RGE_RANDOM_MAP_MODULE::D_4BF2A0()
 {
     GridLink4BF6B0* l = children;
-    *(int*)this = 0x62363c;
+    SET_VTABLE(this, 62363C);
     while (l)
     {
         RGE_RANDOM_MAP_MODULE* o = l->obj;

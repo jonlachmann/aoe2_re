@@ -456,10 +456,6 @@ class CvApp_5B1190 : public CvAppBase_41C330 { public: ~CvApp_5B1190(); };
 // 0x5B1560 — unregister every dialog/screen panel from the 0x66EA48 panel
 // list (0x49F960 by name); a1 also drops the game screens and clears +0x149C.
 // Guest-only (guest panel list); native keeps the lifted/stub resolution.
-#ifndef MATCHED_NATIVE
-#define PANELS_5B1560 (&g_panel_system_66ea48)
-#undef PANELS_5B1560
-#endif // !MATCHED_NATIVE
 
 // 0x539A60's class (body in sim/C_vt627D48.cpp); the base's non-trivial
 // destructor keeps the `new` EH frame below.
@@ -553,10 +549,8 @@ public:
     T5B4590Media(int a, int b, int c);                // 0x500940
 };
 #include "app/T5B4590View.hpp"   // T5B4590View
-#define PANELS_5B4590 (&g_panel_system_66ea48)
 #define VIEW_5B4590 (((T5B4590View *)this->drawSystem_68))
 
-#undef PANELS_5B4590
 #undef VIEW_5B4590
 
 #endif // !MATCHED_NATIVE
@@ -587,9 +581,7 @@ class T4CFC10 { public: char pad_00[0xc9c]; T4CFC10(int a1); void PlayMusic_4D39
 class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, int a3); };
 class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
 class T4E91A0 { public: char pad_00[0x978]; T4E91A0(int a1, int a2, int a3, int a4); };
-#define PANELS_5B4B10 (&g_panel_system_66ea48)
 
-#undef PANELS_5B4B10
 #endif // !MATCHED_NATIVE
 
 // 0x5B50D0 — open the scenario-editor screens. Ends any video (+0x1474 ->
@@ -997,11 +989,8 @@ extern char g_75FF58;
 #undef CV_PTR
 #undef CV_CFG
 #undef CV_REGCTX
-#undef PANELS_5B1560
 #undef SND_5B1EB0
-#undef PANELS_5B4590
 #undef VIEW_5B4590
-#undef PANELS_5B4B10
 #undef SLOTS_5B88C0
 #undef WORLD_5B88C0
 #undef GAME_5B9430
@@ -1024,6 +1013,8 @@ extern char g_75FF58;
 #define CV_I32(o) (*(int*)((char*)this + (o)))
 #define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
 #pragma intrinsic(memset)
+extern char g_str_stopped_65D8BC[];
+extern char g_str_paused_65DBC8[];
 MATCH_FUNC(0x5B0EC0)
 CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
 {
@@ -1203,58 +1194,53 @@ CvApp_5B1190::~CvApp_5B1190()
 }
 #endif
 
-#ifndef MATCHED_NATIVE
-#define PANELS_5B1560 (&g_panel_system_66ea48)
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B1560)
 void TRIBE_Game::UnregisterPanels_5B1560(int a1)
 {
-    PANELS_5B1560->DestroyPanel_49F960("OKDialog");
-    PANELS_5B1560->DestroyPanel_49F960("YesNoDialog");
-    PANELS_5B1560->DestroyPanel_49F960("RestartDialog");
-    PANELS_5B1560->DestroyPanel_49F960("QuitGameDialog");
-    PANELS_5B1560->DestroyPanel_49F960("CloseProgramDialog");
-    PANELS_5B1560->DestroyPanel_49F960("QuitAndLoadDialog");
-    PANELS_5B1560->DestroyPanel_49F960("ResignDialog");
-    PANELS_5B1560->DestroyPanel_49F960("Quit Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("New Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Open Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Load Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("NewSaveDialog");
-    PANELS_5B1560->DestroyPanel_49F960("OpenSaveDialog");
-    PANELS_5B1560->DestroyPanel_49F960("QuitSaveDialog");
-    PANELS_5B1560->DestroyPanel_49F960("RestartReplayDialog");
-    PANELS_5B1560->DestroyPanel_49F960("SessionCancelledOKDialog");
-    PANELS_5B1560->DestroyPanel_49F960("Cancel Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Help Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("About Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Send Quick Message Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Mission Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Send Message Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Vote System Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Diplomacy Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Menu Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Objective Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Object List Dialog");
-    PANELS_5B1560->DestroyPanel_49F960("Save Game Screen");
-    PANELS_5B1560->DestroyPanel_49F960("Load Saved Game Screen");
-    PANELS_5B1560->DestroyPanel_49F960("Load Multiplayer Saved Game Screen");
-    PANELS_5B1560->DestroyPanel_49F960("End Screen");
-    PANELS_5B1560->DestroyPanel_49F960("Aftermath Screen");
-    PANELS_5B1560->DestroyPanel_49F960("Achievements Screen");
-    PANELS_5B1560->DestroyPanel_49F960("Multiplayer Wait Screen");
-    PANELS_5B1560->DestroyPanel_49F960("Multiplayer Disconnect Screen");
-    PANELS_5B1560->DestroyPanel_49F960("Multiplayer Save Game Screen");
-    PANELS_5B1560->DestroyPanel_49F960("One Button Tech Tree Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("OKDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("YesNoDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("RestartDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("QuitGameDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("CloseProgramDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("QuitAndLoadDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("ResignDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Quit Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("New Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Open Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Load Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("NewSaveDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("OpenSaveDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("QuitSaveDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("RestartReplayDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("SessionCancelledOKDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Help Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("About Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Send Quick Message Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Mission Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Send Message Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Vote System Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Diplomacy Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Objective Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Object List Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Save Game Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Load Saved Game Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Load Multiplayer Saved Game Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("End Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Aftermath Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Achievements Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Multiplayer Wait Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Multiplayer Disconnect Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Multiplayer Save Game Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("One Button Tech Tree Screen");
     if (a1 != 0)
     {
-        PANELS_5B1560->DestroyPanel_49F960("Game Screen");
-        PANELS_5B1560->DestroyPanel_49F960("Combat Comparison Run Screen");
+        g_panel_system_66ea48.DestroyPanel_49F960("Game Screen");
+        g_panel_system_66ea48.DestroyPanel_49F960("Combat Comparison Run Screen");
         screen_game_149c = 0;
     }
 }
-#endif
 
 #define CV_CFG() ((char*)this->progInfo_24)
 #define CV_PTR(o) (*(char**)((char*)this + (o)))
@@ -2134,9 +2120,6 @@ unsigned char TRIBE_Game::Get_5B4580()
 }
 
 #ifndef MATCHED_NATIVE
-#define PANELS_5B4590 (&g_panel_system_66ea48)
-#endif
-#ifndef MATCHED_NATIVE
 #define VIEW_5B4590 (((T5B4590View *)this->drawSystem_68))
 #endif
 #pragma function(strcpy)
@@ -2181,10 +2164,10 @@ int TRIBE_Game::StartMovie_5B4590(int id, char* name)
                     goto fail;
                 if (custom)
                 {
-                    PANELS_5B4590->SetCurrentPanel_49F770("Custom Multimedia Screen", 0);
+                    g_panel_system_66ea48.SetCurrentPanel_49F770("Custom Multimedia Screen", 0);
                     return 1;
                 }
-                PANELS_5B4590->SetCurrentPanel_49F770("Multimedia Screen", 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Multimedia Screen", 0);
                 return 1;
             }
         }
@@ -2266,9 +2249,6 @@ extern "C" long __stdcall WndProc_5B4AE0(void* hwnd, unsigned msg, unsigned wp, 
 #endif
 
 #ifndef MATCHED_NATIVE
-#define PANELS_5B4B10 (&g_panel_system_66ea48)
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B4B10)
 void TRIBE_Game::Hook_5B4B10(int a1)
 {
@@ -2293,7 +2273,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
     {
         if (g_movie_75ff3c != 0)
         {
-            PANELS_5B4B10->SetCurrentPanel_49F770("Blank Screen", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
             delete g_movie_75ff3c;
             g_movie_75ff3c = 0;
         }
@@ -2307,7 +2287,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         {
             if (world_41C != 0 && Get_5B4560() != 8)
             {
-                PANELS_5B4B10->SetCurrentPanel_49F770("Blank Screen", 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
                 M_421F40();
                 UnregisterPanels_5B1560(0);
                 if (new T4CFC10(M_5BC350(2)) == 0)
@@ -2315,7 +2295,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
                     GameOver_5B5360();
                     return;
                 }
-                PANELS_5B4B10->SetCurrentPanel_49F770("Achievements Screen", 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Achievements Screen", 0);
                 return;
             }
             GameOver_5B5360();
@@ -2373,7 +2353,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
             break;
         }
         new T51E060(name, 0, ((T5B4B10Scen*)world_41C->obj_6c)->field_19f0);
-        PANELS_5B4B10->SetCurrentPanel_49F770("Mission Dialog", 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Mission Dialog", 0);
         break;
     }
     case 4:
@@ -2382,7 +2362,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
             EndVideo_5BC7C0();
         if (world_41C == 0)
             break;
-        PANELS_5B4B10->SetCurrentPanel_49F770("Blank Screen", 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
         M_421F40();
         UnregisterPanels_5B1560(0);
         T4CFC10* scr = new T4CFC10(M_5BC350(2));
@@ -2400,12 +2380,12 @@ void TRIBE_Game::Hook_5B4B10(int a1)
                 n = ((T5B4B10Scen*)world_41C->obj_6c)->GetStr_4CFA00(3);
             if (n != 0 && *n != 0 && new T4D3C60() != 0)
             {
-                PANELS_5B4B10->SetCurrentPanel_49F770("Aftermath Screen", 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Aftermath Screen", 0);
                 scr->PlayMusic_4D3970();
                 return;
             }
         }
-        PANELS_5B4B10->SetCurrentPanel_49F770("Achievements Screen", 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Achievements Screen", 0);
         break;
     }
     case 6:
@@ -2414,19 +2394,19 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         if (world_41C != 0)
         {
             new T4E91A0(0, 0, 0, 0);
-            PANELS_5B4B10->SetCurrentPanel_49F770("Game Mission Dialog", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Mission Dialog", 0);
         }
         else
         {
             new T4E91A0(0, 0, 0, 0);
-            PANELS_5B4B10->SetCurrentPanel_49F770("Game Mission Dialog", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Mission Dialog", 0);
         }
         break;
     case 8:
     case 9:
         if (this->videoPlaying_1474 != 0)
             EndVideo_5BC7C0();
-        PANELS_5B4B10->SetCurrentPanel_49F770("Campaign Game Screen", 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Campaign Game Screen", 0);
         break;
     }
 }
@@ -5119,171 +5099,12 @@ int __stdcall sub_5BB240(TRIBE_Game* a1, int a2, unsigned int a3, int a4, int a5
 // the menu is busy, else every 0.5 s rebuild the player-list text (string
 // 0x454 + names of players 1..8) into the 0x655084 panel; 4/5/6 = one-shot
 // 0x75FF35 scene rescan, then the +0x149C 0x4DB890 refresh. Clears +0x1C54
-// and returns the tick result. The native build keeps its own host path.
+// and returns the tick result.
 // `i = 1` sits just before the +0x1C54 store: that's what keeps the constant
 // 1 in ebx for the whole function as VC6 did.
 MATCH_FUNC(0x5BB2D0)
 int TRIBE_Game::Idle_5BB2D0()
 {
-#ifdef MATCHED_NATIVE
-    ++g_cvt_idle_hits;
-    char* self = (char*)this;
-    int v2 = 1;
-    void* bulk = GuestPtr(0x75ff3c);
-    if (bulk != 0 && ((S50GetBulk*)bulk)->Get_501950() != 0)
-        Hook_5B4B10(1);
-
-    if (*(int*)(self + 0x1c58) != 0)
-    {
-        if ((int)g_iat_timeGetTime_61C3C8() - *(int*)(self + 0x1c5c) <= 0x7530)
-        {
-            S434530* cfg = g_comm_handler_664520 != 0 ? g_comm_handler_664520->lobby_15f0 : 0;
-            if (cfg != 0)
-                Receive_433ED0(cfg);
-        }
-        else
-        {
-            *(int*)(self + 0x1c58) = 0;
-            S434530* cfg = g_comm_handler_664520 != 0 ? g_comm_handler_664520->lobby_15f0 : 0;
-            if (cfg != 0 && *(int*)((char*)cfg + 380) == 0)
-                new_5F8F60(2032);
-            g_panel_system_66ea48.SetCurrentPanel_49F770((const char*)*(int*)g_str_mp_setup_screen_6504E8, 0);
-            g_panel_system_66ea48.DestroyPanel_49F960((const char*)*(int*)g_str_status_screen_64D90C);
-            if (g_low_memory_664538 != 0)
-            {
-                if (g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
-                {
-                    char* v3 = ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::GetStringStatic_41C900((PTRINT)(size_t)this);
-                    MessageBox_4A5D40((PTRINT)(size_t)v3, (char*)ADDR(0x7df), 0, 400, 190);
-                }
-                g_low_memory_664538 = 0;
-            }
-        }
-    }
-
-    int result = ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::Idle_420450();
-    int v15 = result;
-    if (result != 0)
-    {
-        if (*(int*)(self + 0x1c54) != 0)
-            return 0;
-        int v6 = *(int*)(self + 0x1d8);
-        *(int*)(self + 0x1c54) = 1;
-        if (v6 != 1 || *(int*)(self + 0x1460) == 0)
-        {
-            if (v6 == 3)
-            {
-                if (Hook_42F640(*(void**)(self + 0x1b0)) != 0)
-                {
-                    Hook_5B9DF0(this);
-                }
-                else if ((int)g_iat_timeGetTime_61C3C8() - g_idle_time_75ff50 >= 0x1f4)
-                {
-                    char v17[2304];
-                    ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::GetString_41C920(
-                        1108, v17, 2304);
-                    strcat(v17, g_str_x_652D84);
-                    do
-                    {
-                        void* sub = *(void**)(self + 0x1b0);
-                        if (v2 != ((C_cluster_42A9F0*)sub)->GetMe_42D470()
-                            && IsHumanPlayer_42D610(sub, v2) != 0)
-                        {
-                            strcat(v17, g_str_x_652D84);
-                            strcat(v17, PlayerLabel_425530(sub, v2));
-                        }
-                        ++v2;
-                    } while (v2 < 9);
-                    void* v7 = FindPanel_49F630(*(int*)g_str_multiplayer_wait_screen_655084);
-                    if (v7 != 0)
-                        ((S4FFDE0*)v7)->SetText_4FFDE0((PTRINT)(size_t)v17);
-                    g_idle_time_75ff50 = (int)g_iat_timeGetTime_61C3C8();
-                }
-            }
-            else if ((v6 == 4 || v6 == 6 || v6 == 5)
-                     && g_6645b4 == 0)
-            {
-                if (g_75ff35 != 0)
-                {
-                    g_75ff35 = 0;
-                    TCommunications_Handler* base = g_comm_handler_664520;
-                    if (base != 0 && base->IsHost_42D490() != 0)
-                    {
-                        PTRINT v8 = *(int*)(self + 0x41c);
-                        if (v8 != 0 && *(int*)(v8 + 504) == 0)
-                        {
-                            Hook_421E60();
-                            PTRINT v9 = *(int*)(self + 0x41c);
-                            if (*(short*)(v9 + 72) > 1)
-                            {
-                                do
-                                {
-                                    void* v10 = *(void**)(*(int*)(v9 + 76) + 4 * v2);
-                                    if (((S48F970Get*)v10)->Get_48F970() != 0
-                                        && *(int*)((char*)v10 + 1050 * 4) == 0)
-                                    {
-                                        if (*(int*)(*(int*)(self + 0x41c) + 504) == 0)
-                                        {
-                                            int i;
-                                            for (i = 0; i < *(short*)(self + 0x88); ++i)
-                                            {
-                                                void* v12 = *(void**)(*(int*)(self + 0x8c) + 4 * i);
-                                                if (v12 != 0 && IsPlaying_520C40(v12) != 0)
-                                                    Stop_520BA0(v12);
-                                            }
-                                            PTRINT v13 = *(int*)(self + 0x41c);
-                                            int j;
-                                            for (j = 0; j < *(short*)(v13 + 56); ++j)
-                                            {
-                                                if (*(void**)(*(int*)(v13 + 60) + 4 * j) != 0)
-                                                    Stop_5200A0();
-                                                v13 = *(int*)(self + 0x41c);
-                                            }
-                                            InitScripts_5C9A50((void*)(size_t)*(int*)(self + 0x41c));
-                                        }
-                                        Hook_Vt16(v10);
-                                    }
-                                    v9 = *(int*)(self + 0x41c);
-                                    ++v2;
-                                } while (v2 < *(short*)(v9 + 72));
-                            }
-                            if (*(int*)(*(int*)(self + 0x41c) + 504) != 0)
-                                ResetScripts_5C9DC0();
-                        }
-                    }
-                }
-                if (*(int*)(self + 0x149c) != 0)
-                    Tick_4DB890();
-            }
-        }
-        else
-        {
-            if ((int)g_iat_timeGetTime_61C3C8() - *(int*)(self + 0x1470) >= 0x3e8)
-            {
-                char lParam[100];
-                void* hwnd = *(void**)(self + 0x1460);
-                Hook_SendMessageA(hwnd, 0x46a, 0x64, (PTRINT)(size_t)lParam);
-                char* expect = (char*)GuestPtr(0x65d8bc);
-                if (lParam[0] == 0 || strcmp(lParam, expect) == 0)
-                {
-                    Hook_5B4B10(1);
-                }
-                else if (*(int*)(self + 0x146c) == 0
-                         && strcmp(lParam, (char*)GuestPtr(0x65dbc8)) == 0)
-                {
-                    Hook_SendMessageA(hwnd, 0x855, 0, 0);
-                    *(int*)(self + 0x1470) = (int)g_iat_timeGetTime_61C3C8();
-                    goto idle_done;
-                }
-                *(int*)(self + 0x1470) = (int)g_iat_timeGetTime_61C3C8();
-            }
-        }
-    idle_done:
-        result = v15;
-        *(int*)(self + 0x1c54) = 0;
-    }
-    return result;
-#else
     int i;
     if (g_movie_75ff3c != 0 && ((S50GetBulk*)g_movie_75ff3c)->Get_501950() != 0)
         Hook_5B4B10(1);
@@ -5308,7 +5129,7 @@ int TRIBE_Game::Idle_5BB2D0()
                 g_panel_system_66ea48.DestroyPanel_49F960(g_str_status_screen_64D90C);
                 if (g_low_memory_664538 != 0)
                 {
-                    T4A5D40* scr = (T4A5D40*)PANELS_5BB->GetCurrentPanel_49F620();
+                    T4A5D40* scr = (T4A5D40*)g_panel_system_66ea48.GetCurrentPanel_49F620();
                     if (scr != 0)
                         scr->MessageBox_4A5D40(GetStringStatic_020(0x7df), 0, 400, 0xbe, 1);
                     g_low_memory_664538 = 0;
@@ -5364,7 +5185,7 @@ int TRIBE_Game::Idle_5BB2D0()
                 }
                 i++;
             } while (i < 9);
-            T5BB_Text* t = (T5BB_Text*)PANELS_5BB->FindPanel_49F630(g_str_multiplayer_wait_screen_655084);
+            T5BB_Text* t = (T5BB_Text*)g_panel_system_66ea48.FindPanel_49F630(g_str_multiplayer_wait_screen_655084);
             if (t != 0)
                 t->SetText_4FFDE0(text);
             g_idle_time_75ff50 = timeGetTime();
@@ -5413,7 +5234,6 @@ int TRIBE_Game::Idle_5BB2D0()
 done:
     field_1C54 = 0;
     return result;
-#endif
 }
 
 MATCH_FUNC(0x5BB840)
