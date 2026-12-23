@@ -947,7 +947,7 @@ Pragmas
 - A pointer local for the first member read (`t = tech_80c; t->Find(...)`) can raise `this` above another callee-saved candidate (0x456360).
 - Overload pitfall: `F(0)` binds to the int overload, so two identical tails can't cross-jump; write `(const char*)0` (0x45A820).
 - A float local compared inside a nested `if (vy >= 0)` gives `fld; fst [local]; fcomp`; with `&&` in one condition it is copied through an integer register (0x4511A0).
-- Pure-getter call order in a commutative sum (0x44B500, 0x459400) is whitelisted in check_calls.py KNOWN. No spelling in the function fixes it, but the order in which the class DECLARES the two getters moves it (wave 12, d1cff4df: x before width in `C_vt621F6C.hpp` cleared two mismatches of this kind). Whether that also makes these two KNOWN entries superfluous is not checked.
+- Pure-getter call order in a commutative sum (0x44B500, 0x459400): the order in which the class DECLARES the two getters decides it, no spelling in the function does (wave 12, d1cff4df: x before width in `C_vt621F6C.hpp`). Both call the right getters since then; check_calls.py has no exceptions left.
 - An inline helper taking a local by reference (`AddXZ(p, pos)`) stops VC6 caching member reads in stack temps (0x46BC20); `Add(sum, u->Get())` with a `const Vector3&` param adds straight from the returned temporary (`fadd [eax]`, 0x46D500).
 - A vector copy into a member through a pointer base (`lea r,[esi+off]`) comes from an inline setter on a view of the enclosing record (`((Rec*)&target_34C)->Set(v, r)`), not a pointer local or struct assignment (0x46E2D0, 0x46FE80).
 - Dead stores the original keeps (a reset then overwrites) come from an inline `Reset()` on a record view (0x46FE80).
