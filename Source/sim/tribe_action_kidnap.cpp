@@ -365,35 +365,10 @@ void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
 #endif
 
 #ifndef MATCHED_NATIVE
-// WIP: 47 instructions differ (was 52; permute: parenthesised Get_5EA420 negation and replaced return 0 with break in case 6 guard, equivalent to final return 0). Left: remaining register/scheduling differences.
-// WIP 2026-12-17 (Scripts/guided_search.py) blk 9 -> 1: case 11 ends with `break` (shared final return 0); left: which SetState arm keeps the inline `xor al,al; ret` tail (6 vs 8).
-// blk-near 2026-12-18: 6 tries + guided_search, best blk 1 (baseline), no drop.
-// Left: shared return tail sits after SetState(8) (case7) vs orig after SetState(6) (case4 inner 1/2).
-// Tried case4 explicit return (1), case8 break (1), case7 goto done label (9), case7 return 0 (28),
-// inner switch case order swap (18), case7 condition operand swap (13).
-// close-wave 2026-12-18: an explicit `default: return 0;` (anywhere in the switch, or case 4 falling
-// into it) puts the shared `xor al,al; ret` after case 4's SetState(6) like the orig and gives case 6
-// its own AI test and case 8 its own SetState(8) copies, but the epilog join's pred list turns
-// ascending (jumps.sh), so the fail tail is kept in case 11 (L343) instead of case 7's attach fail:
-// best blk 7 (case 11 return 0, case 4 inner fail break, case 6 fail return 0). About 850
-// return/break combinations over the fail copies and exits (scripted): nothing below 7. Inverted case 7 test, inner
-// default:, explicit if-return forms: all 1 (C1 normalises them).
-// 2026-12-22 wave 9 (1): the bytes are identical except jump targets (the long `ja 0x1dd` jcc's are the 24
-// extra bytes): only the shared `xor al,al; pop esi; ret` join sits after case 7's SetState(8) instead of
-// case 4's SetState(6). The original routes case 4's and case 7's `!target_10` fails into case 11's AI test
-// and case 11's Notify into case 7's attach-fail copy. Full 2^9 break <-> `return 0` product over the
-// nine case-level breaks (no default): 1 at best (16 combos); gotos into case 11's AI test / case 7's
-// Notify+SetState (with and without `default: return 0`): 17..59.
-// 2026-12-23 wave 10 (1, diagnosis with gta2_re's ildump C2, built privately): the join is placed by dupB, not
-// by the RPO layout. After the 2nd FlowOpts our layout ends [case 7's SetState(8) head][`mov ecx,esi; call`
-// tail kept from the n=2 SetState merges][xor al,al = the final return 0][epilog], so the return-0 block
-// is fallen into and dupB's first loop moves that whole chain up behind case 7's `jmp` (L461). For the
-// original's place dupB must find nothing falling into the return-0 block, so its first loop moves it
-// behind the first `jmp` to it, case 4's SetState(6) break: i.e. the original's SetState tails were not
-// merged into a copy in front of the final return. Case-7 test spellings (else-if, nested, && break/return),
-// empty cases / default: break, return cases first or mid: 1 or worse. The six fail guards (cases 11, 4, 6, 7,
-// 7's holder test, 8) as `if (x) {rest} else {fail}` arms, full 2^6 product: 1 at best (cases 11 / 4 no-ops).
-WIP_FUNC(0x53ECA0)
+// MATCH (2026-12-23): case 7 is one if / else if with a shared break; which SetState / Notify copy survives
+// cross-jumping, and where the shared `xor al,al` sits, follows from each exit's break / `return 0` choice
+// (found by sampling the split over all exits together, not one at a time).
+MATCH_FUNC(0x53ECA0)
 char C_vt628280_53ECA0::Update_53ECA0()
 {
     if (target_id_18 != -1 && !unit_08->player_0c->world_8c->GetObject_5EA420(target_id_18))
@@ -417,23 +392,24 @@ char C_vt628280_53ECA0::Update_53ECA0()
         SetState_5C(0xd);
         break;
     case 4:
-        if (!target_10) {
+        if (target_10) {
+            switch (actions_34->Status_10()) {
+            case 3:
+            case 4:
+            case 5:
+                if (unit_08->AI_52BDA0())
+                    unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
+                SetState_5C(0xd);
+                break;
+            case 1:
+            case 2:
+                SetState_5C(6);
+                return 0;
+            }
+        } else {
             if (unit_08->AI_52BDA0())
                 unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
             SetState_5C(0xd);
-            return 0;
-        }
-        switch (actions_34->Status_10()) {
-        case 3:
-        case 4:
-        case 5:
-            if (unit_08->AI_52BDA0())
-                unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
-            SetState_5C(0xd);
-            return 0;
-        case 1:
-        case 2:
-            SetState_5C(6);
             break;
         }
         break;
@@ -452,7 +428,7 @@ char C_vt628280_53ECA0::Update_53ECA0()
             if (unit_08->AI_52BDA0())
                 unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
             SetState_5C(0xd);
-            return 0;
+            break;
         }
         if (!target_10->holder_20) {
             target_10->Attach_E0(unit_08, 0);
@@ -463,9 +439,7 @@ char C_vt628280_53ECA0::Update_53ECA0()
                 return 0;
             }
             unit_08->Res_88(0x39, 1.0f);
-            return 0;
-        }
-        if (unit_08->tasks_18->Has_28(unit_08->task_10) == 1 || !(unit_08->task_10->sequence_type_70 & 1))
+        } else if (unit_08->tasks_18->Has_28(unit_08->task_10) == 1 || !(unit_08->task_10->sequence_type_70 & 1))
             SetState_5C(8);
         break;
     case 8:
@@ -488,7 +462,7 @@ char C_vt628280_53ECA0::Update_53ECA0()
         case 5:
             timer_2c = 3.0f;
             unit_08->Retry_2EC();
-            return 0;
+            break;
         case 1:
         case 2: {
             T49AD80List* g = unit_08->group_24;
@@ -500,7 +474,7 @@ char C_vt628280_53ECA0::Update_53ECA0()
                 if (unit_08->AI_52BDA0())
                     unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1fa, 0x277, 0, 0);
                 SetState_5C(1);
-                return 0;
+                break;
             }
             if (unit_08->AI_52BDA0())
                 unit_08->Notify_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x277, 0, 0);
