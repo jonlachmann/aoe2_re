@@ -2753,92 +2753,35 @@ void TribeTechHelpScreen::M_455930()
 // lowest box bottom (+0x2E0 / row +0x4054); then close the gap between the
 // 0x256..0xEC and the 0x48..0x9B column pairs (shift the later columns and
 // their row cells left, shrink the tree width +0xDD0).
-// WIP: 1536 vs 1540 B, ~78 diff lines (mostly shifted jumps); logic and block
-// layout right. Left: (1) frame slots of h and i swapped ([0x1C]/[0x18]: ours h
-// reaches its 4th memory ref first, a slot-list tie); (2) the original copies k
-// into ebp for the search's entry test (`mov ebp,ecx; cmp ebp,eax`); (3) found
-// block: the original computes h + t (lea) before the t < 0 test and keeps two
-// -1 copies (loop exit and t < 0), ours sinks h + t into the else arm and
-// cross-jumps the -1 arms; (4) the original reloads ch into ebp inside the
-// inner max loop, ours hoists it. Fixed so far: re-reading +0x2A0 in both
-// tests (a cached `marked` let VC6 thread the f210 == 6 path past the second
-// test), a separate `first` for loop 3 (puts the id spill store after the
-// loop), declaration order h/group first (permute.py). Tried: direct top/bot
-// forms, ternaries, b = h; b += t, a block-scoped search counter, k = i guard
-// shapes, a named max-loop temp.
-// W9: block map of the search: the zero-trip test and the id-mismatch exit
-// jump into the t < 0 arm (-1 block after the found block), only the loop's
-// fall-through exit has its own -1 block. A goto shape (none:/found:/set:)
-// merges all -1 blocks (95; reordered stores 101). The entry test on an ebp
-// copy of k hints at a separate guard variable.
-// blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 23 (baseline), no drop.
-// Tried moving int i declaration before h/group (23), split int h declaration/assignment (23); guided_search 23 -> 23 (20 -> 20).
-// 2026-12-20: `top = -1; bot = -1;` (top first) in the t < 0 arm keeps both -1 blocks like the original
-// (ours had cross-jumped it into the found arm's top store) but blk stays 23: the zero-trip and id-mismatch
-// exits still go to the !ok copy (orig: to the t < 0 copy; jumps.sh: the two 13-byte -1 blocks are under the
-// cross-jump cost, so the original routes them there in the source). goto none/found shapes 28-34, while 102.
-// 2026-12-21: the found block written inside the search loop (`t = ..; b = h + t; if (t < 0) break;
-// bot = b; top = t; goto join;` then the -1 pair after the loop) reproduces the original's entry
-// test (`mov ebp,ecx; cmp ebp,eax`, the rotated for's guard) but VC6 moves the found block after the
-// max computation (24); goto none/found shapes 26. Not committed.
-// 2026-12-21 wave 5 (23 -> 20): top before bot in both t arms (`top = t; bot = b;`, `top = -1; bot = -1;`;
-// adjacent-statement swap sweep).
-// 2026-12-22 wave 8 (20 -> 17): the search's id-mismatch exit and an explicit `k = i; if (k >= count)`
-// guard `goto none`, a label inside the t < 0 arm (the original's shared -1 block); the loop's
-// fall-off keeps its own -1 block and `b = h + t` now sits before the t < 0 test (lea) as in the
-// original. Left: the guard compares an ebp copy of k (`mov ebp,ecx; cmp ebp,eax`), `lea ecx,[edx+eax]`
-// operand order (h base), h/i frame slots swapped, ch reloaded into ebp in the max loop. k0/i guards,
-// do-while (24..67), `t + h`: no gain; declmoveg/initx/swap2/sinkinc/namesub2/argloc: 17.
-// 2026-12-23 wave 11 (17 -> 13): all scalars zeroed at the declaration, then h/group/ch set. A `t = -1`
-// search result without the gotos: 21 at best; a 17-dimension form search (cs.py): 15.
-// 2026-12-23 wave 11 round 2 (13 -> 12, gotos gone): the search as an inline helper that returns the marked
-// column's top or -1. That gives the original's ebp copy of the start index, the h/i frame slots and the ch
-// reload in the max loop, all at once. Left: `h + t` is computed before the `t < 0` test in the original (ours
-// sinks it into the else arm: 21 spellings, 12..68) and the zero registers of the loop's preheader. A joint search
-// over 27 choices (initialisers, own loop variables, helper shapes): 12.
-static inline int Top_455D00(TribeTechHelpScreen* s, int i, int cur)
+// 2026-12-23 wave 12, agent GG (12 -> 0): the search helper returns found / not found and hands out both edges, so
+// h + t is formed before the t < 0 test. The row's +0x4054 is stored in both arms, and t and b start at 0.
+static inline int MarkedEdges_455D00(TribeTechHelpScreen* s, int i, int cur, int h, int* t, int* b)
 {
     for (int k = i; k < s->colCount_7f8; k++) {
         if (cur != s->cols_7fc[k].id_4)
-            return -1;
-        if (s->cols_7fc[k].f2a0 == 1)
-            return s->cols_7fc[k].f294;
+            return 0;
+        if (s->cols_7fc[k].f2a0 == 1) {
+            *t = s->cols_7fc[k].f294;
+            *b = h + *t;
+            return 1;
+        }
     }
-    return -1;
+    return 0;
 }
-// Wave 12: still 12. ~5000 more bodies (search written with and without a
-// helper, helper with out parameters, index search, t / bot / top set in the
-// loop). Setting both t and b before the loop's break gives the original's
-// lea before `t < 0`, but then loses the ebp copy of the start index; no body
-// had both.
-// 2026-12-23 wave 12 (12, unchanged): written blind, same logic as below. About 10000 bodies. A helper returning a found
-// flag gives the original's zero register, but the lower scores (10) dropped the `t < 0` test. `hi = 0` first has the
-// original's block structure (two -1 arms) at 21.
-// 2026-12-23 wave 12, sweep lead (12, unchanged): the lead at 6 is wrong, it stores 0 instead of the group number. Two residues
-// are left and no body has both right: the zero register at the last loop's test, and h + t formed before `t < 0`. A helper that
-// returns found (with `if (!found) t = -1`) gives the second one and the original's block layout, but at 21.
-WIP_FUNC(0x455D00)
+MATCH_FUNC(0x455D00)
 void TribeTechHelpScreen::AlignColumns_455D00()
 {
-    int h;
-    int group = 0;
-    int ch = 0;
-    int last = 0;
+    int i, k, r, c;
+    int last;
     int top = 0;
     int bot = 0;
-    int first = 0;
-    int id = 0;
-    int cur = 0;
-    int p = 0;
-    int q = 0;
-    int x0 = 0;
-    int d = 0;
-    int kind = 0;
-    h = fe48;
-    group = 1;
-    int i;
-    int k;
-    ch = fe50;
+    int first, cur_id;
+    int t = 0;
+    int b = 0;
+    int from, to, x, shift;
+    int group = 1;
+    int h = fe48;
+    int cell_h = fe50;
     for (i = 0; i < colCount_7f8; i++) {
         if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f18 >= 0 && BoxCount_456360(cols_7fc[i].f18) % 2 == 0)
             cols_7fc[i].f290 += (fe4c + 3) / 2;
@@ -2854,8 +2797,6 @@ void TribeTechHelpScreen::AlignColumns_455D00()
     }
     top = -1;
     bot = -1;
-    int t;
-    int b;
     first = cols_7fc[0].id_4;
     for (k = 0; k < colCount_7f8; k++) {
         if (first != cols_7fc[k].id_4)
@@ -2865,96 +2806,100 @@ void TribeTechHelpScreen::AlignColumns_455D00()
             bot = h + top;
         }
     }
-    id = first;
+    cur_id = first;
     for (i = 0; i < colCount_7f8; i++) {
-        cur = cols_7fc[i].id_4;
-        if (id != cur) {
-            t = Top_455D00(this, i, cur);
-            b = h + t;
-            if (t < 0) {
+        if (cur_id != cols_7fc[i].id_4) {
+            if (!MarkedEdges_455D00(this, i, cols_7fc[i].id_4, h, &t, &b)) {
+                top = -1;
+                bot = -1;
+            } else if (t < 0) {
                 top = -1;
                 bot = -1;
             } else {
                 top = t;
                 bot = b;
             }
-            id = cur;
+            cur_id = cols_7fc[i].id_4;
         }
-        int max;
-        if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f210 == 6) {
-            max = cols_7fc[i].f294 + h;
-        } else {
-            max = -1;
-            for (int r = 0; r < 5; r++)
-                for (int c = 0; c < 5; c++)
-                    if (max < rows_804[i].cell[r][c].f284 + ch)
-                        max = rows_804[i].cell[r][c].f284 + ch;
+        if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f210 == 6)
+            t = cols_7fc[i].f294 + h;
+        else {
+            t = -1;
+            for (r = 0; r < 5; r++) {
+                for (c = 0; c < 5; c++) {
+                    if (t < rows_804[i].cell[r][c].f284 + cell_h)
+                        t = rows_804[i].cell[r][c].f284 + cell_h;
+                }
+            }
         }
         if (cols_7fc[i].f2a0 == 1) {
             cols_7fc[i].f2dc = top;
-            cols_7fc[i].f2e0 = max;
+            cols_7fc[i].f2e0 = t;
             rows_804[i].f4058 = top;
+            rows_804[i].f4054 = t;
         } else {
             cols_7fc[i].f2dc = bot;
-            cols_7fc[i].f2e0 = max;
+            cols_7fc[i].f2e0 = t;
             rows_804[i].f4058 = bot;
+            rows_804[i].f4054 = t;
         }
-        rows_804[i].f4054 = max;
     }
-    p = -1;
-    q = -1;
+    from = -1;
+    to = -1;
     for (i = 0; i < colCount_7f8; i++) {
         if (cols_7fc[i].f1c == 0x256)
-            p = i;
+            from = i;
         if (cols_7fc[i].f1c == 0xec)
-            q = i;
-        if (p >= 0 && q >= 0)
+            to = i;
+        if (from >= 0 && to >= 0)
             break;
     }
-    if (p >= 0 && q >= 0) {
-        x0 = cols_7fc[p].f290;
-        d = cols_7fc[q].f290 - x0;
-        if (d > 0) {
-            for (k = p; k <= q; k++)
-                cols_7fc[k].f290 = x0;
-            for (k = q + 1; k < colCount_7f8; k++) {
-                cols_7fc[k].f290 -= d;
-                for (int r = 0; r < 5; r++)
-                    for (int c = 0; c < 5; c++) {
-                        kind = rows_804[k].cell[r][c].kind_204;
-                        if (kind == 4 || kind == 3 || kind == 5)
-                            rows_804[k].cell[r][c].f280 -= d;
+    if (from >= 0 && to >= 0) {
+        x = cols_7fc[from].f290;
+        shift = cols_7fc[to].f290 - x;
+        if (shift > 0) {
+            for (i = from; i <= to; i++)
+                cols_7fc[i].f290 = x;
+            for (i = to + 1; i < colCount_7f8; i++) {
+                cols_7fc[i].f290 -= shift;
+                for (r = 0; r < 5; r++) {
+                    for (c = 0; c < 5; c++) {
+                        if (rows_804[i].cell[r][c].kind_204 == 4 || rows_804[i].cell[r][c].kind_204 == 3
+                            || rows_804[i].cell[r][c].kind_204 == 5)
+                            rows_804[i].cell[r][c].f280 -= shift;
                     }
+                }
             }
-            fdd0 += 0x14 - d;
+            fdd0 += 0x14 - shift;
         }
     }
-    p = -1;
-    q = -1;
+    from = -1;
+    to = -1;
     for (i = 0; i < colCount_7f8; i++) {
         if (cols_7fc[i].f1c == 0x48)
-            p = i;
+            from = i;
         if (cols_7fc[i].f1c == 0x9b)
-            q = i;
-        if (p >= 0 && q >= 0)
+            to = i;
+        if (from >= 0 && to >= 0)
             break;
     }
-    if (p >= 0 && q >= 0) {
-        x0 = cols_7fc[p].f290;
-        d = cols_7fc[q].f290 - x0;
-        if (d > 0) {
-            for (k = p; k <= q; k++)
-                cols_7fc[k].f290 = x0;
-            for (k = q + 1; k < colCount_7f8; k++) {
-                cols_7fc[k].f290 -= d;
-                for (int r = 0; r < 5; r++)
-                    for (int c = 0; c < 5; c++) {
-                        kind = rows_804[k].cell[r][c].kind_204;
-                        if (kind == 4 || kind == 3 || kind == 5)
-                            rows_804[k].cell[r][c].f280 -= d;
+    if (from >= 0 && to >= 0) {
+        x = cols_7fc[from].f290;
+        shift = cols_7fc[to].f290 - x;
+        if (shift > 0) {
+            for (i = from; i <= to; i++)
+                cols_7fc[i].f290 = x;
+            for (i = to + 1; i < colCount_7f8; i++) {
+                cols_7fc[i].f290 -= shift;
+                for (r = 0; r < 5; r++) {
+                    for (c = 0; c < 5; c++) {
+                        if (rows_804[i].cell[r][c].kind_204 == 4 || rows_804[i].cell[r][c].kind_204 == 3
+                            || rows_804[i].cell[r][c].kind_204 == 5)
+                            rows_804[i].cell[r][c].f280 -= shift;
                     }
+                }
             }
-            fdd0 += 0x14 - d;
+            fdd0 += 0x14 - shift;
         }
     }
 }
