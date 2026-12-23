@@ -70,10 +70,10 @@ public:
 // 0x47C990 — stamp an object footprint [x0..x1]x[y0..y1] (clamped) rooted
 // at (x, y): the root tile gets kind 0x40 and the extent index from
 // 0x47CDF0, every other tile kind 0x20 with its (dy, dx) step back towards
-// the root packed through the 0x653108 / 0x6530C0 tables. False when the
+// the root packed through the 0x653100 / 0x6530C0 tables. False when the
 // root lies outside the rectangle or the rectangle misses the map.
 extern int g_link_delta_6530c0[16];
-extern signed char g_link_nibble_653108[];
+extern signed char g_link_nibble_653100[16];   // by delta + 8
 
 // 0x47CC40 — follow the tile links (+0x0B kind 0x20, steps from +0x0C via
 // the 0x6530C0 table) from (x, y) back to the owning tile; true with its
@@ -1185,7 +1185,7 @@ bool RGE_Map::Place_47C990(int x, int y, int x0, int y0, int x1, int y1)
             dy = -8;
         else if (dy > 7)
             dy = 7;
-        unsigned char hi = g_link_nibble_653108[dy] << 4;
+        unsigned char hi = g_link_nibble_653100[dy + 8] << 4;
         if (g_link_delta_6530c0[hi >> 4] != dy)
             INT3
         for (int xx = x0; xx <= x1; xx++, tile++) {
@@ -1194,7 +1194,7 @@ bool RGE_Map::Place_47C990(int x, int y, int x0, int y0, int x1, int y1)
                 dx = -8;
             else if (dx > 7)
                 dx = 7;
-            unsigned char lo = g_link_nibble_653108[dx];
+            unsigned char lo = g_link_nibble_653100[dx + 8];
             if (g_link_delta_6530c0[lo] != dx)
                 INT3
             if (yy == y && xx == x) {

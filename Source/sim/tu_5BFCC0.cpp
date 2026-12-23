@@ -306,7 +306,7 @@ void S5BFCC0::Init_5C0000()
 MATCH_FUNC(0x5C05A0)
 int S5C05A0::Get_5C05A0()
 {
-    return *(int*)((char*)this + 0x18);
+    return *(int*)((char*)this + PAD(0x18, 36));   // natively the panel height
 }
 
 // 0x5C05B0 — append a new 0x40-byte item (0x5BEF30), growing both arrays by 10.
@@ -379,7 +379,7 @@ void S5BFCC0::Remove_5C06D0(int index)
 MATCH_FUNC(0x5C07A0)
 PTRINT S5C07A0::Get_5C07A0()
 {
-    return *(int*)((char*)this + 0x14);
+    return *(int*)((char*)this + PAD(0x14, 32));   // natively the panel width
 }
 
 // 0x5C07B0 — move an order entry from one slot to another.

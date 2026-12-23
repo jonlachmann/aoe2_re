@@ -2977,7 +2977,7 @@ int TRIBE_Building_Object::Get_531F00(int index)
 {
     int* v2;
     if (index >= 0 && index < 4 && (v2 = this->table[index]) != 0)
-        return *(int*)((char*)v2 + 4);
+        return ((RGE_Static_Object*)v2)->id_04;
     else
         return -1;
 }

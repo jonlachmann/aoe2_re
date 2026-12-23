@@ -2140,7 +2140,7 @@ int RGE_Player::SelectGroupId_4ADAD0(char c)
     int first = 1;
     for (int i = 0; i < list_78->count; i++) {
         S622368Ent* o = (S622368Ent*)list_78->items[i];
-        if (((char*)o)[0x37] != c)
+        if ((char)((RGE_Static_Object*)o)->sel_group_37 != c)
             continue;
         if (first) {
             S622368Ent* cur = (S622368Ent*)selected_1a4;
