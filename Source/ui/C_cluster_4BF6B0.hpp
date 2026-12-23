@@ -23,7 +23,7 @@ struct MapTile4BF6B0 {
     unsigned char occupied;      // +0x04 object-present byte
     unsigned char terrain;       // +0x05
     unsigned char elevation;     // +0x06
-    char pad_07[0x1c - 7];
+    char pad_07[PAD(0x1c - 7, 33)];
 };
 
 class RGE_RANDOM_MAP_MODULE;

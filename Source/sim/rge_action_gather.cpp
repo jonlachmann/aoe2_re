@@ -24,9 +24,9 @@ extern float g_save_version_6611fc;
 #include "app/C_vt61CAB4.hpp"
 #include "sim/rge_action_gather_tribe_action_trade_shared.hpp"   // P403DE0, U403DE0, I403FC0, N403FC0, P403FC0
 struct O403DE0 {                  // target object
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     struct { char pad_00[0x16]; short field_16; }* master_08;   // +0x08
-    char pad_0c[0x38 - 0x0c];
+    char pad_0c[PAD(0x38 - 0x0c, 72)];
     float field_38;               // +0x38
     float field_3c;               // +0x3C
     float field_40;               // +0x40
@@ -37,13 +37,13 @@ struct O403DE0 {                  // target object
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
     U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
+    char pad_0c[PAD(0x20 - 0x0c, 32)]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
     float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
+    char pad_2c[PAD(0x30 - 0x2c, 4)]; \
     RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
+    char pad_34[PAD(0x40 - 0x34, 20)]; \
     int field_40;                 /* +0x40 */ \
     unsigned char field_44;       /* +0x44 */ \
     unsigned char field_45;       /* +0x45 */ \
@@ -123,8 +123,8 @@ class P403FC0;
 // 0x4053F0 — same id/threshold guard, default value from the nested pointers.
 class T4053F0Inner {
 public:
-    char pad_00[0x18];
-    int field_18;                 // +0x18
+    char pad_00[PAD(0x18, 40)];
+    PTRINT field_18;                 // +0x18
 };
 
 #undef T5_FIELDS
@@ -774,9 +774,9 @@ PTRINT RGE_Action_Gather::M_4053F0()
     if (id != 0xffff)
     {
         void* data = this->actor_08;
-        if (id == *(unsigned short*)((char*)data + 0x4c))
+        if (id == *(unsigned short*)((char*)data + OFF(RGE_Static_Object, 0x4c, 116)))
         {
-            int value = (int)*(float*)((char*)data + 0x44);
+            int value = (int)*(float*)((char*)data + OFF(RGE_Static_Object, 0x44, 108));
             if (value > g_flt_0_61c584)
             {
                 if (((PTRINT)node->carryGfx_40) != 0)

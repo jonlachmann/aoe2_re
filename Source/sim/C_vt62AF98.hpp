@@ -29,7 +29,7 @@ struct T595AE0Tech {             // 0x2C bytes
 // vtable 0x62AF98 (was C_vt62AF98)
 class TRIBE_Tech {
 public:
-    char pad_00[4];
+    char pad_00[sizeof(void*)];
     T595AE0Tech* techs_04;       // +0x04
     int count_08;                // +0x08
     TRIBE_Tech* Init_595A90(int a1);   // 0x595A90 ctor body (base 0x462500, vptr 0x62AF98)

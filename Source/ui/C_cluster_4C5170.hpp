@@ -12,10 +12,10 @@ public:
 
 class C_cluster_4C5170 {
 public:
-    char pad_00[0x1c];
+    char pad_00[PAD(0x1c, 48)];
     int max_x;                 // +0x1C
     int max_y;                 // +0x20
-    char pad_24[0x1c40 - 0x24];
+    char pad_24[PAD(0x1c40 - 0x24, 7224)];
     S5EC090* grid;             // +0x1C40
 
     unsigned char Uniform_4C5170(int x, int y, int r, int d);

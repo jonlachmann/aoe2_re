@@ -43,14 +43,14 @@ struct TPathTile_4A83B0 {         // 0x1C-byte map tile
 };
 class TPathMap_4A83B0 {
 public:
-    char pad_00[0x8e8c];
+    char pad_00[PAD(0x8e8c, 36888)];
     TPathTile_4A83B0** rows_8e8c; // +0x8E8C
     bool Link_47CC40(int x, int y, int* ox, int* oy);
 };
 struct TPathGroup_4A83B0 {
-    char pad_00[0xd0];
+    char pad_00[PAD(0xd0, 236)];
     int count_d0;                 // +0xD0
-    char pad_d4[4];
+    char pad_d4[PAD(4, 8)];
     int* ids_d8;                  // +0xD8
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: TPathWorld_4A83B0
@@ -91,7 +91,7 @@ struct PathTile_4A9680 {
 // the test/setne return.
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
-struct Obj_9710 { char pad[0x40]; float f40; };
+struct Obj_9710 { char pad[PAD(0x40, 104)]; float f40; };
 struct Pos_9710 { unsigned char x, y; };
 struct P4_9710 { float x, y, z, w; };
 
@@ -703,12 +703,12 @@ int __cdecl sub_4A9630(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x4A9680)
 bool RGE_Path_Finder::Blocked_4A9680(int x, int y, int* ids, int n)
 {
-    PathTile_4A9680* tile = &(*(PathTile_4A9680***)(field_0c + 0x8e8c))[y][x];
+    PathTile_4A9680* tile = &(*(PathTile_4A9680***)(field_0c + OFF(RGE_Map, 0x8e8c, 36888)))[y][x];
     int count = tile->count;
     for (int i = 0; i < count; i++)
     {
         PathTileObj_4A9680* o = tile->list[i];
-        if (*(float*)(o->master + 0x3c) > 0.0f)
+        if (*(float*)(o->master + OFF(RGE_Master_Static_Object, 0x3c, 92)) > 0.0f)
         {
             int j;
             for (j = 0; j < n; j++)

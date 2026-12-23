@@ -7,7 +7,7 @@
 #include "C_cluster_4872D0.hpp"
 #include "C_cluster_483790.hpp"
 
-struct S4873F0Unit { char pad[0x6e]; short kind_6e; };
+struct S4873F0Unit { char pad[PAD(0x6e, 158)]; short kind_6e; };
 #include "engine-late/C_vt62D238.hpp"   // folded: S4873F0World
 #include "ui/C_cluster_49B030.hpp"
 

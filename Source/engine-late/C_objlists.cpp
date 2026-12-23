@@ -12,7 +12,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 // point list and append every flagged object (id + its float position as two
 // bytes) to the list of its +0xB3 class.
 struct V5DD_Type {
-    char pad_00[0xb1];
+    char pad_00[PAD(0xb1, 233)];
     char flag_b1;                 // +0xB1
     char pad_b2;
     unsigned char cls_b3;         // +0xB3
@@ -20,6 +20,7 @@ struct V5DD_Type {
 struct V5DD_Obj {
     int pad_00;
     int id_4;                     // +0x04
+    NPAD(8, 4)
     V5DD_Type* type_8;            // +0x08
 };
 struct V5DD_Tile {                // 0x1C bytes
@@ -30,15 +31,15 @@ struct V5DD_Tile {                // 0x1C bytes
     char pad_18[4];
 };
 struct V5DD_Map {
-    char pad_00[0x8e8c];
+    char pad_00[PAD(0x8e8c, 36888)];
     V5DD_Tile** rows;             // +0x8E8C
 };
 struct V5DD_Game {
-    char pad_00[0x34];
+    char pad_00[PAD(0x34, 64)];
     V5DD_Map* map;                // +0x34
 };
 struct V5DD_Player {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     V5DD_Game* game;              // +0x8C
 };
 struct V5DD_Pt {
@@ -49,7 +50,7 @@ struct V5DD_PtSrc {
     void Get_4AF0B0(V5DD_Pt** pts, int* n);
 };
 struct V5DD_Src {
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 96)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
 };

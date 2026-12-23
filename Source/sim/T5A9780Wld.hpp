@@ -2,4 +2,4 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-class T5A9780Wld { public: char pad_0[0x1f4]; T59C600Tech* f1f4; };
+class T5A9780Wld { public: char pad_0[PAD(0x1f4, 680)]; T59C600Tech* f1f4; };

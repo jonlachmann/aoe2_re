@@ -6,7 +6,7 @@
 // Object found by the unit's +0x78 id (0x5EB0F0).
 class O401930 {
 public:
-    char pad_00[0xf4];
+    char pad_00[PAD(0xf4, 304)];
     int field_f4;                 // +0xF4
     int M_46C770(int a, PTRINT b);   // 0x46C770
 };

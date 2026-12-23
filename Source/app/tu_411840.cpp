@@ -107,7 +107,7 @@ char* C_cluster_40F0C0_Rule::Reset_411940()
     ((short*)&this->pad_8)[1] = -1;   // +0x0A
     this->lhs_end = 0;
     this->rhs_end = 0;
-    char* result = (char*)this + 0x14;
+    char* result = (char*)this + OFF(TAIRuleEngine, 0x14, 40);
     int count = 16;
     do {
         *(int*)(result - 4) = 0;

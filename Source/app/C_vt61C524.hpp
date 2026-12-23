@@ -121,7 +121,7 @@ class N4073F0 {
 public:
     N4073F0(RGE_Action_Object* unit, float x, float y, float z, float a5, PTRINT a6);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x3d];
+    char pad_00[PAD(0x3d, 97)];
     unsigned char field_3d;       // +0x3D
     char pad_3e[0x44 - 0x3e];
 };
@@ -129,7 +129,7 @@ class N407460 {
 public:
     N407460(RGE_Action_Object* unit, PTRINT target, float a3, PTRINT a4);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x3d];
+    char pad_00[PAD(0x3d, 97)];
     unsigned char field_3d;       // +0x3D
     char pad_3e[0x44 - 0x3e];
 };

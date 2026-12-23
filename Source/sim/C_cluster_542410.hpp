@@ -9,7 +9,7 @@
 class T542410Unit;   // TU-local view in sim/C_cluster_542410.cpp
 class C_cluster_542410 {
 public:
-    char pad_0[0x8];
+    char pad_0[PAD(0x8, 16)];
     T542410Unit* unit_08;         // +0x08
     int Rate_542410();
     int M_542660();

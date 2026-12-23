@@ -69,7 +69,7 @@ struct ViewTerrain {              // 0x1A0 bytes
 };
 
 struct ViewMap {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     int width;                    // +0x08
     int height;                   // +0x0C
     char pad_10[0x18 - 0x10];
@@ -86,10 +86,10 @@ struct ViewMap {
     short half_tile_height_8eb2;                  // +0x8EB2 half tile height
     short half_tile_width_8eb4;                  // +0x8EB4 half tile width
     short elev_height_8eb6;                  // +0x8EB6 elevation height
-    char pad_8eb8[0x8ecd - 0x8eb8];
+    char pad_8eb8[PAD(0x8ecd - 0x8eb8, 33)];
     char f8ecd;                   // +0x8ECD
     char f8ece;                   // +0x8ECE
-    char pad_8ecf[0x9038 - 0x8ecf];
+    char pad_8ecf[PAD(0x9038 - 0x8ecf, 493)];
     int drop_tile_cache_9038;                    // +0x9038 drop cached tile images after drawing
 
     void Sub_481410(short dx, short dy, ViewTile* tile, float* fx, float* fy);
@@ -126,7 +126,7 @@ struct ViewWorld {
     int f9c;                      // +0x9C (0x5D5C70 slot +0x118 arg)
     char pad_a0[0xac - 0xa0];
     ViewRectSrc rect_ac;          // +0xAC
-    char pad_ad[PAD(0x158 - 0xad, 183)];
+    char pad_ad[PAD(0x158 - 0xad, 191)];
     PTRINT player_color_158;                     // +0x158 player colour (0x5D5210)
     char pad_15c[PAD(0x168 - 0x15c, 16)];
     float view_x;                 // +0x168 view centre (tiles)
@@ -161,7 +161,7 @@ struct ViewObject {
     float f3c;                    // +0x3C
     char pad_40[0x48 - 0x40];
     unsigned char f48;            // +0x48
-    char pad_49[PAD(0x1c4 - 0x49, 439)];
+    char pad_49[PAD(0x1c4 - 0x49, 503)];
     RGE_Static_Object* f1c4;             // +0x1C4
 
     char Hit_52B670(short sx, short sy, short ax, short ay, short px, short py);
@@ -171,11 +171,11 @@ struct ViewObject {
 };
 
 struct ViewObjTable {
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 24)];
     unsigned f10;                 // +0x10 (bits 7..9 / 8..9: 0x5D5210 colour)
     char pad_14[0x34 - 0x14];
     ViewMap* map;                 // +0x34
-    char pad_38[0xac - 0x38];
+    char pad_38[PAD(0xac - 0x38, 200)];
     ViewObject** objs;            // +0xAC
 };
 

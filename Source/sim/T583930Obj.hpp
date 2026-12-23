@@ -25,6 +25,6 @@ public:
     T49AD80List* units_24;       // +0x24
     char pad_28[0x48 - 0x28];
     unsigned char state_48;       // +0x48
-    char pad_49[PAD(0x180 - 0x49, 407)];
+    char pad_49[PAD(0x180 - 0x49, 415)];
     PTRINT f180;                     // +0x180
 };

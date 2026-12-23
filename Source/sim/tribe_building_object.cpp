@@ -34,13 +34,14 @@ public:
     char pad_10[PAD(0x38 - 0x10, 64)];
     float f38;
     float f3c;
-    char pad_40[PAD(0x1b4 - 0x40, 472)];
+    char pad_40[PAD(0x1b4 - 0x40, 480)];
 };
 // Inline-ctor sub-objects shared by the three ctors (0x52C930/0x52CB90/0x52CD90).
 // +0x214..+0x238 is one member struct: its stores go through the member's base, so C2 chains them before the
 // +0x240 = 1 store, while +0x23C/+0x244 stay plain stores behind the loop's zero register.
 struct S52C930g {
-    int f214, f218;
+    PTRINT f214;
+    int f218;
     unsigned char f21c, f21d; char p21e[2];
     int f220, f224, f228, f22c, f230, f234, f238;
     S52C930g() : f214(0), f21c(0), f21d(0), f220(0), f224(0), f228(0), f22c(0), f230(0), f234(0), f238(0) {}
@@ -49,7 +50,7 @@ struct S52C930g {
 // ecx=1 position; 0x52C930/0x52CB90 also want +0x1DC plain and only the three
 // shorts +0x1E0..+0x1E4 in a sub-object (S52C930v).
 #pragma pack(push, 2)
-struct C52CD90x { int f1dc; short f1e0, f1e2, f1e4; C52CD90x() { f1dc = 0; f1e0 = 0; f1e2 = 0; f1e4 = 0; } };
+struct C52CD90x { PTRINT f1dc; short f1e0, f1e2, f1e4; C52CD90x() { f1dc = 0; f1e0 = 0; f1e2 = 0; f1e4 = 0; } };
 #pragma pack(pop)
 // +0x20C/+0x210 (id, index) pair reset by an inline member: the stores go
 // through the sub-object's base, which chains them behind the other field
@@ -68,7 +69,7 @@ public:
     PTRINT f1bc;
     PTRINT f1c0;
     PTRINT f1c4;
-    int f1c8[4];
+    PTRINT f1c8[4];
     int f1d8;
     PTRINT f1dc;
     S52C930v c1e0;
@@ -126,7 +127,7 @@ public:
     PTRINT f1bc;
     PTRINT f1c0;
     PTRINT f1c4;
-    int f1c8[4];
+    PTRINT f1c8[4];
     int f1d8;
     PTRINT f1dc;
     S52C930v c1e0;
@@ -157,7 +158,7 @@ public:
     char pad_10[PAD(0x38 - 0x10, 64)];
     float f38;
     float f3c;
-    char pad_40[PAD(0x1b4 - 0x40, 472)];
+    char pad_40[PAD(0x1b4 - 0x40, 480)];
 };
 class U_52CD90 : public B52CD90 {
 public:
@@ -166,8 +167,9 @@ public:
     PTRINT f1bc;
     PTRINT f1c0;
     PTRINT f1c4;
-    int f1c8[4];
+    PTRINT f1c8[4];
     int f1d8;
+    NPAD(1dc, 4)
     C52CD90x c1dc;
     unsigned char f1e6; char p1e7;
     PTRINT f1e8;
@@ -192,7 +194,7 @@ class T52CF70Del { public: virtual void Delete(int flags); };
 struct T52CF70Group { TRIBE_Building_Object* Find_499E40(int id); void Remove_499DD0(void* u, PTRINT a2); };
 struct T52CF70World {
     char pad_00[PAD(0x29, 49)]; char f29; char pad_2a[0x34 - 0x2a]; RGE_Map* map_34;
-    char pad_38[PAD(0x2a0 - 0x38, 792)]; T52CF70Group* group_2a0;
+    char pad_38[PAD(0x2a0 - 0x38, 800)]; T52CF70Group* group_2a0;
 };
 struct T52CF70Cells { void Remove_45DAB0(void* u); };
 struct T52CF70Obs { void Remove_436FC0(void* u); };
@@ -212,7 +214,7 @@ public:
     float f3c;                // +0x3C
     char pad_40[PAD(0x7c - 0x40, 84)];
     char f7c;                 // +0x7C
-    char pad_7d[PAD(0x1b4 - 0x7d, 387)];
+    char pad_7d[PAD(0x1b4 - 0x7d, 395)];
 };
 class U_52CF70 : public B52CF70 {
 public:
@@ -229,6 +231,7 @@ public:
     char p1ec[0x214 - 0x1ec];
     PTRINT f214;                 // +0x214
     char p218[0x249 - 0x218];
+    NPAD(249, 4)
     unsigned char f249;       // +0x249
     ~U_52CF70();
     void DrainCarried_531050();
@@ -251,15 +254,18 @@ class T52D170List { public: void Clear_4058C0(); };
 // +0x224.. defaults, and for AI-visible game modes the 0x532C60 mark on
 // types 0x75/0x9B/0x46. Returns 1.
 struct Ext52D2E0 {
-    char pad_00[PAD(0x1ac, 568)];
+    char pad_00[PAD(0x1ac, 576)];
     char f1ac; char p1ad[3];    // +0x1AC
     int f1b0;                   // +0x1B0
     char p1b4[0x1d8 - 0x1b4];
+    NPAD(1d8, 36)
     int f1d8;                   // +0x1D8
+    NPAD(1dc, 4)
     char p1dc[0x250 - 0x1dc];
+    NPAD(250, 12)
     unsigned char f250;         // +0x250
 };
-struct Annex52D2E0 { char pad_00[0x1c4]; TRIBE_Building_Object* host_1c4; };
+struct Annex52D2E0 { char pad_00[PAD(0x1c4, 616)]; TRIBE_Building_Object* host_1c4; };
 class Type52D2E0 {
 public:
     virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3();
@@ -290,7 +296,7 @@ struct World52D2E0 {
     char f29;                   // +0x29 game type
     char pad_2a[PAD(0x8c - 0x2a, 178)];
     char f8c;                   // +0x8C
-    char pad_8d[PAD(0x2a0 - 0x8d, 635)];
+    char pad_8d[PAD(0x2a0 - 0x8d, 643)];
     Group52D2E0* group_2a0;     // +0x2A0
     int ClearFootprint_5C9E10(short player, short type, float x, float y, int a5);
 };
@@ -307,18 +313,23 @@ class Found52D2E0 { public: void Found_52F480(); };
 extern float g_save_version_6611fc;                                         // save version
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 struct Ext52D630 {
-    char pad_00[PAD(0x1ac, 568)];
+    char pad_00[PAD(0x1ac, 576)];
     char f1ac; char p1ad[3];    // +0x1AC
     int f1b0;                   // +0x1B0
     char p1b4;
     char f1b5; char p1b6[2];    // +0x1B5
+    NPAD(1b8, 4)
     char p1b8[0x1d8 - 0x1b8];
+    NPAD(1d8, 32)
     int f1d8;                   // +0x1D8
+    NPAD(1dc, 4)
     char p1dc[0x208 - 0x1dc];
+    NPAD(208, 8)
     int f208;                   // +0x208
     char p20c[4];
     short f210; char p212[2];   // +0x210
     char p214[0x220 - 0x214];
+    NPAD(220, 4)
     int f220;                   // +0x220
     char p224[0x250 - 0x224];
     unsigned char f250;         // +0x250
@@ -387,7 +398,7 @@ class RGE_Action_Object;
 #include "ui/C_cluster_51FB60.hpp"
 class T5306A0Outer {
 public:
-    char pad_00[PAD(0x65C, 1828)];
+    char pad_00[PAD(0x65C, 1836)];
     RGE_Sound* snd_65C;      // +0x65C
 };
 
@@ -445,7 +456,7 @@ public:
     char pad_10[PAD(0x38 - 0x10, 64)];
     float field_38;                   // +0x38
     float field_3c;                   // +0x3C
-    char pad_40[PAD(0x114 - 0x40, 256)];
+    char pad_40[PAD(0x114 - 0x40, 264)];
     int field_114;                // +0x114
     char pad_118[PAD(0x195 - 0x118, 181)];
     char field_195;               // +0x195
@@ -455,7 +466,7 @@ public:
     float field_218;              // +0x218
     char pad_21c;
     char field_21d;               // +0x21D
-    char pad_21e[0x254 - 0x21e];
+    char pad_21e[PAD(0x254 - 0x21e, 58)];
     int field_254;                // +0x254
     void Found_52F480();
     void Unfound_52F510();
@@ -560,19 +571,19 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 class RGE_Action_Object;
 struct T62A544Unit;
 #define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-AI535EE0(C_vt62A628_588330, 0x1a0, C_vt62A628_588330(int a, int b))
-AI535EE0(C_vt62A0C0_584C90, 0x1a0, C_vt62A0C0_584C90(int a, int b))
-AI535EE0(C_vt62A1AC_585DE0, 0x1a0, C_vt62A1AC_585DE0(int a, int b))
-AI535EE0(C_vt629E10_583FA0, 0x1ac, C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
-AI535EE0(C_vt629EF4_584580, 0x1ac, C_vt629EF4_584580(RGE_Action_Object* unit, int b))
-AI535EE0(C_vt629FD8_584870, 0x1a4, C_vt629FD8_584870(int a, int b))
-AI535EE0(C_vt62A460_587300, 0x1a0, C_vt62A460_587300(int a, int b))
-AI535EE0(C_vt62A298_586A00, 0x1a0, C_vt62A298_586A00(int a, int b))
-AI535EE0(C_vt62A37C_586FC0, 0x1a0, C_vt62A37C_586FC0(int a, int b))
-AI535EE0(C_vt62A70C_5888D0, 0x1a0, C_vt62A70C_5888D0(int a, int b))
-AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
-AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
-AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
+AI535EE0(C_vt62A628_588330, PAD(0x1a0, 464), C_vt62A628_588330(PTRINT a, int b))
+AI535EE0(C_vt62A0C0_584C90, PAD(0x1a0, 464), C_vt62A0C0_584C90(PTRINT a, int b))
+AI535EE0(C_vt62A1AC_585DE0, PAD(0x1a0, 464), C_vt62A1AC_585DE0(PTRINT a, int b))
+AI535EE0(C_vt629E10_583FA0, PAD(0x1ac, 480), C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
+AI535EE0(C_vt629EF4_584580, PAD(0x1ac, 480), C_vt629EF4_584580(RGE_Action_Object* unit, int b))
+AI535EE0(C_vt629FD8_584870, PAD(0x1a4, 472), C_vt629FD8_584870(PTRINT a, int b))
+AI535EE0(C_vt62A460_587300, PAD(0x1a0, 464), C_vt62A460_587300(PTRINT a, int b))
+AI535EE0(C_vt62A298_586A00, PAD(0x1a0, 464), C_vt62A298_586A00(PTRINT a, int b))
+AI535EE0(C_vt62A37C_586FC0, PAD(0x1a0, 464), C_vt62A37C_586FC0(PTRINT a, int b))
+AI535EE0(C_vt62A70C_5888D0, PAD(0x1a0, 464), C_vt62A70C_5888D0(PTRINT a, int b))
+AI535EE0(C_vt62A8D8_589520, PAD(0x1a0, 464), C_vt62A8D8_589520(PTRINT a, int b))
+AI535EE0(C_vt62A544_5876D0, PAD(0x1a0, 464), C_vt62A544_5876D0(T62A544Unit* unit, int b))
+AI535EE0(C_vt62A7F0_588CF0, PAD(0x1a0, 464), C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: VDTOR(Del535EE0); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 
@@ -622,7 +633,7 @@ public:
 struct Ext52DD40 {
     char pad_00[PAD(0x7c, 188)];
     char f7c;                   // +0x7C
-    char pad_7d[PAD(0x21c - 0x7d, 543)];
+    char pad_7d[PAD(0x21c - 0x7d, 551)];
     unsigned char f21c;         // +0x21C
 };
 #include "game/Res52DD40.hpp"   // Res52DD40
@@ -654,7 +665,7 @@ public:
     virtual void SetFrame_1C(void* t, short f);                     // +0x1C
 };
 #include "game/Master52E420.hpp"   // Master52E420
-class List52E420 { public: char pad_00[8]; int f8; void Clear_4058C0(); char Purge_546180(); };
+class List52E420 { public: char pad_00[PAD(8, 16)]; PTRINT f8; void Clear_4058C0(); char Purge_546180(); };
 #define M52E420 ((TRIBE_Master_Building_Object*)master_08)
 static inline int Cnt52E420(T49AD80List* l) { if (!l) return 0; return l->count_4; }
 #undef M52E420
@@ -667,7 +678,7 @@ static inline int Cnt52E420(T49AD80List* l) { if (!l) return 0; return l->count_
 class List52EAF0 { public: void Save_405880(PTRINT fd); };
 #include "sim/C_vt627428.hpp"
 struct Save52EAF0 {
-    char pad_00[PAD(0x1ac, 568)];
+    char pad_00[PAD(0x1ac, 576)];
     char f1ac; char p1ad[3];
     int f1b0;                   // +0x1B0
     char p1b4;
@@ -678,7 +689,9 @@ struct Save52EAF0 {
     TRIBE_Building_Object* link_1c4;       // +0x1C4
     TRIBE_Building_Object* link_1c8[4];    // +0x1C8
     int f1d8;                   // +0x1D8
+    NPAD(1dc, 4)
     char p1dc[4];               // +0x1DC pairs (this->id_1DC)
+    NPAD(1e0, 4)
     short n_1e0;                // +0x1E0
     short f1e2;                 // +0x1E2
     short f1e4;                 // +0x1E4
@@ -690,13 +703,17 @@ struct Save52EAF0 {
     int f1fc, f200, f204, f208, f20c; // +0x1FC
     short f210; char p212[2];   // +0x210
     char p214[4];
+    NPAD(218, 4)
     int f218;                   // +0x218
     char p21c;
     char f21d; char p21e[2];    // +0x21D
     int f220;                   // +0x220
     int f224[3];                // +0x224
     char p230[0x23c - 0x230];
-    int f23c, f240, f244;       // +0x23C
+    NPAD(23c, 4)
+    int f23c;
+    int f240;
+    int f244;       // +0x23C
     char f248;                  // +0x248
     char f249;                  // +0x249
     char p24a[2];
@@ -729,7 +746,7 @@ public:
     virtual void Vt_1C(Owner531120* o, float x, float y, float z);   // +0x1C
 };
 #include "types/sim/T59C600Tech.h"
-struct Own52EDA0 { char pad_00[PAD(0x102c, 4376)]; T59C600Tech* tech_102c; };
+struct Own52EDA0 { char pad_00[PAD(0x102c, 4384)]; T59C600Tech* tech_102c; };
 class Clr52EDA0 { public: void Clear_4058C0(); };
 static inline int Cnt52EDA0(T49AD80List* l) { if (!l) return 0; return l->count_4; }
 
@@ -1267,8 +1284,8 @@ void TRIBE_Building_Object::M_52DA70()
 {
     for (int i = 0; i < 3; i++) {
         unsigned char* u = (unsigned char*)master_08;
-        if (u[0x90 + i] >= 4 && *(short*)(u + 0x72 + i * 2) >= 0)
-            owner_0C->Vt_78(*(short*)(u + 0x72 + i * 2), -*(float*)(u + 0x78 + i * 4), 0);
+        if (u[OFF(RGE_Master_Static_Object, 0x90, 192) + i] >= 4 && *(short*)(u + OFF(RGE_Master_Static_Object, 0x72, 162) + i * 2) >= 0)
+            owner_0C->Vt_78(*(short*)(u + OFF(RGE_Master_Static_Object, 0x72, 162) + i * 2), -*(float*)(u + OFF(RGE_Master_Static_Object, 0x78, 168) + i * 4), 0);
     }
     if (attribute_type_held_4c == 4) {
         owner_0C->Vt_78(4, -attribute_amount_held_44, 0);
@@ -1285,8 +1302,8 @@ void TRIBE_Building_Object::NotifyAttrs_52DB00()
 {
     for (int i = 0; i < 3; i++) {
         unsigned char* u = (unsigned char*)master_08;
-        if (u[0x90 + i] >= 4 && *(short*)(u + 0x72 + i * 2) >= 0)
-            owner_0C->Vt_78(*(short*)(u + 0x72 + i * 2), *(float*)(u + 0x78 + i * 4), 0);
+        if (u[OFF(RGE_Master_Static_Object, 0x90, 192) + i] >= 4 && *(short*)(u + OFF(RGE_Master_Static_Object, 0x72, 162) + i * 2) >= 0)
+            owner_0C->Vt_78(*(short*)(u + OFF(RGE_Master_Static_Object, 0x72, 162) + i * 2), *(float*)(u + OFF(RGE_Master_Static_Object, 0x78, 168) + i * 4), 0);
     }
 }
 
@@ -2028,7 +2045,7 @@ void TRIBE_Building_Object::Retype_52F7F0(void* src)
 {
     TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
     if (sprite_10 == ((void*)m->construction_graphic_1bc)) {
-        int a = *(int*)((char*)src + 0x1bc);
+        PTRINT a = *(PTRINT*)((char*)src + OFF(TRIBE_Master_Building_Object, 0x1bc, 568));
         this->SetGraphic_52A380(a);
     }
     ((T533A80Call*)this)->SetType_533A80(src);
@@ -2267,7 +2284,7 @@ void TRIBE_Building_Object::LeaveBuilding_5306F0(int a1, int a2)
 MATCH_FUNC(0x530770)
 void TRIBE_Building_Object::Corpse_530770()
 {
-    short id = *(short*)((char*)master_08 + 0x20c);
+    short id = *(short*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x20c, 660));
     if (id != -1 && !deleted_1A4) {
         RGE_Game_World* w = g_game_6645c4->world_41C;
         T530770Type* t = ((T530770Type**)g_game_6645c4->world_41C->players_4c[0]->masters_74)[id];

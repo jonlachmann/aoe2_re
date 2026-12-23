@@ -44,7 +44,7 @@ C_vt629FD8_584870::C_vt629FD8_584870(PTRINT a, int b) : C_cluster_411D20(a, b)
 // 0x5849E0 / 0x584A60 — slots 19 / 20: does this expert handle the object's
 // unit class / the given unit class?
 #include "ui/C_vt621200.hpp"   // folded: T584B90Type, T5849E0Type
-struct T5849E0Obj { char pad_00[8]; RGE_Master_Static_Object* type_8; };
+struct T5849E0Obj { char pad_00[PAD(8, 16)]; RGE_Master_Static_Object* type_8; };
 MATCH_FUNC(0x5849E0)
 int TribePredatorUnitAIModule::Handles_5849E0(T5849E0Obj* o)
 {

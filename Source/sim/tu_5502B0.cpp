@@ -54,7 +54,7 @@ int T5502B0List::BindUnit_550380(T5502B0Unit* u, int key)
                 if (i != ai_5c0->diplo_f0->id_9c) {
                     T5502B0Player* p = (T5502B0Player*)g_game_6645c4->world_41C->players_4c[i];
                     if (p->Active_48F970() && ai_5c0->diplo_f0->Ally_1c(i) && p->Ally_1c(ai_5c0->diplo_f0->id_9c))
-                        ((T5502B0Info*)(p->ai_1068 + 0x1658))->NoteObject_55FF90(r, 1);
+                        ((T5502B0Info*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x1658, 5912)))->NoteObject_55FF90(r, 1);
                 }
             }
             ((T5502B0Stats*)ai_5c0->stats_40e4)->Dropsite_582B90(r);
@@ -106,7 +106,7 @@ public:
     virtual void M_58(float x, float y, int a);       // +0x58
     T5502B0Node* Find_40C8E0(float x, float y);
 };
-struct T550600Ai { char pad_00[0x1030]; T550600List list_1030; };
+struct T550600Ai { char pad_00[PAD(0x1030, 4224)]; T550600List list_1030; };
 // 2026-12-23 wave 11 (50 -> 0): case -1 and default set `build = 0` again. The stores fold away (edi is still 0) but
 // their references lift build above key for edi. mark lands in the dead a7 slot by itself.
 MATCH_FUNC(0x550600)
@@ -183,5 +183,5 @@ int T5502B0List::Add_550870(int type, int arg)
 MATCH_FUNC(0x5508F0)
 int T5502B0List::Get_5508F0(int index)
 {
-    return *(int*)((char*)this + 0x5c4 + index * 4);
+    return *(int*)((char*)this + OFF(TribeBuildAIModule, 0x5c4, 1520) + index * 4);
 }

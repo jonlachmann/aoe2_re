@@ -8,7 +8,7 @@
 #include "app/C_vt61D384.hpp"
 class C_vt6296A0_550900 : public T_40B6B0 {
 public:
-    int f314;                     // +0x314
+    PTRINT f314;                  // +0x314
     C_vt6296A0_550900(int a1, int a2);
 };
 
@@ -19,7 +19,7 @@ public:
 // the vptr is stored explicitly).
 class C_vt6296A0_550950 : public T_40B7D0 {
 public:
-    int f314;                     // +0x314
+    PTRINT f314;                  // +0x314
     C_vt6296A0_550950(int a1, int fd);
 };
 
@@ -138,7 +138,7 @@ void TribeConstructionAIModule::Init_550980()
 MATCH_FUNC(0x550990)
 void S55SetBulk::SetInt_550990(PTRINT v)
 {
-    *(int*)((char*)this + 0x314) = v;
+    *(PTRINT*)((char*)this + PAD(0x314, 848)) = v;
 }
 
 MATCH_FUNC(0x5509A0)

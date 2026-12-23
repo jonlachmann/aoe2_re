@@ -53,7 +53,7 @@ class Hit_496480 {
 public:
     char pad0[8];
     Obj_496480* obj;    // +0x08
-    char pad0c[0x18 - 0x0c];
+    char pad0c[PAD(0x18 - 0x0c, 16)];
     int id;             // +0x18
     unsigned char idx[4];   // +0x1c box corner indices into v
     float v[4];         // +0x20
@@ -142,7 +142,9 @@ public:
     int ignore_count_8c;                // +0x8c ignore-list count
     int ignore_cap_90;                // +0x90 ignore-list capacity
     int* ignore_ids_94;               // +0x94 ids already blocked
-    char pad98[0xa4 - 0x98];
+    void* buf_98;                 // +0x98
+    int f9c;                      // +0x9c
+    int fa0;                      // +0xa0
     int nHits;              // +0xa4
     int maxHits;            // +0xa8
     Hit_496480** hits;      // +0xac

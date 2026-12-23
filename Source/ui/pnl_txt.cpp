@@ -332,14 +332,14 @@ struct T4BAFB0ObjList {
 struct T4BAFB0Master {
     char pad_00[PAD(0x54, 128)];
     T4BAFB0ObjList** lists_54;
-    char pad_58[PAD(0x1f4 - 0x58, 536)];
+    char pad_58[PAD(0x1f4 - 0x58, 544)];
     T59C600Tech* techs_1f4;
 };
 struct T4BAFB0Player {
-    char pad_00[0x70];
+    char pad_00[PAD(0x70, 116)];
     int count_70;
     T4BAFB0Obj** objs_74;
-    char pad_78[0x102c - 0x78];
+    char pad_78[PAD(0x102c - 0x78, 4256)];
     T59C600Tech* techs_102c;
 };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4

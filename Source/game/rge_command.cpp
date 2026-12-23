@@ -175,14 +175,14 @@ public:
     void Link_46B1B0(int* ids, int n);
     void Remove_46BE70(int id);
     void Reset_46E290();
-    char pad_04[PAD(0xc4 - 0x4, 188)];
+    char pad_04[PAD(0xc4 - 0x4, 216)];
     int id_c4;                    // +0xC4
     int field_c8;                 // +0xC8
     int count_d0_pad;             // +0xCC
     int count_d0;                 // +0xD0
-    char pad_d4[0xe0 - 0xd4];
+    char pad_d4[PAD(0xe0 - 0xd4, 24)];
     int stamp_e0;                 // +0xE0
-    char pad_e4[0xf4 - 0xe4];
+    char pad_e4[PAD(0xf4 - 0xe4, 36)];
     int field_f4;                 // +0xF4
     void SetStance_46AE50(int mode);
     void AdoptStance_46C910(int a);
@@ -225,7 +225,7 @@ public:
     int f34;                      // +0x34
     float f38;                    // +0x38
     int f3c;                      // +0x3C
-    char pad_40[0x168 - 0x40];
+    char pad_40[PAD(0x168 - 0x40, 364)];
     // Inline setter (0x43D210): the argument loads happen before the stores.
     void Set_24(int a, int b, int c, int d, float f, int e)
     {
@@ -375,7 +375,7 @@ public:
     V4_43BC60(14) V4_43BC60(15) V4_43BC60(16)
     virtual void V_110(); virtual void V_114(); virtual void V_118();
     virtual void Notify_11C(int from, int to, int id, int res, int amount, int a6);  // +0x11C
-    char pad_04[0xa8 - 4];
+    char pad_04[PAD(0xa8 - 4, 208)];
     float* attr_a8;               // +0xA8 resources
 };
 struct TCmd43BD10 {

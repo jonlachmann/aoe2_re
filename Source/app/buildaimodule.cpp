@@ -23,7 +23,6 @@ public:
 class T_40A480 : public B40A480 {
 public:
     N40A480 list_f0;              // +0xF0
-    int pad_1a0;                  // +0x1A0
     int field_1a4;                // +0x1A4
     char name_1a8[0x101];         // +0x1A8
     char name_2a9[0x101];         // +0x2A9
@@ -75,7 +74,7 @@ class B40AAA0 {
 public:
     virtual void v0();
     ~B40AAA0();                   // 0x4114F0
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 class N40AAA0 {
 public:
@@ -102,7 +101,7 @@ class T_40AAA0 : public B40AAA0 {
 public:
     virtual void v0();
     N40AAA0 list_f0;              // +0xF0
-    char pad_1a0[PAD(0x5b0 - 0x1a0, 1052)];
+    char pad_1a0[PAD(0x5b0 - 0x1a0, 1056)];
     A40AAA0 block_5b0;            // +0x5B0
     ~T_40AAA0();
 };
@@ -142,9 +141,9 @@ typedef void (__cdecl* FnLog15_40B060)(BuildAIModule* m, char* fmt, int a1, char
 // tail of the +0xF0 list.
 class T40B1A0Type {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     char* name_08;                // +0x08
-    char pad_0c[0x34 - 0xc];
+    char pad_0c[PAD(0x34 - 0xc, 60)];
     float radius_x_34;            // +0x34
     float radius_y_38;            // +0x38
 };

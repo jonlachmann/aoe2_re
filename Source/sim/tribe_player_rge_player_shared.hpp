@@ -8,4 +8,4 @@ public:
     virtual void V08(short id, void* player);  // +0x08
 };
 
-struct T4AA600Def { char pad_00[0x20]; short attr_count_20; };
+struct T4AA600Def { char pad_00[PAD(0x20, 40)]; short attr_count_20; };

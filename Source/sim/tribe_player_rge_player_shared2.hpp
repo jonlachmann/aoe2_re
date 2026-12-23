@@ -14,7 +14,7 @@ struct T4AA600World {
 
 class T4AA600Vec_4AF060 {
 public:
-    char pad_00[0x14];
+    char pad_00[PAD(0x14, 24)];
     T4AA600Vec_4AF060(int n);     // 0x4AF060
     ~T4AA600Vec_4AF060();         // 0x4AF0A0
 };

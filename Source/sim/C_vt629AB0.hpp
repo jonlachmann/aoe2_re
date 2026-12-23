@@ -16,11 +16,11 @@ public:
 };
 
 struct Player629AB0 {
-    char pad_00[0xa8];
+    char pad_00[PAD(0xa8, 216)];
     float* res_a8;                // +0xA8 resource amounts
 };
 struct Ai629AB0 {
-    char pad_00[0xf0];
+    char pad_00[PAD(0xf0, 256)];
     Player629AB0* player_f0;      // +0xF0
 };
 

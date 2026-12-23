@@ -15,5 +15,5 @@ class T_41A160 : public B41A160 {
 public:
     T_41A160(int fd, PTRINT a2, int a3);
     int Load_41A280(int fd, PTRINT a2);
-    char pad_04[0xa8 - 4];
+    char pad_04[PAD(0xa8 - 4, 292)];
 };

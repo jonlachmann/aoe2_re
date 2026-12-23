@@ -5,14 +5,14 @@
 class T5C92D0Obj298 { public: void Save_5BFF00(int fd); };
 
 struct T5C9E10Type {
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 28)];
     short id_10;                // +0x10
     char pad_12[4];
     short cls_16;               // +0x16
-    char pad_18[0x1c];
+    char pad_18[PAD(0x1c, 48)];
     float rx_34;                // +0x34
     float ry_38;                // +0x38
-    char pad_3c[0x17];
+    char pad_3c[PAD(0x17, 39)];
     char flag_53;               // +0x53
 };
 

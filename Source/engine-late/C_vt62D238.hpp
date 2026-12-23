@@ -278,7 +278,7 @@ public:
     int field_198;                            // +0x198
     class TWorldPath* path_head_19c;          // +0x19C ring sentinel {next, prev}
     class TWorldPath* path_tail_1a0;          // +0x1A0
-    char pad_1a4[0x2c];
+    char pad_1a4[PAD(0x2c, 56)];
     int path_count_1d0;                       // +0x1D0
     int next_path_id_1d4;                     // +0x1D4
     class T5E5CF0Effect* effects_1d8;         // +0x1D8 list sentinel

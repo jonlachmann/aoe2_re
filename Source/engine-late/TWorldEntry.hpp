@@ -19,7 +19,7 @@ public:
     virtual void LoadText_010(void* f, short a, RGE_Sprite** sprites, RGE_Sound** sounds,
                               short b);       // +0x10 (0x5E39C0)
     virtual void Save_014(int fd);
-    char pad_04[0x2c];                        // sizeof == 0x30
+    char pad_04[PAD(0x2c, 56)];                        // sizeof == 0x30
 };
 class TTribeEntry : public TWorldEntry {
 public:

@@ -31,7 +31,7 @@ for k in ("RGE_Static_Object", "RGE_Master_Static_Object"):
         DOWN[x] = DOWN[k][i + 1:]
 # views whose class collect.py cannot tell, or tells wrong ("-": leave it alone)
 OVER = json.load(open(R + "/data/types/view_classes.json")) if os.path.exists(R + "/data/types/view_classes.json") else {}
-PADN = re.compile(r"^_*(?:pad|gap|unk|unused|reserved|filler|skip|spare|rsv|_)(?:_|\d|[A-Z]|$)", re.I)
+PADN = re.compile(r"^_*(?:n?pad|gap|unk|unused|reserved|filler|skip|spare|rsv|_)(?:_|\d|[A-Z]|$)", re.I)
 LINE = re.compile(r"^\s*(\d+)(?::[\d-]+)? \|( +)(.*)$")
 
 
@@ -76,8 +76,15 @@ def tu(f):
     both = {}
     for n in r[0].keys() & r[1].keys():
         a, b = r[0][n], r[1][n]
-        if len(a[0]) == len(b[0]) and [x[2] for x in a[0]] == [x[2] for x in b[0]]:
-            both[n] = ([(x[0], y[0], y[1], x[2], x[1]) for x, y in zip(a[0], b[0])], a[1], b[1])
+        if [x[2] for x in a[0]] == [x[2] for x in b[0] if not x[2].startswith("npad_")]:
+            it, both[n] = iter(a[0] + [(a[1], "", "")]), ([], a[1], b[1])
+            x = next(it)
+            for y in b[0]:
+                if y[2].startswith("npad_"):
+                    both[n][0].append((x[0], y[0], y[1], y[2], "char[0]"))
+                else:
+                    both[n][0].append((x[0], y[0], y[1], x[2], x[1]))
+                    x = next(it)
     return f, both
 
 
@@ -142,6 +149,88 @@ def base_pad(db, key, name, val, more):
     return False
 
 
+def change(body, kind, name, val):
+    """the field list BODY with one field moved, padded or widened; None if it does not have that field"""
+    if kind == "npad":
+        if re.search(r"NPAD\(%x, " % val[1], body):
+            return None
+        for g in re.finditer(r"(?m)^([ \t]*)([\w ]+?\**)([ \t]+)(\w+(?:,\s*\w+)+);", body):
+            w = re.split(r",\s*", g[4])
+            if name in w and not g[2].endswith("*"):
+                body = body[:g.start()] + "\n".join(g[1] + g[2] + g[3] + x + ";" for x in w) + body[g.end():]
+                break
+        q = re.search(r"(?m)^[^\n;(]*[ *]%s\b[^\n(]*;" % re.escape(name), body)
+        return body[:q.start()] + "    NPAD(%x, %d)\n" % (val[1], val[0]) + body[q.start():] if q else None
+    if kind == "pad" and name.startswith("npad_"):
+        q = re.search(r"[ \t]*NPAD\(%s, \d+\)\n" % name[5:], body)
+        if not q or val < 0:
+            return None
+        return body[:q.start()] + ("    NPAD(%s, %d)\n" % (name[5:], val) if val else "") + body[q.end():]
+    if kind == "pad":
+        q = re.search(r"\b%s\[((?:[^\[\]])*)\]" % re.escape(name), body)
+        if not q or val < 0:
+            return None
+        e = re.match(r"^PAD\((.*), \d+\)$", q[1])
+        return body[:q.start(1)] + "PAD(%s, %d)" % (e[1] if e else q[1], val) + body[q.end(1):]
+    # `int a, b, c;`: one declaration each, so that only this field gets wider
+    for g in re.finditer(r"(?m)^([ \t]*)(unsigned int|int)([ \t]+)(\w+(?:,\s*\w+)+);", body):
+        w = re.split(r",\s*", g[4])
+        if name in w:
+            body = body[:g.start()] + "\n".join(g[1] + g[2] + g[3] + x + ";" for x in w) + body[g.end():]
+            break
+    q = re.search(r"\b(unsigned int|int|unsigned|long)(\s+)%s\b(?!\s*\[)" % re.escape(name), body)
+    return body[:q.start(1)] + ("UPTRINT" if "unsigned" in q[1] else "PTRINT") + body[q.end(1):] if q else None
+
+
+EMBED = {"TribeMainDecisionAIModule": {
+    0x104: "TribeBuildAIModule", 0x1030: "TribeConstructionAIModule", 0x1348: "DiplomacyAIModule",
+    0x1498: "EmotionalAIModule", 0x1658: "C_cluster_55FA40", 0x3720: "TribeResourceAIModule",
+    0x3818: "TribeStrategyAIModule", 0x40e4: "TribeTacticalAIModule", 0x5184: "TradeAIModule"}}
+
+
+def native(real, find, c, o):
+    """the native offset of o in class c, or None"""
+    if c in real:
+        for o32, o64, t, n, t32 in real[c][1][0]:
+            if o32 == o and not n.startswith("npad_"):
+                return o64                          # also the start of an embedded object or a pad
+    x, p = find(c, o)
+    if p and not PADN.match(p[2]):
+        return p[0]
+    lo = hi = None                                  # between two places that moved by the same amount
+    for x in [c] + DOWN.get(c, []):
+        for o32, o64, t, n, t32 in (real[x][1][0] if x in real else []):
+            if o32 <= o and (lo is None or o32 >= lo[0]):
+                lo = o32, o64
+            if o32 > o and (hi is None or o32 < hi[0]):
+                hi = o32, o64
+    if lo and hi and lo[1] - lo[0] == hi[1] - hi[0]:
+        return o + lo[1] - lo[0]
+    return None
+
+
+def offsets(real, find, write, args):
+    """the numbers of OFF(class, 0x.., n)"""
+    for d, _, fs in os.walk(R + "/Source"):
+        for f in fs:
+            p = os.path.join(d, f)
+            if not f.endswith((".cpp", ".hpp")) or "lifted" in p:
+                continue
+            s = open(p, encoding="latin1", newline="").read()
+
+            def sub(m):
+                n = native(real, find, m[1], int(m[2], 0))
+                if n is None:
+                    print("  %s: %s has no known place" % (p[len(R) + 1:], m[0]))
+                    return m[0]
+                return "OFF(%s, %s, %d)" % (m[1], m[2], n)
+            t = re.sub(r"\bOFF\((\w+), (\w+), \d+\)", sub, s)
+            if t != s:
+                print("%s: offsets changed" % p[len(R) + 1:])
+                if write:
+                    open(p, "w", encoding="latin1", newline="").write(t)
+
+
 def main():
     av = sys.argv[1:]
     only = av.pop(av.index("-c") + 1) if "-c" in av else ""
@@ -164,14 +253,28 @@ def main():
         if k and layout(k):
             real[c] = (k, layout(k))
 
-    def find(c, o):
+    # objects embedded as bytes: their fields count as fields of the class around them
+    for c, subs in EMBED.items():
+        (fs, z32, z64), have = real[c][1], {f[0] for f in real[c][1][0]}
+        fs = list(fs)
+        for o32, sub in subs.items():
+            o64 = next(f[1] for f in fs if f[0] == o32 and not f[3].startswith("npad_"))
+            if sub in real:
+                fs += [(o32 + a, o64 + b, *r) for a, b, *r in real[sub][1][0] if o32 + a not in have]
+            else:
+                print("no class", sub)
+        real[c] = (real[c][0], (sorted(fs, key=lambda f: (f[0], f[1])), z32, z64))
+
+    def find(c, o, down=True):
         """(class, place) for offset o of c or of the class below it that has it"""
-        for x in [c] + DOWN.get(c, []):
+        # a real class follows the classes above it, the topmost first
+        chain = [c] + DOWN.get(c, []) if down else [x for x in DOWN if c in DOWN[x]] + [c]
+        for x in chain:
             if x in real and o < real[x][1][1]:
                 p = place(real[x][1], o)
                 if p and not PADN.match(p[2]):
                     return x, p
-        for x in [c] + DOWN.get(c, []):
+        for x in chain:
             if x in real and o < real[x][1][1]:
                 return x, place(real[x][1], o)
         return None, None
@@ -236,7 +339,7 @@ def main():
         if c and only and not re.match(only + "$", c):
             continue
         if c not in real or (real[c][0] == key and nm not in OVER):
-            if c not in real and any(PADN.match(f[3]) for f in L[0]) and any(not PADN.match(f[3]) and f[3] != "(vptr)" for f in L[0]):
+            if c not in real and (len(L[0]) > 7 or any(PADN.match(f[3]) for f in L[0])) and any(not PADN.match(f[3]) and f[3] != "(vptr)" for f in L[0]):
                 nomap.append(key)
             continue
         prev_pad = None
@@ -247,12 +350,16 @@ def main():
                 continue
             if n == "(vptr)":
                 continue
-            x, p = find(c, o32)
+            own = real.get(nm, [0])[0] == key
+            x, p = find(c, o32, not own)
+            if own and p and PADN.match(p[2]):
+                prev_pad = None
+                continue
             if p is None or PADN.match(p[2]):
                 if isptr(t) or x is None:
                     todo.append((key, c, "+0x%X %s %s: %s" % (o32, t, n, "past the class" if x is None else "%s has %s there" % (x, p[2] if p else "no field"))))
                 if p is None:
-                    last = ([c] + DOWN.get(c, []))[-1] if x is None else x
+                    last = ([c] + (DOWN.get(c, []) if real.get(nm, [0])[0] != key else []))[-1] if x is None else x
                     end = real[last][1] if last in real else real[c][1]
                     if x is None and prev_pad and prev_pad[1] < end[1] and prev_pad[2] + shift <= end[2]:
                         pn, po, po64, pt = prev_pad    # the pad stands for the rest of the base class
@@ -262,6 +369,9 @@ def main():
                             shift = want - o64
                     prev_pad = None
                     continue
+            if PADN.match(p[2]):
+                prev_pad = None                     # inside a pad of the real class: nothing to compare
+                continue
             want = p[0]
             if not PADN.match(p[2]):
                 a, b = size(t, 1), size(p[1], 1)
@@ -279,6 +389,9 @@ def main():
                     new = want - (po64 + shift)
                     # the alignment gap before the field belongs to the pad
                     edits[v["file"]].setdefault((nm, v["line"]), []).append(("pad", pn, new))
+                    shift = want - o64
+                elif want > o64 + shift and re.match(r"\w+$", n):
+                    edits[v["file"]].setdefault((nm, v["line"]), []).append(("npad", n, (want - (o64 + shift), o32)))
                     shift = want - o64
                 else:
                     todo.append((key, c, "+0x%X %s %s is at %d, %s has it at %d; no pad before it" % (o32, t, n, o64 + shift, x, want)))
@@ -303,33 +416,33 @@ def main():
                     break
                 j += 1
             body = s[m.end():j]
+            macros = {}                             # field lists the class takes from a macro of the file
+            for w in re.findall(r"(?m)^\s*([A-Z]\w+)\s*$", body):
+                g = re.search(r"(?m)^#define %s[ \t]*\\\n((?:.*\\\n)*.*\n)" % w, s)
+                if g:
+                    macros[w] = [g[1], re.sub(r"[ \t]*\\\n", "\n", g[1])]
             for kind, name, val in es:
-                if kind == "pad":
-                    q = re.search(r"\b%s\[((?:[^\[\]])*)\]" % re.escape(name), body)
-                    if not q and val >= 0 and base_pad(db, "%s:%d:%s" % (f, line, nm), name, val, more):
-                        n += 1
-                        continue
-                    if not q or val < 0:
-                        todo.append((f + ":" + nm, "", "%s cannot become %d bytes" % (name, val)))
-                        continue
-                    e = re.match(r"^PAD\((.*), \d+\)$", q[1])
-                    body = body[:q.start(1)] + "PAD(%s, %d)" % (e[1] if e else q[1], val) + body[q.end(1):]
+                got = change(body, kind, name, val)
+                if got is not None:
+                    body = got
                 else:
-                    # `int a, b, c;`: one declaration each, so that only this field gets wider
-                    for g in re.finditer(r"(?m)^([ \t]*)(unsigned int|int)([ \t]+)(\w+(?:,\s*\w+)+);", body):
-                        w = re.split(r",\s*", g[4])
-                        if name in w:
-                            body = body[:g.start()] + "\n".join(g[1] + g[2] + g[3] + x + ";" for x in w) + body[g.end():]
+                    for w, x in macros.items():
+                        got = change(x[1], kind, name, val)
+                        if got is not None:
+                            x[1] = got
                             break
-                    q = re.search(r"\b(unsigned int|int|unsigned|long)(\s+)%s\b(?!\s*\[)" % re.escape(name), body)
-                    if not q:
-                        todo.append((f + ":" + nm, "", "%s cannot be widened" % name))
-                        continue
-                    body = body[:q.start(1)] + ("UPTRINT" if "unsigned" in q[1] else "PTRINT") + body[q.end(1):]
+                if got is None and kind == "pad" and val >= 0 and base_pad(db, "%s:%d:%s" % (f, line, nm), name, val, more):
+                    n += 1
+                    continue
+                if got is None:
+                    todo.append((f + ":" + nm, "", "%s %s: cannot become %s" % (kind, name, val)))
+                    continue
                 n += 1
                 if verb or not write:
                     print("%s %s [%s]: %s %s" % (f, nm, cls_of.get("%s:%d:%s" % (f, line, nm)), name, val))
             s = s[:m.end()] + body + s[j:]
+            for w, (old, x) in macros.items():
+                s = s.replace(old, x[:-1].replace("\n", " \\\n") + "\n", 1)
         if write:
             open(p, "w", encoding="latin1", newline="").write(s)
     for (f, nm), (name, val) in more.items():
@@ -346,6 +459,7 @@ def main():
     for k, c, t in todo:
         if "(widened)" not in t:
             print("  %s [%s] %s" % (k.replace("Source/", ""), c, t))
+    offsets(real, find, write, args)
     json.dump(nomap, open(R + "/build/matched/view_nomap.json", "w"), indent=1)
     print("%d views with fields and pads have no class (build/matched/view_nomap.json)" % len(nomap))
 

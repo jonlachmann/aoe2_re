@@ -84,11 +84,11 @@ public:
     unsigned char b48;            // +0x48 entry kind (4ADD70 scans kind 2)
     char pad_49[PAD(0x78 - 0x49, 71)];
     int linked_78;                // +0x78 linked owner id compared by 4AE6C0
-    char pad_7c[PAD(0x1ee - 0x7c, 494)];
+    char pad_7c[PAD(0x1ee - 0x7c, 502)];
     short notify_1ee;             // +0x1EE pending notify id (58BA90 cmd 9)
 };
 struct S622368Unit {
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 96)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
 };
@@ -106,9 +106,9 @@ public:
 };
 // Selection entry at +0x1A8 (4ADEF0): the unit-selection list (max 40).
 struct S622368Slot {
-    char pad_00[0x20];
-    int f20;                      // +0x20
-    char pad_24[0x48 - 0x24];
+    char pad_00[PAD(0x20, 64)];
+    PTRINT f20;                      // +0x20
+    char pad_24[PAD(0x48 - 0x24, 40)];
     unsigned char b48;            // +0x48
 };
 // The +0x8C world.
@@ -329,7 +329,7 @@ public:
     char b_a3;                    // +0xA3 reset guard of 0x4AAE60
     int attr_count;               // +0xA4
     float* attrs;                 // +0xA8
-    char member_ac[0xd4 - 0xac];  // +0xAC
+    char member_ac[PAD(0xd4 - 0xac, 48)];  // +0xAC
     char* diplomacy;              // +0xD4 per-player stance byte written by 4AD450
     int stance_d8[9];             // +0xD8 per-player stance class 0..4 (4AD450)
     int shared_fc[9];             // +0xFC per player: mutual-ally flag (0x5EA9D0)

@@ -114,7 +114,7 @@ TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
 // +0x11C object is saved as its +0x72 id (-1 when absent).
 struct TMasterId72 {
-    char pad_00[0x72];
+    char pad_00[PAD(0x72, 162)];
     short id_72;                  // +0x72
 };
 
@@ -159,7 +159,7 @@ public:
     T479210Obj* Find_5EA880(char type);
 };
 struct T479210World {
-    char pad[0x8c];
+    char pad[PAD(0x8c, 168)];
     T479210Pool* pool_8c;
 };
 class T526890 {
@@ -172,7 +172,7 @@ public:
 class T477DA0 {
 public:
     T477DA0(RGE_Master_Static_Object* src, int flag);
-    char pad[0xc4];
+    char pad[PAD(0xc4, 256)];
 };
 
 // 0x479830 / 0x479910 — tech effect on a type attribute: add / multiply.
@@ -181,7 +181,7 @@ public:
 // 0x479B10 — save the full base (type-10) record: the field order of the
 // loader 0x4781E0; graphic/sound pointers written as their ids (+0x72 / +0xC,
 // -1 when null), the name with its terminator.
-struct S479B10Gfx { char pad[0x72]; short id; };
+struct S479B10Gfx { char pad[PAD(0x72, 162)]; short id; };
 struct S479B10Snd { char pad[0xc]; short id; };
 #include <string.h>
 
@@ -273,15 +273,16 @@ struct S47A080Map {
 #include "engine-late/C_vt62D238.hpp"   // folded: S47A080World, T47AC40World
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 struct S47A080Player {
-    char pad_00[0x88];
+    char pad_00[PAD(0x88, 160)];
     VisGrid* visible_88;   // +0x88
     RGE_Game_World* world_8C;       // +0x8C
 };
 struct S47A080Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_04;                    // +0x04
+    NPAD(8, 4)
     RGE_Master_Moving_Object* master_08;        // +0x08
-    char pad_0C[0x38 - 0x0C];
+    char pad_0C[PAD(0x38 - 0x0C, 72)];
     float x_38;                   // +0x38
     float y_3C;                   // +0x3C
     char pad_40[0x48 - 0x40];
@@ -295,7 +296,7 @@ struct S47A080Obj {
 // (x-2rx,y-2ry), (x,y-2ry) to screen with the map's +0x8EB4/+0x8EB2 tile
 // half-width/height. Returns 1.
 struct S47AAE0Map {
-    char pad_00[0x8eb2];
+    char pad_00[PAD(0x8eb2, 36930)];
     short h_8eb2;                 // +0x8EB2 tile half-height
     short w_8eb4;                 // +0x8EB4 tile half-width
 };
@@ -323,9 +324,9 @@ extern T47AC40List* g_draw_list_7407b0;
 // array (stride 4, starting +2) when the +0x128 count is positive, keeping only
 // entries above g_dbl_0_61c690; clamp to 1.0 when below g_dbl_1_61c948, return (int)total.
 struct S47ADB0Arg {
-    char pad_00[0x128];
+    char pad_00[PAD(0x128, 356)];
     short field_128;              // +0x128 count
-    char pad_12A[0x12C - 0x12A];
+    char pad_12A[PAD(0x12C - 0x12A, 2)];
     int* field_12C;               // +0x12C array
 };
 extern double g_dbl_0_61c690;
@@ -1429,8 +1430,8 @@ char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, floa
 MATCH_FUNC(0x47A910)
 void S47A910::M_47A910(unsigned char v)
 {
-    if (*(unsigned char*)((char*)this + 0x5b) == 0)
-        *(unsigned char*)((char*)this + 0x5a) = v;
+    if (*(unsigned char*)((char*)this + OFF(RGE_Master_Static_Object, 0x5b, 139)) == 0)
+        *(unsigned char*)((char*)this + OFF(RGE_Master_Static_Object, 0x5a, 138)) = v;
 }
 
 // 0x47A930 — clamp the passed x/y floats into the tile bounds derived from the
@@ -1533,7 +1534,7 @@ void RGE_Master_Moving_Object::Outline_47AC40(void* area, short sx, short sy, vo
 MATCH_FUNC(0x47ADA0)
 int S47GetBulk::Get_47ADA0()
 {
-    return *(int*)((char*)this + 0xa8);
+    return *(int*)((char*)this + OFF(RGE_Master_Static_Object, 0xa8, 224));
 }
 
 MATCH_FUNC(0x47ADB0)

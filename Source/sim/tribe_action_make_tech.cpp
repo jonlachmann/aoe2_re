@@ -102,8 +102,8 @@ MATCH_FUNC(0x54AD00)
 void TRIBE_Action_Make_Tech::Save_54AD00(PTRINT a1)
 {
     Save_4098D0(a1);
-    sub_4BEBD0(a1, (char*)this + 0x40, 2);
-    sub_4BEBD0(a1, (char*)this + 0x44, 4);
+    sub_4BEBD0(a1, (char*)this + OFF(TRIBE_Action_Make_Tech, 0x40, 100), 2);
+    sub_4BEBD0(a1, (char*)this + OFF(TRIBE_Action_Make_Tech, 0x44, 104), 4);
 }
 
 // 0x54AD30 — vtable +0x1C: start researching (state 6) when the tech tree

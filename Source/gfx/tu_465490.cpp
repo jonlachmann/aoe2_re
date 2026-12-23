@@ -28,7 +28,7 @@ void Init_4654D0();
 // 0x4654F0 — dominant 0x190 category (< 9) over `n` units' 0x52BDA0 records;
 // categories 0/1/2 (and an empty list) report 2.
 struct S4654F0Rec {
-    char pad_000[0x190];
+    char pad_000[PAD(0x190, 444)];
     unsigned char cat_190;        // +0x190
 };
 #include "sim/C_vt627094.hpp"   // folded: S4654F0Unit
@@ -585,9 +585,9 @@ C_cluster_465B10* C_cluster_465B10::Init_465B10()
     this->field_24 = zero;
     *(int*)&this->tables_28 = zero;
     this->field_2c = zero;
-    *(int*)((char*)this + 0x30) = 0x3f800000;
-    *(int*)((char*)this + 0x34) = zero;
-    *(int*)((char*)this + 0x38) = zero;
+    *(int*)&((C_cluster_465B10*)this)->vec_30.x = 0x3f800000;
+    *(int*)&((C_cluster_465B10*)this)->vec_30.y = zero;
+    *(int*)&((C_cluster_465B10*)this)->vec_30.z = zero;
     return this;
 }
 
@@ -1662,7 +1662,7 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
         }
     }
     if (g_formation_debug_66db5c == 1) {
-        for (TFormPath* o = *(TFormPath**)((char*)grp + 0xa8); o; o = o->next_04) {
+        for (TFormPath* o = *(TFormPath**)((char*)grp + OFF(RGE_Unit_Group, 0xa8, 176)); o; o = o->next_04) {
             if (o->list_10 && o->field_0c == 0) {
                 for (int k = 1; k < o->list_10->count_0c; k++)
                     g_object_manager_66db74->DrawLine_49F1C0(o->list_10->GetAt_4A6EE0(k - 1).x,

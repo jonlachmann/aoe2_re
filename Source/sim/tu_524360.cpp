@@ -30,9 +30,9 @@ C_cluster_524360* C_cluster_524360::Init_524360(RGE_Game_World* w)
 // nodes, chained through its +0x1A90 word onto +0x00; each node is pushed on
 // the +0x04 list through its +0x30 link.
 struct T5243D0Node {
-    char pad_00[0x30];
+    char pad_00[PAD(0x30, 56)];
     T524Node* link_30;            // +0x30 free-list link
-    char pad_34[0x44 - 0x34];
+    char pad_34[PAD(0x44 - 0x34, 32)];
 };
 struct T5243D0Block {
     T5243D0Node nodes[100];       // +0x0000
@@ -217,7 +217,7 @@ PTRINT __stdcall sub_5247E0(PTRINT a1, int a2)
 {
     PTRINT result = a1;
     if (a1) {
-        unsigned char* p = (unsigned char*)(a1 + 64);
+        unsigned char* p = (unsigned char*)(a1 + PAD(0x40, 96));
         if (a2)
             *p &= 0xEF;
         else
@@ -364,7 +364,7 @@ struct Tile524C10 {
     unsigned char shape_04;       // +0x04 slope shape 0..16
     char pad_05;
     unsigned char elev_06;        // +0x06
-    char pad_07[0x18 - 7];
+    char pad_07[PAD(0x18 - 7, 25)];
     T524Node* list_18;            // +0x18
     char pad_1c[0x1c - 0x1c];
 };

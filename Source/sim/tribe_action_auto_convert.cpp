@@ -109,7 +109,7 @@ public:
 
 class T53Unit {
 public:
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 96)];
     float f38;                    // +0x38
     float f3c;                    // +0x3C
     float f40;                    // +0x40
@@ -465,7 +465,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, TRIBE_Player* a2, int a3)
     a1->s44_();
     a1->s19_(a2);
     if (a2->Get_48F970() && a2->view_1068)
-        ((T53AI*)((char*)a2->view_1068 + 0x1658))->NoteObject_55FF90(a1, 0);
+        ((T53AI*)((char*)a2->view_1068 + OFF(TribeMainDecisionAIModule, 0x1658, 5912)))->NoteObject_55FF90(a1, 0);
 
     if (a2 == (TRIBE_Player*)g_game_6645c4->CurrentPlayer_41F840()) {
         void* flash = g_game_6645c4->slot_011();

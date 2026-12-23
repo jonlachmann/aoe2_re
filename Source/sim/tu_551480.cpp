@@ -34,7 +34,7 @@ public:
     unsigned char fa3;       // +0xa3
     char pad_a4[PAD(0xa8 - 0xa4, 8)];
     float* attrs;            // +0xa8 attribute/resource values
-    char pad_ac[PAD(0x155 - 0xac, 173)];
+    char pad_ac[PAD(0x155 - 0xac, 181)];
     unsigned char b155;      // +0x155
     char pad_156[PAD(0x2d0 - 0x156, 554)];
     short counts_2d0[754];   // +0x2d0
@@ -74,7 +74,7 @@ public:
     short numPlayers;        // +0x48
     char pad_4a[2];
     EJ_Player552** players;  // +0x4c
-    char pad_50[PAD(0x200 - 0x50, 576)];
+    char pad_50[PAD(0x200 - 0x50, 584)];
     int f200;                // +0x200
     EJ_Player552* Player(int i)
     {
@@ -366,7 +366,7 @@ class EJ_Obj411A40 {
 public:
     EJ_Obj411A40(EJ_World552* w);   // 0x411A40
     EJ_Obj411A40(int fd, EJ_World552* w);   // 0x411A60 (load)
-    char pad_00[0x144];
+    char pad_00[PAD(0x144, 328)];
 };
 
 // 0x55A1D0 — load constructor: read the rule-engine globals and fact tables
@@ -1361,7 +1361,7 @@ int Get_5542B0()
 MATCH_FUNC(0x5542C0)
 int Check_5542C0(int value)
 {
-    return *(unsigned char*)(((char*)ADDR(g_741f68)) + 0x155) == value;
+    return *(unsigned char*)(((char*)ADDR(g_741f68)) + OFF(TRIBE_Player, 0x155, 405)) == value;
 }
 
 MATCH_FUNC(0x5542E0)
@@ -1456,7 +1456,7 @@ int Fact_554810(int op, int x)
 MATCH_FUNC(0x5548B0)
 extern "C" bool __cdecl sub_5548B0(int v)
 {
-    return *(int*)(g_741F60 + 0x104) == v;
+    return *(int*)(g_741F60 + OFF(C_cluster_55FA40, 0x104, 288)) == v;
 }
 
 MATCH_FUNC(0x5548D0)
@@ -1610,7 +1610,7 @@ int Fact_554FC0(int player)
 MATCH_FUNC(0x555010)
 extern "C" bool __cdecl sub_555010(int v)
 {
-    return *(int*)(g_741F68 + 0x9c) == v;
+    return *(int*)(g_741F68 + OFF(TRIBE_Player, 0x9c, 200)) == v;
 }
 
 MATCH_FUNC(0x555030)
@@ -1895,7 +1895,7 @@ extern "C" int __cdecl sub_5562A0(int id, int v)
 MATCH_FUNC(0x5562D0)
 int Get_5562D0()
 {
-    return *(int*)(((char*)ADDR(g_741f60)) + 0x1320);
+    return *(int*)(((char*)ADDR(g_741f60)) + OFF(C_cluster_55FA40, 0x1320, 5028));
 }
 
 MATCH_FUNC(0x5562E0)
@@ -1964,13 +1964,13 @@ int Fact_556650(int player, int x)
 MATCH_FUNC(0x5566D0)
 int Get_5566D0(int b)
 {
-    return g_ai_timers_741f58->TimerTriggered_411B40(*(int*)((char*)g_741f68 + 0x9c), b);
+    return g_ai_timers_741f58->TimerTriggered_411B40(*(int*)((char*)g_741f68 + OFF(TRIBE_Player, 0x9c, 200)), b);
 }
 
 MATCH_FUNC(0x5566F0)
 int Get_5566F0()
 {
-    return *(int*)(((char*)ADDR(g_741f5c)) + 0x1074);
+    return *(int*)(((char*)ADDR(g_741f5c)) + OFF(TribeTacticalAIModule, 0x1074, 4400));
 }
 
 MATCH_FUNC(0x556700)
@@ -2113,7 +2113,7 @@ void __cdecl sub_556D50(int skip, int useTable, PTRINT table)
                 continue;
             if (!p->ai_1068)
                 continue;
-            val = *(int*)(p->ai_1068 + 0x3f48);
+            val = *(int*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x3f48, 16656));
         }
         g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-player-number", (short)p->id);
         g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-civ", p->b155);
@@ -2220,7 +2220,7 @@ void __cdecl sub_556D50(int skip, int useTable, PTRINT table)
                 continue;
             if (!p->ai_1068)
                 continue;
-            val = *(int*)(p->ai_1068 + 0x3f48);
+            val = *(int*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x3f48, 16656));
         }
         switch (p->b155) {
         case 0:
@@ -2910,182 +2910,182 @@ void __cdecl Vocab_5575D0(TRIBE_World* w, TAIRuleEngine* s)
     s->AddConst_40ECA0("sn-maximum-fish-boat-drop-distance", 236);
     s->AddConst_40ECA0("sn-maximum-gold-drop-distance", 237);
     s->AddConst_40ECA0("sn-maximum-stone-drop-distance", 238);
-    s->AddOp_40ECE0("true", 3, 0, (int)C_cluster_456360::Get_5532F0);
-    s->AddOp_40ECE0("false", 3, 0, (int)False_409A10);
+    s->AddOp_40ECE0("true", 3, 0, (PTRINT)C_cluster_456360::Get_5532F0);
+    s->AddOp_40ECE0("false", 3, 0, (PTRINT)False_409A10);
     if (g_ej_ver_741f9c >= 0.21f) {
-        s->AddOp_40ECE0("trace-fact", 1, 1, (int)C_cluster_456360::Get_5532F0);
+        s->AddOp_40ECE0("trace-fact", 1, 1, (PTRINT)C_cluster_456360::Get_5532F0);
     }
     if (g_ej_ver_741f9c >= 0.06f) {
-        s->AddOp_40ECE0("attack-soldier-count", 1, 2, (int)Fact_553300);
+        s->AddOp_40ECE0("attack-soldier-count", 1, 2, (PTRINT)Fact_553300);
         if (g_ej_ver_741f9c >= 0.06f) {
-            s->AddOp_40ECE0("attack-warboat-count", 1, 2, (int)Fact_553380);
+            s->AddOp_40ECE0("attack-warboat-count", 1, 2, (PTRINT)Fact_553380);
         }
     }
-    s->AddOp_40ECE0("building-available", 1, 1, (int)Fact_553400);
-    s->AddOp_40ECE0("building-count", 1, 2, (int)Fact_553440);
-    s->AddOp_40ECE0("building-count-total", 1, 2, (int)Fact_5534C0);
-    s->AddOp_40ECE0("building-type-count", 1, 3, (int)Fact_553540);
-    s->AddOp_40ECE0("building-type-count-total", 1, 3, (int)Fact_553610);
-    s->AddOp_40ECE0("can-afford-building", 1, 1, (int)Fact_5536E0);
+    s->AddOp_40ECE0("building-available", 1, 1, (PTRINT)Fact_553400);
+    s->AddOp_40ECE0("building-count", 1, 2, (PTRINT)Fact_553440);
+    s->AddOp_40ECE0("building-count-total", 1, 2, (PTRINT)Fact_5534C0);
+    s->AddOp_40ECE0("building-type-count", 1, 3, (PTRINT)Fact_553540);
+    s->AddOp_40ECE0("building-type-count-total", 1, 3, (PTRINT)Fact_553610);
+    s->AddOp_40ECE0("can-afford-building", 1, 1, (PTRINT)Fact_5536E0);
     if (g_ej_ver_741f9c >= 0.24f) {
-        s->AddOp_40ECE0("can-afford-complete-wall", 1, 2, (int)Fact_553730);
+        s->AddOp_40ECE0("can-afford-complete-wall", 1, 2, (PTRINT)Fact_553730);
     }
-    s->AddOp_40ECE0("can-afford-research", 1, 1, (int)Fact_5537D0);
-    s->AddOp_40ECE0("can-afford-unit", 1, 1, (int)Fact_5537F0);
-    s->AddOp_40ECE0("can-build", 1, 1, (int)Fact_553840);
+    s->AddOp_40ECE0("can-afford-research", 1, 1, (PTRINT)Fact_5537D0);
+    s->AddOp_40ECE0("can-afford-unit", 1, 1, (PTRINT)Fact_5537F0);
+    s->AddOp_40ECE0("can-build", 1, 1, (PTRINT)Fact_553840);
     if (g_ej_ver_741f9c >= 0.1f) {
-        s->AddOp_40ECE0("can-build-gate", 1, 1, (int)Fact_5538E0);
+        s->AddOp_40ECE0("can-build-gate", 1, 1, (PTRINT)Fact_5538E0);
         if (g_ej_ver_741f9c >= 0.1f) {
-            s->AddOp_40ECE0("can-build-gate-with-escrow", 1, 1, (int)Fact_553960);
+            s->AddOp_40ECE0("can-build-gate-with-escrow", 1, 1, (PTRINT)Fact_553960);
         }
     }
     if (g_ej_ver_741f9c >= 0.11f) {
-        s->AddOp_40ECE0("can-build-wall", 1, 2, (int)Fact_5539E0);
+        s->AddOp_40ECE0("can-build-wall", 1, 2, (PTRINT)Fact_5539E0);
         if (g_ej_ver_741f9c >= 0.11f) {
-            s->AddOp_40ECE0("can-build-wall-with-escrow", 1, 2, (int)Fact_553A80);
+            s->AddOp_40ECE0("can-build-wall-with-escrow", 1, 2, (PTRINT)Fact_553A80);
         }
     }
-    s->AddOp_40ECE0("can-build-with-escrow", 1, 1, (int)Fact_553B20);
-    s->AddOp_40ECE0("can-buy-commodity", 1, 1, (int)Fact_553BC0);
-    s->AddOp_40ECE0("can-research", 1, 1, (int)Fact_553C00);
-    s->AddOp_40ECE0("can-research-with-escrow", 1, 1, (int)Fact_553C60);
-    s->AddOp_40ECE0("can-sell-commodity", 1, 1, (int)Fact_553CC0);
+    s->AddOp_40ECE0("can-build-with-escrow", 1, 1, (PTRINT)Fact_553B20);
+    s->AddOp_40ECE0("can-buy-commodity", 1, 1, (PTRINT)Fact_553BC0);
+    s->AddOp_40ECE0("can-research", 1, 1, (PTRINT)Fact_553C00);
+    s->AddOp_40ECE0("can-research-with-escrow", 1, 1, (PTRINT)Fact_553C60);
+    s->AddOp_40ECE0("can-sell-commodity", 1, 1, (PTRINT)Fact_553CC0);
     if (g_ej_ver_741f9c >= 0.04f) {
-        s->AddOp_40ECE0("can-spy", 1, 0, (int)Fact_553CF0);
+        s->AddOp_40ECE0("can-spy", 1, 0, (PTRINT)Fact_553CF0);
         if (g_ej_ver_741f9c >= 0.04f) {
-            s->AddOp_40ECE0("can-spy-with-escrow", 1, 0, (int)Fact_553D20);
+            s->AddOp_40ECE0("can-spy-with-escrow", 1, 0, (PTRINT)Fact_553D20);
         }
     }
-    s->AddOp_40ECE0("can-train", 1, 1, (int)Fact_553D50);
-    s->AddOp_40ECE0("can-train-with-escrow", 1, 1, (int)Fact_553DD0);
+    s->AddOp_40ECE0("can-train", 1, 1, (PTRINT)Fact_553D50);
+    s->AddOp_40ECE0("can-train-with-escrow", 1, 1, (PTRINT)Fact_553DD0);
     if (g_ej_ver_741f9c >= 0.17f) {
-        s->AddOp_40ECE0("cc-players-building-count", 1, 3, (int)Fact_553E50);
+        s->AddOp_40ECE0("cc-players-building-count", 1, 3, (PTRINT)Fact_553E50);
         if (g_ej_ver_741f9c >= 0.17f) {
-            s->AddOp_40ECE0("cc-players-building-type-count", 1, 4, (int)Fact_553F20);
+            s->AddOp_40ECE0("cc-players-building-type-count", 1, 4, (PTRINT)Fact_553F20);
             if (g_ej_ver_741f9c >= 0.17f) {
-                s->AddOp_40ECE0("cc-players-unit-count", 1, 3, (int)Fact_554040);
+                s->AddOp_40ECE0("cc-players-unit-count", 1, 3, (PTRINT)Fact_554040);
                 if (g_ej_ver_741f9c >= 0.17f) {
-                    s->AddOp_40ECE0("cc-players-unit-type-count", 1, 4, (int)Fact_554110);
+                    s->AddOp_40ECE0("cc-players-unit-type-count", 1, 4, (PTRINT)Fact_554110);
                 }
             }
         }
     }
-    s->AddOp_40ECE0("cheats-enabled", 3, 0, (int)Get_5542B0);
-    s->AddOp_40ECE0("civ-selected", 1, 1, (int)Check_5542C0);
-    s->AddOp_40ECE0("civilian-population", 1, 2, (int)Fact_5542E0);
-    s->AddOp_40ECE0("commodity-buying-price", 1, 3, (int)Fact_554370);
-    s->AddOp_40ECE0("commodity-selling-price", 1, 3, (int)Fact_554400);
-    s->AddOp_40ECE0("current-age", 1, 2, (int)Fact_554490);
-    s->AddOp_40ECE0("current-age-time", 1, 2, (int)Fact_554550);
-    s->AddOp_40ECE0("current-score", 1, 2, (int)Fact_554630);
+    s->AddOp_40ECE0("cheats-enabled", 3, 0, (PTRINT)Get_5542B0);
+    s->AddOp_40ECE0("civ-selected", 1, 1, (PTRINT)Check_5542C0);
+    s->AddOp_40ECE0("civilian-population", 1, 2, (PTRINT)Fact_5542E0);
+    s->AddOp_40ECE0("commodity-buying-price", 1, 3, (PTRINT)Fact_554370);
+    s->AddOp_40ECE0("commodity-selling-price", 1, 3, (PTRINT)Fact_554400);
+    s->AddOp_40ECE0("current-age", 1, 2, (PTRINT)Fact_554490);
+    s->AddOp_40ECE0("current-age-time", 1, 2, (PTRINT)Fact_554550);
+    s->AddOp_40ECE0("current-score", 1, 2, (PTRINT)Fact_554630);
     if (g_ej_ver_741f9c >= 0.13f) {
-        s->AddOp_40ECE0("death-match-game", 1, 0, (int)Get_5546C0);
+        s->AddOp_40ECE0("death-match-game", 1, 0, (PTRINT)Get_5546C0);
     }
     if (g_ej_ver_741f9c >= 0.09f) {
-        s->AddOp_40ECE0("defend-soldier-count", 1, 2, (int)Fact_5546D0);
+        s->AddOp_40ECE0("defend-soldier-count", 1, 2, (PTRINT)Fact_5546D0);
         if (g_ej_ver_741f9c >= 0.09f) {
-            s->AddOp_40ECE0("defend-warboat-count", 1, 2, (int)Fact_554770);
+            s->AddOp_40ECE0("defend-warboat-count", 1, 2, (PTRINT)Fact_554770);
         }
     }
-    s->AddOp_40ECE0("difficulty", 1, 2, (int)Fact_554810);
-    s->AddOp_40ECE0("doctrine", 1, 1, (int)sub_5548B0);
-    s->AddOp_40ECE0("dropsite-min-distance", 1, 3, (int)Fact_5548D0);
+    s->AddOp_40ECE0("difficulty", 1, 2, (PTRINT)Fact_554810);
+    s->AddOp_40ECE0("doctrine", 1, 1, (PTRINT)sub_5548B0);
+    s->AddOp_40ECE0("dropsite-min-distance", 1, 3, (PTRINT)Fact_5548D0);
     if (g_ej_ver_741f9c >= 0.19f) {
-        s->AddOp_40ECE0("enemy-buildings-in-town", 1, 0, (int)Has_5549A0);
+        s->AddOp_40ECE0("enemy-buildings-in-town", 1, 0, (PTRINT)Has_5549A0);
     }
     if (g_ej_ver_741f9c >= 0.25f) {
-        s->AddOp_40ECE0("enemy-captured-relics", 1, 0, (int)Fact_5549C0);
+        s->AddOp_40ECE0("enemy-captured-relics", 1, 0, (PTRINT)Fact_5549C0);
     }
-    s->AddOp_40ECE0("escrow-amount", 1, 3, (int)Fact_554A20);
-    s->AddOp_40ECE0("event-detected", 1, 2, (int)Fact_554AB0);
-    s->AddOp_40ECE0("food-amount", 1, 2, (int)Fact_554AD0);
-    s->AddOp_40ECE0("game-time", 1, 2, (int)Fact_554B60);
+    s->AddOp_40ECE0("escrow-amount", 1, 3, (PTRINT)Fact_554A20);
+    s->AddOp_40ECE0("event-detected", 1, 2, (PTRINT)Fact_554AB0);
+    s->AddOp_40ECE0("food-amount", 1, 2, (PTRINT)Fact_554AD0);
+    s->AddOp_40ECE0("game-time", 1, 2, (PTRINT)Fact_554B60);
     if (g_ej_ver_741f9c >= 0.26f) {
-        s->AddOp_40ECE0("gate-count", 1, 3, (int)Fact_554BF0);
+        s->AddOp_40ECE0("gate-count", 1, 3, (PTRINT)Fact_554BF0);
     }
-    s->AddOp_40ECE0("goal", 1, 2, (int)Fact_554C80);
-    s->AddOp_40ECE0("gold-amount", 1, 2, (int)Fact_554CA0);
-    s->AddOp_40ECE0("housing-headroom", 1, 2, (int)Fact_554D30);
-    s->AddOp_40ECE0("idle-farm-count", 1, 2, (int)Fact_554DC0);
-    s->AddOp_40ECE0("map-size", 1, 1, (int)IsFirst_554E50);
-    s->AddOp_40ECE0("map-type", 1, 1, (int)IsSecond_554E70);
-    s->AddOp_40ECE0("military-population", 1, 2, (int)Fact_554E90);
-    s->AddOp_40ECE0("player-computer", 1, 1, (int)Fact_554F20);
-    s->AddOp_40ECE0("player-human", 1, 1, (int)Fact_554F70);
-    s->AddOp_40ECE0("player-in-game", 1, 1, (int)Fact_554FC0);
-    s->AddOp_40ECE0("player-number", 1, 1, (int)sub_555010);
-    s->AddOp_40ECE0("player-resigned", 1, 1, (int)Fact_555030);
-    s->AddOp_40ECE0("player-valid", 1, 1, (int)Fact_555080);
-    s->AddOp_40ECE0("players-achievements", 1, 4, (int)False_409A10);
-    s->AddOp_40ECE0("players-building-count", 1, 3, (int)Fact_5550D0);
-    s->AddOp_40ECE0("players-building-type-count", 1, 4, (int)Fact_5551A0);
-    s->AddOp_40ECE0("players-civ", 1, 2, (int)Fact_555340);
+    s->AddOp_40ECE0("goal", 1, 2, (PTRINT)Fact_554C80);
+    s->AddOp_40ECE0("gold-amount", 1, 2, (PTRINT)Fact_554CA0);
+    s->AddOp_40ECE0("housing-headroom", 1, 2, (PTRINT)Fact_554D30);
+    s->AddOp_40ECE0("idle-farm-count", 1, 2, (PTRINT)Fact_554DC0);
+    s->AddOp_40ECE0("map-size", 1, 1, (PTRINT)IsFirst_554E50);
+    s->AddOp_40ECE0("map-type", 1, 1, (PTRINT)IsSecond_554E70);
+    s->AddOp_40ECE0("military-population", 1, 2, (PTRINT)Fact_554E90);
+    s->AddOp_40ECE0("player-computer", 1, 1, (PTRINT)Fact_554F20);
+    s->AddOp_40ECE0("player-human", 1, 1, (PTRINT)Fact_554F70);
+    s->AddOp_40ECE0("player-in-game", 1, 1, (PTRINT)Fact_554FC0);
+    s->AddOp_40ECE0("player-number", 1, 1, (PTRINT)sub_555010);
+    s->AddOp_40ECE0("player-resigned", 1, 1, (PTRINT)Fact_555030);
+    s->AddOp_40ECE0("player-valid", 1, 1, (PTRINT)Fact_555080);
+    s->AddOp_40ECE0("players-achievements", 1, 4, (PTRINT)False_409A10);
+    s->AddOp_40ECE0("players-building-count", 1, 3, (PTRINT)Fact_5550D0);
+    s->AddOp_40ECE0("players-building-type-count", 1, 4, (PTRINT)Fact_5551A0);
+    s->AddOp_40ECE0("players-civ", 1, 2, (PTRINT)Fact_555340);
     if (g_ej_ver_741f9c >= 0.04f) {
-        s->AddOp_40ECE0("players-civilian-population", 1, 3, (int)Fact_5553A0);
+        s->AddOp_40ECE0("players-civilian-population", 1, 3, (PTRINT)Fact_5553A0);
     }
-    s->AddOp_40ECE0("players-current-age", 1, 3, (int)Fact_555470);
-    s->AddOp_40ECE0("players-current-age-time", 1, 3, (int)Fact_555570);
+    s->AddOp_40ECE0("players-current-age", 1, 3, (PTRINT)Fact_555470);
+    s->AddOp_40ECE0("players-current-age-time", 1, 3, (PTRINT)Fact_555570);
     if (g_ej_ver_741f9c >= 0.04f) {
-        s->AddOp_40ECE0("players-military-population", 1, 3, (int)Fact_555690);
+        s->AddOp_40ECE0("players-military-population", 1, 3, (PTRINT)Fact_555690);
     }
-    s->AddOp_40ECE0("players-population", 1, 3, (int)Fact_555760);
-    s->AddOp_40ECE0("players-score", 1, 3, (int)Fact_555830);
-    s->AddOp_40ECE0("players-stance", 1, 2, (int)Fact_555900);
-    s->AddOp_40ECE0("players-tribute", 1, 4, (int)Fact_555980);
-    s->AddOp_40ECE0("players-tribute-memory", 1, 4, (int)Fact_555AB0);
-    s->AddOp_40ECE0("players-unit-count", 1, 3, (int)Fact_555BE0);
-    s->AddOp_40ECE0("players-unit-type-count", 1, 4, (int)Fact_555CB0);
-    s->AddOp_40ECE0("population", 1, 2, (int)Fact_555F80);
-    s->AddOp_40ECE0("population-cap", 1, 2, (int)Fact_556010);
-    s->AddOp_40ECE0("population-headroom", 1, 2, (int)Fact_5560A0);
-    s->AddOp_40ECE0("random-number", 1, 2, (int)Fact_556130);
+    s->AddOp_40ECE0("players-population", 1, 3, (PTRINT)Fact_555760);
+    s->AddOp_40ECE0("players-score", 1, 3, (PTRINT)Fact_555830);
+    s->AddOp_40ECE0("players-stance", 1, 2, (PTRINT)Fact_555900);
+    s->AddOp_40ECE0("players-tribute", 1, 4, (PTRINT)Fact_555980);
+    s->AddOp_40ECE0("players-tribute-memory", 1, 4, (PTRINT)Fact_555AB0);
+    s->AddOp_40ECE0("players-unit-count", 1, 3, (PTRINT)Fact_555BE0);
+    s->AddOp_40ECE0("players-unit-type-count", 1, 4, (PTRINT)Fact_555CB0);
+    s->AddOp_40ECE0("population", 1, 2, (PTRINT)Fact_555F80);
+    s->AddOp_40ECE0("population-cap", 1, 2, (PTRINT)Fact_556010);
+    s->AddOp_40ECE0("population-headroom", 1, 2, (PTRINT)Fact_5560A0);
+    s->AddOp_40ECE0("random-number", 1, 2, (PTRINT)Fact_556130);
     if (g_ej_ver_741f9c >= 0.13f) {
-        s->AddOp_40ECE0("regicide-game", 1, 0, (int)Get_5561B0);
+        s->AddOp_40ECE0("regicide-game", 1, 0, (PTRINT)Get_5561B0);
     }
-    s->AddOp_40ECE0("research-available", 1, 1, (int)Fact_5561C0);
+    s->AddOp_40ECE0("research-available", 1, 1, (PTRINT)Fact_5561C0);
     if (g_ej_ver_741f9c >= 0.05f) {
-        s->AddOp_40ECE0("research-completed", 1, 1, (int)Fact_556200);
+        s->AddOp_40ECE0("research-completed", 1, 1, (PTRINT)Fact_556200);
     }
     if (g_ej_ver_741f9c >= 0.14f) {
-        s->AddOp_40ECE0("resource-found", 1, 1, (int)Fact_556240);
+        s->AddOp_40ECE0("resource-found", 1, 1, (PTRINT)Fact_556240);
     }
     if (g_ej_ver_741f9c >= 0.09f) {
-        s->AddOp_40ECE0("shared-goal", 1, 2, (int)sub_5562A0);
+        s->AddOp_40ECE0("shared-goal", 1, 2, (PTRINT)sub_5562A0);
     }
     if (g_ej_ver_741f9c >= 0.15f) {
-        s->AddOp_40ECE0("sheep-and-forage-too-far", 1, 0, (int)Get_5562D0);
+        s->AddOp_40ECE0("sheep-and-forage-too-far", 1, 0, (PTRINT)Get_5562D0);
     }
     if (g_ej_ver_741f9c >= 0.06f) {
-        s->AddOp_40ECE0("soldier-count", 1, 2, (int)Fact_5562E0);
+        s->AddOp_40ECE0("soldier-count", 1, 2, (PTRINT)Fact_5562E0);
     }
-    s->AddOp_40ECE0("stance-toward", 1, 2, (int)Fact_556360);
-    s->AddOp_40ECE0("starting-age", 1, 2, (int)Fact_5563C0);
-    s->AddOp_40ECE0("starting-resources", 1, 2, (int)Fact_556490);
-    s->AddOp_40ECE0("stone-amount", 1, 2, (int)Fact_556530);
-    s->AddOp_40ECE0("strategic-number", 1, 3, (int)Fact_5565C0);
+    s->AddOp_40ECE0("stance-toward", 1, 2, (PTRINT)Fact_556360);
+    s->AddOp_40ECE0("starting-age", 1, 2, (PTRINT)Fact_5563C0);
+    s->AddOp_40ECE0("starting-resources", 1, 2, (PTRINT)Fact_556490);
+    s->AddOp_40ECE0("stone-amount", 1, 2, (PTRINT)Fact_556530);
+    s->AddOp_40ECE0("strategic-number", 1, 3, (PTRINT)Fact_5565C0);
     if (g_ej_ver_741f9c >= 0.08f) {
-        s->AddOp_40ECE0("taunt-detected", 1, 2, (int)Fact_556650);
+        s->AddOp_40ECE0("taunt-detected", 1, 2, (PTRINT)Fact_556650);
     }
-    s->AddOp_40ECE0("timer-triggered", 1, 1, (int)Get_5566D0);
+    s->AddOp_40ECE0("timer-triggered", 1, 1, (PTRINT)Get_5566D0);
     if (g_ej_ver_741f9c >= 0.16f) {
-        s->AddOp_40ECE0("town-under-attack", 1, 0, (int)Get_5566F0);
+        s->AddOp_40ECE0("town-under-attack", 1, 0, (PTRINT)Get_5566F0);
     }
-    s->AddOp_40ECE0("unit-available", 1, 1, (int)Fact_556700);
-    s->AddOp_40ECE0("unit-count", 1, 2, (int)Fact_5567C0);
-    s->AddOp_40ECE0("unit-count-total", 1, 2, (int)Fact_556740);
-    s->AddOp_40ECE0("unit-type-count", 1, 3, (int)Fact_556840);
-    s->AddOp_40ECE0("unit-type-count-total", 1, 3, (int)Fact_5569A0);
-    s->AddOp_40ECE0("victory-condition", 1, 1, (int)Fact_556B00);
+    s->AddOp_40ECE0("unit-available", 1, 1, (PTRINT)Fact_556700);
+    s->AddOp_40ECE0("unit-count", 1, 2, (PTRINT)Fact_5567C0);
+    s->AddOp_40ECE0("unit-count-total", 1, 2, (PTRINT)Fact_556740);
+    s->AddOp_40ECE0("unit-type-count", 1, 3, (PTRINT)Fact_556840);
+    s->AddOp_40ECE0("unit-type-count-total", 1, 3, (PTRINT)Fact_5569A0);
+    s->AddOp_40ECE0("victory-condition", 1, 1, (PTRINT)Fact_556B00);
     if (g_ej_ver_741f9c >= 0.23f) {
-        s->AddOp_40ECE0("wall-completed-percentage", 1, 3, (int)Fact_556B20);
+        s->AddOp_40ECE0("wall-completed-percentage", 1, 3, (PTRINT)Fact_556B20);
     }
     if (g_ej_ver_741f9c >= 0.24f) {
-        s->AddOp_40ECE0("wall-invisible-percentage", 1, 3, (int)Fact_556BB0);
+        s->AddOp_40ECE0("wall-invisible-percentage", 1, 3, (PTRINT)Fact_556BB0);
     }
     if (g_ej_ver_741f9c >= 0.06f) {
-        s->AddOp_40ECE0("warboat-count", 1, 2, (int)Fact_556C40);
+        s->AddOp_40ECE0("warboat-count", 1, 2, (PTRINT)Fact_556C40);
     }
-    s->AddOp_40ECE0("wood-amount", 1, 2, (int)Fact_556CC0);
+    s->AddOp_40ECE0("wood-amount", 1, 2, (PTRINT)Fact_556CC0);
 }
 
 MATCH_FUNC(0x559DE0)
@@ -3121,7 +3121,7 @@ void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
                 int k;
                 for (k = 0; k < n && q; k++) {
                     if (q->kind_0 > 3 && q->flag_4) {
-                        ((EJ_Info559*)(p->ai_1068 + 0x1658))->Init_562620(id, l);
+                        ((EJ_Info559*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x1658, 5912)))->Init_562620(id, l);
                         flags[i] = 1;
                         done++;
                         break;
@@ -3159,9 +3159,9 @@ MATCH_FUNC(0x55A060)
 void SetPlayer_55A060(EJ_Player552* p)
 {
     g_ej_741f68 = p;
-    g_ej_741f64 = (EJ_Ctx553*)(p->ai_1068 + 0x104);
-    g_ej_741f60 = (EJ_Info553*)(p->ai_1068 + 0x1658);
-    g_ej_741f5c = (TribeTacticalAIModule*)(PTRINT)(p->ai_1068 + 0x40e4);
+    g_ej_741f64 = (EJ_Ctx553*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x104, 288));
+    g_ej_741f60 = (EJ_Info553*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x1658, 5912));
+    g_ej_741f5c = (TribeTacticalAIModule*)(PTRINT)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x40e4, 17072));
     for (int i = 0; i < 11; i++) {
         g_ej_740b00[i].player = -1;
         g_ej_740b00[i].value = -1;

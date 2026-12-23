@@ -366,16 +366,16 @@ char RGE_RMM_Database_Module::Save_4C1240(int fd)
 // with this grid), then run the grid (0x4BF310).
 // local view kept: `new` needs each sub-generator's size and a C++ ctor
 // (their classes keep Init_ methods for the guest-layout constructors).
-class N4C13A0Terr { public: N4C13A0Terr(PTRINT map, RGE_RMM_Database_Module* owner, void* src); char b[0x1778]; };
-class N4C13A0Land { public: N4C13A0Land(PTRINT map, RGE_RMM_Database_Module* owner, void* src); char b[0x1470]; };
-class N4C13A0Gen3 { public: N4C13A0Gen3(PTRINT map, RGE_RMM_Database_Module* owner, PTRINT a3, void* src, int a5); char b[0x1c4c]; };
-class N4C13A0Elev { public: N4C13A0Elev(PTRINT map, RGE_RMM_Database_Module* owner, void* src); char b[0xfb8]; };
+class N4C13A0Terr { public: N4C13A0Terr(PTRINT map, RGE_RMM_Database_Module* owner, void* src); char b[PAD(0x1778, 6056)]; };
+class N4C13A0Land { public: N4C13A0Land(PTRINT map, RGE_RMM_Database_Module* owner, void* src); char b[PAD(0x1470, 5272)]; };
+class N4C13A0Gen3 { public: N4C13A0Gen3(PTRINT map, RGE_RMM_Database_Module* owner, PTRINT a3, void* src, int a5); char b[PAD(0x1c4c, 7304)]; };
+class N4C13A0Elev { public: N4C13A0Elev(PTRINT map, RGE_RMM_Database_Module* owner, void* src); char b[PAD(0xfb8, 4064)]; };
 MATCH_FUNC(0x4C13A0)
 void RGE_RMM_Database_Module::Build_4C13A0()
 {
     new N4C13A0Terr(map_0c, this, terr_147c);
     new N4C13A0Land(map_0c, this, land_44);
-    new N4C13A0Gen3(map_0c, this, world_38, (char*)this + 0x2bb8, 1);
+    new N4C13A0Gen3(map_0c, this, world_38, (char*)this + OFF(RGE_RMM_Database_Module, 0x2bb8, 11204), 1);
     new N4C13A0Elev(map_0c, this, elev_4798);
     ((RGE_RANDOM_MAP_MODULE*)this)->Run_4BF310();
 }

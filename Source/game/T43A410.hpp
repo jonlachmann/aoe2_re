@@ -8,7 +8,7 @@
 
 class T43A410 {
 public:
-    char pad_00[0x25c0];
+    char pad_00[PAD(0x25c0, 9680)];
     PTRINT comm_25c0;               // +0x25C0
 
     void SetComm_43A410(PTRINT v);

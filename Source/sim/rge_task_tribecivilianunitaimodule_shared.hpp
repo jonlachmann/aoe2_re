@@ -15,7 +15,7 @@ public:
     RGE_Game_World* world_8c;       // +0x8C
     char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
-    char pad_a0[PAD(0x16c4 - 0xa0, 5884)];
+    char pad_a0[PAD(0x16c4 - 0xa0, 5892)];
     unsigned char f16c4;          // +0x16C4
     int F_48F970();
 };

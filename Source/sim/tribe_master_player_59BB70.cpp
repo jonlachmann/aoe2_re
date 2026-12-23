@@ -20,8 +20,8 @@ public:
 // new objects themselves): type 0x46 builds a 0x1AC
 // object (ctor 532DE0), 0x50 a 0x258 object (ctor 52CD90), anything else goes
 // to the base 0x49A3A0.
-class TMk532DE0 { public: TMk532DE0(int, PTRINT, int); char p_[0x1ac]; };
-class TMk52CD90 { public: TMk52CD90(int, PTRINT, int); char p_[0x258]; };
+class TMk532DE0 { public: TMk532DE0(int, PTRINT, int); char p_[PAD(0x1ac, 576)]; };
+class TMk52CD90 { public: TMk52CD90(int, PTRINT, int); char p_[PAD(0x258, 816)]; };
 
 MATCH_FUNC(0x59BB70)
 TRIBE_Master_Player* TRIBE_Master_Player::Init_59BB70(int a1, int a2)

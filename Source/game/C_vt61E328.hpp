@@ -9,8 +9,8 @@
 
 struct S436B20Sub {
 public:
-    char pad_00[0x18];
-    int field_18;
+    char pad_00[PAD(0x18, 40)];
+    PTRINT field_18;
 };
 
 struct T435AD0Type;
@@ -226,11 +226,11 @@ public:
     int id_04;                 // +0x04, object id
     T435AD0Type* master_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
     class RGE_Player* owner_0c; // +0x0C
-    int sprite_10;                 // +0x10
-    char pad_14[0x1c - 0x14];
+    PTRINT sprite_10;                 // +0x10
+    char pad_14[PAD(0x1c - 0x14, 16)];
     PTRINT tile_1c;                 // +0x1C
     void* inside_obj_20;               // +0x20
-    char pad_24[0x30 - 0x24];
+    char pad_24[PAD(0x30 - 0x24, 16)];
     float hp_30;                  // +0x30 hit points (0x4355E0)
     char pad_34[0x38 - 0x34];
     float world_x_38;                   // +0x38
@@ -240,13 +240,13 @@ public:
     unsigned char object_state_48;       // +0x48
     char pad_49[0x4e - 0x49];
     unsigned char type_4e;       // +0x4E
-    char pad_4f[0x6c - 0x4f];
+    char pad_4f[PAD(0x6c - 0x4f, 49)];
     class T435AD0Obj6c* ai_6c; // +0x6C
-    char pad_70_2[0x48];
+    char pad_70_2[PAD(0x48, 76)];
     float angle_B8;  // +0xB8
-    char pad_BC[0x60];
+    char pad_BC[PAD(0x60, 120)];
     int f_11c;  // +0x11C
-    char pad_120[0x10];
+    char pad_120[PAD(0x10, 20)];
     class T4060A0Queue* actions_130; // +0x130
     char pad_134[0x138 - 0x134];
     struct S436D50Spr* sprites_138[9]; // +0x138 attached sprites

@@ -587,7 +587,7 @@ public:
     void SetView_4ACA10(unsigned short a, unsigned short b);
     char pad[PAD(0x78, 128)];
     SGList_4E7A80* list_78;       // +0x78
-    char pad_7c[PAD(0x1a4 - 0x7c, 352)];
+    char pad_7c[PAD(0x1a4 - 0x7c, 360)];
     SGUnit_4E7A80* sel_1a4;       // +0x1A4
 };
 
@@ -634,7 +634,7 @@ class T4E7EC0Player {
 public:
     void SetPos_4ACA30(float x, float y, int force);
     void SetView_4ACA10(unsigned short a, unsigned short b);
-    char pad_00[PAD(0x1bdc, 7400)];
+    char pad_00[PAD(0x1bdc, 7408)];
     int f1bdc;                    // +0x1BDC
     float f1be0;                  // +0x1BE0
     float f1be4;                  // +0x1BE4
@@ -731,7 +731,7 @@ public:
     virtual void xf8();
     virtual void V_FC(int id, int a1);   // +0xFC
     virtual void V_100(int id);          // +0x100
-    char pad_04[PAD(0x1a4 - 4, 480)];
+    char pad_04[PAD(0x1a4 - 4, 488)];
     T4E6160Obj* obj_1a4;          // +0x1A4 selected object
     char pad_1a8[PAD(0x1be0 - 0x1a8, 6908)];
     float f1be0;                  // +0x1BE0
@@ -801,7 +801,7 @@ public:
     void SelectGroup_4AD5A0(SGObj_4E3AB0* obj, int a);
     void SetPos_4ACA30(float x, float y, int force);
     void SetView_4ACA10(unsigned short a, unsigned short b);
-    char pad[PAD(0x1a4, 488)];
+    char pad[PAD(0x1a4, 496)];
     SGObj_4E3AB0* sel_1a4;        // +0x1A4
 };
 
@@ -828,7 +828,7 @@ public:
 // selected building (+0x1214, master type 0x50): full queue posts 0xC10;
 // otherwise try n, n-1, ... until affordable (0x59F7F0), posting the "cannot
 // afford" text when n was not; then latch the id and queue (0x58E590).
-struct SGObj_4E3D00 { char pad[PAD(8, 16)]; RGE_Master_Static_Object* master_8; char pad_0c[PAD(0x1e4 - 0xc, 644)]; short queue_1e4; };
+struct SGObj_4E3D00 { char pad[PAD(8, 16)]; RGE_Master_Static_Object* master_8; char pad_0c[PAD(0x1e4 - 0xc, 652)]; short queue_1e4; };
 class SGPly_4E3D00 {
 public:
     char CanAfford_59F7F0(PTRINT id, short* need, float f, int a, int b, int c);
@@ -852,7 +852,7 @@ class SGPly_4E43A0 { public: char CommonClass_4ADCB0(); };
 // 0x4E4490 — with a player +0x1A4 selection: flash it in the view and hand
 // its id to the object manager 0x58E8B0.
 struct SGSel_4E4490 { void* vptr; int id_4; };
-class SGPly_4E4490 { public: char pad[PAD(0x1a4, 488)]; SGSel_4E4490* sel_1a4; };
+class SGPly_4E4490 { public: char pad[PAD(0x1a4, 496)]; SGSel_4E4490* sel_1a4; };
 class SGMgr_4E4490 { public: void Send121_58E8B0(int id); };
 
 // 0x4E4510 — does the current player own a building (master type 0x28..0x50)
@@ -870,7 +870,7 @@ public:
 };
 class T4E4510Player {
 public:
-    char pad_00[PAD(0x1a8, 496)];
+    char pad_00[PAD(0x1a8, 504)];
     T4E4510Obj* obj_1a8[40];      // +0x1A8
     char pad_248[0x24c - 0x248];
     int count_24c;                // +0x24C
@@ -907,7 +907,7 @@ public:
     VS4(t0) VS4(t1) VS4(t2) VS4(t3)
     virtual void u0(); virtual void u1(); virtual void u2();
     virtual void V_F8(int id);
-    char pad_04[PAD(0x1a4 - 4, 480)];
+    char pad_04[PAD(0x1a4 - 4, 488)];
     RGE_Static_Object* sel_1a4;        // +0x1A4
     SGGrp_4E5F60* grp_1a8[40];    // +0x1A8
     char pad_248[4];

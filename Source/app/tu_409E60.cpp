@@ -39,15 +39,15 @@ C_cluster_40F0C0_Op2* C_cluster_40F0C0_Op2::Init_409E60()
 MATCH_FUNC(0x409E80)
 void C_cluster_40F0C0_Op2::Clear_409E80()
 {
-    *(int*)((char*)this + 0x4) = 0x0;
+    fn_04 = 0;
 }
 
 MATCH_FUNC(0x409E90)
-void C_cluster_40F0C0_Op2::Init_409E90(unsigned char a, int b, unsigned char c,
+void C_cluster_40F0C0_Op2::Init_409E90(unsigned char a, PTRINT b, unsigned char c,
                                        unsigned char d, unsigned char e, unsigned char f)
 {
     *(unsigned char*)((char*)this) = a;
-    *(int*)((char*)this + 4) = b;
+    fn_04 = (void (*)())b;
     this->t_08 = c;
     this->t_09 = d;
     this->t_0a = e;

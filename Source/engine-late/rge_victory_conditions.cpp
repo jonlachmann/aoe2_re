@@ -476,7 +476,7 @@ void RGE_Victory_Conditions::CountArea_5D0AC0(ScoreNode5C30C0* n)
 MATCH_FUNC(0x5D0C60)
 PTRINT __stdcall sub_5D0C60(PTRINT a1)
 {
-    PTRINT result = *(int*)(a1 + 40);
+    PTRINT result = *(PTRINT*)(a1 + 40);
     if (result) {
         if (*(unsigned char*)(result + 72) == 7) {
             *(unsigned char*)(a1 + 46) = 2;
@@ -1009,9 +1009,6 @@ bool RGE_Victory_Conditions::Check_5D17D0()
 MATCH_FUNC(0x5D17E0)
 ScoreItem5C30C0* RGE_Victory_Conditions::NewItem_5D17E0(unsigned char tag2, unsigned char tag4)
 {
-#ifdef MATCHED_NATIVE
-    return 0;   // the +0x14 list keeps guest pointers in an int field
-#else
     ScoreItem5C30C0* it = (ScoreItem5C30C0*)calloc_5F8FF0(1, sizeof(ScoreItem5C30C0));
     if (it) {
         it->disabled = 0;
@@ -1030,7 +1027,6 @@ ScoreItem5C30C0* RGE_Victory_Conditions::NewItem_5D17E0(unsigned char tag2, unsi
         field_18++;
     }
     return it;
-#endif
 }
 
 // 0x5D1840 — unlink item `it` from the +0x14 list, free it, --count.

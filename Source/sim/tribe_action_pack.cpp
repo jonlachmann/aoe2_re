@@ -147,7 +147,7 @@ public:
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[PAD(0x1c8 - 0x44, 508)];
+    char pad_44[PAD(0x1c8 - 0x44, 516)];
     K5482B0* att_1c8[4];          // +0x1C8
 };
 static inline RGE_Game_World* W5482B0() { return g_game_6645c4->world_41C; }
@@ -203,7 +203,7 @@ public:
     virtual void SetGraphic_40(PTRINT g);                        // +0x40
     int id_04;                    // +0x04
     TRIBE_Master_Building_Object* master_08;           // +0x08
-    char pad_0c[PAD(0x1c8 - 0x0c, 592)];
+    char pad_0c[PAD(0x1c8 - 0x0c, 600)];
     K548440* att_1c8[4];          // +0x1C8
 };
 MATCH_FUNC(0x548400)
@@ -212,7 +212,7 @@ void TRIBE_Action_Pack::Save_548400(int file)
     Save_4098D0(file);
     sub_4BEBD0(file, &target_40, 4);
     sub_4BEBD0(file, &b44, 1);
-    sub_4BEBD0(file, (char*)this + 0x2c, 4);
+    sub_4BEBD0(file, (char*)this + OFF(TRIBE_Action_Pack, 0x2c, 68), 4);
 }
 
 // 0x548440 — vtable +0x5C: set the code; code 6 flags +0x44, switches the

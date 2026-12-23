@@ -19,7 +19,7 @@ extern void __cdecl sub_4BE980(int file, void* buf, int len);
 #include "app/C_vt61D328.hpp"
 class C_vt6295D8_54FDB0 : public T_40A5E0 {
 public:
-    int f5c0;                     // +0x5C0
+    PTRINT f5c0;                  // +0x5C0
     int tbl_5c4[0x258];           // +0x5C4
     int f24;                      // +0xF24
     int f28;                      // +0xF28
@@ -75,13 +75,13 @@ public:
 };
 class T54FED0Res { public: int CanAfford_56C560(T54FED0Cost* cost); };
 struct T54FED0Ai {
-    char pad_00[0x1030];
+    char pad_00[PAD(0x1030, 104)];
     T6296A0List list_1030;        // +0x1030
     char pad_1030[0x3720 - 0x1030 - sizeof(T6296A0List)];
     T54FED0Res res_3720;          // +0x3720
-    char pad_3721[0x40e4 - 0x3721];
+    char pad_3721[PAD(0x40e4 - 0x3721, 2591)];
     T54FED0Stats stats_40e4;      // +0x40E4
-    char pad_40e5[0x5278 - 0x40e5];
+    char pad_40e5[PAD(0x5278 - 0x40e5, 5059)];
     T54FED0Ctx* ctx_5278;         // +0x5278
 };
 class C_cluster_5502B0_54FED0 : public T5502B0List {
@@ -137,7 +137,7 @@ void TribeBuildAIModule::Init_54FE50()
 MATCH_FUNC(0x54FE60)
 void S54SetBulk::SetInt_54FE60(PTRINT v)
 {
-    *(int*)((char*)this + 0x5c0) = v;
+    *(PTRINT*)((char*)this + OFF(TribeBuildAIModule, 0x5c0, 1512)) = v;
 }
 
 MATCH_FUNC(0x54FE70)
@@ -228,9 +228,9 @@ T5502B0Node* C_cluster_5502B0_54FED0::Next_54FED0(int want)
             node = (T54FED0Node*)node->next_6c;
             continue;
         }
-        strncpy_5FCB40((char*)this + 0x3aa, node->Name_40A0D0(), 0x3f);
+        strncpy_5FCB40((char*)this + OFF(BuildAIModule, 0x3aa, 966), node->Name_40A0D0(), 0x3f);
         id_5ac = node->Id_47DA00();
-        strncpy_5FCB40((char*)this + 0x4ab, node->next_6c->Name_40A0D0(), 0x3f);
+        strncpy_5FCB40((char*)this + OFF(BuildAIModule, 0x4ab, 1223), node->next_6c->Name_40A0D0(), 0x3f);
         id_5ac = node->Id_47DA00();
         MoveToFront_40B370(node);
         return node;

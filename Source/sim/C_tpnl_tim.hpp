@@ -20,14 +20,14 @@ struct C_tpnl_tim_Clock {
     unsigned long field_10;        // +0x10 elapsed game time (ms)
     char pad_14[PAD(0x4c - 0x14, 80)];
     C_tpnl_tim_Player** field_4c;  // +0x4C player array
-    char pad_50[PAD(0x210 - 0x50, 592)];
+    char pad_50[PAD(0x210 - 0x50, 600)];
     float field_210;               // +0x210
 };
 
 struct C_tpnl_tim_Player {
     char pad_00[PAD(0x9c, 200)];
     int field_9c;                  // +0x9C
-    char pad_a0[PAD(0x158 - 0xa0, 196)];
+    char pad_a0[PAD(0x158 - 0xa0, 204)];
     T5AC660Color* field_158;       // +0x158 color record
     char pad_15c[PAD(0x166c - 0x15c, 5584)];
     float field_166c;              // +0x166C

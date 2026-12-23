@@ -30,16 +30,16 @@ public:
     virtual void V0();
 };
 struct MCC40 { char pad_00[0x16e]; unsigned char byte_16e; };   // master object
-struct UCC40 { char pad_00[8]; MCC40* master_08; };             // actor unit
+struct UCC40 { char pad_00[PAD(8, 16)]; MCC40* master_08; };             // actor unit
 #define CC40_FIELDS \
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
     UCC40* unit_08;               /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
+    char pad_0c[PAD(0x20 - 0x0c, 32)]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
     float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
+    char pad_2c[PAD(0x40 - 0x2c, 32)]; \
     int field_40;                 /* +0x40 */ \
     int field_44;                 /* +0x44 */ \
     int field_48;                 /* +0x48 */ \
@@ -48,7 +48,7 @@ struct UCC40 { char pad_00[8]; MCC40* master_08; };             // actor unit
     int field_54;                 /* +0x54 */ \
     unsigned char field_58;       /* +0x58 */ \
     char pad_59[3]; \
-    int field_5c;                 /* +0x5C */
+    PTRINT field_5c;                 /* +0x5C */
 // 0x406460 — 0x61CC40 action (type 8) load ctor; +0x54 saved from data
 // version 10.29 on.
 class T_406460 : public BActCC40 {
@@ -423,7 +423,7 @@ public:
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[PAD(0x170 - 0x44, 392)];
+    char pad_44[PAD(0x170 - 0x44, 400)];
     float range_170;              // +0x170
     unsigned char b174;           // +0x174
     bool M_52AD50();

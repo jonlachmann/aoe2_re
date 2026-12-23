@@ -46,7 +46,7 @@ public:
     T584300Finder* finder_78;        // +0x78
     char pad_7c[PAD(0x8c - 0x7c, 32)];
     RGE_Game_World* world_8c;          // +0x8C
-    char pad_90[PAD(0xa18 - 0x90, 2640)];
+    char pad_90[PAD(0xa18 - 0x90, 2648)];
     short count_a18;                 // +0xA18
     char pad_a1a[0xa4e - 0xa1a];
     short count_a4e;                 // +0xA4E

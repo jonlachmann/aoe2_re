@@ -13,10 +13,11 @@
 #include "ui/C_vt621200.hpp"   // folded: T5502B0Type, T5502B0UType
 // The unit object handed to the lists (type +0x08, tile position +0x38/+0x3C).
 struct T5502B0Unit {
-    int f0;
+    PTRINT f0;
     int id_4;                     // +0x04
+    NPAD(8, 4)
     RGE_Master_Static_Object* type_8;          // +0x08
-    char pad_0c[0x38 - 0x0c];
+    char pad_0c[PAD(0x38 - 0x0c, 72)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
 };
@@ -61,12 +62,12 @@ public:
 class T5502B0Stats { public: void Dropsite_582B90(PTRINT v); void MoveBeside_5754B0(int key, float x0, float y0, float x1, float y1); };
 // The AI player as seen from the lists.
 struct T5502B0Ai {
-    char pad_00[0xf0];
+    char pad_00[PAD(0xf0, 256)];
     T5502B0Diplo* diplo_f0;                       // +0xF0
-    char pad_f4[0x1030 - 0xf4];
-    char list_1030[0x1658 - 0x1030];              // +0x1030 T6296A0List
-    char info_1658[0x40e4 - 0x1658];              // +0x1658 info (C_cluster_55FA40)
-    char stats_40e4[0x4e14 - 0x40e4];             // +0x40E4
+    char pad_f4[PAD(0x1030 - 0xf4, 3960)];
+    char list_1030[PAD(0x1658 - 0x1030, 1688)];              // +0x1030 T6296A0List
+    char info_1658[PAD(0x40e4 - 0x1658, 11160)];              // +0x1658 info (C_cluster_55FA40)
+    char stats_40e4[PAD(0x4e14 - 0x40e4, 3536)];             // +0x40E4
     int f4e14;                                    // +0x4E14
     int f4e18;                                    // +0x4E18 type 0x114 placed
     PTRINT M_410F20(PTRINT key);
@@ -78,19 +79,19 @@ public:
     V5502B0(00) V5502B0(01) V5502B0(02) V5502B0(03) V5502B0(04) V5502B0(05) V5502B0(06)
     virtual int Ally_1c(int player);              // +0x1C
     int Active_48F970();
-    char pad_04[PAD(0x1068 - 4, 4440)];
+    char pad_04[PAD(0x1068 - 4, 4448)];
     char* ai_1068;                                // +0x1068
 };
 class T6296A0List {
 public:
-    char pad_00[0xf0];
+    char pad_00[PAD(0xf0, 256)];
     int f_f0;                     // +0xF0
     T5502B0Node sentinel_f4;      // +0xF4 (head = +0x160)
-    char pad_164[0x174 - 0x164];
+    char pad_164[PAD(0x174 - 0x164, 24)];
     int count_174;                // +0x174 second list: count
     T5502B0Node sentinel_178;     // +0x178 second list (head = +0x1E4)
     class T551330Node* tail_1e8;  // +0x1E8 second list tail (sentinel prev)
-    char pad_1ec[0x2fc - 0x1ec];
+    char pad_1ec[PAD(0x2fc - 0x1ec, 276)];
     float f2fc;                   // +0x2FC
     float f300;                   // +0x300
     char pad_304[4];
@@ -113,7 +114,7 @@ public:
 };
 class T5502B0List {
 public:
-    char pad_00[0xf0];
+    char pad_00[PAD(0xf0, 256)];
     T5502B0Node sentinel_f0;      // +0xF0 (head = +0x15C)
     char pad_160[PAD(0x2a9 - 0x160, 333)];
     char name_2a9[0x40];          // +0x2A9

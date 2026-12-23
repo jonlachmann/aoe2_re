@@ -64,7 +64,7 @@ public:
 class TMasterCopy50_474D10 : public TMasterCopyBase40 {
 public:
     TMasterCopy50_474D10(void* src, int copy);
-    char body_[0x16c];     // 0x475AA0 allocates 0x16C bytes
+    char body_[PAD(0x16c, 480)];     // 0x475AA0 allocates 0x16C bytes
 };
 class TMasterLoad50_474D90 : public TMasterLoadBase40 {
 public:
@@ -122,7 +122,7 @@ TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
 // +0x11C object is saved as its +0x72 id (-1 when absent).
 struct TMasterId72 {
-    char pad_00[0x72];
+    char pad_00[PAD(0x72, 162)];
     short id_72;                  // +0x72
 };
 
@@ -210,7 +210,7 @@ class SNew4759D0 {
 public:
     SNew4759D0(RGE_Master_Combat_Object* owner, S4778C0Arg* arg, float a2, float a3, float a4, int one);
     void* vptr_00;                // +0x00
-    char pad_04[0x170 - 4];
+    char pad_04[PAD(0x170 - 4, 612)];
 };
 
 #include "ui/C_vt620F40.hpp"

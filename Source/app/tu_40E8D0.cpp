@@ -22,13 +22,14 @@ public:
     B40E8D0(short a1, short a2, short a3, short a4);   // 0x40D830
     ~B40E8D0();
     virtual void V0();
-    char pad_04[0x34 - 4];
+    char pad_04[PAD(0x34 - 4, 96)];
 };
 class S40E8D0Tab {
 public:
     S40E8D0Tab(int n);            // 0x52C6B0
     ~S40E8D0Tab();
-    int f0, f4;
+    int f0;
+    PTRINT f4;
 };
 class S40E8D0Rule {
 public:
@@ -55,11 +56,14 @@ public:
     char* cur;                    // +0x3F0
     const char* name_3f4;         // +0x3F4
     int line_no;                  // +0x3F8
-    int field_3FC;                // +0x3FC
+    NPAD(3fc, 4)
+    PTRINT field_3FC;                // +0x3FC
     int inc_depth;                // +0x400
-    char inc[0xAA0];              // +0x404
+    NPAD(404, 4)
+    char inc[PAD(0xAA0, 2880)];   // +0x404
     int field_EA4;                // +0xEA4
     int cond_stack[0x32];         // +0xEA8
+    NPAD(f70, 4)
     void* fn_F70;                 // +0xF70
 
     T_40E8D0(short a1, short a2, short a3, short a4);
@@ -111,24 +115,25 @@ public:
     B40EA20(int fd);              // 0x40DA00
     ~B40EA20();                   // 0x40DD20
     virtual void V0();
-    char pad_04[0x1c - 4];
+    char pad_04[PAD(0x1c - 4, 48)];
     short count_1c;               // +0x1C
-    char pad_1e[0x34 - 0x1e];
+    char pad_1e[PAD(0x34 - 0x1e, 46)];
 };
 #define T40EA20_FIELDS \
     S40E8D0Tab syms;              /* +0x34 */ \
     S40E8D0Tab** symtabs;         /* +0x3C */ \
     int depth;                    /* +0x40 */ \
     S40E8D0Rule rule;             /* +0x44 */ \
-    char pad_54[0x2e8 - 0x54]; \
+    char pad_54[PAD(0x2e8 - 0x54, 660)]; \
     char* tokp;                   /* +0x2E8 */ \
     void* file;                   /* +0x2EC */ \
     char line[0x100];             /* +0x2F0 */ \
     char* cur;                    /* +0x3F0 */ \
     const char* name_3f4;         /* +0x3F4 */ \
     int line_no;                  /* +0x3F8 */ \
-    int field_3FC;                /* +0x3FC */ \
-    char pad_400[0xf70 - 0x400]; \
+    NPAD(3fc, 4) \
+    PTRINT field_3FC;                /* +0x3FC */ \
+    char pad_400[PAD(0xf70 - 0x400, 3096)]; \
     void* fn_F70;                 /* +0xF70 */
 class T_40EA20 : public B40EA20 {
 public:

@@ -3,4 +3,4 @@
 #pragma once
 #include "ptrint.h"
 
-struct S57BAC0Player { char pad_00[0xf0]; S57BAC0Game* game_f0; S57BAC0Obj* Get_410F20(PTRINT id); };
+struct S57BAC0Player { char pad_00[PAD(0xf0, 256)]; S57BAC0Game* game_f0; S57BAC0Obj* Get_410F20(PTRINT id); };

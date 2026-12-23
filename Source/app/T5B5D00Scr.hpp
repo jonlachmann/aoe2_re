@@ -4,7 +4,7 @@
 
 class T5B5D00Scr {
 public:
-    char pad_00[PAD(0x1068, 4680)];
+    char pad_00[PAD(0x1068, 4704)];
     T5B5D00Map* map_1068;         // +0x1068
     void Sound_4DCB10(char* text, int a2);
     void TrackSelected_4DF6B0();

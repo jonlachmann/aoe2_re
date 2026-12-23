@@ -5,21 +5,21 @@
 
 class C_cluster_57E250 {
 public:
-    char pad_0[0xF4];
+    char pad_0[PAD(0xF4, 256)];
     void *player_f4;  // +0xF4 (S574CA0Player *)
-    char pad_f8[0x4];
+    char pad_f8[PAD(0x4, 8)];
     int f_fc;  // +0xFC aka fc
-    char pad_100[0x1C];
+    char pad_100[PAD(0x1C, 44)];
     int f_11c;  // +0x11C aka f11c
-    char pad_120[0x1C];
+    char pad_120[PAD(0x1C, 44)];
     int f_13c;  // +0x13C aka f13c
-    char pad_140[0x5C];
+    char pad_140[PAD(0x5C, 140)];
     int f_19c;  // +0x19C aka f19c
     char pad_1a0[0x18];
     int limit_1b8;  // +0x1B8
     char pad_1bc[0x38C];
     int f_548;  // +0x548 aka f548
-    char pad_54c[0x7C0];
+    char pad_54c[PAD(0x7C0, 2044)];
     int step_d0c;  // +0xD0C
     char pad_d10[0x20];
     int f_d30;  // +0xD30 aka fd30
@@ -40,7 +40,7 @@ public:
     int avg_f24;  // +0xF24
     int f_f28;  // +0xF28 aka n_f28
     int sum_f2c;  // +0xF2C
-    char pad_f30[0x154];
+    char pad_f30[PAD(0x154, 364)];
     int f_1084;  // +0x1084 aka f1084
     int f_1088;  // +0x1088 aka f1088
     int f_108c;  // +0x108C aka f108c

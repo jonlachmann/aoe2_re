@@ -360,7 +360,9 @@ def main():
         n = len(split_args(args)) if args != "void" else 0
         # a constructor or destructor goes where the original's calls go; the address in its class's
         # name is only one of the two
-        return targets.get("%s/%d" % (qual, n)) or a or (not dem[s].startswith("operator") and "(" not in dem[s] and targets.get(s + "/c")) or None
+        kind = "".join("p" if x.endswith(("*", "&")) else "f" if x in ("float", "double") else "i"
+                       for x in split_args(args)) if n else ""
+        return targets.get("%s/%d" % (qual, n)) or targets.get("%s/%d:%s" % (qual, n, kind)) or a or (not dem[s].startswith("operator") and "(" not in dem[s] and targets.get(s + "/c")) or None
     for s, files in defined.items():
         a = method_addr(s, True)
         if a:
@@ -370,6 +372,9 @@ def main():
     exe = pefile.PE(args.exe, fast_load=True)
     text, result = [], {}
     needset = set(need)
+    # one address serving classes whose fields differ natively: view -> body class (host/matched_folded.cpp)
+    folded = {(v, int(a, 16)): "Fold_%s_%s" % (c, a) for a, d in
+              json.load(open(ROOT + "/data/folded.json")).items() for c, vs in d.items() for v in vs}
     for s in need:
         views = sigs.get(s, {})
         view = max(views.values(), key=lambda g: RANK.get(g[1][0], 3)) if views else None
@@ -388,7 +393,10 @@ def main():
             why = "no signature"
         elif a:
             cand = [(d, f) for d, fs in by_addr[a] for f in fs if sigs.get(d, {}).get(f, (0,))[0]]
-            own = [c for c in cand if c[1] == owner.get(a)]
+            own = [c for c in cand if c[1] == owner.get(a) and not dem[c[0]].startswith("Fold_")]
+            fold = folded.get((dem[s].partition("::")[0], a))
+            if fold:
+                own = [c for c in cand if dem[c[0]].startswith(fold + "::")]
             why = "no compiled body"
             for d, f in own or cand:
                 g = sigs[d][f]

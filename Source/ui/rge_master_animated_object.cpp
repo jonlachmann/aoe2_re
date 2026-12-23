@@ -57,7 +57,7 @@ TMASTER_LOAD_BASE(TMasterLoadBase50, LoadCtor50)
 class TMasterCopy20_474790 : public TMasterCopyBase10 {
 public:
     TMasterCopy20_474790(void* src, int copy);
-    char body_[0xc8];      // EBO: the empty base adds nothing
+    char body_[PAD(0xc8, 264)];      // EBO: the empty base adds nothing
 };
 class TMasterLoad20_474840 : public TMasterLoadBase10 {
 public:
@@ -115,7 +115,7 @@ TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
 // +0x11C object is saved as its +0x72 id (-1 when absent).
 struct TMasterId72 {
-    char pad_00[0x72];
+    char pad_00[PAD(0x72, 162)];
     short id_72;                  // +0x72
 };
 
@@ -440,7 +440,7 @@ class SNew474AC0 {
 public:
     SNew474AC0(RGE_Master_Animated_Object* owner, S4778C0Arg* arg, float a2, float a3, float a4, int one);
     void* vptr_00;                // +0x00
-    char pad_04[0xa8 - 4];
+    char pad_04[PAD(0xa8 - 4, 228)];
 };
 
 // 0x474CB0 — helper call then three-argument call on the subobject at +0xc4.
@@ -646,12 +646,12 @@ MATCH_FUNC(0x474CB0)
 void Sb474CB0::M_474CB0(int a1)
 {
     ((RGE_Master_Static_Object*)this)->Save_479A30(a1);
-    sub_4BEBD0(a1, (char*)this + 0xc4, 4);
+    sub_4BEBD0(a1, (char*)this + OFF(RGE_Master_Animated_Object, 0xc4, 256), 4);
 }
 
 MATCH_FUNC(0x474CE0)
 void Sb474CE0::M_474CE0(int a1)
 {
     ((RGE_Master_Static_Object*)this)->SaveAll_479B10(a1);
-    sub_4BEBD0(a1, (char*)this + 0xc4, 4);
+    sub_4BEBD0(a1, (char*)this + OFF(RGE_Master_Animated_Object, 0xc4, 256), 4);
 }

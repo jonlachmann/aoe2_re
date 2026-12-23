@@ -271,7 +271,7 @@ char RGE_RMM_Script_Module::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
     if (c->id_68 != 0x2b)
         return r;
     char* rec = (char*)this + terrain_cur_2f44c * 0x2c;
-    if (*(int*)(rec + 0x23c3c) == 1)
-        *(int*)(rec + 0x23c5c) = 1;
+    if (*(int*)(rec + OFF(RGE_RMM_Script_Module, 0x23c34, 146552) + 8) == 1)
+        *(int*)(rec + OFF(RGE_RMM_Script_Module, 0x23c34, 146552) + 0x28) = 1;
     return r;
 }

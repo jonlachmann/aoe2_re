@@ -5,10 +5,10 @@
 
 class C_cluster_416ED0 {
 public:
-    char pad_0[0x16C];
+    char pad_0[PAD(0x16C, 400)];
     float goal_x_16c;  // +0x16C
     float goal_z_170;  // +0x170
-    char pad_174[0x1C];
+    char pad_174[PAD(0x1C, 36)];
     unsigned char f_190;  // +0x190 aka byte_190
     void SetA_412BE0(int);
     void SetB_412BF0(int);

@@ -21,7 +21,7 @@ C_vt61D524* C_vt61D524::Init_410850()
 {
     ((TDebugLog*)this)->Init_440A90();
     SET_VTABLE(this, 61D524);
-    *((char*)this + 0xcec) = 0;
+    *((char*)this + sizeof(TDebugLog)) = 0;
     return this;
 }
 
@@ -47,7 +47,7 @@ typedef void (__cdecl* Fn4378C0_3)(void* self, const char* fmt, char* s);
 MATCH_FUNC(0x4108A0)
 void __cdecl C_vt61D524::Log_4108A0(C_vt61D524* self, char* fmt, ...)
 {
-    char* buf = (char*)self + 0xcec;
+    char* buf = (char*)self + sizeof(TDebugLog);
     VSPRINTF(buf, fmt);
     ((Fn4378C0_3)sub_4378C0)(self, (const char*)ADDR(0x64d2b8), buf);
 }

@@ -17,6 +17,6 @@ struct V5D_Tile {
     unsigned char be;             // +0x0e
     char pad_0f;
     struct V5D_Pic* pic;          // +0x10 cached blended tile image
-    char pad_14[4];
-    int objs;                     // +0x18
+    char pad_14[PAD(4, 8)];
+    PTRINT objs;                    // +0x18
 };

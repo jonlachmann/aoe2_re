@@ -30,7 +30,7 @@ RGE_RMM_Connection_Generator* RGE_RMM_Connection_Generator::Ctor_4C9980(PTRINT a
     this->Init_4BF1C0(a1, a2, 1);
     SET_VTABLE(this, 623A5C);
     this->field_24 = 2.1f;
-    memcpy((char*)this + 0x38, src, 0x8ad6 * 4);
+    memcpy((char*)this + OFF(RGE_RMM_Connection_Generator, 0x38, 96), src, 0x8ad6 * 4);
     return this;
 }
 

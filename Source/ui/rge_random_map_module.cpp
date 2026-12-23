@@ -6,6 +6,7 @@
 #include "ui/S47GetBulk.hpp"
 #include "ui/S47D9F0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
+class RmMapSize { public: int Get_47D9F0(); int GetX_47DA00(); };   // the map's size getters
 #include "globals.hpp"
 
 // The child payload destroys through virtual slot +0 with argument 1.
@@ -87,8 +88,8 @@ RGE_RANDOM_MAP_MODULE* RGE_RANDOM_MAP_MODULE::Init_4BF1C0(PTRINT a1, PTRINT a2, 
     if (a1)
     {
         tiles = (MapTile4BF6B0**)((S47GetBulk*)map)->Get_47D9E0();
-        width = ((S47D9F0*)map)->Get_47D9F0();
-        height = ((C_cluster_47DA00*)map)->GetX_47DA00();
+        width = ((RmMapSize*)map)->Get_47D9F0();
+        height = ((RmMapSize*)map)->GetX_47DA00();
         width_m1 = width - 1;
         height_m1 = height - 1;
     }
@@ -269,10 +270,10 @@ void RGE_RANDOM_MAP_MODULE::InitGrid_4BF4B0()
     pool_2c = (unsigned char**)(int*)calloc_5F8FF0(height, sizeof(void*));
     for (i = 0; i < height; i++)
         pool_2c[i] = (unsigned char*)(PTRINT)((char*)pool_28 + i * width);
-    cells_30 = (int*)calloc_5F8FF0(width * height, 0x18);
+    cells_30 = (int*)calloc_5F8FF0(width * height, sizeof(GridNode4BF6B0));
     rows = (GridNode4BF6B0**)calloc_5F8FF0(height, sizeof(void*));
     for (i = 0; i < height; i++)
-        rows[i] = (GridNode4BF6B0*)((char*)cells_30 + i * width * 0x18);
+        rows[i] = (GridNode4BF6B0*)((char*)cells_30 + i * width * sizeof(GridNode4BF6B0));
     for (i = 0; i < height; i++)
     {
         for (j = 0; j < width; j++)
@@ -314,8 +315,8 @@ void RGE_RANDOM_MAP_MODULE::SetMap_4BF610(void* m)
     map = m;
     if (m) {
         tiles = (MapTile4BF6B0**)((S47GetBulk*)map)->Get_47D9E0();
-        width = ((S47D9F0*)map)->Get_47D9F0();
-        height = ((C_cluster_47DA00*)map)->GetX_47DA00();
+        width = ((RmMapSize*)map)->Get_47D9F0();
+        height = ((RmMapSize*)map)->GetX_47DA00();
         width_m1 = width - 1;
         height_m1 = height - 1;
         Propagate_4BF5F0();

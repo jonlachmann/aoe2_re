@@ -4,8 +4,8 @@
 
 class V5D_Game {
 public:
-    char pad_00[0x70];
+    char pad_00[PAD(0x70, 184)];
     V5D_Objs* f70;                // +0x70
-    char pad_74[8];
+    char pad_74[PAD(8, 16)];
     struct { char pad[0x28]; struct { char pad[8]; int f8; }* f28; }* f7c;  // +0x7c
 };

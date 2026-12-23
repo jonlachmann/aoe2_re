@@ -70,7 +70,7 @@ public:
 // ctor 53CBC0(this, a1, a2, a3, a4, 1).
 class TNew599130 {
 public:
-    char pad_00[0xa4];
+    char pad_00[PAD(0xa4, 232)];
     TNew599130(void* owner, PTRINT a1, float x, float y, float z, int flag);
 };
 
@@ -78,7 +78,7 @@ public:
 // 598F10 with the copy flag set.
 class TCopy62B224 {
 public:
-    char pad_00[0xc4];
+    char pad_00[PAD(0xc4, 256)];
     TCopy62B224(void* src, int copy);
 };
 

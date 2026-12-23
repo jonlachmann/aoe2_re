@@ -32,6 +32,8 @@ static void (*const g_constructors[])() = {
     sub_55A5E0, sub_55A630, sub_5BD500, sub_5CFAE0,
 };
 
+void SetupWorldTest();               // world_test.cpp
+
 static void Crashed(int sig, siginfo_t* info, void*)
 {
     void* at[40];
@@ -46,7 +48,7 @@ int main(int argc, char** argv)
     setvbuf(stdout, 0, _IONBF, 0);
     struct sigaction sa = {};
     sa.sa_sigaction = Crashed;
-    sa.sa_flags = SA_SIGINFO;
+    sa.sa_flags = SA_SIGINFO | SA_RESETHAND;
     const int sigs[] = { SIGSEGV, SIGBUS, SIGILL, SIGTRAP, SIGABRT, SIGFPE };
     for (int i = 0; i < 6; i++)
         sigaction(sigs[i], &sa, 0);
@@ -56,6 +58,7 @@ int main(int argc, char** argv)
     }
     for (void (*init)() : g_constructors)
         init();
+    SetupWorldTest();
     int r = sub_47AE20(0x400000, 0, argc > 2 ? argv[2] : none, 1);
     fprintf(stderr, "native: WinMain returned %d\n", r);
     return r;

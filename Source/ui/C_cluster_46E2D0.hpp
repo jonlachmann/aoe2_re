@@ -8,7 +8,7 @@
 struct S472420 {
     char pad_00[PAD(0x4E, 118)];
     unsigned char field_4E;       // +0x4E
-    char pad_4F[PAD(0x1C4 - 0x4F, 433)];
+    char pad_4F[PAD(0x1C4 - 0x4F, 497)];
     void* field_1C4;              // +0x1C4
 };
 

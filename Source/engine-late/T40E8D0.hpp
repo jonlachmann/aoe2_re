@@ -8,5 +8,5 @@ public:
     T40E8D0(int a1, int a2, int a3, int a4);
     VDTOR(T40E8D0);
     void M_40E2B0();
-    char pad_04[0xf70];
+    char pad_04[PAD(0xf70, 5344)];
 };

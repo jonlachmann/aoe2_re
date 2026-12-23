@@ -474,7 +474,7 @@ public:
     int AppendV_4A6FF0(const Vector3& p);
 };
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-struct TUGGroup_488930 { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
+struct TUGGroup_488930 { char pad_00[PAD(0xd0, 236)]; int count_d0; char pad_d4[PAD(4, 8)]; int* ids_d8; };
 // Flat (x/z) length as a member: at the d3 / d2 compare only a member inline gives the original's own copy of d2.z
 // (a free function or the expression in line is propagated away) and its `fld z; fld st0; fmulp` squares.
 struct Vec488930 : Vector3 { float MagnitudeXZ() const { return (float)sqrt(x * x + (z * z)); } };
@@ -707,7 +707,7 @@ int RGE_Unit_Group::M_4886C0()
     char* p = (char*)orders_A8;
     if (!p)
         return 0;
-    int v = *(int*)(p + 0x1c);
+    int v = *(int*)(p + OFF(C_cluster_4A6990, 0x1c, 40));
     if (v != 1 && v != 2)
         return 0;
     return 1;
@@ -1374,15 +1374,15 @@ void C_cluster_489C60::Save_48A110(int fd)
     sub_4BEBD0(fd, b + 0xa0, 4);
     sub_4BEBD0(fd, b + 0xa4, 4);
     int n = 0;
-    T48A110Node* p = *(T48A110Node**)(b + 0xa8);
+    T48A110Node* p = *(T48A110Node**)(b + OFF(RGE_Unit_Group, 0xa8, 176));
     while (p) {
         p = p->next_04;
         n++;
     }
     sub_4BEBD0(fd, &n, 4);
     for (int i = 0; i < n; i++)
-        Nth48A110(*(T48A110Node**)(b + 0xa8), n - i - 1)->Save_4A6BF0(fd);
-    int v = *(int*)(b + 0xac);
+        Nth48A110(*(T48A110Node**)(b + OFF(RGE_Unit_Group, 0xa8, 176)), n - i - 1)->Save_4A6BF0(fd);
+    int v = *(int*)(b + OFF(RGE_Unit_Group, 0xac, 184));
     sub_4BEBD0(fd, &v, 4);
     sub_4BEBD0(fd, b + 0xb0, 4);
     sub_4BEBD0(fd, b + 0xb4, 4);
@@ -1414,13 +1414,13 @@ void C_cluster_489C60::Load_48A260(int fd)
         p->next_04 = head;
         head = p;
     }
-    *(T48A260Node**)(b + 0xa8) = head;
+    *(T48A260Node**)(b + OFF(RGE_Unit_Group, 0xa8, 176)) = head;
     int v;
     sub_4BE980(fd, &v, 4);
-    *(int*)(b + 0xac) = v;
+    *(int*)(b + OFF(RGE_Unit_Group, 0xac, 184)) = v;
     sub_4BE980(fd, b + 0xb0, 4);
     if (g_save_version_6611fc >= 10.6f)
         sub_4BE980(fd, b + 0xb4, 4);
     else
-        *(int*)(b + 0xb4) = 0;
+        *(int*)(b + OFF(RGE_Unit_Group, 0xb4, 196)) = 0;
 }

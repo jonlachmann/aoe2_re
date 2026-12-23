@@ -3,7 +3,7 @@
 #pragma once
 
 struct TWorldTileObj {
-    int field_0;
+    PTRINT field_0;
     int id_4;                                 // +0x04
     RGE_Master_Static_Object* master_8;               // +0x08
     RGE_Player* owner_c;                   // +0x0C

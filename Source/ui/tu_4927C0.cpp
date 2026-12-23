@@ -109,18 +109,21 @@ extern unsigned char g_terrain_obstruction_653360[];          // terrain -> obst
     void* owner_00; \
     int f_04; \
     int f_08; \
-    int f_0c; \
+    void* f_0c; \
     int f_10; \
     int f_14, f_18; \
-    int f_1c, f_20, f_24; \
+    void *f_1c, *f_20, *f_24; \
     char pad_28[0x44 - 0x28]; \
-    int f_44, f_48, f_4c; \
+    void *f_44, *f_48, *f_4c; \
     char pad_50[0x64 - 0x50]; \
     TObRec64 closed_64[2]; \
     TObVecP7C pool_7c; \
     unsigned char f_88; \
     char pad_89[3]; \
-    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_8c, f_90; \
+    void *f_94, *f_98; \
+    int f_9c, f_a0, f_a4, f_a8; \
+    void* f_ac; \
     int f_b0, f_b4, f_b8, f_bc; \
     TPtListArrC0* c0; \
     TPtListArrC0* c4; \
@@ -1181,6 +1184,11 @@ TObHelper_494390::~TObHelper_494390()
     M_494570();
     Init_494400();
 }
+
+#ifdef MATCHED_NATIVE
+// The original folded this setter with TSyncChecker's; natively the member lies elsewhere.
+void TObHelperData::SetInt_43A0A0(int v) { f_10 = v; }
+#endif
 
 MATCH_FUNC(0x494400)
 void TObHelperData::Init_494400()

@@ -39,7 +39,7 @@ class T540820Move {
 public:
     T540820Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 
 // 0x5409A0 — vtable +0x28 update: drop a vanished / dead target; states
@@ -49,7 +49,7 @@ public:
 // body order 3/4, 5, 1/2; case 4's 3/4 and 5 then cross-jump into case 100's
 // copies as in the original.
 #include "types/engine-late/C_cluster_5EA420.h"
-class T5409A0Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
+class T5409A0Player { public: char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 #include "sim/C_vt627094.hpp"   // folded: T406830, T52AF30Sub, T5409A0Obj, Tg403250, A405710, T52AF50Self, T577A90Obj, T57CCA0Obj
 
 // ---- from Source/sim/C_cluster_403DC0.cpp
@@ -198,10 +198,10 @@ char C_vt628448::Update_5409A0()
 }
 
 MATCH_FUNC(0x540BD0)
-int C_vt628448::Get_540BD0()
+PTRINT C_vt628448::Get_540BD0()
 {
     int* p = ((int *)actor_08->master_08);
-    return *(int*)((char*)p + 0xc8);
+    return *(PTRINT*)((char*)p + OFF(RGE_Master_Moving_Object, 0xc8, 264));
 }
 
 // 0x540BE0 — choose between a fallback and a table value using a signed index.

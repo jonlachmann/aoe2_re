@@ -61,7 +61,7 @@ class B40BCE0 {
 public:
     virtual void V0();
     ~B40BCE0();                   // 0x4114F0
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 class T_40BCE0 : public B40BCE0 {
 public:
@@ -81,7 +81,7 @@ public:
 class N40C240 {
 public:
     N40C240(float x, float y, float z, float a4, float a5, float a6, int a7, char* name);   // 0x40B540
-    char pad_00[0x80];
+    char pad_00[PAD(0x80, 144)];
 };
 typedef void (__cdecl* FnLog_40C240)(C_vt61D384* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog2_40C240)(C_vt61D384* m, char* fmt);

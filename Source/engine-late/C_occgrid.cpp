@@ -12,7 +12,7 @@
 #include "engine-late/C_occgrid.hpp"
 class OccObj {
 public:
-    char pad_00[0x138];
+    char pad_00[PAD(0x138, 416)];
     OccEntry* slot_138[16];       // +0x138 per-layer back pointer
 };
 struct V5DD_Src;

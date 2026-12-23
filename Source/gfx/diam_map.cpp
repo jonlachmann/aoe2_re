@@ -90,7 +90,7 @@ struct DiamMapPlayer {
     PTRINT fog_88;                   // +0x88 fog of war on
     char pad_8c[0xc0 - 0x8c];
     DiamMapVisible vis_c0;        // +0xC0
-    char pad_c1[PAD(0xfc - 0xc1, 87)];
+    char pad_c1[PAD(0xfc - 0xc1, 95)];
     int diplomacy_fc[9];          // +0xFC per player (1 = ally)
     unsigned int explored_120;    // +0x120 explored-tile mask bits
     unsigned int visible_124;     // +0x124 visible-tile mask bits
@@ -132,7 +132,6 @@ public:
     int Pitch_4A9F20();
 };
 
-#ifndef MATCHED_NATIVE
 // 0x443A70 — destructor body: release the offscreen image (0x444210), free
 // the line and span tables, then the panel base dtor 0x4A03B0.
 // local view kept: an EH dtor needs a real base class with the 0x4A03B0 dtor.
@@ -149,7 +148,6 @@ public:
     virtual void vslot_00();
     ~C_diam_map_rge_443A70();
 };
-#endif
 
 // Minimap view of a world object (unit): owner player, master record,
 // position and minimap colours.
@@ -236,7 +234,7 @@ public:
     float y_3c;                   // +0x3C
     char pad_40[0x4e - 0x40];
     unsigned char type_4e;        // +0x4E object type (0x19 = doppelganger)
-    char pad_4f[PAD(0xc0 - 0x4f, 137)];
+    char pad_4f[PAD(0xc0 - 0x4f, 141)];
     int seen_mask_c0;             // +0xC0 players that saw it
     unsigned char mode_c4;        // +0xC4 remembered minimap mode
     unsigned char color_c5;       // +0xC5 remembered colour
@@ -308,7 +306,6 @@ RGE_Diamond_Map* RGE_Diamond_Map::Delete_443A50(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x443A70)
 C_diam_map_rge_443A70::~C_diam_map_rge_443A70()
 {
@@ -322,7 +319,6 @@ C_diam_map_rge_443A70::~C_diam_map_rge_443A70()
         spans_12c = 0;
     }
 }
-#endif
 
 // 0x443B00 — panel setup: base 0x4A0460 with the first seven args, keep a9
 // at +0x16C, clear +0x168.

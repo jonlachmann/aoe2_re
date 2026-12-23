@@ -52,12 +52,12 @@ public:
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void Slot16(int x0, int y0, int x1, int y1, int a5);     // +0x40
-    int f4;
+    PTRINT f4;
     int width_8;                  // +0x08
     int height_c;                 // +0x0C
-    char pad10[0x8e8c - 0x10];
+    char pad10[PAD(0x8e8c - 0x10, 36864)];
     struct G7AB0Tile** rows_8e8c; // +0x8E8C tile rows
-    char pad8e90[0x8ece - 0x8e90];
+    char pad8e90[PAD(0x8ece - 0x8e90, 74)];
     char f8ece;                   // +0x8ECE
 };
 class G62C7CCWorld {
@@ -71,15 +71,15 @@ public:
     virtual char Cmd_E8(RGE_Action_Object* o);                           // +0xE8
     virtual bool Path_EC(unsigned char n, float* xs, float* ys);  // +0xEC
     virtual char Cmd_F0(float x, float y);                        // +0xF0
-    char pad_04[0x74 - 4];
+    char pad_04[PAD(0x74 - 4, 112)];
     class G73C0Type** types_74;   // +0x74
     struct G66F0List* sel_78;     // +0x78 selection list
-    char pad_7c[0x9c - 0x7c];
+    char pad_7c[PAD(0x9c - 0x7c, 64)];
     int id_9c;                    // +0x9C player id
-    char pad_a0[0x168 - 0xa0];
+    char pad_a0[PAD(0x168 - 0xa0, 228)];
     float x_168;                  // +0x168 view position
     float y_16c;                  // +0x16C
-    char pad_170[0x1a4 - 0x170];
+    char pad_170[PAD(0x1a4 - 0x170, 56)];
     RGE_Action_Object* f1a4;                     // +0x1A4 selected object
     RGE_Action_Object* sel_1a8[40];      // +0x1A8
     int f248;                     // +0x248
@@ -200,8 +200,8 @@ public:
 struct G68A0Player {
     char pad0[0x74];
     G68A0Type** types_74;         // +0x74
-    char pad78[0x158 - 0x78];
-    int f158;                     // +0x158
+    char pad78[PAD(0x158 - 0x78, 280)];
+    PTRINT f158;                     // +0x158
 };
 
 // 0x5C6BF0 — C_vt62C7CC (main view): draw the wall-placement ghosts for the
@@ -253,10 +253,11 @@ extern "C" int __cdecl abs(int v);
 // 0x5C7A00 — C_vt62C7CC (main view) hit list: the RGE_View hits (0x5D9B00) plus,
 // when room is left, the object near (x, y) (0x5C7AB0) at level 4 prio 10.
 struct G7AB0Obj {
-    int f0;
+    PTRINT f0;
     int id_4;               // +0x04
+    NPAD(8, 4)
     RGE_Master_Static_Object* type_8;      // +0x08
-    char padc[0x38 - 0xc];
+    char padc[PAD(0x38 - 0xc, 72)];
     float x_38;             // +0x38
     float y_3c;             // +0x3c
 };
@@ -1237,7 +1238,7 @@ void C_vt62C7CC::Wall_5C6BF0()
     G68A0Type* t = ((G68A0Player*)world_10c)->types_74[sel];
     if (!t)
         return;
-    area_20->SetClipRect_460660((int*)((char*)this + 0x24));
+    area_20->SetClipRect_460660((int*)((char*)this + OFF(C_vt62C7CC, 0x24, 48)));
     int x1, x0, y1, y0;
     TMousePt41F780 pt;
     if (!GetRect_5D4190(&x0, &y0, &x1, &y1, 0)) {
@@ -1580,9 +1581,6 @@ PTRINT C_vt62C7CC::Thunk_5C7A80(int a, int b, PTRINT c, int d, int e, PTRINT f, 
 MATCH_FUNC(0x5C7AB0)
 G7AB0Obj* C_vt62C7CC::FindNear_5C7AB0(int x, int y)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     G62C7CCPick pick;
     if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 0) != 0x33)
         return 0;
@@ -1619,7 +1617,6 @@ G7AB0Obj* C_vt62C7CC::FindNear_5C7AB0(int x, int y)
         }
     }
     return 0;
-#endif
 }
 
 // 0x5C7C90 — slot 61 (can select object?): always when the map's +0x8ECE flag
@@ -1712,9 +1709,6 @@ int C_vt62C7CC::Thunk_5C7E30(int a, int b, int c, int d, int e)
 MATCH_FUNC(0x5C7E60)
 int C_vt62C7CC::KeyScroll_5C7E60()
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     if (g_game_6645c4->Hook_41F660(0) == 1)
         goto fail;
     {
@@ -1805,7 +1799,6 @@ int C_vt62C7CC::KeyScroll_5C7E60()
 fail:
     scrolling_8c8 = 0;
     return 0;
-#endif
 }
 
 // 0x5C81F0 — scroll the view one step in direction `dir` (0..3: -x, +x,
@@ -1814,9 +1807,6 @@ fail:
 MATCH_FUNC(0x5C81F0)
 int C_vt62C7CC::Scroll_5C81F0(int dir)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     if (g_game_6645c4->Hook_41F660(0))
         goto fail;
     {
@@ -1889,7 +1879,6 @@ int C_vt62C7CC::Scroll_5C81F0(int dir)
 fail:
     scrolling_8c8 = 0;
     return 0;
-#endif
 }
 
 MATCH_FUNC(0x5C84A0)

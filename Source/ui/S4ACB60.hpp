@@ -4,13 +4,13 @@
 // owner index read by Get_4ACB60 (body in ui/C_cluster_4ACA10.cpp).
 class S4ACB60Node {
 public:
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int owner_4;
 };
 
 class S4ACB60 {
 public:
-    char pad_00[0x158];
+    char pad_00[PAD(0x158, 408)];
     S4ACB60Node* owner_links_158;
     int Get_4ACB60();
 };

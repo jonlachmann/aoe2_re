@@ -165,7 +165,7 @@ public:
     O5AADPlr* fc;                  // +0x0C owner
     char pad_10[PAD(0x24 - 0x10, 40)];
     T5AA870List* f24;              // +0x24 garrisoned units
-    char pad_28[PAD(0x180 - 0x28, 440)];
+    char pad_28[PAD(0x180 - 0x28, 448)];
     PTRINT f180;                      // +0x180
 };
 

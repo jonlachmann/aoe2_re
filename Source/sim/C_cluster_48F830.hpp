@@ -8,11 +8,12 @@ class C_cluster_4AC3E0;
 class RGE_Master_Action_Object;
 class C_cluster_48F830 {
 public:
-    char pad_0[0x4];
+    char pad_0[PAD(0x4, 8)];
     int id_04;  // +0x4 aka id_4
+    NPAD(8, 4)
     RGE_Master_Action_Object *master_08;  // +0x8 aka proto_08, type_08, type_8
     C_cluster_4AC3E0 *owner_0c;  // +0xC aka owner_c, player_0c
-    char pad_10[0x20];
+    char pad_10[PAD(0x20, 56)];
     float hp_30;  // +0x30
     char pad_34[0x2];
     unsigned char f_36;  // +0x36 aka b36
@@ -25,7 +26,7 @@ public:
     char pad_49[0x1];
     short w4c_pad;  // +0x4A
     short res_4c;  // +0x4C aka civ_4c, w4c
-    char pad_4E[0x12];
+    char pad_4E[PAD(0x12, 34)];
     int field_60;                 // +0x60
 
     void Set_52C120();
