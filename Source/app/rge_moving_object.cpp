@@ -950,15 +950,11 @@ float RGE_Action_Object::Diff_48CBC0(RGE_Action_Object* t, float x, float y)
     return a * n * g_flt_inv_two_pi_621d48;
 }
 
-// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// 2026-12-23 wave 11 (11 -> 9): the rate-0 arm wraps with if / else if and one shared Sync call. Left: the original computes
-// the step (6.28 / n) before the `d < 0` jump and uses `fsubr` / `fadd`; ours recomputes it per arm. Two joint grids (500
-// bodies: step as double/float local, ternaries, second Diff in its own local, n and guard forms): 9.
-// 2026-12-23 wave 11 round 2 (9): population search of 240 s with joint edits: 9.
-WIP_FUNC(0x48CC70)
+MATCH_FUNC(0x48CC70)
 bool RGE_Action_Object::Turn_48CC70(RGE_Action_Object* t, float x, float y)
 {
     int n;
+    float step;
     if (!sprite_10 || (n = sprite_10->count_60) < 8)
         n = 8;
     float d = Diff_48CBC0(t, x, y);
@@ -966,7 +962,8 @@ bool RGE_Action_Object::Turn_48CC70(RGE_Action_Object* t, float x, float y)
         return 1;
     T48CC70Type* type = (T48CC70Type*)master_08;
     if (type->rate_d0 == 0.0f) {
-        angle_B8 += d * (6.2831853 / n);
+        step = 6.2831853 / n;
+        angle_B8 += step * d;
         if (angle_B8 < 0.0f)
             angle_B8 += 6.2831855f;
         else if (angle_B8 > 6.2831855f)
@@ -977,10 +974,13 @@ bool RGE_Action_Object::Turn_48CC70(RGE_Action_Object* t, float x, float y)
     float now = (float)owner_0c->world_8c->world_time_10 * 0.001f;
     if (now - turnTime_BC < type->rate_d0)
         return 0;
-    if (d < 0.0f)
-        angle_B8 -= 6.2831853 / n;
-    else
-        angle_B8 += 6.2831853 / n;
+    if (d < 0.0f) {
+        step = 6.2831853 / n;
+        angle_B8 -= step;
+    } else {
+        step = 6.2831853 / n;
+        angle_B8 += step;
+    }
     if (angle_B8 < 0.0f)
         angle_B8 += 6.2831855f;
     else if (angle_B8 > 6.2831855f)
