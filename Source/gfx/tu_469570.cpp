@@ -15,8 +15,8 @@ MATCH_FUNC(0x469570)
 C_cluster_469570* C_cluster_469570::Init_469570()
 {
     int zero = 0;
-    *(int*)((char*)this) = zero;
-    char* p = (char*)this + 4;
+    count_00 = zero;
+    char* p = (char*)&head_04;
     *(int*)p = zero;
     *(int*)(p + 4) = zero;
     *(int*)(p + 8) = zero;

@@ -448,9 +448,9 @@ void* RGE_Action_List::FindByType_406180(int a1)
 MATCH_FUNC(0x4061B0)
 PTRINT RGE_Action_List::CurrentTask_4061B0()
 {
-    char* obj = ((char *)this->head_08);
+    RGE_Action** obj = (RGE_Action**)this->head_08;
     if (obj != 0)
-        return *(int*)(*(char**)obj + 0x30);
+        return (PTRINT)(*obj)->task_30;
     return 0;
 }
 

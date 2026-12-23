@@ -3,6 +3,7 @@
 // This TU carries the 5 byte-verified methods. The 0x4ADF90 entry point is an
 // original __stdcall out-parameter helper, so it stays a static member.
 #pragma once
+#include "ui/C_cluster_4ACA10.hpp"   // S4AF060Vec
 #include "ptrint.h"
 
 #include "Function.hpp"
@@ -329,7 +330,8 @@ public:
     char b_a3;                    // +0xA3 reset guard of 0x4AAE60
     int attr_count;               // +0xA4
     float* attrs;                 // +0xA8
-    char member_ac[PAD(0xd4 - 0xac, 48)];  // +0xAC
+    S4AF060Vec member_ac;         // +0xAC
+    S4AF060Vec member_c0;         // +0xC0 explored tiles
     char* diplomacy;              // +0xD4 per-player stance byte written by 4AD450
     int stance_d8[9];             // +0xD8 per-player stance class 0..4 (4AD450)
     int shared_fc[9];             // +0xFC per player: mutual-ally flag (0x5EA9D0)

@@ -124,9 +124,9 @@ struct ViewWorld {
     VisGrid* vis;              // +0x88
     char pad_8c[PAD(0x9c - 0x8c, 32)];
     int f9c;                      // +0x9C (0x5D5C70 slot +0x118 arg)
-    char pad_a0[0xac - 0xa0];
+    char pad_a0[PAD(0xac - 0xa0, 20)];
     ViewRectSrc rect_ac;          // +0xAC
-    char pad_ad[PAD(0x158 - 0xad, 191)];
+    char pad_ad[PAD(0x158 - 0xad, 183)];
     PTRINT player_color_158;                     // +0x158 player colour (0x5D5210)
     char pad_15c[PAD(0x168 - 0x15c, 16)];
     float view_x;                 // +0x168 view centre (tiles)

@@ -18,7 +18,7 @@ struct V5DD_Type {
     unsigned char cls_b3;         // +0xB3
 };
 struct V5DD_Obj {
-    int pad_00;
+    PTRINT pad_00;
     int id_4;                     // +0x04
     NPAD(8, 4)
     V5DD_Type* type_8;            // +0x08
@@ -177,7 +177,7 @@ void C_objlists::Add_5DD5F0(int id, int cls)
     {
         int cap = cap_4[cls] * 2;
         V5DD_Ent* p = (V5DD_Ent*)malloc_5F8F80(cap * sizeof(V5DD_Ent));
-        memcpy(p, lists_0[cls], cap_4[cls] * 8);
+        memcpy(p, lists_0[cls], cap_4[cls] * sizeof(V5DD_Ent));
         free_5F90B0(lists_0[cls]);
         lists_0[cls] = p;
         cap_4[cls] = cap;

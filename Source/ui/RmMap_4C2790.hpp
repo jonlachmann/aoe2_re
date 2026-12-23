@@ -12,9 +12,8 @@ struct RmTile_4C2790 {
 };
 class RmMap_4C2790 {
 public:
-    char pad0[0x10];
+    char pad0[PAD(0x10, 32)];
     RmTile_4C2790** rows; // +0x10
-    NPAD(14, 4)
     int w;                // +0x14
     int h;                // +0x18
     unsigned char Check_4C2790(unsigned char terr, int x, int y, int radius, unsigned char need, unsigned char minElev);

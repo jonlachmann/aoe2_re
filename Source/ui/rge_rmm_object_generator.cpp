@@ -21,7 +21,7 @@
 class B4C3A50 {
 public:
     void* vtbl_00;               // +0x00 (literal 0x623920 store here)
-    int field_04;                // +0x04
+    PTRINT field_04;             // +0x04
     GridLink4BF6B0* children_08; // +0x08
     void* map_0c;                // +0x0C
     MapTile4BF6B0** tiles_10;    // +0x10
@@ -86,11 +86,11 @@ class S4C3BaseB60 {
 public:
     virtual void Vt_00();        // polymorphic by +0; dtor stays non-virtual
     ~S4C3BaseB60();              // non-virtual base dtor call (masked)
-    char pad_04[0x38 - 4];
+    char pad_04[PAD(0x38 - 4, 88)];
 };
 class C_vt623920_4C3B60 : public S4C3BaseB60 {
 public:
-    char pad_38[PAD(0x1c44 - 0x38, 7228)];
+    char pad_38[PAD(0x1c44 - 0x38, 7192)];
     S4C3Owner* obj_1c44;         // +0x1C44
     S4C3OwnerArray* array_1c48;  // +0x1C48
     ~C_vt623920_4C3B60();
@@ -269,7 +269,7 @@ public:
     virtual char V24(void* a1, float fa, float fb, int a4, int a5,
         int a6, int a7, int a8, int a9, int a10, int a11, int a12);
     virtual void V28(float* fx, float* fy, void* map, int a4);
-    char pad_04[0x34 - 4];
+    char pad_04[PAD(0x34 - 4, 76)];
     float f34;                    // +0x34
     float f38;                    // +0x38
 };
@@ -388,7 +388,7 @@ C_vt623920_4C3A50::C_vt623920_4C3A50(PTRINT a1, PTRINT a2, S4C3Map* map, void* s
     S4C3Owner* obj = new S4C3Owner(map_38);
     obj_1c44 = obj;
     RGE_Player* pl = *(RGE_Player**)map_38->players_4c;
-    int arg = *(int*)((char*)pl->masters_74 + 0x14c);
+    PTRINT arg = *(PTRINT*)((char*)pl->masters_74 + 0x53 * sizeof(void*));
     obj->Init_4873F0(arg);
     array_1c48 = 0;
 }
@@ -621,9 +621,9 @@ void RGE_RMM_Object_Generator::PaintSquare_4C3FD0(int x, int y, int r, unsigned 
     float* farr = 0;
     for (int i = 0; i < n; i++)
     {
-        if (((int*)((RGE_Player**)m->players_4c)[i]->masters_74)[pi] != 0)
+        if (((PTRINT*)((RGE_Player**)m->players_4c)[i]->masters_74)[pi] != 0)
         {
-            farr = (float*)((int*)m->terrain_tables_60)[*(short*)(((int*)((RGE_Player**)m->players_4c)[i]->masters_74)[pi] + 0x6e)];
+            farr = (float*)((PTRINT*)m->terrain_tables_60)[*(short*)(((PTRINT*)((RGE_Player**)m->players_4c)[i]->masters_74)[pi] + PAD(0x6e, 158))];
             break;
         }
     }

@@ -809,7 +809,7 @@ C_vt620A64_46A700::C_vt620A64_46A700()
 MATCH_FUNC(0x46A900)
 RGE_Unit_Group* RGE_Unit_Group::Ref_46A900()
 {
-    return (RGE_Unit_Group*)((char*)this + 4);
+    return (RGE_Unit_Group*)&pos_04;
 }
 
 // 0x46A910 — set the +0x34 and +0x04 positions.

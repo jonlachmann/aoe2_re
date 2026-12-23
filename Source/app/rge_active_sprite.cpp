@@ -54,7 +54,7 @@ MATCH_FUNC(0x41AC60)
 RGE_Active_Sprite* RGE_Active_Sprite::Ctor_41AC60(PTRINT gfx, int a2, PTRINT a3, unsigned char shadow)
 {
     SET_VTABLE(this, 61DE70);
-    *((unsigned char*)this + 8) = 1;
+    kind_08 = 1;
     sprite_04 = (RGE_Sprite*)gfx;
     x_0C = 0;
     y_10 = 0;
@@ -85,7 +85,7 @@ RGE_Active_Sprite* RGE_Active_Sprite::Load_41AD20(int fd, PTRINT* gfx_table)
 {
     short id;
     SET_VTABLE(this, 61DE70);
-    *((unsigned char*)this + 8) = 1;
+    kind_08 = 1;
     sub_4BE980(fd, &id, 2);
     if (id >= 0)
         sprite_04 = (RGE_Sprite*)gfx_table[id];
@@ -108,9 +108,8 @@ void RGE_Active_Sprite::Init_41ADA0()
 MATCH_FUNC(0x41ADB0)
 void RGE_Active_Sprite::M_41ADB0(int a, int b)
 {
-    int* f = (int*)this;
-    f[0x0c / 4] = a;
-    f[0x10 / 4] = b;
+    x_0C = a;
+    y_10 = b;
 }
 
 MATCH_FUNC(0x41ADD0)
@@ -121,7 +120,7 @@ void RGE_Active_Sprite::Save_41ADD0(int fd)
         id = ((RGE_Sprite*)sprite_04)->id_72;
     else
         id = -1;
-    sub_4BEBD0(fd, pad_08, 1);
+    sub_4BEBD0(fd, &kind_08, 1);
     sub_4BEBD0(fd, &id, 2);
     sub_4BEBD0(fd, &x_0C, 4);
     sub_4BEBD0(fd, &y_10, 4);

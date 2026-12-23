@@ -1497,11 +1497,11 @@ int RGE_Action_Object::Line_48E120(int* from, int* to, int* out, int a4, int a5,
 MATCH_FUNC(0x48E2D0)
 float RGE_Action_Object::GetSpeed_48E2D0()
 {
-    int* v1 = (int*)this->sprite_10;
-    if (v1 && *(float*)((char*)v1 + 100) > 0.0)
-        return *(float*)((char*)this->master_08 + 196) * *(float*)((char*)v1 + 100);
+    RGE_Sprite* v1 = (RGE_Sprite*)this->sprite_10;
+    if (v1 && v1->speed_mult_64 > 0.0)
+        return ((RGE_Master_Moving_Object*)this->master_08)->speed * v1->speed_mult_64;
     else
-        return *(float*)((char*)this->master_08 + 196);
+        return ((RGE_Master_Moving_Object*)this->master_08)->speed;
 }
 
 // 0x48E300 — vtable +0x14C: byte_D4 unless the slot +0x150 state is 6 or 7.
@@ -2789,11 +2789,11 @@ MATCH_FUNC(0x4919A0)
 double RGE_Action_Object::Get_4919A0(int unused)
 {
     (void)unused;
-    int* v2 = (int*)this->sprite_10;
-    if (v2 && *(float*)((char*)v2 + 100) > 0.0)
-        return *(float*)((char*)this->master_08 + 196) * *(float*)((char*)v2 + 100);
+    RGE_Sprite* v2 = (RGE_Sprite*)this->sprite_10;
+    if (v2 && v2->speed_mult_64 > 0.0)
+        return ((RGE_Master_Moving_Object*)this->master_08)->speed * v2->speed_mult_64;
     else
-        return *(float*)((char*)this->master_08 + 196);
+        return ((RGE_Master_Moving_Object*)this->master_08)->speed;
 }
 
 MATCH_FUNC(0x4919E0)

@@ -145,7 +145,7 @@ struct T451A60Point { int x, y; };
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -156,7 +156,7 @@ struct T451A60Point { int x, y; };
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(aid); \
         } \
     }
@@ -166,7 +166,7 @@ struct T451A60Point { int x, y; };
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, 0, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, 0, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -176,7 +176,7 @@ struct T451A60Point { int x, y; };
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -225,9 +225,9 @@ struct T453FC0Unit {
     short s1c2;                   // +0x1C2
 };
 struct T453FC0Civ {
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 28)];
     short count_18;               // +0x18
-    char pad_1a[2];
+    char pad_1a[PAD(2, 2)];
     T453FC0Unit** units_1c;       // +0x1C
 };
 #define TT453_CIV(c) ((T453FC0Civ*)g_game_6645c4->world_41C->entries_54[c])
@@ -1915,7 +1915,7 @@ int TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -1926,7 +1926,7 @@ int TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(aid); \
         } \
     }
@@ -1936,7 +1936,7 @@ int TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, 0, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, 0, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -1946,7 +1946,7 @@ int TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }

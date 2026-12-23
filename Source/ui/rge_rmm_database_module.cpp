@@ -196,7 +196,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 class B4C0F90 {
 public:
     void* vtbl_00;
-    char pad_04[0x38 - 4];
+    char pad_04[PAD(0x38 - 4, 88)];
     B4C0F90(PTRINT a1, PTRINT a2, char a3);   // 0x4BF1C0
     ~B4C0F90();                          // 0x4BF2A0
 };
@@ -375,7 +375,7 @@ void RGE_RMM_Database_Module::Build_4C13A0()
 {
     new N4C13A0Terr(map_0c, this, terr_147c);
     new N4C13A0Land(map_0c, this, land_44);
-    new N4C13A0Gen3(map_0c, this, world_38, (char*)this + OFF(RGE_RMM_Database_Module, 0x2bb8, 11204), 1);
+    new N4C13A0Gen3(map_0c, this, world_38, (char*)this + OFF(RGE_RMM_Database_Module, 0x2bb8, 11236), 1);
     new N4C13A0Elev(map_0c, this, elev_4798);
     ((RGE_RANDOM_MAP_MODULE*)this)->Run_4BF310();
 }

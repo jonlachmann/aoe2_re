@@ -70,10 +70,10 @@ public:
 // 0x47C990 — stamp an object footprint [x0..x1]x[y0..y1] (clamped) rooted
 // at (x, y): the root tile gets kind 0x40 and the extent index from
 // 0x47CDF0, every other tile kind 0x20 with its (dy, dx) step back towards
-// the root packed through the 0x653108 / 0x6530C0 tables. False when the
+// the root packed through the 0x653100 / 0x6530C0 tables. False when the
 // root lies outside the rectangle or the rectangle misses the map.
 extern int g_link_delta_6530c0[16];
-extern signed char g_link_nibble_653108[];
+extern signed char g_link_nibble_653100[16];   // by delta + 8
 
 // 0x47CC40 — follow the tile links (+0x0B kind 0x20, steps from +0x0C via
 // the 0x6530C0 table) from (x, y) back to the owning tile; true with its
@@ -297,26 +297,6 @@ extern int g_explored_mask_77220c;
 // Object-list block pool (size classes at +0x8F24, class table at +0x8F00).
 // The pool helpers ignore `this`; callers still pass the map in ecx.
 
-// sub_4829B0 (VA 0x4829B0) - stdcall: pushes node's +0x18 onto b's front,
-// stores b as the new +0x18 head, and increments +0x28.
-struct S4829B0 {
-    char pad_00[0x18];
-    void* field_18;
-    char pad_1C[0x28 - 0x1C];
-    int field_28;
-};
-
-// sub_4829D0 (VA 0x4829D0) - stdcall: clears the four dwords at
-// p+0x34..+0x40.
-struct S4829D0 {
-    char pad_00[0x34];
-    int field_34;
-    int field_38;
-    int field_3c;
-    int field_40;
-};
-
-
 // 0x482D90 — size the shape cache by physical memory: up to 34 MB preload
 // the 17 shapes (+0x9114, ids at res+0x39C), otherwise allocate a zeroed
 // cache of 400 / 1200 / 2500 entries (over 34 / 40 / 64 MB).
@@ -357,10 +337,10 @@ struct M6213CNode {
 // The +0x9034 object (view): scroll origin and the shape resource ids.
 class M6213View {
 public:
-    char pad_00[0xf8];
+    char pad_00[PAD(0xf8, 320)];
     int x_f8;                   // +0xF8
     int y_fc;                   // +0xFC
-    char pad_100[0x39c - 0x100];
+    char pad_100[PAD(0x39c - 0x100, 840)];
     int res_39c[17];            // +0x39C
     int W_5C07A0();
     int H_5C05A0();
@@ -1187,7 +1167,7 @@ bool RGE_Map::Place_47C990(int x, int y, int x0, int y0, int x1, int y1)
             dy = -8;
         else if (dy > 7)
             dy = 7;
-        unsigned char hi = g_link_nibble_653108[dy] << 4;
+        unsigned char hi = g_link_nibble_653100[dy + 8] << 4;
         if (g_link_delta_6530c0[hi >> 4] != dy)
             INT3
         for (int xx = x0; xx <= x1; xx++, tile++) {
@@ -1196,7 +1176,7 @@ bool RGE_Map::Place_47C990(int x, int y, int x0, int y0, int x1, int y1)
                 dx = -8;
             else if (dx > 7)
                 dx = 7;
-            unsigned char lo = g_link_nibble_653108[dx];
+            unsigned char lo = g_link_nibble_653100[dx + 8];
             if (g_link_delta_6530c0[lo] != dx)
                 INT3
             if (yy == y && xx == x) {
@@ -3266,7 +3246,7 @@ void RGE_Map::Grow_4824B0(M6213Pool* p, int n)
 {
     if (n < p->cap)
         return;
-    int** nb = (int**)new_5F8F60(n * sizeof(void*));
+    void*** nb = (void***)new_5F8F60(n * sizeof(void*));
     memset(nb, 0, n * sizeof(*nb));
     int* nc = (int*)new_5F8F60(n * 4);
     memset(nc, 0, n * sizeof(*nc));
@@ -3294,7 +3274,7 @@ void RGE_Map::AddBlock_482570(M6213Pool* p, int n)
     p->nblocks = i + 1;
     int sz = p->size_30 * n;
     p->counts[i] = n;
-    p->blocks[i] = (int*)new_5F8F60(sz * 4);
+    p->blocks[i] = (void**)new_5F8F60(sz * sizeof(void*));
     p->allocs_3c++;
     p->total += n;
     p->avail += n;
@@ -3434,7 +3414,7 @@ void** RGE_Map::Alloc_482920(int cls)
         p->avail--;
         return c;
     }
-    c = (void**)&p->blocks[p->cur][p->size_30 * p->idx];
+    c = &p->blocks[p->cur][p->size_30 * p->idx];
     p->avail--;
     p->idx++;
     if (p->idx == p->counts[p->cur]) {
@@ -3450,20 +3430,20 @@ void** RGE_Map::Alloc_482920(int cls)
 }
 
 MATCH_FUNC(0x4829B0)
-extern "C" void __stdcall sub_4829B0(S4829B0* node, void** head)
+extern "C" void __stdcall sub_4829B0(M6213Pool* node, void** head)
 {
-    *head = node->field_18;
-    node->field_18 = head;
-    node->field_28++;
+    *head = node->free_18;
+    node->free_18 = (void**)head;
+    node->avail++;
 }
 
 MATCH_FUNC(0x4829D0)
-extern "C" void __stdcall sub_4829D0(S4829D0* p)
+extern "C" void __stdcall sub_4829D0(M6213Pool* p)
 {
-    p->field_34 = 0;
-    p->field_38 = 0;
-    p->field_3c = 0;
-    p->field_40 = 0;
+    p->f34 = 0;
+    p->f38 = 0;
+    p->allocs_3c = 0;
+    p->f40 = 0;
 }
 
 // 0x4829F0 — the object of a tile's list with type +0x10 == id (and owner
@@ -3597,7 +3577,7 @@ void RGE_Map::InitShapes_482D90(int* res)
             shapes_9114[k] = (TShape*)new M6213Shape(res_9034[0xe7 + k]);
     } else {
         cache_903c = (M6213CNode*)operator new(cap_9040 * sizeof(M6213CNode));
-        memset(cache_903c, 0, cap_9040 * 8);
+        memset(cache_903c, 0, cap_9040 * sizeof(M6213CNode));
         for (int k = 0; k < 17; k++)
             shapes_9114[k] = 0;
     }
@@ -3637,7 +3617,7 @@ void RGE_Map::Flush_482F10()
         tab_908c[k] = 0;
         tab_90d0[k] = 0;
     }
-    memset(cache_903c, 0, cap_9040 * 8);
+    memset(cache_903c, 0, cap_9040 * sizeof(M6213CNode));
     n_9044 = 0;
 }
 

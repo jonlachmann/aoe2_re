@@ -58,7 +58,7 @@ public:
     void SetBackgroundShape_5ADF80(char* name, int id);    // 0x5ADF80 background shape
 };
 struct TAchColor { PTRINT f0; int index_4; };
-struct TAchPl { char pad_00[PAD(0x98, 192)]; char* name_98; char pad_9c[PAD(0x158 - 0x9c, 200)]; TAchColor* color_158; };
+struct TAchPl { char pad_00[PAD(0x98, 192)]; char* name_98; char pad_9c[PAD(0x158 - 0x9c, 208)]; TAchColor* color_158; };
 struct TAchWorld { char pad_00[PAD(0x10, 24)]; unsigned time_10; char pad_14[PAD(0x48 - 0x14, 76)]; short count_48;
                    char pad_4a[2]; TAchPl** players_4c; };
 extern int g_close_requested_74067C;

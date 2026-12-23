@@ -348,13 +348,13 @@ void RGE_RANDOM_MAP_MODULE::GetPools_4BF670(int** a1, int** a2, int** a3, GridNo
 MATCH_FUNC(0x4BF6B0)
 void RGE_RANDOM_MAP_MODULE::InitNode_4BF6B0(int* out)
 {
-    *out = -1;
-    *(int*)((char*)out + 4) = -1;
-    int zero = 0;
-    *(int*)((char*)out + 0x10) = zero;
-    *(int*)((char*)out + 0x14) = zero;
-    *(int*)((char*)out + 8) = zero;
-    *(int*)((char*)out + 0xc) = zero;
+    GridNode4BF6B0* n = (GridNode4BF6B0*)out;
+    n->a = -1;
+    n->b = -1;
+    n->next = 0;
+    n->prev = 0;
+    n->c = 0;
+    n->key = 0;
 }
 
 // 0x4BF6E0 — detach the node from the list headed by its owner: clear the

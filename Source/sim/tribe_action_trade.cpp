@@ -49,7 +49,7 @@ public:
     float z_28;                   // +0x28
     char pad_2c[PAD(4, 4)];
     PTRINT target_30;                // +0x30
-    char pad_34[PAD(0x40 - 0x34, 20)];
+    char pad_34[PAD(0x40 - 0x34, 24)];
     float f40;                    // +0x40
     float f44;                    // +0x44
     unsigned char b48;            // +0x48
@@ -654,16 +654,16 @@ int TRIBE_Action_Trade::Get_54BDB0()
 
 // 0x54BDE0 — same value choice through the object's own member.
 MATCH_FUNC(0x54BDE0)
-int TRIBE_Action_Trade::Get_54BDE0()
+PTRINT TRIBE_Action_Trade::Get_54BDE0()
 {
-    int* v1 = ((int*)this->actor_08);
-    int* v2 = (*(int **)&this->task_30);
-    if (*(float*)((char*)v1 + 68) > 0.0f) {
-        int result = *(int*)((char*)v2 + 64);
+    RGE_Static_Object* v1 = (RGE_Static_Object*)this->actor_08;
+    RGE_Task* v2 = (RGE_Task*)this->task_30;
+    if (v1->attribute_amount_held_44 > 0.0f) {
+        PTRINT result = (PTRINT)v2->carryGfx_40;
         if (result)
             return result;
     }
-    return *(int*)((char*)*(int*)((char*)v1 + 8) + 24);
+    return (PTRINT)((RGE_Master_Static_Object*)v1->master_08)->standing_graphic_18;
 }
 
 MATCH_FUNC(0x54BE10)

@@ -131,7 +131,7 @@ struct S59A0PlayerVT {
     S59AVT4(20) S59AVT4(24) S59AVT4(28) S59AVT4(32) S59AVT4(36)
 #undef S59AVT4
     virtual void p400();
-    virtual int V41(int id, float a, float b, float c, int d);  // +0xA4
+    virtual PTRINT V41(int id, float a, float b, float c, int d);  // +0xA4
 };
 
 // 0x59A9B0 — re-seat the tile pair when it changed; validates the +8/+0xC
@@ -659,7 +659,7 @@ bool TRIBE_Map::Road_599B40(int x0, int y0, int x1, int y1)
     if (m->world_8ee8->game_state_29 != 3) {
         for (int j = miny; j <= maxy; j++)
             for (int i = minx; i <= maxx; i++)
-                ((S4AF060Vec*)((char*)player + OFF(RGE_Player, 0xc0, 244)))->Add_4AEF90(i, j);
+                ((S4AF060Vec*)((char*)player + OFF(RGE_Player, 0xc0, 248)))->Add_4AEF90(i, j);
     }
     m->Settle_47E0D0(minx, miny, maxx, maxy, 8);
     m->Settle_47E0D0(minx, miny, maxx, maxy, 0);
@@ -806,7 +806,7 @@ PTRINT TRIBE_Map::M_59A0C0(int ax, int ay, TRect r)
     PTRINT obj = ((S59A0PlayerVT*)W59A0->players_4c[0])->V41(x, f1, f2, 0, 0);
     for (int c = -1; c < 2; c++)
         for (int b = -1; b < 2; b++)
-            ((S4AF060Vec*)((char*)W59A0->players_4c[W59A0->curr_player_94] + OFF(RGE_Player, 0xc0, 244)))->Add_4AEF90((int)f1 + c, (int)f2 + b);
+            ((S4AF060Vec*)((char*)W59A0->players_4c[W59A0->curr_player_94] + OFF(RGE_Player, 0xc0, 248)))->Add_4AEF90((int)f1 + c, (int)f2 + b);
 
     if (obj != 0)
         *(unsigned char*)((char*)obj + OFF(RGE_Static_Object, 0x35, 93)) = (unsigned char)y;
@@ -862,7 +862,7 @@ void TRIBE_Map::Step_59A240(int x, int y, int dir)
         {
             TRIBE_World* world = (TRIBE_World*)this->world_8ee8;
             S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
-            ((S4AF060Vec*)((char*)player + OFF(RGE_Player, 0xc0, 244)))->Add_4AEF90(
+            ((S4AF060Vec*)((char*)player + OFF(RGE_Player, 0xc0, 248)))->Add_4AEF90(
                 (int)found->f_38 + i, (int)found->f_3c + j);
         }
     }
@@ -914,7 +914,7 @@ int TRIBE_Map::M_59A3D0(int x, int y, int dir, int val, int keep)
             {
                 TRIBE_World* world = (TRIBE_World*)this->world_8ee8;
                 S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
-                ((S4AF060Vec*)((char*)player + OFF(RGE_Player, 0xc0, 244)))->Add_4AEF90(
+                ((S4AF060Vec*)((char*)player + OFF(RGE_Player, 0xc0, 248)))->Add_4AEF90(
                     (int)found->f_38 + i, (int)found->f_3c + j);
             }
         }
@@ -1085,7 +1085,7 @@ void TRIBE_Map::RemoveItem_59A8C0(int x, int y)
         {
             TRIBE_World* world = (TRIBE_World*)this->world_8ee8;
             S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
-            ((S4AF060Vec*)((char*)player + OFF(RGE_Player, 0xc0, 244)))->Add_4AEF90(
+            ((S4AF060Vec*)((char*)player + OFF(RGE_Player, 0xc0, 248)))->Add_4AEF90(
                 (int)found->f_38 + i, (int)found->f_3c + j);
         }
     }

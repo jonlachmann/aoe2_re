@@ -25,7 +25,7 @@ void S4AF060Vec::Add_4AEF90(int a, int b)
         if (cap_00 > 65000)
             INT3_4AF060();
         S4AF060Pair* p = (S4AF060Pair*)calloc_5F8FF0(cap_00 * 2, sizeof(S4AF060Pair));
-        memcpy(p, data_10, cap_00 * 8);
+        memcpy(p, data_10, cap_00 * sizeof(S4AF060Pair));
         free_5F90B0(data_10);
         data_10 = p;
         cap_00 *= 2;

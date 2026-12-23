@@ -552,14 +552,14 @@ char TribeTacticalAIModule::Usable_5812A0(RGE_Action_Object* o)
 MATCH_FUNC(0x5812E0)
 int TribeTacticalAIModule::Sum_5812E0()
 {
-    int* v1 = *(int**)((char*)this + OFF(TribeTacticalAIModule, 661*4, 0));   // groups_a1c next (+0xA54)
-    int* v2 = (int*)this + 647;
+    TacticalAIGroup* v1 = groups_a1c.next_38;
+    TacticalAIGroup* v2 = &groups_a1c;
     int result;
-    for (result = 0; v1 != v2; v1 = *(int**)((char*)v1 + 56)) {
+    for (result = 0; v1 != v2; v1 = v1->next_38) {
         if (!v1)
             break;
-        if (*(int*)((char*)v1 + 72) == 100)
-            result += *(int*)((char*)v1 + 240);
+        if (v1->type_48 == 100)
+            result += v1->count_f0;
     }
     return result;
 }
@@ -568,14 +568,14 @@ int TribeTacticalAIModule::Sum_5812E0()
 MATCH_FUNC(0x581310)
 int TribeTacticalAIModule::Sum_581310()
 {
-    int* v1 = *(int**)((char*)this + OFF(TribeTacticalAIModule, 661*4, 0));   // groups_a1c next (+0xA54)
-    int* v2 = (int*)this + 647;
+    TacticalAIGroup* v1 = groups_a1c.next_38;
+    TacticalAIGroup* v2 = &groups_a1c;
     int result;
-    for (result = 0; v1 != v2; v1 = *(int**)((char*)v1 + 56)) {
+    for (result = 0; v1 != v2; v1 = v1->next_38) {
         if (!v1)
             break;
-        if (*(int*)((char*)v1 + 72) == 102)
-            result += *(int*)((char*)v1 + 240);
+        if (v1->type_48 == 102)
+            result += v1->count_f0;
     }
     return result;
 }
@@ -1260,13 +1260,13 @@ int TribeTacticalAIModule::CountTraders_583510(int* out)
 MATCH_FUNC(0x583670)
 char TribeTacticalAIModule::Contains_583670(int a2)
 {
-    int* v2 = *(int**)((char*)this + OFF(TribeTacticalAIModule, 661*4, 0));   // groups_a1c next (+0xA54)
-    int* v3 = (int*)this + 647;
+    TacticalAIGroup* v2 = groups_a1c.next_38;
+    TacticalAIGroup* v3 = &groups_a1c;
     while (v2 != v3 && v2) {
-        if (*(int*)((char*)v2 + 72) == 108 &&
-            *(int*)((char*)v2 + 252) == a2)
+        if (v2->type_48 == 108 &&
+            v2->target_id_fc == a2)
             return 1;
-        v2 = *(int**)((char*)v2 + 56);
+        v2 = v2->next_38;
     }
     return 0;
 }
@@ -1426,7 +1426,7 @@ void TribeTacticalAIModule::ScatterFrom_583E60(PTRINT id)
 MATCH_FUNC(0x583F60)
 int IsClass_583F60(char* p)
 {
-    short id = *(short*)(*(char**)(p + 8) + 0x16);
+    short id = ((RGE_Static_Object*)p)->master_08->cls_16;
     if (id == 0x15 || id == 2 || id == 0x14 || id == 0x16 || id == 0x35)
         return 1;
     return 0;

@@ -1108,6 +1108,8 @@ void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 // is not used. Casts, copies, inline helpers, structs, unions, arrays, min / max forms (about 250) and 328 ablations: 4.
 // 2026-12-23 wave 12, agent CC (4): guards and duplicated arms on every statement, loop and condition (5600), zero / one locals, clip per
 // arm, second position variable, casts: only `y ? y : y` gives 0. `(short)y + hi` gives 1 (movsx): y must arrive as a conversion-like temp.
+// 2026-12-23 wave 12, agent II (4): a blind draft and a grid over its structure (3427 bodies) end in this same body. 48 neutral edits
+// (locals, inline helpers, spellings) alone and in ~2950 random sets of 2 to 10: the `mov edx,[y]; add edx,edi` form never appears.
 WIP_FUNC(0x5AF320)
 int TRIBE_Panel_Timeline::ColumnBars_5AF320(int col, int x)
 {

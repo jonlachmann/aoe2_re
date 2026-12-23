@@ -308,7 +308,7 @@ unsigned char TRIBE_Action_Auto_Convert::Update_53CF70()
         break;
     case 6:
     {
-        int t = PickEnemy_53D0E0();
+        PTRINT t = PickEnemy_53D0E0();
         if (t)
         {
             subActions_34->Clear_4058C0();
@@ -320,7 +320,7 @@ unsigned char TRIBE_Action_Auto_Convert::Update_53CF70()
     }
     case 100:
         ((T6280B4UnitV*)actor_08)->Stop_B0();
-        ((T6280B4UnitV*)actor_08)->Set_4C(*((int*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c));
+        ((T6280B4UnitV*)actor_08)->Set_4C(*((PTRINT*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c));
         SetState_4015F0(6);
         return 0;
     case 1:
@@ -342,7 +342,7 @@ unsigned char TRIBE_Action_Auto_Convert::Update_53CF70()
 // logic-check 2026-12-16: imms 0/1 = codegen: x-3 is add edi,-3 in ours vs lea ebp,[edi-3] in the original
 // close-WIP 2026-12-18: no cx local; x0/x1 both from (short)u->x_38 (CSE'd short temp gives `mov di,ax`) -> MATCH.
 MATCH_FUNC(0x53D0E0)
-int TRIBE_Action_Auto_Convert::PickEnemy_53D0E0()
+PTRINT TRIBE_Action_Auto_Convert::PickEnemy_53D0E0()
 {
     RGE_Static_Object* u = actor_08;
     short x0 = (short)u->world_x_38 - 3;
@@ -420,7 +420,7 @@ int TRIBE_Action_Auto_Convert::PickEnemy_53D0E0()
         return 0;
     if (found_s1 == 1) {
         if (best > 0)
-            return ((int*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c)[best];
+            return ((PTRINT*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c)[best];
         return 0;
     }
     if (found_s1 > 1) {
@@ -434,7 +434,7 @@ int TRIBE_Action_Auto_Convert::PickEnemy_53D0E0()
                 }
             }
             if (best > 0)
-                return ((int*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c)[best];
+                return ((PTRINT*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c)[best];
             return 0;
         }
         best = -1;
@@ -446,7 +446,7 @@ int TRIBE_Action_Auto_Convert::PickEnemy_53D0E0()
             }
         }
         if (best > 0)
-            return ((int*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c)[best];
+            return ((PTRINT*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c)[best];
     }
     return 0;
 }
