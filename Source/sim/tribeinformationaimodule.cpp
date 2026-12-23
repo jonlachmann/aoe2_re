@@ -1376,6 +1376,12 @@ TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
 // dword more frame (ours 4 bytes short now).
 // 2026-12-22 wave 7 (46 -> 38): the k-loop count `kn` at function scope (first declaration; scopex.py, a
 // greedy over hoist/sink/wrap declaration edits; the other hoists, sinks and block wraps: 38..).
+// 2026-12-23 wave 11 (38 -> 2): frame slots read off a slot map (our variable -> the original offset): one function-
+// scope ln and lv for the six lists and the name length, kn and the track count block-scoped (the unnamed temps
+// share their slot), the recs_114c counter a local of its own. Left: only the SIB order of the clear loop. The IV id
+// is 0xbba (hash ee80), above any named pointer (max e007): it needs an id at most 0xb7f (mod 0x400). new[]/delete[]
+// in the inlined Grow gives -32, a flattened Contains -18, s-> in the else clear loop -29 (but 20 lines differ);
+// field pointers cp/lp shift the slot loop registers (52).
 WIP_FUNC(0x55B520)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
@@ -1383,12 +1389,12 @@ T_55B520::T_55B520(int player, int fd)
     : B_55B520(0, player), f100(0), grid_300(0xff, 0xff, 0xff), f80(0), f11dc(0), f1320(0),
       f1324(0), f1328(0), f132c(0), f1330(0)
 {
-    int kn;
     T_55B520* self = this;
     int i;
     int j;
     int k;
     int lv;
+    int ln;
     strcpy(name_120c, g_str_learn_default_uh_659370);
     sub_4BE980(fd, &f104, 4);
     sub_4BE980(fd, &f1a8, 4);
@@ -1418,6 +1424,7 @@ T_55B520::T_55B520(int player, int fd)
         ids_11cc[i] = -1;
     }
     for (k = 0; k < 4; k++) {
+        int kn;
         sub_4BE980(fd, &kn, 4);
         for (i = 0; i < kn; i++) {
             int kv;
@@ -1554,7 +1561,6 @@ T_55B520::T_55B520(int player, int fd)
     for (i = 0; i < count_f78; i++)
         sub_4BE980(fd, &i[recs_f7c], 0x18);
     {
-        int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
@@ -1562,7 +1568,6 @@ T_55B520::T_55B520(int player, int fd)
         }
     }
     {
-        int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
@@ -1570,7 +1575,6 @@ T_55B520::T_55B520(int player, int fd)
         }
     }
     {
-        int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
@@ -1578,7 +1582,6 @@ T_55B520::T_55B520(int player, int fd)
         }
     }
     {
-        int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
@@ -1586,7 +1589,6 @@ T_55B520::T_55B520(int player, int fd)
         }
     }
     {
-        int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
@@ -1594,7 +1596,6 @@ T_55B520::T_55B520(int player, int fd)
         }
     }
     {
-        int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
@@ -1618,10 +1619,9 @@ T_55B520::T_55B520(int player, int fd)
     }
     sub_4BE980(fd, &f80, 4);
     {
-        int len;
-        sub_4BE980(fd, &len, 4);
-        sub_4BE980(fd, name_f84, len);
-        name_f84[len] = 0;
+        sub_4BE980(fd, &lv, 4);
+        sub_4BE980(fd, name_f84, lv);
+        name_f84[lv] = 0;
     }
     if (g_save_version_6611fc < 11.25f) {
         char buf[256];
@@ -1635,21 +1635,21 @@ T_55B520::T_55B520(int player, int fd)
             recs_114c[k] = new Rec18_55FA40[caps_116c[k]];
             if (g_save_version_6611fc < 10.91f)
                 sub_4BE980(fd, recs_114c[k], caps_116c[k] * 0x14);
-            for (i = 0; i < caps_116c[k]; i++) {
+            for (int m = 0; m < caps_116c[k]; m++) {
                 if (g_save_version_6611fc > 10.9f) {
-                    sub_4BE980(fd, &recs_114c[k][i].id_0, 4);
-                    sub_4BE980(fd, &recs_114c[k][i].x_4, 1);
-                    sub_4BE980(fd, &recs_114c[k][i].y_5, 1);
-                    sub_4BE980(fd, &recs_114c[k][i].b_6, 1);
-                    sub_4BE980(fd, &recs_114c[k][i].f8, 4);
-                    sub_4BE980(fd, &recs_114c[k][i].b_c, 1);
-                    sub_4BE980(fd, &recs_114c[k][i].b_d, 1);
-                    sub_4BE980(fd, &recs_114c[k][i].f_e, 1);
-                    sub_4BE980(fd, &recs_114c[k][i].kind_f, 1);
-                    sub_4BE980(fd, &recs_114c[k][i].id_10, 4);
-                    sub_4BE980(fd, &recs_114c[k][i].f14, 4);
+                    sub_4BE980(fd, &recs_114c[k][m].id_0, 4);
+                    sub_4BE980(fd, &recs_114c[k][m].x_4, 1);
+                    sub_4BE980(fd, &recs_114c[k][m].y_5, 1);
+                    sub_4BE980(fd, &recs_114c[k][m].b_6, 1);
+                    sub_4BE980(fd, &recs_114c[k][m].f8, 4);
+                    sub_4BE980(fd, &recs_114c[k][m].b_c, 1);
+                    sub_4BE980(fd, &recs_114c[k][m].b_d, 1);
+                    sub_4BE980(fd, &recs_114c[k][m].f_e, 1);
+                    sub_4BE980(fd, &recs_114c[k][m].kind_f, 1);
+                    sub_4BE980(fd, &recs_114c[k][m].id_10, 4);
+                    sub_4BE980(fd, &recs_114c[k][m].f14, 4);
                 } else {
-                    recs_114c[k][i].f14 = -1;
+                    recs_114c[k][m].f14 = -1;
                 }
             }
         } else {
@@ -4115,6 +4115,10 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
 // accx5 this-member mode, third of three recs_2bc sites; the second too: 219).
 // 2026-12-21 wave 6 (234 -> 190): the border test re-reads width_2ac (`x > width_2ac - 5`) instead of
 // the w copy (copysub sweep; the same for h or the loop bounds is worse).
+// 2026-12-23 wave 11 (137 -> 131): the step signs as `(a < b) ? 1 : -1`. Slot map: the original keeps w in its own
+// local (offset -48, shared with a later u/v), so the border test reads w; with w, plain recs_2bc and the a/b stores
+// in x, y order the score is 242 with 14 one-pick phase breaks (first at `x > w - 5`: lea eax,[ecx-5], ours add
+// ecx,-5), so these permuter forms stay for now.
 WIP_FUNC(0x5633D0)
 int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi, int full,
                                    unsigned int start, unsigned int budget, int* st)
@@ -4616,8 +4620,8 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     int x1 = e->x1_20;
                     if (x != x1 && e->y0_1c != e->y1_24) {
                         int y = e->y0_1c;
-                        int dx = (x >= x1) ? -1 : 1;
-                        int dy = (y >= e->y1_24) ? -1 : 1;
+                        int dx = (x < x1) ? 1 : -1;
+                        int dy = (y < e->y1_24) ? 1 : -1;
                         x -= dx;
                         y -= dy;
                         int y_s1 = y;
