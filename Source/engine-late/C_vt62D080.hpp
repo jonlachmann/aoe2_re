@@ -55,7 +55,7 @@ public:
     virtual void Click_124(int x, int y);                              // +0x124
     virtual void Click_128(int x, int y, int a3);                      // +0x128
     virtual void Box_12c(int a, int b, int c, int d, int e);           // +0x12C (0x5E25D0)
-    virtual E5E2Obj* Find_130(int x, int y, int* out, int a4, int a5, int a6, int a7, int a8); // +0x130
+    virtual E5E2Obj* Find_130(int x, int y, int* out, int a4, int a5, PTRINT a6, PTRINT a7, int a8); // +0x130
     virtual void Slot77();                                             // +0x134 arrow-key scroll (0x5DF370)
     char pad_04[PAD(0x20 - 4, 40)];
     E5DF_Area* area_20;           // +0x20

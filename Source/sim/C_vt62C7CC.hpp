@@ -29,7 +29,7 @@ public:
     virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
     virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
     virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-    virtual int Notify_C4(C_vt62C7CC* who, int code, int id1, int id2);   // +0xC4 (parent panel)
+    virtual int Notify_C4(C_vt62C7CC* who, PTRINT code, int id1, PTRINT id2);   // +0xC4 (parent panel)
     virtual void v50();
     virtual int Slot51(int x, int y);                            // +0xCC
     virtual void v52();

@@ -238,7 +238,7 @@ public:
     virtual void slot_46();
     virtual void slot_47();
     virtual void slot_48();
-    virtual void slot_49(void* from, int a2, int a3, int a4);
+    virtual void slot_49(void* from, PTRINT a2, int a3, PTRINT a4);
     int GetX_47DA00();
     PTRINT GetY_49F620();
     int GetW_5C07A0();

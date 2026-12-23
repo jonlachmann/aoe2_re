@@ -18,5 +18,5 @@ public:
     virtual void LeftUp_A0(); virtual void LeftDblClick_A4(); virtual void RightDown_A8(); virtual void RightHold_AC();
     virtual void RightDrag_B0(); virtual void RightUp_B4(); virtual void RightDblClick_B8(); virtual void OwnKey_BC();
     virtual void OwnChar_C0();
-    virtual __int16 Notify_C4(TListPanel* from, int a2, int row, int a4);  // +0xC4
+    virtual __int16 Notify_C4(TListPanel* from, PTRINT a2, int row, PTRINT a4);  // +0xC4
 };

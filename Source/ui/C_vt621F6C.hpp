@@ -162,7 +162,7 @@ public:
     int AllOk_4A22A0();           // slot +0xE4
     void M_4A22D0();
     void Get_4A22F0(int* out);
-    int QueryPoint_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8); // slot +0xF0
+    int QueryPoint_4A2320(int x, int y, int* a3, int* a4, int* a5, int* a6, char* a7, int a8); // slot +0xF0
     TPanel* D_4A0250(int flags);   // 0x4A0250 scalar deleting dtor
     PTRINT Get_4A2060();   // moved from S4A2060 (rename.py)
 };

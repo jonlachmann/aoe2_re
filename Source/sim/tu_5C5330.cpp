@@ -178,12 +178,12 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual unsigned char Slot9(void* player, float x, float y, int a3, int a4,
-                                unsigned char a5, int a6, int a7, int a8, int a9, int a10,
+    virtual unsigned char Slot9(void* player, float x, float y, PTRINT a3, int a4,
+                                unsigned char a5, int a6, int a7, int a8, int a9, PTRINT a10,
                                 int a11);                                   // +0x24
     virtual void Slot10(float* x, float* y, void* map, int a4);            // +0x28
     virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void Slot14(void* area, int x, int y, int a4, int a5, int a6, int a7,
+    virtual void Slot14(void* area, int x, int y, PTRINT a4, int a5, int a6, int a7,
                         int a8);                                            // +0x38
     unsigned char f4;             // +0x04 master type (0x50 building)
     char pad5[PAD(0x18 - 5, 31)];
@@ -226,7 +226,7 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual char Slot9(void* player, float x, float y, int a3, int a4, unsigned char a5,
+    virtual char Slot9(void* player, float x, float y, PTRINT a3, int a4, unsigned char a5,
                        int a6, int a7, int a8, int a9, PTRINT a10, int a11);  // +0x24
     virtual void Slot10(float* x, float* y, void* map, int a4);        // +0x28
     char pad4[PAD(0x10 - 4, 20)];
