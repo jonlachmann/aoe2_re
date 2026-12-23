@@ -1668,6 +1668,8 @@ enum { kSymPad415160_0, kSymPad415160_1, kSymPad415160_2, kSymPad415160_3, kSymP
 // bytes larger) because its second range test loads t into eax and converts the distance byte through edx (one rr
 // pick more). Joint searches (550 variants: tests nested / || / else-if, dist locals, phase switch, loop forms,
 // declaration order): nothing below 52.
+// 2026-12-23 wave 12 (52): about 10000 joint variants, no gain. Left: the original loads `t` into eax again for `t == cur` and
+// keeps it for t->master_08; the distance byte takes edx and spills `o` (the 4 frame bytes missing here).
 WIP_FUNC(0x415160)
 int UnitAIModule::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 {
@@ -2899,6 +2901,9 @@ out:
 // ifswap, xshape): nothing faithful.
 // 2026-12-23 wave 11 (213): joint search, 400 variants over 19 spots (default arm position, ternaries, flags as if,
 // id/act locals, tmp1 inline): nothing below 213.
+// 2026-12-23 wave 12 (213): a blind rewrite gives 262 at best, so this body stays. Left: the
+// frame is 0x2c for 0x30, and `n` ranks below short temps while AddUnique stays inlined; getters use up the inline
+// budget and send AddUnique out of line. Register priorities alone do not help (batch what-if: no gain).
 WIP_FUNC(0x417A40)
 int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
 {

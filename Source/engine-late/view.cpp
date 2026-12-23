@@ -3688,6 +3688,9 @@ int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char e
 // every non-volatile form tried: one plain local, four named locals, an inline no-op helper taking the
 // four values (all 342); undoing the permuter's m_s1 split costs 84.
 // 2026-12-23 wave 11 (254): joint searches over 22 spots: nothing below 251.
+// 2026-12-23 wave 12 (254): a blind rewrite gives 288 at best over 4290 joint variants, so this body stays. Left: `kind` is in
+// ebx and the heights table pointer in edx in the original; the four dead stores to [ebp-0x2c] do not come from any
+// plain spelling tried.
 WIP_FUNC(0x5D8B30)
 int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
                                unsigned char vis, int a8, int a9)
@@ -4633,6 +4636,8 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
 // (plain world-> everywhere) the best of 350 variants is 47.
 // 2026-12-23 wave 11, second pass (11): joint search (510 variants: each of the 8 world reads as world / *pw / cast / base
 // cast, both SetPos lines with a world local or ny/nx locals, pw's place, the 1/16 factor, ox/oy order, exit form): 11.
+// 2026-12-23 wave 12 (11): about 3150 joint variants. Without the `pw` slot pointer: 77, 47 at best. Left: the world temp of the
+// entry gets no register in the default arm, drag_x stays in edx and &drag_x in ebp in the original.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {

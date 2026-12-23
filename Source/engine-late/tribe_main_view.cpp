@@ -574,6 +574,8 @@ int TRIBE_Main_View::Update_5DF020()
 // `elapsed` above the branch without the comma trick, TU position no longer matters. Left: o in esi copied to ecx for the
 // first Move (ours the condition's temp), child_8b0 in ebp (ours ecx). 9 forms of the child_8b0 tail, 7 of o: 10..41.
 // 2026-12-23 wave 11 (10): the first Move through o (13), accessors for obj_1a4 / child_8b0, inline redraw helpers: 10.
+// 2026-12-23 wave 12 (10): about 2200 joint variants, no gain. Left: the receivers of the first Move (`mov ecx, esi`) and of
+// child_8b0->SetRedraw (`mov ecx, ebp`) have no ecx preference in the original.
 WIP_FUNC(0x5DF370)
 int E5DF_KView::KeyScroll_5DF370()
 {
