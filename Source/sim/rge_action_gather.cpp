@@ -462,6 +462,9 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
 // `id` in case 8 a ternary; then `return 0` vs `break` per site fixes the merges. All rr picks in phase. Left:
 // case 8's `if (!target2_14) { SetState(8); return 0; }` cross-jumps into case 7's copy in the original (je
 // 0x4f7), ours keeps its own (4 instructions, under the 20-byte limit). No flip/join of the sites moves it.
+// 2026-12-23 wave 11 (12 -> 5): joint search over return/break/shared exit of all 40 sites (seeds 1..4): state 0xB's
+// SetState(0xf2) leaves by break, status 1/2/5 shares status 3's SetState(2). Left as above: case 8's `!target2_14`
+// copy. Sharing case 7's SetState(8) by label as well shifts the other merges: 55..63, search from there: 11.
 WIP_FUNC(0x404850)
 char RGE_Action_Gather::Update_404850()
 {
@@ -518,7 +521,7 @@ char RGE_Action_Gather::Update_404850()
                 return 0;
             }
             SetState_4015F0(0xf2);
-            return 0;
+            break;
         case 3:
             if (state_0c == 0xf2)
                 g_game_6645c4->Notify_40(0x7f, actor_08->owner_0c->player_id, actor_08->id_04, 0, 0);
@@ -530,6 +533,7 @@ char RGE_Action_Gather::Update_404850()
                 SetState_4015F0(3);
                 return 0;
             }
+        set_2:
             SetState_4015F0(2);
             return 0;
         case 1: case 2: case 5:
@@ -543,8 +547,7 @@ char RGE_Action_Gather::Update_404850()
                 SetState_4015F0(1);
                 return 0;
             }
-            SetState_4015F0(2);
-            return 0;
+            goto set_2;
         }
         return 0;
     case 4:
