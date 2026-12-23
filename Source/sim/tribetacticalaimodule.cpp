@@ -2886,39 +2886,41 @@ int T629C5CList::Remove_578760(int v)
     return 1;
 }
 
-// 2026-12-21 wave 6 (96 -> 78: one g->f_fc and two player_f4 reads through inline accessors; E5's accgreedy).
-// 2026-12-22 wave 7 (78): the original keeps the constant 9 in ebp through loop 1 (`mov ebp,9` at entry,
-// one `sub_f8 = 9` store) and a zero register (ebx) in the reset blocks; ralog: our #9 web is prio -590
-// (w=3), like #8. If/else, inverted, `== 0`/`!`/`<= 0u` and continue spellings of the first loop's test:
-// all 78 (block order unchanged). swap2 L162 (sub_f8 after f_fc): 76, reverses the binary's store order.
-// 2026-12-23 wave 11 (78 -> 65): loop 1's ready test is an inline predicate (its block order is now the original's),
-// setters for the sub state and target id. Left: function-wide constants: the original keeps 9 in ebp through loop 1 and
-// has local `or reg,-1` in the reset blocks; ours colours #1 (ebx) and #-1 (ebp), which spills `found`.
+// Both loops are while loops that advance g by hand, `g = g->next_38; continue;` at the skips. Two of the reset arms
+// advance g and then go on, which skips a group.
+// 2026-12-23 wave 12: MATCH (65 -> 0). With for loops the 9 of loop 1 and the zeros of the reset blocks shared one
+// constant range each with the rest of the function; with the hand-written advance they split as in the original.
+// The reset stores are all inline setters (order of the f138 store), `n` is declared before `best`.
+static inline void SetActive_5787C0(T629C5CGroup* g, int v) { g->f44 = v; }
+static inline void SetF138_5787C0(T629C5CGroup* g, int v) { g->f138 = v; }
+static inline void SetTargetType_5787C0(T629C5CGroup* g, int v) { g->f100 = v; }
 static inline void SetTarget_5787C0(T629C5CGroup* g, int v) { g->target_id_fc = v; }
 static inline void SetPos_5787C0(T629C5CGroup* g, float x, float y, float z) { g->target_x_104 = x; g->target_y_108 = y; g->target_z_10c = z; }
 static inline int Target_5787C0(T629C5CGroup* g) { return g->target_id_fc; }
 static inline int Type_5787C0(T629C5CGroup* g) { return g->type_48; }
 static inline int Ready_5787C0(T629C5CGroup* g, int ok) { if (g->count_f4 > g->count_f0) return 0; if (!ok && g->count_f0 > 1) return 0; if ((g_ai_group_ready_flag_629cf8 & g->flags_1a0.bits) > 0u) return 1; return 0; }
-// 2026-12-23 wave 11 round 2 (65): a search hit at 50 kept g->sub_f8 in a local across the `== 8` arm. Rejected: the original
-// reads [esi+0xf8] again for the `== 9` test, and that arm can end with `g = g->next_38`.
-// 2026-12-23 wave 12 (65): joint grid over the setters, both loops, the reset blocks and the sub-state switch: nothing legal
-// below 65. `if (found)` gives 62, but the original compares `cmp ebp, 1`. Left as above: 9 in ebp through loop 1.
-WIP_FUNC(0x5787C0)
+MATCH_FUNC(0x5787C0)
 void TribeTacticalAIModule::Groups_5787C0()
 {
 #ifndef MATCHED_NATIVE
     T629C5CGroup* g;
-    for (g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
+    g = groups_a1c.next_38;
+    while (g != &groups_a1c) {
         if (!g)
             break;
-        if (g->type_48 == 0x64 || g->type_48 == 0x65 || g->type_48 == 0x66 || g->type_48 == 0x67)
+        if (g->type_48 == 0x64 || g->type_48 == 0x65 || g->type_48 == 0x66 || g->type_48 == 0x67) {
+            g = g->next_38;
             continue;
-        if (g->sub_f8 != 0 && g->sub_f8 != 1)
+        }
+        if (g->sub_f8 != 0 && g->sub_f8 != 1) {
+            g = g->next_38;
             continue;
+        }
         int ok = g->Check_571540(this, player_f4);
         if (!Ready_5787C0(g, ok)) {
             if (!ok)
                 g->Task_570BF0(this, player_f4, 7, 0);
+            g = g->next_38;
             continue;
         }
         if (g->type_48 == 0x69)
@@ -2927,24 +2929,31 @@ void TribeTacticalAIModule::Groups_5787C0()
             SetSub_5787C0(g, 9);
         else if (g->type_48 == 0x68)
             SetSub_5787C0(g, 1);
+        g = g->next_38;
     }
-    for (g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
+    g = groups_a1c.next_38;
+    while (g != &groups_a1c) {
         if (!g)
             break;
         int type = Type_5787C0(g);
-        if (type == 0x64 || type == 0x65 || type == 0x66 || type == 0x67 || type == 0x6d)
+        if (type == 0x64 || type == 0x65 || type == 0x66 || type == 0x67 || type == 0x6d) {
+            g = g->next_38;
             continue;
-        if (g->sub_f8 == 0 || g->sub_f8 == 1)
+        }
+        if (g->sub_f8 == 0 || g->sub_f8 == 1) {
+            g = g->next_38;
             continue;
+        }
         if (g->f44 == 0) {
             if (type == 0x69) {
                 RGE_Action_Object* o = (RGE_Action_Object*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
                 if (!o) {
-                    g->sub_f8 = 1;
+                    SetSub_5787C0(g, 1);
+                    g = g->next_38;
                     continue;
                 }
-                int best = -1;
                 int n = 0;
+                int best = -1;
                 int far_ = -1;
                 int ids[5];
                 if (CountPending_581250() > 0) {
@@ -2965,24 +2974,27 @@ void TribeTacticalAIModule::Groups_5787C0()
                 if (best < 0 || !t) {
                     SetSub_5787C0(g, 6);
                     g->Task_570BF0(this, player_f4, g->sub_f8, 0);
-                    g->f44 = 1;
+                    SetActive_5787C0(g, 1);
+                    g = g->next_38;
                     continue;
                 }
                 SetTarget_5787C0(g, best);
-                g->f100 = t->master_08->id_10;
+                SetTargetType_5787C0(g, t->master_08->id_10);
                 SetGroupTile(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
-                g->f44 = 1;
+                SetActive_5787C0(g, 1);
             } else if (type == 0x6a) {
                 RGE_Action_Object* o = (RGE_Action_Object*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
                 if (!o) {
-                    g->sub_f8 = 1;
+                    SetSub_5787C0(g, 1);
+                    g = g->next_38;
                     continue;
                 }
                 T629C5CSite* s = player_f4->sites_1658.Nearest_563200(g->NthUnit_570AA0(0));
                 if (!s) {
                     SetSub_5787C0(g, 6);
                     g->Task_570BF0(this, player_f4, g->sub_f8, 0);
-                    g->f44 = 1;
+                    SetActive_5787C0(g, 1);
+                    g = g->next_38;
                     continue;
                 }
                 Point3i p;
@@ -2991,15 +3003,17 @@ void TribeTacticalAIModule::Groups_5787C0()
                 p.y = s->y_9;
                 p.z = s->z_a;
                 if (!o->Path_48D790(p, 1.0f, s->id_0, (int)&hit, -1, -1, 0)) {
-                    g->sub_f8 = 1;
+                    SetSub_5787C0(g, 1);
+                    g = g->next_38;
                     continue;
                 }
                 SetTarget_5787C0(g, s->id_0);
-                g->f100 = (short)s->f4;
+                SetTargetType_5787C0(g, (short)s->f4);
                 SetGroupTile(g, s->x_8, s->y_9, s->z_a);
-                g->f44 = 1;
+                SetActive_5787C0(g, 1);
             }
             g->Task_570BF0(this, player_f4, g->sub_f8, 0);
+            g = g->next_38;
             continue;
         }
         if (g->sub_f8 == 6) {
@@ -3017,91 +3031,103 @@ void TribeTacticalAIModule::Groups_5787C0()
                 } else if (o && ((T629C5CUnit*)o)->Get_52BDA0() && ((T629C5CUnit*)o)->Get_52BDA0()->Id_412BD0() != 0x2c1) {
                     SetSub_5787C0(g, 6);
                     g->Task_570BF0(this, player_f4, g->sub_f8, 0);
-                    g->f44 = 1;
+                    SetActive_5787C0(g, 1);
                 }
             }
             if (found == 1) {
                 RGE_Static_Object* o = player_f4->Get_410F20(g->NthUnit_570AA0(0));
-                if (!o)
+                if (!o) {
+                    g = g->next_38;
                     continue;
-                g->f44 = 0;
-                g->sub_f8 = 1;
+                }
+                SetActive_5787C0(g, 0);
+                SetSub_5787C0(g, 1);
                 SetTarget_5787C0(g, -1);
-                g->f138 = 0;
-                g->f100 = -1;
+                SetF138_5787C0(g, 0);
+                SetTargetType_5787C0(g, -1);
                 SetPos_5787C0(g, -1.0f, -1.0f, -1.0f);
                 SetGroupTarget_5774F0(g, o->world_x_38, o->world_y_3c, o->world_z_40);
                 g->Task_570BF0(this, player_f4, g->sub_f8, 0);
+                g = g->next_38;
                 continue;
             }
         }
         if (g->sub_f8 == 8) {
             int fc = g->target_id_fc;
             if (!player_f4->Get_410F20(fc)) {
-                g->f44 = 0;
-                g->sub_f8 = 1;
+                SetActive_5787C0(g, 0);
+                SetSub_5787C0(g, 1);
                 SetTarget_5787C0(g, -1);
-                g->f100 = -1;
+                SetTargetType_5787C0(g, -1);
                 SetPos_5787C0(g, -1.0f, -1.0f, -1.0f);
-                g->f138 = 0;
+                SetF138_5787C0(g, 0);
+                g = g->next_38;
                 continue;
             }
             T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
             if (o && o->Get_52BDA0() && M_581510(o->id_04) == 1) {
-                g->f44 = 0;
-                g->sub_f8 = 1;
+                SetActive_5787C0(g, 0);
+                SetSub_5787C0(g, 1);
                 SetTarget_5787C0(g, -1);
-                g->f138 = 0;
-                g->f100 = -1;
+                SetF138_5787C0(g, 0);
+                SetTargetType_5787C0(g, -1);
                 SetPos_5787C0(g, -1.0f, -1.0f, -1.0f);
                 g = g->next_38;
             }
         }
         if (g->sub_f8 == 9) {
             if (!player_f4->Get_410F20(Target_5787C0(g))) {
-                g->f44 = 0;
-                g->sub_f8 = 1;
+                SetActive_5787C0(g, 0);
+                SetSub_5787C0(g, 1);
                 SetTarget_5787C0(g, -1);
-                g->f138 = 0;
-                g->f100 = -1;
-                SetPos_5787C0(g, -1.0f, -1.0f, -1.0f);
-                continue;
-            }
-            T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
-            if (!o || !o->Get_52BDA0())
-                continue;
-            if (M_581510(o->id_04) == 1) {
-                g->f44 = 0;
-                g->sub_f8 = 1;
-                SetTarget_5787C0(g, -1);
-                g->f138 = 0;
-                g->f100 = -1;
+                SetF138_5787C0(g, 0);
+                SetTargetType_5787C0(g, -1);
                 SetPos_5787C0(g, -1.0f, -1.0f, -1.0f);
                 g = g->next_38;
                 continue;
             }
-            if (!o->HasAction_4089C0())
-                continue;
-            T629C5CSite* s = player_f4->sites_1658.Nearest_563200(o->id_04);
-            if (!s)
-                continue;
-            if (s->id_0 == Target_5787C0(g))
-                continue;
-            Point3i p;
-            int hit;
-            p.x = s->x_8;
-            p.y = s->y_9;
-            p.z = s->z_a;
-            if (!((RGE_Static_Object*)o)->Path_48D790(p, 1.0f, s->id_0, (int)&hit, -1, -1, 0)) {
-                g->sub_f8 = 1;
-                continue;
+            T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
+            if (o && o->Get_52BDA0()) {
+                if (M_581510(o->id_04) == 1) {
+                    SetActive_5787C0(g, 0);
+                    SetSub_5787C0(g, 1);
+                    SetTarget_5787C0(g, -1);
+                    SetF138_5787C0(g, 0);
+                    SetTargetType_5787C0(g, -1);
+                    SetPos_5787C0(g, -1.0f, -1.0f, -1.0f);
+                    g = g->next_38;
+                } else {
+                    if (!o->HasAction_4089C0()) {
+                        g = g->next_38;
+                        continue;
+                    }
+                    T629C5CSite* s = player_f4->sites_1658.Nearest_563200(o->id_04);
+                    if (!s) {
+                        g = g->next_38;
+                        continue;
+                    }
+                    if (s->id_0 == Target_5787C0(g)) {
+                        g = g->next_38;
+                        continue;
+                    }
+                    Point3i p;
+                    int hit;
+                    p.x = s->x_8;
+                    p.y = s->y_9;
+                    p.z = s->z_a;
+                    if (!((RGE_Static_Object*)o)->Path_48D790(p, 1.0f, s->id_0, (int)&hit, -1, -1, 0)) {
+                        SetSub_5787C0(g, 1);
+                    } else {
+                        SetTarget_5787C0(g, s->id_0);
+                        SetTargetType_5787C0(g, (short)s->f4);
+                        SetGroupTile(g, s->x_8, s->y_9, s->z_a);
+                        SetActive_5787C0(g, 1);
+                        g->Task_570BF0(this, player_f4, g->sub_f8, 1);
+                    }
+                }
             }
-            SetTarget_5787C0(g, s->id_0);
-            g->f100 = (short)s->f4;
-            SetGroupTile(g, s->x_8, s->y_9, s->z_a);
-            g->f44 = 1;
-            g->Task_570BF0(this, player_f4, g->sub_f8, 1);
         }
+        g = g->next_38;
     }
 #endif
 }
