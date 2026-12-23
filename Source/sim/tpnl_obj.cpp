@@ -257,27 +257,7 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: T5AB8B0World
 #include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
 #endif
-// logic-check 2026-12-17: +0x28 immediate flag is false positive; both loops
-// run 0x28 iterations (original stores 0x28 to stack counter, ours mov ebp,0x28).
-// WIP (145 diff lines, one cause): the original keeps o in ebp and both 0x28
-// record loops count down in a3's dead home; ours colours o last (ebx, then
-// clobbered by the `mov bl,3` constant and reloaded from a spill slot) and
-// puts the second loop's counter in ebp. Tried o at function scope, an a3
-// copy, if/else nesting, condition spellings.
-// W10 (layout fixed, diff 144 -> 158 only because the frame still differs by
-// the o spill slot): the original lays out (a4&&a3), (a3), (a4), else — a flat
-// `if (a4 && a3) .. else if (a3) .. else if (a4) .. else ..` chain (jump
-// threading drops the re-tests). The nested if/else turned the -3 kind into a
-// neg/sbb select and put both loops before the !a4 arm. Left: o (split piece,
-// prio -6 in ralog) loses ebp to the second loop's counter temp; the original
-// keeps o in ebp, both counters in a3's dead slot and #3 in bl in both loops.
-// WIP: 72 instructions differ (was 116; permute: if->ternary for kind, parens around left comparison; cleaned redundant parens preserving outer OR parens). Left: register roles/scheduling differences.
-// 2026-12-21 (wave 5, 75 -> 24): the -2 case reads the pressed index through an inline accessor (accessor
-// sweep; the record pointer is then no longer CSE'd into a callee-saved register; all six sites 24, the
-// others alone 75); the permuter's extra braces around the a4 && a3 loop removed (neutral). Left: the
-// original keeps &rec[pressed] in eax for the -3/default arms (ours edi), `kind` as branch stores (ours
-// setne: the if/else spelling is 35, a record pointer local 75).
-static inline int Pressed_5AB8B0(TRIBE_Panel_Object* t) { return t->pressed_82c; }
+static inline RGE_Game_World* World_5AB8B0(TRIBE_Game* g) { return g->world_41C; }  // inline getter
 
 // 0x5AC070 — draw one panel cell: clip to (x, y, w, h), optionally clear it,
 // draw frame of shape there (frame -1 = none), then restore the panel clip.
@@ -488,6 +468,10 @@ unsigned char S5AGetBulk::Get_5A7940()
 // local, 191..210) and the plain call ternary (210) all break the layout.
 // 2026-12-23 wave 10 (31 -> 24): the k == 3 arm's `if (icon == -1) {EndDraw; M_5ABD60; return;}` early exit as
 // `if (icon != -1) {AddRow; ..; return;} else {..; return;}` (B9's elsewrap, variant B). The L806 site: 36.
+// 2026-12-23 wave 11 (24 -> 16): the 0x267E/0x267F arms each hold the lookup and the first TextOutA (tail
+// merged; the common pushes are then hoisted above the branch like the original). The two calls alone: 184,
+// the arms' scratch registers then differ. Left: scratch-register rotation around the icon == -1 exits and
+// the [edx+esi] operand order of the first cell's y.
 WIP_FUNC(0x5A7950)
 void TRIBE_Panel_Object::Draw_5A7950()
 {
@@ -633,9 +617,13 @@ void TRIBE_Panel_Object::Draw_5A7950()
                         Hook_4A2140(0x267d, name, 100);
                         TextOutA(render_area_20->DC_38, x_0c + 0x96, y_10 + 0x4a, name, strlen(name));
                     } else {
-                        int enemy = ((O5AADPlrVt*)player_850)->IsEnemy_20(obj_854->owner_0c->f9c);
-                        Hook_4A2140(enemy ? 0x267e : 0x267f, name, 100);
-                        TextOutA(render_area_20->DC_38, x_0c + 0x95, y_10 + 0x4b, name, strlen(name));
+                        if (((O5AADPlrVt*)player_850)->IsEnemy_20(obj_854->owner_0c->f9c)) {
+                            Hook_4A2140(0x267e, name, 100);
+                            TextOutA(render_area_20->DC_38, x_0c + 0x95, y_10 + 0x4b, name, strlen(name));
+                        } else {
+                            Hook_4A2140(0x267f, name, 100);
+                            TextOutA(render_area_20->DC_38, x_0c + 0x95, y_10 + 0x4b, name, strlen(name));
+                        }
                         SetTextColor(render_area_20->DC_38, 0xff);
                         TextOutA(render_area_20->DC_38, x_0c + 0x96, y_10 + 0x4a, name, strlen(name));
                         SetTextColor(render_area_20->DC_38, 0);
@@ -2039,11 +2027,9 @@ int TRIBE_Panel_Object::Hover_5AB860(int a1, int a2, int a3, int a4)
     return 1;
 }
 
-// 2026-12-22 (wave 7, 24): the original builds kind with branches (a4 tested first: 6/4, else 5/3,
-// stored as a byte in a3's dead slot); `else if (a4) kind = 4; else kind = 3;` gives that block shape
-// (ours folds `a4 ? 4 : 3` to setne) but costs 24 -> 35: the &rec[pressed] pointer then takes edi (orig
-// eax: case -2 reads f24 through it; without the Pressed accessor 79, o loses ebp). Sweeps on both: none.
-WIP_FUNC(0x5AB8B0)
+// MATCH (2026-12-23): the world is read through an inline getter (each use then reloads / is not
+// CSE'd with the g_game reads), which frees eax for &rec[pressed_82c]; kind is a plain if chain.
+MATCH_FUNC(0x5AB8B0)
 int TRIBE_Panel_Object::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
@@ -2065,19 +2051,22 @@ int TRIBE_Panel_Object::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
             kind = 6;
         else if (a3)
             kind = 5;
-        else kind = a4 ? 4 : 3;
-        ((T5AB8B0Cmd*)g->world_41C->sim_68)->Order_58E5E0(&obj_854, 1, -1.0f, -1.0f, kind, rec[pressed_82c].f24);
+        else if (a4)
+            kind = 4;
+        else
+            kind = 3;
+        ((T5AB8B0Cmd*)World_5AB8B0(g)->sim_68)->Order_58E5E0(&obj_854, 1, -1.0f, -1.0f, kind, rec[pressed_82c].f24);
         break;
     }
     case -2: {
-        O5AADObj* o = ((O5AADObj*)g->world_41C->GetObject_5EA420(rec[Pressed_5AB8B0(this)].f24));
+        O5AADObj* o = ((O5AADObj*)World_5AB8B0(g)->GetObject_5EA420(rec[pressed_82c].f24));
         if (!o)
             break;
         int i;
         if (a4 && a3) {
             for (i = 0; i < 0x28; i++) {
                 if (rec[i].b28 && rec[i].f20 == -2) {
-                    O5AADObj* p = ((O5AADObj*)g_game_6645c4->world_41C->GetObject_5EA420(rec[i].f24));
+                    O5AADObj* p = ((O5AADObj*)World_5AB8B0(g_game_6645c4)->GetObject_5EA420(rec[i].f24));
                     if (p && (o->master_08->id_10 == p->master_08->id_10 || (o->master_08->interface_kind_97 == 3 && p->master_08->interface_kind_97 == 3)))
                         player_850->Select_4AD860(p);
                 }
@@ -2087,7 +2076,7 @@ int TRIBE_Panel_Object::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
         else if (a4) {
             for (i = 0; i < 0x28; i++) {
                 if (rec[i].b28 && rec[i].f20 == -2) {
-                    O5AADObj* p = ((O5AADObj*)g_game_6645c4->world_41C->GetObject_5EA420(rec[i].f24));
+                    O5AADObj* p = ((O5AADObj*)World_5AB8B0(g_game_6645c4)->GetObject_5EA420(rec[i].f24));
                     if (p && o->master_08->id_10 != p->master_08->id_10 && (o->master_08->interface_kind_97 != 3 || p->master_08->interface_kind_97 != 3))
                         player_850->Select_4AD860(p);
                 }
