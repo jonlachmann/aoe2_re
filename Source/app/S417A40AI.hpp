@@ -7,8 +7,8 @@ public:
     virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14(); virtual void m_18();
     virtual void V_1C(S417A40Notify* n);   // +0x1C
     virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
-    virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
-    virtual int V_40(int id, int a, int b, int c);   // +0x40
+    virtual int V_3C(int id, int a, int b, int c, int d, int* e);   // +0x3C
+    virtual int V_40(int id, int a, int b, int* c);   // +0x40
     virtual int V_44(int* a, int* b, int f);   // +0x44
     virtual void m_48(); virtual void m_4C(); virtual void m_50();
     virtual void V_54(int f);   // +0x54

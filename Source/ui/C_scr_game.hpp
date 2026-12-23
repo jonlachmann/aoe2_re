@@ -237,7 +237,7 @@ public:
     virtual void s04();
     virtual void V_14(int a);
     virtual void V_18(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
-                      int a10, int a11, int a12, void* a13);
+                      void* a10, void* a11, void* a12, void* a13);
     virtual void V_1C(int x, int y, int w, int h);
     virtual void V_20(int a);
     virtual void s09(); virtual void s0a(); virtual void s0b();
