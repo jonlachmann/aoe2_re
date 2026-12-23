@@ -46,21 +46,21 @@ struct S412C30List {
     int count;    // +4
     int limit;    // +8
     int cap;      // +C
+    void Grow(int n)
+    {
+        int nc;
+        if (n < cap) nc = n;
+        else nc = (cap + 32 > n) ? cap + 32 : n;
+        int* p = (int*)new_5F8F60(nc * 4);
+        if (!p) return;
+        for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
+        free_5F90B0(data);
+        data = p;
+        cap = nc;
+    }
     int& At(int i)
     {
-        int n = i + 1;
-        if (i > cap - 1) {
-            int nc;
-            if (n < cap) nc = n;
-            else nc = (cap + 32 > n) ? cap + 32 : n;
-            int* p = (int*)new_5F8F60(nc * 4);
-            if (p) {
-                for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
-                free_5F90B0(data);
-                data = p;
-                cap = nc;
-            }
-        }
+        if (i > cap - 1) Grow(i + 1);
         return data[i];
     }
     void Remove(int v)
@@ -825,15 +825,9 @@ int UnitAIModule::PrevTargetType_412C20()
     return this->prevTargetType_5C;
 }
 
-// WIP: whole body (to 0x4132B7) matches except one scheduling slot in the removal
-// path's inlined At(i): original emits `lea eax,[ebp+1]` (n=i+1) after the
-// `cmp ebp,cap-1; jle`, ours before it. Sinking n into the if makes VC6 reload i
-// from [esp+0x10] instead (tried ~20 shapes).
-// W5-01: a separate At2 for the Remove call (n inside the if, no n, a Grow
-// helper, `n > cap` test): all reload i (`mov eax,[esp+0x10]; inc eax`).
-// 2026-12-22 wave 8: S412C30List::At with `int n = i + 1` inside the if (or i + 1 inline): 15 (i reloaded
-// from [esp+0x10] for the lea); `cap - 1 < i`, `cap > n`: 19; nc as one ternary / default-override forms: 30..64.
-WIP_FUNC(0x412C30)
+// 2026-12-23 wave 11: matched by writing the list's At as `if (i > cap - 1) Grow(i + 1);` with Grow(n) an inline member of
+// its own (the List55FA40 form): i + 1 is then evaluated as Grow's argument, after the capacity test.
+MATCH_FUNC(0x412C30)
 int S412C30AI::Update_412C30(unsigned long time)
 {
     g_6642E0 = 0;
