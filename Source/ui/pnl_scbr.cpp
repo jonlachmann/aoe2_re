@@ -518,22 +518,13 @@ int TScrollBarPanel::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
     return 0;
 }
 
-// WIP: x/y register swap only: the original keeps x in ebp and y in ebx (ours
-// the reverse; ralog: y's tie 333 > x's 332 at equal prio -21, so y is coloured
-// first and takes ebp). The original also has a dead `if (d > 0) mov ecx,[+0x13C]`
-// (resp. +0x12C) before the thumb tests; a plain C form is optimised away, so the
-// volatile read stands in for it (natural form: 111 diff lines, this: 47).
-// Tried: condition order/nesting, ternary/unused locals, end-store order,
-// if (orientation != 1) arm order, compare spelling, permute.py (10 rounds).
-// 2026-12-17 prio hits: y vs x tie only (-21, tie 333/332 from the right-to-left pushes of M_4A1D50(x, y));
-// end store order and guided_search --prio (29 compiles) move neither. Note the volatile dead load above.
-// wave 3 2026-12-21 (blk 35 -> 8): without the x arm's volatile read (y arm keeps it) x/y get the
-// original's ebp/ebx; volatile in both arms 35, in neither 50, plain `if (d > 0) thumbMinX_13c;`,
-// `lim = thumbMinX_13c` forms are all dropped by C2 (8). Left: only the x arm's dead `mov ecx,[+0x13C]`.
-// 2026-12-23 wave 11 (8): 24 non-volatile forms of the dead min load (self assign, empty if/switch, flag, x & 0, ?:) are
-// all dropped by C2 (50).
-// 2026-12-23 wave 11 (8): 49 forms of the dead loads of +0x12c / +0x13c without the volatile: dropped, or kept as a compare (39 at best).
-WIP_FUNC(0x4B8FA0)
+// 0x4B8FA0: mouse move while a part is pressed: the arrows and page areas repeat only while the mouse is over
+// them; the thumb follows the mouse inside its track and scrolls (code 4).
+// 2026-12-23 wave 12 (8 -> 0): the refused moves clear `d`, and a last `if (d != 0)` does the work. The original loads
+// the track minimum when d > 0 and never uses it: what is left of a test of the mouse position against it whose
+// arm computes d again. C2 drops the arm and then the compare, but not the load. The operator of that
+// test (<, <=, >, >=) cannot be read from the binary; all four give the same code.
+MATCH_FUNC(0x4B8FA0)
 int TScrollBarPanel::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
 {
     switch (pressedPart_148)
@@ -618,66 +609,70 @@ int TScrollBarPanel::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
         if (orientation_1b8 == 1)
         {
             int d = x - lastX_150;
+            if (d > 0 && x < thumbMinX_13c)
+                d = x - lastX_150;
             if (thumbX_138 == thumbMinX_13c && d > 0 && x < grabX_144 + thumbX_138)
-                break;
-            if (thumbX_138 == thumbMaxX_140 && d < 0 && x >= grabX_144 + thumbX_138)
-                break;
-            if (d == 0)
-                break;
-            thumbX_138 = d + thumbX_138;
-            if (thumbX_138 < thumbMinX_13c)
-                thumbX_138 = thumbMinX_13c;
-            else if (thumbX_138 > thumbMaxX_140)
-                thumbX_138 = thumbMaxX_140;
-            ((TPicturePanel*)this)->UpdateGeometry_4B8A80();
-            SetRedraw_20(1);
-            int v;
-            if (thumbMinX_13c == thumbMaxX_140)
-                v = 0;
-            else
+                d = 0;
+            else if (thumbX_138 == thumbMaxX_140 && d < 0 && x >= grabX_144 + thumbX_138)
+                d = 0;
+            if (d != 0)
             {
-                v = (thumbX_138 - thumbMinX_13c) * range_fc / (thumbMaxX_140 - thumbMinX_13c);
-                if (v < 0)
+                thumbX_138 = d + thumbX_138;
+                if (thumbX_138 < thumbMinX_13c)
+                    thumbX_138 = thumbMinX_13c;
+                else if (thumbX_138 > thumbMaxX_140)
+                    thumbX_138 = thumbMaxX_140;
+                ((TPicturePanel*)this)->UpdateGeometry_4B8A80();
+                SetRedraw_20(1);
+                int v;
+                if (thumbMinX_13c == thumbMaxX_140)
                     v = 0;
-                else if (v > range_fc - 1)
-                    v = range_fc - 1;
+                else
+                {
+                    v = (thumbX_138 - thumbMinX_13c) * range_fc / (thumbMaxX_140 - thumbMinX_13c);
+                    if (v < 0)
+                        v = 0;
+                    else if (v > range_fc - 1)
+                        v = range_fc - 1;
+                }
+                int before = thumbX_138;
+                Scroll_4B93B0(4, v);
+                x += thumbX_138 - before;
             }
-            int before = thumbX_138;
-            Scroll_4B93B0(4, v);
-            x += thumbX_138 - before;
         }
         else
         {
             int d = y - lastY_154;
-            if (d > 0)
-                *(volatile int*)&thumbMinY_12c;
+            if (d > 0 && y < thumbMinY_12c)
+                d = y - lastY_154;
             if (thumbY_128 == thumbMinY_12c && d > 0 && y < grabY_134 + thumbY_128)
-                break;
-            if (thumbY_128 == thumbMaxY_130 && d < 0 && y >= grabY_134 + thumbY_128)
-                break;
-            if (d == 0)
-                break;
-            thumbY_128 = d + thumbY_128;
-            if (thumbY_128 < thumbMinY_12c)
-                thumbY_128 = thumbMinY_12c;
-            else if (thumbY_128 > thumbMaxY_130)
-                thumbY_128 = thumbMaxY_130;
-            ((TPicturePanel*)this)->UpdateGeometry_4B8A80();
-            SetRedraw_20(1);
-            int v;
-            if (thumbMinY_12c == thumbMaxY_130)
-                v = 0;
-            else
+                d = 0;
+            else if (thumbY_128 == thumbMaxY_130 && d < 0 && y >= grabY_134 + thumbY_128)
+                d = 0;
+            if (d != 0)
             {
-                v = (thumbY_128 - thumbMinY_12c) * range_fc / (thumbMaxY_130 - thumbMinY_12c);
-                if (v < 0)
+                thumbY_128 = d + thumbY_128;
+                if (thumbY_128 < thumbMinY_12c)
+                    thumbY_128 = thumbMinY_12c;
+                else if (thumbY_128 > thumbMaxY_130)
+                    thumbY_128 = thumbMaxY_130;
+                ((TPicturePanel*)this)->UpdateGeometry_4B8A80();
+                SetRedraw_20(1);
+                int v;
+                if (thumbMinY_12c == thumbMaxY_130)
                     v = 0;
-                else if (v > range_fc - 1)
-                    v = range_fc - 1;
+                else
+                {
+                    v = (thumbY_128 - thumbMinY_12c) * range_fc / (thumbMaxY_130 - thumbMinY_12c);
+                    if (v < 0)
+                        v = 0;
+                    else if (v > range_fc - 1)
+                        v = range_fc - 1;
+                }
+                int before = thumbY_128;
+                Scroll_4B93B0(4, v);
+                y += thumbY_128 - before;
             }
-            int before = thumbY_128;
-            Scroll_4B93B0(4, v);
-            y += thumbY_128 - before;
         }
         break;
     }
