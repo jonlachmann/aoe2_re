@@ -1263,40 +1263,17 @@ void RGE_Master_Static_Object::SaveAll_479B10(int fd)
     sub_4BEBD0(fd, &base_id_14, 2);
 }
 
-// WIP: structure matches; register allocation differs (orig keeps this in ebx /
-// tx0 in edi / xa,xb in ebp,ebx at entry, we pick ebp/ebx/stack), and the master
-// height in section 4 is x87-resident in orig but spilled in ours.
-// WIP: 214 instructions differ (was 342; permute: decl reorders w/h/ty0/top/y1, inline temp ta, swapped xa/xb/ya/yb stores, comm swaps, paren removes/restores, split reassigned t into t_s1, swapped mry/mh decls; cleaned blank line, dead t_s1 restore, tx0 paren; kept t_s1 init and mh paren for gain). Left: register/scheduling differences.
-// wave 7 2026-12-22 (228 -> 239, call order fix): the original converts x0, x1, y0, y1 (the _ftol calls on
-// [esp+0x74], [0x40], [0x3c], [0x38]); the permuter's tx0/ty0/tx1/ty1 order converted y0 second. Left:
-// this in ebx (ours edi) from the entry on, which rotates every role after it.
-// 2026-12-23 wave 11 (239): joint search from a clean body (natural perimeter loops, conversion orders), about 2500 bodies: 251
-// at best, `this` never gets ebx.
-// 2026-12-23 wave 12 (239 -> 221): rewritten blind from the listing (natural perimeter for loops, the tile loop with a
-// pointer, master height as one ternary); about 20000 joint variants. Left: colouring. The original has `this` in ebx up to
-// the foundation block and spilled after it, xa in ebp, xb in ebx; here `this` keeps a register over the
-// perimeter. The original reads border_terrain_a_5C once (CSE) and border_terrain_b_5E in the preheader of each of the four loops.
-// Caching it in a local gives 148 and the right colouring, but that is one read, not the binary's four: rejected.
-// The master height is an x87 value from its load on (fld, fcom); a float local is copied through an integer
-// register here, a double local keeps it on the stack but compares against 8-byte constants.
-// 2026-12-23 wave 12, agent Q (221 -> 173): rewritten blind a second time. The terrain byte is compared as an unsigned char, the
-// range test nests the body, and the master height is a double local with float compares, which keeps it on the x87 stack (fld,
-// fcom, fstp st) like the original. No behaviour difference to the old body or the binary. Left: `this` in ebx, bx0/bx1 in
-// ebp/ebx and `map` spilled over the perimeter (here esi, ebx, ebp), and 1.0 is loaded as a dword (a qword here).
-// Rejected: 151 with bottom as char (cuts the coordinate) and foundation_a_60 tested twice (not in the binary).
-// 2026-12-23 wave 12, agent Z (173 -> 65, unmatched instructions 68 -> 16): the four border coordinates are declared together
-// before the first scan, and the foundation arm converts y straight into a border row (each change alone is worse); the diagonal
-// test asks for the equal ids first. `this` is now in ebx, bx0/bx1 in ebp/ebx. Left: `map` is spilled from the entry on in the
-// original (ebp here), which turns the slot order; the foundation arm holds its row in edi (`mov di, ax`, x0 reloaded after
-// it; ebx here); the default height is a dword 1.0 (a qword here). Forcing priorities does not give it: a shape is still open.
-WIP_FUNC(0x47A080)
+// 2026-12-23 wave 12 (MATCH): the foundation arm writes the (short)x / (short)y conversions out at each use (the CSE temp is what
+// sits in edi there), the terrain table is read before the map, the master height is a double local with float compares, and its
+// default comes from the 1.0f constant global (a literal becomes a qword).
+MATCH_FUNC(0x47A080)
 char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
                                                      char check_visible, char check_terrain, int unused6,
                                                      char use_alt_radius, char ignore_height, char check_objects,
                                                      S47A080Obj* skip, int unused11)
 {
-    S47A080Map* map = (S47A080Map*)player->world_8C->map_34;
     float* terrain_ok = (float*)player->world_8C->tbl_60[terrain_table_6E];
+    S47A080Map* map = (S47A080Map*)player->world_8C->map_34;
     float rx, ry;
     if (use_alt_radius) {
         rx = alt_radius_x_64;
@@ -1322,14 +1299,13 @@ char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, floa
             by0 = y0;
             by1 = y1;
         } else {
-            by1 = (short)y;
-            short tx = (short)x;
-            short terrain = map->rows_8E8C[by1][tx].terrain_05;
+            short terrain = map->rows_8E8C[(short)y][(short)x].terrain_05;
             if (terrain != foundation_a_60 && terrain != foundation_b_62)
                 return 1;
-            by0 = by1;
-            bx0 = tx;
+            bx0 = (short)x;
+            by0 = (short)y;
             bx1 = bx0;
+            by1 = by0;
         }
         char found_a = 0;
         char found_b = 0;
@@ -1454,7 +1430,7 @@ char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, floa
                             double oh = m->height_3c;
                             if (m->id_10 == 0x3b || (cls_16 == 0xf && m->cls_16 == 0x31)
                                 || ((float)oh == 0.0f && m->type == 0x50 && m->id_10 != 0x32))
-                                oh = 1.0f;
+                                oh = g_flt_1_61c598;
                             if (orx > 0.0f && ory > 0.0f && (float)oh > 0.0f && height_3c > 0.0f) {
                                 float dx = o->x_38 - x;
                                 float dy = o->y_3C - y;
