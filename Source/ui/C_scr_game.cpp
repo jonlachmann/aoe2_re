@@ -3141,6 +3141,8 @@ int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int
 // same table and keeps mode in ecx because its team is in a register. Here the CSE temp gets none (eax log, ecx game_1200,
 // edx the constant 1, team in memory) and is folded back to memory. Out-param inline getters (pointer / reference, if /
 // else-if / switch), team stores through a pointer, a getter per test: 13..69.
+// 2026-12-23 wave 12 (8): 2700 bodies with team (and lock) set through out-param inlines or setters, by pointer or
+// reference, and 514 mixes of two mode accessors over the four tests: 8 at best, none compares [log+0x540] with edx.
 WIP_FUNC(0x4DD780)
 int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
 {
@@ -6711,6 +6713,8 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
 // with the entry zero in ebp, the i / sel frame slots. Two joint grids (650 bodies: guards, plist / pcnt pointers, queue, locals): 76.
 // 2026-12-23 wave 11 round 2 (76): a search on the masked distance reached 36 (from 47) only by caching master_8->id_10 and b200,
 // which the original reads again; its other edits (queue reused for flag, sel before player, getters): 76..81.
+// 2026-12-23 wave 12 (76): control flow read again from the assembly agrees with this body; joint grid of guards, queue / flag
+// forms and locals (6 min): 76. player loses ebx because its range is split (piece prio 13).
 WIP_FUNC(0x4E6C30)
 void TRIBE_Screen_Game::M_4E6C30()
 {

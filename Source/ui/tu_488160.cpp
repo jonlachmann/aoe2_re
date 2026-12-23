@@ -856,6 +856,9 @@ void RGE_Unit_Group::M_488900()
 // 4 bytes are the d2.z copy of (1). That copy also takes one register pick, shifting all later ones: with plain
 // `(bit0 & path->flags_20.v) > 0` exits the shape is the original's and only the register phase is off (blk 267). About
 // 4000 spellings of the d3 compare tried, C2 propagates the copy away in all of them.
+// 2026-12-23 wave 12 (126): the lone d2.z copy needs an inline that changes its z parameter (`z *= z`). A float z gives no
+// copy, a Vector3 by value gives the original's frame (0x1bc) and the int copy, but copies x and y too. 5000 bodies,
+// statement orders included. Lower blk (112, 117) only by sharing d2.z * d2.z, which the original computes again.
 WIP_FUNC(0x488930)
 int RGE_Unit_Group::M_488930(int a, int b)
 {

@@ -966,6 +966,8 @@ char C_cluster_483790::Line_484E70(Node483790* n, int* px, int* py, int qx, int 
 // table); each scan loads the start into its own local. Everything before the scans now matches. Left, all in the
 // scans: the original reads *px / *py again in the hit block and keeps py in ebx (ours spills py, dir takes bl).
 // prioscan on this body: py above best / dist gives 62, no single range gives a match.
+// 2026-12-23 wave 12 (73): a body written from the assembly alone reaches 138, the same scans put into this body 73 at
+// best (grid, 8 min). Left as above: *px is loaded twice at the x scan's start (start in edi, best spilled).
 WIP_FUNC(0x4851C0)
 char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
 {
