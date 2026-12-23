@@ -406,7 +406,8 @@ def main():
             if fold:
                 own = [c for c in cand if dem[c[0]].startswith(fold + "::")]
             why = "no compiled body"
-            for d, f in own or cand:
+            # clang's D0 also frees the object; the exe has that function at an address of its own
+            for d, f in sorted(own or cand, key=lambda c: c[0].endswith("D0Ev") and not s.endswith("D0Ev")):
                 g = sigs[d][f]
                 # a body that itself calls an unbound name for this address is a forwarder
                 if any(c in needset and method_addr(c) == a for c in g[4]):
@@ -429,9 +430,9 @@ def main():
     unbound = set()   # functions only a table points at, with no native body: a stub that reports itself
 
     def func_at(va):
-        c = [(f != owner.get(va), d) for d, fs in by_addr.get(va, ()) for f in fs if sigs.get(d, {}).get(f, (0,))[0]]
+        c = [(f != owner.get(va), d.endswith("D0Ev"), d) for d, fs in by_addr.get(va, ()) for f in fs if sigs.get(d, {}).get(f, (0,))[0]]
         if c:
-            return min(c)[1]
+            return min(c)[2]
         unbound.add(va)
         return "native_unbound_%06X" % va
 

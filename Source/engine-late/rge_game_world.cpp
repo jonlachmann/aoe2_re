@@ -132,12 +132,12 @@ class TDel51FCB0 { public: ~TDel51FCB0(); };   // sounds
 class TDel58A150 { public: ~TDel58A150(); };   // +0x18C objects
 class TDelV0 { public: VDTOR(TDelV0); };   // scalar deleting dtor in slot 0
 class TDelV2 { public: virtual void v00(); virtual void v04(); VDTOR(TDelV2); }; // slot 2
-class TWorldPathRing { public: ~TWorldPathRing(); char pad_00[0x34]; };  // 0x4A6ED0
+class TWorldPathRing { public: ~TWorldPathRing(); char pad_00[PAD(0x34, 72)]; };  // 0x4A6ED0
 class TWorld_5E2CF0 {
 public:
     virtual void v00();
     ~TWorld_5E2CF0();
-    char pad_004[0x198];
+    char pad_004[PAD(0x198, 552)];
     TWorldPathRing paths_19c;                 // +0x19C
 };
 extern void* g_world_log_file_7726bc;
@@ -836,7 +836,6 @@ extern int g_664540;
 // TranslateMessageA + DispatchMessageA; idle path drives the +0xD0 slot, the
 // message path the +0xCC slot, and WM_QUIT clears the 0x6645C8 latch. It
 // returns the MSG wParam left in the block.
-
 // 0x41CF70 (slot +0x04) — the menu message pump. The original reads the
 // 0x61C2DC/0x61C2E0 dispatch/translate slots into ebp/edi, keeps a seven-dword
 // message block in the local frame, handles the 0x664544 hold byte and the

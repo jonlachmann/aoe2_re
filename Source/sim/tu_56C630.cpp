@@ -230,7 +230,7 @@ int C_vt629B70::Check_56CB60(Player629B74* player, PTRINT code)
 
 // 0x56CBD0 — push this table's strategic numbers into the AI's tactical module
 // (TribeTacticalAIModule at AI +0x40E4) for one script group (code 1..49); level 0..12.
-static inline TribeTacticalAIModule* Tac_56CBD0(Player629B74* p) { return (TribeTacticalAIModule*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x40e4, 17072)); }
+static inline TribeTacticalAIModule* Tac_56CBD0(Player629B74* p) { return (TribeTacticalAIModule*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x40e4, 17080)); }
 #define T(p) Tac_56CBD0(p)
 MATCH_FUNC(0x56CBD0)
 int C_vt629B70::Apply_56CBD0(Player629B74* player, int level, PTRINT code)

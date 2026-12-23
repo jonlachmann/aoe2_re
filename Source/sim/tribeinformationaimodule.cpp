@@ -54,7 +54,7 @@ public:
     G_55B520(int a, int b, int c);
     ~G_55B520();
     void Load_4735E0(PTRINT fd);
-    char pad_00[0x28];
+    char pad_00[PAD(0x28, 48)];
 };
 struct V3_55B520 {
     float x, y, z;
@@ -473,7 +473,7 @@ struct Player55F200 {
     Own55F200* own_f0;          // +F0
     char pad_f4[PAD(0x1030 - 0xf4, 3960)];
     Block55F200 block_1030;     // +1030
-    char pad_1031[PAD(0x40e4 - 0x1031, 12847)];
+    char pad_1031[PAD(0x40e4 - 0x1031, 12855)];
     Attr55FA40 attrs;           // +40E4
     char pad_41ec[PAD(0x5278 - 0x41ec, 4440)];
     Ctx55F200* ctx_5278;        // +5278
@@ -519,7 +519,7 @@ static inline int H_55F200(VisGrid* g) { return g->h_18; }
 struct Tile55F850 { char pad_00[5]; unsigned char b5; char pad_06[PAD(0x1c - 6, 34)]; };
 #include "ui/C_vt6213C0.hpp"   // folded: Map531470, Map531960, Map55F850, T48DA30Map
 struct Ctx55F850 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
-struct Player55F850 { char pad_00[PAD(0x5278, 21800)]; Ctx55F850* ctx_5278; };
+struct Player55F850 { char pad_00[PAD(0x5278, 21808)]; Ctx55F850* ctx_5278; };
 
 // 0x55F910 — lazily cache a value from a global-ish chain, field at 171.
 
@@ -5533,19 +5533,19 @@ int C_cluster_55FA40::Get_567B90(int player, int cls)
 MATCH_FUNC(0x567BC0)
 int S567BC0::Get_567BC0(int index)
 {
-    return *(int*)((char*)this + OFF(C_cluster_55FA40, 0x1ff4, 8312) + index * 4);
+    return *(int*)((char*)this + OFF(C_cluster_55FA40, 0x1ff4, 8320) + index * 4);
 }
 
 MATCH_FUNC(0x567BD0)
 int S567BD0::Get_567BD0(int index)
 {
-    return *(int*)((char*)this + OFF(C_cluster_55FA40, 0x2014, 8344) + index * 4);
+    return *(int*)((char*)this + OFF(C_cluster_55FA40, 0x2014, 8352) + index * 4);
 }
 
 MATCH_FUNC(0x567BE0)
 int C_cluster_55FA40::Get_567BE0(int index)
 {
-    return *(int*)((char*)this + OFF(C_cluster_55FA40, 0x2034, 8376) + index * 4);
+    return *(int*)((char*)this + OFF(C_cluster_55FA40, 0x2034, 8384) + index * 4);
 }
 
 MATCH_FUNC(0x567BF0)

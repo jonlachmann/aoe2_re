@@ -249,7 +249,7 @@ public:
     C_vt629C5C_Sites sites_1658;  // +0x1658
     char pad_1659[PAD(0x174c - 0x1659, 263)];
     int f174c;                    // +0x174C
-    char pad_1750[PAD(0x1990 - 0x1750, 628)];
+    char pad_1750[PAD(0x1990 - 0x1750, 636)];
     T629C5CList list_1990;        // +0x1990 building ids
     char pad_19a0[PAD(0x36bc - 0x19a0, 7512)];
     int f36bc;                    // +0x36BC (0x582250: >0 enables retargeting)

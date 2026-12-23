@@ -338,9 +338,6 @@ void TRIBE_Panel_Time::GetRect_5ACC00(C_tpnl_tim_Rect* out)
 MATCH_FUNC(0x5ACC70)
 int TRIBE_Panel_Time::HandleIdle_5ACC70()
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     Idle_4A1160();
     switch (display_mode_104)
     {
@@ -385,7 +382,6 @@ int TRIBE_Panel_Time::HandleIdle_5ACC70()
         shown_value_128 = cur_value_124;
     }
     return 0;
-#endif
 }
 
 // 0x5ACDD0 — tpnl_tim::render_to_image_buffer: draw the timer text (with

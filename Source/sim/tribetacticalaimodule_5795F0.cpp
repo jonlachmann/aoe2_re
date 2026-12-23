@@ -826,7 +826,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, PTRINT other
                 else if (player_f4->info_f0->clock_8c->Get194_5EA3A0() == 4)
                     Sn(104)--;
                 else
-                    ((TribeTacticalAIModule*)((char*)player_f4 + OFF(TribeMainDecisionAIModule, 0x40e4, 17072)))->EndAttackDelay_580680(3);
+                    ((TribeTacticalAIModule*)((char*)player_f4 + OFF(TribeMainDecisionAIModule, 0x40e4, 17080)))->EndAttackDelay_580680(3);
             }
         }
         fefc[Own579AF0(att)->id_9c]++;
