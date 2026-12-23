@@ -945,6 +945,10 @@ struct Cmd117_58C420 {
 // the same places; the only evidence is the reload order of this / target / c, which is now the original's in the unit loop
 // and the last loop. The getters are a guess at the source, not something the listing shows directly.
 // Left: the listed-group loop reloads `this` into eax after the id, the original into ecx before it (~9400 bodies: 3).
+// 2026-12-23 wave 12, agent DD (3, unchanged): written like the matched siblings in rge_command.cpp
+// (`Group_5EB0F0(ids[i])` without the id local) `this` is ecx as in the original, and shifting the round robin by one pick
+// at the count of the Link_46B1B0 call gives a MATCH (pickwhatif @17+1 and @17-1). So one pick that leaves no code is
+// missing (or one is too many) between `this` and that count. ~1700 more bodies of this loop: none has it.
 static inline int GroupCount_58C420(T62AAE0XGroup* g) { return g->count_d0; }
 static inline short HeldType_58C420(T62AAE0XObj* o) { return o->w4c; }
 WIP_FUNC(0x58C420)
