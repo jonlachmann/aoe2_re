@@ -510,13 +510,15 @@ C_vt61F084_44A260::~C_vt61F084_44A260()
 // btn_998 arm on. `cheat` as int scores 28, but the original's `mov bl,al; and ebx,0xff` is a byte local. Inert on this
 // base: chained zero stores, separate loop counters, inline close/hook helpers, early return of Forward (52..54).
 // 2026-12-23 wave 11 (30): joint grid of 303 bodies (loop base, k derived from i, cheat type, world local, p loop): 30.
-WIP_FUNC(0x44A440) // 3248 vs 3235 B, 287 diff (was 414): the parenthesised fee argument `(...->attrs_a8[46])` now gives the original fld/fstp [esp] in the four Tribute_14C calls. Left: ebx/ebp roles swapped (orig: who in ebp, no zero register until the reset block's local xor ebx; ours: who in ebx, zero in ebp from entry, cheat spilled). Tried: inline Fee()/Me() (hoists the fee above the object call), int/char cheat, inline reset/close helpers, float 0.0f stores, shared loop counters, permute.py
+// 2026-12-23 wave 11 round 2 (30 -> 0): MATCH. `cheat` un-named (M_4AD430() read in the compare; the byte local kept a zero
+// register from entry on: 2), and the first loop written like the tribute loop below: `i = 0, p = 1; ..; i++, p++` with
+// stance_930[i * 3] and arr[p - 1] instead of a separate k += 3.
+MATCH_FUNC(0x44A440)
 int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id2)
 {
     char buf[256];
     int i;
     int p;
-    int k;
     char st;
     float fee;
     float rate;
@@ -527,37 +529,34 @@ int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id
         if (who == btn_994) {
             sim = (TRIBE_Command*)g_game_6645c4->world_41C->sim_68;
             if (g_commands_enabled_6542c0) {
-                unsigned char cheat = ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->M_4AD430();
-                if (btn_990->GetState_4AF9F0() != cheat)
+                if (btn_990->GetState_4AF9F0() != ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->M_4AD430())
                     sim->Send103Sub5_58DE30(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c,
                                   btn_990->GetState_4AF9F0());
             }
-            k = 0;
-            for (i = 1; i - 1 < g_game_6645c4->world_41C->player_count_48 - 1; i++) {
-                if (i != g_game_6645c4->world_41C->curr_player_94 && stance_930[k]) {
-                    if (stance_930[k]->GetState_4AF9F0() == 1)
+            for (i = 0, p = 1; i < g_game_6645c4->world_41C->player_count_48 - 1; i++, p++) {
+                if (p != g_game_6645c4->world_41C->curr_player_94 && stance_930[i * 3]) {
+                    if (stance_930[i * 3]->GetState_4AF9F0() == 1)
                         st = 0;
                     else
-                        st = stance_930[k + 1]->GetState_4AF9F0() == 1 ? 1 : 3;
+                        st = stance_930[i * 3 + 1]->GetState_4AF9F0() == 1 ? 1 : 3;
                     if (g_commands_enabled_6542c0) {
-                        if (((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->Stance_4AD440(i) != st)
-                            sim->SendStance_58DE90(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c, i,
+                        if (((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->Stance_4AD440(p) != st)
+                            sim->SendStance_58DE90(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c, p,
                                           (unsigned char)st);
-                        if (arr_9cc[i - 1] > 0.0f)
-                            ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 3, arr_9cc[i - 1],
+                        if (arr_9cc[p - 1] > 0.0f)
+                            ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->Tribute_14C(p, 3, arr_9cc[p - 1],
                                 (g_game_6645c4->CurrentPlayer_41F840()->attrs_a8[46]));
-                        if (arr_a2c[i - 1] > 0.0f)
-                            ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 1, arr_a2c[i - 1],
+                        if (arr_a2c[p - 1] > 0.0f)
+                            ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->Tribute_14C(p, 1, arr_a2c[p - 1],
                                 (g_game_6645c4->CurrentPlayer_41F840()->attrs_a8[46]));
-                        if (arr_9ec[i - 1] > 0.0f)
-                            ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 0, arr_9ec[i - 1],
+                        if (arr_9ec[p - 1] > 0.0f)
+                            ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->Tribute_14C(p, 0, arr_9ec[p - 1],
                                 (g_game_6645c4->CurrentPlayer_41F840()->attrs_a8[46]));
-                        if (arr_a0c[i - 1] > 0.0f)
-                            ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 2, arr_a0c[i - 1],
+                        if (arr_a0c[p - 1] > 0.0f)
+                            ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->Tribute_14C(p, 2, arr_a0c[p - 1],
                                 (g_game_6645c4->CurrentPlayer_41F840()->attrs_a8[46]));
                     }
                 }
-                k += 3;
             }
             if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
