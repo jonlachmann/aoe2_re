@@ -1674,20 +1674,13 @@ int TribeTacticalAIModule::Order_57CB10(int id, T629C5CUnit* t)
     return 1;
 }
 
-// 0x57CCA0 — send gatherer id to a resource of kind slot (-1: the first of the
-// +0xCD8 order not yet tried that it can reach; else up to 5 picks from
-// 0x55EB60, skipping unreachable ones). Records it (+0x564), counts it in
-// +0xCE8, lists it in +0xCC8 and hands the order to the retasker (+0x188).
-// WIP (1504 of 1536 bytes): the original keeps a separate `xor eax,eax` epilogue at each
-// `return 0` (5 copies); ours cross-jumps them into one block (SP5 tail merge; the goto
-// fail_N label trick made it worse). Also the frame slots differ (orig a@0x18, b@0x14 stored
-// as immediates, c@0x20, n / order pointer @0x10, k / rec @0x1C). The sn reads are raw array
-// indexing: Sn() calls count as inliner sites and push T629C5CList::Grow out of line.
-// W13: swap a/b decl (64), flip !u to u==0 (64); guided baseline no gain.
-// 2026-12-21 wave 3 (64 -> 58): a/b are floats (0x55EB60's x/y out-params are float*, mangled PAM; the
-// original stores their 0 as immediates, not from the zero register). Left: the per-return epilogue copies
-// (all-returns-as-goto-fail variants: 2^7 scripted, best 62 before this fix), the tried-loop entry layout.
-WIP_FUNC(0x57CCA0)
+// 0x57CCA0: send gatherer id to a resource of kind slot (-1: the first of the +0xCD8 order not yet tried that it
+// can reach; else up to 5 picks from 0x55EB60, skipping unreachable ones). Records it (+0x564), counts it in +0xCE8,
+// lists it in +0xCC8 and hands the order to the retasker (+0x188). The sn reads are raw array indexing: Sn() calls count
+// as inliner sites and push T629C5CList::Grow out of line.
+// 2026-12-23 wave 11: MATCH (58 -> 0). The second pick loop ends like the first (`break` on success, `target = -1` at
+// the end, one test after the loop, here `target < 0`) instead of a goto into the common part; b declared before a.
+MATCH_FUNC(0x57CCA0)
 int TribeTacticalAIModule::Assign_57CCA0(int id, int slot, int a3, unsigned long t0, int* tried)
 {
 #ifndef MATCHED_NATIVE
@@ -1701,7 +1694,6 @@ int TribeTacticalAIModule::Assign_57CCA0(int id, int slot, int a3, unsigned long
     float a = 0;
     float b = 0;
     int n = 0;
-    int c;
     int ex[5];
     RGE_Action_Object* t;
     if (slot == -1) {
@@ -1709,7 +1701,7 @@ int TribeTacticalAIModule::Assign_57CCA0(int id, int slot, int a3, unsigned long
             slot = fcd8[k];
             if (tried && tried[slot] == 1)
                 continue;
-            c = -1;
+            int c = -1;
             target = player_f4->sites_1658.Pick_55EB60(slot, u, &a, &b, &c, ex, 0);
             t = (RGE_Action_Object*)player_f4->Get_410F20(target);
             if (target == -1 || !t)
@@ -1725,27 +1717,25 @@ int TribeTacticalAIModule::Assign_57CCA0(int id, int slot, int a3, unsigned long
         if (target == -1)
             return 0;
     } else {
-        int* p = ex;
         for (; n < 5; n++) {
-            c = -1;
+            int c = -1;
             target = player_f4->sites_1658.Pick_55EB60(slot, u, &a, &b, &c, ex, n);
             t = (RGE_Action_Object*)player_f4->Get_410F20(target);
             if (target == -1 || !t)
                 return 0;
             if (sub_4A7CC0(u, t, u->Position_407CB0(), t->Position_407CB0(), 1.0f, 0, -1, -1, 0, 0, 0)) {
-                if (target < 0)
-                    return 0;
-                goto found;
+                break;
             }
             if (slot == 0)
                 player_f4->sites_1658.Mark_567020(slot, target, 2);
             else
                 player_f4->sites_1658.Mark_567020(slot, target, 0xf);
-            *p++ = target;
+            ex[n] = target;
+            target = -1;
         }
-        return 0;
+        if (target < 0)
+            return 0;
     }
-found:
     RGE_Static_Object* o = player_f4->Get_410F20(target);
     if (!o)
         return 0;
