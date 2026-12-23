@@ -1554,35 +1554,26 @@ char RGE_Master_Moving_Object::Footprint_47AAE0(void* tbl, float x, float y, sho
     return 1;
 }
 
-// WIP: frame-slot assignment only (348 bytes either way). The original keeps w
-// (+0xB8) at [ebp-0xC] and reuses it for -w, h at [-8], -h in the saved-this
-// slot, and puts y0 in the dead `outline` home; with w/h/-h computed lazily
-// ours gets a 0xC frame and parks w in a param home, and with eager nh/nw
-// (below) the frame is right but w lands in `pal`'s home and -w gets its own
-// slot (29 lines). Tried declaration orders (8), field reads vs locals,
-// -h/-w locals at 5 positions, int sy local, map load order; permute.py: none.
-// W8-6: inline -h/-w args (CSE temps): instruction shape exact, frame 0xC (42).
-// WIP: 20 instructions differ (was 22; permute: moved nw = -w after the first ToScreen call). Left: frame-slot assignment (w/h/-h homes) and lazy nh/nw register/slot choices.
-WIP_FUNC(0x47AC40)
+// 2026-12-23 (wave 11, 19 -> 0, grid search): -h and -w written in the calls, the shorts and w/h declared inside
+// nested ifs.
+MATCH_FUNC(0x47AC40)
 void RGE_Master_Moving_Object::Outline_47AC40(void* area, short sx, short sy, void* pal, int frame, int a6,
                                 int outline, unsigned char color)
 {
-    if (!standing_graphic_18)
-        return;
+    if (standing_graphic_18) {
     ((T47AC40Shape*)(void*)standing_graphic_18)->Draw_525D20(frame, a6, sx, sy, sx, sy, pal, area, 10);
-    if (!outline)
-        return;
-    short x0, y0, x1, y1, x2, y2, x3, y3;
+    if (outline) {
+    short x3, y3, x2, y2, x1, y1, x0, y0;
     T47AC40Map* map = ((T47AC40Map*)g_game_6645c4->world_41C->map_34);
     float w = outline_x_b8;
     float h = outline_y_bc;
-    float nh = -h;
-    map->ToScreen_482270(&x0, &y0, w, nh, 0.0f, sx, sy);
-    float nw = -w;
+    map->ToScreen_482270(&x0, &y0, w, -h, 0.0f, sx, sy);
     map->ToScreen_482270(&x1, &y1, w, h, 0.0f, sx, sy);
-    map->ToScreen_482270(&x2, &y2, nw, h, 0.0f, sx, sy);
-    map->ToScreen_482270(&x3, &y3, nw, nh, 0.0f, sx, sy);
+    map->ToScreen_482270(&x2, &y2, -w, h, 0.0f, sx, sy);
+    map->ToScreen_482270(&x3, &y3, -w, -h, 0.0f, sx, sy);
     g_draw_list_7407b0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_shape_draw_id_7407a8);
+    }
+    }
 }
 
 MATCH_FUNC(0x47ADA0)
