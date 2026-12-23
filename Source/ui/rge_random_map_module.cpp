@@ -439,24 +439,10 @@ void RGE_RANDOM_MAP_MODULE::ClearLinks_4BF840()
 // logic-check 2026-12-17: +0x978 immediate flag is false positive; original
 // byte-offset IV starts 0x18, steps 0x30, stops before 0x978 = 50 iterations
 // ((0x978-0x18)/0x30); ours down-counter 0x32 -> 0 is also 50 iterations.
-// WIP (224 vs 234): pair loop shape now exact (`while (a.next || b.next)`
-// re-tests, as orig). Left: orig keeps two pair IVs, ebp = &nodes[k].next and
-// a stack byte offset (k+1)*0x18 (frame 0x968, bound 0x978), this in ebx,
-// a1 in edi; ours folds both into one pointer IV + counter (frame 0x964,
-// this ebp, a1 ebx). Tried k/k+1, k-1/k, separate j counter; permute x4.
-// W5-06: an outer `a` pointer (+= 2 at the end) and an inner `b = &nodes[k+1]`
-// fix this/a1 (ebx/edi) and ebp = a (44 -> 22 lines); b is still a pointer IV
-// esi + a 50-count instead of the orig's (k+1)*0x18 stack offset IV. In-loop
-// `nodes[k+1]`, k from 1, b = a + 1, a/b both inside: 36-54.
-// W8-6: explicit byte-offset k (b = (char*)nodes + k): 23; inline nodes[k+1]
-// without b: 47; `bn = &nodes[k+1].next` gives the orig's `cmp [esi],0` but
-// swaps this/a1 to ebp/ebx (25). Orig's b = frame base + memory offset IV is not reproduced.
-// W9-4: orig b = lea [esp+off+0x28] recomputed per outer iteration from a
-// spilled byte-offset IV (LFTR, cmp 0x978); ours a down-counter. bn = &nodes[k+1].next
-// (this/a1 swap), full indexing (33), unsigned k (14), &nodes[k] < end bound (19).
-// 2026-12-23 wave 10 (9): the bound 0x978 = 101 * 24 fits `k < 50` with a = &nodes[2k], b = &nodes[2k+1] as well:
-// 16 (224 bytes), b = a + 1 19, indexed 21; `k = 1; k < 101; k += 2` with b = &nodes[k]: 9.
-WIP_FUNC(0x4BF890)
+// MATCH (2026-12-23): the second node of a pair is indexed directly (`int j = k + 1; nodes[j].next`);
+// the inner while hoists its address each pass, which keeps the (k+1)*0x18 offset IV and its 0x978
+// bound. A named `b = &nodes[k+1]` becomes a pointer IV with a down-counter.
+MATCH_FUNC(0x4BF890)
 void RGE_RANDOM_MAP_MODULE::TestShuffle_4BF890(GridNode4BF6B0* a1)
 {
     GridNode4BF6B0 nodes[100];
@@ -475,13 +461,13 @@ void RGE_RANDOM_MAP_MODULE::TestShuffle_4BF890(GridNode4BF6B0* a1)
         GridNode4BF6B0* a = nodes;
         for (k = 0; k < 100; k += 2)
         {
-            GridNode4BF6B0* b = &nodes[k + 1];
-            while (a->next != 0 || b->next != 0)
+            int j = k + 1;
+            while (a->next != 0 || nodes[j].next != 0)
             {
                 if (a->next != 0)
                     Insert_4BF7D0(a1, a->next);
-                if (b->next != 0)
-                    Insert_4BF7D0(a1, b->next);
+                if (nodes[j].next != 0)
+                    Insert_4BF7D0(a1, nodes[j].next);
             }
             a += 2;
         }
