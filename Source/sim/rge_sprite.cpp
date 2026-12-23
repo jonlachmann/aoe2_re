@@ -435,6 +435,9 @@ void RGE_Sprite::Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal,
 // 28-55; `0 < n`, `void* p = data_38`, `for (; n > i;)`: no change (13).
 // blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 13 (baseline), no drop.
 // Tried truthy pointer guard data_38 without != 0 (13), ternary frame reset frame >= count_60 ? 0 : frame (74).
+// 2026-12-23 wave 11 (13 -> 9): the delta is read as data_38[i].x throughout (no pointer local). Left: the #0
+// web still joins the loop's offset IV and takes esi from the entry; the original has n there and separate
+// zeros. 7000 spellings of the guard, loop, delta access and returns: 9.
 WIP_FUNC(0x525D20)
 int RGE_Sprite::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, RGE_Color_Table* pal, TDrawArea* area, unsigned char a9)
 {
@@ -443,14 +446,13 @@ int RGE_Sprite::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, R
     short n = count_36;
     if (n > 0 && data_38 != 0) {
         for (int i = 0; i < count_36; i++) {
-            T525Delta* d = &data_38[i];
-            if (d->frame_0c < 0 || d->frame_0c == frame) {
-                RGE_Sprite* c = d->sprite_04;
+            if (data_38[i].frame_0c < 0 || data_38[i].frame_0c == frame) {
+                RGE_Sprite* c = data_38[i].sprite_04;
                 int sf = c->count_60 * frame / count_60;
                 if (c->layer_29 <= 10)
-                    c->Draw_525B00(sf, a2, d->x_08 + x0, d->y_0a + y0, pal, area, a9);
+                    c->Draw_525B00(sf, a2, data_38[i].x_08 + x0, data_38[i].y_0a + y0, pal, area, a9);
                 else
-                    c->Draw_525B00(sf, a2, d->x_08 + x1, d->y_0a + y1, pal, area, a9);
+                    c->Draw_525B00(sf, a2, data_38[i].x_08 + x1, data_38[i].y_0a + y1, pal, area, a9);
             }
         }
     } else {
