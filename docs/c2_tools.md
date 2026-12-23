@@ -149,7 +149,8 @@ branches are compared with the original's.
   inner `break`s threaded through an outer `break` land ahead of it.
 - **Swap rule:** if all of P0's block matched and the other's didn't, P0 jumps into the other instead.
 - **Cost:** with the "20" global set (it is set in our builds), a merge needs the encoded size of the
-  matched instructions plus the larger of the jumps' running totals to exceed **20 bytes**. A short
+  matched instructions plus the larger of the jumps' running totals to exceed **20 bytes**, or one side matched back to
+  its label (wave 12, read from 0x10730632-0x107306E5). After a merge the kept jump's total is at least 20, so later small merges into it pass. A short
   tail merges only together with something else. The size estimate can treat some stores' tuple counter
   as a displacement, so code added earlier in a function can switch a merge on or off.
 - **dupB (after FlowOpts):** each block reached by a `jmp`, up to its `ret`/`jmp`, is copied in place of
@@ -186,7 +187,7 @@ schedule for each window: cycle, IL seq, priority, earliest cycle, instruction a
 - The x87 order is fixed by codegen. The scheduler only moves integer instructions around it.
 - It works per basic block in windows of at most **81 nodes** (limit 80). A window ends at a label or a
   branch, not at a call, and nothing moves across a window boundary. `FULL` marks a window cut by the
-  limit.
+  limit. (VC5 closes a window at the first statement end past 80 nodes: 81 to 87 seen, wave 12.)
 - Priority is `height << 13 + mem << 16 + flags`, printed as `2*height + 16*mem`. Ties keep IL order.
   Calls don't pair, and an x87 instruction issues alone.
 - No-op nodes (op 354) take a slot in the window. They come from a parenthesised float subexpression, an
@@ -209,7 +210,7 @@ is in near **source order** (head L421, then L430, L436, ...), so in each merge 
 
 The two whole-block copies of `V_5C(3); return 0;` (labels `set_3a` L530 and `set_3b` L546) are compared
 on every sweep, and all 4 instructions match. They are never merged: 9 bytes, both whole blocks, below the
-cost threshold. The `V_5C(2)` pair above has the same 9 bytes but merges, because only one side is a
+cost threshold (the condition read in wave 12 wants *one* side whole; two whole sides are not covered by it, so trust this log). The `V_5C(2)` pair above has the same 9 bytes but merges, because only one side is a
 whole block. The tails the original shares (`V_5C(3)`, `V_5C(0xb)`, `V_5C(8)` reached from the 0xB group
 and from cases 6/7) are single goto targets in our source, so FlowOpts never sees them. Their position
 comes from block layout, not from merging.
@@ -286,7 +287,8 @@ What the named ralog and the ctor-aware sched.sh say about three WIPs (no source
 - **0x447E00** (`C_vt61EEA0_447E00` ctor): sched.sh now prints its windows. The only difference is in window
   55, the preheader of `for (i = 0; i < 3; i++)` (L353): three nodes of equal priority 4 (`xor ebp, ebp`,
   `mov edi, 115`, `lea ebx, [esi+2100]`) stay in IL order. The original has the `lea` before `mov edi`, so
-  its IL already had them in that order: a codegen order difference, not a scheduler one.
+  its IL already had them in that order: a codegen order difference, not a scheduler one. (Matched in wave 12, 8b10fddc:
+  `y = 0x50; .. y + (i + 1) * 0x23`.)
 
 
 ## Worked examples (batch 48)
@@ -309,11 +311,12 @@ What the named ralog and the ctor-aware sched.sh say about three WIPs (no source
   ralog-reported `this`/sel ebx/ebp swap (the temp changed the neighbour terms). Still WIP for frame and
   strcmp form.
 - **A volatile read keeps a value out of a CSE (0x5A0640).** The original tests the selected group twice from
-  one load (edi) but reloads it for the call (`mov ecx,[eax+0x41d4]`). Reading it through
+  one load (edi) but reloads it for the call (`mov ecx,[eax+0x41d4]`). (A diagnosis, not source: the matched body has no volatile.) Reading it through
   `*(C_vt629C38* volatile*)&view_1068->group_41d4` only in the call did that (diff 242 -> 66 lines).
 - **sched.sh rules out expression spelling for an IL-order preheader (0x447E00).** Eight spellings of the
-  loop's y and pointer expressions left window 55 at i, y, ptr.
-- **ralog explains but can't fix a coalesced lea (0x56E5E0).** The inlined Grow's cap+32 is an optimizer
+  loop's y and pointer expressions left window 55 at i, y, ptr. **Corrected in wave 12:** it was the expression after all, a row
+  counted in two steps from a local (8b10fddc). Eight spellings do not rule out a construct.
+- **A coalesced lea (0x56E5E0; matched in wave 12, 25c320fc, with the class's own accessor and one more `return`).** The inlined Grow's cap+32 is an optimizer
   temp (prio 16) whose only preference is the copy to nc (ebx), so it gets `lea ebx`; the original's
   `add ecx,0x20` means it took cap's dying ecx. Twelve spellings of the ternary kept the lea.
 - **A copy temp reproduces `mov ecx,edi; push ecx` (0x4522D0).** A separate `first` local passed to the

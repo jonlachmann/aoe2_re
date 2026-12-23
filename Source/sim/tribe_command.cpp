@@ -952,6 +952,11 @@ struct Cmd117_58C420 {
 // 2026-12-23 wave 12, agent II (3, unchanged): a blind draft gave the same logic. ~120 neutral edits (inline helpers for the lookups,
 // the id list and the link step, locals, loop forms) alone and in ~9000 random sets: with `this` in ecx the pick at the count is never
 // ecx, unless the count is tested once more before the call (`if (g && count > 0)`: 2), a test the binary does not have.
+// 2026-12-23 wave 12, agent NN (3, unchanged): with `Group_5EB0F0(ids[i])` written directly the missing pick is a count that reaches the
+// call as a selected value: `count == 0 ? 0 : count` as an if / else or a helper, or `target ? count : 0`, gives 0, since C2 drops the
+// test after it took the pick. Nothing in the binary shows such a test, so it is not used. References to the list, the id and the
+// count, list methods, switches, empty arms, bounds-checked getters, shared variables (about 3500 bodies): 3 or 22. Count and ids are
+// members of one object: as two separate globals the count is not loaded again after the store to ids (27).
 static inline int GroupCount_58C420(T62AAE0XGroup* g) { return g->count_d0; }
 static inline short HeldType_58C420(T62AAE0XObj* o) { return o->w4c; }
 WIP_FUNC(0x58C420)

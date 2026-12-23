@@ -1100,7 +1100,7 @@ The gta2_re "older temp first" lea rule is the same mechanism seen through int-w
 - A local whose spill home should be a specific dead parameter: assign that parameter itself (`z15 = GetHeight() - 28;`); a new local takes a different dead home (0x5AD5E0).
 - An inline flag helper with a range check (`Clr(&f, b)`) moves the clear-store after the following field store (0x568DA0).
 - A real C++ function-local static and a hand-written guard byte + atexit compile to the same guard code.
-- VC6 SP5 always emits `add reg,-K` for `unsigned - K` after a `<= K` test; the original's `sub` didn't come back with any spelling (0x568DA0, open).
+- VC6 SP5 always emits `add reg,-K` for `unsigned - K` after a `<= K` test; the original's `sub` came back by reading the field again through the accessor in the second operand (0x568DA0, matched).
 - On 3.6 KB bodies, deleting top-level blocks one at a time locates the allocator driver (here the zone-search x/y loops) even when no source shape fixes it.
 - An early fld then fstp of a float arg-temp after `push` = an inline getter copying through a local (`{ float s = f; return s; }`); a plain getter gives mov/mov (0x43FAC0).
 - Locals loaded before a call with the add after it = a sum written in the argument (`n1 + n2`); a `total` local folds the add before the call (0x4400F0).
@@ -1145,7 +1145,7 @@ every real function start in the exe has a marker or a library identity (2026-12
 
 ## XAudio x87 kernels (feasibility study, 2026-12-15; outcome 2026-12-16)
 0x5F2C80 (synthesis window + clamp, mpg123 `synth_1to1` shape), 0x5F16A0 (dct12),
-0x5F0E20 (dct36) and 0x5F1F20 (DCT-32, dct64 family) are parked (data/parked.json).
+0x5F0E20 (dct36) and 0x5F1F20 (DCT-32, dct64 family) were parked then; all matched in wave 12.
 XAudio shares mpg123's algorithms (dct36 pre-adds are identical) but not its source: constants
 are compile-time literals in .rdata 0x62EC34–0x62ECF0. On 0x5F2C80 the integer code and every
 x87 expression tree match (`Scripts/x87tree.py` compares trees: equal trees + different bytes
@@ -1155,7 +1155,8 @@ into `fmul [mem]`; the original loads both operands (`fld; fld; fmulp`) and hois
 the pattern. Moves the schedule: double operands, `a += b` vs `a = b + a`, term order and
 grouping, TU position, `/G6` (turns fxch scheduling off). No effect: `/G3 /G4 /G5 /GB /Op /Ox
 /Ot /Ob* /Oi- /QIfdiv- /TC`, `b*w` vs `w*b`, pointer vs
-global tables. Reopen only with a different c2 (VC5 SP1/SP2, VC4.0/4.1) or a scheduler model.
+global tables. **Corrected in wave 12:** the different c2 was the answer. This study ran VC5 RTM; VC5 SP3 is the library's compiler, and with it, the
+library's file split and the right source shape all four match (rules: end of this file).
 
 **Outcome of the unmarked-body pass (2026-12-16).** Every XAudio body now has a marker. The last
 nine unmarked starts got C in two new TUs (existing xaudio TUs untouched):
@@ -1169,7 +1170,7 @@ nine unmarked starts got C in two new TUs (existing xaudio TUs untouched):
   reused as float spills, `pop` scheduled between x87 ops), so they stay C (no naked `__asm`).
   Their bodies were generated from the original by `Scripts/x87_to_c.py` (symbolic x87 stack +
   linear integer model; one C statement per store, stack spills as SSA temps, in-place updates
-  snapshotted when still pending). Checked against the original under unicorn on random inputs:
+  snapshotted when still pending). (Wave 12: all three match with hand-written sources.) Checked against the original under unicorn on random inputs:
   same outputs to float rounding (max rel. diff ~3e-6). VC5 schedules them its own way, as above.
 - Lessons: chained assignment `a[0] = a[1] = a[2] = 0` gives the original's reversed store order
   (sfs zeroing, L2 shared scale factors); `for (...; sb++, p++)` instead of `p++` at the end of the
@@ -2160,7 +2161,7 @@ force over which variable each loop uses or the order of independent increments.
   slot table (key `refs*1000/size`, sizes from slotlog, dword slots after sharing from the listing's
   `_x$ = -N` offsets) reproduced our layout; searching all ref counts for the four dword slots found no
   table that puts spec[260] below num[256] like the original, so the arrays' own ref counts differ there
-  (spec 3 or num 1), not the scalars. Use it to rule out whole families of edits before compiling.
+  (spec 3 or num 1), not the scalars. (Wave 12: wrong, see "Frame order of local arrays" below.) Use it to rule out whole families of edits before compiling.
 - **An inline helper whose parameter feeds a call argument stops the CSE (0x466430, MATCH).** The original
   computes `count_04 + count_C` twice (`lea edx,[ecx+eax]` for the guard, `add ecx,eax; push ecx` for the
   Grow argument); every spelling at one level (commuted, casts, nested if, locals) was CSE'd. A static inline
@@ -2322,7 +2323,7 @@ force over which variable each loop uses or the order of independent increments.
 - **An array-size hint in the frame (0x4F4920).** The num/spec frame slots: with the original sizes
   (spec[260] at the lower address, num[256]) the key refs*1000/size ties at 7 for both (2 refs each), so the
   quicksort order is not decided by the arrays' refs; declaration order (120 permutations) moves nothing.
-  num[260]/spec[256] gives blk 8 (vs 10) but the wrong sizes; not committed.
+  num[260]/spec[256] gives blk 8 (vs 10) but the wrong sizes; not committed. (Solved in wave 12: two arrays share one slot.)
 
 ## Lessons from wave 3 (2026-12-21)
 - (agent A, gfx/game/xaudio) **Write the loop on the variable the original tests, not on a count (0x442190,
@@ -2486,7 +2487,7 @@ force over which variable each loop uses or the order of independent increments.
   0x51A2E0 (4 -> 8 per name); re-scanning its SymPad after each change (5, 8, 7 enumerators) kept it.
 - A `volatile` stand-in can be half right: 0x4B8FA0's dead `if (d > 0) mov ecx,[+0x13C]` forced in both
   arms gave the x/y register swap (35); keeping it only in the y arm gives the original's roles (8),
-  while every plain dead-read spelling is dropped by C2 (the original's real source for it is unknown).
+  while every plain dead-read spelling is dropped by C2. (Wave 12, 305f8263: no volatile; the load is left over from an arm that computes `d` again.)
 - prioscan on 45 WIPs of this pool (75 min, scratch copy) gave 3 single `match` specs (two known) and 8
   `closer`; the useful output was the direction ("raise `this` by 23" in 0x4C0380, "s <= 55" in
   0x4B5320) rather than an edit. 0x4C0380: `this` 90 must reach 113..137; the only edits that moved it
@@ -2510,7 +2511,7 @@ force over which variable each loop uses or the order of independent increments.
   `C_cluster_423AC0* c` local, mixed `*p`/chain/`c->` spellings (48 combos), value and pointer inline
   accessors: 17..46). What is left there is the opposite of a CSE: the original re-reads +0x540 from memory
   for each test (`cmp [eax+0x540],K`) while its matched sibling 0x4E45C0 CSEs the same chain into ecx;
-  no source spelling found that keeps the reads apart (making `team` address-taken does not).
+  (Wave 12, fd0ea398: an inline getter with two equal returns, full chain at each test, keeps the reads apart; the slot pointer is gone.)
 - Lever 3 (slot pointer) for an `int` field is copy-propagated away (0x4CBFC0 `int* pl = &land.left_20`:
   byte-identical); it worked for pointer-typed fields only.
 - Scripted helpers in scratchpad B4/tools: rep.py (JSON spec: one old text, N alternatives; avoids
@@ -3118,8 +3119,8 @@ force over which variable each loop uses or the order of independent increments.
 - Sweeps that found nothing new in this pool: swap2 (all 37), viewsite (0x47C270, 0x417A40), argloc, loopx,
   tails, dupx, slotcombo (one-point hits only, 0x415160/0x419850 not taken), guided_search (12 mid WIPs).
   prioscan: 0x412530 `_fd$` >= 707 gives 107 (pure colour order r vs fd; no source lever yet), 0x417A40 best
-  200 (no), 0x47C270 none. Reload order before a call follows the live ranges' heap addresses (0x47E0D0: x0, y0,
-  x1 consecutive, `this` later; the original has y0 after `this`); SymPad 0..39 flat there.
+  200 (no), 0x47C270 none. Reload order before a call follows the live ranges' ids, ascending (corrected in wave 12;
+  this note said heap addresses; 0x47E0D0).
 
 ## Lessons from wave 7 (2026-12-22)
 - (agent G: tpnl_obj, tu_5BDDB0, xaudio_kernels, unitaimodule, tribe_map, small ui/sim TUs) **Put a counter's
@@ -3414,10 +3415,11 @@ force over which variable each loop uses or the order of independent increments.
   lays the hit-scan inline: `if (!obj) { scan } else if (building) obj = ..;` instead of `if (obj) {..} else {
   scan }`. A switch case that owns a table entry but shares the default's body is `case 0xc: default:` (one
   block like the original; here it rotated the round-robin picks from an earlier case, 99, so not applied).
-- **Frame order of local arrays (0x4F4920, open).** Declaration order (120 permutations), names, block scopes
+- **Frame order of local arrays (0x4F4920, solved in wave 12).** Declaration order (120 permutations), names, block scopes
   and reference counts (an extra use, a dropped use) never moved `num[256]`/`spec[260]`; only the sizes did
   (equal sizes put num on top like the original, the larger one goes on top otherwise). The original has
-  spec (260) below num (256): a tie-break we have not found.
+  spec (260) below num (256). It is no tie-break: two arrays in separate blocks (title[256], name[260]) share one slot, with the larger size and
+  the creation order of the smaller (2cbba973).
 - Smaller: greedy declaration moves (scratchpad/A7/tools/declmoveg.py) 0x456470 40 -> 38, 0x459090 45 -> 43;
   0x4E9C20's `int frame = 2;` at the top gives 26 (38) but the original materialises 2 in the loop preheader
   (not applied); initx.py's only hit: 0x4E9C20 `int sel = 0;` 38 -> 37. Sweeps with no further hits here: tails, loopx, swap2, unname, argloc, namesub2, scopehoist,
@@ -3442,8 +3444,8 @@ force over which variable each loop uses or the order of independent increments.
   roles). Look for `Dtor_X(); free_5F90B0(p)` pairs in WIP bodies whose original keeps p in a register.
 - 0x47E0D0 (2: the reload order before the Smooth call): sched.sh shows the four reloads in one window at equal
   priority (20) in IL order x0, y0, x1, this (symbol order); the original's x0, x1, this, y0 is exactly our
-  colour order (ralog rows x0, x1, this, y0), so the original's reloads look like split pieces created in colour
-  order rather than reloads of spilled whole ranges. SymPad 0..70 flat; whatif forcing of any of the four
+  colour order (ralog rows x0, x1, this, y0), which was a coincidence: the order is ascending live-range id
+  (wave 12, a694309f). SymPad 0..70 flat; whatif forcing of any of the four
   ranges (even to its own priority) blows the function up (200-300).
 - **declmove found the colour lever of 0x47CDF0 but only as a store move (8 -> 5, not taken).** The old note said
   "forcing `_x$` to 2..11 matches" (x must outrank np so np is split and borrows edi in the grow loop). Moving
@@ -3506,7 +3508,8 @@ force over which variable each loop uses or the order of independent increments.
   straight to the else block: assign through a ternary (0x5CE750, parked 19 -> 5).** `if (fseek(..)) size = 0;`
   before `if (size > 0)` was threaded into the else write; `size = fseek(f, 0, 0) != 0 ? 0 : size;` keeps the
   original's block order and the write block at the end. Left: VC6 makes that ternary `neg/sbb/not/and` where
-  the original branches (every arm type/cast/order spelling: 5; inline helpers 19..129).
+  the original branches (every arm type/cast/order spelling: 5; inline helpers 19..129). **Corrected in wave 12 (882b0861):** no ternary. A plain
+  `if` arm, and the later test has a redundant operand: `if (f && size > 0)`.
 - **n*K strength reduction again (0x5A9040, 39 -> MATCH, first compile).** The score panel's rows used
   `off += 0xe` per drawn row with `ty = y + off` and `ty + 0xe` for the rect bottom; the original's ebp is C2's
   IV for `n * 0xe` (frame 0x90 vs our 0x8C was the clue). `y + n * 0xe` for the text/rect top and
@@ -3580,8 +3583,7 @@ force over which variable each loop uses or the order of independent increments.
 - **`sub reg,K` vs `add reg,-K` (toy tests, 0x568DA0):** VC6 (SP3 and SP5 alike) emits `add r,-K` whenever the
   left operand is a variable or a CSE temp carried in from another block, and `sub r,K` only for an expression
   temp loaded in the same block (`return g->t - 900000;` subs, `return now - 900000;` adds). 0x568DA0's
-  original subtracts from the value its `now <= 900000` compare block loaded; no two-block spelling (inline
-  helper, re-read through another pointer type, 15 * 60000, 900000UL, `-900000 + now`) gave sub.
+  matched body reads the field through the accessor in both operands (`W()->t <= K || x >= W()->t - K`), which gives `sub`.
 - Found nothing (record so nobody repeats): the full sweep set (loopx, tails, retshape, sinkinc, unname7,
   namesub2, argloc, swap2, initx, xshape, posret, guardmerge, scopex, declmoveg, cmpflip, accgreedy, accself,
   slotcombo, pairx3) on the three PRIORITY WIPs 0x480C20 / 0x47E630 / 0x568DA0; sinkinc, initx, posret,
@@ -3629,20 +3631,20 @@ force over which variable each loop uses or the order of independent increments.
 - **Bisect a "TU-state" diff by deleting bodies in a scratch copy (0x5DF370).** With every function above it
   removed, 0x5DF370 drops 25 -> 10; ANY single function before it, even `int f() { return 0; }`, brings the
   sink of `now - last` back. 0x5DF040 (which matches only as a TU's first function) placed first and 0x5DF370
-  right after: 0x5DF040 OK, 0x5DF370 25 again. So the two need first-function state that one TU cannot give
-  both (recorded in the WIP; not a lever).
+  right after: 0x5DF040 OK, 0x5DF370 25 again. **Corrected in wave 12 (9feee6fa):** it was a
+  source shape, not TU state. With `moved` declared inside the guard 0x5DF370 matches in its place. (0x5DF040 still matches only as the first function of its file.)
 - **Shrink-wrapping follows a variable, not a register (0x4598F0).** Making one statement constant in a scratch
   copy moved `cell` from ebx to ebp; ebp was then pushed at entry and ebx was shrink-wrapped to its first def.
-  The original pushes cell's register right before the HitTest call; ours always saves it at entry. Useful to
-  know before trying early-return spellings (none moved it).
+  The original pushes cell's register right before the HitTest call. **Corrected in wave 12 (1fb14989):** early-return spellings do move it: C2
+  shrink-wraps only if the region behind the early return has a single exit.
 - **A local whose first value has one use is forwarded to that use (0x459310).** `int h = fe64; if (clip)
   return; h -= 2;` compiles to a load after the clip test: C2 propagates the load into the `h -= 2`. An "early
   load" in the original therefore means the first value has a second use, or the load cannot be forwarded.
 - **Riscify split registers follow the candidate ops below them (pickdiff -s, 0x520170, 0x456840).** A split
   whose register differs while the code below it in the block is byte-identical means the original made one
-  candidate GetReg call more or fewer below it (parity of the eax/edx alternation), or (0x456840, `cmp byte
-  [eax],0` kept unsplit in the original) its busy set held the only free register: expression spellings of the
-  same code do not move it.
+  candidate GetReg call more or fewer below it (parity of the eax/edx alternation). **Corrected in wave 12
+  (0x456840, f74c6e0f):** an unsplit `cmp byte [eax],0` has nothing to do with free registers. C2 always splits it and folds the pair back if the
+  scheduler leaves it adjacent; ours had an fmul in between. Expression order moves it: `6.0f * scale` in one expression.
 - **XAudio x87 kernels (VC5): IEEE-exact greedy rewrites (scratchpad/A8/tools/x87greedy2.py).** Per statement:
   commute `+`/`*` operands, add a no-op paren on any node, `a += b` <-> `a = a + (b)` / `(b) + a`, swap two
   independent statements or move one up to K statements (array refs with distinct constant indices and the
@@ -3667,7 +3669,8 @@ force over which variable each loop uses or the order of independent increments.
   or three more ranges there; `di + di` folds to `di * 2` in C1 (no extra reference).
 - **A label does not stop jump threading; a loop header does (toy, 0x5CE750).** The original's `xor eax,eax; mov
   [v],eax; jmp test` arm (not threaded past the `v > 0` test) appears in a toy only when the test block is a loop
-  header; `goto` labels at the end of the arm's block or at the test itself still thread in the real body.
+  header; `goto` labels at the end of the arm's block or at the test itself still thread in the real body. (Wave 12: a second operand in the test,
+  `f && size > 0`, stops it too, and that was the source.)
 - Found nothing (record so nobody repeats): ifswap, contwrap, sinkinc, xshape, armswap over the 15 nearest WIPs
   (0x5AAD10 .. 0x55B520); greedy break<->`return 0` over all of 0x549B20 (jumps.sh: case 0xCA's `break` copy is
   merged at pass 3 into an earlier return tail with n=2, before case 7 becomes the candidate-list head); nested-if
@@ -3715,7 +3718,7 @@ force over which variable each loop uses or the order of independent increments.
   roles. (An alias-breaking `((int*)&dst)[3] = ..` makes C2 reload a dst field and flips the order, 100 -> 77:
   a diagnostic, not applied.) scratchpad/A9/t/qs.py simulates the K&R quicksort: on 0x4F4920's slotlog table it
   reproduces our order exactly and no ref-count, membership or creation-order change of the existing slots gives
-  the original's num/spec and this/$T ties, so the table itself must differ there.
+  the original's num/spec and this/$T ties, so the table itself must differ there (it did: wave 12, two arrays in one slot).
 - **Before taking a `goto` shape, check its rr phase with pickdiff (0x5DA7F0).** A case-6 compare copy with
   `goto redraw` into case 7's tail scored 25 -> 20 with the same pick phase as before, but the original has no
   such copy: its join compare sits after case 6 because case 8's `drag = x, y` two-store tail cross-jumped into
@@ -3775,13 +3778,13 @@ force over which variable each loop uses or the order of independent increments.
   original's roles at once (8 -> 5) but costs a movsx and dword store/test; a spelling that keeps the byte
   in memory without the term is still open. Read the `terms:` lines of the rows that land wrong before
   chasing priorities: a neighbour's "only" preference decides ties as much as the order does.
-- **Home store at the definition vs a conversion temp at the use (0x575F30, 0x536450; open).** In both the
+- **Home store at the definition vs a conversion temp at the use (0x575F30, 0x536450; both solved).** In both the
   original's int value lives in a register and is written to the stack only where an x87 `fimul`/`fild`
   needs it (0x536450: into a temp slot shared with ay/angle), while ours stores the variable's home right
   after its def (0x546CC0 is the mirror case: the original has the extra home store). Toy TUs
   compiled with `c2.py raw stock`: a named local, a CSE'd field read, an inline accessor or an int-parameter inline helper all
-  give the store at the def; no spelling found yet that defers it. Worth one toy session before the next
-  wave touches these.
+  give the store at the def. Solved: 0x575F30 by an inline getter (wave 11); 0x536450 was slot order, `steps` computed
+  whole in each arm (wave 12, aedede27).
 - Sweeps over this pool (B8 cwgreedy/ifswap, D8 armswap, guardwrap, elsewrap, ternret over 44 WIPs; prioscan
   on 19): the two levers above plus prioscan's known 0x52B110 `o` row; prioscan "closer" only for 0x534940
   (the spawn loop's master_08 CSE temps 84 -> 118 give 35: target must lose ebp to them) and 0x4E03B0
@@ -3950,12 +3953,12 @@ force over which variable each loop uses or the order of independent increments.
   0)) break; ..}` changes where its zero-trip edge goes, and that edge is the one that has to join the reload
   block. A WIP that a lever moves is a new body for every older sweep; re-run the cheap shape tools (loopx, tails,
   retshape, cwgreedy) on it before diagnosing the new residue.
-- **A back-edge reload order with equal scheduler priority follows the split pieces' creation order (0x5A2800,
-  diagnosis).** sched.sh shows the reloads (cls, this, obj; id after the flags store) in one window at priority 20,
+- **A back-edge reload order with equal scheduler priority follows ascending live-range id, not creation order (0x5A2800,
+  corrected in wave 12).** sched.sh shows the reloads (cls, this, obj; id after the flags store) in one window at priority 20,
   so IL order decides; priolog's per-pass @R rows show cls's piece made after colour pass 3 and this's after pass 5
   (the original needs this's reload first). Not the C1 counter (SymPad 0..64 flat), not a single priority
-  (prioscan 482 compiles). The split order is the colour-failure cascade, so look for a source change that moves
-  which range fails first (or, as in 0x4C1910, a CFG change that makes the order irrelevant).
+  (prioscan 482 compiles). Freed ids are used again as a stack, so look for a source change that makes one web more or
+  less before that point (4c37d8e2; or, as in 0x4C1910, a CFG change that makes the order irrelevant).
 - **A temp's `own` preference for a register can come from later priority runs only (0x57D850, diagnosis).**
   priolog's @Q lines (ret=1072079e: a mov with a physical register) give the cap+32 temp its ecx preference only in
   runs 3 and 4 of 6, once the cap web is fixed in ecx; it is coloured in run 4. The runs come from the id
@@ -4179,7 +4182,7 @@ More from agent B's second pool (0x48D580, 0x48D680, 0x5680B0, 0x4915B0, 0x44A44
 - A byte local used once (`unsigned char cheat = F(); if (G() != cheat)`) kept a zero register alive from the function's entry;
   the call written in the compare removed it (0x44A440, 30 -> 2).
 - A repeated `cmp [mem], k` after a first load is not always an alias effect: a CSE temp that gets no register is folded
-  back to its memory operand (0x4DD780). Compare with a matched sibling before looking for a store that kills the load.
+  back to its memory operand (0x4DD780; its reads are separate because of a two-return inline getter, wave 12). Compare with a matched sibling before looking for a store that kills the load.
 - espmap against our .asm listing: compare the slot *sizes* too. An 8-byte slot for an int whose address is passed is an int[2]
   or a small struct (0x488930, self / self2).
 - Reject search hits that narrow a type, reuse a variable after changing it, or cache a member the original reads again
@@ -4203,7 +4206,8 @@ More from agent B's second pool (0x48D580, 0x48D680, 0x5680B0, 0x4915B0, 0x44A44
   put f over `this` in the colouring order. The hint was a wrong type: `short dy` gave the right layout (39) with
   the wrong code, so the original had one more value there, not a narrower one.
 - (agent A, round 3) **Dead parameter homes left unused by the original: check the total size of the locals
-  (0x565E30, still open).** C2 packs locals into dead parameter homes only while the frame is small. To test it, add
+  (0x565E30, matched in wave 12, 4bb96a91).** Exact rule: if a local landed in a home and the new slots still need 0x70 bytes or more, C2 packs
+  again without homes. There the tile was one by-value struct, which is one home. To test it, add
   an address-taken `int zz[2]` in the mirror: if every slot then lines up, a local is missing or too small. An
   out-param in the last slot with unused bytes after it is a bigger object than declared (`int res[2]`). The probe is
   a diagnosis only: don't commit it or a fake size.
@@ -4267,3 +4271,196 @@ More from agent B's second pool (0x48D580, 0x48D680, 0x5680B0, 0x4915B0, 0x44A44
   Which reads are locals and which are members decides what C2 merges: equal values stay separate when spelled differently.
 - A second `if (t)` after `if (t) d = ..; else d = ..;` keeps d in its home and is threaded away (0x46C770, 40 -> 0,
   together with early `return 0` guards and the slot array in a local; the joint grid from the 24 body hit after 67 compiles).
+
+## Lessons from wave 12 (2026-12-23)
+For an agent with one stuck function and an hour. Commits `3c2d7681..16069854`, about 77 functions matched. The source
+shape in each table row was checked against the commit's diff; the symptom is the agent's description. "(guess)" = the bytes match, but the binary cannot show that the source was spelled like this.
+
+### Method: what worked
+1. **Save the WIP body, then write the function again from the listing without looking at it.** Finish it before you open the old body. The
+   old one carries years of permuter debris and a structure that nobody questions any more. Read matched siblings first (same class,
+   same message, neighbour address): 0x45BFD0 and the parameter types of 0x4A15B0 / 0x47ED40 came from there.
+2. **Compare the two bodies part by part** (entry, each loop, each arm, the exits) and take each part from the body whose instructions fit.
+   Count instructions without a counterpart, with registers and stack slots masked, per address region (`BB12/md.py`).
+   Do not use blk for this.
+3. **The right structure often scores worse at first.** 0x5F1F20 went 637 -> 1173 -> 0, 0x5F5C60 322 -> 376 -> 0; the right shape of 0x455D00
+   scored 62 against 12, the right local of 0x4E6C30 103 against 2. So label each candidate with the byte patterns of the original that
+   it has (`lea` pair, `cmp r,5`, a second copy of an exit) and keep those that gain a pattern. Test the pattern on the
+   original's bytes and on the current body first; write regex specials as a class (`[\x24]`).
+4. **"0 of 4600 bodies have the pattern" means the construct is wrong**, not that the search was too short. Count distinct codes
+   too: 2280 bodies with 13 codes is a finished direction.
+5. **Ablate the rest of the function** to find what controls a pattern: remove or repeat one statement, test or exit at a time, diagnosis only. The
+   cause is often far from the symptom (0x4712D0, 0x536450).
+6. **Force the one C2 decision first** (`Scripts/c2/whatif/raforce.py`, `prioscan.py`). Exact under force: the shape is right and you
+   look for one missing or surplus reference. Not exact: fix what remains *while forcing*, or the register shuffle hides every gain (0x417A40).
+   Then turn the gap into a count: a priority is the sum over blocks of `N * 2^depth * 2` per reference, so +4 or +6 is one or two uses.
+7. **Then small natural edits in pairs and random sets of 2 to 10**, not one by one (`II12/mix.py`). List 20 to 80 of them: local or
+   no local, getter or field, `||` or two ifs, own exit or shared exit, declaration place. Many matches needed two edits that do
+   nothing alone (0x568DA0 is one). 0x5A2800 and 0x47E0D0 fell within about two minutes each.
+8. After every real step repeat the old grids: neutral spellings stop being neutral. After the match undo each edit alone and keep only what
+   is needed. **Read every winning body**: searches narrow types, swap arguments and change logic.
+9. **Stop** when one decision is left and about 3000 random sets give no new code; write that decision into the WIP note. 0x5AF320 (~2950
+   sets) and 0x58C420 (~9000) are at that point. More permuting does not help there, a new construct might.
+
+### Symptom -> source shape
+Exits, merges and block order
+
+| symptom in the listing or C2 log | source shape that solved it | function, commit |
+|---|---|---|
+| the round-robin register is off by one after an early exit | own copy of the exit at that ONE site, plus the receiver in a local; neither works alone | 0x568DA0 f99a196f |
+| the priority of a parameter is too low by several steps | each failing path has its own copy of the tail (merged late, but its uses count) | 0x417A40 1dd85e2e |
+| many copies of the exit that all use the SAME scratch register | one if/else chain with one exit | 0x5A7950 1c8d52c1 |
+| a callee-saved push stands behind the early return | `int result` and ONE exit behind it | 0x4598F0 1fb14989 |
+| a short tail is copied into every exit | both loops inside one `if (list) {..}` | 0x595FC0 fd62d38f |
+| a merge begins in the middle of the argument pushes; `xor esi,esi .. mov eax,esi` on one failure path | packet local per arm; `ok` set on every path, single return | 0x4312B0 4bcf6240 |
+| a merge that ours does not make | the long arm in `if (target2) {..}`, the short arm last, no shared `goto` label | 0x404850 569e3b81 |
+| one instruction pair in the wrong order after a call | own tail per arm, nested ifs | 0x4712D0 89186844 |
+| shared `mov eax,5` in front of the last good arm | `result` in nested if/else, some early returns stay | 0x586820 79553f03 |
+| exits in the wrong place in a switch | one combined guard; `break` or `return` chosen per case | 0x4C7900 ab4593f3 |
+| a case body has its own tail copy and comes first | write that case first, with its own tail | 0x401930 e87e9f13 |
+| two cases share an exit, a constant loses its register | both cases `break` to one statement behind the switch; `obj` per case | 0x5C56B0 bd16b04d |
+| two tests with one result, more jumps than ours | one arm per reason, `return 1` in every case | 0x566500 4134644d |
+| a chain of tests jumps past a block with no code of its own | one EMPTY arm per reason, then `else if (x == 2)` | 0x4E6C30 b60c5a9e |
+| a constant arm is not threaded into the next test | the test has a second, redundant operand: `if (f && size > 0)` | 0x5CE750 882b0861 |
+| a block is reached from two arms of a chain | flag set in the arms, `if (flag) {..}` behind the chain | 0x4BAFB0 7598d029 |
+| arms in an order that a `goto` cannot give, no flag in the code | `ok = 0; switch {.. ok = 1; break;} if (ok) {..}`: the flag is threaded away late | 0x5C2370 8f79bb91 |
+| tangle of a ternary and `||` | flag set in nested ifs, tested after them | 0x4845F0 d6beadda |
+| bad-tile cases that jump to one place | flags (`blocked`, `open`) with one test behind the switch | 0x4A83B0 368095b7 |
+
+Registers, priorities and reloads
+
+| symptom | source shape | function, commit |
+|---|---|---|
+| `mov eax,[p]; mov eax,[eax+X]`, same register at each step; `cmp r,2` after a load | the member reads of that chain through inline getters, all together | 0x48EFC0 e78ccd8f, 0x419850 707e700b |
+| the field test `->Error()` at 25 creation checks: some sites wrong | the inline at EVERY site, not at some | 0x4D70C0 814e954f |
+| the result of a call is stored to a home that nobody reads | a use that dies later (`if (v == 2) count++` with an unused count) | 0x4D70C0 814e954f |
+| a field is read again at each use, no CSE | inline getter with two equal returns (guess) | 0x4DD780 fd0ea398 |
+| a member is loaded into slots that nobody reads | inline helper that returns 0 on every path (guess) | 0x4C56B0 9fee6795 |
+| `mov eax,ecx` where ours loads straight into eax | ONE read site through a reference (`T*& head = member;`) | 0x488930 d70284e3 |
+| two reloads swapped at a block boundary | a reference or pointer to the member at the first read | 0x5DA7F0 9727eefa, 0x5D9B00 ba511675 |
+| the same | an inline where the code was written out | 0x495AD0 5415eb23, 0x47E0D0 a694309f |
+| the same | `(f & 0x100) \|\| (f & 0x400)` for `f & 0x500`, game object in a local | 0x5A2800 4c37d8e2 |
+| `cmp r,5` on a loaded value, ours has `cmp [m],5` | value in a local that is tested a second time | 0x429A50 3cc9f6c5 |
+| `mov`/`xor` of constants differ from block to block | `while` with the advance written at each skip, not `for`; setters for all fields | 0x5787C0 066e6800 |
+| a priority is exactly one step short, neighbours too | a call result kept in a local and tested again in another block | 0x4E4CE0 211a9ab7 |
+| a priority is far below that of any local | no local: write `(short)x` at each use, the CSE temp has the low priority | 0x47A080 43c135d8 |
+| `this` or `hdc` loses by 1 or 2 | an arm repeated in the source and merged away | 0x4F1440 476ff479 |
+| the same in GDI code | `__declspec(dllimport)` prototypes, not `g_iat_*` variables | 0x4BC750 97d2211c, 0x4BA810 c26d3c2e |
+| a local's priority is too low | declare it inside the guard, use it for the first call | 0x5DF370 9feee6fa |
+| a temp should leave eax free behind a byte test | the test written twice (guess) | 0x5E7330 ff9af53e |
+| a dead load after `test; jle` | an arm that computes the same value again (guess) | 0x4B8FA0 305f8263 |
+| `movsx` above an unrelated `jne` | `int idNum = id;` in front of the earlier test | 0x480C20 c78f884c |
+| a `lea` from an inlined grow is coalesced wrongly | the class's own accessor, not a private copy in the file; one more early return | 0x56E5E0 25c320fc |
+| whole-function register shift with several loops | count the variables: one counter `i` everywhere, or one per phase | 0x4BA810 c26d3c2e, 0x492F80 3adc5cf3 |
+| the same | one `y` / `yb` for all sites, no row pointer; search helper with out-parameters | 0x458120 333125ff, 0x455D00 6c2cffe5 |
+| a value is reloaded though a register has it | reuse the head variables for the best position | 0x4851C0 e93e1ce2 |
+| wrong width of a parameter, all pushes shifted | take the type from the matched override | 0x4A15B0 b066fd48, 0x47ED40 f9a95930 |
+| two argument loads swapped behind a call in a `__stdcall` function | make it a member that does not use `this` (its callers set ecx) | 0x49F1C0 0a6eb57a |
+| the last scratch register or priority is one off | one more or one less named local for a call result or a receiver | 0x561340 5821eae9, 0x45BFD0 2438c67f |
+
+Arithmetic and frame
+
+| symptom | source shape | function, commit |
+|---|---|---|
+| `lea eax,[edx-1]` where ours has `dec` or `inc` | the bound in a named local at the top (`last`, `maxx`) | 0x4C0380 cbc49824, 0x4C3110 41cb5f7e, 0x5633D0 9794f03a |
+| `add r,-0xc`; `lea r,[..-1]` then `dec` | the constants in named locals (`half = 12`) | 0x528570 19e97134 |
+| a preheader has its `lea` / `mov` in another order | the sum in two steps from a local: `y = 0x50; .. y + (i + 1) * 0x23` | 0x447E00 8b10fddc |
+| a counter steps 10, 15, 20 | `r = ring * 5` | 0x5806B0 4c636903 |
+| 32-bit `lea`/`add` on short fields, `cmp di,dx` | corners and parameters are `short`, no copies | 0x52B670 5aedb78d |
+| far edges are computed again, not from the near edge | write the whole sum (`a + b + c + w`) for each edge | 0x4596A0 c8084a81, 0x458960 b588809f |
+| `cmp byte [eax],0` in the original, load and `test` in ours | the constant is the left factor in ONE expression: `6.0f * scale` | 0x456840 f74c6e0f |
+| a float sum is not shared though it "must" be | `x0 = wxa; x0 -= ex;` in two statements | 0x532030 302b6419 |
+| `fild` temp in the wrong slot | `steps = abs((int)dy) * 2` whole in each arm | 0x536450 aedede27 |
+| `fild`/`fdivr` hoisted above the arms | `step` float local, assigned in each arm | 0x48CC70 435f7f3b |
+| x87 differences that are kept in locals in ours only | an inline with the differences written out in the expression, no locals | 0x49D7E0 078f7e31 |
+| a 64-bit value is read twice | a struct of two dwords, cast in the compare | 0x439030 1d5f4125 |
+| struct copy uses other registers | plain struct assignment, not a user `operator=` | 0x4688C0 98d0d31d |
+| the frame is bigger than ours, dead parameter homes stay unused | x and y are ONE struct by value | 0x565E30 4bb96a91 |
+| the frame is one dword short, a slot that nothing touches | a two-element array (`int ids[2]`, `int n[2]`) | 0x417A40 1dd85e2e, 0x4A83B0 368095b7 |
+| two arrays in a frame order that no edit gives | the arrays are in separate blocks and share a slot | 0x4F4920 2cbba973 |
+| the frame order needs more references to a counter | each reject has its own `ids[n++] = id; k++; continue;` | 0x415160 b6fabd5f |
+
+XAudio (VC5)
+
+| symptom | source shape | function, commit |
+|---|---|---|
+| exact x87 tree, other order or registers | the function belongs in another file: split along the library's address ranges | 0x5F8B00 d24af73e, 0x5F5A20 + 0x5F6DB0 296ffd93, 0x5F2C80 845f5604, 0x5F0E20 f8fc0f48 |
+| repeated blocks use different slots | `{ }` with own temporaries for the odd one, one shared set for the others | 0x5F16A0 c596e484 |
+| a slot takes v, v+x, v+x+y | one temporary per half, extended by `+=`; other sums plain | 0x5F1F20 85fa8b48 |
+| a pointer is spilled that ours keeps | one `p++` after the if/else, not one per arm; own `i` per loop | 0x5F5C60 63b94ed1 |
+
+### C2 and VC5 rules found or corrected
+VC6 C2 (addresses in C2.DLL, base 0x10700000)
+- **Reloads at one block boundary come in ascending live-range id** (0x1072002E, 0x107026DB). Ids are reused as a stack; constants get the
+  first ones, then symbols in order of first reference. The replay of the free list had no deviation in 360 functions, and choosing another free id made 0x47E0D0,
+  0x5D9B00, 0x495AD0 and 0x5A2800 exact. So such a swap asks for one web or symbol more or less *earlier*, not for another register.
+- **Dead parameter homes** (0x10744132, 0x10744388): locals are packed into the homes first. If one landed in a home and the new slots still
+  need 0x70 bytes or more, the packing is redone with no homes. Fewer homes (x/y as one struct) can therefore raise the frame.
+- **Shrink-wrapping** needs a single exit behind the early return (0x4598F0).
+- **References are counted before tail merging and threading**, so code that leaves no instruction still raises priorities and slot keys. Each
+  live range referenced in a block raises N for all ranges there; constants and dllimport addresses are live ranges too.
+- **CSE goes one level deep.** An expression over a CSE temp is computed again, an expression over a named variable is shared.
+- `a + b` gives `lea` if both are plain variables, `mov`/`add` if one is a temp (0x107157A8). `lea r,[r-1]` becomes `dec r` when both registers coincide.
+- C1 turns `v += a + b` into `(v + a) + b`, but leaves `v -= a + b` alone.
+- **Joint split** (0x107429EE): with 100 blocks or more and at least 3 ranges that fail at once, C2 cuts all of them at region borders. One early
+  temp then decides the entry registers of the whole function. The log is `AA12/ralg.py`.
+- After each split the priority pass runs again and adds the copy hints again.
+- Inline getters use up the inline budget: a getter too many sends another helper out of line (0x417A40).
+- `cmp byte [m],0` is always split, and folded back only if the scheduler leaves the pair adjacent.
+- `D >= S` and `S <= D` differ for NaN (`test ah,1` / `test ah,0x41`). `T12/nan.py` lists our compares and the original's.
+- (hypothesis) 0x5AF320 and 0x58C420 lack a value that two definitions join and whose test C2 removes after the temp was made.
+
+VC5 SP3 (XAudio), read from the binary and its logs, checked on 0x5F16A0, 0x5F0E20 and 0x5F1F20 unless noted
+- The passes are x87 schedule, x87 stack, frame, final schedule. The x87 order is fixed before spills exist, so spills are a consequence.
+- `a + b` of two memory operands loads the one with the HIGHER symbol number; `b + a` changes nothing. What the file declares above the
+  function decides ties: 0x5F0E20 was exact and scored 197 in the wrong file. Test with the real neighbours in address order.
+- Each parenthesis round a float operation and each float cast is a scheduler node of its own. Search the macro's spelling once for the whole function.
+- A window closes at the first statement end past 80 nodes (81 to 87 seen). Stores through different float pointers keep source order.
+- Slots are tried newest first (VC6: oldest first). One variable has one slot everywhere.
+- `a + b + c` stays left to right, except that C2 forms `a + (b + c)` when `b + c` is a common subexpression. Check the object's tree.
+
+Old text that was wrong is corrected in place: search this file and docs/c2_tools.md for "wave 12".
+- A `volatile` read (0x4B8FA0, 0x5A0640) and "compiler version" (0x586820) were each a source shape in the end. So were the "TU state" of
+  0x5DF370 and the "heap addresses" of 0x47E0D0. So treat "compiler state" as unproven until a source shape has been looked for. VC5 does depend on what
+  the file declares above the function, and one VC6 body (0x5DF040) still matches only as the first of its file.
+- **Open between agents:** a reference to a member changed 0x488930, 0x5DA7F0 and 0x5D9B00, but about 90 forms on 0x5AF320 / 0x58C420 folded to
+  the plain name. Untested explanation: it needs a store or a second value of the same word between two reads.
+- **Open:** where a `default:` arm stands is neutral if all copies of its tail merge (0x417A40, 10 places); otherwise the order of the arms decides which
+  copy survives (0x5DA7F0, 0x401930).
+
+### What is not a match
+- `volatile`, padding locals, dummy declarations, dead locals, `y ? y : y`, a cast that only moves a register. They are fine as a **probe** (how many symbols
+  or references are missing?). Then find the real construct. No commit with them.
+- A test that is meaningless in the source stays a guess even if it matches. Committed ones: 0x5E7330 (doubled test), 0x4C56B0, 0x4DD780, 0x4B8FA0, the unused
+  `count` in 0x4D70C0, `<stdio.h>` in 0x5F5C60 (only the number of declarations above is known).
+- **Mark a guess above the function**: what the binary shows, what it cannot show, which other spellings give the same bytes. The comment of 0x5E7330 is a good example.
+- **A byte match does not prove which call takes an argument, nor int or float, nor that `this` is passed.** VC6 pushes the same bytes for
+  `Outer(Inner(a, b), c)` and `Outer(Inner(a), b, c)`. Functions that had matched were wrong in 346b426f (arguments on the wrong call), ae81cb7d (floats
+  declared int) and 661ae86f (about 50 forwarders without `this`). Run `Scripts/check_calls.py` and `Scripts/check_args.py`.
+- A lower score with another NaN test, sign of zero or signedness is a logic error, not progress.
+
+### Scratch tools worth promoting (nothing moved yet)
+All in `build/mirror/`, which is git-ignored. "vlib" = needs the 40-line `vlib.py` beside it and a mirror in `w/`; `mv` = needs `Scripts/search/mv.py`.
+- `II12/mix.py`: named edits alone, then in random sets, grouped by code. 0x5A2800, 0x47E0D0. vlib. Promote this first.
+- `P12/levers_fixed.py`: sweeps this wave's levers (type, pair, getter, doubled test, guard, uncopy) over a WIP. No match recorded; has a usage text (it names `Scripts/search/levers.py`, which does not exist yet). mv.
+- `BB12/md.py`: unmatched instructions per region with slots masked. Used on 0x5D8B30 (open). vlib.
+- `S12/ps.py`, `H12/pscan.py`: random sample of a grid spec, ranked by byte patterns; ps.py also shows which option a pattern depends on. No match recorded; paths hardcoded. mv.
+- `G12/abl1.py`: turns each return into a goto, one at a time. Diagnosis; paths hardcoded. mv.
+- `K12/abl.py`, `V12/abl.py`: random ablation of statements. Diagnosis. mv; V12's is the shorter.
+- `V12/fr.py`: compile, log and score with colour rows forced, by row or name. vlib and a second mirror `w2/`.
+- `HH12/pr.py` + `ff.py`: colour rows for 50 bodies per compile, score under force. 0x417A40. vlib; ff.py also needs `fr.py`.
+- `FF12/raforce_FF.py`: raforce that can also force unnamed split pieces (`@lr/old=new`). Needs `Scripts/c2/rapatch.py`, keystone.
+- `L12/{lrpatch,lrlog,lrb,stack,why,force}.py`: log and force live-range ids, for swapped reloads. 0x495AD0; rule in `L12/reload_order.md`. One set, own C2 tree.
+- `AA12/ralg.py`: log of colouring, joint splits and regions. Used on 0x4E4CE0. vlib and `w2/`.
+- `GG12/anneal.py`: pool search over choices, best body per code. 0x455D00. Needs its `gg.py`.
+- `KK12/slim.py`: cuts the other marked functions out of a mirror's file, so forced compiles are fast. Needs its `t1.py`.
+- `CC12/g_all.py`: guard probe (each statement under each condition). 0x595FC0. vlib.
+- `MM12/qs/e2.py` + `qs.py`: frame-order simulator, lists the creation orders that give the original's frame. 0x4F4920.
+- `W12/thr.sh`: compiles with another cross-jump limit, shows how many bytes a merge lacks. 0x4BA810; file name and mirror hardcoded.
+- `T12/nan.py`: NaN sense of each float compare. Tied to 0x496480, needs `T12/one.py`; small, rewrite it.
+- `U12/{patch5,extra_ra,ralog5,split5,prio5,sl5,fc,scan}.py`: C2 logs and forcing for VC5. 0x5F5C60; paths hardcoded. `M12/{patch5,ev,ids}.py`: score by exact prefix and symbol numbers. 0x5F1F20.
+- `U12/chk.py`: links one XAudio function at its address, compares all bytes, then runs the original and ours on random state. Needs `E12/t`.
+
+### Still running when this was written
+Agents LL, OO and PP. Add their rows to the tables above, not below this line. Open WIPs with a diagnosis in their note: 0x5AF320, 0x58C420, 0x50A8A0, 0x5D8B30, 0x48F990,
+0x496480, 0x4DE050, 0x527B60.

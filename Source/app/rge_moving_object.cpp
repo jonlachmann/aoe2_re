@@ -2134,6 +2134,12 @@ int RGE_Action_Object::Follow_48F980()
 // priority is open. Its pieces have 132 (first two garrison loops, need <= 72) and 92 (third loop, need <= 79); each loop
 // body adds 80 = two references (vtable load and `this`) * N 5 * weight 4. One reference per loop body would give 52 and
 // 52. No spelling of the virtual call found that counts once (copies, references, inline members, casts all fold back).
+// 2026-12-23 wave 12, agent JJ (149, unchanged): the loop is the one of 0x402230 (matched, same garrison walk). The first piece
+// has 142 from its own part (blocks up to the end of loop 1) and about -10 from loop 2; loop 2 alone is popped late enough, so
+// loop 1 and loop 3 are the open ones. 937 random bodies of the three target sections (lookup, class test, loop, minimum
+// forms) leave loop 3 at 92 every time and loop 1 at 108 or more. A separate local for the lookup, copied to `target` behind
+// loop 1, scores blk 42 to 64, but it stores `target` once at the end, where the original stores it before the null test.
+// Member and free inline loops, references, struct, array and union forms of `target` keep two references per loop body.
 static inline int Count48F990(T48EAE0Pts* p) { return p->count_0c; }
 static inline int Link48F990(C_cluster_4A6990* p) { return p->field_08; }
 static inline int Mode48F990(C_cluster_4A6990* p) { return p->field_0c; }

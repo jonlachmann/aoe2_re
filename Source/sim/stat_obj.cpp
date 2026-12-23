@@ -1586,22 +1586,11 @@ void RGE_Static_Object::DrawOutline_527AE0(PTRINT area, short x, short y)
     }
 }
 
-// 2026-12-23 wave 11 (9): joint search, about 1500 bodies over 11 groups of spellings: nothing below 9.
-// 2026-12-23 wave 12 (9): 15000 bodies of the bar block (all arm orders, sx1/sy1/sy0 spellings, digit blocks): nothing below 9.
-// ralog reading: the original spills sx1 (hp ecx, max edi, `mov eax,[sx1]` in the full arm), so the full arm is probably
-// `sx2 = sx1`; in that form (21) hp takes eax and sx1 edi. Wanted: whatever keeps hp out of eax there.
-// 2026-12-23 wave 12, agent V (9): two decisions, from `sx2 = sx1;` in the full arm (21). (1) The temp that holds master_08 for
-// `max` must colour before hp: forcing its priority 16 -> 50 gives hp ecx, max edi (21 -> 9); the sx0 + 23 temp of this body
-// has the same effect. (2) Not forced, derived: sx1 has no register piece over the sy1 / sy0 statements, so sy1 takes eax and
-// `by` edx, giving `lea eax,[edx-1]; lea edx,[eax-1]`; the early `cmp` follows from that (dec writes flags). 4300 bodies
-// (arm order and spelling, corner locals, clamp, hp / max forms): the lea pair never appears.
-// 2026-12-23 wave 12, agent CC (9): from the `sx2 = sx1` body: half / height / width as constant locals (700), redundant guards on every
-// statement and condition of the bar block (2500) and random ablation of the whole function (1000): the lea pair never appears.
-// 2026-12-23 wave 12, agent HH (9): blind rewrite of the bar gives the `sx2 = sx1;` form (21). There one force does all of V's (1):
-// sy1 from priority 24 to 48 or more takes eax, and hp then gets ecx and max edi (14). What is left after that: sx1 is held in edx over the
-// sy1 / sy0 statements, where the original keeps sx1 and sy1 in memory only (eax, edx, eax, edx are plain scratch picks).
-// `by--; sy1 = by; by--; sy0 = by;` gives hp ecx and max edi without a force, but stores `by` back, which the original does not (25).
-WIP_FUNC(0x527B60)
+// W12 (9 -> MATCH): the bar's half width and height are constant locals as in 0x528570, and the top edge
+// (by - height - 1) is set before the bottom one (by - height). Then no edge but sx0 keeps a register and the full
+// arm loads sx1 again. Proven by the bytes: the order of the two y edges and `height` as a variable; `half` and the
+// names are taken from 0x528570 (a literal 12 gives the same code).
+MATCH_FUNC(0x527B60)
 void RGE_Static_Object::DrawSel_527B60(PTRINT area, short x, short y)
 {
     short sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3;
@@ -1701,13 +1690,15 @@ void RGE_Static_Object::DrawSel_527B60(PTRINT area, short x, short y)
             int max = master_08->hit_points_2a;
             if (max > 0)
             {
-                sx0 = bx - 12;
+                int half = 12;
+                int height = 1;
+                sx0 = bx - half;
                 sx1 = sx0 + 23;
-                sy1 = by - 1;
-                sy0 = sy1 - 1;
+                sy0 = by - height - 1;
+                sy1 = by - height;
                 if (hp == max)
                 {
-                    sx2 = sx0 + 23;
+                    sx2 = sx1;
                     sy2 = 1;
                     sx3 = -1;
                     sy3 = 0;
@@ -1715,7 +1706,7 @@ void RGE_Static_Object::DrawSel_527B60(PTRINT area, short x, short y)
                 else if (hp == 0)
                 {
                     sx2 = -1;
-                    sy2 = hp;
+                    sy2 = 0;
                     sx3 = sx0;
                     sy3 = 1;
                 }

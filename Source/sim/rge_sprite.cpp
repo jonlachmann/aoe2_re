@@ -358,7 +358,7 @@ void __cdecl sub_499BC0(char** dst, char* a, char* b);   // *dst = a + b (alloca
 void __cdecl sub_619860(int color);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "globals.hpp"
-struct S7407B0 { char pad_00[0x78]; short* field_78; };
+struct S7407B0 { char pad_00[PAD(0x78, 152)]; short* field_78; };
 extern S7407B0* g_draw_list_7407b0;
 
 // 0x525B00 — draw the record: lazily load <name>.shp (timed into app stat

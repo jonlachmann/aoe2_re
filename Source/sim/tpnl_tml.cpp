@@ -1110,6 +1110,10 @@ void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 // arm, second position variable, casts: only `y ? y : y` gives 0. `(short)y + hi` gives 1 (movsx): y must arrive as a conversion-like temp.
 // 2026-12-23 wave 12, agent II (4): a blind draft and a grid over its structure (3427 bodies) end in this same body. 48 neutral edits
 // (locals, inline helpers, spellings) alone and in ~2950 random sets of 2 to 10: the `mov edx,[y]; add edx,edi` form never appears.
+// 2026-12-23 wave 12, agent NN (4): y, hi and bottom_198 through references, pointers, small structs and reference-taking helpers
+// (about 60 forms), a height helper with 1 to 3 returns, y += hi per arm, whole sums, splitx: 4 or worse. The y temp needs a value
+// selected by a test that C2 removes late; of 28 conditions only y against 0 goes away without code (a helper with
+// `if (v == 0) return 0; return v;` gives 0 too). Nothing in the binary shows such a test, so it is not used.
 WIP_FUNC(0x5AF320)
 int TRIBE_Panel_Timeline::ColumnBars_5AF320(int col, int x)
 {
