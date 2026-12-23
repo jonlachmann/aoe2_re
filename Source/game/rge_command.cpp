@@ -1819,6 +1819,8 @@ void RGE_Command::Cmd_43CE30(TCmdPoint* cmd)
 // `!= 0` tests, a void* result copy, continue form, do/while count-down (11), accx5/self/slot/argg: 3.
 // 2026-12-22 wave 9 (3): inline Get wrapper, void* result, ids[0], count-down loop (11), armswap/contwrap: 3;
 // prioscan: no (359 compiles).
+// 2026-12-23 wave 10 (3): `Get_43A700(*ids)` also loads the id before `mov ecx,ebx` (edx, 49); the matched 0x43B150
+// has the this-load before its push like ours, the original here pushes first (split load into ecx).
 WIP_FUNC(0x43CEC0)
 void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
 {

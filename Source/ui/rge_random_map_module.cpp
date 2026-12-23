@@ -454,6 +454,8 @@ void RGE_RANDOM_MAP_MODULE::ClearLinks_4BF840()
 // W9-4: orig b = lea [esp+off+0x28] recomputed per outer iteration from a
 // spilled byte-offset IV (LFTR, cmp 0x978); ours a down-counter. bn = &nodes[k+1].next
 // (this/a1 swap), full indexing (33), unsigned k (14), &nodes[k] < end bound (19).
+// 2026-12-23 wave 10 (9): the bound 0x978 = 101 * 24 fits `k < 50` with a = &nodes[2k], b = &nodes[2k+1] as well:
+// 16 (224 bytes), b = a + 1 19, indexed 21; `k = 1; k < 101; k += 2` with b = &nodes[k]: 9.
 WIP_FUNC(0x4BF890)
 void RGE_RANDOM_MAP_MODULE::TestShuffle_4BF890(GridNode4BF6B0* a1)
 {

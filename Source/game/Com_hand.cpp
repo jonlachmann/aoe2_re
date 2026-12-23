@@ -7325,6 +7325,9 @@ void TCommunications_Handler::SendNextFilePacket_4317A0(int player, int a2)
 // init, `p = 0; ++p <=`, a const local, an early `count < 1` / `!count` return (9-10, adds a test): no fix.
 // 2026-12-22 wave 9 (11): `break` for the all-done return (21), p declared before announce / at the top, while form: 11;
 // prioscan: no.
+// 2026-12-23 wave 10 (11): the original's zero-trip `jb` lands past the shared epilogue's `mov eax,1` (0x35D): its #1
+// web is eax and carries the final `return 1` (the other exits enter at the reload); ours colours #1 edi (p's copy
+// hint) and the return is a fresh immediate. An unsigned return type: 11.
 WIP_FUNC(0x431960)
 int C66451C_431960::FileTransferTick_431960()
 {
