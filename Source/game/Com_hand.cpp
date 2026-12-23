@@ -3585,20 +3585,15 @@ void TCommunications_Handler::LogChat_429A10(int player, char* msg)
 #endif
 
 #ifndef MATCHED_NATIVE
-// 2026-12-22 wave 9 (50): a3 assigned after the first if (52), FastSend(a3) (195), comma in the condition (50),
-// inline programState / msg->id accessors (51 / 50), slot pointer for a3 (51); armswap/ifswap: no.
-// 2026-12-23 wave 11, 50: reject/FastSend block copies, state locals, plain log_160c 50..115. Left: +0x1E38 is loaded (eax) before the id (ecx), one more rr pick.
-// 2026-12-23 wave 11 (50 -> 39): the "I" kick test in its own local after a3 is stored, the type log through log_160c. Joint
-// grids (417 + 364 compiles over a3 / msg->id per use, exits, the reject tests, the all-log accessor): nothing below 39. Left: the
-// original lays the kick arm out behind the case 3 body, and one rr phase from the drop logs (0x60B) on.
-WIP_FUNC(0x429A50) // 2724 B, size/layout/frame match; 120 B of scratch-register rotation, all in case 3 (CREATEPLAYERORGROUP): ours stores a3 = msg->id (eax) before loading +0x1E38, the orig loads +0x1E38 into eax, id into ecx and stores after the cmp, so eax/ecx/edx rotate one step through case 3. Tried a local/block-scoped id (lands in a new slot), the store after the reject test, comma/inline forms, a +0x1E38 local
+// 0x429A50 - DirectPlay system messages (player joined / dropped, host change, session lost).
+MATCH_FUNC(0x429A50)
 void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to)
 {
     T429A50Msg* msg = (T429A50Msg*)buf;
     void* scr;
     unsigned int slot;
     int tag;
-    int kick;
+    int state;
     char num[2];
     T429A50Drop m;
     char name[260];
@@ -3610,90 +3605,90 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
     ((Log3Fn_429A50)sub_4378C0)(g_debug_log_669558, "DP Sys Msg %d", msg->type);
     switch (msg->type) {
     case 3:
+        state = programState_1e38;
         a3 = msg->id;
-        kick = programState_1e38 == 5 || turn_10c8 > 6;
-        if (kick) {
-            text_fc5[0] = 'I';
-            FastSend_427550(msg->id, text_fc5, 1, 0, 0, 1);
-            break;
-        }
-        if (!isHost_1c)
-            break;
-        tag = 0xe;
-        if (field_1e31) {
-            num[0] = msg->longName[0];
-            num[1] = 0;
-            if (atoi_5FD067(num) == 1) {
-                if (IsLobbyLaunched_42DBB0()) {
-                    char host[2];
-                    host[0] = host_slot_digit_1179;
-                    host[1] = 0;
-                    slot = atoi_5FD067(host);
+        if (state != 5 && turn_10c8 <= 6) {
+            if (!isHost_1c)
+                break;
+            tag = 0xe;
+            if (field_1e31) {
+                num[0] = msg->longName[0];
+                num[1] = 0;
+                if (atoi_5FD067(num) == 1) {
+                    if (IsLobbyLaunched_42DBB0()) {
+                        char host[2];
+                        host[0] = host_slot_digit_1179;
+                        host[1] = 0;
+                        slot = atoi_5FD067(host);
+                    } else
+                        slot = mySlot_2c40;
                 } else
-                    slot = mySlot_2c40;
-            } else
-                slot = atoi_5FD067(num);
-            ((Log5SFn_429A50)sub_4378C0)(log_160c, 8, "CREATEPLAYERORGROUP: player name %s, NewPlayer %d",
-                                          msg->longName, slot);
-            if (!IsLobbyLaunched_42DBB0()) {
-                if (!recs_2c74[atoi_5FD067(num)].in_use_0 || recs_2c74[atoi_5FD067(num)].kind_4 != 1) {
-                    if (recs_2c74[atoi_5FD067(num)].kind_4 != 1)
-                        ((Log5Fn_429A50)sub_4378C0)(log_160c, 8,
-                            "Rejecting player - mHeaderInfo.playerSave[%d].type = %d", atoi_5FD067(num),
-                            recs_2c74[atoi_5FD067(num)].kind_4);
-                    if (!recs_2c74[atoi_5FD067(num)].in_use_0)
-                        ((Log3LFn_429A50)sub_4378C0)(log_160c, 8,
-                            "Rejecting player because he is not valid in the header");
-                reject:
-                    PostNotify_428460(0x17d3);
-                    text_fc5[0] = 'I';
-                    FastSend_427550(msg->id, text_fc5, 1, 0, 0, 1);
-                    UpdateAllPlayers_42F0E0();
-                    break;
+                    slot = atoi_5FD067(num);
+                ((Log5SFn_429A50)sub_4378C0)(log_160c, 8, "CREATEPLAYERORGROUP: player name %s, NewPlayer %d",
+                                              msg->longName, slot);
+                if (!IsLobbyLaunched_42DBB0()) {
+                    if (!recs_2c74[atoi_5FD067(num)].in_use_0 || recs_2c74[atoi_5FD067(num)].kind_4 != 1) {
+                        if (recs_2c74[atoi_5FD067(num)].kind_4 != 1)
+                            ((Log5Fn_429A50)sub_4378C0)(log_160c, 8,
+                                "Rejecting player - mHeaderInfo.playerSave[%d].type = %d", atoi_5FD067(num),
+                                recs_2c74[atoi_5FD067(num)].kind_4);
+                        if (!recs_2c74[atoi_5FD067(num)].in_use_0)
+                            ((Log3LFn_429A50)sub_4378C0)(log_160c, 8,
+                                "Rejecting player because he is not valid in the header");
+                    reject:
+                        PostNotify_428460(0x17d3);
+                        text_fc5[0] = 'I';
+                        FastSend_427550(msg->id, text_fc5, 1, 0, 0, 1);
+                        UpdateAllPlayers_42F0E0();
+                        break;
+                    }
                 }
-            }
-            if (playerState_1fb4[slot] == 1) {
-                ((Log3LFn_429A50)sub_4378C0)(log_160c, 8, "Rejecting player because his slot is closed");
+                if (playerState_1fb4[slot] == 1) {
+                    ((Log3LFn_429A50)sub_4378C0)(log_160c, 8, "Rejecting player because his slot is closed");
+                    goto reject;
+                }
+                savedPos_2014[me_10e0] = mySlot_2c40;
+                ((Log5Fn_429A50)sub_4378C0)(log_160c, 8, "1: PlayerOptions.SavedPos[%d] = %d", me_10e0,
+                                             savedPos_2014[me_10e0]);
+                tag = atoi_5FD067(num);
+                if (msg->longName[1] == 'N')
+                    array_267C[slot] = 0;
+                else if (msg->longName[1] == 'Y')
+                    array_267C[slot] = 1;
+            } else {
+                for (slot = 1; slot <= count_12d8; slot++)
+                    if (playerState_1fb4[slot] == 0)
+                        goto found;
                 goto reject;
             }
-            savedPos_2014[me_10e0] = mySlot_2c40;
-            ((Log5Fn_429A50)sub_4378C0)(log_160c, 8, "1: PlayerOptions.SavedPos[%d] = %d", me_10e0,
-                                         savedPos_2014[me_10e0]);
-            tag = atoi_5FD067(num);
-            if (msg->longName[1] == 'N')
-                array_267C[slot] = 0;
-            else if (msg->longName[1] == 'Y')
-                array_267C[slot] = 1;
-        } else {
-            for (slot = 1; slot <= count_12d8; slot++)
-                if (playerState_1fb4[slot] == 0)
-                    goto found;
-            goto reject;
-        }
     found:
-        if (!slot || programState_1e38 != 3)
-            goto reject;
-        InitPlayer_42DEC0(slot, msg->id, (int)msg->shortName, (int)msg->longName);
-        dpId_1e44[slot] = a3;
-        playerState_1fb4[slot] = 2;
-        sharedDirty_1e30 = 1;
-        flags_1fdc[slot] = 0;
-        savedPos_2014[me_10e0] = mySlot_2c40;
-        ((Log5Fn_429A50)sub_4378C0)(log_160c, 8, "2: PlayerOptions.SavedPos[%d] = %d", me_10e0,
-                                     savedPos_2014[me_10e0]);
-        savedPos_2014[slot] = tag;
-        ((Log5Fn_429A50)sub_4378C0)(log_160c, 8, "3: PlayerOptions.SavedPos[%d] = %d", slot, tag);
-        UpdatePlayerRange_4256C0();
-        UpdatePlayer_42F130(slot, 1);
-        sharedDirty_1e30 = 1;
-        expectedSerial_1de0[slot] = 0;
-        ClearPlayerGtd_42AF90(slot);
-        SendSharedData_428C20(0, 1);
-        if (!IsLobbyLaunched_42DBB0() && array_267C[slot] && field_1e31) {
-            strcpy(name, text_26cc);
-            SendFileAnnounce_4312B0(slot, name, 2);
+            if (!slot || programState_1e38 != 3)
+                goto reject;
+            InitPlayer_42DEC0(slot, msg->id, (int)msg->shortName, (int)msg->longName);
+            dpId_1e44[slot] = a3;
+            playerState_1fb4[slot] = 2;
+            sharedDirty_1e30 = 1;
+            flags_1fdc[slot] = 0;
+            savedPos_2014[me_10e0] = mySlot_2c40;
+            ((Log5Fn_429A50)sub_4378C0)(log_160c, 8, "2: PlayerOptions.SavedPos[%d] = %d", me_10e0,
+                                         savedPos_2014[me_10e0]);
+            savedPos_2014[slot] = tag;
+            ((Log5Fn_429A50)sub_4378C0)(log_160c, 8, "3: PlayerOptions.SavedPos[%d] = %d", slot, tag);
+            UpdatePlayerRange_4256C0();
+            UpdatePlayer_42F130(slot, 1);
+            sharedDirty_1e30 = 1;
+            expectedSerial_1de0[slot] = 0;
+            ClearPlayerGtd_42AF90(slot);
+            SendSharedData_428C20(0, 1);
+            if (!IsLobbyLaunched_42DBB0() && array_267C[slot] && field_1e31) {
+                strcpy(name, text_26cc);
+                SendFileAnnounce_4312B0(slot, name, 2);
+            }
+            time_34fc[slot] = timeGetTime();
+        } else if (state == 5 || turn_10c8 > 6) {
+            text_fc5[0] = 'I';
+            FastSend_427550(msg->id, text_fc5, 1, 0, 0, 1);
         }
-        time_34fc[slot] = timeGetTime();
         break;
     case 0x21:
         ((Log2Fn_429A50)sub_4378C0)(g_debug_log_669558, "delete player of group.");
