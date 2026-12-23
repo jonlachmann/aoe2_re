@@ -4111,33 +4111,10 @@ int RGE_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, i
 // the best level (then highest prio) is kept. Hits go into four prio-sorted
 // lists (nodes from the +0x310 pools, 64 per level), then are flattened into
 // 0x771F08[64]; returns the count (64 when full).
-// Remaining diff: the 16 list/pool-clear stores use one zero register (edx)
-// that VC6 keeps live into the object loop (`cmp esi,edx` instead of
-// `test esi,esi`); the original clears with two zero registers (ecx for
-// head/spare, edx for tail/hit_used) and no zero across the loop. Moving
-// `x -= clip_left` above the clears fixes the loop but not the split.
-// Also tried (no change): chained `spare[k] = tail[k] = 0`, a `ViewHit* nil`
-// local for the pointer clears; a k-loop clear stays a loop (worse).
-// Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// blk-near 2026-12-18: 13 tries + cached guided_search (no improvement), best blk 37 (baseline), no drop.
-// Tried clears grouped (41), interleaved per level (46), x before clears (66), x between clear groups (37), split count init (37),
-// swap count/found_level decl (39), scoped zero local (37), flatten direct count (44), hu pointer local (37), hoist count_s1 decl (37),
-// layers pointer local (37), hoist count_s1 init (37), return count_s1 directly (37); guided_search 37 -> 37.
-// 2026-12-23 (wave 11, 37 -> 2): the clears are four `for (k = 1; k <= 4; k++) a[k] = 0;` loops (C2 unrolls each like
-// a memset, one zero register per pair) in the order spare, tail, head, hit_used, after x -= rect_l_90; count without
-// a copy. Left: the layer loop's exit reloads `this` before count (the original count first).
-// 2026-12-23 wave 11 (2): joint search over 14 spots and 10 more in pairs (loop counters, exits, guards): 2.
-// 2026-12-23 wave 11, second pass (2): joint search (286 variants: declaration order, count / found_level init, guards, loop
-// forms, pool addressing, count++ forms): 2.
-// 2026-12-23 wave 12, J (2): about 10000 joint bodies, no gain; queued-shape +0x14 / +0x18 as int x / y (as 0x5DC6D0 stores them): 2.
-// Left: the reloads at the layer loop's exit come out in live-range heap order (row, lo, this, count; original count, this), so
-// the original has another number of live ranges earlier. Ablation flips it from many unrelated statements.
-// 2026-12-23 wave 12, L (2): only live-range ids are left: with `this`'s web given the next free id (31 for 19) in C2 the function is exact.
-// Needed: one web more, or one freed id less, before the split round that makes this / count. Extra symbols at any statement
-// and reads through inlines (sets of 1-8): 2.
-// 2026-12-23 wave 12, BB (2): about 35000 more bodies (unlink / insert / find / new node / clamp / rect tests as inlines, exits, clear
-// loops): 2. `k <= 4` in the id search gives the original's reload order but compares with 4; the original has `cmp edx,5`.
-WIP_FUNC(0x5D9B00)
+// 2026-12-23 wave 12, LL (2 -> 0): the new node's pool counter is used through a pointer (`int* up = &hit_used[level]`), as the list
+// head is through `p`. Same instructions, but C2 numbers its live ranges differently, which decides the order of the reloads at
+// the layer loop's exit (count before `this`).
+MATCH_FUNC(0x5D9B00)
 int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {
 #ifndef MATCHED_NATIVE
@@ -4253,11 +4230,12 @@ int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level,
                 spare[level] = n->next;
             else
             {
-                int used = hit_used[level];
+                int* up = &hit_used[level];
+                int used = *up;
                 if (used == 64)
                     continue;
                 n = &hit_pool[level][used];
-                hit_used[level] = used + 1;
+                *up = used + 1;
             }
             n->id = id;
             n->level = (short)level;
