@@ -237,31 +237,6 @@ extern unsigned int g_group_flag_bit5_62096c;
 
 class T5BF820 { public: int Id_5BF820(); };
 
-// 0x46C770 — may member `id` act on `targetId` (-1 none) under the stance:
-// its formation slot point must lie within 2.5 / 5 / 15 of the target edge
-// (or of the unit) for stances 2 / 1 / 0.
-// WIP: this/t swap esi<->edi; the no-target arm's return-0 blocks are shared, the original
-// keeps them inline and cross-jumps only the 15.0 test (flat/goto shapes and permute tried).
-// W8 (71 -> 67): an `st` stance local in the no-target arm inlines its return-0 blocks as in
-// the original, but VC6 then keeps d on the x87 stack (orig: fstp to the id home, fld per
-// test) and the t-arm's 15.0 test is no longer cross-jumped. Arms swapped, nested ifs,
-// else-if chain, d at function scope, a copy local: no fix. W9: a switch on the
-// stance in the no-target arm gives a sub/dec chain (orig: cmp edi,2 / cmp edi,1 /
-// test edi), 69. W11: an inline Far(d, stance) helper for the no-target arm,
-// 63; d still stays on the x87 stack (orig: fstp [id home], fld per test, and the
-// t-arm's 15.0 test cross-jumps into it). (float)(d*1.0), const float&, else-if
-// nesting: no fld.
-static inline int Far_46C770(float d, int st)
-{
-    if (st == 2 && d > 2.5f)
-        return 1;
-    if (st == 1 && d > 5.0f)
-        return 1;
-    if (st == 0 && d > 15.0f)
-        return 1;
-    return 0;
-}
-
 #ifndef MATCHED_NATIVE
 // 0x46C980 — pick the formation type (stance if given, else the active
 // stance, else the current type when pending, else 2/1 from the distance to
@@ -1776,35 +1751,33 @@ int* RGE_Unit_Group::Count_46C750(int i)
     return result;
 }
 
-// 2026-12-21 wave 5 (50 -> 40): d computed by its own if/else before the stance tests (`if (t) d =
-// t->Dist(..); else d = u->Dist(..); if (t) {..} else {..}`, VC6 threads the second test). Left: this and
-// t swap esi/edi; d stays on the x87 stack in the no-target arm (orig: fstp, fld per test).
-// 2026-12-22 (wave 7, 40): the no-target arm in the original keeps d in its [esp+0x14] home (fstp, fld per
-// test) and is not jump-threaded (a failed test goes to the next stance test); the Far helper with d
-// by value/reference/pointer, explicit tests with a cached or re-read stance, and the head-merge shape
-// (Dist in each arm) were all 40..59.
-// 2026-12-22 wave 8 (40): written out in the arm (`if (stance_CC == 2 && d > 2.5f) return 0;` x3, any spelling:
-// nested, !(<=), inline helpers reading g->stance_CC or *d) the no-target arm gets the original's d home
-// (fstp/fld per test) and stance in one register without threading, but the returns become `je` to one shared
-// return 0 where the original falls into dupB copies (58); only the Far(d, st) param form gives the copies.
-// 2026-12-22 wave 8: prioscan: `this` 29 -> 22 (under t) gives 21, no match; Dist/IsIdle/GetMaxRange
-// inline wrappers leave every priority as it is.
-// 2026-12-23 wave 11, 40: about 120 forms of the no-target arm 40..128. Left: that arm needs d in its home and its own copies of `return 0`.
-WIP_FUNC(0x46C770)
+// 0x46C770 — may member `id` act on `targetId` (-1 none) under the stance:
+// its formation slot point must lie within 2.5 / 5 / 15 of the target edge
+// (or of the unit) for stances 2 / 1 / 0.
+// 2026-12-23 wave 11: MATCH (40 -> 0, two joint grids). Early `return 0` guards, d from its own if/else with a second
+// `if (t)` for the tests, the slot array in a local (sl[k].pos), and the no-target tests written out with d in its home.
+MATCH_FUNC(0x46C770)
 int RGE_Unit_Group::InRange_46C770(int id, int targetId)
 {
     RGE_Action_Object* u = World()->GetObject_5EA420(id);
-    if (u) {
-        RGE_Action_Object* t = World()->GetObject_5EA420(targetId);
-        if ((t || targetId == -1) && IsIdle_46E810(1) && stance_CC != 3) {
-            int k;
-            if (form_F0 && (k = form_F0->Find_465BB0(id)) != -1) {
-            TFormSlot* s = &form_F0->slots_0c[k];
+    if (!u)
+        return 0;
+    RGE_Action_Object* t = World()->GetObject_5EA420(targetId);
+    if (!(t || targetId == -1))
+        return 0;
+    if (!IsIdle_46E810(1))
+        return 0;
+    if (stance_CC == 3)
+        return 0;
+    if (form_F0) {
+        int k = form_F0->Find_465BB0(id);
+        if (k != -1) {
+            TFormSlot* sl = form_F0->slots_0c;
             float d;
             if (t)
-                d = t->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
+                d = t->Dist_52B510(sl[k].pos_1c.x, sl[k].pos_1c.z, sl[k].pos_1c.y);
             else
-                d = u->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
+                d = u->Dist_52B510(sl[k].pos_1c.x, sl[k].pos_1c.z, sl[k].pos_1c.y);
             if (t) {
                 if (stance_CC == 2 && d - u->GetMaxRange_128() > 2.5f)
                     return 0;
@@ -1813,14 +1786,16 @@ int RGE_Unit_Group::InRange_46C770(int id, int targetId)
                 if (stance_CC == 0 && d - u->GetMaxRange_128() > 15.0f)
                     return 0;
             } else {
-                if (Far_46C770(d, stance_CC))
+                if (stance_CC == 2 && d > 2.5f)
+                    return 0;
+                if (stance_CC == 1 && d > 5.0f)
+                    return 0;
+                if (stance_CC == 0 && d > 15.0f)
                     return 0;
             }
-            }
-            return 1;
         }
     }
-    return 0;
+    return 1;
 }
 
 // 0x46C910 — adopt a stance (1/2 reset via 0x46C950).
