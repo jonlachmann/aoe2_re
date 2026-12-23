@@ -2,6 +2,7 @@
 // This TU carries the 2 byte-verified entry points. Both are plain global
 // helpers in the original (no this-edge), so they stay static members.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -14,8 +15,8 @@ public:
 // The 0x440F90-0x443800 band is one compressor module (deflate-style LZ77 +
 // Huffman, 32K window, 258-byte max match). Every function is a plain cdecl
 // global working on the state block published in g_comp_state_66A478 (sub_4437F0 sets
-// it). CompState is the guest layout (pointer fields are 32-bit guest
-// pointers): bodies using it stay under #ifndef MATCHED_NATIVE.
+// it). The offsets are the original's;
+// natively the pointer fields are 8 bytes wide.
 #pragma pack(push, 1)
 struct CompState {
     unsigned char window[0x9102];       // +0x0
@@ -42,7 +43,7 @@ struct CompState {
     int bcode[19];                      // +0x376B8
     int cl_37704[0x140];                // +0x37704 code lengths for the RLE pass
     int rle_37C04[0x140];               // +0x37C04 RLE output (symbol, extra) list
-    int f_38104;                        // +0x38104
+    PTRINT f_38104;                     // +0x38104
     int f_38108;                        // +0x38108
     int f_3810C;                        // +0x3810C
     int f_38110;                        // +0x38110
@@ -62,14 +63,14 @@ struct CompState {
     int f_38148;                        // +0x38148
     int f_3814C;                        // +0x3814C
     int f_38150;                        // +0x38150
-    int f_38154;                        // +0x38154
+    PTRINT f_38154;                     // +0x38154
     int f_38158;                        // +0x38158
-    int f_3815C;                        // +0x3815C
+    PTRINT f_3815C;                     // +0x3815C
     int f_38160;                        // +0x38160
-    int f_38164;                        // +0x38164
+    PTRINT f_38164;                     // +0x38164
     int f_38168;                        // +0x38168
-    int f_3816C;                        // +0x3816C
-    int f_38170;                        // +0x38170
+    PTRINT f_3816C;                     // +0x3816C
+    PTRINT f_38170;                     // +0x38170
     int f_38174;                        // +0x38174
     int magic;                          // +0x38178
 };
@@ -86,7 +87,7 @@ extern int g_comp_match_dist_66A9A0;
 extern int g_comp_bitbuf_66A484;
 extern int g_comp_bitcount_6696f0;
 extern int g_comp_flush_failed_66A47C;
-extern int g_comp_outptr_66A488;
+extern PTRINT g_comp_outptr_66A488;
 extern int g_comp_out_room_66A480;
 
 extern unsigned short g_length_code_651520[];

@@ -7,6 +7,7 @@
 // 0x51E7F0, in-memory ctor 0x51E9E0, release 0x51EAE0, hit test 0x51EC30 with
 // the SLP pixel classifier 0x51ECE0, and draw 0x51EFF0. Moved out of
 // sim/free_sim.cpp; the 0x51EB90 frame rect moved in from ui/free_ui.cpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"
@@ -26,7 +27,7 @@ extern char s_655AC8[];
 extern char s_655AC4[];
 extern char __cdecl sub_4BEF00(char* path);
 extern int __cdecl sub_5FDCD4(char* path, int flags);     // _open
-extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
+extern PTRINT __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 
 extern int g_slp_version_655ad0;
 extern TShapeComment51E g_slp_comment_655ad8;

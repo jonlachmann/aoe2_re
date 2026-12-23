@@ -31,31 +31,43 @@ for o in "$B"/Source_*.o; do
   [ -e "$o" ] && ! grep -qxF "$(basename "$o")" "$B/tus_obj.txt" && rm -f "$o" "$o.d" "${o%.o}.err"
 done
 
-ok=0; bad=0
-for f in $(cat "$LIST"); do
-  out=$B/$(echo "$f" | sed 's|/|_|g;s|\.cpp$|.o|')
-  # a TU the original built unoptimised says so in a `// VC6_FLAGS:` line (Scripts/match.py)
-  OPT=-O2
-  head -40 "$R/$f" | grep -q '^// VC6_FLAGS:.*/Od' && OPT=-O0
-  # up to date: the object is newer than the TU and every header it read (clang -MMD list)
-  if [ -f "$out" ] && [ -f "$out.d" ] && [ "$out.d" -nt "$R/$f" ] && \
-     [ -z "$(sed -e 's/^[^:]*://' -e 's/\\$//' "$out.d" | tr ' ' '\n' | grep . | \
-             while read -r d; do [ -e "$d" ] && [ ! "$d" -nt "$out" ] || echo x; done | head -1)" ]; then
-    ok=$((ok+1)); continue
-  fi
-  if "$CC" -x c++ -MMD -MF "$out.d" -std=c++98 -w $OPT -DMATCHED_NATIVE \
-      -fms-extensions -Wno-cast-pointer-to-smaller-type -fno-stack-protector \
-      -I"$R/Source" -I"$R/Source/lifted" -I"$R/Source/host" \
-      -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
-      -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
-      -I"$R/Source/engine-late" \
-      -c "$R/$f" -o "$out" 2>"$B/$(basename "$out" .o).err"; then
-    ok=$((ok+1))
-  else
-    bad=$((bad+1))
-    echo "FAIL $f"
-  fi
-done
+# VC6's rules for the code it compiled: no type-based aliasing, ints wrap, no fused multiply-add
+# (which would also change simulation results between CPUs). Same in Scripts/stub_map.py.
+SEM="-fno-strict-aliasing -fwrapv -ffp-contract=off"
+[ "$(cat "$B/flags" 2>/dev/null)" = "$SEM" ] || rm -f "$B"/Source_*.o
+echo "$SEM" > "$B/flags"
+
+# compile_one FILE: prints ok or FAIL FILE
+cat > "$B/compile_one.sh" <<'SH'
+f=$1
+out=$B/$(echo "$f" | sed 's|/|_|g;s|\.cpp$|.o|')
+# a TU the original built unoptimised says so in a `// VC6_FLAGS:` line (Scripts/match.py)
+OPT=-O2
+head -40 "$R/$f" | grep -q '^// VC6_FLAGS:.*/Od' && OPT=-O0
+# up to date: the object is newer than the TU and every header it read (clang -MMD list)
+if [ -f "$out" ] && [ -f "$out.d" ] && [ "$out.d" -nt "$R/$f" ] && \
+   [ -z "$(sed -e 's/^[^:]*://' -e 's/\\$//' "$out.d" | tr ' ' '\n' | grep . | \
+           while read -r d; do [ -e "$d" ] && [ ! "$d" -nt "$out" ] || echo x; done | head -1)" ]; then
+  echo ok; exit 0
+fi
+# a failed compile must not leave the old object to be linked
+rm -f "$out"
+if "$CC" -x c++ -MMD -MF "$out.d" -std=c++98 -w $OPT $SEM -DMATCHED_NATIVE \
+    -fms-extensions -Wno-cast-pointer-to-smaller-type -fno-stack-protector \
+    -I"$R/Source" -I"$R/Source/lifted" -I"$R/Source/host" \
+    -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
+    -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
+    -I"$R/Source/engine-late" \
+    -c "$R/$f" -o "$out" 2>"${out%.o}.err"; then
+  echo ok
+else
+  echo "FAIL $f"
+fi
+SH
+export R B CC SEM
+xargs -P "${JOBS:-4}" -n 1 sh "$B/compile_one.sh" < "$LIST" > "$B/compile.txt"
+grep '^FAIL' "$B/compile.txt" || true
+ok=$(grep -c '^ok' "$B/compile.txt" || true); bad=$(grep -c '^FAIL' "$B/compile.txt" || true)
 echo "matched TUs compiled: $ok ok, $bad failed (objects in $B)"
 
 # PE-named forwarding aliases for matched bodies (generated TU outside the
@@ -74,14 +86,17 @@ else
   echo "PE alias TU: FAILED (see $B/matched_pe_aliases.err)"
   head -5 "$B/matched_pe_aliases.err"
 fi
-# The statically linked CRT functions the game calls by address name, on the host's libc.
-if "$CC" -std=c++98 -w -O2 -I"$R/Source" \
-    -c "$R/Source/host/matched_crt.cpp" -o "$B/matched_crt.o" 2>"$B/matched_crt.err"; then
-  echo "native CRT TU compiled"
-else
-  echo "native CRT TU: FAILED (see $B/matched_crt.err)"
-  head -5 "$B/matched_crt.err"
-fi
+# The statically linked CRT functions the game calls by address name, on the host's libc,
+# and its file functions on POSIX (zlib stands in for the x86 inflater).
+for n in matched_crt matched_files; do
+  if "$CC" -std=c++98 -w -O2 $SEM -I"$R/Source" \
+      -c "$R/Source/host/$n.cpp" -o "$B/$n.o" 2>"$B/$n.err"; then
+    echo "native $n compiled"
+  else
+    echo "native $n: FAILED (see $B/$n.err)"
+    head -5 "$B/$n.err"
+  fi
+done
 if "$CC" -std=c++98 -w -O2 -I"$R/Source" -I"$R/Source/host" \
     -c "$R/Source/host/matched_guest_image.cpp" -o "$B/matched_guest_image.o" \
     2>"$B/matched_guest_image.err"; then
@@ -279,6 +294,9 @@ for o in objs:
         if s:
             und.add(s)
 allow = {w for l in open(root + "/Scripts/host_symbols.txt") if not l.startswith("#") for w in l.split()}
+# what the native host files import is the host's by construction (a missing one fails the link)
+for n in ("matched_crt", "matched_files"):
+    allow |= set(subprocess.run(["nm", "-u", B + "/%s.o" % n], capture_output=True, text=True).stdout.split())
 extern = sorted(s for s in und if not s.startswith("_g_") and s not in defined)
 funs = [s for s in extern if s not in allow and s != "_gTab_741758"]
 data = [s for s in extern if s == "_gTab_741758"]
@@ -303,12 +321,26 @@ for o in $OBJ; do ALLOBJ="$ALLOBJ $o"; done
 # shellcheck disable=SC2086
 if "$CC" -std=c++98 -w -O2 -Wl,-no_pie -I"$R/Source" \
     "$B/matched_globals.o" "$B/matched_stubs.o" $ALLOBJ \
-    "$R/Scripts/matched_probe_globals.cpp" -o "$B/probe_all" 2>"$B/link_all.err"; then
+    "$R/Scripts/matched_probe_globals.cpp" -lz -o "$B/probe_all" 2>"$B/link_all.err"; then
   "$B/probe_all"
   echo "all matched objects linked: $(echo "$ALLOBJ" | wc -w | tr -d ' '); probe_all: OK"
 else
   echo "all matched objects link: FAILED (see $B/link_all.err)"
   head -8 "$B/link_all.err"
+fi
+# The file layer, archive reader and save compression, on the same full link.
+# shellcheck disable=SC2086
+if "$CC" -std=c++98 -w -O1 -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
+    "$B/matched_globals.o" "$B/matched_stubs.o" $ALLOBJ \
+    "$R/Scripts/matched_files_test.cpp" -lz -o "$B/files_test" 2>"$B/link_files.err"; then
+  if "$B/files_test" "$R/game" "${AOE_BIN:-$R/reference/AOE2.EXE}"; then
+    echo "files test: OK"
+  else
+    echo "files test: FAILED"
+  fi
+else
+  echo "files test link: FAILED (see $B/link_files.err)"
+  head -8 "$B/link_files.err"
 fi
 
 # Stage 3: portable guest-VA access layer (ADDR) under -DMATCHED_NATIVE.

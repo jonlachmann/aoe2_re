@@ -6,8 +6,7 @@
 // - vsprintf 0x5FD11E: callers pass `(char*)&fmt + 4`, the VC6 stack layout, not a va_list.
 // - the C-linkage sub_5FCE14: TUs declare it both fixed-arity and variadic, and arm64 passes
 //   those differently. Same for the forms that carry pointers as int (sub_5FCE14_3 and up).
-// - files (open/read/fopen/fscanf/findfirst..): they belong together, with the platform
-//   layer's path mapping. With open still a stub, a real read would use descriptor 0.
+// Files are in matched_files.cpp.
 #include <ctype.h>
 #include <stdarg.h>
 #include <stdio.h>

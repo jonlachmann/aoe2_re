@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x522C70, 0x522CD0, 0x522D20, 0x522D90, 0x522E10, 0x522E30, 0x522E90, 0x522EB0, 0x522F90, 0x522FF0, 0x523060, 0x5230F0, 0x5234B0, 0x5235A0, 0x523700, 0x523750, 0x5237A0, 0x5239A0.
 
 // ---- from Source/sim/C_cluster_5200F0.cpp
+#include "ptrint.h"
 #include "C_cluster_5200F0.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_cluster_520170.hpp"
@@ -270,7 +271,7 @@ struct TWavHdr520 {
     unsigned long data, dataSize;
 };
 struct TDSBufDesc520 { unsigned long dwSize, dwFlags, dwBufferBytes, dwReserved; TWavFmt520* lpwfxFormat; };
-extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
+extern PTRINT __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 
 MATCH_FUNC(0x5200F0)
 TSoundMixer* TSoundMixer::M_5200F0(int a1, int a2)

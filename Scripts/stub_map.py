@@ -48,14 +48,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "build", "stub_map")
 # same flags as Scripts/build_matched.sh: inlining decides which symbols stay undefined
 CFLAGS = ["-x", "c++", "-std=c++98", "-DMATCHED_NATIVE", "-fms-extensions",
-          "-Wno-cast-pointer-to-smaller-type", "-fno-stack-protector"]
+          "-Wno-cast-pointer-to-smaller-type", "-fno-stack-protector",
+          "-fno-strict-aliasing", "-fwrapv", "-ffp-contract=off"]
 INCLUDES = ["Source"] + ["Source/" + d for d in
                          ("lifted", "host", "ui", "game", "gfx", "sim", "app", "crt", "engine-late")]
 # symbols build_matched.sh leaves to the system libraries
 with open(os.path.join(ROOT, "Scripts", "host_symbols.txt")) as f:
     ALLOW = {w for line in f if not line.startswith("#") for w in line.split()}
 PE_ALIASES = "Source/host/matched_pe_aliases.cpp"
-NATIVE_CRT = "Source/host/matched_crt.cpp"
+NATIVE = ["Source/host/matched_crt.cpp", "Source/host/matched_files.cpp"]
 KINDS = ("view", "signature", "hidden", "member", "no_body", "import")
 
 
@@ -239,13 +240,15 @@ def main():
     fmap = json.load(open(os.path.join(ROOT, "data", "function_map.json")))
     body_file = {int(r["address"], 16): r["file"] for r in fmap if r.get("file")}
     sources = sorted({r["file"] for r in fmap if r.get("state") in ("matched", "wip") and r.get("file")})
-    tus = sources + [PE_ALIASES, NATIVE_CRT]
+    tus = sources + [PE_ALIASES] + NATIVE
 
     failed = {}
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as ex:
         if not args.no_compile:
             failed = {s: err for s, err in ex.map(compile_one, tus) if err}
         tables = list(ex.map(nm, [s for s in tus if os.path.exists(obj_path(s))]))
+    # what the native host files import is the host's by construction, as in build_matched.sh
+    ALLOW.update(s for src, und, _ in tables if src in NATIVE for s in und)
     missing = [s for s in tus if not os.path.exists(obj_path(s)) and s not in failed]
     failed.update((s, "no object") for s in missing)
 

@@ -126,6 +126,22 @@ void* __cdecl memmove_5FE7E0(void*, const void*, unsigned);
 long __cdecl findfirst_5FEB15(const char*, void*);
 // 0x5FEBDF (__findnext)
 int __cdecl findnext_5FEBDF(long, void*);
+#ifdef MATCHED_NATIVE
+// Callers declare struct _finddata_t with long fields, 8 bytes here: go by where the name is.
+// A raw char buffer has the 32-bit layout.
+long FindFirstData(const char* spec, void* out, int name_offset);
+int FindNextData(long h, void* out, int name_offset);
+template <class T> inline long findfirst_5FEB15(const char* spec, T* out)
+{
+    return FindFirstData(spec, out, (int)__builtin_offsetof(T, name));
+}
+template <class T> inline int findnext_5FEBDF(long h, T* out)
+{
+    return FindNextData(h, out, (int)__builtin_offsetof(T, name));
+}
+inline long findfirst_5FEB15(const char* spec, char* out) { return FindFirstData(spec, out, 20); }
+inline int findnext_5FEBDF(long h, char* out) { return FindNextData(h, out, 20); }
+#endif
 // 0x5FED10 (_strncat)
 char* __cdecl strncat_5FED10(char*, const char*, unsigned);
 // 0x5FEE50 (_strchr)

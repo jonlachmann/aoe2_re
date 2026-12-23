@@ -47,7 +47,7 @@ extern "C" int LoadGuestImage(const char* path)
     for (unsigned i = 0; i < numsects; i++)
     {
         const unsigned char* s = raw + sectable + i * 40;
-        unsigned va = get32(s + 12);
+        unsigned va = base + get32(s + 12);
         unsigned vsize = get32(s + 8);
         unsigned rsize = get32(s + 16);
         unsigned rptr = get32(s + 20);

@@ -6,6 +6,7 @@
 // free_gfx — gfx-region free functions migrated from Source/simple.
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
+#include "ptrint.h"
 #include "app/C_vt61DA40.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_TribePopUpHelp.hpp"
@@ -63,7 +64,7 @@ struct TLogPal44 {
 extern TPalFix44 g_palette_fixes_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int __cdecl sub_5FDCD4(char* path, int flags);
-extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
+extern PTRINT __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 void __cdecl sub_446D50(void* hpal);   // defined below
 extern void __cdecl sub_446D50(void* pal);
 

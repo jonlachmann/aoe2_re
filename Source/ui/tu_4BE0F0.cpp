@@ -7,7 +7,7 @@
 extern T4BE3B0Node* g_io_nodes_73facc;
 
 #include "crt/win32_imports.hpp"
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern int __cdecl sub_5FDCD4(char* path, int flags);                  // _open
 
 struct TDrsHeader4BE0F0 {
@@ -16,29 +16,29 @@ struct TDrsHeader4BE0F0 {
 };
 
 extern int __cdecl sub_5ED915();
-extern int __cdecl sub_5ED91B(int src, int srcoff, int* srclen, int dst, int dstoff,
-                              int* dstlen, int work, int flag);
+extern int __cdecl sub_5ED91B(PTRINT src, int srcoff, int* srclen, PTRINT dst, int dstoff,
+                              int* dstlen, PTRINT work, int flag);
 extern int g_io_check_off_6539ac;
 extern int g_6539b0;
 extern int g_io_read_total_73fe18;
 extern int g_io_fd_73fe1c;
 extern int g_io_src_pos_73fe20;
-extern int g_io_comp_73fe24;
+extern PTRINT g_io_comp_73fe24;
 extern int g_io_buf_pos_73fe28;
-extern int g_io_buf_ptr_73fe2c;
+extern PTRINT g_io_buf_ptr_73fe2c;
 extern unsigned char g_io_mode_73fe30;
-extern int g_io_buf_73fe34;
-extern int g_io_src_buf_73fe38;
+extern PTRINT g_io_buf_73fe34;
+extern PTRINT g_io_src_buf_73fe38;
 extern int g_io_remaining_73fe3c;
 extern int g_73fe40;
 
-int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5, int* a6);   // defined below
+int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, PTRINT* a5, int* a6);   // defined below
 // 0x4BE490 — locate a resource through the matched 0x4BE3B0 lookup, which
 // fills (fd, pos, inline, size) into the dead parameter slots. Inline hit:
 // *a3 = 0, return pos + inline. Otherwise *a3 = 1, allocate size bytes
 // (0x5F8F80), _lseek(fd, pos, 0) and _read(fd, p, size); return p only when
 // the read returned size. *a4 receives size on both hit paths.
-extern int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5,
+extern int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, PTRINT* a5,
                               int* a6);
 
 // 0x4BE650 — load one animation resource: locate the record through
@@ -52,17 +52,17 @@ extern int (__stdcall* g_iat_VirtualFree_61C11C)(int a1, int a2, int a3);
 // 0x4BE760 — allocate the +0x73FE18..+0x73FE3C global table: reserve a1/a2
 // bytes, install the two 0x10000-byte blocks, zero the counters and return the
 // allocation size (also on failure).
-extern int __cdecl sub_5FDCD4(int a1, int a2);
+extern int __cdecl sub_5FDCD4(char* a1, int a2);
 
 // 0x4BE7E0 — 0x4BE760 with the three-argument _open (path, flags, mode).
-extern int __cdecl sub_5FDCD4(int a1, int a2, int a3);
+extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);
 
 // 0x4BE860 — close/clean the 0x73FE18 file cache: when the ready byte is 1 and
 // the +0x24 handle is live, run the 0x440F90(handle,0,0,1) probe (a result of 2
 // marks +0x40), release through 0x4437F0, set +0x1C to -1 and free the three
 // +0x24/+0x34/+0x38 blocks, then hand `a1` to 0x5FDA2B and return its result.
-extern int __cdecl sub_440F90(int a1, int a2, int a3, int a4);
-extern void __cdecl sub_4437F0(int a1);
+extern int __cdecl sub_440F90(PTRINT state, void* buf, int n, int flush);
+extern void __cdecl sub_4437F0(PTRINT a1);
 
 // 0x4BEBD0 — write n bytes to the cached file fd. Uncompressed mode: plain
 // _write (nonpositive result sets the 0x73FE40 error flag). Compressed mode:
@@ -70,9 +70,8 @@ extern void __cdecl sub_4437F0(int a1);
 // (0x443810, output through 0x4BEBA0 in 64 KiB blocks), then deflate buf
 // (0x440F90); result 2 sets the error flag.
 extern int __cdecl sub_443960();
-extern void __cdecl sub_443810(int state, int level, int a3, int a4, int out, int outlen,
+extern int __cdecl sub_443810(PTRINT state, int level, int a3, int a4, PTRINT out, int outlen,
                                int (__cdecl* flush)(void*, int));
-extern int __cdecl sub_440F90(int state, void* buf, int n, int flush);
 
 
 // 0x4BE0F0 — register a DRS archive: path = dir + name. use_file == 0 maps
@@ -118,7 +117,7 @@ void __cdecl sub_4BE0F0(char* name, char* ftype, char* dir, int use_file)
     if (use_file == 0)
     {
         node->field_4 = -1;
-        node->field_0 = (int)view;
+        node->field_0 = (PTRINT)view;
         node->header_8 = (T4BE3B0Record*)view;
     }
     else
@@ -179,7 +178,7 @@ void __cdecl sub_4BE300(char* name)
 // Outputs start at -1/0; a hit writes node keys and sub-entry fields and
 // returns 1. The head load sits before the output stores in the source.
 MATCH_FUNC(0x4BE3B0)
-int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5, int* a6)
+int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, PTRINT* a5, int* a6)
 {
     T4BE3B0Node* node = g_io_nodes_73facc;
     *a3 = -1;
@@ -213,10 +212,12 @@ int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5, int* a6)
 }
 
 MATCH_FUNC(0x4BE490)
-int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4)
+PTRINT __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4)
 {
-    int fd, pos, inl, size;
-    int p;
+    int fd, pos;
+    PTRINT inl;
+    int size;
+    PTRINT p;
     *a3 = -1;
     *a4 = 0;
     if (!sub_4BE3B0(a1, a2, &fd, &pos, &inl, &size))
@@ -230,12 +231,12 @@ int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4)
     else
     {
         *a3 = 1;
-        p = (int)malloc_5F8F80(size);
+        p = (PTRINT)malloc_5F8F80(size);
         *a4 = size;
         if (!p)
             return p;
         lseek_5FDFB5(fd, pos, 0);
-        if (read_5FDADE(fd, p, size) != size)
+        if (read_5FDADE(fd, (void*)p, size) != size)
             return 0;
     }
     return p;
@@ -252,7 +253,7 @@ int __cdecl sub_4BE550(int tag, int id, char* name, void** out)
     int size;
     char path[260];
     *out = 0;
-    int p = sub_4BE490(tag, id, &flag, &size);
+    PTRINT p = sub_4BE490(tag, id, &flag, &size);
     if (!p)
         return p;
     if (!GetTempPathA(0x104, path))
@@ -274,7 +275,7 @@ int __cdecl sub_4BE550(int tag, int id, char* name, void** out)
 MATCH_FUNC(0x4BE650)
 int __cdecl sub_4BE650(int tag, int id, char* name)
 {
-    int p = sub_4BE490(tag, id, &tag, &id);
+    PTRINT p = sub_4BE490(tag, id, &tag, &id);
     void* f;
     if (!p)
         return p;
@@ -296,8 +297,10 @@ release:
 MATCH_FUNC(0x4BE6D0)
 int __cdecl sub_4BE6D0(int a1, int a2)
 {
+#ifndef MATCHED_NATIVE   // VirtualFree(MEM_DECOMMIT) of part of a mapped view: always fails
     if (a1 && a2 > 0)
         return g_iat_VirtualFree_61C11C(a1, a2, 0x4000);
+#endif
     return 0;
 }
 
@@ -309,8 +312,8 @@ int __cdecl sub_4BE700(int fd, int size)
     g_io_mode_73fe30 = 2;
     g_io_buf_pos_73fe28 = 0;
     void* h = calloc_5F8FF0(0x10000, 1);
-    g_io_buf_73fe34 = (int)h;
-    g_io_buf_ptr_73fe2c = (int)h;
+    g_io_buf_73fe34 = (PTRINT)h;
+    g_io_buf_ptr_73fe2c = (PTRINT)h;
     g_io_src_buf_73fe38 = 0;
     g_io_comp_73fe24 = 0;
     g_io_fd_73fe1c = fd;
@@ -319,7 +322,7 @@ int __cdecl sub_4BE700(int fd, int size)
 }
 
 MATCH_FUNC(0x4BE760)
-int __cdecl sub_4BE760(int a1, int a2)
+int __cdecl sub_4BE760(char* a1, int a2)
 {
     int r = sub_5FDCD4(a1, a2);
     if (r < 0)
@@ -327,8 +330,8 @@ int __cdecl sub_4BE760(int a1, int a2)
     g_io_mode_73fe30 = 2;
     g_io_buf_pos_73fe28 = 0;
     void* h = calloc_5F8FF0(0x10000, 1);
-    g_io_buf_73fe34 = (int)h;
-    g_io_buf_ptr_73fe2c = (int)h;
+    g_io_buf_73fe34 = (PTRINT)h;
+    g_io_buf_ptr_73fe2c = (PTRINT)h;
     g_io_src_buf_73fe38 = 0;
     g_io_comp_73fe24 = 0;
     g_io_fd_73fe1c = r;
@@ -341,7 +344,7 @@ int __cdecl sub_4BE760(int a1, int a2)
 }
 
 MATCH_FUNC(0x4BE7E0)
-int __cdecl sub_4BE7E0(int a1, int a2, int a3)
+int __cdecl sub_4BE7E0(char* a1, int a2, int a3)
 {
     int r = sub_5FDCD4(a1, a2, a3);
     if (r < 0)
@@ -349,8 +352,8 @@ int __cdecl sub_4BE7E0(int a1, int a2, int a3)
     g_io_mode_73fe30 = 2;
     g_io_buf_pos_73fe28 = 0;
     void* h = calloc_5F8FF0(0x10000, 1);
-    g_io_buf_73fe34 = (int)h;
-    g_io_buf_ptr_73fe2c = (int)h;
+    g_io_buf_73fe34 = (PTRINT)h;
+    g_io_buf_ptr_73fe2c = (PTRINT)h;
     g_io_src_buf_73fe38 = 0;
     g_io_comp_73fe24 = 0;
     g_io_fd_73fe1c = r;
@@ -366,9 +369,9 @@ MATCH_FUNC(0x4BE860)
 int __cdecl sub_4BE860(int a1)
 {
     extern unsigned char g_io_mode_73fe30;
-    extern int g_io_comp_73fe24;
-    extern int g_io_buf_73fe34;
-    extern int g_io_src_buf_73fe38;
+    extern PTRINT g_io_comp_73fe24;
+    extern PTRINT g_io_buf_73fe34;
+    extern PTRINT g_io_src_buf_73fe38;
     extern int g_io_fd_73fe1c;
     if (a1 >= 0)
     {
@@ -382,17 +385,17 @@ int __cdecl sub_4BE860(int a1)
         g_io_fd_73fe1c = -1;
         if (g_io_buf_73fe34 != 0)
         {
-            free_5F90B0(g_io_buf_73fe34);
+            free_5F90B0((void*)g_io_buf_73fe34);
             g_io_buf_73fe34 = 0;
         }
         if (g_io_comp_73fe24 != 0)
         {
-            free_5F90B0(g_io_comp_73fe24);
+            free_5F90B0((void*)g_io_comp_73fe24);
             g_io_comp_73fe24 = 0;
         }
         if (g_io_src_buf_73fe38 != 0)
         {
-            free_5F90B0(g_io_src_buf_73fe38);
+            free_5F90B0((void*)g_io_src_buf_73fe38);
             g_io_src_buf_73fe38 = 0;
         }
         return close_5FDA2B(a1);
@@ -457,9 +460,9 @@ void __cdecl sub_4BE980(int fd, void* buf, int n)
     if (g_io_mode_73fe30)
     {
         int work = sub_5ED915();
-        g_io_comp_73fe24 = (int)calloc_5F8FF0(work, 1);
-        g_io_src_buf_73fe38 = (int)calloc_5F8FF0(g_io_remaining_73fe3c, 1);
-        read_5FDADE(fd, g_io_src_buf_73fe38, g_io_remaining_73fe3c);
+        g_io_comp_73fe24 = (PTRINT)calloc_5F8FF0(work, 1);
+        g_io_src_buf_73fe38 = (PTRINT)calloc_5F8FF0(g_io_remaining_73fe3c, 1);
+        read_5FDADE(fd, (void*)g_io_src_buf_73fe38, g_io_remaining_73fe3c);
         srclen = g_io_remaining_73fe3c;
         g_io_src_pos_73fe20 = 0;
         dstlen = 0x10000;
@@ -515,7 +518,7 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n)
     {
         g_io_mode_73fe30 = 1;
         int size = sub_443960();
-        g_io_comp_73fe24 = (int)calloc_5F8FF0(size, 1);
+        g_io_comp_73fe24 = (PTRINT)calloc_5F8FF0(size, 1);
         sub_443810(g_io_comp_73fe24, 0x4b, 2, 1, g_io_buf_73fe34, 0x10000, sub_4BEBA0);
     }
     if (sub_440F90(g_io_comp_73fe24, buf, n, 0) == 2)

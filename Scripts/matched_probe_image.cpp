@@ -40,6 +40,13 @@ int main()
     failures += checkEqual("g_game_6645c4", g_game_6645c4, 0x6645C4);
     failures += checkEqual("g_vt_62AAE0", g_vt_62AAE0, 0x62AAE0);
 
+    // equal is not enough: an image that loaded no section is equal to nothing but zeros
+    if (*(int*)ADDR(0x6539ac) != 1)
+    {
+        printf("guest image has no .data contents\n");
+        failures++;
+    }
+
     // ADDR must leave a pointer already inside the image unchanged.
     void* p = ADDR(0x61C000);
     void* q = ADDR_impl(p);

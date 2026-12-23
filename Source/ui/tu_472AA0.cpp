@@ -21,7 +21,7 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern char __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern void __cdecl sub_499C40(void** a1, char* a2);
-extern int __cdecl sub_4BE760(int a1, int a2);
+extern int __cdecl sub_4BE760(char* a1, int a2);
 extern int __cdecl sub_4BE860(int a1);
 #include "app/C_vt61C62C.hpp"
 #include "gfx/T464FD0.hpp"
@@ -117,7 +117,7 @@ char C_cluster_472AA0::LoadPlayer_472B20(int a1, int a2)
     if (v8 == 0)
         v8 = g_str_empty_662BE0;
     sub_5FCE14(FileName, g_str_s_s_hki_652D60, v8, v7);
-    v9 = sub_4BE760((int)FileName, 0x8000);
+    v9 = sub_4BE760(FileName, 0x8000);
     if (v9 > -1)
     {
         Load_472C10(v9);
