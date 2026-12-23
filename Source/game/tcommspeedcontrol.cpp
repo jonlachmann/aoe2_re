@@ -782,6 +782,7 @@ void TSavedGameList::M_438FD0(char* dst, R438FD0Data* src)
 // t < x / !(x <= t) / signed __int64 compare forms.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W9-5: `best = j; t = tmp[best].time_8;` still CSEs (84). Park candidate.
+// 2026-12-23 wave 11 (55): partial form search (compare, loop and copy spellings of the sort): best 55.
 WIP_FUNC(0x439030)
 void TSavedGameList::Scan_439030()
 {

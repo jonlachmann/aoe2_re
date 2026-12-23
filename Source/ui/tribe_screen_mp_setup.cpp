@@ -644,6 +644,7 @@ static inline TSound_Driver* Snd_4F6610() { return g_game_6645c4->soundManager_9
 // counts, slot membership or creation order of the existing slots gives the original's (spec before num
 // AND this before $T); only an extra slot created between the 4-byte slots and num does, which would
 // grow the frame (the original's is ours): the table or the sort model is incomplete for this one.
+// 2026-12-23 wave 11 (6): declaration-order / `= 0` search over the top locals, 93 forms: best 6.
 WIP_FUNC(0x4F4920)
 C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 {

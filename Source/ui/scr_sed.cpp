@@ -6398,6 +6398,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
 // swap half/below decl order (30), move below assignment before GetHeight computation (68); guided_search 30 -> 30.
 // wave 6 2026-12-21: block-local k, `field_a54[i++]`, `i++` in the for header, a do-while for either
 // loop, `field_a54[i - 7]` for a38, a `q = &field_a54[i]` pointer: 21..25 (the per-row base stays).
+// 2026-12-23 wave 11 (21): partial form search (x/y loop forms, `below` placement, declaration orders): best 21.
 WIP_FUNC(0x511830)
 void TRIBE_Screen_Sed::Layout_511830()
 {

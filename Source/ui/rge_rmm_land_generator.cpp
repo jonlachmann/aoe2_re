@@ -94,6 +94,7 @@ public:
 // wave 6 2026-12-21: ralog -l of the plain `j > ya + 1`: ya has its own range (ecx) and the reload
 // plus the add are coalesced into it (no local pick at all), so the original's separate `lea eax`
 // is a different range shape for ya, not an rr pick; swapcmp/zsweep/hoistdecl: no change.
+// 2026-12-23 wave 11 (2): 262 whole-body forms: best 2 (`lea eax,[ecx+1]` in the original, `inc ecx` in ours).
 WIP_FUNC(0x4C3110)
 unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, int x, int y)
 {

@@ -3823,6 +3823,7 @@ void __cdecl XaL1ReadScf_5F8900(void* b, XaL1* s)
 // x87 shape exactly (fild; fld table; fadd st(1); ...; fstp st(0)) but the table index then loads
 // into eax after the conversion store (orig ecx before it), 34; a k = bits local (50), a table
 // pointer (37), function scope f, f + table, cast forms (16 combos): 34-44. pickdiff: no rr break.
+// 2026-12-23 wave 11 (29): 200 joint forms (value / index locals, scopes, store spelling, sum order): best 29.
 WIP_FUNC(0x5F8B00)
 void __cdecl XaL1ReadSamples_5F8B00(void* b, XaL1* s)
 {

@@ -3266,6 +3266,7 @@ void TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
 // idx`, `(unsigned)idx`, idx for-init/declaration places, `*feec`: no change.
 // 2026-12-22 wave 9 (2): cwgreedy/ifswap/armswap/sinkinc/initx/guardmerge/posret/typesw, unname7/namesub2/
 // argloc/swapadj/scopex/declmoveg/compound: no change.
+// 2026-12-23 wave 11 (2): whole-body form search (cs.py, docs/matching.md wave 11), 98 forms: best 2.
 WIP_FUNC(0x456840)
 void TribeTechHelpScreen::M_456840()
 {
@@ -3921,6 +3922,8 @@ void TribeTechHelpScreen::DrawBackgroundArt_457EC0()
 // 2026-12-21 wave 6 (227 -> 162): FillRect arguments as locals before the call (argloc sweep, three rounds):
 // the vertical drop's bottom `yb` in both j loops (189), the horizontal bar's `xs`/`xe` in the second
 // start/end block (166) and `xs`/`xe`/`c` in the first (162); single arguments 167..355.
+// 2026-12-23 wave 11 (162): plain-style whole-body search (30 choices: operand orders, locals, declaration
+// style): first descent ends at 238, stopped there; nothing below the current body.
 WIP_FUNC(0x458120)
 void TribeTechHelpScreen::DrawLines_458120()
 {
@@ -4415,6 +4418,9 @@ done:
 // WIP: register roles: orig column-x hit in edi, the shared hit flag in ebx,
 // the row-y hit in memory; ours differ (shared flag tried; block-scoped hx/hy).
 // WIP: 99 instructions differ (was 150; permute: split reassigned hit into hit_s1 in loop, reordered x0/hx and y1/x0 declarations; cleaned pad). Left: register/scheduling differences.
+// 2026-12-23 wave 11 (105): form search from plain bodies ends at 105/106. The original colours the cell-pointer
+// IV before x0/y0 (loop 2: IV eax, x0 edx, y0 esi, y1 edi; loop 1: IV edx, x0 eax, y0 esi, hx edi, y1 spilled),
+// `hit` in ebx.
 WIP_FUNC(0x4596A0)
 int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 {
