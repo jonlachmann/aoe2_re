@@ -3845,8 +3845,6 @@ force over which variable each loop uses or the order of independent increments.
   the eight tpnl_obj / tribe_map / tribe_game / cliff WIPs; dropinit / guardx over all 42; ternret / guardwrap /
   elsewrap over the 25 non-B, non-xaudio WIPs (hits above only). Tool pitfall: running w8/contwrap, ifswap or
   armswap through a symlinked mirror path breaks `#pragma once` (C2011 redefinitions): pass the real path.
-
-## Lessons from wave 10 (2026-12-23)
 - (agent B: tribe_screen_mp_setup, view, unitaimodule, tribe_world_5CE750, xaudio, tu_4927C0 and small sim/ui TUs)
   **Give each arm its own copy of the shared tail and let cross-jumping merge them (0x4F6610, 7 -> MATCH; parked
   0x5D45E0 8 -> 4).** 0x4F6610's `if (-1) {..} else if (changed) {..} else {..}; LoadEx; Play; return 0;` became
