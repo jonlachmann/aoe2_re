@@ -1247,89 +1247,93 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     if (src == 0 || dst == 0)
         return 0;
     obj = 0;
-    wood = 0;
     food = 0;
+    wood = 0;
     stone = 0;
     gold = 0;
     T4BAFB0Obj* o = 0;
     T4BAFB0Player* player = (T4BAFB0Player*)g_game_6645c4->CurrentPlayer_41F840();
-    if (player == 0)
-    {
-        if (mode == 1)
-        {
-            if (g_game_6645c4->world_41C != 0 && ((T4BAFB0Master*)g_game_6645c4->world_41C)->techs_1f4 != 0 &&
-                id >= 0 && id < ((T4BAFB0Master*)g_game_6645c4->world_41C)->techs_1f4->count_04)
-            {
-                ((T4BAFB0Master*)g_game_6645c4->world_41C)->techs_1f4->GetCosts_58FFB4(id, &type[0], &amount[0],
-                    &type[1], &amount[1], &type[2], &amount[2]);
-                short wood_s2 = wood;
-                for (i = 0; i < 3; i++)
-                {
-                    switch (type[i])
-                    {
-                    case 0: food += amount[i]; break;
-                    case 1: wood_s2 += amount[i]; break;
-                    case 2: stone += amount[i]; break;
-                    case 3: gold += amount[i]; break;
+    if (player == 0) {
+        if (mode == 1) {
+            if (((T4BAFB0Master*)g_game_6645c4->world_41C) != 0 && ((T4BAFB0Master*)g_game_6645c4->world_41C)->techs_1f4 != 0
+                && id >= 0 && id < ((T4BAFB0Master*)g_game_6645c4->world_41C)->techs_1f4->count_04) {
+                ((T4BAFB0Master*)g_game_6645c4->world_41C)
+                    ->techs_1f4->GetCosts_58FFB4(id, &type[0], &amount[0], &type[1], &amount[1], &type[2], &amount[2]);
+                for (i = 0; i < 3; i++) {
+                    switch (type[i]) {
+                    case 0:
+                        food += amount[i];
+                        break;
+                    case 1:
+                        wood += amount[i];
+                        break;
+                    case 2:
+                        stone += amount[i];
+                        break;
+                    case 3:
+                        gold += amount[i];
+                        break;
                     }
                 }
-                wood = wood_s2;
+            }
+        } else {
+            if (((T4BAFB0Master*)g_game_6645c4->world_41C) != 0) {
+                T4BAFB0ObjList* l = *((T4BAFB0Master*)g_game_6645c4->world_41C)->lists_54;
+                if (id >= 0 && id < l->count_18)
+                    o = l->objs_1c[id];
+                else
+                    o = 0;
             }
         }
-        else if (g_game_6645c4->world_41C != 0)
-        {
-            T4BAFB0ObjList* l = *((T4BAFB0Master*)g_game_6645c4->world_41C)->lists_54;
-            if (id >= 0 && id < l->count_18)
-                o = l->objs_1c[id];
+    } else {
+        if (mode == 1) {
+            if (player->techs_102c != 0 && id >= 0 && id < player->techs_102c->count_04) {
+                player->techs_102c->Costs_59088F(id, &type[0], &amount[0], &type[1], &amount[1], &type[2], &amount[2]);
+                for (i = 0; i < 3; i++) {
+                    switch (type[i]) {
+                    case 0:
+                        food += amount[i];
+                        break;
+                    case 1:
+                        wood += amount[i];
+                        break;
+                    case 2:
+                        stone += amount[i];
+                        break;
+                    case 3:
+                        gold += amount[i];
+                        break;
+                    }
+                }
+            }
+        } else {
+            if (id >= 0 && id < player->count_70)
+                o = player->objs_74[id];
             else
                 o = 0;
         }
     }
-    else
-    {
-        if (mode == 1)
-        {
-            if (player->techs_102c != 0 && id >= 0 && id < player->techs_102c->count_04)
-            {
-                player->techs_102c->Costs_59088F(id, &type[0], &amount[0], &type[1], &amount[1],
-                            &type[2], &amount[2]);
-                short wood_s1 = wood;
-                for (i = 0; i < 3; i++)
-                {
-                    switch (type[i])
-                    {
-                    case 0: food += amount[i]; break;
-                    case 1: wood_s1 += amount[i]; break;
-                    case 2: stone += amount[i]; break;
-                    case 3: gold += amount[i]; break;
-                    }
-                }
-                wood = wood_s1;
-            }
-        }
-        else if (id >= 0 && id < player->count_70)
-            o = player->objs_74[id];
-        else
-            o = 0;
-    }
-    if (mode != 1)
-    {
-        if (o != 0 && (o->type_04 == 0x46 || o->type_04 == 0x50))
-        {
+    if (mode != 1) {
+        if (o != 0 && (o->type_04 == 0x46 || o->type_04 == 0x50)) {
             obj = o;
-            for (i = 0; i < 3; i++)
-            {
-                switch (o->cost_16c[i].type)
-                {
-                case 0: food += o->cost_16c[i].amount; break;
-                case 1: wood += o->cost_16c[i].amount; break;
-                case 2: stone += o->cost_16c[i].amount; break;
-                case 3: gold += o->cost_16c[i].amount; break;
+            for (i = 0; i < 3; i++) {
+                switch (o->cost_16c[i].type) {
+                case 0:
+                    food += o->cost_16c[i].amount;
+                    break;
+                case 1:
+                    wood += o->cost_16c[i].amount;
+                    break;
+                case 2:
+                    stone += o->cost_16c[i].amount;
+                    break;
+                case 3:
+                    gold += o->cost_16c[i].amount;
+                    break;
                 }
             }
         }
     }
-
     for (i = 0; i < 0x80; ++i)
         ((int*)tag)[i] = 0;
     out = dst;
@@ -1344,23 +1348,17 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     head->style = 0;
     head->next = 0;
     char* p = src;
-    while (*p != 0)
-    {
-        if (*p == '<')
-        {
+    while (*p != 0) {
+        if (*p == '<') {
             for (i = 0; i < 0x80; i++)
                 ((int*)tag)[i] = 0;
             inTag = 1;
-        }
-        else if (*p == '>')
-        {
-            if (mbsicmp_5FF828(tag, "cost") == 0)
-            {
+        } else if (*p == '>') {
+            if (mbsicmp_5FF828(tag, "cost") == 0) {
                 bool any;
                 Append_4BAF80(&out, GetString_4A2180(0x4ee8));
                 any = false;
-                if (food > 0)
-                {
+                if (food > 0) {
                     ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d ", food);
                     Append_4BAF80(&out, num);
                     char* s = GetString_4A2180(0x10cd);
@@ -1368,8 +1366,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                         Append_4BAF80(&out, s);
                     any = true;
                 }
-                if (wood > 0)
-                {
+                if (wood > 0) {
                     if (any)
                         Append_4BAF80(&out, ", ");
                     ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d ", wood);
@@ -1379,8 +1376,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                         Append_4BAF80(&out, s);
                     any = true;
                 }
-                if (stone > 0)
-                {
+                if (stone > 0) {
                     if (any)
                         Append_4BAF80(&out, ", ");
                     ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d ", stone);
@@ -1390,8 +1386,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                         Append_4BAF80(&out, s);
                     any = true;
                 }
-                if (gold > 0)
-                {
+                if (gold > 0) {
                     if (any)
                         Append_4BAF80(&out, ", ");
                     ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d ", gold);
@@ -1400,93 +1395,80 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                     if (s != 0)
                         Append_4BAF80(&out, s);
                 }
-            }
-            else if (mbsicmp_5FF828(tag, "hp") == 0)
-            {
-                if (mode == 0 && obj != 0)
-                {
+            } else if (mbsicmp_5FF828(tag, "hp") == 0) {
+                if (mode == 0 && obj != 0) {
                     char* s = GetString_4A2180(0x4ee9);
                     if (s != 0)
                         Append_4BAF80(&out, s);
                     ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", obj->hp_2a);
                     Append_4BAF80(&out, num);
-                }
-                else
+                } else {
                     Append_4BAF80(&out, "<invalid tag>");
-            }
-            else if (mbsicmp_5FF828(tag, "attack") == 0)
-            {
-                if (mode == 0 && obj != 0)
-                {
+                }
+            } else if (mbsicmp_5FF828(tag, "attack") == 0) {
+                if (mode == 0 && obj != 0) {
                     char* s = GetString_4A2180(0x4eea);
                     if (s != 0)
                         Append_4BAF80(&out, s);
                     ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", obj->attack_15e);
                     Append_4BAF80(&out, num);
-                }
-                else
+                } else {
                     Append_4BAF80(&out, "<invalid tag>");
-            }
-            else if (mbsicmp_5FF828(tag, "range") == 0)
-            {
-                if (mode == 0 && obj != 0)
-                {
+                }
+            } else if (mbsicmp_5FF828(tag, "range") == 0) {
+                if (mode == 0 && obj != 0) {
                     char* s = GetString_4A2180(0x4eeb);
                     if (s != 0)
                         Append_4BAF80(&out, s);
                     ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", (int)obj->range_160);
                     Append_4BAF80(&out, num);
-                }
-                else
+                } else {
                     Append_4BAF80(&out, "<invalid tag>");
-            }
-            else if (mbsicmp_5FF828(tag, "armor") == 0)
-            {
-                if (mode == 0 && obj != 0)
-                {
+                }
+            } else if (mbsicmp_5FF828(tag, "armor") == 0) {
+                if (mode == 0 && obj != 0) {
                     char* s = GetString_4A2180(0x4eec);
                     if (s != 0)
                         Append_4BAF80(&out, s);
                     ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", obj->armor_15c);
                     Append_4BAF80(&out, num);
-                }
-                else
+                } else {
                     Append_4BAF80(&out, "<invalid tag>");
-            }
-            else if (mbsicmp_5FF828(tag, "piercearmor") == 0)
-            {
-                if (mode == 0 && obj != 0)
-                {
+                }
+            } else if (mbsicmp_5FF828(tag, "piercearmor") == 0) {
+                if (mode == 0 && obj != 0) {
                     char* s = GetString_4A2180(0x4eed);
                     if (s != 0)
                         Append_4BAF80(&out, s);
                     ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", obj->piercearmor_184);
                     Append_4BAF80(&out, num);
-                }
-                else
+                } else {
                     Append_4BAF80(&out, "<invalid tag>");
-            }
-            else if (mbsicmp_5FF828(tag, "garrison") == 0)
-            {
-                if (mode == 0 && obj != 0)
-                {
+                }
+            } else if (mbsicmp_5FF828(tag, "garrison") == 0) {
+                if (mode == 0 && obj != 0) {
                     char* s = GetString_4A2180(0x4eee);
                     if (s != 0)
                         Append_4BAF80(&out, s);
                     ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d", obj->garrison_30);
                     Append_4BAF80(&out, num);
-                }
-                else
+                } else {
                     Append_4BAF80(&out, "<invalid tag>");
-            }
-            else if (mbsicmp_5FF828(tag, "b") == 0)
-            {
-                switch (style)
-                {
-                case 0: style = 1; break;
-                case 1: style = 0; break;
-                case 2: style = 3; break;
-                case 3: style = 2; break;
+                }
+            } else if (mbsicmp_5FF828(tag, "b") == 0) {
+                switch (style) {
+                case 0:
+                    style = 1;
+                    break;
+                case 1:
+                    style = 0;
+                    break;
+                case 2:
+                    style = 3;
+                    break;
+                case 3:
+                    style = 2;
+                    break;
                 }
             addRun:
                 cur->next = (T4BAFB0Run*)New_5F8F60_inp(12);
@@ -1496,36 +1478,36 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 cur->next->style = style;
                 cur->next->next = 0;
                 cur = cur->next;
-            }
-            else if (mbsicmp_5FF828(tag, "i") != 0)
+            } else if (mbsicmp_5FF828(tag, "i") != 0) {
                 Append_4BAF80(&out, "<unknown tag>");
-            else
-            {
-                switch (style)
-                {
-                case 0: style = 2; break;
-                case 1: style = 3; break;
-                case 2: style = 0; break;
-                case 3: style = 1; break;
+            } else {
+                switch (style) {
+                case 0:
+                    style = 2;
+                    break;
+                case 1:
+                    style = 3;
+                    break;
+                case 2:
+                    style = 0;
+                    break;
+                case 3:
+                    style = 1;
+                    break;
                 }
                 goto addRun;
             }
             inTag = 0;
-        }
-        else if (inTag == 0)
-        {
+        } else if (inTag == 0) {
             mbsncat_5FD66E(out, p, 1);
             out = mbsinc_5FF5E6(out);
-        }
-        else if (inTag == 1)
-        {
+        } else if (inTag == 1) {
             if (mbslen_5FF6C5(tag) < 0xfe)
                 mbsncat_5FD66E(tag, p, inTag);
         }
         p = mbsinc_5FF5E6(p);
     }
-    if (head->next == 0)
-    {
+    if (head->next == 0) {
         free_5F90B0(head);
         head = 0;
     }
