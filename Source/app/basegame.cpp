@@ -291,7 +291,6 @@ extern int g_have_codec_75ff44, g_65d3e4, g_low_memory_664538;
 // unreachable: slot 42 of the host vtable replica (s_vt62 above) stays
 // vt62_trap, and the 32-bit +0x8C table would truncate host pointers.
 #include "sim/C_cluster_520720.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 #include "app/T5B1EB0Sound.hpp"   // T5B1EB0Sound
 
 #define SND_5B1EB0(slot, name, id) \
@@ -639,7 +638,6 @@ extern "C" int cv_cfg_sound;   // defined in Source/app/C_vt61DF78.cpp
 // here it is a method of the screen object, not a RGE_Action_Object view.
 #include "host/matched_pe_aliases.hpp"
 #include "sim/C_cluster_5200F0.hpp"
-// S520410: see sim/C_cluster_5200F0.hpp
 #include "sim/C_cluster_520CE0.hpp"
 #include "ui/C_cluster_4BDE90.hpp"   // TRegistry
 
@@ -864,42 +862,24 @@ public:
 #include "types/ui/C_vt621F64.h"
 #include "ui/C_cluster_51FB60.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
+#endif
 class T41EB60Ent { public: ~T41EB60Ent(); };           // 0x520740
-class T41EB60Mgr {
-public:
-    ~T41EB60Mgr();                                      // 0x520CE0
-    int M_520FB0(int max, char (*names)[0x104], int* vals);
-};
-class T41EB60Scr { public: ~T41EB60Scr(); PTRINT Get_4A2060(); };   // 0x520120
-class T41EB60Reg { public: void WriteInt_4BDF50(int a, const char* s, PTRINT v); };
+class T41EB60Mgr : public TSound_Driver { public: ~T41EB60Mgr(); };   // 0x520CE0
+#ifdef MATCHED_NATIVE
+#define TRACE_NOP_41EB60
+#else
+#define TRACE_NOP_41EB60 __asm nop
 #endif
 
 #ifndef MATCHED_NATIVE
 // 0x41ECF0 — build the +0x80 screen once: slots +0xA0 and +0xA8 (fail ->
 // 0), hand it to every world sound (0x51FDD0), refresh the panel system
 // (0x4A0000), give it to the 0x664524 object (0x422DE0), then slot +0xC4.
-class TS41ECF0 { public: void Reload_51FDD0(void* screen); };
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 
 // 0x41ED90 / 0x41EDE0 / 0x41EE80 — the +0x84 sound gate: read back its
 // settings into +0x94..+0x1AC, apply them, and shut it down (saving the
 // volume to the registry under 0x64D85C).
-class T41ED90Gate {
-public:
-    char pad_00[0x254];
-    int volume_254;               // +0x254
-    void GetState_499A60(int* a, int* b, int* c, int* d, char* e, int* f, int* g);
-    void Forget_499660();
-    void PlayTrack_498F00(int a, int b, int c);
-    void PlayRange_499020(int a, int b, int c, int d, int e);
-    void PlayNamed_498F80(char* a, int b, int c);
-    ~T41ED90Gate();               // 0x4988D0
-};
-#include "app/T41ED90Fields.hpp"   // T41ED90Fields
-class TReg41EE80 { public: void WriteInt_4BDF50(int a, const char* s, PTRINT v); };
-#define F41ED90 ((T41ED90Fields*)this)
-
-#undef F41ED90
 
 // 0x41F590 — factory: `new` the 0x1F4-byte 0x5E28B0 object.
 class T5E28B0 { public: char pad_00[0x1f4]; T5E28B0(); };
@@ -1083,7 +1063,6 @@ static int RegSet(int which, const char* name, int v)
 // The 0x47C4 / 0x7B0 screen shells (0x5C0 is TSound_Driver). Constructed now through the
 // reconstructed 0x425750 / 0x5200F0 entry bodies plus the byte-exact setters.
 struct TScreen47C4 { char pad[0x47c4]; };
-struct TScreen7B0  { char pad[0x7b0]; };
 
 // 0x41D5D0 — register the window class (0x41D670 below is its window procedure).
 struct TWndClassA {
@@ -1177,30 +1156,13 @@ class T425750_41E000 { public: ~T425750_41E000(); };     // 0x426110
 // config +0x8AC/+0x8B0/+0x8B4/+0x8B8 (1/2/3/4, default 1), format the path from
 // +0x210 and config +0xF4E, `new` the 0x3FC 0x498700 object, try 0x498DC0(2)
 // then (3) in mode 1, and apply the volume through 0x498E00.
-#ifndef MATCHED_NATIVE
-class T498700 {
+#include "ui/S498DC0.hpp"
+class T498700 : public TMusic_System {
 public:
-    char pad0[0x114]; int f114; char pad1[0x248 - 0x118]; int f248; char pad2[0x3fc - 0x24c];
     T498700(char mode, PTRINT a, void* hwnd, void* p80, char* path);   // 0x498700
     ~T498700();                                                      // 0x4988D0
-    int SetMode_498DC0(int a);
-    void SetVolume_498E00(int vol, int a);
 };
 typedef int (__cdecl *Sprintf4E2D0)(char* buf, const char* fmt, char* a, char* b);
-struct AppE2D0 {
-    void* vt;
-    char pad04[0x24 - 4];
-    ProgInfo* cfg_24;                // +0x24
-    void* hwnd_28;                  // +0x28
-    char pad2c[0x80 - 0x2c];
-    void* soundSystem_80;                      // +0x80
-    T498700* music_84;                   // +0x84
-    char pad88[0x1d4 - 0x88];
-    TRegistry* reg_1d4;               // +0x1D4
-    char pad1d8[0x210 - 0x1d8];
-    char dir_210[0x100];            // +0x210
-};
-#endif
 
 // 0x41E4A0 — dialogue/panel bootstrap. WIP success contract.
 // 0x51E7F0's 0x1C entry object: three of them are installed into the array at
@@ -1214,7 +1176,6 @@ extern void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2);
 // the original VC6 EH frame is preserved on `new`. 0x5207B0 (the entry cleanup)
 // is still lifted and gets a no-op stub.
 #include "sim/C_cluster_520720.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 extern void __cdecl Hook_41E5D0Ctor(void* p, PTRINT a1, char* a2, int a3);
 // Native-only: a body visible to VC6 lets it prove the 0x41E5D0 cleanup loop
 // cannot throw and drop the original's final EH-state (-1) store.
@@ -1297,14 +1258,6 @@ public:
 // 0x4222C0 — play sound `id` from the +0x8C sound table: 0 without a table
 // or entry, else set its two parameters (0x520C10, 0x520BE0) and return the
 // 0x520A80(1) play result.
-#ifndef MATCHED_NATIVE
-class TSound4222C0 {
-public:
-    void SetPan_520C10(int a1);
-    void SetVolume_520BE0(int a1);
-    int Play_520A80(int a1);
-};
-#endif
 
 // 0x41F0C0 — CD check (config +0x408 enables it; else 1). With a1 > 0: count
 // the slots 1..9 where the +0x1B0 object's 0x42D580(slot) == 2 and this
@@ -1390,7 +1343,6 @@ public:
 // (slot 2), runs the once-a-second slot 80/82 hooks, flips (slot 3), and on
 // the 0x6645AC cursor-change flag re-applies the pointer/class cursor.
 // ---- 0x4208F0 paint/frame handler ----------------------------------------
-class T4208F0Upd { public: void M_5204C0(); void Set_520500(); };   // +0x80 child of 0x6645C4
 class T4208F0Ptr { public: void Erase_48B300(); void Draw_48B000(int a1); void Reattach_48A670(PTRINT a1); void Enable_48B4F0(); };   // +0x1E8 mouse pointer
 class TDDSurf4208F0 {
 public:
@@ -1464,7 +1416,6 @@ extern int __cdecl sub_5FD481_fflush(void* f);                       // 0x5FD481
 // a free __stdcall handler rather than a thiscall slot. The message payload is
 // spread across four ints: hwnd, msg, wParam, lParam.
 class TRIBE_Game;   // sim/C_vt62C1E0.hpp (derives from RGE_Base_Game)
-#include "ui/C_cluster_498F00.hpp"
 
 // DefWindowProcA, IsIconic, IsWindow, GetFocus, GetParent, GetKeyState, GetWindowThreadProcessId:
 // crt/win32_imports.hpp (the VC6 body calls them through the IAT and caches the
@@ -3198,242 +3149,107 @@ void RGE_Base_Game::RebuildScreens_41E000()
 // (0x520CC0(config+0x410, hwnd)) into +0x90, copy the four config names, the
 // 0x7B0 screen's +0xC, the 0x4BE010 registry string, register the five preset
 // names at +0xB50 (0x521090 -> 0x520F70(id, +0x1064[i]) / 0x5215F0(id)) and
-// clear them. VC6 path byte-exact; MATCHED_NATIVE keeps the host body.
+// clear them.
 MATCH_FUNC(0x41E070)
 int RGE_Base_Game::SetupSound_41E070()
 {
-#ifndef MATCHED_NATIVE
     int i;
-    if (APPV->cfg_24->f8a8)
+    if (progInfo_24->field_8a8)
     {
-        APPV->soundSystem_80 = new T5200F0((PTRINT)APPV->hwnd_28, APPV->cfg_24->name_f4e);
-        if (APPV->soundSystem_80 && !APPV->soundSystem_80->M_520400())
+        soundSystem_80 = new T5200F0((PTRINT)hwnd_28, progInfo_24->dir_f4e);
+        if (soundSystem_80 && !soundSystem_80->Get_520400())
         {
-            delete APPV->soundSystem_80;
-            APPV->soundSystem_80 = 0;
+            delete (T5200F0*)soundSystem_80;
+            soundSystem_80 = 0;
             return 1;
         }
-        *(T5200F0**)&g_664518 = APPV->soundSystem_80;
+        *(T5200F0**)&g_664518 = (T5200F0*)soundSystem_80;
         int v = 0;
-        int r = APPV->reg_1d4->ReadInt_4BE080(1, g_str_sound_volume_64D844);
+        int r = registry_1D4->ReadInt_4BE080(1, g_str_sound_volume_64D844);
         if (r != -1)
             v = -r;
-        APPV->soundSystem_80->M_520410(v, 1);
+        soundSystem_80->M_520410(v, 1);
     }
-    APPV->v24();
-    if (APPV->cfg_24->f8a8)
+    SetupMusic_41E2D0();
+    if (progInfo_24->field_8a8)
     {
-        APPV->soundManager_90 = new TSound_Driver(APPV->cfg_24->hInstance_410, (PTRINT)APPV->hwnd_28);
-        if (APPV->soundManager_90)
+        soundManager_90 = new TSound_Driver(progInfo_24->hInstance_410, (PTRINT)hwnd_28);
+        if (soundManager_90)
         {
-            APPV->soundManager_90->CopyName_520DD0(APPV->cfg_24->name_f4e);
-            APPV->soundManager_90->CopyName_520E10(APPV->cfg_24->name_1053);
-            APPV->soundManager_90->CopyName_520E50(APPV->cfg_24->name_1158);
-            APPV->soundManager_90->CopyName_520E90(APPV->cfg_24->name_1362);
-            APPV->soundManager_90->SetInt_520F50(APPV->soundSystem_80->fc);
-            APPV->soundManager_90->CopyName_520ED0(APPV->reg_1d4->ReadString_4BE010(0, g_str_cdpath_64D83C));
+            soundManager_90->CopyName_520DD0(progInfo_24->dir_f4e);
+            soundManager_90->CopyName_520E10(progInfo_24->dir_1053);
+            soundManager_90->CopyName_520E50(progInfo_24->dir_1158);
+            soundManager_90->CopyName_520E90(progInfo_24->dir_1362);
+            soundManager_90->SetInt_520F50(soundSystem_80->dsound_0c);
+            soundManager_90->CopyName_520ED0(registry_1D4->ReadString_4BE010(0, g_str_cdpath_64D83C));
             for (i = 0; i < 5; i++)
             {
-                if (APPV->preset_b50[i][0])
+                if (soundNames_B50[i][0])
                 {
-                    int id = APPV->soundManager_90->LoadEx_521090((PTRINT)APPV->preset_b50[i], 1, 0, 6);
+                    int id = soundManager_90->LoadEx_521090((PTRINT)soundNames_B50[i], 1, 0, 6);
                     if (id != -1)
                     {
-                        APPV->soundManager_90->Seek_520F70(id, APPV->f1064[i]);
-                        APPV->soundManager_90->Play_5215F0(id);
+                        soundManager_90->Seek_520F70(id, soundPos_1064[i]);
+                        soundManager_90->Play_5215F0(id);
                     }
                 }
             }
             for (i = 0; i < 5; i++)
             {
-                APPV->f1064[i] = 0;
-                APPV->preset_b50[i][0] = 0;
+                soundPos_1064[i] = 0;
+                soundNames_B50[i][0] = 0;
             }
         }
     }
     return 1;
-#else
-#ifdef MATCHED_NATIVE
-    ++cv_e070_hits;
-    char* cfg = (char*)cv_config_ptr;
-    PTRINT hwnd = ((PTRINT)this->hwnd_28);
-#else
-    char* cfg = (char*)(size_t)*(int*)((char*)this + 0x24);
-    int hwnd = (int)(size_t)*(int*)((char*)this + 0x28);
-#endif
-    TScreen7B0* s1 = 0;
-#ifdef MATCHED_NATIVE
-    cv_cfg_sound = (cfg != 0 && cfg[0xf4e] != 0) ? 1 : 0;
-#endif
-    if (cfg != 0 && *(int*)(cfg + 0x8a8) != 0)
-    {
-        s1 = (TScreen7B0*)(size_t)new_5F8F60(0x7b0);
-        if (s1 != 0)
-        {
-            ((TSoundMixer*)s1)->M_5200F0(
-                hwnd, (PTRINT)(size_t)(cfg + 0xf4e));
-            this->soundSystem_80 = s1;
-#ifdef MATCHED_NATIVE
-            cv_s47_80 = s1;
-#endif
-            if (((TSoundMixer*)s1)->Get_520400() != 0)
-            {
-                g_664518 = (PTRINT)(size_t)s1;
-                int r = Regctx()->ReadInt_4BE080(
-                    1, g_str_sound_volume_64D844);
-                int v = -1;
-                if (r != -1)
-                    v = -r;
-                ((S520410*)s1)->M_520410(v, 1);
-#ifdef MATCHED_NATIVE
-                {
-                    int pop = 0;
-                    if (*(int*)((char*)s1 + 0x4)) pop++;
-                    if (*(int*)((char*)s1 + 0x8)) pop++;
-                    if (*(int*)((char*)s1 + 0x14)) pop++;
-                    if (*(int*)((char*)s1 + 0x18)) pop++;
-                    if (*(int*)((char*)s1 + 0x20)) pop++;
-                    cv_screen7b0_pop = pop;
-                }
-#endif
-            }
-            else
-            {
-                ((TSoundMixer*)s1)->Dtor_520120();
-                free_5F90B0(s1);
-                this->soundSystem_80 = 0;
-#ifdef MATCHED_NATIVE
-                cv_s47_80 = 0;
-#endif
-            }
-        }
-    }
-    TSound_Driver* s2 = 0;
-    if (cfg != 0 && *(int*)(cfg + 0x8a8) != 0)
-    {
-        s2 = (TSound_Driver*)(size_t)new_5F8F60(sizeof(TSound_Driver)); // 0x5C0 in the guest; host pointers widen it
-        if (s2 != 0)
-        {
-            s2->Init_520CC0(
-                hwnd, *(int*)(cfg + 0x410));
-            *(void**)&this->soundManager_90 = s2;
-#ifdef MATCHED_NATIVE
-            cv_s47_90 = s2;
-#endif
-            char* n1 = cfg + 0xf4e;
-            char* n2 = cfg + 0x1053;
-            char* n3 = cfg + 0x1158;
-            char* n4 = cfg + 0x1362;
-#ifdef MATCHED_NATIVE
-            // The reduced native boot's stack config block carries the numeric
-            // options (+0x878/+0x8A8/...) but its string area is not staged by
-            // the host path; fall back to the same guest constants the original
-            // 0x47AE20 copies into those slots.
-            if (*n1 == 0) n1 = g_str_sound_652FC0;
-            if (*n2 == 0) n2 = g_str_sound_terrain_652FB0;
-            if (*n3 == 0) n3 = g_str_sound_campaign_652FA0;
-            if (*n4 == 0) n4 = g_str_sound_stream_652F90;
-#endif
-            s2->CopyName_520DD0(n1);
-            s2->CopyName_520E10(n2);
-            s2->CopyName_520E50(n3);
-            s2->CopyName_520E90(n4);
-            int v = 0;
-            if (s1 != 0)
-                v = *(int*)((char*)s1 + 0xc);
-            s2->SetInt_520F50(v);
-            char* pn = Regctx()->ReadString_4BE010(
-                0, g_str_cdpath_64D83C);
-            s2->CopyName_520ED0(pn);
-            for (int i = 0; i < 5; i++)
-            {
-                char* preset = this->soundNames_B50[i];
-                if (*preset != 0)
-                {
-                    ++cv_e070_preset_entries;
-                    int id = s2->LoadEx_521090(
-                        (PTRINT)(size_t)preset, 1, 0, 6);
-                    if (id != -1)
-                    {
-                        // 0x520F70/0x5215F0 remain lifted; not entered in the
-                        // native boot because the five preset bytes are empty.
-                    }
-                }
-            }
-            for (int j = 0; j < 5; j++)
-            {
-                this->soundPos_1064[j] = 0;
-                this->soundNames_B50[j][0] = 0;
-            }
-#ifdef MATCHED_NATIVE
-            {
-                int pop = 0;
-                if (s2->hwnd_4) pop++;
-                if (s2->field_c) pop++;
-                if (s2->dsound_70) pop++;
-                if (*(int*)((char*)s2 + 0x84)) pop++;
-                if (*(int*)((char*)s2 + 0x188)) pop++;
-                if (*(int*)((char*)s2 + 0x28c)) pop++;
-                if (*(int*)((char*)s2 + 0x390)) pop++;
-                if (*(int*)((char*)s2 + 0x494)) pop++;
-                cv_screen5c0_pop = pop;
-            }
-#endif
-        }
-    }
-    return 1;
-#endif
 }
 
 MATCH_FUNC(0x41E2D0)
 int RGE_Base_Game::SetupMusic_41E2D0()
 {
-#ifndef MATCHED_NATIVE
-    AppE2D0* app = (AppE2D0*)this;
-    if (app->cfg_24->sound_8a4)
+    if (progInfo_24->sound_8a4)
     {
         int vol = -5000;
-        int r = app->reg_1d4->ReadInt_4BE080(1, g_str_music_volume_64D85C);
+        int r = registry_1D4->ReadInt_4BE080(1, g_str_music_volume_64D85C);
         if (r != -1)
         {
             vol = -r;
             if (vol <= -9900)
             {
-                app->cfg_24->sound_8a4 = 0;
-                if (app->music_84)
+                progInfo_24->sound_8a4 = 0;
+                if (music_84)
                 {
-                    delete app->music_84;
-                    app->music_84 = 0;
+                    delete (T498700*)music_84;
+                    music_84 = 0;
                 }
                 return 1;
             }
         }
-        if (app->music_84 == 0)
+        if (music_84 == 0)
         {
             char mode;
             char path[260];
-            if (app->cfg_24->field_8ac)
+            if (progInfo_24->field_8ac)
                 mode = 1;
-            else if (app->cfg_24->field_8b0)
+            else if (progInfo_24->field_8b0)
                 mode = 2;
-            else if (app->cfg_24->field_8b4)
+            else if (progInfo_24->field_8b4)
                 mode = 3;
             else
-                mode = app->cfg_24->field_8b8 ? 4 : 1;
-            ((Sprintf4E2D0)sub_5FCE14_sprintf)(path, g_str_s_s_64D854, app->dir_210,
-                                               app->cfg_24->dir_f4e);
-            app->music_84 = new T498700(mode, app->cfg_24->hInstance_410, app->hwnd_28, app->soundSystem_80, path);
-            if (app->music_84 && mode == 1 && app->cfg_24->field_8ac == 0 &&
-                (app->music_84->f114 == 0 || app->music_84->f248 < 2))
+                mode = progInfo_24->field_8b8 ? 4 : 1;
+            ((Sprintf4E2D0)sub_5FCE14_sprintf)(path, g_str_s_s_64D854, installDir_210,
+                                               progInfo_24->dir_f4e);
+            music_84 = new T498700(mode, progInfo_24->hInstance_410, hwnd_28, soundSystem_80, path);
+            if (music_84 && mode == 1 && progInfo_24->field_8ac == 0 &&
+                (music_84->active_114 == 0 || music_84->track_count_248 < 2))
             {
-                if (!app->music_84->SetMode_498DC0(2))
-                    app->music_84->SetMode_498DC0(3);
+                if (!music_84->SetMode_498DC0(2))
+                    music_84->SetMode_498DC0(3);
             }
-            if (app->music_84)
-                app->music_84->SetVolume_498E00(vol, 1);
+            if (music_84)
+                music_84->SetVolume_498E00(vol, 1);
         }
     }
-#endif
     return 1;
 }
 
@@ -3504,10 +3320,10 @@ int RGE_Base_Game::LoadSounds_41E5D0()
         int i = 0;
         for (; i < this->soundCount_88; i++)
         {
-            C_cluster_5207B0* e = (C_cluster_5207B0*)
+            C_cluster_520720* e = (C_cluster_520720*)
                 *(PTRINT*)((char*)this->sounds_8C + i * (int)sizeof(void*));
             if (e != 0)
-                e->M_5207B0(0, -1, 0);
+                e->Load_5207B0(0, -1, 0);
         }
     }
     return 1;
@@ -3617,7 +3433,6 @@ void RGE_Base_Game::Init_41EB30()
     this->stats_554[4].field_10 = one;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41EB60)
 void RGE_Base_Game::Shutdown_41EB60()
 {
@@ -3649,8 +3464,8 @@ void RGE_Base_Game::Shutdown_41EB60()
             vals[k] = 0;
             names[k][0] = 0;
         }
-        if (((T41EB60Mgr*)soundManager_90)->M_520FB0(5, names, vals)) {
-            __asm nop
+        if (soundManager_90->ListPlaying_520FB0(5, names[0], vals)) {
+            TRACE_NOP_41EB60
         }
         T41EB60Mgr* m = (T41EB60Mgr*)soundManager_90;
         if (m)
@@ -3660,17 +3475,15 @@ void RGE_Base_Game::Shutdown_41EB60()
     ResetSounds();
     if (soundSystem_80) {
         registry_1D4->WriteInt_4BDF50(1, "Sound Volume",
-                                           -((T41EB60Scr*)soundSystem_80)->Get_4A2060());
-        T41EB60Scr* scr = (T41EB60Scr*)soundSystem_80;
+                                           -soundSystem_80->Get_4A2060());
+        T5200F0* scr = (T5200F0*)soundSystem_80;
         if (scr)
             delete scr;
         soundSystem_80 = 0;
         g_664518 = 0;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41ECF0)
 int RGE_Base_Game::M_41ECF0()
 {
@@ -3683,7 +3496,7 @@ int RGE_Base_Game::M_41ECF0()
         if (world_41C)
         {
             for (int i = 0; i < world_41C->sound_count_38; i++)
-                ((TS41ECF0**)world_41C->sounds_3c)[i]->Reload_51FDD0(soundSystem_80);
+                world_41C->sounds_3c[i]->Reload_51FDD0((PTRINT)soundSystem_80);
         }
         g_panel_system_66ea48.Slot01_4A0000();
         TChatLog* o = g_chat_log_664524;
@@ -3693,56 +3506,46 @@ int RGE_Base_Game::M_41ECF0()
     }
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
-#define F41ED90 ((T41ED90Fields*)this)
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41ED90)
 void RGE_Base_Game::ReadMusicSettings_41ED90()
 {
     if (music_84)
     {
-        ((T41ED90Gate*)music_84)->GetState_499A60(&F41ED90->f94, &F41ED90->f98,
-            &F41ED90->f9c, &F41ED90->fa0, F41ED90->name_a4, &F41ED90->f1a8,
-            &F41ED90->f1ac);
-        ((T41ED90Gate*)music_84)->Forget_499660();
+        music_84->GetState_499A60(&field_94, &field_98,
+            &field_9C, &field_A0, text_A4, &field_1A8,
+            &field_1AC);
+        music_84->Forget_499660();
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41EDE0)
 int RGE_Base_Game::ApplyMusicSettings_41EDE0()
 {
     if (!music_84)
         return 1;
-    if (F41ED90->f98 && F41ED90->f98 == F41ED90->f9c)
-        ((T41ED90Gate*)music_84)->PlayTrack_498F00(F41ED90->f98, F41ED90->f1a8, F41ED90->f1ac);
-    else if (F41ED90->f98 && F41ED90->f9c)
-        ((T41ED90Gate*)music_84)->PlayRange_499020(F41ED90->f98, F41ED90->f9c,
-            F41ED90->f1a8, F41ED90->fa0, F41ED90->f1ac);
-    else if (F41ED90->name_a4[0])
-        ((T41ED90Gate*)music_84)->PlayNamed_498F80(F41ED90->name_a4, F41ED90->f1a8, F41ED90->f1ac);
+    if (field_98 && field_98 == field_9C)
+        music_84->PlayTrack_498F00(field_98, field_1A8, field_1AC);
+    else if (field_98 && field_9C)
+        music_84->PlayRange_499020(field_98, field_9C,
+            field_1A8, field_A0, field_1AC);
+    else if (text_A4[0])
+        music_84->PlayNamed_498F80(text_A4, field_1A8, field_1AC);
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41EE80)
 void RGE_Base_Game::ShutdownMusic_41EE80()
 {
     if (music_84)
     {
         slot_048();
-        ((TReg41EE80*)registry_1D4)->WriteInt_4BDF50(1, g_str_music_volume_64D85C,
-            -((T41ED90Gate*)music_84)->volume_254);
-        delete (T41ED90Gate*)music_84;
+        registry_1D4->WriteInt_4BDF50(1, g_str_music_volume_64D85C,
+            -music_84->volume_254);
+        delete (T498700*)music_84;
         music_84 = 0;
     }
 }
-#endif
 
 // 0x41EEE0 — dialog font options parser: read the first text field (0x100) via
 // vtable slot +0x24; when empty return 0. Read a 0xA byte field at a2+1 and
@@ -4250,7 +4053,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, PTRINT hwnd, int msg, int wp, PTRINT lp
     if (a1->soundSystem_80 != 0)
         ((TButtonPanel*)a1->soundSystem_80)->RightDblClick_5C6880(hwnd, msg, wp, lp);
     if (a1->music_84 != 0)
-        ((C_cluster_498F00*)a1->music_84)->HandleMessage_4998B0(hwnd, msg, wp, lp);
+        a1->music_84->HandleMessage_4998B0(hwnd, msg, wp, lp);
     v17 = 0;
     if (g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
     {
@@ -4667,11 +4470,11 @@ int RGE_Base_Game::OnPaint_4208F0(PTRINT a1, int a2, int a3, int a4)
         }
     }
     t = timeGetTime();
-    void* obj = g_game_6645c4->soundSystem_80;
+    TSoundMixer* obj = g_game_6645c4->soundSystem_80;
     if (obj)
     {
-        ((T4208F0Upd*)obj)->M_5204C0();
-        ((T4208F0Upd*)obj)->Set_520500();
+        obj->M_5204C0();
+        obj->Set_520500();
     }
     Add_41C800(10, timeGetTime() - t);
     unsigned long t3 = timeGetTime();
@@ -5654,19 +5457,14 @@ void RGE_Base_Game::GetBounds_422290(int index, int* out)
 MATCH_FUNC(0x4222C0)
 int RGE_Base_Game::PlaySound_4222C0(int id, int a2, int a3)
 {
-#ifndef MATCHED_NATIVE
-    TSound4222C0** tab = ((TSound4222C0**)this->sounds_8C);
+    C_cluster_520720** tab = ((C_cluster_520720**)this->sounds_8C);
     if (!tab)
         return 0;
     if (!tab[id])
         return 0;
     tab[id]->SetPan_520C10(a2);
-    (((TSound4222C0**)this->sounds_8C))[id]->SetVolume_520BE0(a3);
-    return (((TSound4222C0**)this->sounds_8C))[id]->Play_520A80(1);
-#else
-    (void)id; (void)a2; (void)a3;
-    return 0;
-#endif
+    (((C_cluster_520720**)this->sounds_8C))[id]->SetVolume_520BE0(a3);
+    return (((C_cluster_520720**)this->sounds_8C))[id]->Play_520A80(1);
 }
 
 MATCH_FUNC(0x422320)

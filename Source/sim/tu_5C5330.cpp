@@ -512,7 +512,6 @@ extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
-#include "ui/C_cluster_498F00.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #endif
 #ifndef MATCHED_NATIVE

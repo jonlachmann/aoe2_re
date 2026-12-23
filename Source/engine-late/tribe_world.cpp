@@ -748,7 +748,6 @@ extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // ani
 // unreachable: slot 42 of the host vtable replica (s_vt62 above) stays
 // vt62_trap, and the 32-bit +0x8C table would truncate host pointers.
 #include "sim/C_cluster_520720.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 #include "app/T5B1EB0Sound.hpp"   // T5B1EB0Sound
 
 #define SND_5B1EB0(slot, name, id) \

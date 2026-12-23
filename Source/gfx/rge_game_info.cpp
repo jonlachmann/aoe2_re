@@ -81,7 +81,6 @@ extern "C" { extern void* cv_config_ptr; }   // native config object from +0x24
 // here it is a method of the screen object, not a RGE_Action_Object view.
 #include "host/matched_pe_aliases.hpp"
 #include "sim/C_cluster_5200F0.hpp"
-// S520410: see sim/C_cluster_5200F0.hpp
 #include "sim/C_cluster_520CE0.hpp"
 #include "ui/C_cluster_4BDE90.hpp"   // TRegistry
 
@@ -303,7 +302,6 @@ extern void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2);
 // the original VC6 EH frame is preserved on `new`. 0x5207B0 (the entry cleanup)
 // is still lifted and gets a no-op stub.
 #include "sim/C_cluster_520720.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 extern void __cdecl Hook_41E5D0Ctor(void* p, PTRINT a1, char* a2, int a3);
 // Native-only: a body visible to VC6 lets it prove the 0x41E5D0 cleanup loop
 // cannot throw and drop the original's final EH-state (-1) store.
@@ -458,7 +456,6 @@ class TRIBE_Game;   // sim/C_vt62C1E0.hpp (derives from RGE_Base_Game)
 #ifdef MATCHED_NATIVE
 class S45EA60 { public: void Clear_45EA60(); };
 #endif
-#include "ui/C_cluster_498F00.hpp"
 
 #ifdef MATCHED_NATIVE
 #else

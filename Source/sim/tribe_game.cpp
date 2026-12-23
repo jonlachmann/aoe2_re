@@ -494,7 +494,6 @@ extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // fo
 // unreachable: slot 42 of the host vtable replica (s_vt62 above) stays
 // vt62_trap, and the 32-bit +0x8C table would truncate host pointers.
 #include "sim/C_cluster_520720.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 #include "app/T5B1EB0Sound.hpp"   // T5B1EB0Sound
 
 // 0x5B1EA0 — nonzero test on the helper result.
@@ -845,16 +844,7 @@ PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_422A40.hpp"
 #include "ui/C_mouseptr.hpp"
-class T5B9DF0Snd {
-public:
-    char pad_00[0x104];
-    unsigned char state_104;      // +0x104
-    char pad_105[0x128 - 0x105];
-    unsigned char busy_128;       // +0x128
-    char pad_129[0x248 - 0x129];
-    int track_248;                // +0x248
-    void PlayRange_499020(int a, int b, int c, int d, int e);
-};
+#include "ui/S498DC0.hpp"
 #include "game/C_cluster_423AC0.hpp"   // folded: T5B9DF0Set
 // The comm object (game/C_global_66451C.hpp; g_comm_handler_664520 is an int slot here).
 #define CFG_5B9DF0 ((TCommunications_Handler*)g_comm_handler_664520)
@@ -1527,9 +1517,9 @@ int TRIBE_Game::LoadSounds_5B1EB0()
     SND_5B1EB0(48, "spies.wav", 0xc4bf);
     for (int i = 0; i < 3; i++)
     {
-        C_cluster_5207B0** arr = (C_cluster_5207B0**)sounds_8C;
+        C_cluster_520720** arr = (C_cluster_520720**)sounds_8C;
         if (arr[i] != 0)
-            arr[i]->M_5207B0(0, -1, 0);
+            arr[i]->Load_5207B0(0, -1, 0);
     }
     return 1;
 }
@@ -3745,7 +3735,7 @@ MATCH_FUNC(0x5B8800)
 void TRIBE_Game::QuitGame_5B8800()
 {
     if (music_84)
-        ((C_cluster_498AD0*)music_84)->Forget_499660();
+        music_84->Forget_499660();
     LeaveSession_5BC8A0();
     if (this->f_1254 != 0) {
         GameOver_5B5360();
@@ -4370,17 +4360,17 @@ void TRIBE_Game::M_5B9DF0()
         else
             g_panel_system_66ea48.SetCurrentPanel_49F770("Combat Comparison Run Screen", 0);
     } else {
-        T5B9DF0Snd* s = (T5B9DF0Snd*)music_84;
-        if (s && !s->busy_128) {
-            unsigned char st = s->state_104;
+        TMusic_System* s = music_84;
+        if (s && !s->playing_128) {
+            unsigned char st = s->mode_104;
             if (st == 1)
-                s->PlayRange_499020(2, s->track_248 - 1, 1, 0, 0);
+                s->PlayRange_499020(2, s->track_count_248 - 1, 1, 0, 0);
             else if (st == 2)
-                s->PlayRange_499020(1, s->track_248, 1, 0, 0);
+                s->PlayRange_499020(1, s->track_count_248, 1, 0, 0);
             else if (st == 3)
-                s->PlayRange_499020(1, s->track_248, 1, 0, 0);
+                s->PlayRange_499020(1, s->track_count_248, 1, 0, 0);
             else if (st == 4)
-                s->PlayRange_499020(1, s->track_248, 1, 0, 0);
+                s->PlayRange_499020(1, s->track_count_248, 1, 0, 0);
             field_1494 = 0;
         }
         g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
@@ -4438,7 +4428,7 @@ int TRIBE_Game::M_5BA080(char* name, int a2)
         return 0;
     }
     if (music_84) {
-        ((C_cluster_498AD0*)music_84)->Forget_499660();
+        music_84->Forget_499660();
         field_1494 = 0;
     }
     g_panel_system_66ea48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);

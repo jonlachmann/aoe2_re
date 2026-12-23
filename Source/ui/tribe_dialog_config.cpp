@@ -49,7 +49,6 @@ public:
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
-#include "ui/C_cluster_498F00.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #endif
 #ifndef MATCHED_NATIVE
@@ -80,10 +79,6 @@ public:
     char pad_24[0x800 - 0x24];
 };
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-struct S447E00Snd {
-    char pad_00[0x254];
-    int volume_254;               // +0x254
-};
 class C_vt61EEA0_447E00 : public B447E00_4B0F30 {
 public:
     int field_800;                // +0x800
@@ -340,7 +335,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
         return;
     int dflt = 0x63;
     if (g_game_6645c4->music_84)
-        sound_8d8 = ((S447E00Snd*)g_game_6645c4->music_84)->volume_254 / -100;
+        sound_8d8 = g_game_6645c4->music_84->volume_254 / -100;
     else
         sound_8d8 = dflt;
     sound_84c->SetPos_4B8B20(sound_8d8);
@@ -354,7 +349,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     if (!Scroll_4A5640(this, &music_85c, 0x64, 0xa, 0x14, 0x140, 0x73, 0x14, 0x64))
         return;
     if (g_game_6645c4->soundSystem_80)
-        music_8dc = ((TPanel*)g_game_6645c4->soundSystem_80)->Get_4A2060() / -100;
+        music_8dc = g_game_6645c4->soundSystem_80->Get_4A2060() / -100;
     else
         music_8dc = dflt;
     music_85c->SetPos_4B8B20(music_8dc);
@@ -590,7 +585,7 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
                         cfg->sound_8a4 = 1;
                         g_registry_66451C->WriteInt_4BDF50(1, "Music Volume", sound_8e8 * 100);
                         g_game_6645c4->SetupMusic_41E2D0();
-                        TMusic_System* snd = (TMusic_System*)g_game_6645c4->music_84;
+                        TMusic_System* snd = g_game_6645c4->music_84;
                         if (snd) {
                             if (snd->mode_104 == 1)
                                 snd->PlayRange_499020(2, snd->track_count_248, 1, 0, 0);
@@ -599,7 +594,7 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
                         }
                     }
                     if (g_game_6645c4->soundSystem_80)
-                        ((S520410*)g_game_6645c4->soundSystem_80)->M_520410(music_8ec * -100, 1);
+                        g_game_6645c4->soundSystem_80->M_520410(music_8ec * -100, 1);
                 }
                 int w;
                 int h;
@@ -648,16 +643,16 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
         if (who == sound_84c && code == 4) {
             sound_8e8 = a3;
             if (g_game_6645c4->music_84) {
-                ((TMusic_System*)g_game_6645c4->music_84)->SetVolume_498E00(a3 * -100, 1);
+                g_game_6645c4->music_84->SetVolume_498E00(a3 * -100, 1);
                 if (g_game_6645c4->soundSystem_80)
-                    ((S520410*)g_game_6645c4->soundSystem_80)->M_520410(music_8ec * -100, 1);
+                    g_game_6645c4->soundSystem_80->M_520410(music_8ec * -100, 1);
             }
             return 1;
         }
         if (who == music_85c && code == 4) {
             music_8ec = a3;
             if (g_game_6645c4->soundSystem_80)
-                ((S520410*)g_game_6645c4->soundSystem_80)->M_520410(a3 * -100, 1);
+                g_game_6645c4->soundSystem_80->M_520410(a3 * -100, 1);
             return 1;
         }
         if (who == scroll_86c && code == 4) {
@@ -666,9 +661,9 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
             cfg->stepDiv_8d4 = a3 + 10;
         } else if (who == cancel_8d0 && code == 1) {
             if (g_game_6645c4->music_84)
-                ((TMusic_System*)g_game_6645c4->music_84)->SetVolume_498E00(sound_8d8 * -100, 1);
+                g_game_6645c4->music_84->SetVolume_498E00(sound_8d8 * -100, 1);
             if (g_game_6645c4->soundSystem_80)
-                ((S520410*)g_game_6645c4->soundSystem_80)->M_520410(music_8dc * -100, 1);
+                g_game_6645c4->soundSystem_80->M_520410(music_8dc * -100, 1);
             ProgInfo* cfg = g_game_6645c4->progInfo_24;
             cfg->scroll_8cc = scroll_8e4;
             cfg->stepDiv_8d4 = scroll_8e4;

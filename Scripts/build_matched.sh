@@ -121,7 +121,7 @@ done
 PLATFORM=""; SDL_LIBS=""
 rm -f "$B"/platform_*.o "$B"/platform_*.ll
 for d in "${SDL3:-}" /opt/homebrew /usr/local /usr; do
-  [ -n "$d" ] && [ -f "$d/include/SDL3/SDL.h" ] && { SDL3=$d; PLATFORM="window video text"; break; }
+  [ -n "$d" ] && [ -f "$d/include/SDL3/SDL.h" ] && { SDL3=$d; PLATFORM="window video text edit audio mp3"; break; }
 done
 if [ -n "$PLATFORM" ]; then
   SDL_LIBS="-L$SDL3/lib -lSDL3 -lfreetype -Wl,-rpath,$SDL3/lib"
@@ -367,6 +367,16 @@ if "$CC" -std=c++98 -w -O1 -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
     echo "files test: OK"
   else
     echo "files test: FAILED"
+  fi
+  # sound: the driver, an effect and a stream, recorded and compared with the game's files
+  # shellcheck disable=SC2086
+  if [ -n "$PLATFORM" ] && "$CC" -std=c++98 -w -O1 -DMATCHED_NATIVE -fms-extensions -Wl,-no_pie -I"$R/Source" \
+      $ALLOBJ "$R/Scripts/matched_sound_test.cpp" -lz $SDL_LIBS -o "$B/sound_test"; then
+    if AOE_WAV="$B/sound_test.wav" "$B/sound_test" "$R/game"; then
+      echo "sound test: OK"
+    else
+      echo "sound test: FAILED"
+    fi
   fi
   # the game itself, no emulation: Scripts/run_native.sh runs it
   # shellcheck disable=SC2086

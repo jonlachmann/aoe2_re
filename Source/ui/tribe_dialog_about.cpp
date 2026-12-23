@@ -156,7 +156,7 @@ public:
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
-#include "ui/C_cluster_498F00.hpp"
+#include "ui/S498DC0.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class T447650Credits { public: T447650Credits(); char pad_00[0xc28]; };   // 0x4D6120
 #endif
@@ -441,7 +441,7 @@ int TRIBE_Dialog_About::Notify_447650(TPanel* who, int code, int a3, int a4)
         if (who == credits_82c) {
             g_game_6645c4->Hook_421E60();
             if (g_game_6645c4->music_84)
-                ((C_cluster_498F00*)g_game_6645c4->music_84)->Pause_499510();
+                g_game_6645c4->music_84->Pause_499510();
             g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
             g_game_6645c4->M_421F40();
             new T447650Credits;

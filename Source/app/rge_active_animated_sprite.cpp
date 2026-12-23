@@ -266,7 +266,6 @@ extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
 
 #include "sim/C_cluster_520720.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 
 #define SND_5B1EB0(slot, name, id) \
     { T5B1EB0Sound* p = new T5B1EB0Sound(((int)this->soundSystem_80), name, id); \

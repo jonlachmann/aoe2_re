@@ -57,6 +57,8 @@ class T4CD5C0;   // TU-local view in app/C_vt61DF78.cpp
 class T5E28B0;   // TU-local view in app/C_vt61DF78.cpp
 // engine: basegame / RGE_Base_Game (assert "basegame::setup_fonts" in slot +0xA4)
 class TDrawSystem;
+class TSoundMixer;               // sim/C_cluster_5200F0.hpp
+class TMusic_System;             // ui/S498DC0.hpp
 class TDrawArea;                 // gfx/TDrawArea.hpp
 class TRegistry;                 // ui/C_cluster_4BDE90.hpp
 // vtable 0x61DF78 (was C_vt61DF78)
@@ -200,8 +202,8 @@ public:
     short shapeCount_78;          // +0x78 entries of shapes_7C
     char pad_7a[0x7C - 0x7A];
     PTRINT* shapes_7C;             // +0x7C int table (0x41F6C0)
-    void* soundSystem_80;               // +0x80 music/screen object
-    void* music_84;               // +0x84 sound gate object
+    TSoundMixer* soundSystem_80;         // +0x80 DirectSound owner
+    TMusic_System* music_84;      // +0x84 music player
     short soundCount_88;               // +0x88 sound-table count
     char pad_8a[0x8C - 0x8A];
     PTRINT sounds_8C;              // +0x8C sound table (int* of entries)
