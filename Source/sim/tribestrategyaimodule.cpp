@@ -40,7 +40,7 @@ public:
     char pad_04[PAD(0xf0 - 4, 248)];
 };
 struct L56DEA0 : List55FA40 {
-    L56DEA0(int n = 0) { data = 0; count = 0; limit = 0; cap = 0; if (n > 0) { data = new PTRINT[n]; cap = n; } }
+    L56DEA0(int n = 0) { data = 0; count = 0; limit = 0; cap = 0; if (n > 0) { data = new int[n]; cap = n; } }
     ~L56DEA0();                    // 0x40B4C0
 };
 struct S56DEA0 {
