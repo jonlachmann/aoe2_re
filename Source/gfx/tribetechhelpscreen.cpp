@@ -4976,7 +4976,7 @@ void TribePopUpHelp::SetColor_45AF40(int color, int shadow)
 MATCH_FUNC(0x45AF60)
 void S45SetBulk::SetByte_45AF60(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x196) = v;
+    *(unsigned char*)((char*)this + OFF(TribePopUpHelp, 0x196, 586)) = v;
 }
 
 MATCH_FUNC(0x45AF70)

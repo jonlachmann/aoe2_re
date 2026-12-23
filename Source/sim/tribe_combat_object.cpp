@@ -405,7 +405,7 @@ extern unsigned char g_740960;
 #define V_AT(n) virtual void va_##n();
 #include "sim/AttachUnit627428.hpp"   // AttachUnit627428
 class T530460Call { public: void EjectUnit_530460(AttachUnit627428* p, float a, float b); };
-class T408200Call { public: void MoveTo_408200(PTRINT target, float x, float y, float z); };
+class T408200Call { public: char MoveTo_408200(PTRINT target, float x, float y, float z); };
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
 #include "types/sim/C_cluster_52F030.h"
 
@@ -2015,7 +2015,7 @@ bool TRIBE_Building_Object::CanTakeMore_5353E0()
         if (m->type_04 != 0x50) {
             int n = 0;
             if (objects_24)
-                n = *(int*)((char*)objects_24 + 4);
+                n = objects_24->count_4;
             int c = (int)(n + attribute_amount_held_44);
             unsigned char cap = *((unsigned char*)m + OFF(RGE_Master_Static_Object, 0x30, 80));
             bool r = c < cap;
@@ -3025,10 +3025,10 @@ AFTER:
 
 // 0x537B30 — vtable +0xA8: reset +0x184 then base update with four args.
 MATCH_FUNC(0x537B30)
-void TRIBE_Building_Object::MoveTo_537B30(PTRINT target, float x, float y, float z)
+char TRIBE_Building_Object::MoveTo_537B30(PTRINT target, float x, float y, float z)
 {
     field_184 = 0;
-    ((T408200Call*)this)->MoveTo_408200(target, x, y, z);
+    return ((T408200Call*)this)->MoveTo_408200(target, x, y, z);
 }
 
 // 0x537B60 — what the +0x130 action object reports: store its +4 id into a,

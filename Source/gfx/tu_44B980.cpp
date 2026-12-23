@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt61F3CC.hpp"
 #include "crt/crt_callees.hpp"
@@ -29,7 +30,7 @@ C_vt61F3CC_44B980::C_vt61F3CC_44B980(char* name)
     field_80c = 0;
     field_810 = 0;
     field_818 = 0;
-    *(int*)this = 0x61f3cc;
+    SET_VTABLE(this, 61F3CC);
 }
 #endif
 

@@ -33,7 +33,7 @@ public:
     virtual void Unplace_034();
     virtual void SetLocation_38();
     virtual void SetZ_3C();
-    virtual void SetGraphic_040(int v);
+    virtual void SetGraphic_040(PTRINT v);
     virtual void SpriteGraphic_044();
     virtual void RemoveSprite_048();
     virtual void SetOwner_4c(class RGE_Player* p); // +0x4C
@@ -48,7 +48,7 @@ public:
     virtual void Kill_070();
     virtual void ZeroHp_074();
     virtual void Damage_078(int a1, int a2, float a3, void* a4, int a5, int a6); // +0x78
-    virtual void Sum_07C(int a1, PTRINT a2, float a3, void* a4, RGE_Combat_Object* a5); // +0x7C
+    virtual float Sum_07C(int a1, PTRINT a2, float a3, void* a4, RGE_Combat_Object* a5); // +0x7C
     virtual void Turn_80();
     virtual void IsReloaded_084();
     virtual void SetHeldAttribute_088();
@@ -289,11 +289,11 @@ public:
     void Retype_408990(RGE_Combat_Object* a1);
     void M_52AE50(PTRINT a1, int a2);
     void SetType_434BF0(PTRINT a);
-    bool Area_434CB0(float x, float y, float z, int a4, RGE_Combat_Object* skip, RGE_Combat_Object* a6); // 0x434CB0 area damage
+    bool Area_434CB0(float x, float y, float z, PTRINT a4, RGE_Combat_Object* skip, RGE_Combat_Object* a6); // 0x434CB0 area damage
     bool HitTarget_4354E0(RGE_Combat_Object* target, int a2, float a3, float a4, float a5, float a6);
     void Retype_435DF0(RGE_Combat_Object* a1);
     void Attach_435A50(PTRINT a1, int a2);
-    void M_436BA0(RGE_Combat_Object* target);
+    float M_436BA0(RGE_Combat_Object* target);
     int TargetId_436C70();
     float TargetY_436CF0();
     float TargetZ_436D20();

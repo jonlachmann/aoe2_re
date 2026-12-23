@@ -96,7 +96,7 @@ MATCH_FUNC(0x440B40)
 void TDebugLog::SetToFile_440B40(int a1)
 {
     if (logger_2c == 0)
-        Hook_4378C0(this, 0x65137c, sub_440F70(a1));
+        Hook_4378C0(this, (PTRINT)ADDR(0x65137c), sub_440F70(a1));
     if (a1)
         to_file_0c = 1;
     else
@@ -107,7 +107,7 @@ MATCH_FUNC(0x440B80)
 void TDebugLog::SetToOutput_440B80(int a1)
 {
     if (logger_2c == 0)
-        Hook_4378C0(this, 0x651390, sub_440F70(a1));
+        Hook_4378C0(this, (PTRINT)ADDR(0x651390), sub_440F70(a1));
     if (a1)
         to_output_10 = 1;
     else
@@ -118,7 +118,7 @@ MATCH_FUNC(0x440BC0)
 void TDebugLog::SetTimestamp_440BC0(int a1)
 {
     if (logger_2c == 0)
-        Hook_4378C0(this, 0x6513a8, sub_440F70(a1));
+        Hook_4378C0(this, (PTRINT)ADDR(0x6513a8), sub_440F70(a1));
     if (a1)
         timestamp_04 = 1;
     else
@@ -129,7 +129,7 @@ MATCH_FUNC(0x440C00)
 void TDebugLog::SetDateTime_440C00(int a1)
 {
     if (logger_2c == 0)
-        Hook_4378C0(this, 0x6513c4, sub_440F70(a1));
+        Hook_4378C0(this, (PTRINT)ADDR(0x6513c4), sub_440F70(a1));
     if (a1)
         date_time_08 = 1;
     else
@@ -161,7 +161,7 @@ MATCH_FUNC(0x440CC0)
 void TDebugLog::SetFlush_440CC0(int a1)
 {
     if (logger_2c == 0)
-        Hook_4378C0(this, 0x651404, sub_440F70(a1));
+        Hook_4378C0(this, (PTRINT)ADDR(0x651404), sub_440F70(a1));
     if (a1)
         flush_18 = 1;
     else
@@ -179,7 +179,7 @@ void TDebugLog::SetSequence_440D00(int a1)
     else
         sequence_14 = 0;
     if (logger_2c == 0)
-        Hook_4378C0(this, 0x651420, M_440F70(a1));
+        Hook_4378C0(this, (PTRINT)ADDR(0x651420), M_440F70(a1));
 }
 
 // 0x440D40 — probe for a free 0x66955C-named file. Copy a2 into +0xC68 (or the

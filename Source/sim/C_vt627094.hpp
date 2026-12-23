@@ -142,8 +142,8 @@ public:
     virtual void TrackVis_6C();                                                        // +0x06C 0x52AB60
     virtual void Kill_408030();                                                   // +0x070 0x52A990 (unit 0x408030)
     virtual void ZeroHp_74();                                                   // +0x074 0x52A9E0
-    virtual void Damage_78(int, struct T52B2C0Pair*, float, int, int, int);             // +0x078 627094 52B220 61E328 4355E0 627844 533FF0 627428 52F8A0
-    virtual float Sum_7C(int n, struct T52B2C0Pair* p, float scale, int a4, int a5); // +0x07C 0x52B2C0
+    virtual void Damage_78(int, struct T52B2C0Pair*, float, PTRINT, PTRINT, int);             // +0x078 627094 52B220 61E328 4355E0 627844 533FF0 627428 52F8A0
+    virtual float Sum_7C(int n, struct T52B2C0Pair* p, float scale, PTRINT a4, PTRINT a5); // +0x07C 0x52B2C0
     virtual void Turn_48E940(int steps);                                       // +0x080 0x52B300 (unit 0x48E940)
     virtual bool IsReloaded_407B30();                                                   // +0x084 0x407B30
     virtual void SetHeldAttribute_52B330(short a, float b);                          // +0x088 0x52B330
@@ -435,7 +435,7 @@ public:
     void Attach_52AE50(RGE_Static_Object* o, char force);   // vtable +0xe0
     void AddHp_52A680(float v, unsigned char mode);  // vtable +0x54
     void MulHp_52A710(float v, unsigned char mode);  // vtable +0x58
-    void Damage_52B220(int n, struct T52B2C0Pair* p, float scale, int a4, int a5, int a6); // vtable +0x78
+    void Damage_52B220(int n, struct T52B2C0Pair* p, float scale, PTRINT a4, PTRINT a5, int a6); // vtable +0x78
     char SoundPos_52C240(int* x, int* y);      // 0x52C240 hit-sound position
     void Save_529B90(PTRINT fd);           // 0x529B90 save
     void Relink_529AF0();                    // vtable +0x2c post-load relink
@@ -443,7 +443,7 @@ public:
     void ZeroHp_52A9E0();                    // vtable +0x74
     void Attach_52AF50(RGE_Static_Object* o);  // vtable +0xe8
     void* Spans_52AFB0();               // vtable +0xf8
-    float Sum_52B2C0(int n, struct T52B2C0Pair* p, float scale, int a4, int a5); // vtable +0x7c
+    float Sum_52B2C0(int n, struct T52B2C0Pair* p, float scale, PTRINT a4, PTRINT a5); // vtable +0x7c
     void Turn_52B300(int d);            // vtable +0x80
     void Tick_52B420(int a);            // vtable +0xd0
     char M_52BE30(char z, int zone);

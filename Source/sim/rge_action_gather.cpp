@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt61C8E4.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_vt61C8E4.hpp"
@@ -71,7 +72,6 @@ public:
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x403EF0 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_61C8E4f;
 
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
@@ -203,7 +203,7 @@ RGE_Action_Gather* RGE_Action_Gather::Init_403EF0(PTRINT a1, RGE_Task* a2, float
 {
     Init_409600(a1, 1);
     this->task_30 = (a2);
-    *(void**)this = &g_vt_61C8E4f;
+    SET_VTABLE(this, 61C8E4);
     this->actionType_04 = 5;
     this->targetX_20 = a3;
     this->targetY_24 = a4;

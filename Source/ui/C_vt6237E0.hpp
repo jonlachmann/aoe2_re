@@ -131,7 +131,7 @@ struct S6237E0MapHdr {
 };
 // 0x48-byte map type record (list at +0x571C, count at +0x5718).
 struct S6237E0Map {
-    char pad_00[0x20];
+    char pad_00[PAD(0x20, 36)];   // int, S6237E0MapHdr
     int terrain_pct_20;
     char pad_24[0x28 - 0x24];
     int n_28;                     // +0x28 {count, array} blocks owned by the

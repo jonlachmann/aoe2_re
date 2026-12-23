@@ -7,6 +7,7 @@
 // 0x4095A0/0x409600 action, RGE_Action_Attack::Init_4095A0 / Init_409600 in app/C_vt61C524.cpp). This TU carries the load-ctor
 // wrapper 0x408ED0 and the five-argument ctor 0x408F00, moved out of
 // app/free_app.cpp.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "C_vt61D1D8.hpp"
@@ -14,10 +15,8 @@
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 
 // 0x408ED0 — three-argument constructor wrapper with type word 0xc.
-extern char g_vt_61D1D8;
 
 // 0x408F00 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_61D1D8f;
 
 
 // 0x408F90 — slot +0x5C set state: 4/11 queue a 0x44-byte move-to-point
@@ -189,7 +188,6 @@ class U401930;
 // 0x4095A0 / 0x409600 / 0x409660 — base action (vptr 0x61D2C0) ctor bodies and
 // load, as methods of the base-action model RGE_Action_Attack (formerly view S409600).
 // 0x409600 — base constructor: default fields, vtable, optional hook.
-extern char g_vt_61D2C0f;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_flt_9_92_61c718;
 extern float g_save_version_6611fc;
@@ -211,7 +209,7 @@ MATCH_FUNC(0x408ED0)
 RGE_Action_Transport* RGE_Action_Transport::Init_408ED0(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
-    *(void**)this = &g_vt_61D1D8;
+    SET_VTABLE(this, 61D1D8);
     this->actionType_04 = 0xc;
     return this;
 }
@@ -221,7 +219,7 @@ RGE_Action_Transport* RGE_Action_Transport::Init_408F00(PTRINT a1, PTRINT a2, fl
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
-    *(void**)this = &g_vt_61D1D8f;
+    SET_VTABLE(this, 61D1D8);
     this->actionType_04 = 0xc;
     this->targetX_20 = a3;
     this->targetY_24 = a4;

@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt628F04.hpp"
 #include "crt/crt_callees.hpp"
@@ -18,7 +19,6 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 
 // 0x5486D0 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_628F04f;
 
 // 0x5485A0 / 0x548640 — ctors (saved game / unit, target, target object):
 // base action 0x4095A0 / 0x409600, vptr 0x628F04, code 0x6A. +0x44 holds a
@@ -232,7 +232,7 @@ TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(PTRINT a1, PTRINT a2, floa
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
-    *(void**)this = &g_vt_628F04f;
+    SET_VTABLE(this, 628F04);
     this->actionType_04 = 0x6a;
     this->targetX_20 = a3;
     this->targetY_24 = a4;

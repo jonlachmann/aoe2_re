@@ -1,6 +1,7 @@
 // TRIBE_Action_Build — unit action, code 0x65 (vtable 0x62819C): scalar deleting
 // dtor, the two ctors, the +0x40 save hook, slot +0x1C, the live-target
 // getter and slot +0x54 (0x53D8E0..0x53E7E0).
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -131,13 +132,12 @@ C_vt62819C_53D900::C_vt62819C_53D900(RGE_Static_Object* unit, void* type, RGE_St
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x53D9A0 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_62819Cf;
 MATCH_FUNC(0x53D9A0)
 TRIBE_Action_Build* TRIBE_Action_Build::Init_53D9A0(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
-    *(void**)this = &g_vt_62819Cf;
+    SET_VTABLE(this, 62819C);
     this->actionType_04 = 0x65;
     this->targetX_20 = a3;
     this->targetY_24 = a4;

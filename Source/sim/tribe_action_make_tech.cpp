@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt6290C4.cpp
 // TRIBE_Action_Make_Tech — see C_vt6290C4.hpp.
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt6290C4.hpp"
 #include "crt/crt_callees.hpp"
@@ -35,7 +36,6 @@ public:
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x54ABE0 — three-argument constructor wrapper, word +0x40, dword +0x44.
-extern char g_vt_6290C4f;
 
 // 0x54AC20 — dtor: an unfinished research in a running game is cancelled
 // in the tech tree (0x5910EE), reported (0x65) and refunded (owner slot
@@ -76,7 +76,7 @@ TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::Init_54ABE0(PTRINT a1, int a2, i
 {
     Init_409600(a1, 1);
     this->f44 = a3;
-    *(void**)this = &g_vt_6290C4f;
+    SET_VTABLE(this, 6290C4);
     this->actionType_04 = 0x67;
     this->type_40 = a2;
     return this;

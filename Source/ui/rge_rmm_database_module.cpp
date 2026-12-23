@@ -340,7 +340,7 @@ char RGE_RMM_Database_Module::Save_4C1240(int fd)
         sub_4BEBD0(fd, maps_571c, map_count_5718 * 0x48);
         for (int i = 0; i < map_count_5718; i++)
         {
-            S4C0F90Hdr* h = (S4C0F90Hdr*)((char*)&maps_571c[i] + 4);
+            S4C0F90Hdr* h = (S4C0F90Hdr*)((char*)&maps_571c[i] + sizeof(void*));
             S4C0F90Blk18* b1 = (S4C0F90Blk18*)&maps_571c[i].n_30;
             S4C0F90Blk2c* b2 = (S4C0F90Blk2c*)&maps_571c[i].n_38;
             S4C0F90Blk18* b3 = (S4C0F90Blk18*)&maps_571c[i].n_40;
@@ -571,7 +571,7 @@ void RGE_RMM_Database_Module::InitLands_4C1910(int a1)
     int order[8][8];
     int pos[8];
     int ypos[8];
-    S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[map_type_3c] + 4);
+    S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[map_type_3c] + sizeof(void*));
     int area = h->pct_1c * right_14 * h_18 / 100;
     int a14 = h->f_14;
     int i, j, k, q, n;
@@ -867,7 +867,7 @@ void RGE_RMM_Database_Module::InitObjects_4C2210()
 MATCH_FUNC(0x4C2360)
 void RGE_RMM_Database_Module::InitElevation_4C2360()
 {
-    S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[map_type_3c] + 4);
+    S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[map_type_3c] + sizeof(void*));
     int area = h->pct_1c * h_18 * right_14 / 100;
     elev_count_50e0 = 4;
     elev_4798[0].f_00 = area * 10 / 100;

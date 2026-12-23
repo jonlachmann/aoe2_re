@@ -135,11 +135,12 @@ void AIModule::SetLog_4115A0(int a1)
     }
 }
 
+extern int g_ai_log_player_64D4D0;   // -1: every player
 MATCH_FUNC(0x411630)
 void __cdecl AIModule::Log_411630(AIModule* m, char* fmt, ...)
 {
     char buf[0x400];
-    if (*(int*)0x64d4d0 == -1 || *(int*)0x64d4d0 == m->player_4c)
+    if (g_ai_log_player_64D4D0 == -1 || g_ai_log_player_64D4D0 == m->player_4c)
     {
         if (g_ai_log_file_662BE8 != 0)
         {

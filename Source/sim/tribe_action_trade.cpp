@@ -13,7 +13,6 @@
 #include "app/C_vt61CAB4.hpp"
 
 // 0x54B1A0 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_6291ACf;
 
 // 0x54AFE0 / 0x54B0F0 — ctors (saved game / unit, target, target object):
 // base action 0x4095A0 / 0x409600, vptr 0x6291AC, code 0x6F. +0x40/+0x44
@@ -207,7 +206,6 @@ class U6291ACMaster { public: char pad_00[PAD(0x10, 28)]; short id_10; char pad_
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x403EF0 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_61C8E4f;
 
 extern void __stdcall sub_4098D0(void* a1);
 
@@ -318,7 +316,7 @@ TRIBE_Action_Trade* TRIBE_Action_Trade::Init_54B1A0(PTRINT a1, PTRINT a2, float 
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
-    *(void**)this = &g_vt_6291ACf;
+    SET_VTABLE(this, 6291AC);
     this->actionType_04 = 0x6f;
     this->targetX_20 = a3;
     this->targetY_24 = a4;
@@ -331,10 +329,10 @@ TRIBE_Action_Trade* TRIBE_Action_Trade::Init_54B1A0(PTRINT a1, PTRINT a2, float 
 MATCH_FUNC(0x54B1F0)
 void TRIBE_Action_Trade::Init_54B1F0()
 {
-    int* p = ((int *)this->actor_08);
+    RGE_Static_Object* p = (RGE_Static_Object*)this->actor_08;
     SET_VTABLE(this, 6291AC);
-    *(int*)((char*)p + OFF(RGE_Static_Object, 0x44, 108)) = 0;
-    *(short*)((char*)(((void *)this->actor_08)) + 0x4c) = -1;
+    *(int*)&p->attribute_amount_held_44 = 0;
+    ((RGE_Static_Object*)this->actor_08)->attribute_type_held_4c = -1;
     Dtor_409630();
 }
 
@@ -642,14 +640,14 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
 
 // 0x54BDB0 — speed value with a zero-guarded fallback.
 MATCH_FUNC(0x54BDB0)
-int TRIBE_Action_Trade::Get_54BDB0()
+PTRINT TRIBE_Action_Trade::Get_54BDB0()
 {
-    if (*(float*)((char*)((int*)this->actor_08) + 68) > 0.0f) {
-        int result = *(int*)((char*)((int *)this->task_30) + 64);
+    if (((RGE_Static_Object*)this->actor_08)->attribute_amount_held_44 > 0.0f) {
+        PTRINT result = (PTRINT)((RGE_Task*)this->task_30)->carryGfx_40;
         if (result)
             return result;
     }
-    return *(int*)((char*)((int *)this->task_30) + 52);
+    return (PTRINT)((RGE_Task*)this->task_30)->moveGfx_34;
 }
 
 // 0x54BDE0 — same value choice through the object's own member.

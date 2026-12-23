@@ -25,7 +25,7 @@ struct Spr627428 { char pad_00[5]; unsigned char color_5; };
 class TRIBE_Combat_Object : public RGE_Action_Object {
 public:
     // Virtual slots this level introduces (Scripts/types/vslots.py --apply; docs/unit_vtable.md)
-    virtual bool Area_434CB0(float, float, float, int, TRIBE_Combat_Object*, TRIBE_Combat_Object*); // +0x330 61E328 434CB0 627844 536730
+    virtual bool Area_434CB0(float, float, float, PTRINT, TRIBE_Combat_Object*, TRIBE_Combat_Object*); // +0x330 61E328 434CB0 627844 536730
     virtual char Fire_334(float, float, float, RGE_Static_Object*);                             // +0x334 61E328 435170 627844 534770 (Fire_435170: name clashes with a non-virtual body)
     virtual bool LaunchProjectile_338(RGE_Static_Object*, RGE_Static_Object*);                                     // +0x338 61E328 434FB0 627844 534940
     virtual bool HitTarget_33C(TRIBE_Combat_Object*, int, int, int, int, float);               // +0x33C 61E328 4354E0 627844 534E10

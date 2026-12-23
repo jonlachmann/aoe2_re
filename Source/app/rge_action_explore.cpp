@@ -1,10 +1,10 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt61C800.hpp"
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 #include "app/C_vt61CAB4.hpp"
 
 // 0x4039B0 — two-argument constructor wrapper with type word 4.
-extern char g_vt_61C800f;
 
 #include "globals.hpp"
 
@@ -13,7 +13,7 @@ MATCH_FUNC(0x4039B0)
 RGE_Action_Explore* RGE_Action_Explore::Init_4039B0(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
-    *(void**)this = &g_vt_61C800f;
+    SET_VTABLE(this, 61C800);
     this->actionType_04 = 4;
     return this;
 }
@@ -23,7 +23,7 @@ RGE_Action_Explore* RGE_Action_Explore::Init_4039E0(PTRINT a1, PTRINT a2, float 
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
-    *(void**)this = &g_vt_61C800f;
+    SET_VTABLE(this, 61C800);
     this->actionType_04 = 4;
     this->targetX_20 = a3;
     this->targetY_24 = a4;

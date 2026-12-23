@@ -254,8 +254,8 @@ class TRIBE_Combat_Object;
 MATCH_FUNC(0x52C6A0)
 PTRINT RGE_Action_Object::AttachedCount_52C6A0()
 {
-    int* result = (int*)this->objects_24;
+    T49AD80List* result = this->objects_24;
     if (!result)
         return (PTRINT)result;
-    return *(int*)((char*)result + 4);
+    return result->count_4;
 }
