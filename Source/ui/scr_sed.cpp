@@ -3727,6 +3727,10 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
 // Case 10's second test is `code == 2 || code == 1` (decides who = edi, code = ebx).
 // Left (blk 2): `v` in the c68 arm is in ebx, the original has edi. Forcing its colour priority from 16 to 12 or less
 // (raforce) gives a match, so nothing else is wrong; about 120 spellings of that loop leave it at 16 or raise it.
+// 2026-12-23 wave 12, agent DD (2, unchanged): v avoids edi only because a piece of the zero constant (#0, live through most
+// of the function) can use nothing but edi; that ends when p takes edi. Forced priorities of v: 5, 12 and 30 to 36 match;
+// 13 to 28 and 38 up do not. So v needs a second use in the loop (32), or a block boundary between `v =` and `i = 0`
+// (9). No natural form found: ~250 random bodies and the listed ones reach those values only with extra code left over.
 WIP_FUNC(0x50A8A0)
 int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id2)
 {
