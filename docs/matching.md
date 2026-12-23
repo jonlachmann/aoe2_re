@@ -4220,3 +4220,23 @@ More from agent B's second pool (0x48D580, 0x48D680, 0x5680B0, 0x4915B0, 0x44A44
   have. The if chain scored 154 at first and 73 after the scans were fixed. Check the listing for constructs that
   the original lacks before building on a search result.
 - prioscan on the body with the right shape (even at blk 172, 0x4845F0) names the one range that has the wrong rank.
+- (agent D, round 2) **Points by value and bounds as two point structs (0x5EC0F0, 0x5EC270, 25 and 27 -> MATCH).** A
+  struct passed by value never has its parameter homes reused, and `ZonePt lo, hi;` get contiguous slots even when partly
+  enregistered. Symptom: same code, the original's frame is bigger, our locals sit in the parameter homes.
+- (agent D, round 2) **A repeated check on computed coordinates: evaluate them once, in block locals (0x5EB8F0, 279 ->
+  MATCH).** Nine neighbour checks written as `(x - 1) < w && (x - 1) >= 0 ..` had led to a hand-made x+1 loop and a slot
+  pointer; with `{ int c = x - 1; int r = y - 1; if (..) }` and plain loops VC6 builds those IVs itself.
+- (agent D, round 2) **Flip all `break` / `return 0` exits together (0x549B20, 9 -> MATCH).** When everything after a
+  switch is one return, each exit can be either. Greedy single flips stop at 9; three flips together match (38 sites,
+  random 1-4 flips from the best results).
+- (agent D, round 2) **A construct the binary proves can cost 50 alone: make it mandatory and search the rest (0x4F1440,
+  90 -> 73).** The original copies a GUID to the stack before comparing. Every search dropped the copy because it spills
+  `this`; with the copy fixed in all candidates the other choices moved to fit it.
+- (agent D, round 2) `x0 += a + b` on two corners stops the CSE of `a + b` that `left = x0 + a + b` always gets
+  (0x52B670, 45 -> 28). A message read through a typed struct copies floats as ints, a `*(float*)(c + 0xc)` cast goes
+  through the x87 (0x58C420, 67 -> 59).
+- (agent D, round 2) Field reads that lose their register to a later one: read both into locals after the first statement
+  that uses them (0x4CBFC0, 15 -> MATCH).
+- (agent D, round 2) For joint searches, compile 16 candidate files per cl.exe run (`match.compile_tus` with `out_dir`) and
+  score each obj: most of a single match.py run is wine startup. Print the best result, not the end of the log: a match
+  sat unread for an hour here.
