@@ -766,31 +766,13 @@ void TSavedGameList::M_438FD0(char* dst, R438FD0Data* src)
 // each pass takes the newest remaining entry (zeroing its time) and stores
 // it from the top index down, so the last index is the newest and index 0
 // the oldest. Scratch names and array are freed afterwards.
-// logic-check 2026-12-17: +0x8 immediate flag is false positive; original
-// add eax,8 and ours lea edi,[ecx+8] both address tmp[j].time_8 (+0x8).
-//
-// WIP: everything matches except the max-search inner loop. The original
-// keeps the running unsigned __int64 max in edx:esi and loads each half of
-// tmp[j].time_8 lazily into ebp (no CSE with the `t = tmp[j].time_8`
-// reload); VC6 here CSEs both halves into ecx/edx, runs out of registers and
-// spills t.lo to [esp+0x24] (frame 0x260 vs 0x258). Also field_E54[i]
-// addresses come out [field+off] where the original has [off+field].
-// Tried without effect: pointer walk vs index (both sides), inline compare
-// helper, x temporary, signed/unsigned field/t mixes, FILETIME struct with
-// unsigned __int64 casts, split hi/lo compare (fixes the frame, wrong shape),
-// for vs do-while (do-while needed), cached count, i[field_E54],
-// t < x / !(x <= t) / signed __int64 compare forms.
-// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W9-5: `best = j; t = tmp[best].time_8;` still CSEs (84). Park candidate.
-// 2026-12-23 wave 11 (55): partial form search (compare, loop and copy spellings of the sort): best 55.
-// 2026-12-23 wave 11 round 2 (55, no gain): the original reads the 64-bit time again in the hit arm (no CSE between
-// the compare and the assignment; frame 0x258). 60+ read spellings and casts: 55; joining the time from its two
-// halves gives the frame and 43, a doubled ternary 46: both contrived, not applied.
-WIP_FUNC(0x439030)
+// The write time is a struct of two dwords, copied and cleared by halves and compared as a 64-bit value: a struct
+// copy is not CSE'd with the compare's reads.
+MATCH_FUNC(0x439030)
 void TSavedGameList::Scan_439030()
 {
     int best = 0;
-    unsigned __int64 t;
+    R438F10Time t;
     int j;
     char path[260];
     WIN32_FIND_DATAA_439030 fd;
@@ -814,7 +796,7 @@ void TSavedGameList::Scan_439030()
     if (count == 0)
         return;
 
-    R438F10* tmp = (R438F10*)calloc_5F8FF0(count, 0x20);
+    R438F10* tmp = (R438F10*)calloc_5F8FF0(count_E58, 0x20);
     records_E54 = (R438F10*)calloc_5F8FF0(count, 0x20);
     h = FindFirstFileA(path, &fd);
     if (h != (void*)-1)
@@ -827,8 +809,8 @@ void TSavedGameList::Scan_439030()
             r->fileName_0 = (char*)calloc_5F8FF0(strlen(path) + 1, 1);
             strcpy(r->fileName_0, path);
             r->fileName_0[strlen(path)] = 0;
-            ((unsigned long*)&r->time_8)[1] = fd.ftLastWriteTimeHi;
-            ((unsigned long*)&r->time_8)[0] = fd.ftLastWriteTimeLo;
+            r->time_8.hi = fd.ftLastWriteTimeHi;
+            r->time_8.lo = fd.ftLastWriteTimeLo;
             if (((TRIBE_Game*)ADDR(g_game_6645c4))->GetB44_421730())
                 sub_5FCE14(path, "%s%s", "c:\\", fd.cFileName);
             else
@@ -847,10 +829,11 @@ void TSavedGameList::Scan_439030()
     int i = count_E58 - 1;
     do
     {
-        t = 0;
+        t.lo = 0;
+        t.hi = 0;
         for (j = 0; j < count_E58; j++)
         {
-            if (tmp[j].time_8 > t)
+            if (*(unsigned __int64*)&tmp[j].time_8 > *(unsigned __int64*)&t)
             {
                 t = tmp[j].time_8;
                 best = j;
@@ -862,7 +845,8 @@ void TSavedGameList::Scan_439030()
         records_E54[i].fileName_0[strlen(tmp[best].fileName_0)] = 0;
         records_E54[i].time_8 = tmp[best].time_8;
         Copy_438FA0(&records_E54[i].data_10, &tmp[best].data_10);
-        tmp[best].time_8 = 0;
+        tmp[best].time_8.lo = 0;
+        tmp[best].time_8.hi = 0;
         i--;
     } while (i >= 0);
 

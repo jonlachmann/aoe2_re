@@ -8,11 +8,17 @@ struct R438F10Data {
     int d[4];
 };
 
+// File time, copied and cleared by halves (0x439030).
+struct R438F10Time {
+    unsigned long lo;
+    unsigned long hi;
+};
+
 // One saved-game listing record (0x20 bytes), filled by 0x439030.
 struct R438F10 {
     char* fileName_0;                // +0x00 heap-copied file name
     int field_4;                  // +0x04
-    unsigned __int64 time_8;      // +0x08 FILETIME ftLastWriteTime (lo, hi)
+    R438F10Time time_8;           // +0x08 FILETIME ftLastWriteTime (lo, hi)
     R438F10Data data_10;          // +0x10 first 16 bytes of the file
 };
 
