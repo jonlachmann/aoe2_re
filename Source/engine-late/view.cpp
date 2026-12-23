@@ -3687,6 +3687,7 @@ int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char e
 // 2026-12-22 (wave 7): the four dead stores to [ebp-0x2c] (b + r, a + c, r - b, c - a) are eliminated in
 // every non-volatile form tried: one plain local, four named locals, an inline no-op helper taking the
 // four values (all 342); undoing the permuter's m_s1 split costs 84.
+// 2026-12-23 wave 11 (254): joint searches over 22 spots: nothing below 251.
 WIP_FUNC(0x5D8B30)
 int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
                                unsigned char vis, int a8, int a9)
@@ -4125,6 +4126,7 @@ int RGE_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, i
 // 2026-12-23 (wave 11, 37 -> 2): the clears are four `for (k = 1; k <= 4; k++) a[k] = 0;` loops (C2 unrolls each like
 // a memset, one zero register per pair) in the order spare, tail, head, hit_used, after x -= rect_l_90; count without
 // a copy. Left: the layer loop's exit reloads `this` before count (the original count first).
+// 2026-12-23 wave 11 (2): joint search over 14 spots and 10 more in pairs (loop counters, exits, guards): 2.
 WIP_FUNC(0x5D9B00)
 int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {
@@ -4624,6 +4626,9 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
 // docs/matching.md wave 9), ours keeps two copies and the join lands after case 8. pickdiff: the rr
 // phase is right through case 8 (the default arm's `ox = drag_x` pick is one ahead). `goto redraw`
 // into case 7's warp tail from a case-6 compare copy scores 20 but is not the original's shape.
+// 2026-12-23 wave 11 (25 -> 11, joint search): cases 7 and 8 and the default arm each end with their own compare /
+// SetRedraw / return. Left: the pw slot pointer (its `mov eax,ecx` copies are not in the original); without it
+// (plain world-> everywhere) the best of 350 variants is 47.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
@@ -4662,21 +4667,19 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             ((ViewWorldScroll*)world)->s172 += s;
             ((ViewWorldScroll*)world)->s170 += s;
         }
-        if (!(abs(y - down_y_cc) <= 8 && abs(x - down_x_c8) <= 8)) {
+        if (abs(y - down_y_cc) > 8 || abs(x - down_x_c8) > 8) {
             pt.y = down_y_cc;
             pt.x = down_x_c8;
             ClientToScreen(render_area_20->Wnd_4, &pt);
             SetCursorPos(pt.x, pt.y);
             drag_x_170 = down_x_c8;
             drag_y_174 = down_y_cc;
-            this->SetRedraw_20(1);
-            return 1;
         } else {
             drag_x_170 = x;
             drag_y_174 = y;
-            this->SetRedraw_20(1);
-            return 1;
         }
+        this->SetRedraw_20(1);
+        return 1;
     case 8:
         d = y - drag_y_174;
         if (d != 0 && d < 100 && d > -100) {
@@ -4699,7 +4702,11 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             drag_x_170 = down_x_c8;
             drag_y_174 = down_y_cc;
         }
-        break;
+        if (vx != world->view_x || vy != world->view_y) {
+            this->SetRedraw_20(1);
+            return 1;
+        }
+        return 0;
     default: {
         unsigned char m = drag_16c;
         int edge;
@@ -4711,8 +4718,9 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
                 edge = 1;
             else
                 edge = 0;
-        } else
+        } else {
             edge = 1;
+        }
         d = y - drag_y_174;
         if (d != 0 && d < 200 && d > -200 && edge) {
             float s = d * 0.0625f;
@@ -4765,10 +4773,11 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             this->Click_108(ox, oy, x, y, 2);
             this->SetRedraw_20(1);
         }
-        if (vx == world->view_x && vy == world->view_y)
-            return 0;
-        this->SetRedraw_20(1);
-        return 1;
+        if (vx != world->view_x || vy != world->view_y) {
+            this->SetRedraw_20(1);
+            return 1;
+        }
+        return 0;
     }
     }
     if (vx == world->view_x && vy == world->view_y)
