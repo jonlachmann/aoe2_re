@@ -2772,24 +2772,10 @@ void TribeTacticalAIModule::Recall_578260(T629C5CGroup* g, int unused)
 
 // 0x5782D0 — idle 0x6C (ship) groups: target the site from 0x5671F0; in reach
 // (0x4A7CC0) -> task 0x13, else path to it and wait for transport (0x0B) or idle.
-// WIP (816 bytes, full size), 2 instructions differ. W12: `int id = g->f_fc; if (id == -1)`
-// keeps -1 an immediate (the compare no longer joins the idle store's #-1 web that took ebp; 5 -> 2).
-// Left: `g->f100 = (short)s->f4` is movsx edx (rr pick, cursor after the f_fc load's ecx); the
-// original's movsx eax is a non-rr pick (its next rr pick, the f_fc reload at +0x86, is eax again).
-// Tried: goto-shared Disband (no pick), short*/field-pointer reads, sid/sf locals, inline setter
-// helpers, id = s->id_0 (9), f100 before f_fc; permute 15 rounds flat.
-// Earlier: Wait5782D0/WaitB5782D0 fixed the cross-jumped wait tails; goto idle the block layout.
-// pickwhatif 2026-12-17: no single shift; pair +1 at the f100 movsx, -1 at the next pick matches: that pick differs in kind (not rr), not count.
-// blk-near 2026-12-18: 1 try, best blk 2 (baseline), no drop.
-// Tried block-scoped short temp v = (short)s->f4 for the f100 store (2).
-// close-WIP 2026-12-18: reusing `id` (`id = (short)s->f4; g->f100 = id;`, also chained/`start`) gives the original's
-// movsx eax (coloured, non-rr) but the next statement's rr picks then lag by one (7): the original has movsx eax AND
-// one more rr pick before the f_fc reload. int z local first (4: picks ecx,edx = original phase, wrong order),
-// if/else arms (19/2), unit/sites locals (2/6), ushort/short* reads (2), id = s->id_0 forms (9, 11).
-// 2026-12-22 wave 7 (2): T629C5CSite::f4 is read with movsx word at all four sites (a short field in the
-// binary); typed short with plain `g->f100 = s->f4`: no change (same IL). goto-join copies of the GetObject
-// statement: 12 / 20 (with id reuse).
-WIP_FUNC(0x5782D0)
+// MATCH (2026-12-23): the group's +0x100 is set through an inline setter; its target id and the module's player
+// are read through the inline getters that 0x5787C0 also uses.
+static inline void SetType_5782D0(T629C5CGroup* g, int type) { g->f100 = type; }
+MATCH_FUNC(0x5782D0)
 void TribeTacticalAIModule::Task_5782D0(T629C5CGroup* g, int start)
 {
 #ifndef MATCHED_NATIVE
@@ -2803,9 +2789,9 @@ void TribeTacticalAIModule::Task_5782D0(T629C5CGroup* g, int start)
             return;
         }
         g->target_id_fc = s->id_0;
-        g->f100 = (short)s->f4;
+        SetType_5782D0(g, (short)s->f4);
     }
-    RGE_Action_Object* t = player_f4->retask_5278->objects_8c->GetObject_5EA420(g->target_id_fc);
+    RGE_Action_Object* t = AcG5787C0_31(this)->retask_5278->objects_8c->GetObject_5EA420(AcG5787C0_10(g));
     if (!t) {
         Disband_57FCD0(g->id_40);
         return;
