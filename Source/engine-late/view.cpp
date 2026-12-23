@@ -19,8 +19,8 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 // 0x5D1F50 — RGE_View constructor: panel-base ctor 0x4A0270 (EH-protected),
 // vtable 0x62CC3C, clear the view state (scroll mirrored to g_scroll_x_77221c/g_scroll_y_772220,
 // last cursor -9999.0f, rect -1 via 0x5D40F0), 8-entry +0x36C table
-// (calloc 8 x 0x14), clear the hit/level tables. Written as a real ctor whose
-// clears sit in an inline Mid ctor (so the EH state store lands late).
+// (calloc 8 x 0x14), clear the hit/level tables. Written as a real ctor
+// (base ctor, vptr store and clears in one body: the EH state store sinks to the first call by itself).
 #ifndef MATCHED_NATIVE
 extern int g_scroll_x_77221c;
 extern int g_scroll_y_772220;
@@ -30,54 +30,10 @@ public:
     ~C_view_CtorBase();
     int vtbl_00;
 };
-class C_view_CtorMid : public C_view_CtorBase {
+class C_view_Ctor_5D1F50 : public C_view_CtorBase {
 public:
-    C_view_CtorMid()
-    {
-        vtbl_00 = 0x62cc3c;
-        area_100 = 0;
-        f_104 = 0;
-        table_108 = 0;
-        world = 0;
-        map = 0;
-        tile_w = 0;
-        tile_h = 0;
-        half_h = 0;
-        half_w = 0;
-        elev_h = 0;
-        cols = 0;
-        rows = 0;
-        org_x = 0;
-        org_y = 0;
-        centre_sx = 0;
-        centre_sy = 0;
-        centre_tx = 0;
-        centre_ty = 0;
-        start_x = 0;
-        start_y = 0;
-        start_tx = 0;
-        start_ty = 0;
-        scroll_x = 0;
-        scroll_y = 0;
-        g_scroll_x_77221c = scroll_x;
-        g_scroll_y_772220 = scroll_y;
-        last_x = -9999.0f;
-        last_y = -9999.0f;
-        mode = 0;
-        scroll_cache_ok_146 = 0;
-        back = 0;
-        f_158 = -1;
-        white_pen_15c = 0;
-        red_pen_160 = 0;
-        null_brush_164 = 0;
-        water_168 = 0;
-        drag_16c = 0;
-        drag_x_170 = -1;
-        drag_y_174 = -1;
-        preview_178 = 0;
-        for (int z = 0; z < 4; z++)
-            f_17c[z] = 0;
-    }
+    C_view_Ctor_5D1F50();
+    void SetRect_5D40F0(int x0, int y0, int x1, int y1);
     char pad_4[0xf8 - 0x4];
     int scroll_x;               // +0xF8
     int scroll_y;               // +0xFC
@@ -169,12 +125,6 @@ public:
     int edge_mask_8a4;              // +0x8A4
     int edge_list_8a8;              // +0x8A8
     int tile_8ac;              // +0x8AC
-
-};
-class C_view_Ctor_5D1F50 : public C_view_CtorMid {
-public:
-    C_view_Ctor_5D1F50();
-    void SetRect_5D40F0(int x0, int y0, int x1, int y1);
 };
 #endif
 
@@ -549,31 +499,54 @@ extern int g_last_click_y_772244;
 #include "engine-late/C_view.hpp"   // 0x5D8280/0x5D8340 are ported RGE_View methods
 
 #ifndef MATCHED_NATIVE
-// WIP: 2 bytes. The four +0x17C..+0x188 zero stores use a second zero
-// register (xor edx,edx, scheduled after the +0xF8 reload) where ours reuses
-// ebx. Tried int/float types, 0.0f literals, an inline setter (1 or 4 args),
-// a member subobject with its own ctor, moving them to the derived body.
-// The Mid split fixes the EH state-store position; plain loops (not memset)
-// fix the rep stosd scheduling.
-// Bucket CONST (docs/wip_analysis.md): two zero registers mean two separately
-// defined zero values, not a typed zero. Scripts/permute.py: no exact form.
-// Sweep 2: an intrinsic `memset(&f_17c, 0, 16)` (with #pragma intrinsic) puts
-// `xor edx,edx` exactly where the original has it, but stores through
-// `lea ecx,[esi+0x17c]` instead of [esi+0x17c..]; 0.0 (double), chained
-// assignment, a float local and struct copies don't split the zero.
-// W4-14: a `for (z<4) f_17c[z] = 0;` loop at the end of the Mid ctor gives the
-// second zero (xor edx at the original spot, plain [esi+0x17c..] stores; 16 -> 9
-// diff lines). Left: the original schedules the +0x184/+0x188 stores among the
-// SetRect pushes (+0x188 after the EH state store), ours keeps all four before
-// them (sched.sh: they chain into the EH-state node). A loop in the derived
-// body (or split 2+2) puts the stores late but loses the early xor edx.
-// W5-14: Mid loop z<2 + derived `f_17c[2] = 0; f_17c[3] = 0;` before SetRect
-// gives the exact placement (8 lines) but stores +0x184/+0x188 from ebx, not
-// edx; a derived z=2..3 loop gets its own xor ecx. Loop position in Mid,
-// descending/pointer/1-based loops, store-forwarded copies: no better.
-WIP_FUNC(0x5D1F50)
+// 2026-12-23 wave 11: matched. No inline Mid ctor (that split fixed the EH state store by hand and pinned the four
+// +0x17C stores before it); the +0x17C clear is a `for (z < 4)` loop, which gives the second zero register.
+MATCH_FUNC(0x5D1F50)
 C_view_Ctor_5D1F50::C_view_Ctor_5D1F50()
 {
+    vtbl_00 = 0x62cc3c;
+    area_100 = 0;
+    f_104 = 0;
+    table_108 = 0;
+    world = 0;
+    map = 0;
+    tile_w = 0;
+    tile_h = 0;
+    half_h = 0;
+    half_w = 0;
+    elev_h = 0;
+    cols = 0;
+    rows = 0;
+    org_x = 0;
+    org_y = 0;
+    centre_sx = 0;
+    centre_sy = 0;
+    centre_tx = 0;
+    centre_ty = 0;
+    start_x = 0;
+    start_y = 0;
+    start_tx = 0;
+    start_ty = 0;
+    scroll_x = 0;
+    scroll_y = 0;
+    g_scroll_x_77221c = scroll_x;
+    g_scroll_y_772220 = scroll_y;
+    last_x = -9999.0f;
+    last_y = -9999.0f;
+    mode = 0;
+    scroll_cache_ok_146 = 0;
+    back = 0;
+    f_158 = -1;
+    white_pen_15c = 0;
+    red_pen_160 = 0;
+    null_brush_164 = 0;
+    water_168 = 0;
+    drag_16c = 0;
+    drag_x_170 = -1;
+    drag_y_174 = -1;
+    preview_178 = 0;
+    for (int z = 0; z < 4; z++)
+        f_17c[z] = 0;
     SetRect_5D40F0(-1, -1, -1, -1);
     clip_18c = 0;
     clip_span_190 = 0;
