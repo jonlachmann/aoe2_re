@@ -4193,3 +4193,22 @@ More from agent B's second pool (0x48D580, 0x48D680, 0x5680B0, 0x4915B0, 0x44A44
   getter returning `p->flags_20.v` (12 differences in 0x48F990).
 - A local assigned once after a loop can share the loop counter's variable (`i = 0; .. i = p->F(3); if (!i ..)`, 0x4E4CE0, 79 -> 65
   with two orders).
+- (agent A, round 3) **A symbol id can be raised as well as lowered (0x55B520, 2 -> MATCH).** The SIB operand
+  order is decided by the hash of a compiler temp's id, `(id*64) & 0xFFFF`, which wraps at 0xC00. Ours was 0xBBA;
+  giving every loop its own counter (about 5 ids per loop) moved it past 0xC00. Convert all the loops together:
+  one at a time looks worse or does nothing.
+- (agent A, round 3) **When two values swap registers, look for a local that is live across one more statement
+  (0x596FC0, 74 -> MATCH).** `int dx = p->dx_8;` read before the draw key store adds a live value in the loop, which
+  put f over `this` in the colouring order. The hint was a wrong type: `short dy` gave the right layout (39) with
+  the wrong code, so the original had one more value there, not a narrower one.
+- (agent A, round 3) **Dead parameter homes left unused by the original: check the total size of the locals
+  (0x565E30, still open).** C2 packs locals into dead parameter homes only while the frame is small. To test it, add
+  an address-taken `int zz[2]` in the mirror: if every slot then lines up, a local is missing or too small. An
+  out-param in the last slot with unused bytes after it is a bigger object than declared (`int res[2]`). The probe is
+  a diagnosis only: don't commit it or a fake size.
+- (agent A, round 3) **Hidden slot references (0x561340, still open).** Compare slotlog's refs per symbol with the
+  number of times the symbol appears in the /FAs listing. A surplus is code merged after the slots were sorted (two
+  loop exits that reload the same variable, equal switch arms); only those symbols can lose a reference, which cuts
+  the slot simulation's solutions to a few.
+- (agent A, round 3) On big functions, score with the `[esp+X]` numbers masked and count the slot mismatches
+  separately: real order differences (a save's store order in 0x561340) are otherwise lost in the slot noise.
