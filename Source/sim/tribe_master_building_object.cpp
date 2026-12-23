@@ -9,7 +9,7 @@ extern float g_save_version_6611fc;
 // 0x596C30 — thiscall forwarder to 0x598700 with two stacked arguments.
 class T598700 {
 public:
-    void Mul_598700(int a1, int a2);
+    void Mul_598700(float a1, int a2);
 };
 
 // Scalar deleting destructor wrappers.
@@ -108,7 +108,7 @@ public:
 class TNew596E50 {
 public:
     char pad_00[0x258];           // guest object size 0x258
-    TNew596E50(void* owner, int a1, int a2, int a3, int a4, int a5, int flag);
+    TNew596E50(void* owner, int a1, float x, float y, int a4, int a5, int flag);
 };
 
 // 0x596ED0 — slot factory: allocate a guest 0x258-byte object and run ctor
@@ -116,7 +116,7 @@ public:
 class TNew596ED0 {
 public:
     char pad_00[0x258];           // guest object size 0x258
-    TNew596ED0(void* owner, int a1, int a2, int a3, int a4, int flag);
+    TNew596ED0(void* owner, int a1, float x, float y, float z, int flag);
 };
 #endif
 
@@ -434,7 +434,7 @@ void TRIBE_Master_Building_Object::Add_596C00(float v, int id)
 }
 
 MATCH_FUNC(0x596C30)
-void TRIBE_Master_Building_Object::M_596C30(int a1, int a2)
+void TRIBE_Master_Building_Object::M_596C30(float a1, int a2)
 {
     ((T598700*)this)->Mul_598700(a1, a2);
 }
@@ -487,7 +487,7 @@ void TRIBE_Master_Building_Object::Save_596C80(int fd)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x596E50)
-void* TRIBE_Master_Building_Object::Make_596E50(int a1, int a2, int a3, int a4, int a5)
+void* TRIBE_Master_Building_Object::Make_596E50(int a1, float a2, float a3, int a4, int a5)
 {
     return new TNew596E50(this, a1, a2, a3, a4, a5, 1);
 }
@@ -495,7 +495,7 @@ void* TRIBE_Master_Building_Object::Make_596E50(int a1, int a2, int a3, int a4, 
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x596ED0)
-void* TRIBE_Master_Building_Object::Make_596ED0(int a1, int a2, int a3, int a4)
+void* TRIBE_Master_Building_Object::Make_596ED0(int a1, float a2, float a3, float a4)
 {
     return new TNew596ED0(this, a1, a2, a3, a4, 1);
 }

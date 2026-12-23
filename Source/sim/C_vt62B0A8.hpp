@@ -48,8 +48,8 @@ public:
     void Set_596BD0(float v, int id);
     void Add_596C00(float v, int id);
     void Save_596C80(int fd);
-    void* Make_596E50(int a1, int a2, int a3, int a4, int a5);
-    void* Make_596ED0(int a1, int a2, int a3, int a4);
+    void* Make_596E50(int a1, float a2, float a3, int a4, int a5);
+    void* Make_596ED0(int a1, float a2, float a3, float a4);
     TRIBE_Master_Building_Object* Clone_596F50();
     void Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6, int outline,
                      unsigned char color);   // slot +0x38
@@ -58,6 +58,6 @@ public:
                       char a8, char a9, char a10, RGE_Action_Object* skip, char mode);
     char Clear_597680(RGE_Player* player, float x, float y, RGE_Action_Object* self, RGE_Action_Object* skip);
     TRIBE_Master_Building_Object* D_596190(int flags);   // 0x596190 scalar deleting dtor
-    void M_596C30(int a1, int a2);
+    void M_596C30(float a1, int a2);
     void M_596C50(int a1);
 };
