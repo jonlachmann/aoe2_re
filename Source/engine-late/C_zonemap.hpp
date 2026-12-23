@@ -71,6 +71,7 @@ struct TZoneNode {                            // queue node from the +0x528 pool
 };
 
 class TZoneMap;
+struct ZonePt { int x, y; };   // tile, passed by value (its parameter homes are never reused)
 class TZoneMapData {
 public:
     bool Pop_5EB310(TZoneNode** head, TZoneNode** tail, int* a, int* b);
@@ -83,10 +84,10 @@ public:
     unsigned char Get_5EC090(int byte_index, int row_index);
     TZoneMap* Match_5EC030(float* costs, int n);
     void Save_5EB6E0(int fd);
-    int FindAt_5EC0B0(int x, int y, int cx, int cy, float r, int* out);
-    int Find_5EC0F0(unsigned char zone, int x, int y, float r, int* out);
+    int FindAt_5EC0B0(ZonePt p, ZonePt c, float r, int* out);
+    int Find_5EC0F0(unsigned char zone, ZonePt p, float r, int* out);
     int Count_5EC1F0(unsigned char zone);
-    int Nearest_5EC270(int x, int y, int* out, int zone_a, int zone_b, int r);
+    int Nearest_5EC270(ZonePt p, int* out, int zone_a, int zone_b, int r);
 
     int counts_0[255];                        // +0x000
     char pad_3fc[8];

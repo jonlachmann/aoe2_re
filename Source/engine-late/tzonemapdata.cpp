@@ -327,42 +327,39 @@ unsigned char TZoneMapData::Get_5EC090(int byte_index, int row_index)
 #include <math.h>
 
 // 0x5EC0B0 — Find_5EC0F0 for the zone of tile (x, y).
-// The zone byte lives in x's home ([esp+4]): written through the low byte of
-// x (a plain local lands in y's home).
 MATCH_FUNC(0x5EC0B0)
-int TZoneMapData::FindAt_5EC0B0(int x, int y, int cx, int cy, float r, int* out)
+int TZoneMapData::FindAt_5EC0B0(ZonePt p, ZonePt c, float r, int* out)
 {
-    *(unsigned char*)&x = rows_408[y][x];
-    return Find_5EC0F0(*(unsigned char*)&x, cx, cy, r, out);
+    unsigned char zone = rows_408[p.y][p.x];
+    return Find_5EC0F0(zone, c, r, out);
 }
 
 // 0x5EC0F0 — first tile of `zone` within distance r of (x, y), scanning
 // columns then rows of the clamped bounding square; 1 and *out = {x, y}.
-// WIP: code identical, stack slots differ: the original has a 0x14 frame
-// (dx +0x10, fild temp +0x14, this +0x18, x1 +0x1C, y1 +0x20); ours a 0x10
-// frame with x1 in x's param home. Tried bound order, nested ifs,
-// permute.py --climb (no gain).
-// W7-9: SymPad scan (0..63 enumerators above it): no change; x1/y1 first, dx at
-// function scope, an x copy: no change.
-WIP_FUNC(0x5EC0F0)
-int TZoneMapData::Find_5EC0F0(unsigned char zone, int x, int y, float r, int* out)
+// 2026-12-23 (wave 11, 25 -> 0): the tile is a point struct passed by value and the bounds are two point structs, so no
+// bound can use a parameter home.
+MATCH_FUNC(0x5EC0F0)
+int TZoneMapData::Find_5EC0F0(unsigned char zone, ZonePt p, float r, int* out)
 {
+    ZonePt lo, hi;
+    int x = p.x;
+    int y = p.y;
     int ri = (int)r;
-    int x0 = x - ri;
-    int y0 = y - ri;
-    if (x0 < 0)
-        x0 = 0;
-    if (y0 < 0)
-        y0 = 0;
-    int x1 = ri + x;
-    int y1 = ri + y;
-    if (x1 > map_518->width_8 - 1)
-        x1 = map_518->width_8 - 1;
-    if (y1 > map_518->height_c - 1)
-        y1 = map_518->height_c - 1;
-    for (int i = x0; i <= x1; i++) {
+    lo.x = x - ri;
+    lo.y = y - ri;
+    if (lo.x < 0)
+        lo.x = 0;
+    if (lo.y < 0)
+        lo.y = 0;
+    hi.x = ri + x;
+    hi.y = ri + y;
+    if (hi.x > map_518->width_8 - 1)
+        hi.x = map_518->width_8 - 1;
+    if (hi.y > map_518->height_c - 1)
+        hi.y = map_518->height_c - 1;
+    for (int i = lo.x; i <= hi.x; i++) {
         int dx = x - i;
-        for (int j = y0; j <= y1; j++) {
+        for (int j = lo.y; j <= hi.y; j++) {
             int dy = y - j;
             if ((float)sqrt((double)(dx * dx + dy * dy)) <= r) {
                 if (rows_408[j][i] == zone) {
@@ -415,34 +412,30 @@ int TZoneMapData::Count_5EC1F0(unsigned char zone)
 
 // 0x5EC270 — nearest tile (squared distance) within r of (x, y) whose
 // terrain (0x481740) is zone_a or zone_b; 1 and *out = {x, y} when found.
-// WIP: code identical, stack slots differ: the original has a 0x14 frame (this
-// +0x10, x1 +0x14, y1 +0x18, y0 +0x20) and keeps x - i in r's home; ours a 0xC
-// frame with y0/y1 in the r/x param homes (tried explicit dx/dy, decl orders,
-// function-scope i/j, cached map, permute.py).
-// W7-9: SymPad scan (0..63): no change.
-// W10: dx via the dead param (`r = x - i`, `r--` walk) or a dx local: no change
-// (the x - i strength-reduced temp keeps its own slot). Park candidate.
-WIP_FUNC(0x5EC270)
-int TZoneMapData::Nearest_5EC270(int x, int y, int* out, int zone_a, int zone_b, int r)
+// 2026-12-23 (wave 11, 27 -> 0): the tile is a point struct passed by value and the bounds are two point structs, so no
+// bound can use a parameter home.
+MATCH_FUNC(0x5EC270)
+int TZoneMapData::Nearest_5EC270(ZonePt p, int* out, int zone_a, int zone_b, int r)
 {
-    int x0 = x - r;
-    int y0 = y - r;
-    if (x0 < 0)
-        x0 = 0;
-    if (y0 < 0)
-        y0 = 0;
-    int x1 = x + r;
-    int y1 = y + r;
-    if (x1 > map_518->width_8 - 1)
-        x1 = map_518->width_8 - 1;
-    if (y1 > map_518->height_c - 1)
-        y1 = map_518->height_c - 1;
+    ZonePt lo, hi;
+    lo.x = p.x - r;
+    lo.y = p.y - r;
+    if (lo.x < 0)
+        lo.x = 0;
+    if (lo.y < 0)
+        lo.y = 0;
+    hi.x = p.x + r;
+    hi.y = p.y + r;
+    if (hi.x > map_518->width_8 - 1)
+        hi.x = map_518->width_8 - 1;
+    if (hi.y > map_518->height_c - 1)
+        hi.y = map_518->height_c - 1;
     int best = -1;
-    for (int i = x0; i <= x1; i++) {
-        for (int j = y0; j <= y1; j++) {
+    for (int i = lo.x; i <= hi.x; i++) {
+        for (int j = lo.y; j <= hi.y; j++) {
             int t = map_518->Terrain_481740(i, j);
             if (t == zone_a || t == zone_b) {
-                int d = (x - i) * (x - i) + (y - j) * (y - j);
+                int d = (p.x - i) * (p.x - i) + (p.y - j) * (p.y - j);
                 if (best == -1 || best > d) {
                     best = d;
                     out[0] = i;
