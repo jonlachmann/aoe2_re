@@ -3016,6 +3016,11 @@ int RGE_Static_Object::Explore_52AFE0(RGE_Player* o, char area, int r, int d)
 // `only ebx+200 area@L (prio=9 w=2)` term (the char param needs a byte reg across the ftol call) sends o to
 // ebp; `int a = area; if (..) a = 0; .. if (!a)` (a in area's home) gives o ebx / vis ebp like the original
 // (5, but movsx + dword store/test): find a spelling that keeps area a byte in memory without that term.
+// 2026-12-23 wave 10 (8): prio.sh: o = +6 (blk0 N=3) - 10 (live through blk1..6) + 30 (3 refs, blk7 N=5); the
+// shared #0 web (o test, area store, r > 0, the sete xor) is one of the N in blk0 and blk7, so one block-7
+// range fewer (o -6, vis -2) flips the order. No source moved it: `char a` copy (10, extra store), &area /
+// `*pa = 0` (8), ternary area/r/me (8..21), `r >= 1` / `!(r <= 0)` (cmp eax,1 or 8), area arms swapped (26),
+// me before vis (12), me/vis inline (12..38), goto label / do-while(0) / for-break around vis+me (merged, 8).
 WIP_FUNC(0x52B110)
 void RGE_Static_Object::Unexplore_52B110(RGE_Player* o, char area, int r, int d)
 {
