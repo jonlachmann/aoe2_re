@@ -773,9 +773,8 @@ void TRIBE_Dialog_Vote::SendVote_45BF80(int status)
 // 2026-12-22 wave 8 (2): @L log: the Latency line makes two rr picks (edx for i + 1, eax for the
 // g_comm_handler_664520 load), the original one (so its first sprintf lea takes eax). buf vs &buf[0], 1 + i,
 // unsigned/top-scoped/split lat, a state local, a p = i + 1 local, `!arr_830[i]`: 2.
-// 2026-12-23 wave 11, 2: `||`/`&&` splits, loop-guard flips: no gain. Left: our Latency line makes two rr picks, the original makes one before the first sprintf lea.
-// 2026-12-23 wave 11 (2): joint grid (240 s): nothing below 2.
-WIP_FUNC(0x45BFD0)
+// 2026-12-23 wave 12: the comm handler in a local for the latency call, as in the mp setup screen's tick (2 -> 0).
+MATCH_FUNC(0x45BFD0)
 void TRIBE_Dialog_Vote::RefreshRows_45BFD0()
 {
     unsigned long now = timeGetTime();
@@ -786,7 +785,8 @@ void TRIBE_Dialog_Vote::RefreshRows_45BFD0()
         char buf[20];
         if (arr_830[i] == 0)
             continue;
-        int lat = g_comm_handler_664520->turnTiming_15f8->Latency_438910(i + 1);
+        TCommunications_Handler* g = g_comm_handler_664520;
+        int lat = g->turnTiming_15f8->Latency_438910(i + 1);
         if (state_8e4[i + 1] == 5) {
             ((Sprintf2_45BFD0)sub_5FCE14)(&buf[0], 0x6527b8);
             ((TTextPanel*)arr_830[i])->SetActive_14(1);
