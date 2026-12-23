@@ -534,9 +534,9 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
 #endif
 
 #ifndef MATCHED_NATIVE
-// 2026-12-22 wave 7 (4): every `return 0` in the outer switch (or only the outer / inner ones) as `break` with the
-// final return: 4 (retshape single flips all ties).
-WIP_FUNC(0x54B9D0)
+// 2026-12-23 wave 11 (4 -> 0): case 8's last test as `if (!target2_14)` (the register picks alternate over the whole
+// switch: eax for SetState(8), edx for 0x65) plus one exit as `break` (single and joint return/break/goto search).
+MATCH_FUNC(0x54B9D0)
 unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
 {
     if (target_id_18 != -1) {
@@ -644,18 +644,18 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
             return 0;
         case 1:
         case 2:
-            if (target2_14) {
-                SetState_5C(0x65);
+            if (!target2_14) {
+                SetState_5C(8);
                 return 0;
             }
-            SetState_5C(8);
+            SetState_5C(0x65);
             return 0;
         }
         return 0;
     case 101:
         if (t) {
             SetState_5C(4);
-            return 0;
+            break;
         }
         SetState_5C(2);
         return 0;
