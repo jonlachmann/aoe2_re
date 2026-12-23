@@ -22,7 +22,7 @@ public:
     int pad10;          // +0x10
     Vector3* pts;    // +0x14
     float cost;         // +0x18 chain cost (0x497620)
-    char pad1c[0x34 - 0x1c];
+    char pad1c[PAD(0x34 - 0x1c, 28)];
     void Append_4A6FF0(Vector3* p);
     void Append_4A6F50(Vector3* p);
     void Truncate_4A7060(int n);

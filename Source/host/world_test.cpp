@@ -3,6 +3,8 @@
 // would, starts it, runs world updates for that long, prints what can be checked and exits.
 // AOE_TEST_VIEW=1 shows the game screen instead of running the updates and ending the program,
 // AOE_TEST_VIEW=2 only its map view and minimap, on a screen without the panels.
+// AOE_TEST_SEED=N makes the run repeatable: the clock only moves with the updates (and a little with each
+// reading of it), so N decides the map and all random numbers. AOE_TEST_SPEED multiplies the game speed.
 // AOE_TEST_MAP, AOE_TEST_SIZE and AOE_TEST_PLAYERS change the map type, its size and the player count.
 #include <math.h>
 #include <stdio.h>
@@ -32,6 +34,10 @@ static int Env(const char* name, int none)
     const char* v = getenv(name);
     return v ? atoi(v) : none;
 }
+
+extern unsigned (*g_test_clock)();   // matched_win32.cpp
+static unsigned g_clock_10us;
+static unsigned TestClock() { return ++g_clock_10us / 100; }
 
 static void PrintData(RGE_Game_World* w)
 {
@@ -145,6 +151,10 @@ static void Run()
     g->M_5BAD80(Env("AOE_TEST_SIZE", 0));
     g->SetInt_5BAD60(0);
 
+    if (getenv("AOE_TEST_SEED")) {
+        g_clock_10us = 1000000 + Env("AOE_TEST_SEED", 0) * 1700;
+        g_test_clock = TestClock;
+    }
     unsigned t = timeGetTime();
     if (!g->CreateWorld_5B57F0()) {
         printf("world test: the data file did not load\n");
@@ -176,7 +186,10 @@ static void Run()
     int n = 0;
     for (t = timeGetTime(); timeGetTime() - t < (unsigned)seconds * 1000; n++) {
         w->Update_0d0();
-        usleep(5000);
+        if (g_test_clock)
+            g_clock_10us += 500;
+        else
+            usleep(5000);
     }
     printf("world test: %d updates in %d s\n", n, seconds);
     PrintPlayers(w);

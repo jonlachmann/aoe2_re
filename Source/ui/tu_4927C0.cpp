@@ -2654,8 +2654,8 @@ MATCH_FUNC(0x497D40)
 void Path_496480_Sys::Reset_497D40()
 {
     int off;
-    for (off = 0; off < 0xd0; off += 0x34)
-        *(int*)((char*)c0 + off + 0xc) = 0;
+    for (off = 0; off < 4 * (int)sizeof(Path_496480); off += sizeof(Path_496480))
+        *(int*)((char*)c0 + off + OFF(Path_496480, 0xc, 20)) = 0;
 }
 
 // 0x497D60 — the same clear over the c4 path slots.
@@ -2663,8 +2663,8 @@ MATCH_FUNC(0x497D60)
 void Path_496480_Sys::Reset_497D60()
 {
     int off;
-    for (off = 0; off < 0xd0; off += 0x34)
-        *(int*)((char*)c4 + off + 0xc) = 0;
+    for (off = 0; off < 4 * (int)sizeof(Path_496480); off += sizeof(Path_496480))
+        *(int*)((char*)c4 + off + OFF(Path_496480, 0xc, 20)) = 0;
 }
 
 #pragma intrinsic(fmod)
