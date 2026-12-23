@@ -2020,6 +2020,18 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, PTRINT
 // but v takes eax before the c4 pointer. With v's priority lowered too, only the reload of goalObs is left: C2 gives the use at
 // 0x496C95 a live range of its own when both `obs[goalObs]` and its `pts` are hoisted from the loop. Unforced that body is not
 // better, so it is not used. Written out exits, arms and references (376 bodies) never give radius ebp.
+// 2026-12-23 wave 12, agent TT (188, code unchanged). Measured with forced priorities:
+// - decisions 2 and v's register have one cause, the colouring order. The byte pointer into c4, m, e and v must all be coloured
+//   before the start arm's `i * 0x34` temp (prio 208), whose colouring triggers the second joint split. Forced that way, goalObs
+//   keeps edi up to 0x496C95 and the distance loop is right, but the frame is 4 bytes too big and goalObs's reload is doubled (41
+//   instructions). The order alone is not enough: with the temp forced to 191, just under v, one body still reloads goalObs.
+//   Our v has 192 here, 256 with two direct reads (above m, so it takes eax);
+// - a local `Obs*` in the loop gives v 208 and keeps goalObs in edi unforced, but then `pts` is not hoisted. v set in both arms
+//   (`v = x - 1`) with a do/while start loop gives the whole distance loop unforced, but breaks the start arm (258 instructions);
+// - radius: equal priority with p7, p10, p11, p12, decided by the live range id. No source form found that changes it. That the
+//   same ids explain the reload order at 0x496BD2 (radius, then goalObs) is a guess.
+// About 2600 random bodies scored unforced (goal arm and start arm forms): none below 188. About 4750 more were scored only with
+// radius forced (goal arm, helpers, declarations): none has the whole distance loop right.
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, PTRINT targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, PTRINT p11, int p12, int mode)

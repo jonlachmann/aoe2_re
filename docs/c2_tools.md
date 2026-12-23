@@ -150,7 +150,11 @@ branches are compared with the original's.
 - **Swap rule:** if all of P0's block matched and the other's didn't, P0 jumps into the other instead.
 - **Cost:** with the "20" global set (it is set in our builds), a merge needs the encoded size of the
   matched instructions plus the larger of the jumps' running totals to exceed **20 bytes**, or one side matched back to
-  its label (wave 12, read from 0x10730632-0x107306E5). After a merge the kept jump's total is at least 20, so later small merges into it pass. A short
+  its label (wave 12, read from 0x10730632-0x107306E5). **Corrected in wave 12
+  (0x4DE050, log with both totals):** the totals are set to 0 for each label at the start of its pass (0x1072F529), so nothing carries over from
+  another label or pass, and a whole merge that ends at an unconditional jump skips the cost test and leaves the total alone. The comparison
+  does not stop at a case label or at the `jmp EXIT` above it: a short tail merges when the case behind it merges in the same step. So copy the
+  first switch's neighbour order into the second. A short
   tail merges only together with something else. The size estimate can treat some stores' tuple counter
   as a displacement, so code added earlier in a function can switch a merge on or off.
 - **dupB (after FlowOpts):** each block reached by a `jmp`, up to its `ret`/`jmp`, is copied in place of

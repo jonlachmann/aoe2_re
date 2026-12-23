@@ -19,7 +19,7 @@ Targets without an address in the name are checked in the MATCH_FUNCs only (clas
   one address   a symbol (CRT, overloaded ctor, helper, vtable, static) always stands for the same address:
                 that of its marked body, else of data/crt_ident.json, else the first one seen
   statics       two of them do not overlap
-Not comparable: vtable slots filled by a view's placeholder virtual (counted). KNOWN lists reviewed exceptions.
+Not comparable: vtable slots filled by a view's placeholder virtual (counted).
 Uses the objects match.py left in build/vc6, so run match.py first.
 
   check_calls.py              # all MATCH_FUNCs; exit 1 on a mismatch
@@ -44,12 +44,6 @@ import match as M
 
 IMG_LO, IMG_HI = 0x400000, 0x800000
 # Reviewed mismatches that are not bugs: {function: reason}.
-KNOWN = {
-    0x44B500: "the two side-effect-free getters 0x5C07A0/0x47DA00 in one sum; VC6 emits them in the "
-              "other order and every spelling that forces the original order breaks the bytes",
-    0x459400: "same pure getters 0x5C07A0 (width) / 0x47DA00 (x) in `w - edge + x`; a local, a unary "
-              "plus or an inline helper restores the order but swaps the cfg/IAT registers",
-}
 ADDR = re.compile(r"_([0-9A-Fa-f]{6})(?![0-9A-Fa-f])")
 
 
@@ -358,8 +352,6 @@ def main():
                 else:
                     continue
                 checked += 1
-                if not ok and va in KNOWN:
-                    continue
                 if not ok:
                     if kind == "MATCH":
                         bad += 1
