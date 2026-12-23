@@ -44,11 +44,11 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T541250Unit* unit_08;         // +0x08
-    char pad_0c[0x20 - 0x0c];
+    char pad_0c[PAD(0x20 - 0x0c, 32)];
     float x_20, y_24, z_28;       // +0x20
-    char pad_2c[4];
+    char pad_2c[PAD(4, 4)];
     RGE_Task* type_30;         // +0x30
-    char pad_34[0x40 - 0x34];
+    char pad_34[PAD(0x40 - 0x34, 20)];
     int target_id_40;             // +0x40
 };
 class C_vt6286E8_541250 : public T541250Action {
@@ -139,16 +139,16 @@ public:
     int id_04;                    // +0x04
     class TRIBE_Master_Building_Object* master_08; // +0x08
     class T541A80Player* owner_0c;  // +0x0C
-    char pad_10[0x20 - 0x10];
+    char pad_10[PAD(0x20 - 0x10, 32)];
     void* f20;                    // +0x20 holder
-    char pad_24[0x44 - 0x24];
+    char pad_24[PAD(0x44 - 0x24, 36)];
     float f44;                    // +0x44
     unsigned char state_48;       // +0x48
     char pad_49[0x4c - 0x49];
     short res_4c;                 // +0x4C
-    char pad_4e[0x170 - 0x4e];
+    char pad_4e[PAD(0x170 - 0x4e, 382)];
     short carry_170[6];           // +0x170 (indexed by 0x536FF0)
-    char pad_17c[0x1c4 - 0x17c];
+    char pad_17c[PAD(0x1c4 - 0x17c, 96)];
     T5429A0Unit* f1c4;            // +0x1C4 transport
     short Group_536FF0(int res);  // 0x536FF0 (TRIBE_Building_Object)
     int GroupIdInv_537090(int i);          // 0x537090 (TRIBE_Building_Object)
@@ -170,9 +170,9 @@ public:
     virtual void p05c(); virtual void p060(); virtual void p064(); virtual void p068();
     virtual void p06c(); virtual void p070(); virtual void p074();
     virtual void Add_78(short res, float v, int z);  // +0x78
-    char pad_04[0x8c - 0x04];
+    char pad_04[PAD(0x8c - 0x04, 160)];
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0xa8 - 0x90];
+    char pad_90[PAD(0xa8 - 0x90, 40)];
     float* res_a8;                // +0xA8
     int M_48F970();
 };
@@ -245,15 +245,15 @@ public:
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class U6286E8 {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     RGE_Master_Static_Object* master_08;     // +0x08
     void* owner_0c;               // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38, y_3c, z_40;       // +0x38
     float carry_44;               // +0x44
     char pad_48[0x4c - 0x48];
     short res_4c;                 // +0x4C
-    char pad_4e[0x1c4 - 0x4e];
+    char pad_4e[PAD(0x1c4 - 0x4e, 434)];
     U6286E8* f1c4;                // +0x1C4 transport
     int DropId() {
         int id = -1;
@@ -327,7 +327,7 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class T542410Rates {
 public:
-    char pad_0000[0x1904];
+    char pad_0000[PAD(0x1904, 6604)];
     int r1904, pad_1908, r190c, pad_1910, r1914;     // +0x1904..
     char pad_1918[0x1e78 - 0x1918];
     int r1e78;                    // +0x1E78

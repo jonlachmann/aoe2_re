@@ -140,7 +140,7 @@ public:
 };
 class W409600B {
 public:
-    char pad_00[0xf8];
+    char pad_00[PAD(0xf8, 320)];
     W409600C* field_f8;           // +0xf8
 };
 #include "sim/C_vt627094.hpp"   // folded: W409600
@@ -148,7 +148,9 @@ public:
 class N409810 {
 public:
     N409810(RGE_Action_Object* u);
-    int f0, f4, f8;
+    PTRINT f0;
+    PTRINT f4;
+    PTRINT f8;
 };
 
 // 0x409880 — slot +0x10: rebuild the +0x10 / +0x14 object pointers from the
@@ -163,8 +165,8 @@ class L409A80 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual bool Done_10();                     // +0x10
-    char pad_04[4];
-    int count_08;                 // +0x08
+    char pad_04[PAD(4, 8)];
+    PTRINT count_08;                 // +0x08
 };
 
 // 0x409BD0 — re-target the +0x30 entry: find the entry with the same +0x06 id
@@ -174,8 +176,11 @@ public:
 struct E_409BD0 {
     char pad_00[6];
     short id_06;                  // +0x06
-    char pad_08[0x34 - 8];
-    int f34, f38, f3c, f40;       // +0x34..+0x40
+    char pad_08[PAD(0x34 - 8, 48)];
+    PTRINT f34;
+    PTRINT f38;
+    PTRINT f3c;
+    PTRINT f40;       // +0x34..+0x40
     int Match(PTRINT d)
     {
         if (d == f34) return f34;

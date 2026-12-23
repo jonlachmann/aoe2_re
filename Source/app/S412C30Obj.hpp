@@ -31,7 +31,7 @@ public:
     int id_04;                       // +0x04
     RGE_Master_Combat_Object* master_08;        // +0x08
     RGE_Player* owner_0c;         // +0x0c
-    char pad_10[0x20];
+    char pad_10[PAD(0x20, 56)];
     float r_30;                      // +0x30
     char pad_34[4];
     float x_38, y_3c, z_40;          // +0x38
@@ -39,6 +39,6 @@ public:
     unsigned char state_48;          // +0x48
     char pad_49[5];
     unsigned char class_4e;          // +0x4e
-    char pad_4f[0x29];
+    char pad_4f[PAD(0x29, 65)];
     int group_78;                    // +0x78
 };

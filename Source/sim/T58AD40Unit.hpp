@@ -11,9 +11,9 @@ public:
     char pad_04[8 - 4];
     RGE_Master_Static_Object* type_8;          // +0x08
     T58AD40Owner* owner_c;        // +0x0C
-    char pad_10[0x48 - 0x10];
+    char pad_10[PAD(0x48 - 0x10, 80)];
     char state_48;                // +0x48
-    char pad_49[0x220 - 0x49];
+    char pad_49[PAD(0x220 - 0x49, 623)];
     int f220;                     // +0x220
     void AddCarried_530AD0(short a, int b);
     T58AD40Action* Get_52BDA0();

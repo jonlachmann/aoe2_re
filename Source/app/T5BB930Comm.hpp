@@ -5,9 +5,9 @@
 
 class T5BB930Comm {
 public:
-    char pad_00[0x15f0];
+    char pad_00[PAD(0x15f0, 5872)];
     T5BB930Lobby* field_15f0;
-    char pad_15f4[0x160c - 0x15f4];
+    char pad_15f4[PAD(0x160c - 0x15f4, 48)];
     PTRINT field_160c;
     void M_4328E0(int a1);
     void SetMyName_42E2F0(char* name);

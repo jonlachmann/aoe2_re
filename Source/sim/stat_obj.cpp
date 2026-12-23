@@ -258,7 +258,7 @@ public:
     virtual void s18();
     virtual void V64(RGE_Player* p, float x, float y, float z, RGE_Static_Object* o);  // +0x64
 };
-struct T627094PlayerSub { char pad_00[0x3cc]; T627094Handler* field_3cc; };
+struct T627094PlayerSub { char pad_00[PAD(0x3cc, 1204)]; T627094Handler* field_3cc; };
 class T627094Notify { public: void Remove_45DAB0(RGE_Static_Object* o); int Add_45DA00(RGE_Static_Object* o, unsigned int* cell); };
 
 // 0x52AD70 — the current frame's box: through the sprite player when there
@@ -288,12 +288,12 @@ public:
     virtual void s08();
     virtual char CanPlace(RGE_Player* o, float x, float y, int a3, int a4, int a5, int a6,
                           int a7, int a8, int a9, int a10, int a11);       // +0x24
-    char pad_04[0x34 - 4];
+    char pad_04[PAD(0x34 - 4, 76)];
     float f34;                    // +0x34 half width
     float f38;                    // +0x38 half height
 };
 struct T52BDA0Pos {
-    char pad_00[0x16c];
+    char pad_00[PAD(0x16c, 400)];
     float x_16c;                  // +0x16C
     float y_170;                  // +0x170
     void Set(float x, float y) { x_16c = x; y_170 = y; }

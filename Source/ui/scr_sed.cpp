@@ -55,7 +55,7 @@ typedef TSedMaster T516Unit;
 struct TSedCiv { char pad_00[0x18]; short count_18; char pad_1a[2]; TSedMaster** masters_1c; char pad_20[8]; unsigned char style_28; };
 struct TSedObjList { void* Find_49AA90(int id); char pad_00[4]; RGE_Static_Object** items_4; int count_8; };
 // Unit picked on the editor map (+0x7EC/+0x80C/+0x814 slots, player +0x1A4/+0x1A8).
-struct TSedObj { int pad_0; int id_4; char pad_08[0x38 - 8]; float x_38; float y_3c; };
+struct TSedObj { int pad_0; int id_4; char pad_08[PAD(0x38 - 8, 84)]; float x_38; float y_3c; };
 class TSedAc { public: void Reset_4AF020(); char pad_00[4]; };
 struct T516Rec { int id_0; int owner_4; char pad_08[0x14 - 8]; };
 struct T516RecList { int count_0; char pad_04[0xc - 4]; T516Rec* recs_c; };
@@ -77,13 +77,13 @@ public:
     void SelectClear_4AD800();
     void SelectRemove_4AD860(TSedObj* o);
     void ExploreAll_4AE910();
-    char pad_00[0x70]; int count_70; T516Unit** units_74; TSedObjList* objs_78;
-    char pad_7c[0x9c - 0x7c]; int id_9c; char pad_a0;
+    char pad_00[PAD(0x70, 116)]; int count_70; T516Unit** units_74; TSedObjList* objs_78;
+    char pad_7c[PAD(0x9c - 0x7c, 64)]; int id_9c; char pad_a0;
     unsigned char style_a1; char pad_a2[0xa8 - 0xa2]; TSedAttrs* attrs_a8;
-    TSedAc sub_ac; char pad_b0[0x155 - 0xb0]; unsigned char civ_155;
-    char pad_156[0x168 - 0x156]; float x_168; float y_16c;
-    char pad_170[0x1a4 - 0x170]; TSedObj* sel_1a4; TSedObj* sels_1a8[41]; int sel_count_24c;
-    char pad_250[0x102c - 0x250]; T59C600Tech* tech_102c;
+    TSedAc sub_ac; char pad_b0[PAD(0x155 - 0xb0, 169)]; unsigned char civ_155;
+    char pad_156[PAD(0x168 - 0x156, 26)]; float x_168; float y_16c;
+    char pad_170[PAD(0x1a4 - 0x170, 56)]; TSedObj* sel_1a4; TSedObj* sels_1a8[41]; int sel_count_24c;
+    char pad_250[PAD(0x102c - 0x250, 3552)]; T59C600Tech* tech_102c;
 };
 #include "sim/S5BFCC0.hpp"   // S5C05A0 / S5C06B0 / S5BFBB0 (trigger system views)
 
@@ -406,8 +406,8 @@ public:
     int Effs_5BF820();             // 0x5BF820 effect count
 };
 class TSedTrigList { public: TSedTrig* Get_5C06B0(int i); void Del_5C06D0(int i); int Count_5C05A0(); };
-struct T514World { char pad_00[0x34]; TSedMap* map_34; char pad_38[0x48 - 0x38]; short player_count_48; char pad_4a[2]; class TSedPlayer** players_4c; short entry_count_50; char pad_52[0x6c - 0x52]; T514Scn* scn_6c;
-                   char pad_70[0x298 - 0x70]; TSedTrigList* trig_298; };
+struct T514World { char pad_00[PAD(0x34, 64)]; TSedMap* map_34; char pad_38[PAD(0x48 - 0x38, 32)]; short player_count_48; char pad_4a[2]; class TSedPlayer** players_4c; short entry_count_50; char pad_52[PAD(0x6c - 0x52, 54)]; T514Scn* scn_6c;
+                   char pad_70[PAD(0x298 - 0x70, 664)]; TSedTrigList* trig_298; };
 
 // Control helpers used by 0x50E2C0 (bodies elsewhere): radio grouping and
 // state text of buttons (0x4AF400/0x4AF720), bulk int setter (0x48A850),

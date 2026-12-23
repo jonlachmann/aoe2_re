@@ -16,7 +16,7 @@ public:
     ~T547830Action();
     virtual void V0();
     short code_04;                // +0x04
-    char pad_06[0x40 - 0x06];
+    char pad_06[PAD(0x40 - 0x06, 90)];
     int f40;                      // +0x40
     int f44;                      // +0x44
 };
@@ -84,8 +84,8 @@ public:
 // else move to the point (code 0xB inside the map border) / work it (4).
 #include "ui/C_vt6213C0.hpp"   // folded: U628D40Map
 #include "engine-late/C_vt62D238.hpp"   // folded: U628D40World
-class U628D40Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
-class U628D40Master { public: char pad_00[0x10]; short id_10; char pad_12[0x108 - 0x12]; short drop_108; };
+class U628D40Player { public: char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
+class U628D40Master { public: char pad_00[PAD(0x10, 28)]; short id_10; char pad_12[PAD(0x108 - 0x12, 310)]; short drop_108; };
 
 #undef T547980_P4
 

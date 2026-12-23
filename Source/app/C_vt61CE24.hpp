@@ -61,7 +61,7 @@ struct TTile492040 {
     char pad_06[28 - 6];
 };
 struct TMap492040 {
-    char pad_00[0x8e8c];
+    char pad_00[PAD(0x8e8c, 36888)];
     TTile492040** rows;           // +0x8E8C
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T48F860World, TWorld492040
@@ -99,7 +99,7 @@ public:
 // Subobject at [this+0x08] used by 0x4921B0/0x4921D0.
 class S492100Sub {
 public:
-    char pad_00[0xc8];
+    char pad_00[PAD(0xc8, 264)];
     int* field_c8;
     int* field_cc;
 };
@@ -131,10 +131,10 @@ public:
     void Flush_416ED0();
     void SetStance_4174A0(unsigned char v);   // 0x4174A0 (+0x169 stance)
 
-    char pad_00[0x16c];
+    char pad_00[PAD(0x16c, 400)];
     float goal_x_16c;             // +0x16C formation slot point x (0x4701F0)
     float goal_z_170;             // +0x170 formation slot point z (0x4701F0)
-    char pad_174[0x190 - 0x174];
+    char pad_174[PAD(0x190 - 0x174, 36)];
     unsigned char byte_190;       // +0x190 group stance vote (0x46B080)
 };
 
@@ -179,12 +179,12 @@ struct T48CF00Tile {
 };
 
 struct T48CF00Unit {
-    char pad_00[0x34];
+    char pad_00[PAD(0x34, 84)];
     float radiusX_34;               // +0x34 radius x
     float radiusY_38;               // +0x38 radius y
-    char pad_3c[0x6e - 0x3c];
+    char pad_3c[PAD(0x6e - 0x3c, 66)];
     short terrainSounds_6E;               // +0x6e terrain sound table index
-    char pad_70[0xd6 - 0x70];
+    char pad_70[PAD(0xd6 - 0x70, 126)];
     short trailGraphic_D6;               // +0xd6 trail graphic id
     unsigned char trailMode_D8;       // +0xd8 trail mode
     char pad_d9[0xdc - 0xd9];
@@ -204,7 +204,7 @@ struct T48CF00Sound {
 };
 
 struct T48CF00Map {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     int width_08;                 // +0x08 width
 };
 
@@ -214,22 +214,22 @@ public:
 };
 
 struct T48CF00Proto {
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 24)];
     int field_10;                 // +0x10
     char pad_14[0x34 - 0x14];
     T48CF00Map* field_34;         // +0x34
-    char pad_38[0x44 - 0x38];
+    char pad_38[PAD(0x44 - 0x38, 24)];
     int* field_44;                // +0x44
-    char pad_48[0x64 - 0x48];
+    char pad_48[PAD(0x64 - 0x48, 56)];
     T48CF00Sound** field_64;      // +0x64
-    char pad_68[0x70 - 0x68];
+    char pad_68[PAD(0x70 - 0x68, 16)];
     T48CF00Effects* field_70;     // +0x70
 };
 
 struct T48CF00Owner {
     char pad_00[0x74];
     T48CF00Graphic** field_74;    // +0x74
-    char pad_78[0x8c - 0x78];
+    char pad_78[PAD(0x8c - 0x78, 40)];
     T48CF00Proto* field_8c;       // +0x8c
 };
 
@@ -245,7 +245,7 @@ public:
     virtual void Vt_24(); virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27();
     virtual void Vt_28(); virtual void Vt_29();
     virtual int Kind_78();        // slot +0x78
-    char pad_04[0xb0 - 4];
+    char pad_04[PAD(0xb0 - 4, 180)];
     float field_b0;               // +0xB0
     int M_46C0E0(int player);
     int M_46C690(int player);

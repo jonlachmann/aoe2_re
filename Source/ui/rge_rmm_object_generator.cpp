@@ -56,7 +56,7 @@ public:
     int count_1c18;              // +0x1C18
     int a_1c1c[8];               // +0x1C1C..+0x1C3C
     unsigned char byte_1c3c;     // +0x1C3C
-    int field_1c40;              // +0x1C40
+    PTRINT field_1c40;              // +0x1C40
     S4C3Owner* obj_1c44;         // +0x1C44
     S4C3OwnerArray* array_1c48;  // +0x1C48
     C_vt623920_4C3A50(PTRINT a1, PTRINT a2, S4C3Map* map, void* src,
@@ -90,7 +90,7 @@ public:
 };
 class C_vt623920_4C3B60 : public S4C3BaseB60 {
 public:
-    char pad_38[0x1c44 - 0x38];
+    char pad_38[PAD(0x1c44 - 0x38, 7228)];
     S4C3Owner* obj_1c44;         // +0x1C44
     S4C3OwnerArray* array_1c48;  // +0x1C48
     ~C_vt623920_4C3B60();

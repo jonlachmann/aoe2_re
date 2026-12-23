@@ -50,9 +50,9 @@ public:
     virtual void ub_0(); virtual void ub_1(); virtual void ub_2(); virtual void ub_3();
     virtual void Notify_170(int a, int b, int msg, int c, int d, int e);   // +0x170
     int id_04;                    // +0x04
-    char pad_08[4];
+    char pad_08[PAD(4, 12)];
     RGE_Player* owner_0c;            // +0x0C
-    char pad_10[0x24 - 0x10];
+    char pad_10[PAD(0x24 - 0x10, 40)];
     T49AD80List* field_24;            // +0x24
     char M_52B840(int zone);
     int M_52BF20(int zone, float r);

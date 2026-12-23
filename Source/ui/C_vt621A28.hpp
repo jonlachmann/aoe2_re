@@ -34,9 +34,9 @@ public:
 
 // Sprite at +0x10: facet count +0x60, flags +0x70 (bit 1 = random facing).
 struct C_vt621A28_Sprite {
-    char pad_00[0x60];
+    char pad_00[PAD(0x60, 152)];
     short facets_60;              // +0x60
-    char pad_62[0x70 - 0x62];
+    char pad_62[PAD(0x70 - 0x62, 22)];
     unsigned char flags_70;       // +0x70
 };
 
@@ -49,8 +49,8 @@ class RGE_Moving_Object;
 class C_vt621A28_Mover {
 public:
     C_vt621A28_Vec3 vel;  // +0x00
-    int field_c;          // +0x0C
-    int field_10;         // +0x10
+    PTRINT field_c;          // +0x0C
+    PTRINT field_10;         // +0x10
     float speed_14;       // +0x14 speed factor (slot +0x294 argument)
     C_vt621A28_Mover* Init_4A68A0();
     int Step_4A68C0(RGE_Moving_Object* owner, float dt);

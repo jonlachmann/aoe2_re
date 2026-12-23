@@ -810,7 +810,7 @@ class Map56BE30 { public: PTRINT Find_49A920(int type, float x, float y, int a4,
 #include "ui/C_vt622368.hpp"   // folded: Pl56BE30
 class Dip2_56BE30 { public: void Send103Sub5_58DE30(short id, unsigned char b); };
 #include "engine-late/C_vt62D238.hpp"   // folded: Table56C0A0, World56BE30
-struct Player56BE30 { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
+struct Player56BE30 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; char pad_90[PAD(0x9c - 0x90, 24)]; int id_9c; };
 struct Type56BE30 { char pad_00[0xb8]; float range_b8; float Range() { return range_b8; } };
 class Unit56BE30 {
 public:
@@ -969,9 +969,9 @@ public:
 
     int id_4;                     // +0x04
     class RGE_Master_Static_Object* type_8;    // +0x08
-    char pad_0c[0x48 - 0xc];
+    char pad_0c[PAD(0x48 - 0xc, 88)];
     unsigned char f48;            // +0x48
-    char pad_49[0x220 - 0x49];
+    char pad_49[PAD(0x220 - 0x49, 623)];
     int f220;                     // +0x220
 
     int Busy_531380(short* a, short* b);
@@ -980,9 +980,9 @@ public:
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "engine-late/C_vt62D238.hpp"   // folded: Table56C0A0, World56BE30
 struct World56C0A0 {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 152)];
     RGE_Game_World* objects_8c;      // +0x8c
-    char pad_90[0x2d0 - 0x90];
+    char pad_90[PAD(0x2d0 - 0x90, 664)];
     short counts_2d0[1];          // +0x2d0
 };
 class Ai56C0A0 {

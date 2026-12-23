@@ -207,7 +207,7 @@ public:
     int max_a8;                      // +0xa8
     S413Pos visited_AC[8];               // +0xac 8-entry position ring
     int nvisited_12C;                   // +0x12c ring count
-    unsigned long t_130;             // +0x130
+    unsigned int t_130;             // +0x130
     int field_134;                   // +0x134
     unsigned int timer_138;          // +0x138 timer (0x416E60)
     unsigned int period_13c;         // +0x13c

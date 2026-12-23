@@ -22,7 +22,7 @@ public:
     void Hook_409AD0(PTRINT target);
     short code_04;                // +0x04
     short pad_06;
-    char pad_08[0x20 - 0x08];
+    char pad_08[PAD(0x20 - 0x08, 44)];
     float x_20, y_24, z_28;       // +0x20
 };
 class C_vt628448_540790 : public T540790Action {

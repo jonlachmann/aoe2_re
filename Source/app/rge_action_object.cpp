@@ -79,7 +79,7 @@ public:
 class T_407DC0 : public B407DC0 {
 public:
     ~T_407DC0();
-    char pad_04[0x130 - 4];
+    char pad_04[PAD(0x130 - 4, 384)];
     L407DC0* list_130;            // +0x130
 };
 

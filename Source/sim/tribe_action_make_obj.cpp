@@ -25,7 +25,7 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T546850Unit* unit_08;         // +0x08
-    char pad_0c[0x3c - 0x0c];
+    char pad_0c[PAD(0x3c - 0x0c, 72)];
     unsigned char paid_3c;        // +0x3C
     char pad_3d[3];
     short type_40;                // +0x40
@@ -312,9 +312,9 @@ public:
 };
 class T546FF0Unit {
 public:
-    char pad_00[0x0c];
+    char pad_00[PAD(0x0c, 24)];
     T628B7CPlayer* owner_0c;      // +0x0C
-    char pad_10[0x40 - 0x10];
+    char pad_10[PAD(0x40 - 0x10, 72)];
     int z_40;                     // +0x40
     char Spot_532030(T546FF0Type* t, float* x, float* y);
 };

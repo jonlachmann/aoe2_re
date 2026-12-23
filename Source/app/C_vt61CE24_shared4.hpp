@@ -11,13 +11,13 @@ public:
 
 class T408370Master {
 public:
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     char b_04;                    // +0x04
-    char pad_05[0x16 - 5];
+    char pad_05[PAD(0x16 - 5, 25)];
     short id_16;                  // +0x16 class
-    char pad_18[0xc4 - 0x18];
+    char pad_18[PAD(0xc4 - 0x18, 220)];
     float range_c4;               // +0xC4
-    char pad_c8[0xf8 - 0xc8];
+    char pad_c8[PAD(0xf8 - 0xc8, 60)];
     T408370Maker* maker_f8;       // +0xF8
     char pad_fc[0x10c - 0xfc];
     char b_10c;                   // +0x10C

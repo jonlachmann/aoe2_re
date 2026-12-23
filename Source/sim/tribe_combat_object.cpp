@@ -362,20 +362,20 @@ extern int __cdecl sub_5532F0(float x0, float y0, float x1, float y1,
 // owner's allies; deal the +0x10C damage, scaled by distance falloff, through
 // each victim's +0x78 slot and kill those left below 1 hp (+0x8C).
 struct Master536730 {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char kind_4;         // +0x04
-    char pad_05[0x10 - 5];
+    char pad_05[PAD(0x10 - 5, 19)];
     short f10;                    // +0x10
-    char pad_12[0x34 - 0x12];
+    char pad_12[PAD(0x34 - 0x12, 54)];
     float f34;                    // +0x34
     float f38;                    // +0x38
-    char pad_3c[0x93 - 0x3c];
+    char pad_3c[PAD(0x93 - 0x3c, 103)];
     unsigned char b93;            // +0x93
-    char pad_94[0x128 - 0x94];
+    char pad_94[PAD(0x128 - 0x94, 204)];
     short field_128;              // +0x128
-    char pad_12a[0x12c - 0x12a];
-    int field_12c;                // +0x12C
-    char pad_130[0x134 - 0x130];
+    char pad_12a[PAD(0x12c - 0x12a, 6)];
+    PTRINT field_12c;                // +0x12C
+    char pad_130[PAD(0x134 - 0x130, 4)];
     float field_134;              // +0x134
     float field_138;              // +0x138 splash radius
     unsigned char b13c;           // +0x13C
@@ -478,13 +478,13 @@ static inline float AcG532030_16(TRIBE_Building_Object* p) { return p->world_y_3
 // pay for the hit points actually restored (half the cost per full hp);
 // 2 = cannot afford. 0x536B20 scales the amount by hp / build time.
 struct M536B20 {
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 28)];
     short id_10;                  // +0x10
     char pad_12[0x16 - 0x12];
     short class_16;               // +0x16
-    char pad_18[0x2a - 0x18];
+    char pad_18[PAD(0x2a - 0x18, 38)];
     short hp_2a;                  // +0x2A
-    char pad_2c[0x17e - 0x2c];
+    char pad_2c[PAD(0x17e - 0x2c, 418)];
     short time_17e;               // +0x17E
 };
 #include "sim/Own536B20.hpp"   // Own536B20
@@ -516,7 +516,7 @@ public:
     T5377F0Act(TRIBE_Building_Object* unit, void* target);
     char pad_00[0x40];
 };
-struct M5377F0 { char pad_00[0x1b0]; unsigned char kind_1b0; };
+struct M5377F0 { char pad_00[PAD(0x1b0, 544)]; unsigned char kind_1b0; };
 
 // 0x537CD0 — clear the acts list, allocate a 0x44 act (0x54C740) with
 // (this, a1), and register it through the acts list's 0x405F00.
@@ -550,7 +550,7 @@ struct S537150Target {
 // the owner's +0x8C/+0x44 entry indexed by the master's +0x1AC, notify the
 // +0x18 object (0x41A820), clear +0x19D, then refresh +0x35 around 0x48CAE0.
 struct S537710Master {
-    char pad_00[0x1ac];
+    char pad_00[PAD(0x1ac, 540)];
     int f1ac;                     // +0x1AC
 };
 class T41A820Call { public: void Remove_41A820(void* p); };
@@ -600,13 +600,13 @@ public:
     B532CD0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     ~B532CD0();
     virtual void V00();
-    char pad_04[0x170 - 4];
+    char pad_04[PAD(0x170 - 4, 492)];
 };
 class U_532CD0 : public B532CD0 {
 public:
     Vector3 f170;            // +0x170
     short f17c; char p17e[2];  // +0x17C
-    int f180;                  // +0x180
+    PTRINT f180;                  // +0x180
     unsigned char f184; char p185[3];
     int f188;                  // +0x188
     float f18c, f190;          // +0x18C
@@ -625,13 +625,13 @@ public:
     B532DE0(int a1, PTRINT a2, int a3);   // 0x4347F0
     ~B532DE0();                        // 0x434860
     virtual void V00();
-    char pad_04[0x170 - 4];
+    char pad_04[PAD(0x170 - 4, 492)];
 };
 class U_532DE0 : public B532DE0 {
 public:
     Vector3 f170;            // +0x170
     short f17c; char p17e[2];  // +0x17C
-    int f180;                  // +0x180
+    PTRINT f180;                  // +0x180
     unsigned char f184; char p185[3];
     int f188;                  // +0x188
     float f18c, f190;          // +0x18C
@@ -654,12 +654,12 @@ struct Res532F10 { char pad_00[0x94]; float f94; char pad_98[0xa0 - 0x98]; float
 // work rate (+0x198) and starts / stops the sound with the first / last one.
 class M533A80 {
 public:
-    char pad_00[0x16];
+    char pad_00[PAD(0x16, 34)];
     short class_16;               // +0x16
-    char pad_18[0x194 - 0x18];
+    char pad_18[PAD(0x194 - 0x18, 480)];
     int rate_194;                 // +0x194
-    char pad_198[0x1b4 - 0x198];
-    int sound_1b4;                // +0x1B4
+    char pad_198[PAD(0x1b4 - 0x198, 32)];
+    PTRINT sound_1b4;                // +0x1B4
 };
 #include "app/C_vt61DDB0.hpp"   // folded: E5DFAttr18, Spr533A80, T5336C0Sprites
 #include "ui/T49AD80List.hpp"   // folded: List533A80
@@ -675,19 +675,19 @@ class B435DF0 { public: void SetType_435DF0(M533A80* t); };
 struct Cost533B00 { short type; short amount; unsigned char flag; char pad; };
 #include "ui/S4781E0Entry.hpp"   // folded: Snd533B00
 struct M533B00 {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char kind_4;         // +0x04
-    char pad_05[0x10 - 5];
+    char pad_05[PAD(0x10 - 5, 19)];
     short f10;                    // +0x10
     char pad_12[0x16 - 0x12];
     short class_16;               // +0x16
-    char pad_18[0x9b - 0x18];
+    char pad_18[PAD(0x9b - 0x18, 167)];
     unsigned char nsnd_9b;        // +0x9B
     S4781E0Entry* snd_9c;            // +0x9C
-    char pad_a0[0x16c - 0xa0];
+    char pad_a0[PAD(0x16c - 0xa0, 260)];
     Cost533B00 cost[3];           // +0x16C
-    char pad_17e[0x1b4 - 0x17e];
-    int sound_1b4;                // +0x1B4
+    char pad_17e[PAD(0x1b4 - 0x17e, 58)];
+    PTRINT sound_1b4;                // +0x1B4
 };
 
 // 0x533FF0 — take damage (TRIBE_Combat_Object slot +0x78): a facing (0x48CBC0
@@ -696,17 +696,17 @@ struct M533B00 {
 // first; then the base 0x4355E0. A kill credits the attacker a4 and this
 // owner: kill/loss counters per civ slot and the resource value.
 struct M533FF0 {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char kind_4;         // +0x04
-    char pad_05[0x10 - 5];
+    char pad_05[PAD(0x10 - 5, 19)];
     short f10;                    // +0x10
     char pad_12[0x16 - 0x12];
     short class_16;               // +0x16
-    char pad_18[0x128 - 0x18];
+    char pad_18[PAD(0x128 - 0x18, 364)];
     short field_128;              // +0x128
-    char pad_12a[0x12c - 0x12a];
-    int field_12c;                // +0x12C
-    char pad_130[0x134 - 0x130];
+    char pad_12a[PAD(0x12c - 0x12a, 6)];
+    PTRINT field_12c;                // +0x12C
+    char pad_130[PAD(0x134 - 0x130, 4)];
     float field_134;              // +0x134
     char pad_138[0x16c - 0x138];
     Cost533B00 cost[3];           // +0x16C
@@ -733,7 +733,7 @@ public:
     virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
     virtual void v14(); virtual void v18(); virtual void v1c();
     virtual MasterCopy537C50* Copy();                          // +0x20
-    char pad_04[0x10 - 4];
+    char pad_04[PAD(0x10 - 4, 20)];
     short f10;                 // +0x10
 };
 
@@ -992,23 +992,23 @@ public:
 // master (prototype) object
 class T5336C0Master {
 public:
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 28)];
     short field_10;               // +0x10 id
     char pad_12[0x16 - 0x12];
     short field_16;               // +0x16 class
-    char pad_18[0x2a - 0x18];
+    char pad_18[PAD(0x2a - 0x18, 38)];
     short field_2a;               // +0x2a max hp
-    char pad_2c[0x1ac - 0x2c];
+    char pad_2c[PAD(0x1ac - 0x2c, 464)];
     int field_1ac;                // +0x1ac
     unsigned char field_1b0;      // +0x1b0
 };
 class T5336C0World {
 public:
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 32)];
     short field_18;               // +0x18
-    char pad_1a[0x44 - 0x1a];
+    char pad_1a[PAD(0x44 - 0x1a, 62)];
     int* field_44;                // +0x44
-    char pad_48[0xa8 - 0x48];
+    char pad_48[PAD(0xa8 - 0x48, 160)];
     float field_a8;               // +0xa8
 };
 class T5336C0Attr {

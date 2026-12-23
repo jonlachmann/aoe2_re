@@ -27,9 +27,9 @@ public:
     void* unit_08;                // +0x08
     char pad_0c[0x20 - 0x0c];
     float x_20, y_24, z_28;       // +0x20
-    char pad_2c[4];
+    char pad_2c[PAD(4, 4)];
     void* type_30;                // +0x30
-    char pad_34[0x40 - 0x34];
+    char pad_34[PAD(0x40 - 0x34, 20)];
     int f40;                      // +0x40
     int f44;                      // +0x44
     int f48;                      // +0x48
@@ -452,9 +452,9 @@ public:
     virtual void Give_78(short kind, float amount, int a3);   // +0x78
     char pad_04[0x78 - 4];
     T543ED0Arr* arr_78;           // +0x78
-    char pad_7c[0x8c - 0x7c];
+    char pad_7c[PAD(0x8c - 0x7c, 32)];
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0xa8 - 0x90];
+    char pad_90[PAD(0xa8 - 0x90, 40)];
     float* attr_a8;               // +0xA8
     int M_48F970();
 };
@@ -528,7 +528,7 @@ public:
     int id_04;                    // +0x04
     RGE_Master_Action_Object* master_08;     // +0x08
     T543ED0Player* owner_0c;      // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38, y_3c, z_40;       // +0x38
     float work_44;                // +0x44
     unsigned char state_48;       // +0x48
@@ -564,7 +564,7 @@ public:
     float timer_2c;               // +0x2C
     RGE_Task* type_30;         // +0x30
     T543ED0List* actions_34;      // +0x34
-    char pad_38[0x40 - 0x38];
+    char pad_38[PAD(0x40 - 0x38, 12)];
     int target_class_40;                      // +0x40
     int f44;                      // +0x44
     int f48;                      // +0x48
@@ -991,7 +991,7 @@ public:
     int id_04;                    // +0x04
     M401930* master_08;     // +0x08
     RGE_Player* owner_0c;       // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38, y_3c, z_40;       // +0x38
     char pad_44[4];
     unsigned char state_48;       // +0x48

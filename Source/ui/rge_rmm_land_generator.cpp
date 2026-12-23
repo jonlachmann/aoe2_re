@@ -67,7 +67,7 @@ struct RmZone_4C3110 {
 };
 class RmLand_4C3110 {
 public:
-    char pad0[0x14];
+    char pad0[PAD(0x14, 28)];
     int w;                      // +0x14
     int h;                      // +0x18
     char pad1c[0x2c - 0x1c];
@@ -200,7 +200,7 @@ struct RmZone_4C33C0 {
 };
 class RmLand_4C33C0 {
 public:
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 68)];
     RmZone_4C33C0 zones[99];    // +0x38
     int count;                  // +0x1454
 };

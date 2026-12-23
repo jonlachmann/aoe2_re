@@ -36,7 +36,7 @@ public:
     virtual int M_588890();                                        // +0xDC (0x588890)
 
     RGE_Static_Object* field_04;            // +0x04
-    char pad_08[0x34 - 8];
+    char pad_08[PAD(0x34 - 8, 52)];
     int field_34;                 // +0x34
     int field_38;                 // +0x38
     float field_3C;               // +0x3C
@@ -45,9 +45,9 @@ public:
     char pad_48[0x58 - 0x48];
     int field_58;                 // +0x58
     int field_5C;                 // +0x5C
-    char pad_60[0x134 - 0x60];
+    char pad_60[PAD(0x134 - 0x60, 228)];
     int field_134;                // +0x134
-    char pad_138[0x160 - 0x138];
+    char pad_138[PAD(0x160 - 0x138, 40)];
     int* cols_160;                  // +0x160 (UnitAIModule base)
     char pad_164[0x16c - 0x164];
     float hx_16c, hy_170;           // +0x16C home point (UnitAIModule base; x87)

@@ -25,21 +25,21 @@ class O5AADAttr { public: char pad_0[0xc]; float fc; float f10; char pad_14[0x2c
 class O5AADObj;
 class O5AADPlr {
 public:
-    char pad_0[0x78];
+    char pad_0[PAD(0x78, 128)];
     O5AADList* f78; // 0x78
-    char pad_7c[0xc];
+    char pad_7c[PAD(0xc, 24)];
     VisGrid* f88; // 0x88
     RGE_Game_World* f8c; // 0x8c
-    char pad_90[8];
+    char pad_90[PAD(8, 16)];
     char* f98; // 0x98 name
     int f9c; // 0x9c player id
     char pad_a0[8];
     O5AADAttr* fa8; // 0xa8
-    char pad_ac[0xa9];
+    char pad_ac[PAD(0xa9, 173)];
     unsigned char b155; // 0x155 civ
-    char pad_156[2];
+    char pad_156[PAD(2, 2)];
     RGE_Color_Table* f158; // 0x158
-    char pad_15c[0x48];
+    char pad_15c[PAD(0x48, 80)];
     O5AADObj* f1a4; // 0x1a4
     O5AADObj* sel_1a8[0x28]; // 0x1a8 selection
     char pad_248[0x24c - 0x248];
@@ -273,7 +273,7 @@ public:
     int id_04; // 0x4
     TRIBE_Master_Building_Object* master_08; // 0x8
     O5AADPlr* owner_0c; // 0xc
-    char pad_10[0x20];
+    char pad_10[PAD(0x20, 56)];
     float hp_30; // 0x30
     char pad_34[0x1];
     char facet_35; // 0x35
@@ -286,24 +286,24 @@ public:
     char object_state_48; // 0x48
     char pad_49[0x3];
     short attribute_type_held_4c; // 0x4c
-    char pad_4e[0x2a];
+    char pad_4e[PAD(0x2a, 66)];
     int group_id_78; // 0x78
     char pad_7c[0xb8 - 0x7c];
     float fb8; // 0xb8
-    char pad_bc[0x130 - 0xbc];
+    char pad_bc[PAD(0x130 - 0xbc, 140)];
     O5AADSub130* f130; // 0x130
-    char pad_134[0x28];
+    char pad_134[PAD(0x28, 80)];
     int f15c; // 0x15c
     char b160; // 0x160
     char pad_161[0xf];
     short w170[6]; // 0x170 carried resources
-    char pad_17c[0x39];
+    char pad_17c[PAD(0x39, 65)];
     char b1b5; // 0x1b5
-    char pad_1b6[0x36];
+    char pad_1b6[PAD(0x36, 102)];
     char b1ec; // 0x1ec
     char pad_1ed[0x1];
     short w1ee; // 0x1ee
-    char pad_1f0[0x60];
+    char pad_1f0[PAD(0x60, 100)];
     unsigned char b250; // 0x250 colour
     O5AADOrd* Order_52BDA0();
     float Diff_48CBC0(O5AADFound* t, float x, float y);

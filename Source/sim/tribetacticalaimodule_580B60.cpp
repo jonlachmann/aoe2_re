@@ -45,7 +45,7 @@ public:
 
 // 0x5812A0 — this unused (called from 0x43F532): o is usable when its type
 // (+0x08) has no +0x1B1 flag and slot +0x118 is at least 0.81.
-struct T5812A0Type { char pad_00[0x1b1]; char f1b1; };
+struct T5812A0Type { char pad_00[PAD(0x1b1, 545)]; char f1b1; };
 
 // 0x581340 — form new groups (type 100 from 0x57E4E0's candidates at sn[227]%,
 // type 102 from 0x57F0E0's at sn[228]%): split list +0xCB8 with the grouping
@@ -116,12 +116,12 @@ public:
     int id_04;                    // +0x04
     RGE_Master_Static_Object* type_08;         // +0x08
     class RGE_Player* owner_0c; // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     char pad_40[0x48 - 0x40];
     unsigned char state_48;       // +0x48
-    char pad_49[0x130 - 0x49];
+    char pad_49[PAD(0x130 - 0x49, 279)];
     T582730Acts* acts_130;        // +0x130
 };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -615,7 +615,7 @@ void TribeTacticalAIModule::Form_581340()
             g->target_id_fc = -1;
             g->f100 = -1;
             g->f44 = 0;
-            { unsigned* p = &g->flags_1a0.bits; *p |= g_ai_group_busy_flag_629d04; }
+            { unsigned* p = (unsigned*)&g->flags_1a0.bits; *p |= g_ai_group_busy_flag_629d04; }
             for (int j = 0; j < cnt; j++) {
                 if (done >= n)
                     break;

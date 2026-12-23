@@ -17,7 +17,7 @@ public:
     ~T54AB40Action();
     virtual void V0();
     short code_04;                // +0x04
-    char pad_06[0x40 - 0x06];
+    char pad_06[PAD(0x40 - 0x06, 90)];
     short type_40;                // +0x40
     short pad_42;
     int f44;                      // +0x44

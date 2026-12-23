@@ -105,7 +105,7 @@ public:
     int field_94;                 // +0x94 ring count
     int field_98;                 // +0x98 seed
     S411List list_9c;             // +0x9C
-    char pad_ac[0x12c - 0xac];
+    char pad_ac[PAD(0x12c - 0xac, 124)];
     int field_12c;                // +0x12C
     int field_130;                // +0x130
     int field_134;                // +0x134

@@ -31,11 +31,11 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T547190Unit* unit_08;         // +0x08
-    char pad_0c[0x20 - 0x0c];
+    char pad_0c[PAD(0x20 - 0x0c, 32)];
     float x_20;                   // +0x20
     float y_24;                   // +0x24
     float z_28;                   // +0x28
-    char pad_2c[4];
+    char pad_2c[PAD(4, 4)];
     PTRINT target_30;                // +0x30
 };
 class C_vt628C60_547190 : public T547190Action {
@@ -83,9 +83,9 @@ class T547470Player {
 public:
     char pad_00[0x74];
     int* types_74;                // +0x74
-    char pad_78[0x8c - 0x78];
+    char pad_78[PAD(0x8c - 0x78, 40)];
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
 };
 #include "ui/C_vt621200.hpp"   // folded: T547470Master
@@ -120,7 +120,7 @@ public:
     int id_04;                    // +0x04
     RGE_Master_Static_Object* master_08;     // +0x08
     T547470Player* owner_0c;      // +0x0C
-    char pad_10[0x48 - 0x10];
+    char pad_10[PAD(0x48 - 0x10, 80)];
     unsigned char state_48;       // +0x48
 };
 

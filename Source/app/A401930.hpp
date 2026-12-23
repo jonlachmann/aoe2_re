@@ -15,7 +15,7 @@ public:
     virtual void a_a8(); virtual void a_ac(); virtual void a_b0(); virtual void a_b4(); virtual void a_b8(); virtual void a_bc();
     virtual void a_c0(); virtual void a_c4();
     virtual int V_C8(int id);   // +0xC8
-    char pad_04[0x169 - 4];
+    char pad_04[PAD(0x169 - 4, 389)];
     unsigned char stance_169;     // +0x169
     char pad_16a[2];
     float hx_16c;                 // +0x16C

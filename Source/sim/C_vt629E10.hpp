@@ -27,14 +27,14 @@ public:
     virtual int V_A0(int a, int b);   // +0xA0
 
     RGE_Action_Object* unit_04;             // +0x04
-    char pad_08[0x28 - 8];
+    char pad_08[PAD(0x28 - 8, 40)];
     int target_28;                    // +0x28 current target (-1 none)
-    char pad_2c[0x9c - 0x2c];
+    char pad_2c[PAD(0x9c - 0x2c, 124)];
     int* arr_9c;                     // +0x9C ids seen
     int num_a0;                      // +0xA0
     char pad_a4[4];
     int max_a8;                      // +0xA8
-    char pad_ac[0x1a0 - 0xac];
+    char pad_ac[PAD(0x1a0 - 0xac, 260)];
     float home_x_1a0;                // +0x1A0 home point
     float home_y_1a4;                // +0x1A4
     char pad_1a8[0x1ac - 0x1a8];     // sizeof 0x1AC: new(0x1AC) before the ctor 0x583FA0 in 0x535EE0

@@ -44,7 +44,7 @@ public:
     int id_4;                     // +0x04
     RGE_Master_Static_Object* type_8;           // +0x08
     RGE_Player* info_c;          // +0x0C
-    char pad_10[0x30 - 0x10];
+    char pad_10[PAD(0x30 - 0x10, 56)];
     float hp_30;                  // +0x30
     char pad_34[4];
     float x_38;                   // +0x38

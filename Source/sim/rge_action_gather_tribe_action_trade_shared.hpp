@@ -2,9 +2,9 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-struct P403DE0 { char pad_00[0xa8]; float* field_a8; };     // owner player
+struct P403DE0 { char pad_00[PAD(0xa8, 216)]; float* field_a8; };     // owner player
 
-struct U403DE0 { char pad_00[8]; M401930* master_08; P403DE0* owner_0c; };
+struct U403DE0 { char pad_00[PAD(8, 16)]; M401930* master_08; P403DE0* owner_0c; };
 
 // Unit task list at [unit+0x6C] (0x52BDA0 getter), used by 0x404850.
 class I403FC0 {
@@ -47,11 +47,11 @@ public:
     virtual void V_78(short type, float amount, int a3);   // +0x78
     char pad_04[0x78 - 4];
     N403FC0* field_78;            // +0x78
-    char pad_7c[0x8c - 0x7c];
+    char pad_7c[PAD(0x8c - 0x7c, 32)];
     RGE_Game_World* world_8c;            // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int player_id_9c;             // +0x9C
-    char pad_a0[0xa8 - 0xa0];
+    char pad_a0[PAD(0xa8 - 0xa0, 12)];
     float* field_a8;              // +0xA8
     int Get_48F970();             // 0x48F970
 };

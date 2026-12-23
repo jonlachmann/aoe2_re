@@ -11,10 +11,10 @@
 
 class T61C800Master {             // unit +0x08
 public:
-    char pad_00[0x18];
-    int f18;                      // +0x18
-    char pad_1c[0xc8 - 0x1c];
-    int fc8;                      // +0xC8
+    char pad_00[PAD(0x18, 40)];
+    PTRINT f18;                      // +0x18
+    char pad_1c[PAD(0xc8 - 0x1c, 216)];
+    PTRINT fc8;                      // +0xC8
 };
 class T61C800Sub;
 #include "sim/C_vt627094.hpp"   // folded: T61C800Unit

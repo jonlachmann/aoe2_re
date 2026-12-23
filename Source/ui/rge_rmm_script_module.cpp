@@ -20,7 +20,7 @@ extern void __cdecl sub_4378C0_2(int, const char*);         // empty debug log
 class B6239A8 {
 public:
     void* vtbl_00;               // +0x00
-    char pad_04[0x38 - 4];
+    char pad_04[PAD(0x38 - 4, 88)];
     B6239A8(PTRINT a1, PTRINT a2, char a3);
     ~B6239A8();
 };
@@ -29,20 +29,20 @@ public:
     char buf_38[0x104];          // +0x38..+0x13C string buffer
     int field_13c;               // +0x13C
     int pad_140;
-    int field_144;               // +0x144
-    int field_148;               // +0x148
-    int field_14c;               // +0x14C
-    int field_150;               // +0x150
-    int field_154;               // +0x154
-    int field_158;               // +0x158
-    char pad_15c[0x2884c - 0x15c];
+    PTRINT field_144;               // +0x144
+    PTRINT field_148;               // +0x148
+    PTRINT field_14c;               // +0x14C
+    PTRINT field_150;               // +0x150
+    PTRINT field_154;               // +0x154
+    PTRINT field_158;               // +0x158
+    char pad_15c[PAD(0x2884c - 0x15c, 165616)];
     unsigned char b_2884c;       // +0x2884C
     unsigned char b_2884d;       // +0x2884D
     unsigned char b_2884e;       // +0x2884E
     unsigned char b_2884f;       // +0x2884F
     unsigned char b_28850;       // +0x28850
-    int field_28854;             // +0x28854
-    int field_28858;             // +0x28858
+    PTRINT field_28854;             // +0x28854
+    PTRINT field_28858;             // +0x28858
     int field_2885c;             // +0x2885C
     int field_28860;             // +0x28860
     int field_28864;             // +0x28864
@@ -63,7 +63,7 @@ class SdBase5640 {
 public:
     virtual void Vt_00();
     ~SdBase5640();
-    char pad_04[0x28854 - 4];
+    char pad_04[PAD(0x28854 - 4, 166032)];
 };
 class C_vt6239A8_4C5640 : public SdBase5640 {
 public:

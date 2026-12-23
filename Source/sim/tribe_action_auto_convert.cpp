@@ -23,7 +23,7 @@ public:
     virtual void V0();
     void Hook_409AD0(PTRINT target);
     short code_04;                // +0x04
-    char pad_06[0x30 - 0x06];
+    char pad_06[PAD(0x30 - 0x06, 62)];
     PTRINT type_30;                  // +0x30
 };
 class C_vt6280B4_53CC90 : public T53CC90Action {
@@ -97,7 +97,7 @@ public:
     int id_4;                     // +0x04
     RGE_Master_Static_Object* type_8;              // +0x08 type record
     TRIBE_Player* owner_c;              // +0x0C player
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float f38;                    // +0x38
     float f3c;                    // +0x3C
     float f40;                    // +0x40

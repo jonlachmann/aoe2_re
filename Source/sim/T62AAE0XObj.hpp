@@ -40,7 +40,7 @@ public:
     int id_4;                     // +0x04
     T62AAE0XType* type_8;         // +0x08
     T62AAE0XPlayer* owner_c;      // +0x0C
-    char pad_10[0x24 - 0x10];
+    char pad_10[PAD(0x24 - 0x10, 40)];
     class TB5Kids* list_24; // +0x24
     char pad_28[0x36 - 0x28];
     unsigned char b36;            // +0x36
@@ -53,18 +53,18 @@ public:
     char pad_49;
     short w4c_pad;                // +0x4A
     short w4c;                    // +0x4C
-    char pad_4e[0x78 - 0x4e];
+    char pad_4e[PAD(0x78 - 0x4e, 66)];
     int group_78;                 // +0x78
-    char pad_7c[0x184 - 0x7c];
+    char pad_7c[PAD(0x184 - 0x7c, 340)];
     char b184;                    // +0x184
-    char pad_185[0x1fc - 0x185];
+    char pad_185[PAD(0x1fc - 0x185, 167)];
     int f1fc;                     // +0x1FC
     int f200;                     // +0x200
     int f204;                     // +0x204
     char pad_208[4];
     int f20c;                     // +0x20C
     short w210;                   // +0x210
-    char pad_212[0x220 - 0x212];
+    char pad_212[PAD(0x220 - 0x212, 18)];
     int f220;                     // +0x220
     int M_52C040();
     void M_52C120();

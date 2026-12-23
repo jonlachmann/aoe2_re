@@ -49,16 +49,16 @@ public:
     int f4;
     RGE_Master_Static_Object* type;            // +0x08
     RGE_Player* owner;         // +0x0C
-    char pad_10[0x26];
+    char pad_10[PAD(0x26, 62)];
     char f36;                   // +0x36
     char pad_37;
     float x_38;                 // +0x38
     float y_3c;                 // +0x3C
     char pad_40[8];
     char f48;                   // +0x48
-    char pad_49[0x63];
+    char pad_49[PAD(0x63, 123)];
     int fac;                    // +0xAC
-    char pad_b0[0xac];
+    char pad_b0[PAD(0xac, 184)];
     int mask;                   // +0x15C
     char f160;                  // +0x160
     void DrawShadow_527AE0(PTRINT a, int b, int c);
@@ -246,7 +246,7 @@ public:
     short f_8ebe;  // +0x8EBE
     short f_8ec0;  // +0x8EC0
     short f_8ec2;  // +0x8EC2
-    char pad_8EC4_2[0x4];
+    unsigned char* shade_8ec4;  // +0x8EC4 shade map
     void *shadeRows;  // +0x8EC8
     char pad_8ECC[0x1];
     unsigned char all_visible_8ecd; // +0x8ECD reveal map
@@ -256,12 +256,12 @@ public:
     int capExt_8ed4;            // +0x8ED4 capacity of ext_8ed8 / pairs_8edc
     struct M6213Ext* ext_8ed8;  // +0x8ED8 1-based by tile +0x0C (kind 0x40)
     struct M6213Pair** pairs_8edc; // +0x8EDC per extent: edge-tile pair set (0x47CDF0)
-    char pad_8ee0[4];
+    void* obst_8ee0;            // +0x8EE0 obstruction map (0x49AFB0)
     TGenVt47FD50* zone_8ee4;            // +0x8EE4 0x5720-byte zone map (RGE_RMM_Database_Module, 0x47C120)
     RGE_Game_World* world_8ee8;     // +0x8EE8 game world (g_game_6645c4 +0x41C, 0x47B730)
     struct M6213Sub8eec* sub_8eec; // +0x8EEC
     struct M6213Sub8ef0* sub_8ef0; // +0x8EF0
-    char pad_8ef4[0x4];
+    void* occ_8ef4;             // +0x8EF4 OccGrid (0x5DCC40)
     M6213Copy* field_9150;        // +0x9150 saved copy
     int poolsInit_8efc;         // +0x8EFC pools built (0x4822E0)
     unsigned char* cls_8f00;    // +0x8F00 list length -> pool size class

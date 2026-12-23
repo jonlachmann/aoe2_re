@@ -211,7 +211,7 @@ public:
     void Remove_499DD0(PTRINT v, PTRINT a2);        // 0x499DD0
     void Add_499D90(PTRINT v);                   // 0x499D90
     void Clear_499D10();                      // 0x499D10
-    int field_0;
+    PTRINT field_0;
     int* head_4;                              // +0x04, node value at +0
 };
 #include "types/ui/C_global_66DB7C.h"
@@ -276,9 +276,9 @@ public:
     void Drop_46B230(int id);
     void Add_46BCE0(int a1, PTRINT a2);
 
-    char pad_004[0xac];
+    char pad_004[PAD(0xac, 180)];
     float field_b0;              // +0xB0
-    char pad_0b4[0x8];
+    char pad_0b4[PAD(0x8, 16)];
     T5E5CF0Effect* next_bc;      // +0xBC
     T5E5CF0Effect* prev_c0;      // +0xC0
     int field_c4;                // +0xC4
@@ -287,10 +287,10 @@ public:
     int count_d0;                // +0xD0
     char pad_0d4[0x4];
     int* list_d8;                // +0xD8
-    char pad_0dc[0x8];
+    char pad_0dc[PAD(0x8, 16)];
     int* ids_e4;                 // +0xE4
     int id_count_e8;             // +0xE8
-    char pad_0ec[0x8];
+    char pad_0ec[PAD(0x8, 20)];
     int field_f4;                // +0xF4
     char pad_0f8[0x484 - 0xf8];  // sizeof 0x484 (0x5EB120)
 };

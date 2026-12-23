@@ -248,7 +248,7 @@ struct ListD55FA40 : List55FA40 {       // id list with the inline dtor (out-of-
     }
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
-struct Res_55CD10 { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
+struct Res_55CD10 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; char pad_90[PAD(0x9c - 0x90, 24)]; int id_9c; };
 struct Player_55CD10 { char pad_00[0xf0]; Res_55CD10* res_f0; };
 class T_55CD10 : public B_55B520 {
 public:
@@ -323,7 +323,7 @@ extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 extern char g_str_learn_s_uh_659384[];
 #include "ui/C_vt6213C0.hpp"   // folded: Map55D4E0
 #include "engine-late/C_vt62D238.hpp"   // folded: GWorld55D580, World2_55F200, World55D4E0, World55D580, World55F200, World55F850, World5671F0
-struct Res55D4E0 { char pad_00[0x8c]; RGE_Game_World* world_8c; };
+struct Res55D4E0 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 struct Player55D4E0 { char pad_00[0xf0]; Res55D4E0* res_f0; };
 #pragma intrinsic(strcpy)
 #pragma function(strcpy)
@@ -352,13 +352,13 @@ struct Tile55D580 {
     char pad_18[0x1c - 0x18];
 };
 struct MapSize55D580 { int Get_47D9F0(); int GetX_47DA00(); };
-struct Map55D580 { char pad_00[0x8e8c]; Tile55D580** rows_8e8c; };
+struct Map55D580 { char pad_00[PAD(0x8e8c, 36888)]; Tile55D580** rows_8e8c; };
 #include "engine-late/C_vt62D238.hpp"   // folded: GWorld55D580, World2_55F200, World55D4E0, World55D580, World55F200, World55F850, World5671F0
 struct Own55D580 {
-    char pad_00[0x88];
+    char pad_00[PAD(0x88, 160)];
     VisGrid* zones_88;       // +88
     RGE_Game_World* world_8c;      // +8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                  // +9C
     char pad_a0[0xac - 0xa0];
     Seen55D580 seen_ac;         // +AC
@@ -407,10 +407,10 @@ public:
     virtual int Place_1c0(Point3i p, float r, int a4, int* out, int a6, int a7, int a8); // +0x1C0
     int id_4;                   // +4
     TRIBE_Master_Combat_Object* type_8;         // +8
-    char pad_0c[0x40 - 0xc];
+    char pad_0c[PAD(0x40 - 0xc, 80)];
     float z_40;                 // +40
 };
-struct Own55E710 { char pad_00[0x88]; VisGrid* zones_88; World55FA40* world_8c; };
+struct Own55E710 { char pad_00[PAD(0x88, 160)]; VisGrid* zones_88; World55FA40* world_8c; };
 struct Player55E710 { char pad_00[0xf0]; Own55E710* own_f0; };
 class V55E710 : public C_cluster_55FA40 {
 public:
@@ -436,8 +436,8 @@ class Player55F170 { public: char pad_00[0xf0]; Types55F170* f0f0; Rec56C0A0* Fi
 // civ table (+0xF0 -> +0x8C -> +0x1F4); its +4 value or -1.
 struct Item55F1B0 { char pad_00[0x30]; short f30; char pad_32[0x44 - 0x32]; };
 struct Tab55F1B0 { Item55F1B0* items; };
-struct Civ55F1B0 { char pad_00[0x1f4]; Tab55F1B0* f1f4; };
-class Types55F1B0 { public: char pad_00[0x8c]; Civ55F1B0* f8c; };
+struct Civ55F1B0 { char pad_00[PAD(0x1f4, 672)]; Tab55F1B0* f1f4; };
+class Types55F1B0 { public: char pad_00[PAD(0x8c, 168)]; Civ55F1B0* f8c; };
 class Player55F1B0 { public: char pad_00[0xf0]; Types55F1B0* f0f0; Rec56C0A0* Find_56C0A0(int key); };
 
 // 0x55F200 — pick a tile for a new dock-like building near (x, y): over the
@@ -466,7 +466,7 @@ public:
 struct Bodies55F200 { TZoneMapData* Build_5EC5D0(PTRINT tbl, int n, int* out); };
 struct Tile55F200 { char pad_00[5]; unsigned char terrain_5; char pad_06[0x1c - 6]; };
 struct Ctx55F200 { char pad_00[0x88]; VisGrid* zmap_88; RGE_Game_World* world_8c; };
-struct Own55F200 { char pad_00[0x74]; RGE_Master_Static_Object** types_74; char pad_78[0x8c - 0x78]; RGE_Game_World* world_8c; };
+struct Own55F200 { char pad_00[0x74]; RGE_Master_Static_Object** types_74; char pad_78[PAD(0x8c - 0x78, 40)]; RGE_Game_World* world_8c; };
 struct Block55F200 { PTRINT Blocked_40C980(float x, float y); };
 struct Player55F200 {
     char pad_00[0xf0];
@@ -554,7 +554,7 @@ public:
     int id_4;                     // +0x04
     TRIBE_Master_Combat_Object* type_8;           // +0x08
     RGE_Player* info_c;           // +0x0C
-    char pad_10[0x30 - 0x10];
+    char pad_10[PAD(0x30 - 0x10, 56)];
     float hp_30;                  // +0x30
     char pad_34[0x38 - 0x34];
     float x_38;                   // +0x38
@@ -653,10 +653,10 @@ struct Res562790 { char pad_00[0x74]; Map562790* map_74; };
 #include "sim/C_vt627094.hpp"   // folded: Unit563200
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 struct Obj563200 {
-    int f0;
+    PTRINT f0;
     int id_4;
     RGE_Master_Action_Object* type_8;
-    char pad_0c[0x38 - 0xc];
+    char pad_0c[PAD(0x38 - 0xc, 72)];
     float x_38;
     float y_3c;
 };
@@ -713,7 +713,7 @@ public:
     float Dist_52B510(float x, float y, float z);
     int id_4;
     TRIBE_Master_Combat_Object* type_8;
-    char pad_0c[0x40 - 0xc];
+    char pad_0c[PAD(0x40 - 0xc, 80)];
     float z_40;
 };
 
@@ -753,7 +753,7 @@ public:
     virtual float Range_128();   // +0x128
     float Dist_52B510(float x, float y, int flag);
     int id_4;
-    char pad_08[0x30 - 0x8];
+    char pad_08[PAD(0x30 - 0x8, 76)];
     float hp_30;
     char pad_34[0x48 - 0x34];
     unsigned char state_48;
@@ -791,11 +791,11 @@ struct Act5677B0 { int Type_5BF820(); int Target_412C00(); };
 class Obj5677B0 {
 public:
     Act5677B0* Act_52BDA0();
-    int f0;                     // +0
+    PTRINT f0;                     // +0
     int id_4;                   // +4
     TRIBE_Master_Combat_Object* type_8;         // +8
     RGE_Player* info_c;         // +C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38;                 // +38
     float y_3c;                 // +3C
     char pad_40[0x48 - 0x40];

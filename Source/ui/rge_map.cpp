@@ -253,7 +253,7 @@ public:
     virtual void Make_5c(float x, float y, float z, short id, int state, float angle);   // +0x5C
 };
 struct M6213CopyWorld {
-    char pad_00[0x4c];
+    char pad_00[PAD(0x4c, 112)];
     M6213CopyPlayer** players;  // +0x4C
     void Make(int i, float x, float y, M6213CopyObj* o) { players[i]->Make_5c(x, y, 0.0f, o->id, 2, o->angle); }
 };
@@ -434,7 +434,7 @@ public:
     virtual char CheckPlacement_24(S480C20Player* pl, float x, float y, int* out_id,
                                    char a4, char a5, int a6, char a7, char a8, char a9,
                                    RGE_Static_Object* skip, int a11);
-    char pad_04[0x10 - 4];
+    char pad_04[PAD(0x10 - 4, 20)];
     short id;                   // +0x10
 };
 
@@ -506,7 +506,7 @@ struct S47C270Map {
     int height;                 // +0x0C
     int pixW;                   // +0x10
     int pixH;                   // +0x14
-    char pad_18[0x8e8c - 0x18];
+    char pad_18[PAD(0x8e8c - 0x18, 36856)];
     M6213Tile** rows;         // +0x8E8C
     int f8e90;                  // +0x8E90
     int f8e94;                  // +0x8E94
@@ -520,7 +520,7 @@ struct S47C270Map {
     char pad_8eb2[0x8ec4 - 0x8eb2];
     unsigned char* shade;       // +0x8EC4
     unsigned char** shadeRows;  // +0x8EC8
-    char pad_8ecc[0x8ee0 - 0x8ecc];
+    char pad_8ecc[PAD(0x8ee0 - 0x8ecc, 32)];
     T49AFB0* obst;              // +0x8EE0
     char pad_8ee4[4];
     RGE_Game_World* world;        // +0x8EE8

@@ -13,9 +13,9 @@
 
 class S535EC0Sub {
 public:
-    char pad_00[0x16];
+    char pad_00[PAD(0x16, 34)];
     short field_16;
-    char pad_18[0x1fa - 0x18];
+    char pad_18[PAD(0x1fa - 0x18, 598)];
     short field_1fa;             // +0x1FA
 };
 

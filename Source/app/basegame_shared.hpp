@@ -7,12 +7,12 @@ class T5B2D00Panel { public: void SetRowFlag_5A72E0(int k, int on); };
 
 class T5B5D00Map { public: void AddPing_5C3260(RGE_Static_Object* o, int notify); };
 
-class T5B88C0Player { public: char pad_00[0x88]; VisGrid* field_88; int Get_48F970(); };
+class T5B88C0Player { public: char pad_00[PAD(0x88, 160)]; VisGrid* field_88; int Get_48F970(); };
 
 class T5B88C0World {                // [this+0x41C]
 public:
     virtual void v00();
-    char pad_04[0x48 - 0x04];
+    char pad_04[PAD(0x48 - 0x04, 96)];
     short count_48;
     T5B88C0Player** players_4c;
     void UpdateAllies_5EA9D0();
@@ -22,7 +22,7 @@ class T5B9430Game {
 public:
     VDTOR(T5B9430Game);
     T5B9430Game();
-    char pad_04[0xd8];
+    char pad_04[PAD(0xd8, 284)];
     int construct_failed_dc;                 // +0xDC nonzero = construction failed
     char pad_e0[0x181c - 0xe0];
 };

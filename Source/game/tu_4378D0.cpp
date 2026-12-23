@@ -63,7 +63,7 @@ public:
 #include "game/C_global_66451C.hpp"
 
 struct S437B50Comm {
-    char pad_00[0x12dc];
+    char pad_00[PAD(0x12dc, 4868)];
     G437B50 guid_12dc;            // +0x12DC
     G437B50 guid_12ec;            // +0x12EC
 };

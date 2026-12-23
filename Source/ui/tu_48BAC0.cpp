@@ -53,7 +53,7 @@ extern int g_exclude_ids_66dfe4[128];
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 class S48BPath {
 public:
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 20)];
     int count_0c;                 // +0x0C
     Vector3 GetAt_4A6EE0(int i);
     void RemoveAt_4A7060(int i);

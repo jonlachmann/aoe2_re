@@ -121,22 +121,22 @@ public:
     float tx_3c, ty_40, tz_44;       // +0x3c
     char pad_48[8];
     int field_50;                    // +0x50
-    char pad_54[0x48];
+    char pad_54[PAD(0x48, 84)];
     S412C30List ids_9c;              // +0x9c
-    char pad_ac[0x88];
-    unsigned long t_134;             // +0x134
-    unsigned long t_138;             // +0x138
-    unsigned long t_13c;             // +0x13c
-    unsigned long t_140;             // +0x140
-    unsigned long t_144;             // +0x144
-    unsigned long t_148;             // +0x148
+    char pad_ac[PAD(0x88, 132)];
+    unsigned int t_134;             // +0x134
+    unsigned int t_138;             // +0x138
+    unsigned int t_13c;             // +0x13c
+    unsigned int t_140;             // +0x140
+    unsigned int t_144;             // +0x144
+    unsigned int t_148;             // +0x148
     float px_14c, py_150, pz_154;    // +0x14c
-    char pad_158[0x10];
+    char pad_158[PAD(0x10, 20)];
     char mode_168;                   // +0x168
     char pad_169[3];
     float hx_16c, hy_170;            // +0x16c
     float timer_174;                 // +0x174
-    char pad_178[0x14];
+    char pad_178[PAD(0x14, 28)];
     int field_18c;                   // +0x18c
 };
 
@@ -154,7 +154,7 @@ struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; in
 struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y_18, z_1c, r_20; };
 class RGE_Action_Object;
 class S413Grp { public: int F_46E810(int a); int F_46C770(int id, PTRINT b); void F_46FA60(int id, int a, PTRINT caller, int b, int c); char pad_00[0xf4]; int field_f4; };
-struct S413MapDim { char pad_00[8]; int w_8; int h_c; };
+struct S413MapDim { char pad_00[PAD(8, 16)]; int w_8; int h_c; };
 // Memory record (0x34 bytes) of the unit AI's +0x60 ring (sentinel + count).
 #include "sim/S4199Rec.hpp"
 extern int __cdecl Classify_411C30(int id, int kind);
@@ -191,9 +191,9 @@ public:
     void* f_18;                       // +0x18
     char pad_1c[0x24 - 0x1c];
     void* f_24;                       // +0x24
-    char pad_28[0x9c - 0x28];
+    char pad_28[PAD(0x9c - 0x28, 128)];
     S9CArray arr_9c;                  // +0x9c
-    char pad_ac[0x160 - 0xac];
+    char pad_ac[PAD(0x160 - 0xac, 176)];
     void* f_160;                      // +0x160
     char pad_164[0x180 - 0x164];
     TPtList_4A6E60* f_180;            // +0x180
@@ -295,7 +295,7 @@ struct S415Rec { int id_0; unsigned char dist_4; };
 // 0x416100 — move to (x, y, z): clamp the point to the map, try up to five
 // random nudges (+-0..3 tiles) until the unit's slot +0x134 accepts it, then
 // order slot +0x17C and remember it (0x262, 0x416D50).
-struct M416100 { char pad_00[8]; int w_08; int h_0c; };
+struct M416100 { char pad_00[PAD(8, 16)]; int w_08; int h_0c; };
 
 #include <math.h>
 // Inline world getter (0x416610/0x419B20: keeps the original eax/ecx/edx rotation).
@@ -404,7 +404,7 @@ public:
     void F_419850_alias();           // also 0x419850 (identical body, linker-folded)
 
     S418930Obj* unit_04;             // +0x04
-    char pad_08[0x20];
+    char pad_08[PAD(0x20, 40)];
     int order_28;                    // +0x28
     char pad_2c[4];
     int field_30;                    // +0x30
@@ -413,13 +413,13 @@ public:
     float tx_3c, ty_40, tz_44;       // +0x3c
     float range_48;                  // +0x48
     int field_4c;                    // +0x4c
-    char pad_50[0x48];
+    char pad_50[PAD(0x48, 84)];
     unsigned int last_98;            // +0x98
-    char pad_9c[0xcd];
+    char pad_9c[PAD(0xcd, 213)];
     char mode_169;                   // +0x169
     char pad_16a[2];
     float hx_16c, hy_170;            // +0x16c
-    char pad_174[0xc];
+    char pad_174[PAD(0xc, 16)];
     S418930Map* map_180;             // +0x180
     char pad_184[4];
     unsigned int interval_188;       // +0x188

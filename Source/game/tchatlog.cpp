@@ -27,8 +27,8 @@
 // run the matched 0x422D50(0..9, 0) seed loop. Returns this.
 class TG6645L {
 public:
-    char pad_00[0x80];
-    int field_80;
+    char pad_00[PAD(0x80, 176)];
+    PTRINT field_80;
     int Get_80() const { return field_80; }   // inline getter: needed for the arg register
 };
 class S422980Name {

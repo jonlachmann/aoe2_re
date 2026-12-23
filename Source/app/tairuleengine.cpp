@@ -22,7 +22,7 @@ class T40ED90Tab {
 public:
     T40ED90Tab(int n);            // 0x52C6B0
     int field_0;
-    int field_4;
+    PTRINT field_4;
 };
 
 // 0x40EE00 — reset rule context idx: reset its rule set (0x40E400) and
@@ -32,7 +32,7 @@ public:
     T40EE00Tab(int n);            // 0x52C6B0
     ~T40EE00Tab();                // 0x52C6F0
     int field_0;
-    int field_4;
+    PTRINT field_4;
 };
 
 // 0x410570 — fill the error record behind +0x3FC: file name, line (-1 for

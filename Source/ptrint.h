@@ -55,6 +55,14 @@ inline void WritePtrs(Write write, PTRINT fd, P* p, int n)
 #define NOP __asm nop
 #endif
 
+// PAD: the hidden fields of a partial class view, in bytes for VC6 and in a 64-bit build. The second
+// number is computed from the real class: Scripts/view_pads.py.
+#ifdef MATCHED_NATIVE
+#define PAD(vc6, native) native
+#else
+#define PAD(vc6, native) vc6
+#endif
+
 // EACH_FILE: a definition that several files repeat; VC6 links them apart, clang needs one kept.
 #ifdef MATCHED_NATIVE
 #define EACH_FILE __attribute__((weak))

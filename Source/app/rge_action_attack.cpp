@@ -77,11 +77,11 @@ public:
     short type_04;                // +0x04
     char pad_06[2];
     RGE_Action_Object* unit_08;             // +0x08
-    char pad_0c[0x20 - 0x0c];
+    char pad_0c[PAD(0x20 - 0x0c, 32)];
     float field_20;               // +0x20
     float field_24;               // +0x24
     float field_28;               // +0x28
-    char pad_2c[0x40 - 0x2c];
+    char pad_2c[PAD(0x40 - 0x2c, 36)];
     PTRINT move_graphic_40;                 // +0x40
     PTRINT attack_graphic_44;                 // +0x44
     PTRINT idle_graphic_48;                 // +0x48

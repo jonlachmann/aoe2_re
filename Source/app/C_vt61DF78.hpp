@@ -33,7 +33,7 @@ public:
 // Record returned by 0x41CB00 (defined where it is used, sim/C_vt62C1E0.cpp).
 class T41CB00Saved;
 // Object returned by 0x41F840 (current player); +0xA2 is its type byte.
-class T41F840Player { public: char pad_00[0x70]; int field_70; char pad_74[0x9c - 0x74]; int player_id_9c; char pad_a0[0xa2 - 0xa0]; unsigned char field_a2; char pad_a3[0xa8 - 0xa3]; float* attrs_a8; char pad_ac[0x1a4 - 0xac]; PTRINT field_1a4; };
+class T41F840Player { public: char pad_00[PAD(0x70, 116)]; int field_70; char pad_74[PAD(0x9c - 0x74, 80)]; int player_id_9c; char pad_a0[0xa2 - 0xa0]; unsigned char field_a2; char pad_a3[PAD(0xa8 - 0xa3, 9)]; float* attrs_a8; char pad_ac[PAD(0x1a4 - 0xac, 264)]; PTRINT field_1a4; };
 
 // 32-byte per-slot timing record at +0x554 + 32*slot (0x41C800 accumulates,
 // 0x41C860 writes +0x14, 0x41C880/0x41C8A0/0x41C8C0 read).

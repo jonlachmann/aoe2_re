@@ -33,18 +33,18 @@ struct T6205D0Tile {              // 28 bytes
 #include "engine-late/C_vt62D238.hpp"   // folded: T6205D0World
 #include "sim/C_vt62B0A8.hpp"   // folded: T6205D0Master
 struct T6205D0Civ {
-    char pad_00[0x1c];
+    char pad_00[PAD(0x1c, 40)];
     unsigned char color_1c;       // +0x1C
 };
 struct T6205D0Player {
-    char pad_00[0x70];
+    char pad_00[PAD(0x70, 116)];
     int master_count_70;          // +0x70
     TRIBE_Master_Building_Object** masters_74;   // +0x74
-    char pad_78[0x8c - 0x78];
+    char pad_78[PAD(0x8c - 0x78, 40)];
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
-    char pad_a0[0x124 - 0xa0];
+    char pad_a0[PAD(0x124 - 0xa0, 144)];
     int explored_124;             // +0x124
     int allies_128;               // +0x128
     int ally_masks_12c[9];        // +0x12C
@@ -60,18 +60,18 @@ public:
     void Add_41A760(PTRINT g, int a, int b, int c, short d);
 };
 struct T6205D0Target {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_04;                    // +0x04
     TRIBE_Master_Building_Object* type_08;         // +0x08
     T6205D0Player* owner_0c;      // +0x0C
     PTRINT sprite_10;                // +0x10
     char pad_14[4];
     T6205D0Sprite* sprite_18;     // +0x18
-    char pad_1c[0x35 - 0x1c];
+    char pad_1c[PAD(0x35 - 0x1c, 37)];
     unsigned char color_35;       // +0x35
     char pad_36[0x48 - 0x36];
     unsigned char state_48;       // +0x48
-    char pad_49[0x15c - 0x49];
+    char pad_49[PAD(0x15c - 0x49, 311)];
     int vis_mask_15c;             // +0x15C
     unsigned char b_160;          // +0x160
 };

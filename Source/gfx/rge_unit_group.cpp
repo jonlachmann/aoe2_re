@@ -85,13 +85,29 @@ class C_vt620A64_46A700 : public B46A700_488160 {
 public:
     C_vt620A64_46A700();
     void RandTimer_472820();
-    int f_c4, f_c8, f_cc, f_d0, f_d4, f_d8, f_dc, f_e0, f_e4, f_e8, f_ec, f_f0, f_f4, f_f8;
+    int f_c4;
+    int f_c8;
+    int f_cc;
+    int f_d0;
+    int f_d4;
+    PTRINT f_d8;
+    PTRINT f_dc;
+    int f_e0;
+    PTRINT f_e4;
+    int f_e8;
+    PTRINT f_ec;
+    PTRINT f_f0;
+    int f_f4;
+    int f_f8;
     unsigned int f_fc;            // +0xFC flags
     int f_100, f_104, f_108;
     G46A700_10C g_10c;            // +0x10C
     M46A700_130 m_130;            // +0x130 path list
     M46A700_174 m_174;            // +0x174 rank groups
-    int f_330, f_334, f_338, f_33c;
+    PTRINT f_330;
+    int f_334;
+    int f_338;
+    int f_33c;
     M46A700_340 m_340;            // +0x340
     R46A700_34C r_34c;            // +0x34C
     float f_360, f_364;           // order range, target radius (C_vt620A64.hpp)
@@ -99,8 +115,9 @@ public:
     N46A700_370 n_370;            // +0x370
     int f_394, f_398;
     float f_39c;                  // +0x39C (float in C_vt620A64.hpp)
-    int f_3a0, f_3a4;
-    char pad_3a8[0x480 - 0x3a8];
+    PTRINT f_3a0;
+    int f_3a4;
+    char pad_3a8[PAD(0x480 - 0x3a8, 216)];
     int f_480;                    // +0x480
 };
 
@@ -238,12 +255,12 @@ class T5BF820 { public: int Id_5BF820(); };
 // +0xEC) when the type changes or a stance is forced.
 #include "types/ui/C_cluster_494560.h"   // folded: TUGPath46C980
 struct TUGA8_46C980 {
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 24)];
     C_cluster_494560* path_10;       // +0x10
     int M_4A69F0();
 };
 static inline float Z46C980(const Vector3& v) { return v.z; }
-struct TUGPlayer46C980 { char pad_00[0x2c]; int near_2c; int far_30; };
+struct TUGPlayer46C980 { char pad_00[PAD(0x2c, 48)]; int near_2c; int far_30; };
 extern Vector3 g_zero_vec_66f630;
 extern unsigned int g_group_flag_bit2_620960;
 
@@ -289,17 +306,17 @@ class T416E90 { public: void M_416E90(int ms); };
 #include "sim/C_vt627094.hpp"   // folded: T472970Unit, TUGNear_46FE80, TUnitSpeed
 
 struct TUGMaster {
-    char pad_00[0x34];
+    char pad_00[PAD(0x34, 84)];
     int field_34;
-    char pad_38[0x6e - 0x38];
+    char pad_38[PAD(0x6e - 0x38, 70)];
     short field_6e;
 };
 class TUGPath {
 public:
-    char pad_00[0x08];
+    char pad_00[PAD(0x08, 16)];
     int field_08;
     int count_0c;
-    char pad_10[0x18 - 0x10];
+    char pad_10[PAD(0x18 - 0x10, 16)];
     float dist_18;
     int ComputeLength_4A70C0();
     void SetIndex_4A7270(int* ids, int n);
@@ -313,7 +330,7 @@ extern int g_order_pair_ids_66c9b8[2];
 
 #include "gfx/TUGPath46DEF0.hpp"   // TUGPath46DEF0
 struct TUGA8_46DEF0 {
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 20)];
     int kind_0c;                  // +0x0C
     void Reset_4A6990();
     void Add_4A6AC0(TUGPath46DEF0* p, float r, int target);
@@ -629,7 +646,7 @@ public:
 };
 class TUGList_4701F0 {
 public:
-    char pad_00[0x08];
+    char pad_00[PAD(0x08, 16)];
     int field_08;                 // +0x08
     int count_0c;                 // +0x0C
     Vector3 GetAt_4A6EE0(int i);
@@ -638,7 +655,7 @@ public:
 #include "ui/C_cluster_4A6990.hpp"   // folded: T48E5C0Node, TUGA8
 #include "game/T5E2CF0Obj1E4.hpp"   // world +0x1E4 formation planner
 struct TUGEffect { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
-class TUGMaster2 { public: char pad_00[0x6d]; char byte_6d; };
+class TUGMaster2 { public: char pad_00[PAD(0x6d, 157)]; char byte_6d; };
 class TUnitFC {
 public:
     virtual void q00();

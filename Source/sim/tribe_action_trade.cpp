@@ -31,7 +31,7 @@ public:
     char pad_44[4];
     unsigned char state_48;       // +0x48
 };
-class T54AFE0Unit { public: char pad_00[0x0c]; int owner_0c; };
+class T54AFE0Unit { public: char pad_00[PAD(0x0c, 24)]; PTRINT owner_0c; };
 class T54AFE0Action {
 public:
     T54AFE0Action(T54AFE0Unit* unit, int a2);
@@ -43,13 +43,13 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T54AFE0Unit* unit_08;         // +0x08
-    char pad_0c[0x20 - 0x0c];
+    char pad_0c[PAD(0x20 - 0x0c, 32)];
     float x_20;                   // +0x20
     float y_24;                   // +0x24
     float z_28;                   // +0x28
-    char pad_2c[4];
+    char pad_2c[PAD(4, 4)];
     PTRINT target_30;                // +0x30
-    char pad_34[0x40 - 0x34];
+    char pad_34[PAD(0x40 - 0x34, 20)];
     float f40;                    // +0x40
     float f44;                    // +0x44
     unsigned char b48;            // +0x48
@@ -154,7 +154,7 @@ public:
     float timer_2c;               // +0x2C
     char pad_30[4];
     T54B9D0List* actions_34;      // +0x34
-    char pad_38[4];
+    char pad_38[PAD(4, 8)];
     unsigned char quiet_3c;       // +0x3C
     unsigned char Update_54B9D0();
 };
@@ -162,7 +162,7 @@ public:
 // 0x54BE20 / 0x54BEB0 — vtable +0x30 / +0x34: a drop site of the unit's
 // player whose type matches the unit type's +0x108 (code 8 via slot +0x58);
 // else move to the point (code 0xB) / work a live (state 2) object (code 4).
-class U6291ACMaster { public: char pad_00[0x10]; short id_10; char pad_12[0x108 - 0x12]; short drop_108; };
+class U6291ACMaster { public: char pad_00[PAD(0x10, 28)]; short id_10; char pad_12[PAD(0x108 - 0x12, 310)]; short drop_108; };
 
 #undef T54B2B0_P4
 #undef T54B2B0_P8

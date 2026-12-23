@@ -18,7 +18,7 @@ public:
 class C_vt621518_4878C0 : public T4878C0Base {
 public:
     C_vt621518_4878C0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
-    char pad_04[0x4e - 4];
+    char pad_04[PAD(0x4e - 4, 86)];
     unsigned char f4e;          // +0x4E
 };
 

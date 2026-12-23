@@ -8,7 +8,7 @@
 // +0x20 when a5, bit 1 unless within 5 of the goal), queue it on the +0xA8
 // order list (0x4A6AC0) and start order 1, picking a formation stance.
 struct TUGPath46DEF0 {
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 40)];
     float dist_18;                // +0x18
     char pad_1c[0x20 - 0x1c];
     unsigned int flags_20;        // +0x20

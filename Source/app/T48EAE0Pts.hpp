@@ -7,7 +7,7 @@ class T48EAE0Pts {                // point list (TPtList_4A6E60)
 public:
     T48EAE0Pts(int id);           // 0x4A6E60
     ~T48EAE0Pts();                // 0x4A6ED0
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 20)];
     int count_0c;                 // +0x0C
     int cap_10;                   // +0x10
     Vector3* data_14;             // +0x14
@@ -16,7 +16,7 @@ public:
     T48EAE0Flags flags_20;        // +0x20
     char pad_24[0x2c - 0x24];
     int f2c;                      // +0x2C
-    int f30;                      // +0x30
+    PTRINT f30;                      // +0x30
     Vector3 GetAt_4A6EE0(int i);
     int PushFront_4A6F50(const Vector3& p);
     int Append_4A6FF0(const Vector3& p);

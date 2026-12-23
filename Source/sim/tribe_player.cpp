@@ -54,7 +54,7 @@ public:
     void Add_499D90(T5A0F60Obj* obj);
 };
 struct T5A0F60Game {
-    char pad_00[0x29];
+    char pad_00[PAD(0x29, 49)];
     unsigned char mode_29;        // +0x29
 };
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
@@ -100,13 +100,13 @@ public:
     B59BC60(int fd, T59BC60Game* g, int a3);   // 0x4A9FD0 base player load ctor
     virtual ~B59BC60();                         // 0x4AAB20
     int f_04;                     // +0x04
-    char pad_08[0x98 - 8];
+    char pad_08[PAD(0x98 - 8, 180)];
     char* name_98;                // +0x98
     int id_9c;                    // +0x9C
     unsigned char b_a0;           // +0xA0
     char pad_a1[0xa8 - 0xa1];
     float* attr_a8;               // +0xA8
-    char pad_ac[0x102c - 0xac];
+    char pad_ac[PAD(0x102c - 0xac, 4152)];
 };
 class C_vt62B5A0_59BC60 : public B59BC60 {
 public:
@@ -176,15 +176,15 @@ public:
 // the tech refresh. Local views as for 0x59BC60.
 class T59C600Civ { public: void M_595B60(short civ, void* p); };
 struct T59C600World {
-    char pad_00[0x34];
-    int f_34;                     // +0x34
-    char pad_38[0x48 - 0x38];
+    char pad_00[PAD(0x34, 64)];
+    PTRINT f_34;                     // +0x34
+    char pad_38[PAD(0x48 - 0x38, 32)];
     short count_48;               // +0x48 player count
-    char pad_4a[0x58 - 0x4a];
+    char pad_4a[PAD(0x58 - 0x4a, 30)];
     T59C600Civ* civ_58;           // +0x58
-    char pad_5c[0x1f4 - 0x5c];
+    char pad_5c[PAD(0x1f4 - 0x5c, 528)];
     void* techsrc_1f4;            // +0x1F4
-    char pad_1f8[0x29c - 0x1f8];
+    char pad_1f8[PAD(0x29c - 0x1f8, 176)];
     void* links_29c;              // +0x29C
 };
 struct T59C600Info { char pad_00[0x2a]; short civ_2a; };
@@ -208,13 +208,13 @@ public:
     char pad_84[4];
     T59C600Obj88* obj_88;         // +0x88
     T59C600World* world_8c;       // +0x8C
-    char pad_90[0x98 - 0x90];
+    char pad_90[PAD(0x98 - 0x90, 16)];
     char* name_98;                // +0x98
     int id_9c;                    // +0x9C
     unsigned char b_a0;           // +0xA0
-    char pad_a1[0x164 - 0xa1];
+    char pad_a1[PAD(0x164 - 0xa1, 211)];
     T59C600Obj164* obj_164;       // +0x164
-    char pad_168[0x102c - 0x168];
+    char pad_168[PAD(0x102c - 0x168, 3952)];
 };
 class C_vt62B5A0_59C600 : public B59C600 {
 public:
@@ -288,7 +288,7 @@ class T59CBE0List { public: ~T59CBE0List(); void Clear_499D50(); };   // 0x499CC
 class B59CBE0 {
 public:
     virtual ~B59CBE0();           // 0x4AAB20
-    char pad_04[0x102c - 4];
+    char pad_04[PAD(0x102c - 4, 4368)];
 };
 class C_vt62B5A0_59CBE0 : public B59CBE0 {
 public:
@@ -301,7 +301,7 @@ public:
     T59CBE0Res* res_1674;         // +0x1674
     char pad_1678[0x16c0 - 0x1678];
     T59CBE0Obj16C0* obj_16c0;     // +0x16C0
-    char pad_16c4[0x1bd8 - 0x16c4];
+    char pad_16c4[PAD(0x1bd8 - 0x16c4, 1304)];
     T59CBE0List* list_1bd8;       // +0x1BD8
     char pad_1bdc[0x1c00 - 0x1bdc];
     T59CBE0List* list_1c00;       // +0x1C00
@@ -373,11 +373,11 @@ public:
 #include "sim/C_vt62AF98.hpp"
 class T59D890Scen { public: int M_5C1A30(int a); void ApplyPlayerLists_5C21F0(TRIBE_Player* p); };
 struct T59D890World {
-    char pad_00[0x58];
+    char pad_00[PAD(0x58, 136)];
     TRIBE_Tech* civ_58;           // +0x58
-    char pad_5c[0x6c - 0x5c];
+    char pad_5c[PAD(0x6c - 0x5c, 32)];
     T59D890Scen* scen_6c;         // +0x6C
-    char pad_70[0x1f4 - 0x70];
+    char pad_70[PAD(0x1f4 - 0x70, 488)];
     void* techsrc_1f4;            // +0x1F4
 };
 
@@ -493,14 +493,14 @@ extern "C" int __cdecl abs(int);
 
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 struct T5A02F0Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_04;                    // +0x04
     RGE_Master_Static_Object* proto_08;       // +0x08
     void* owner_0c;               // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    char pad_40[0xa8 - 0x40];
+    char pad_40[PAD(0xa8 - 0x40, 128)];
     int f_a8;                     // +0xA8
 };
 struct T5A02F0Tile {              // 0x1C bytes
@@ -549,14 +549,14 @@ public:
     int f_04;                     // +0x04
     char pad_08[0x78 - 8];
     T5A02F0List* list_78;         // +0x78
-    char pad_7c[0x88 - 0x7c];
+    char pad_7c[PAD(0x88 - 0x7c, 24)];
     VisGrid* vis_88;           // +0x88
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x98 - 0x90];
+    char pad_90[PAD(0x98 - 0x90, 16)];
     char* name_98;                // +0x98
     int id_9c;                    // +0x9C
     unsigned char b_a0;           // +0xA0
-    char pad_a1[0x1068 - 0xa1];
+    char pad_a1[PAD(0x1068 - 0xa1, 4243)];
     T5A02F0Ai* ai_1068;           // +0x1068
     void MakeAi_5A02F0();
 };
@@ -682,13 +682,13 @@ public:
     virtual void VA0(); virtual void VA4(); virtual void VA8();
     virtual void Vac_AC();        // slot +0xAC
 
-    char pad_04[0x8C - 4];
+    char pad_04[PAD(0x8C - 4, 160)];
     RGE_Game_World* world_8C;       // +0x8C
-    char pad_90[0x9C - 0x90];
+    char pad_90[PAD(0x9C - 0x90, 24)];
     int player_9C;                // +0x9C
-    char pad_A0[0xA8 - 0xA0];
+    char pad_A0[PAD(0xA8 - 0xA0, 12)];
     T5A2800Res* res_A8;           // +0xA8
-    char pad_AC[0xD8 - 0xAC];
+    char pad_AC[PAD(0xD8 - 0xAC, 48)];
     int stance_D8[0x5C];          // +0xD8
     int flags_248;                // +0x248
     int alt_24C;                  // +0x24C
@@ -746,18 +746,18 @@ class EJ_Player552 {
 public:
     char pad_00[0x74];
     class RGE_Master_Static_Object** types_74; // +0x74 type-object pointer array
-    char pad_78[0x84 - 0x78];
+    char pad_78[PAD(0x84 - 0x78, 24)];
     EJ_Obj84* obj_84;        // +0x84
-    char pad_88[0x9c - 0x88];
+    char pad_88[PAD(0x9c - 0x88, 40)];
     int id;                  // +0x9c
     char pad_a0[0xa2 - 0xa0];
     unsigned char fa2;       // +0xa2
     unsigned char fa3;       // +0xa3
-    char pad_a4[0xa8 - 0xa4];
+    char pad_a4[PAD(0xa8 - 0xa4, 8)];
     float* attrs;            // +0xa8 attribute/resource values
-    char pad_ac[0x155 - 0xac];
+    char pad_ac[PAD(0x155 - 0xac, 173)];
     unsigned char b155;      // +0x155
-    char pad_156[0x2d0 - 0x156];
+    char pad_156[PAD(0x2d0 - 0x156, 554)];
     short counts_2d0[754];   // +0x2d0
     short total_8b4;         // +0x8b4
     char pad_8b6[0x974 - 0x8b6];
@@ -768,9 +768,9 @@ public:
     short f101a;             // +0x101a
     short f101c;             // +0x101c
     short f101e;             // +0x101e
-    char pad_1020[0x102c - 0x1020];
+    char pad_1020[PAD(0x102c - 0x1020, 16)];
     class T59C600Tech* list_102c; // +0x102c
-    char pad_1030[0x1068 - 0x1030];
+    char pad_1030[PAD(0x1068 - 0x1030, 64)];
     char* ai_1068;           // +0x1068 AI player object
     char pad_106c[0x1674 - 0x106c];
     class S539870* tbl_1674; // +0x1674
@@ -788,13 +788,13 @@ public:
 typedef EJ_Player552 EJ_Me552;
 class EJ_World552 {
 public:
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 24)];
     unsigned time_10;        // +0x10 world time (ms)
-    char pad_14[0x48 - 0x14];
+    char pad_14[PAD(0x48 - 0x14, 76)];
     short numPlayers;        // +0x48
     char pad_4a[2];
     EJ_Player552** players;  // +0x4c
-    char pad_50[0x200 - 0x50];
+    char pad_50[PAD(0x200 - 0x50, 576)];
     int f200;                // +0x200
     EJ_Player552* Player(int i)
     {
@@ -1113,7 +1113,7 @@ extern int g_flt_40_62B570;
 // the 18-float -1 table and two -1 sentinels).
 class B5A4350 {
 public:
-    char pad_00[0x1C34];
+    char pad_00[PAD(0x1C34, 7496)];
     B5A4350(PTRINT a1, PTRINT a2, int a3, PTRINT a4, int a5, int a6,
             int a7, PTRINT a8, PTRINT a9, PTRINT a10);
     ~B5A4350();                   // gives the ctor its EH unwind frame
@@ -1149,7 +1149,7 @@ class S5A44B0Base {
 public:
     virtual void Vt_00();          // polymorphic by +0; dtor stays non-virtual
     ~S5A44B0Base();               // non-virtual base dtor call (masked)
-    char pad_04[0x1C34 - 4];
+    char pad_04[PAD(0x1C34 - 4, 7488)];
 };
 class C_vt62B750_5A44B0 : public S5A44B0Base {
 public:
@@ -1165,9 +1165,9 @@ public:
 // >= 9.97: timing block and the -1 table; > 9.98: the +0x1CE8.. block).
 class B5A40D0 {
 public:
-    char pad_00[0xa0];
+    char pad_00[PAD(0xa0, 204)];
     unsigned char b_a0;           // +0xA0
-    char pad_a1[0x1C34 - 0xa1];
+    char pad_a1[PAD(0x1C34 - 0xa1, 7291)];
     B5A40D0(int fd, PTRINT a2, int a3);   // 0x59BC60
     ~B5A40D0();                   // gives the ctor its EH unwind frame
 };

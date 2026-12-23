@@ -107,7 +107,7 @@ class B406600 { public: ~B406600(); virtual void V0(); };   // 0x409630
 class P406600 { public: ~P406600(); };                      // 0x52BC10
 class T_406600 : public B406600 {
 public:
-    char pad_04[0x5c - 4];
+    char pad_04[PAD(0x5c - 4, 120)];
     P406600* field_5c;            // +0x5C
     ~T_406600();
 };
@@ -143,13 +143,13 @@ void RGE_Action_Missile::M_406670(bool a1)
 // unit 0x210.
 #include <math.h>
 struct M4066B0 {
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 28)];
     short field_10;               // +0x10
     char pad_12[4];
     short field_16;               // +0x16
-    char pad_18[0x34 - 0x18];
+    char pad_18[PAD(0x34 - 0x18, 48)];
     float field_34;               // +0x34
-    char pad_38[0x146 - 0x38];
+    char pad_38[PAD(0x146 - 0x38, 350)];
     short field_146;              // +0x146
     char pad_148[0x168 - 0x148];
     float field_168;              // +0x168
@@ -215,9 +215,9 @@ void RGE_Action_Missile::GetAim_4066B0(float* x, float* y, float* z)
 // ballistic vertical speed/gravity from +0x174, and the facing frame.
 #include <math.h>
 struct M406830 {
-    char pad_00[0xc4];
+    char pad_00[PAD(0xc4, 256)];
     float speed_c4;               // +0xC4
-    char pad_c8[0x16c - 0xc8];
+    char pad_c8[PAD(0x16c - 0xc8, 216)];
     unsigned char arc_16c;        // +0x16C
     unsigned char lead_16d;       // +0x16D
     char pad_16e[0x174 - 0x16e];
@@ -331,24 +331,24 @@ public:
     virtual void p00(); virtual void p01(); virtual void p02(); virtual void p03();
     virtual void p04(); virtual void p05(); virtual void p06();
     virtual int IsAlly_1C(int id);                                    // +0x1C
-    char pad_04[0x8c - 4];
+    char pad_04[PAD(0x8c - 4, 160)];
     RGE_Game_World* world_8c;          // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
 };
 struct CC40Master {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char type_04;        // +0x04
-    char pad_05[0x20 - 5];
-    int sprite_20;                // +0x20
-    char pad_24[0x34 - 0x24];
+    char pad_05[PAD(0x20 - 5, 47)];
+    PTRINT sprite_20;                // +0x20
+    char pad_24[PAD(0x34 - 0x24, 20)];
     float f34;                    // +0x34
     float f38;                    // +0x38
-    char pad_3c[0x93 - 0x3c];
+    char pad_3c[PAD(0x93 - 0x3c, 103)];
     unsigned char b93;            // +0x93
-    char pad_94[0xc4 - 0x94];
+    char pad_94[PAD(0xc4 - 0x94, 60)];
     float speed_c4;               // +0xC4
-    char pad_c8[0x13c - 0xc8];
+    char pad_c8[PAD(0x13c - 0xc8, 168)];
     unsigned char b13c;           // +0x13C
     char pad_13d[0x16c - 0x13d];
     unsigned char b16c;           // +0x16C
@@ -417,13 +417,13 @@ public:
     RGE_Sprite* sprite_10;        // +0x10
     char pad_14[4];
     CC40Gfx* gfx_18;              // +0x18
-    char pad_1c[0x35 - 0x1c];
+    char pad_1c[PAD(0x35 - 0x1c, 37)];
     unsigned char player_35;      // +0x35
     char pad_36[2];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[0x170 - 0x44];
+    char pad_44[PAD(0x170 - 0x44, 392)];
     float range_170;              // +0x170
     unsigned char b174;           // +0x174
     bool M_52AD50();

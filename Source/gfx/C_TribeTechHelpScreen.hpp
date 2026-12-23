@@ -221,18 +221,18 @@ public:
 
 // Player view used by 0x451DE0 (+0x814).
 struct TTechPlayer {
-    char pad_00[0xa8];
+    char pad_00[PAD(0xa8, 216)];
     float* attrs_a8;              // +0xA8 attribute values
-    char pad_ac[0x155 - 0xac];
+    char pad_ac[PAD(0x155 - 0xac, 173)];
     unsigned char civ_155;        // +0x155
-    char pad_156[2];
+    char pad_156[PAD(2, 2)];
     class RGE_Color_Table* civ_158;     // +0x158 civ record (+0x0C palette id)
-    char pad_15c[0x168 - 0x15c];
+    char pad_15c[PAD(0x168 - 0x15c, 16)];
     float view_x_168;                   // +0x168 view x
     float view_y_16c;                   // +0x16C view y
-    char pad_170[0x102c - 0x170];
+    char pad_170[PAD(0x102c - 0x170, 3944)];
     class TTechTree* tree_102c;   // +0x102C researched-tech tree
-    char pad_1030[0x16c6 - 0x1030];
+    char pad_1030[PAD(0x16c6 - 0x1030, 1706)];
     unsigned char stance_16c6[9]; // +0x16C6 per-player stance (4 = ally)
     TTechTree* Tree() { return tree_102c; }
 };

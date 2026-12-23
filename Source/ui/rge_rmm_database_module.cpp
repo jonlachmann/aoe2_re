@@ -218,10 +218,10 @@ struct S4C0F90Rec {
 };
 class C_vt6237E0_4C0F90 : public B4C0F90 {
 public:
-    int f_38;                     // +0x38
+    PTRINT f_38;                     // +0x38
     int f_3c;                     // +0x3C
     int f_40;                     // +0x40
-    char pad_44[0x5718 - 0x44];
+    char pad_44[PAD(0x5718 - 0x44, 22228)];
     struct { int n; S4C0F90Rec* p; } list_5718;   // +0x5718
     C_vt6237E0_4C0F90(int fd);
 };

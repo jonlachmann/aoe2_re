@@ -100,7 +100,7 @@ public:
     PTRINT vtbl_00;
     int field_04;
     int field_08;
-    int field_0c;
+    PTRINT field_0c;
     RGE_Game_World* field_10;
     unsigned char region_14[0xfe04];
     char region_fe18[0x3f804];

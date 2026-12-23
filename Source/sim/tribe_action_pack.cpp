@@ -26,9 +26,9 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T548120Unit* unit_08;         // +0x08
-    char pad_0c[0x2c - 0x0c];
+    char pad_0c[PAD(0x2c - 0x0c, 44)];
     float progress_2c;            // +0x2C
-    char pad_30[0x40 - 0x30];
+    char pad_30[PAD(0x40 - 0x30, 28)];
     int target_40;                // +0x40
     unsigned char b44;            // +0x44
 };
@@ -141,13 +141,13 @@ public:
     int id_04;                    // +0x04
     TRIBE_Master_Building_Object* master_08;           // +0x08
     RGE_Player* owner_0c;            // +0x0C
-    char pad_10[0x30 - 0x10];
+    char pad_10[PAD(0x30 - 0x10, 56)];
     int f30;                      // +0x30
     char pad_34[0x38 - 0x34];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[0x1c8 - 0x44];
+    char pad_44[PAD(0x1c8 - 0x44, 508)];
     K5482B0* att_1c8[4];          // +0x1C8
 };
 static inline RGE_Game_World* W5482B0() { return g_game_6645c4->world_41C; }
@@ -203,7 +203,7 @@ public:
     virtual void SetGraphic_40(PTRINT g);                        // +0x40
     int id_04;                    // +0x04
     TRIBE_Master_Building_Object* master_08;           // +0x08
-    char pad_0c[0x1c8 - 0x0c];
+    char pad_0c[PAD(0x1c8 - 0x0c, 592)];
     K548440* att_1c8[4];          // +0x1C8
 };
 MATCH_FUNC(0x548400)

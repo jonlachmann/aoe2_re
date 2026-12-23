@@ -3,6 +3,6 @@
 #pragma once
 
 struct AttachOwner627428 {
-    char pad_00[0x9c];
+    char pad_00[PAD(0x9c, 200)];
     int id_9c;                    // +0x9C
 };

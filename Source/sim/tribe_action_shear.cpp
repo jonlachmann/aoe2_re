@@ -39,11 +39,11 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T5492A0Unit* unit_08;         // +0x08
-    char pad_0c[0x20 - 0x0c];
+    char pad_0c[PAD(0x20 - 0x0c, 32)];
     int x_20;                     // +0x20
     int y_24;                     // +0x24
     int z_28;                     // +0x28
-    char pad_2c[4];
+    char pad_2c[PAD(4, 4)];
     PTRINT target_30;                // +0x30
 };
 class C_vt628FE4_5492A0 : public T5492A0Action {
@@ -121,7 +121,7 @@ public:
 #include "engine-late/C_vt62D238.hpp"
 struct M54A3E0 { char pad_00[0x10]; short id_10; char pad_12[0x16 - 0x12]; short class_16; };
 struct U54A3E0 { char pad_00[8]; U54A3E0* master_08; char pad_0c[0x44 - 0x0c]; float f44; };
-struct T54A3E0Tbl { char pad_00[0x1904]; int f1904; char pad_1908[0x1e98 - 0x1908]; int f1e98; };
+struct T54A3E0Tbl { char pad_00[PAD(0x1904, 6604)]; int f1904; char pad_1908[0x1e98 - 0x1908]; int f1e98; };
 // The table is read through an inline world getter in each return (a cached
 // table local put the master in eax and the global in ecx).
 static inline T54A3E0Tbl* W54A3E0() { return ((T54A3E0Tbl *)g_game_6645c4->world_41C->sprites_44); }

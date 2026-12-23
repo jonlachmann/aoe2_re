@@ -42,11 +42,11 @@ public:
 class T584300Owner {
 public:
     int F_48F970();
-    char pad_00[0x78];
+    char pad_00[PAD(0x78, 128)];
     T584300Finder* finder_78;        // +0x78
-    char pad_7c[0x8c - 0x7c];
+    char pad_7c[PAD(0x8c - 0x7c, 32)];
     RGE_Game_World* world_8c;          // +0x8C
-    char pad_90[0xa18 - 0x90];
+    char pad_90[PAD(0xa18 - 0x90, 2640)];
     short count_a18;                 // +0xA18
     char pad_a1a[0xa4e - 0xa1a];
     short count_a4e;                 // +0xA4E

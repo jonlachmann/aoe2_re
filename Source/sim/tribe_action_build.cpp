@@ -18,7 +18,7 @@ public:
     ~T53D850Action();
     virtual void V0();
     short code_04;                // +0x04
-    char pad_06[0x40 - 0x06];
+    char pad_06[PAD(0x40 - 0x06, 90)];
 };
 class C_vt62819C_53D850 : public T53D850Action {
 public:
@@ -97,13 +97,13 @@ public:
     void* unit_08;                // +0x08
     char pad_0c[4];               // +0x0C
     void* target_10;              // +0x10
-    char pad_14[0x4];             // +0x14
+    char pad_14[PAD(0x4, 8)];             // +0x14
     int target_id_18;             // +0x18
     char pad_1c[4];               // +0x1C
     float x_20, y_24, z_28;       // +0x20
-    char pad_2c[4];
+    char pad_2c[PAD(4, 4)];
     void* type_30;                // +0x30
-    char pad_34[0x40 - 0x34];
+    char pad_34[PAD(0x40 - 0x34, 20)];
     int f40;                      // +0x40
     void M_409AD0(RGE_Static_Object* t);
 };
@@ -225,9 +225,9 @@ public:
     virtual void p138(); virtual void p13c(); virtual void p140(); virtual void p144(); virtual void p148(); virtual void p14c();
     virtual void p150(); virtual void p154(); virtual void p158(); virtual void p15c();
     virtual void Event_160(int type, int a2, int a3, float x, float y, int a6, int unit);   // +0x160
-    char pad_04[0x8c - 0x04];
+    char pad_04[PAD(0x8c - 0x04, 160)];
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
 };
 class T53DAC0Master {
@@ -235,11 +235,11 @@ public:
     virtual void m000(); virtual void m004(); virtual void m008(); virtual void m00c(); virtual void m010(); virtual void m014();
     virtual void m018(); virtual void m01c(); virtual void m020();
     virtual char Blocked_24(T53DAC0Player* p, float x, float y, int a4, int a5, int a6, int a7, int a8, int a9, int a10, RGE_Action_Object* o, int a12);   // +0x24
-    char pad_04[0x10 - 0x04];
+    char pad_04[PAD(0x10 - 0x04, 20)];
     short id_10;                  // +0x10
-    char pad_12[0x18 - 0x12];
-    int task_18;                  // +0x18
-    char pad_1c[0x34 - 0x1c];
+    char pad_12[PAD(0x18 - 0x12, 10)];
+    PTRINT task_18;                  // +0x18
+    char pad_1c[PAD(0x34 - 0x1c, 36)];
     float size_34, size_38;       // +0x34
     char M_597680(T53DAC0Player* p, float x, float y, RGE_Action_Object* o, PTRINT a5);
 };
@@ -266,9 +266,9 @@ public:
     int id_04;                    // +0x04
     T53DAC0Master* master_08;     // +0x08
     T53DAC0Player* player_0c;     // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38, y_3c, z_40;       // +0x38
-    char pad_44[0x21d - 0x44];
+    char pad_44[PAD(0x21d - 0x44, 625)];
     unsigned char b21d;           // +0x21D
     char pad_21e[0x24c - 0x21e];
     int f24c;                     // +0x24C
@@ -615,11 +615,11 @@ int TRIBE_Action_Build::Set_53E700(RGE_Action_Object* t, float x, float y, float
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T53E790Obj {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     RGE_Master_Static_Object* master_08;     // +0x08
-    char pad_0c[0x194 - 0x0c];
+    char pad_0c[PAD(0x194 - 0x0c, 520)];
     unsigned char b194;           // +0x194
-    char pad_195[0x1c4 - 0x195];
+    char pad_195[PAD(0x1c4 - 0x195, 7)];
     T53E790Obj* parent_1c4;       // +0x1C4
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T53DAC0World, T53E1C0World, T53E790Objs

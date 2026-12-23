@@ -53,11 +53,11 @@ public:
     int id_04;
     RGE_Master_Static_Object* master_08;     // +0x08
     RGE_Player* owner_0c;      // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[0x130 - 0x44];
+    char pad_44[PAD(0x130 - 0x44, 284)];
     T5485A0Link* link_130;        // +0x130
     unsigned char b134;           // +0x134
 };
@@ -76,9 +76,9 @@ public:
     float x_20;                   // +0x20
     float y_24;                   // +0x24
     float z_28;                   // +0x28
-    char pad_2c[4];
+    char pad_2c[PAD(4, 4)];
     PTRINT target_30;                // +0x30
-    char pad_34[0x40 - 0x34];
+    char pad_34[PAD(0x40 - 0x34, 20)];
     unsigned char b40;            // +0x40
     char pad_41[3];
     int f44;                      // +0x44
@@ -115,10 +115,10 @@ class T548790Base { public: int Load_409660(int file, PTRINT unit); };
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 class T548870Master {
 public:
-    char pad_00[0x16];
+    char pad_00[PAD(0x16, 34)];
     short class_16;               // +0x16
-    int task_18;                  // +0x18
-    char pad_1c[0x134 - 0x1c];
+    PTRINT task_18;                  // +0x18
+    char pad_1c[PAD(0x134 - 0x1c, 372)];
     float range_134;              // +0x134
 };
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
@@ -137,11 +137,11 @@ public:
     virtual void SetGoal_17C(float x, float y, float z, int a4, int a5, int a6); // +0x17C
     int id_04;                    // +0x04
     T548870Master* master_08;     // +0x08
-    char pad_0c[0x38 - 0x0c];
+    char pad_0c[PAD(0x38 - 0x0c, 72)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[0x134 - 0x44];
+    char pad_44[PAD(0x134 - 0x44, 292)];
     unsigned char b134;           // +0x134
 };
 class T548870Move {

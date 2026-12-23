@@ -32,9 +32,9 @@ public:
     char rows_0d[16][0x100];      // +0x0D
     char pad_100d[3];
     int ids_1010[16];             // +0x1010
-    char pad_1050[0x1068 - 0x1050];
+    char pad_1050[PAD(0x1068 - 0x1050, 52)];
     int slots_1068[5];            // +0x1068..+0x1078
-    char pad_107c[0x19f0 - 0x107c];
+    char pad_107c[PAD(0x19f0 - 0x107c, 2812)];
     PTRINT field_19f0;               // +0x19F0
     C_vt623E5C_4CD4D0(PTRINT a1);
 };

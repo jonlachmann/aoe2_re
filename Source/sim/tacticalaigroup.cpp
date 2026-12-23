@@ -20,7 +20,8 @@ class C_vt629C38_56F9C0 {
 public:
     virtual void v0();
     TPt_56F9C0 pts_04;            // +0x04
-    int next_38, prev_3c;
+    PTRINT next_38;
+    PTRINT prev_3c;
     int id_40, f44, type_48, f4c;
     int units_50[40];
     int count_f0, f_f4, sub_f8, target_id_fc, f100;
@@ -264,7 +265,7 @@ public:
     int id_4;                     // +0x04
     RGE_Master_Static_Object* type_8;          // +0x08
     RGE_Player* owner_c;        // +0x0C
-    char pad_10[0x30 - 0x10];
+    char pad_10[PAD(0x30 - 0x10, 56)];
     float hp_30;                  // +0x30
     char pad_34[2];
     char b36;                     // +0x36

@@ -39,7 +39,7 @@ public:
     virtual void v00();
     B56C470(char* name, int id, int a, int b);   // 0x411450
     ~B56C470();
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 class C_vt629AB0_56C470 : public B56C470 {
 public:

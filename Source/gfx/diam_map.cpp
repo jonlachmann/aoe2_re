@@ -35,14 +35,14 @@ struct DiamMapTerrain {           // 0x1A0 bytes
     char pad_33[0x1a0 - 0x33];
 };
 struct DiamMapWorld {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     int width_08;                 // +0x08 tiles
     int height_0c;                // +0x0C
-    char pad_10[0x8c - 0x10];
+    char pad_10[PAD(0x8c - 0x10, 128)];
     DiamMapTerrain terrain_8c[32]; // +0x8C
-    char pad_348c[0x8e8c - 0x348c];
+    char pad_348c[PAD(0x8e8c - 0x348c, 23424)];
     DiamMapTile** rows_8e8c;      // +0x8E8C tile rows [row][col]
-    char pad_8e90[0x8ecd - 0x8e90];
+    char pad_8e90[PAD(0x8ecd - 0x8e90, 73)];
     unsigned char all_visible_8ecd; // +0x8ECD reveal map
     unsigned char no_fog_8ece;    // +0x8ECE
 };
@@ -82,24 +82,24 @@ struct DiamMapList {              // object list: items/count
     int count_08;                 // +0x08
 };
 struct DiamMapPlayer {
-    char pad_00[0x78];
+    char pad_00[PAD(0x78, 128)];
     DiamMapList* objects_78;      // +0x78
     int pad_7c;
     DiamMapList* objects_80;      // +0x80 (doppelgangers)
     int pad_84;
-    int fog_88;                   // +0x88 fog of war on
+    PTRINT fog_88;                   // +0x88 fog of war on
     char pad_8c[0xc0 - 0x8c];
     DiamMapVisible vis_c0;        // +0xC0
-    char pad_c1[0xfc - 0xc1];
+    char pad_c1[PAD(0xfc - 0xc1, 87)];
     int diplomacy_fc[9];          // +0xFC per player (1 = ally)
     unsigned int explored_120;    // +0x120 explored-tile mask bits
     unsigned int visible_124;     // +0x124 visible-tile mask bits
-    char pad_128[0x158 - 0x128];
+    char pad_128[PAD(0x158 - 0x128, 48)];
     DmColorInfo* civ_158;          // +0x158
-    char pad_15c[0x168 - 0x15c];
+    char pad_15c[PAD(0x168 - 0x15c, 16)];
     float view_x_168;             // +0x168
     float view_y_16c;             // +0x16C
-    char pad_170[0x1a8 - 0x170];
+    char pad_170[PAD(0x1a8 - 0x170, 64)];
     DiamMapObj* selected_1a8[40]; // +0x1A8
     int pad_248;
     int selected_count_24c;       // +0x24C
@@ -227,16 +227,16 @@ public:
     int pad_04;
     RGE_Master_Static_Object* master_08;     // +0x08
     RGE_Player* owner_0c;       // +0x0C
-    char pad_10[0x1c - 0x10];
+    char pad_10[PAD(0x1c - 0x10, 24)];
     void* tile_1c;                // +0x1C (placed on the map)
-    char pad_20[0x36 - 0x20];
+    char pad_20[PAD(0x36 - 0x20, 30)];
     unsigned char flags_36;       // +0x36 bit 0: hidden
     char pad_37;
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     char pad_40[0x4e - 0x40];
     unsigned char type_4e;        // +0x4E object type (0x19 = doppelganger)
-    char pad_4f[0xc0 - 0x4f];
+    char pad_4f[PAD(0xc0 - 0x4f, 137)];
     int seen_mask_c0;             // +0xC0 players that saw it
     unsigned char mode_c4;        // +0xC4 remembered minimap mode
     unsigned char color_c5;       // +0xC5 remembered colour

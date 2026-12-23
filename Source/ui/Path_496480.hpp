@@ -17,7 +17,7 @@ extern float g_flt_0_0001_621dd0;
 
 class Path_496480 {
 public:
-    char pad0[0xc];
+    char pad0[PAD(0xc, 20)];
     int count;          // +0x0c
     int pad10;          // +0x10
     Vector3* pts;    // +0x14
@@ -61,7 +61,7 @@ public:
 
 class Map_496480 {
 public:
-    char pad0[8];
+    char pad0[PAD(8, 16)];
     int w;              // +0x08
     int h;              // +0x0c
     char pad10[0x1c - 0x10];

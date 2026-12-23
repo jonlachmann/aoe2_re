@@ -263,7 +263,7 @@ class B_573360 {                     // AI module base: dtor 0x411A30
 public:
     ~B_573360();
     virtual void v00();
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 244)];
 };
 struct LD573360 : T629C5CList {      // id list, inline dtor (out-of-line copy 0x40B4C0)
     ~LD573360()
@@ -291,7 +291,7 @@ public:
     int DisbandType_57FD30(int type);
     void FreeNodes_582100();
     int f0f0;                   // +F0
-    int f0f4;                   // +F4
+    PTRINT f0f4;                   // +F4
     LO573360 list_f8;           // +F8
     LO573360 list_108;          // +108
     LO573360 list_118;          // +118
@@ -305,12 +305,12 @@ public:
     LD573360 list_198;          // +198
     char pad_1a8[0xa1c - 0x1a8];
     G_573360 groups_a1c;        // +A1C
-    char pad_c74[0xc98 - 0xc74];
+    char pad_c74[PAD(0xc98 - 0xc74, 68)];
     LD573360 list_c98;          // +C98
     LD573360 list_ca8;          // +CA8
     LD573360 list_cb8;          // +CB8
     LD573360 list_cc8;          // +CC8
-    char pad_cd8[0x1054 - 0xcd8];
+    char pad_cd8[PAD(0x1054 - 0xcd8, 904)];
     LD573360 list_1054;         // +1054
     LD573360 list_1064;         // +1064
     char pad_1074[0x10a0 - 0x1074];
@@ -332,10 +332,10 @@ static inline RGE_Game_World* W573CC0() { return g_game_6645c4->world_41C; }
 #include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0
 #include "ui/C_vt621200.hpp"   // folded: T575660Type, S574CA0Type
 struct S574CA0Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_4;
     RGE_Master_Static_Object* type_8;
-    char pad_0c[0x38 - 0x0c];
+    char pad_0c[PAD(0x38 - 0x0c, 72)];
     float x_38;
     float y_3c;
     char pad_40[0x48 - 0x40];
@@ -371,7 +371,7 @@ struct S574CA0IntVec {
     }
 };
 struct S574CA0Player {
-    char pad_00[0xf0];
+    char pad_00[PAD(0xf0, 248)];
     C_vt61D5A8* game_f0;
     char pad_f4[0x104 - 0xf4];
     S574CA0Sub104 sub_104;

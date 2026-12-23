@@ -50,7 +50,7 @@ public:
 // target via 0x409AD0 and its position, then the range default from the
 // actor's master object (+0xC8, else +0x18). Real C++ ctor (EH state 0).
 #include "types/game/M401930.h"
-struct U407460 { char pad_00[8]; M401930* master_08; char pad_0c[0x38 - 0xc]; int field_38, field_3c, field_40; };
+struct U407460 { char pad_00[PAD(8, 16)]; M401930* master_08; char pad_0c[PAD(0x38 - 0xc, 72)]; int field_38, field_3c, field_40; };
 class B407460 {
 public:
     B407460(U407460* unit, int a2);   // 0x409600
@@ -59,11 +59,11 @@ public:
     short type_04;                // +0x04
     char pad_06[2];
     U407460* unit_08;             // +0x08
-    char pad_0c[0x20 - 0x0c];
+    char pad_0c[PAD(0x20 - 0x0c, 32)];
     int field_20;                 // +0x20
     int field_24;                 // +0x24
     int field_28;                 // +0x28
-    char pad_2c[0x38 - 0x2c];
+    char pad_2c[PAD(0x38 - 0x2c, 20)];
     PTRINT field_38;                 // +0x38
     int pad_3c;
     float field_40;               // +0x40 range (RGE_Action_Move_To range_40)

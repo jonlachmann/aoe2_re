@@ -25,18 +25,18 @@ class EJ_Player552 {
 public:
     char pad_00[0x74];
     class RGE_Master_Static_Object** types_74; // +0x74 type-object pointer array
-    char pad_78[0x84 - 0x78];
+    char pad_78[PAD(0x84 - 0x78, 24)];
     EJ_Obj84* obj_84;        // +0x84
-    char pad_88[0x9c - 0x88];
+    char pad_88[PAD(0x9c - 0x88, 40)];
     int id;                  // +0x9c
     char pad_a0[0xa2 - 0xa0];
     unsigned char fa2;       // +0xa2
     unsigned char fa3;       // +0xa3
-    char pad_a4[0xa8 - 0xa4];
+    char pad_a4[PAD(0xa8 - 0xa4, 8)];
     float* attrs;            // +0xa8 attribute/resource values
-    char pad_ac[0x155 - 0xac];
+    char pad_ac[PAD(0x155 - 0xac, 173)];
     unsigned char b155;      // +0x155
-    char pad_156[0x2d0 - 0x156];
+    char pad_156[PAD(0x2d0 - 0x156, 554)];
     short counts_2d0[754];   // +0x2d0
     short total_8b4;         // +0x8b4
     char pad_8b6[0x974 - 0x8b6];
@@ -47,9 +47,9 @@ public:
     short f101a;             // +0x101a
     short f101c;             // +0x101c
     short f101e;             // +0x101e
-    char pad_1020[0x102c - 0x1020];
+    char pad_1020[PAD(0x102c - 0x1020, 16)];
     class T59C600Tech* list_102c; // +0x102c
-    char pad_1030[0x1068 - 0x1030];
+    char pad_1030[PAD(0x1068 - 0x1030, 64)];
     char* ai_1068;           // +0x1068 AI player object
     char pad_106c[0x1674 - 0x106c];
     class S539870* tbl_1674; // +0x1674
@@ -68,13 +68,13 @@ struct EJ_Item552 { char pad_00[4]; short kind_4; char pad_06[0x10 - 6]; };
 typedef EJ_Player552 EJ_Me552;
 class EJ_World552 {
 public:
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 24)];
     unsigned time_10;        // +0x10 world time (ms)
-    char pad_14[0x48 - 0x14];
+    char pad_14[PAD(0x48 - 0x14, 76)];
     short numPlayers;        // +0x48
     char pad_4a[2];
     EJ_Player552** players;  // +0x4c
-    char pad_50[0x200 - 0x50];
+    char pad_50[PAD(0x200 - 0x50, 576)];
     int f200;                // +0x200
     EJ_Player552* Player(int i)
     {

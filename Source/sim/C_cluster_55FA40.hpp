@@ -12,7 +12,7 @@ struct List55FA40 {
     PTRINT* data;   // +0
     int count;   // +4
     int limit;   // +8
-    PTRINT cap;     // +C
+    int cap;     // +C
     int Resize_440A20(int n);
     void Clear() { count = 0; }
     int Contains_567FC0(const int& v);
@@ -104,19 +104,19 @@ struct MapTile55FA40 { char pad_00[6]; unsigned char f6; char pad_07[0x1c - 7]; 
 class Map55FA40 {
 public:
     unsigned char Terrain_481740(short x, short y);
-    char pad_00[0x8e8c];
+    char pad_00[PAD(0x8e8c, 36888)];
     MapTile55FA40** rows_8e8c;  // +8E8C
 };
 class World55FA40 {
 public:
     RGE_Static_Object* Find_5EA420(PTRINT id);
-    char pad_00[0x34];
+    char pad_00[PAD(0x34, 64)];
     Map55FA40* map_34;          // +34
-    char pad_38[0x48 - 0x38];
+    char pad_38[PAD(0x48 - 0x38, 32)];
     short count_48;             // +48 player count
     char pad_4a[2];
     Vt55FA40** players_4c;      // +4C
-    char pad_50[0x118 - 0x50];
+    char pad_50[PAD(0x118 - 0x50, 300)];
     unsigned int budget_118;    // +118 per-tick placement time budget (0x561340)
 };
 struct Ctx55FA40 {
@@ -272,14 +272,14 @@ public:
     int Active_48F970();
     char pad_04[0x74 - 4];
     class Obj55FA40Type** types_74; // +74 unit types
-    char pad_78[0x88 - 0x78];
+    char pad_78[PAD(0x88 - 0x78, 32)];
     class VisGrid* map_88; // +88 terrain map (0x5DDB50)
     World55FA40* world_8c;  // +8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;              // +9C
-    char pad_a0[0x9fc - 0xa0];
+    char pad_a0[PAD(0x9fc - 0xa0, 2584)];
     short f9fc;             // +9FC (0x5633D0)
-    char pad_9fe[0x1068 - 0x9fe];
+    char pad_9fe[PAD(0x1068 - 0x9fe, 1658)];
     char* ai_1068;          // +1068 AI player (its +0x1658 is a C_cluster_55FA40)
 };
 class Unit55FA40 {
@@ -288,7 +288,7 @@ public:
 };
 class Attr55FA40 {
 public:
-    char pad_00[0xf8];
+    char pad_00[PAD(0xf8, 264)];
     List55FA40 list_f8;    // +F8 (TribeTacticalAIModule)
     int Get_579640(int i);
     int CountNear_581020(void* target);   // TribeTacticalAIModule::CountNear_581020
@@ -298,9 +298,9 @@ class Player55FA40 {
 public:
     Unit55FA40* Find_410F40(int, int, int, int, int, int, int, int, int, int);
     RGE_Static_Object* Get_410F20(PTRINT key);
-    char pad_00[0xf0];
+    char pad_00[PAD(0xf0, 248)];
     Vt55FA40* f0f0;        // +F0
-    char pad_f4[0x1348 - 0xf4];
+    char pad_f4[PAD(0x1348 - 0xf4, 4700)];
     char rules_1348[0x40e4 - 0x1348]; // +1348 DiplomacyAIModule (0x40CFE0)
     Attr55FA40 attrs;      // +40E4
     char pad_41ec[0x5278 - 0x41ec];

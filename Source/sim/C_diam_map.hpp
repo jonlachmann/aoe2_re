@@ -127,7 +127,7 @@ public:
     int id_04;                    // +0x04
     TRIBE_Master_Building_Object* master_08;          // +0x08
     DmPlayer* owner_0c;    // +0x0C
-    char pad_10[0x1c - 0x10];
+    char pad_10[PAD(0x1c - 0x10, 24)];
     void* tile_1c;              // +0x1C
     char pad_20[0x24 - 0x20];
     DmSub24* sub_24;              // +0x24
@@ -141,19 +141,19 @@ public:
     unsigned char object_state_48;      // +0x48
     char pad_49[0x4e - 0x49];
     unsigned char kind_4e;        // +0x4E (0x19 = player-tinted marker)
-    char pad_4f[0x78 - 0x4f];
+    char pad_4f[PAD(0x78 - 0x4f, 65)];
     int group_78;                 // +0x78 group id (-1 = none)
     char pad_7c[0xc0 - 0x7c];
     int vis_mask_c0;              // +0xC0
     unsigned char kind_c4;        // +0xC4
     unsigned char color_c5;       // +0xC5
-    char pad_c6[0x1f0 - 0xc6];
+    char pad_c6[PAD(0x1f0 - 0xc6, 422)];
     int garrison_1f0;             // +0x1F0
     char pad_1f4[0x1fc - 0x1f4];
     int target_1fc;               // +0x1FC
     float tx_200;                 // +0x200
     float ty_204;                 // +0x204
-    char pad_208[0x218 - 0x208];
+    char pad_208[PAD(0x218 - 0x208, 20)];
     float f218;                   // +0x218
     DmAct* Act_52BDA0();
 };
@@ -165,7 +165,7 @@ struct DmList {
 };
 
 struct DmColorInfo {
-    char pad_00[0x1c];
+    char pad_00[PAD(0x1c, 40)];
     union {
         unsigned char color_1c;   // +0x1C
         int color_1c_i;           // +0x1C (read as a dword by 0x5C4880)

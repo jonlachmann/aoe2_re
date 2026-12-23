@@ -26,9 +26,9 @@ public:
     virtual void Refund_16C(int a1, int id, int unit, int a4);   // +0x16C
     char pad_04[0x74 - 4];
     T628B7CType** types_74;       // +0x74
-    char pad_78[0x8c - 0x78];
+    char pad_78[PAD(0x8c - 0x78, 40)];
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C player id
     int IsHuman_48F970();
     void Count_4AEA70(int id, int delta);

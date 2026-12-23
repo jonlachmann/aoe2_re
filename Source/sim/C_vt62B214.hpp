@@ -26,7 +26,7 @@ public:
     virtual void v14();
     virtual int v18(int id);
     virtual int v1c(int id);
-    char pad_04[0x98];
+    char pad_04[PAD(0x98, 192)];
     int id;              // +0x9C
     char pad_a0[8];
     float* attributes;   // +0xA8
@@ -39,7 +39,7 @@ public:
     char pad_04[4];
     TRIBE_Master_Building_Object* master;  // +0x08
     TlPlayer62B214* owner;   // +0x0C
-    char pad_10[0x20];
+    char pad_10[PAD(0x20, 56)];
     float hp;                // +0x30
     char pad_34[0x10];
     float f44;               // +0x44
@@ -48,7 +48,7 @@ public:
     short f4c;               // +0x4C
     char pad_4e;
     unsigned char f4f;       // +0x4F
-    char pad_50[0x174];
+    char pad_50[PAD(0x174, 432)];
     TlUnit62B214* f1c4;      // +0x1C4
 
     virtual void vpad000(); virtual void vpad001(); virtual void vpad002(); virtual void vpad003(); virtual void vpad004(); virtual void vpad005();

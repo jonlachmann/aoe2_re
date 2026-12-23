@@ -69,14 +69,14 @@ class T5BD640Obst { public: int Collect_49AC80(int player, int type, int mode, i
 #include "types/sim/T59C600Tech.h"
 class T5BD640Player {
 public:
-    char pad_00[0x78];
+    char pad_00[PAD(0x78, 128)];
     T5BD640Obst* list_78;                     // +0x78
     T5BD640Obst* list_7c;                     // +0x7C
-    char pad_80[0xa2 - 0x80];
+    char pad_80[PAD(0xa2 - 0x80, 62)];
     unsigned char state_a2;                   // +0xA2
-    char pad_a3[0xa8 - 0xa3];
+    char pad_a3[PAD(0xa8 - 0xa3, 9)];
     float* attrs_a8;                          // +0xA8
-    char pad_ac[0x102c - 0xac];
+    char pad_ac[PAD(0x102c - 0xac, 4152)];
     T59C600Tech* tech_102c;                   // +0x102C
 };
 class T5BD640Sel { public: int Has_4ADC60(RGE_Static_Object* o); };

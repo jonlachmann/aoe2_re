@@ -19,12 +19,12 @@ public:
     void Hook_409AD0(T53F310Target* t);
     short code_04;                // +0x04
     short pad_06;
-    int unit_08;                  // +0x08
-    char pad_0c[0x20 - 0x0c];
+    PTRINT unit_08;                  // +0x08
+    char pad_0c[PAD(0x20 - 0x0c, 32)];
     float x_20, y_24, z_28;       // +0x20
-    char pad_2c[4];
+    char pad_2c[PAD(4, 4)];
     PTRINT type_30;                  // +0x30
-    char pad_34[0x40 - 0x34];
+    char pad_34[PAD(0x40 - 0x34, 20)];
 };
 class C_vt628368_53F310 : public T53F310Action {
 public:
@@ -206,7 +206,7 @@ public:
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
     RGE_Action_Object* target_10;        // +0x10
-    char pad_14[0x40 - 0x14];
+    char pad_14[PAD(0x40 - 0x14, 60)];
     unsigned char own_40;         // +0x40
     char pad_41[3];
     float range_44;               // +0x44
@@ -436,15 +436,15 @@ class T53FE60Res { public: float f[0x2dc / 4]; };
 struct T53FE60Cost { short type; short amount; unsigned char flag; unsigned char pad; };
 class T53FE60Master {
 public:
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 28)];
     short id_10;                  // +0x10
     char pad_12[0x16 - 0x12];
     short class_16;               // +0x16
-    char pad_18[0x2a - 0x18];
+    char pad_18[PAD(0x2a - 0x18, 38)];
     short maxhp_2a;               // +0x2A
-    char pad_2c[0x97 - 0x2c];
+    char pad_2c[PAD(0x97 - 0x2c, 123)];
     unsigned char b97;            // +0x97
-    char pad_98[0x146 - 0x98];
+    char pad_98[PAD(0x146 - 0x98, 238)];
     short s146;                   // +0x146
     char pad_148[0x16c - 0x148];
     T53FE60Cost cost_16c[3];      // +0x16C
@@ -476,7 +476,7 @@ public:
     float timer_2c;               // +0x2C
     T53FE60Type* type_30;         // +0x30
     T53FE60List* actions_34;      // +0x34
-    char pad_38[0x44 - 0x38];
+    char pad_38[PAD(0x44 - 0x38, 16)];
     float range_44;               // +0x44
     float time_48;                // +0x48
     unsigned char engaged_4c;     // +0x4C

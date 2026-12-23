@@ -99,7 +99,7 @@ public:
     virtual float Get_11C();                    // +0x11C
     virtual float Get_120(T440760Unit* other);  // +0x120
     int field_04;                 // +0x04 owning player
-    char pad_08[0x30 - 0x08];
+    char pad_08[PAD(0x30 - 0x08, 76)];
     float field_30;               // +0x30 hit points
     T440760AI* AI_52BDA0();       // 0x52BDA0: returns +0x6C
 };

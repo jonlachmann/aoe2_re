@@ -10,15 +10,15 @@
 #include "ui/C_vt6213C0.hpp"   // folded: T402AF0Map
 class T402AF0Ref;
 #include "engine-late/C_vt62D238.hpp"   // folded: T402AF0World
-class T402AF0Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
+class T402AF0Player { public: char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 class T402AF0Unit {
 public:
     PTRINT vtable_00;
     int id_04;                    // +0x04
-    char pad_08[4];
+    char pad_08[PAD(4, 12)];
     T402AF0Player* owner_0c;      // +0x0c
-    int field_10;                 // +0x10
-    char pad_14[0x24];
+    PTRINT field_10;                 // +0x10
+    char pad_14[PAD(0x24, 56)];
     int f38_38;                   // +0x38
     int f3c_3c;                   // +0x3c
     float z_40;                   // +0x40

@@ -8,7 +8,7 @@
 
 class T407650AI {
 public:
-    char pad_00[0x184];
+    char pad_00[PAD(0x184, 432)];
     int field_184;               // +0x184
     int Order_412BD0();
     int HasPath_419810();
@@ -58,7 +58,7 @@ public:
     int id_04;                   // +0x04
     RGE_Master_Static_Object* master_08;    // +0x08
     RGE_Player* owner_0c;     // +0x0c
-    char pad_10[0x28];
+    char pad_10[PAD(0x28, 64)];
     float x_38, y_3c, z_40;      // +0x38
     T407650AI* Act_52BDA0();
     float Dist_52B460(RGE_Static_Object* t);

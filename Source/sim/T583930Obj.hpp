@@ -21,10 +21,10 @@ public:
     int id_04;                    // +0x04
     RGE_Master_Static_Object* type_08;         // +0x08
     RGE_Player* owner_0c;        // +0x0C
-    char pad_10[0x24 - 0x10];
+    char pad_10[PAD(0x24 - 0x10, 40)];
     T49AD80List* units_24;       // +0x24
     char pad_28[0x48 - 0x28];
     unsigned char state_48;       // +0x48
-    char pad_49[0x180 - 0x49];
-    int f180;                     // +0x180
+    char pad_49[PAD(0x180 - 0x49, 407)];
+    PTRINT f180;                     // +0x180
 };

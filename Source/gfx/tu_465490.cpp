@@ -49,15 +49,15 @@ extern "C" double __cdecl sqrt(double);
 // class-13 ids 0x23/0x1A6/0x224 against a target with +0x4E == 0x50 go rear.
 // Case groups are in this order so the bodies land like the original's.
 struct S465770Type {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     char kind_4;                  // +0x04
-    char pad_05[0x10 - 0x05];
+    char pad_05[PAD(0x10 - 0x05, 19)];
     short id_10;                  // +0x10
     char pad_12[0x16 - 0x12];
     short class_16;               // +0x16
-    char pad_18[0x34 - 0x18];
+    char pad_18[PAD(0x34 - 0x18, 48)];
     float f_34;                   // +0x34
-    char pad_38[0x1b1 - 0x38];
+    char pad_38[PAD(0x1b1 - 0x38, 457)];
     unsigned char b_1b1;          // +0x1B1
 };
 class S465770Sub {
@@ -65,7 +65,7 @@ public:
     int Get_48F970();
 };
 struct S465770Unit {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     S465770Type* type_8;          // +0x08
     S465770Sub* sub_c;            // +0x0C
 };
@@ -263,7 +263,7 @@ extern unsigned char g_65e3c9;
 extern unsigned char g_status_color_772224;
 extern float g_flt_0_15_6209f8;   // 0.15f
 struct TFormPathList {
-    char pad_00[0x0c];
+    char pad_00[PAD(0x0c, 20)];
     int count_0c;                 // +0x0C
     TPt12 GetAt_4A6EE0(int i);
 };

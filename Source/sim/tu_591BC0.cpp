@@ -118,12 +118,12 @@ struct T593D50Effect {
 class T593D50Effects { public: T593D50Effect* M_462B20(short id); };
 struct T593D50Civ { char pad_00[0x2a]; short effect_2a; };
 struct T593D50World {
-    char pad_00[0x50];
+    char pad_00[PAD(0x50, 120)];
     short civCount_50;            // +0x50
     char pad_52[2];
     T593D50Civ** civs_54;         // +0x54
     T593D50Effects* effects_58;   // +0x58
-    char pad_5c[0x1f4 - 0x5c];
+    char pad_5c[PAD(0x1f4 - 0x5c, 528)];
     C_cluster_58F260* techs_1f4;  // +0x1F4
 };
 

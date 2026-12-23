@@ -264,10 +264,10 @@ struct S47A080Tile {              // 0x1C bytes
     unsigned char pad_18[4];
 };
 struct S47A080Map {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     int width_08;                 // +0x08
     int height_0C;                // +0x0C
-    char pad_10[0x8E8C - 0x10];
+    char pad_10[PAD(0x8E8C - 0x10, 36864)];
     S47A080Tile** rows_8E8C;      // +0x8E8C
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: S47A080World, T47AC40World

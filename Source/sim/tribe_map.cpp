@@ -20,7 +20,7 @@ public:
     C_vt62B308_Base(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, PTRINT a7);   // 0x47B840
     ~C_vt62B308_Base();
     virtual void vslot_00();
-    char pad_04[0x916c - 4];
+    char pad_04[PAD(0x916c - 4, 38044)];
 };
 class C_vt62B308_599220 : public C_vt62B308_Base {
 public:
@@ -61,10 +61,10 @@ public:
 class T5995D0Self {
 public:
     void New_47C210(PTRINT a1, RGE_Game_World* w, int a3, int width, int height);
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     int w_08;                     // +0x08
     int h_0c;                     // +0x0C
-    char pad_10[0x8ee8 - 0x10];
+    char pad_10[PAD(0x8ee8 - 0x10, 36992)];
     RGE_Game_World* world_8ee8;     // +0x8EE8
 };
 extern PTRINT g_debug_log_669558;

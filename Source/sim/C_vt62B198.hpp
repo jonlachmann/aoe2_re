@@ -11,19 +11,19 @@
 // (0x598B10 here, 0x597230 in TRIBE_Master_Building_Object).
 class RGE_Player;
 struct SObjType98 {
-    char pad0[4];
+    char pad0[PAD(4, 8)];
     unsigned char kind_4;   // +0x04 object kind (0x46 creatable, 0x50 building)
-    char pad5[0x10 - 5];
+    char pad5[PAD(0x10 - 5, 19)];
     short id_10;            // +0x10
     char pad12[0x16 - 0x12];
     short class_16;         // +0x16
-    char pad18[0x34 - 0x18];
+    char pad18[PAD(0x34 - 0x18, 48)];
     float rx_34;            // +0x34
     float ry_38;            // +0x38
     float rz_3c;            // +0x3c
-    char pad40[0x53 - 0x40];
+    char pad40[PAD(0x53 - 0x40, 35)];
     char f53;               // +0x53
-    char pad54[0xc4 - 0x54];
+    char pad54[PAD(0xc4 - 0x54, 124)];
     float fc4;              // +0xc4
 };
 #include "app/C_vt61CE24.hpp"   // folded: SObj98
@@ -39,7 +39,7 @@ struct STile98 {            // 28 bytes
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class SObjB98 {
 public:
-    char pad0[8];
+    char pad0[PAD(8, 16)];
     SObjType98* type_8;     // +0x08
     int CanUse_537330(void* player, int idx, int z);
 };

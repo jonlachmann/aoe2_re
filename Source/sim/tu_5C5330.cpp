@@ -186,11 +186,11 @@ public:
     virtual void Slot14(void* area, int x, int y, int a4, int a5, int a6, int a7,
                         int a8);                                            // +0x38
     unsigned char f4;             // +0x04 master type (0x50 building)
-    char pad5[0x18 - 5];
+    char pad5[PAD(0x18 - 5, 31)];
     void* master_18;              // +0x18
-    char pad1c[0x6c - 0x1c];
+    char pad1c[PAD(0x6c - 0x1c, 108)];
     unsigned char f6c;            // +0x6C
-    char pad6d[0x1d0 - 0x6d];
+    char pad6d[PAD(0x1d0 - 0x6d, 435)];
     short annex_1d0[4];           // +0x1D0 annex type ids
     float annex_dx_1d8[4];        // +0x1D8
     float annex_dy_1e8[4];        // +0x1E8

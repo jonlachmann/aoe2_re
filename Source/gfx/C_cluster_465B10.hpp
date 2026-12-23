@@ -58,22 +58,22 @@ public:
     virtual Vector3* Dir_0c();            // +0x0C heading (0x46A940: &+0x10)
     virtual Vector3* Up_10();             // +0x10 (0x46A950: &+0x1C)
     virtual Vector3* Side_14();           // +0x14 (0x46A960: &+0x28)
-    char pad_004[0xd0 - 0x04];
+    char pad_004[PAD(0xd0 - 0x04, 220)];
     int count_d0;                 // +0xD0 unit count
     char pad_0d4[0xd8 - 0xd4];
     int* ids_d8;                  // +0xD8 unit ids
-    char pad_0dc[0xec - 0xdc];
+    char pad_0dc[PAD(0xec - 0xdc, 32)];
     C_cluster_465B10* prev_ec;    // +0xEC previous formation layout (form_EC)
-    char pad_0f0[0xf4 - 0xf0];
+    char pad_0f0[PAD(0xf4 - 0xf0, 8)];
     int field_f4;                 // +0xF4
     char pad_0f8[0xfc - 0xf8];
     unsigned flags_fc;            // +0xFC
     char pad_100[0x118 - 0x100];
     float spacing_118;            // +0x118
-    char pad_11c[0x130 - 0x11c];
+    char pad_11c[PAD(0x130 - 0x11c, 24)];
     C_cluster_469570 path_130;    // +0x130 formation path
     S46A260 ranks_174;            // +0x174 per-rank groups (C_cluster_469D80 nodes)
-    char pad_330[0x354 - 0x330];
+    char pad_330[PAD(0x354 - 0x330, 40)];
     Vector3 target_354;           // +0x354 order target point
 
     int Pick_46C1B0(TFormVec* pos, int a2, int a3, int* taken, int ntaken);

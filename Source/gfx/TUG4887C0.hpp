@@ -3,6 +3,6 @@
 #pragma once
 
 struct TUG4887C0 {
-    char pad_00[0x20];
+    char pad_00[PAD(0x20, 48)];
     unsigned flags_20;            // +0x20
 };

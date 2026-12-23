@@ -17,24 +17,24 @@ struct T435AD0Tbl { int count; int pad; int xy[1]; };
 #include "ui/C_vt6213C0.hpp"   // folded: T435170Map, T435AD0Map
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "engine-late/C_vt62D238.hpp"   // folded: T435AD0World
-struct T435EB0Tech { char pad[0x14c]; int a_14c; char pad_150[0x494 - 0x150]; int a_494; };
+struct T435EB0Tech { char pad[PAD(0x14c, 388)]; int a_14c; char pad_150[PAD(0x494 - 0x150, 1012)]; int a_494; };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 struct S436B50Ent { short a; short v; };
 struct T435AD0Type {
-    char pad[4]; unsigned char kind_4; char pad5[0x10 - 5]; short w_10;
+    char pad[PAD(4, 8)]; unsigned char kind_4; char pad5[PAD(0x10 - 5, 19)]; short w_10;
     char pad_12[0x16 - 0x12]; short w_16;
-    int field_18;                 // +0x18
-    char pad_1c[0x2a - 0x1c];
+    PTRINT field_18;                 // +0x18
+    char pad_1c[PAD(0x2a - 0x1c, 26)];
     short hp_2a;                  // +0x2A max hit points
-    char pad_2c[0x4c - 0x2c];
+    char pad_2c[PAD(0x4c - 0x2c, 44)];
     class RGE_Sound* snd_4c;     // +0x4C damage sound
-    char pad_50[0xc8 - 0x50];
-    int task_c8;                  // +0xC8
-    int task_cc;                  // +0xCC
-    char pad_d0[0x10c - 0xd0];
+    char pad_50[PAD(0xc8 - 0x50, 136)];
+    PTRINT task_c8;                  // +0xC8
+    PTRINT task_cc;                  // +0xCC
+    char pad_d0[PAD(0x10c - 0xd0, 64)];
     unsigned char b_10c;          // +0x10C
-    char pad_10d[0x11c - 0x10d];
-    int field_11c;                // +0x11C
+    char pad_10d[PAD(0x11c - 0x10d, 31)];
+    PTRINT field_11c;                // +0x11C
     unsigned char armor_kind_120; // +0x120 default armor class
     char pad_121;
     short narmor_122;             // +0x122 armor entries
@@ -161,10 +161,10 @@ public:
     int field_04;                 // +0x04, object id
     T435AD0Type* field_08;        // +0x08
     RGE_Player* owner_0c;       // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 52)];
     float world_x_38;                   // +0x38
     float world_y_3c;                   // +0x3C
-    char pad_40[0x138 - 0x40];
+    char pad_40[PAD(0x138 - 0x40, 260)];
     S436D50Spr* sprites_138[9];     // +0x138
     unsigned int vis_15c;         // +0x15C
     unsigned char radius_160;     // +0x160
@@ -187,8 +187,8 @@ extern float g_save_version_6611fc;                                       // sav
 // linearly outside half the radius, through its slot +0x78. 0 when no radius.
 struct T434CB0Tile { char pad_00[0xd]; unsigned char n_0d; char pad_0e[6]; RGE_Combat_Object** objs_14; char pad_18[4]; };
 struct T434CB0Map {
-    char pad_00[8]; short w_08; short pad_0a; short h_0c;
-    char pad_0e[0x8e8c - 0xe]; T434CB0Tile** rows_8e8c;
+    char pad_00[PAD(8, 16)]; short w_08; short pad_0a; short h_0c;
+    char pad_0e[PAD(0x8e8c - 0xe, 36866)]; T434CB0Tile** rows_8e8c;
 };
 struct T434CB0Type { char pad_00[0x34]; float f34; float f38; char pad_3c[0x93 - 0x3c]; unsigned char b_93;
                      char pad_94[0x13c - 0x94]; unsigned char b_13c; };

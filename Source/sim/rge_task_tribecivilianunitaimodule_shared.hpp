@@ -11,11 +11,11 @@ public:
     S585060x8(h) S585060(i0) S585060(i1) S585060(i2) S585060(i3) S585060(i4) S585060(i5)
     S585060(i6)
     virtual void Notify_11C(int a, int b, int type, int c, int d, int e);   // +0x11C
-    char pad_04[0x8c - 4];
+    char pad_04[PAD(0x8c - 4, 160)];
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
-    char pad_a0[0x16c4 - 0xa0];
+    char pad_a0[PAD(0x16c4 - 0xa0, 5884)];
     unsigned char f16c4;          // +0x16C4
     int F_48F970();
 };

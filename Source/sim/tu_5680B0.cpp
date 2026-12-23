@@ -385,7 +385,7 @@ struct S569C00 {
     float min_10, max_14;         // +10
     int cells_18[0x3400];         // +18
     int fd018;                    // +D018
-    char pad_d01c[0xe020 - 0xd01c];
+    char pad_d01c[PAD(0xe020 - 0xd01c, 4108)];
     int fe020;                    // +E020
     void Reset_569C00();
 };
@@ -559,7 +559,7 @@ public:
     virtual float V_12c();      // +0x12C
     int id_4;                   // +4
     TRIBE_Master_Combat_Object* type_8;         // +8
-    char pad_0c[0x30 - 0xc];
+    char pad_0c[PAD(0x30 - 0xc, 64)];
     float hp_30;                // +30
     char pad_34[0x48 - 0x34];
     unsigned char state_48;     // +48
@@ -610,7 +610,7 @@ public:
     virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c();
     virtual void v120(); virtual void v124();
     virtual float Size_128();   // +0x128
-    char pad_04[0x48 - 4];
+    char pad_04[PAD(0x48 - 4, 104)];
     char state_48;              // +48
 };
 

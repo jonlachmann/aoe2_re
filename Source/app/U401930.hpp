@@ -53,13 +53,13 @@ public:
     S401930* sprite_18;           // +0x18
     char pad_1c[4];
     PTRINT field_20;                 // +0x20
-    char pad_24[0x38 - 0x24];
+    char pad_24[PAD(0x38 - 0x24, 24)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
     char pad_44[0x48 - 0x44];
     unsigned char state_48;       // +0x48
-    char pad_49[0x78 - 0x49];
+    char pad_49[PAD(0x78 - 0x49, 71)];
     int field_78;                 // +0x78
     A401930* Get_52BDA0();
     float Dist_52B460(U401930* t);

@@ -41,11 +41,11 @@ public:
     virtual void p5c(); virtual void p5d();
     virtual void Done_178(int tech, int unit, int a3, int a4);  // +0x178
     virtual void Done_17C(int tech, int unit, int a3);          // +0x17C
-    char pad_04[0x8c - 0x04];
+    char pad_04[PAD(0x8c - 0x04, 160)];
     RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
-    char pad_a0[0x102c - 0xa0];
+    char pad_a0[PAD(0x102c - 0xa0, 4172)];
     T6290C4Tech* tech_102c;       // +0x102C
     int IsHuman_48F970();
 };

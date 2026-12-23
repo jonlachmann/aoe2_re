@@ -37,7 +37,7 @@ struct TSrc405B70 {
 };
 
 struct TCfg405B70 {
-    char pad_0[0x144];
+    char pad_0[PAD(0x144, 436)];
     short field_144;              // +0x144
     char pad_146[0x14A - 0x146];
     short field_14A;              // +0x14A

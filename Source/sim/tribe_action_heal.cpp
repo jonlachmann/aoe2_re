@@ -30,9 +30,9 @@ public:
     void Hook_409AD0(T542A80Target* target);
     short code_04;                // +0x04
     short pad_06;
-    char pad_08[0x20 - 0x08];
+    char pad_08[PAD(0x20 - 0x08, 44)];
     float x_20, y_24, z_28;       // +0x20
-    char pad_2c[4];
+    char pad_2c[PAD(4, 4)];
     PTRINT type_30;                  // +0x30
 };
 class C_vt6287CC_542A80 : public T542A80Action {

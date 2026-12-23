@@ -16,7 +16,7 @@ public:
 void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-class T54CC60Unit { public: char pad_00[0x0c]; RGE_Player* owner_0c; };
+class T54CC60Unit { public: char pad_00[PAD(0x0c, 24)]; RGE_Player* owner_0c; };
 class T54CC60Action {
 public:
     T54CC60Action(PTRINT unit, int a2);
@@ -27,9 +27,9 @@ public:
     short pad_06;
     T54CC60Unit* unit_08;         // +0x08
     unsigned char state_0c;       // +0x0C
-    char pad_0d[0x2c - 0x0d];
+    char pad_0d[PAD(0x2c - 0x0d, 43)];
     float f2c;                    // +0x2C
-    char pad_30[0x40 - 0x30];
+    char pad_30[PAD(0x40 - 0x30, 28)];
 };
 class C_vt629458_54CC60 : public T54CC60Action {
 public:
@@ -62,12 +62,12 @@ public:
 // WIP: 2 spots: before the 0x422240 / 0x422260 calls the original loads the
 // id into edx and g_game_6645c4 into ecx before the push; ours loads the id into
 // ecx, pushes, then g_game_6645c4 (tried id/arg locals, an inline g getter).
-class M54CDE0 { public: char pad_00[0x10]; short id_10; };
+class M54CDE0 { public: char pad_00[PAD(0x10, 28)]; short id_10; };
 class G54CDE0 {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     M54CDE0* master_08;           // +0x08
-    char pad_0c[0x48 - 0x0c];
+    char pad_0c[PAD(0x48 - 0x0c, 88)];
     unsigned char state_48;       // +0x48
 };
 struct L54CDE0 { char pad_00[4]; G54CDE0** items_4; int count_8; };

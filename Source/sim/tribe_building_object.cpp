@@ -31,10 +31,10 @@ public:
     char pad_04[4];
     RGE_Master_Action_Object* field_08;     // +0x08
     RGE_Player* field_0c;      // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float f38;
     float f3c;
-    char pad_40[0x1b4 - 0x40];
+    char pad_40[PAD(0x1b4 - 0x40, 472)];
 };
 // Inline-ctor sub-objects shared by the three ctors (0x52C930/0x52CB90/0x52CD90).
 // +0x214..+0x238 is one member struct: its stores go through the member's base, so C2 chains them before the
@@ -64,13 +64,16 @@ struct S52C930v { short f1e0, f1e2, f1e4; S52C930v() { f1e0 = 0; f1e2 = 0; f1e4 
 class U_52C930 : public B52C930 {
 public:
     unsigned char f1b4, f1b5; char p1b6[2];
-    int f1b8, f1bc, f1c0, f1c4;
+    PTRINT f1b8;
+    PTRINT f1bc;
+    PTRINT f1c0;
+    PTRINT f1c4;
     int f1c8[4];
     int f1d8;
-    int f1dc;
+    PTRINT f1dc;
     S52C930v c1e0;
     unsigned char f1e6; char p1e7;
-    int f1e8;
+    PTRINT f1e8;
     unsigned char f1ec, f1ed; short f1ee;
     int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
     T52C930 t20c;
@@ -119,13 +122,16 @@ public:
 class U_52CB90 : public B52C930 {
 public:
     unsigned char f1b4, f1b5; char p1b6[2];
-    int f1b8, f1bc, f1c0, f1c4;
+    PTRINT f1b8;
+    PTRINT f1bc;
+    PTRINT f1c0;
+    PTRINT f1c4;
     int f1c8[4];
     int f1d8;
-    int f1dc;
+    PTRINT f1dc;
     S52C930v c1e0;
     unsigned char f1e6; char p1e7;
-    int f1e8;
+    PTRINT f1e8;
     unsigned char f1ec, f1ed; short f1ee;
     int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
     T52C930 t20c;
@@ -148,20 +154,23 @@ public:
     char pad_04[4];
     RGE_Master_Action_Object* field_08;     // +0x08
     RGE_Player* field_0c;      // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float f38;
     float f3c;
-    char pad_40[0x1b4 - 0x40];
+    char pad_40[PAD(0x1b4 - 0x40, 472)];
 };
 class U_52CD90 : public B52CD90 {
 public:
     unsigned char f1b4, f1b5; char p1b6[2];
-    int f1b8, f1bc, f1c0, f1c4;
+    PTRINT f1b8;
+    PTRINT f1bc;
+    PTRINT f1c0;
+    PTRINT f1c4;
     int f1c8[4];
     int f1d8;
     C52CD90x c1dc;
     unsigned char f1e6; char p1e7;
-    int f1e8;
+    PTRINT f1e8;
     unsigned char f1ec, f1ed; short f1ee;
     int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
     T52C930 t20c;
@@ -182,12 +191,12 @@ public:
 class T52CF70Del { public: virtual void Delete(int flags); };
 struct T52CF70Group { TRIBE_Building_Object* Find_499E40(int id); void Remove_499DD0(void* u, PTRINT a2); };
 struct T52CF70World {
-    char pad_00[0x29]; char f29; char pad_2a[0x34 - 0x2a]; RGE_Map* map_34;
-    char pad_38[0x2a0 - 0x38]; T52CF70Group* group_2a0;
+    char pad_00[PAD(0x29, 49)]; char f29; char pad_2a[0x34 - 0x2a]; RGE_Map* map_34;
+    char pad_38[PAD(0x2a0 - 0x38, 792)]; T52CF70Group* group_2a0;
 };
 struct T52CF70Cells { void Remove_45DAB0(void* u); };
 struct T52CF70Obs { void Remove_436FC0(void* u); };
-struct T52CF70Own { char pad_00[0x8c]; T52CF70World* world_8c; T52CF70Cells* cells_90; T52CF70Obs* obs_94; };
+struct T52CF70Own { char pad_00[PAD(0x8c, 168)]; T52CF70World* world_8c; T52CF70Cells* cells_90; T52CF70Obs* obs_94; };
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class B52CF70 {
 public:
@@ -196,14 +205,14 @@ public:
     int field_04;             // +0x04
     RGE_Master_Static_Object* field_08;    // +0x08
     T52CF70Own* field_0c;     // +0x0C
-    char pad_10[0x1c - 0x10];
-    int field_1c;             // +0x1C
-    char pad_20[0x38 - 0x20];
+    char pad_10[PAD(0x1c - 0x10, 24)];
+    PTRINT field_1c;             // +0x1C
+    char pad_20[PAD(0x38 - 0x20, 32)];
     float f38;                // +0x38
     float f3c;                // +0x3C
-    char pad_40[0x7c - 0x40];
+    char pad_40[PAD(0x7c - 0x40, 84)];
     char f7c;                 // +0x7C
-    char pad_7d[0x1b4 - 0x7d];
+    char pad_7d[PAD(0x1b4 - 0x7d, 387)];
 };
 class U_52CF70 : public B52CF70 {
 public:
@@ -242,7 +251,7 @@ class T52D170List { public: void Clear_4058C0(); };
 // +0x224.. defaults, and for AI-visible game modes the 0x532C60 mark on
 // types 0x75/0x9B/0x46. Returns 1.
 struct Ext52D2E0 {
-    char pad_00[0x1ac];
+    char pad_00[PAD(0x1ac, 568)];
     char f1ac; char p1ad[3];    // +0x1AC
     int f1b0;                   // +0x1B0
     char p1b4[0x1d8 - 0x1b4];
@@ -258,14 +267,14 @@ public:
     virtual Annex52D2E0* Make_1C(Owner531120* o, float x, float y, float z);   // +0x1C
 };
 struct Master52D2E0 {
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 28)];
     short f10;                  // +0x10 type id
     char pad_12[0x16 - 0x12];
     short class_16;             // +0x16
-    char pad_18[0x17e - 0x18];
+    char pad_18[PAD(0x17e - 0x18, 458)];
     short build_17e;            // +0x17E build time
-    char pad_180[0x1bc - 0x180];
-    int f1bc;                   // +0x1BC
+    char pad_180[PAD(0x1bc - 0x180, 72)];
+    PTRINT f1bc;                   // +0x1BC
     char b1c0;                  // +0x1C0
     char pad_1c1;
     char b1c2;                  // +0x1C2
@@ -277,11 +286,11 @@ struct Master52D2E0 {
 };
 struct Group52D2E0 { PTRINT AddHead_499D90(TRIBE_Building_Object* u); };
 struct World52D2E0 {
-    char pad_00[0x29];
+    char pad_00[PAD(0x29, 49)];
     char f29;                   // +0x29 game type
-    char pad_2a[0x8c - 0x2a];
+    char pad_2a[PAD(0x8c - 0x2a, 178)];
     char f8c;                   // +0x8C
-    char pad_8d[0x2a0 - 0x8d];
+    char pad_8d[PAD(0x2a0 - 0x8d, 635)];
     Group52D2E0* group_2a0;     // +0x2A0
     int ClearFootprint_5C9E10(short player, short type, float x, float y, int a5);
 };
@@ -298,7 +307,7 @@ class Found52D2E0 { public: void Found_52F480(); };
 extern float g_save_version_6611fc;                                         // save version
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 struct Ext52D630 {
-    char pad_00[0x1ac];
+    char pad_00[PAD(0x1ac, 568)];
     char f1ac; char p1ad[3];    // +0x1AC
     int f1b0;                   // +0x1B0
     char p1b4;
@@ -363,7 +372,7 @@ public:
     virtual void va_0c(); virtual void va_0d(); virtual void va_0e(); virtual void va_0f(); virtual void va_10(); virtual void va_11();
     virtual void va_12(); virtual void va_13(); virtual void va_14();
     virtual void Vt_54(int a1);  // +0x54
-    char pad_04[0x169 - 4];
+    char pad_04[PAD(0x169 - 4, 389)];
     unsigned char stance_169;     // +0x169
     void M_416D20();
     void SetStance_4174A0(unsigned char v);
@@ -378,7 +387,7 @@ class RGE_Action_Object;
 #include "ui/C_cluster_51FB60.hpp"
 class T5306A0Outer {
 public:
-    char pad_00[0x65C];
+    char pad_00[PAD(0x65C, 1828)];
     RGE_Sound* snd_65C;      // +0x65C
 };
 
@@ -413,13 +422,13 @@ class Kind52F480 {
 public:
     VF52F(00) VF52F(01) VF52F(02) VF52F(03) VF52F(04) VF52F(05) VF52F(06) VF52F(07)
     virtual Kind52F480* Clone_20();                     // +0x20
-    char pad_04[0x10 - 4];
+    char pad_04[PAD(0x10 - 4, 20)];
     short f10;                                          // +0x10 type id
     char pad_12[0x16 - 0x12];
     short f16;                                          // +0x16 class
-    char pad_18[0x3c - 0x18];
+    char pad_18[PAD(0x3c - 0x18, 56)];
     float f3c;                                          // +0x3C
-    char pad_40[0x93 - 0x40];
+    char pad_40[PAD(0x93 - 0x40, 99)];
     unsigned char f93;                                  // +0x93
 };
 class KindDel52F510 { public: VDTOR(KindDel52F510); };
@@ -433,16 +442,16 @@ public:
     char pad_04[0x08 - 4];
     Kind52F480* field_08;         // +0x08
     RGE_Player* field_0c;          // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float field_38;                   // +0x38
     float field_3c;                   // +0x3C
-    char pad_40[0x114 - 0x40];
+    char pad_40[PAD(0x114 - 0x40, 256)];
     int field_114;                // +0x114
-    char pad_118[0x195 - 0x118];
+    char pad_118[PAD(0x195 - 0x118, 181)];
     char field_195;               // +0x195
-    char pad_196[0x1c4 - 0x196];
-    int host_1c4;                // +0x1C4
-    char pad_1c8[0x218 - 0x1c8];
+    char pad_196[PAD(0x1c4 - 0x196, 62)];
+    PTRINT host_1c4;                // +0x1C4
+    char pad_1c8[PAD(0x218 - 0x1c8, 112)];
     float field_218;              // +0x218
     char pad_21c;
     char field_21d;               // +0x21D
@@ -517,7 +526,7 @@ extern float g_flt_inv_32767_61cca0;
 
 // 0x531BC0 — record mode a1; on mode 1 pull the +0x41C object's +0x10 value
 // into +0x114.
-struct S531BC0Lookup { char pad_00[0x10]; int f10; };
+struct S531BC0Lookup { char pad_00[PAD(0x10, 24)]; int f10; };
 
 // 0x531BF0 / 0x531D80 — two-ended (gate/wall-pair) open/close logic: the two
 // +0x1C8/+0x1CC end objects' positions are cached at +0x224/+0x230 when
@@ -611,9 +620,9 @@ public:
     virtual void Vt_1C(void* a1, short a2);                         // +0x1C
 };
 struct Ext52DD40 {
-    char pad_00[0x7c];
+    char pad_00[PAD(0x7c, 188)];
     char f7c;                   // +0x7C
-    char pad_7d[0x21c - 0x7d];
+    char pad_7d[PAD(0x21c - 0x7d, 543)];
     unsigned char f21c;         // +0x21C
 };
 #include "game/Res52DD40.hpp"   // Res52DD40
@@ -658,7 +667,7 @@ static inline int Cnt52E420(T49AD80List* l) { if (!l) return 0; return l->count_
 class List52EAF0 { public: void Save_405880(PTRINT fd); };
 #include "sim/C_vt627428.hpp"
 struct Save52EAF0 {
-    char pad_00[0x1ac];
+    char pad_00[PAD(0x1ac, 568)];
     char f1ac; char p1ad[3];
     int f1b0;                   // +0x1B0
     char p1b4;
@@ -704,12 +713,12 @@ struct Save52EAF0 {
 // the new owner gains the storage, its +0x1C6 master type and +0x1CC tech,
 // and every garrisoned unit is unloaded (0x530460) and redrawn.
 struct Master52EDA0 {
-    char pad_00[0x72];
+    char pad_00[PAD(0x72, 162)];
     short res_72[3];           // +0x72 stored resource ids
     float amt_78[3];           // +0x78 stored amounts
     char pad_84[0x90 - 0x84];
     unsigned char mode_90[3];  // +0x90 storage modes
-    char pad_93[0x1c6 - 0x93];
+    char pad_93[PAD(0x1c6 - 0x93, 387)];
     short type_1c6;            // +0x1C6 owner master type to add
     char pad_1c8[0x1cc - 0x1c8];
     short tech_1cc;            // +0x1CC tech to grant
@@ -720,7 +729,7 @@ public:
     virtual void Vt_1C(Owner531120* o, float x, float y, float z);   // +0x1C
 };
 #include "types/sim/T59C600Tech.h"
-struct Own52EDA0 { char pad_00[0x102c]; T59C600Tech* tech_102c; };
+struct Own52EDA0 { char pad_00[PAD(0x102c, 4376)]; T59C600Tech* tech_102c; };
 class Clr52EDA0 { public: void Clear_4058C0(); };
 static inline int Cnt52EDA0(T49AD80List* l) { if (!l) return 0; return l->count_4; }
 
@@ -731,7 +740,7 @@ public:
     VS627428(a5) VS627428(a6) VS627428(a7) VS627428(a8)
     virtual char Blocked_24(void* owner, float x, float y, int a4, int a5, int a6,
                             int a7, int a8, int a9, int a10, int a11, int a12);  // +0x24
-    char pad_04[0x34 - 4];
+    char pad_04[PAD(0x34 - 4, 76)];
     float f34;                    // +0x34 radius x (0x532030)
     float f38;                    // +0x38 radius y
 };

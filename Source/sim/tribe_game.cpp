@@ -399,7 +399,7 @@ class T4A5D40 { public: void MessageBox_4A5D40(char* text, PTRINT a2, int a3, in
 class T4F4920 : public T4A5D40 { public: char pad_00[0xdbc]; T4F4920(); };
 class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(PTRINT a1); };
 class T15F0 { public: char pad_00[0x17c]; int field_17c; };
-class T1B0 { public: char pad_00[0x15f0]; T15F0* lobby_15f0; T15F0* Get15F0() { return lobby_15f0; } };
+class T1B0 { public: char pad_00[PAD(0x15f0, 5872)]; T15F0* lobby_15f0; T15F0* Get15F0() { return lobby_15f0; } };
 
 extern PTRINT g_664514, g_664518, g_66452c;
 extern PTRINT g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;

@@ -5,7 +5,7 @@
 // Views for the attack action's update (0x401930) and range step (0x402230).
 // Unit +0x10: the unit's own master copy (+0x5E work range, +0x70 flags).
 struct D401930 {
-    char pad_00[0x5e];
+    char pad_00[PAD(0x5e, 118)];
     short range_5e;               // +0x5E
     char pad_60[0x70 - 0x60];
     unsigned char flags_70;       // +0x70

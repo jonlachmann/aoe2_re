@@ -3,6 +3,6 @@
 
 class Cc53F020 {
 public:
-    char pad_00[0xc8];
-    int field_c8;                 // +0xc8
+    char pad_00[PAD(0xc8, 264)];
+    PTRINT field_c8;                 // +0xc8
 };

@@ -28,7 +28,7 @@ public:
     short code_04;                // +0x04
     short pad_06;
     T54C740Unit* unit_08;         // +0x08
-    char pad_0c[0x40 - 0x0c];
+    char pad_0c[PAD(0x40 - 0x0c, 76)];
 };
 class C_vt629374_54C6B0 : public T54C6B0Action {
 public:
@@ -186,10 +186,10 @@ public:
     V8(u, 3) V8(u, 4) V8(u, 5) V8(u, 6)
     virtual void M_52AE50(RGE_Static_Object* t, unsigned char a2);  // +0xE0 0x52AE50 (ret 8)
     int id_04;                            // +0x04
-    char pad_08[4];
+    char pad_08[PAD(4, 12)];
     RGE_Player* owner_0c;                    // +0x0C
-    char pad_10[0x180 - 0x10];
-    int field_180;                        // +0x180
+    char pad_10[PAD(0x180 - 0x10, 488)];
+    PTRINT field_180;                        // +0x180
 };
 class A54CAB0 {
 public:
@@ -204,12 +204,12 @@ public:
     unsigned char state_0c;               // +0x0C
     char pad_0d[3];
     RGE_Static_Object* target_10;             // +0x10
-    char pad_14[0x18 - 0x14];
+    char pad_14[PAD(0x18 - 0x14, 8)];
     int target_id_18;                     // +0x18
     int field_1c;                         // +0x1C
-    char pad_20[0x34 - 0x20];
+    char pad_20[PAD(0x34 - 0x20, 24)];
     L54CAB0* list_34;                     // +0x34
-    char pad_38[0x40 - 0x38];
+    char pad_38[PAD(0x40 - 0x38, 12)];
     int field_40;                         // +0x40
 };
 #undef V8

@@ -9,7 +9,7 @@ struct S57BAC0Obj {
     virtual S57BAC0Obj* Target_d8();
     int f4;                 // +4
     RGE_Master_Static_Object* type_8;    // +8
-    char pad_0c[0x44 - 0xc];
+    char pad_0c[PAD(0x44 - 0xc, 84)];
     float f44;              // +44
     S57BAC0Ord* Order_52BDA0();
     unsigned char Side_52BEA0();

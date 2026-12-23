@@ -57,9 +57,9 @@ public:
     void Select_59EF50(class T54ED50Unit* u);
     char pad_04[0x78 - 0x04];
     class T54ED50List* units_78;  // +0x78
-    char pad_7c[0x154 - 0x7c];
+    char pad_7c[PAD(0x154 - 0x7c, 260)];
     unsigned char b154;           // +0x154
-    char pad_155[0x974 - 0x155];
+    char pad_155[PAD(0x974 - 0x155, 2255)];
     short counts_974[1];          // +0x974
 };
 class T7409E8List {
@@ -123,7 +123,7 @@ extern unsigned char g_ai_signal_bits_740E58[][0x100];
 // 0x54ED50 — AI rule action: when the player owns at least one id, select a
 // unit of type id (or of its 0x5606C0/0x560BE0 upgrade) via 0x59EF50.
 #include "ui/C_vt621200.hpp"   // folded: T54ED50Master, T54EE00Master
-class T54ED50Unit { public: char pad_00[8]; RGE_Master_Static_Object* master_08; };
+class T54ED50Unit { public: char pad_00[PAD(8, 16)]; RGE_Master_Static_Object* master_08; };
 class T54ED50List { public: char pad_00[4]; T54ED50Unit** items_04; int count_08; };
 
 // 0x54EE00 — AI rule action: as 0x54ED50, but id 0x53 (+0xF58 count) picks

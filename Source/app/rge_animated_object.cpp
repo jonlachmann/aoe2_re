@@ -56,13 +56,13 @@ public:
     virtual unsigned char Test_28(PTRINT id);
 };
 struct C_vt61DA40_UpdOwner {
-    char pad_00[0x18];
-    int id_18;
-    int id_1c;
-    int field_20;
+    char pad_00[PAD(0x18, 48)];
+    PTRINT id_18;
+    PTRINT id_1c;
+    PTRINT field_20;
 };
-struct C_vt61DA40_UpdInner { char pad_00[0xa8]; float field_a8; };   // +0xA8 passed as dt to slot +0x08 (0x41A890 Update(float dt, float speed))
-struct C_vt61DA40_UpdOuter { char pad_00[0x8c]; C_vt61DA40_UpdInner* field_8c; };
+struct C_vt61DA40_UpdInner { char pad_00[PAD(0xa8, 188)]; float field_a8; };   // +0xA8 passed as dt to slot +0x08 (0x41A890 Update(float dt, float speed))
+struct C_vt61DA40_UpdOuter { char pad_00[PAD(0x8c, 204)]; C_vt61DA40_UpdInner* field_8c; };
 
 class C_vt61DA40_Upd {
 public:

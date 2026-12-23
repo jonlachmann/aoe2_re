@@ -5,7 +5,7 @@
 
 class W401930 {
 public:
-    char pad_00[0xa8];
+    char pad_00[PAD(0xa8, 264)];
     float rate_a8;                // +0xA8 frame time
     U401930* Get_5EA420(PTRINT id);
     O401930* Find_5EB0F0(int id);

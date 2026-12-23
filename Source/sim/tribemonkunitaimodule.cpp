@@ -55,7 +55,7 @@ public:
     char pad_04[0x8 - 4];
     class RGE_Master_Static_Object* type_8;    // +0x08
     RGE_Player* info_c;           // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38, y_3c, z_40;       // +0x38
     float hp_44;                  // +0x44
 };
@@ -79,7 +79,7 @@ struct Attr62A1AC {
     float f15c;                   // +0x15C
 };
 struct T586090Obj {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     RGE_Master_Static_Object* type_8;           // +0x08
     RGE_Player* info_c;           // +0x0C
 };

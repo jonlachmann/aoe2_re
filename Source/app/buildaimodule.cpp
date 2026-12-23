@@ -30,7 +30,7 @@ public:
     char name_3aa[0x101];         // +0x3AA
     char name_4ab[0x101];         // +0x4AB
     int field_5ac;                // +0x5AC
-    int field_5b0;                // +0x5B0
+    PTRINT field_5b0;                // +0x5B0
     int field_5b4;                // +0x5B4
     int field_5b8;                // +0x5B8
     int field_5bc;                // +0x5BC
@@ -102,7 +102,7 @@ class T_40AAA0 : public B40AAA0 {
 public:
     virtual void v0();
     N40AAA0 list_f0;              // +0xF0
-    char pad_1a0[0x5b0 - 0x1a0];
+    char pad_1a0[PAD(0x5b0 - 0x1a0, 1052)];
     A40AAA0 block_5b0;            // +0x5B0
     ~T_40AAA0();
 };

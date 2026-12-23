@@ -9,7 +9,7 @@
 
 // Graphic/animation descriptor reached through field_04 (Update_41B2C0).
 struct C_vt61DEB8_Gfx {
-    char pad_00[0x5e];
+    char pad_00[PAD(0x5e, 106)];
     short frames;                 // +0x5e
     char pad_60[4];
     float f64;                    // +0x64
@@ -19,14 +19,14 @@ struct C_vt61DEB8_Gfx {
 };
 
 // View/unit passed to Draw_41B4D0: +0x0c owner (+0x8c player, +0x9c id).
-struct C_vt61DEB8_Plr { char pad_00[0x94]; short id_94; };
+struct C_vt61DEB8_Plr { char pad_00[PAD(0x94, 160)]; short id_94; };
 struct C_vt61DEB8_Own {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 152)];
     C_vt61DEB8_Plr* plr_8c;       // +0x8c
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9c
 };
-struct C_vt61DEB8_View { char pad_00[0xc]; C_vt61DEB8_Own* own_0c; };
+struct C_vt61DEB8_View { char pad_00[PAD(0xc, 20)]; C_vt61DEB8_Own* own_0c; };
 
 class RGE_Color_Table;
 class TDrawArea;

@@ -60,10 +60,10 @@ public:
     virtual void vb8(); virtual void vbc();
     virtual void Garrison_c0(RGE_Action_Object* u, RGE_Action_Object* t, float x, float y);  // +0xC0 (0x570BF0)
 
-    char pad_04[0x88 - 0x04];
+    char pad_04[PAD(0x88 - 0x04, 152)];
     C_vt629C5C_Ratio* ratio_88; // +0x88
     RGE_Game_World* clock_8c; // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
     int M_48F970();
 };

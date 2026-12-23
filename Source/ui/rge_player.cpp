@@ -274,11 +274,11 @@ public:
 #include "ui/C_cluster_51FB60.hpp"
 #include "ui/C_vt621200.hpp"   // folded: S622368QRec
 struct S622368QOwner {
-    char pad_00[0x9c];
+    char pad_00[PAD(0x9c, 200)];
     int player_id;                // +0x9C
     char pad_a0;
     unsigned char b_a1;           // +0xA1
-    char pad_a2[0x155 - 0xa2];
+    char pad_a2[PAD(0x155 - 0xa2, 191)];
     unsigned char civ_155;           // +0x155
 };
 extern int g_772248;

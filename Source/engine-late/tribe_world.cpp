@@ -180,7 +180,7 @@ public:
     char pad_00[0x74];
     T5C9790Type** types_74;     // +0x74
     T5C9790List* list_78;       // +0x78
-    char pad_7c[0x25];
+    char pad_7c[PAD(0x25, 69)];
     char b_a1;                  // +0xA1
     void Age_59FB00(int a);
 };

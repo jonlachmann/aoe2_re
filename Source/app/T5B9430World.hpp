@@ -18,6 +18,6 @@ public:
     virtual void wB0(); virtual void wB4(); virtual void wB8(); virtual void wBC();
     virtual void wC0(); virtual void wC4(); virtual void wC8();
     virtual void Fail_CC();                                      // +0xCC
-    char pad_04[0x68];
+    char pad_04[PAD(0x68, 168)];
     T5B9430Scen* field_6c;
 };

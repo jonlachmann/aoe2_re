@@ -28,7 +28,7 @@ public:
     virtual void V0();
     short code_04;                // +0x04
     short pad_06;
-    char pad_08[0x40 - 0x08];
+    char pad_08[PAD(0x40 - 0x08, 88)];
     int f40;                      // +0x40
 };
 class C_vt628998_544CF0 : public T628998Action {

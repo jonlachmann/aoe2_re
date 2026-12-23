@@ -2,4 +2,4 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-struct World52DD40 { char pad_00[0x34]; Map52DD40* map_34; char pad_38[0x94 - 0x38]; short f94; };
+struct World52DD40 { char pad_00[PAD(0x34, 64)]; Map52DD40* map_34; char pad_38[PAD(0x94 - 0x38, 164)]; short f94; };

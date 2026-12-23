@@ -176,7 +176,7 @@ extern float g_flt_pi_621404;
 extern float g_flt_neg_pi_621d4c;
 extern float g_flt_inv_two_pi_621d48;
 
-struct T48CC70Type { char pad_00[0xd0]; float rate_d0; };
+struct T48CC70Type { char pad_00[PAD(0xd0, 280)]; float rate_d0; };
 extern float g_flt_neg0_5_61c5a4;
 extern float g_flt_0_001_61e158;
 
@@ -272,7 +272,7 @@ struct T48E9F0Node {
 };
 class T48E9F0Pts {
 public:
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 20)];
     int count_0c;                 // +0x0C
     Vector3 GetAt_4A6EE0(int i);
 };
@@ -294,8 +294,8 @@ public:
 class T48EAE0Path {               // 0x34 bytes
 public:
     T48EAE0Path();                // 0x4A6930
-    char pad_00[4];
-    int f04;                      // +0x04
+    char pad_00[PAD(4, 8)];
+    PTRINT f04;                      // +0x04
     int f08;                      // +0x08
     int mode_0c;                  // +0x0C
     T48EAE0Pts* pts_10;           // +0x10

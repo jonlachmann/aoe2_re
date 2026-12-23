@@ -10,10 +10,10 @@ class RGE_Static_Object;   // sim/C_vt62A1AC.cpp
 struct S62A1ACNotify { char pad_00[8]; int type_8; };
 #include "ui/C_vt621200.hpp"   // folded: S62A1ACType
 struct S62A1ACObj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_4;                     // +0x04
     RGE_Master_Static_Object* type_8;          // +0x08
-    char pad_0c[0x38 - 0xc];
+    char pad_0c[PAD(0x38 - 0xc, 72)];
     float x_38, y_3c;             // +0x38
     char pad_40[0x48 - 0x40];
     unsigned char state_48;       // +0x48
@@ -50,7 +50,7 @@ public:
     virtual int V_E8(int a);                  // +0xE8
 
     Unit62A1AC* unit_04;          // +0x04
-    char pad_08[0x28 - 8];
+    char pad_08[PAD(0x28 - 8, 40)];
     int task_28;                  // +0x28
     char pad_2c[4];
     int task_30;                  // +0x30
@@ -58,9 +58,9 @@ public:
     char pad_38[4];
     float tx_3c, ty_40, tz_44;      // +0x3C target point (UnitAIModule base; x87 in 0x4153F0)
     float range_48;                 // +0x48 (2.0f in the base ctor 0x411D20)
-    char pad_4c[0x9c - 0x4c];
+    char pad_4c[PAD(0x9c - 0x4c, 92)];
     int* arr_9c;                    // +0x9C ids seen (UnitAIModule base)
-    char pad_a0[0x160 - 0xa0];
+    char pad_a0[PAD(0x160 - 0xa0, 192)];
     int* cols_160;                  // +0x160
     char pad_164[0x16c - 0x164];
     float hx_16c, hy_170;           // +0x16C home point (UnitAIModule base; x87)
