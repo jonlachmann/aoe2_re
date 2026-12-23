@@ -3994,3 +3994,12 @@ force over which variable each loop uses or the order of independent increments.
   places to look. Merge failures left after that: flip `return 0;` / `break;` per site.
 - `mov eax,[p]; lea ebp,[eax+K]` for a scan base (ours `mov ebp,[p]; add ebp,K`) is an indexed loop off a local
   pointer (`T* v = p; .. v->arr[k]`), strength-reduced; a pointer walk coalesces the base with the cursor.
+- **`if (A || B) { calls; }` in the original is often two ifs with two copies of the body (0x588560, 29 -> 0; 0x404850;
+  0x46B270, 52 -> 0 for gotos to one shared tail written as three copies).** The copies cross-jump into one, so the
+  asm shows a single body, but each gone copy still took its rr picks. Count the picks missing between the two
+  halves of the condition: if they equal the picks of the body, it is this. Afterwards flip `break;` / `return x;` per
+  copy to get the merge direction (0x588560: first copy `break`, second `return 2`).
+- When the frame is one slot too large and everything else matches, scope the address-taken local (`int z;`) to the
+  block that uses it: a spill of a later loop can then share its home (0x46B270).
+- Aligned blocks that differ only in a slot number can hide a real logic error: map each slot to its variable from
+  the stores first (0x4BA810 tested `hasCR` where the original tests `cr`).
