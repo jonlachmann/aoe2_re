@@ -2128,10 +2128,12 @@ int RGE_Action_Object::Follow_48F980()
 // is [esp+0x14]), so the unit counts as arrived; the body cleared `target` instead. No other difference found.
 // 2026-12-23 wave 12, agent Z (203 -> 158, unmatched instructions 92 -> 51): the tail (forward vector, turn, speed
 // update) stands behind the while (1), the loop body ends in a break; one test for the 4AB200 / tries >= 3 exit; the
-// garrison loops read the world before the M_407C60 call; ids and the state-4 `next` are plain reads. Left: one
-// allocation decision. The loop parts of `target` are coloured with priority 132 / 92, before the world temp (80) and
-// `i` (72). With `target` forced to 50..72 every instruction and register is the original's and only stack slots
-// differ (dt / clamped, l2 / endDist, targetDist / len, the order of the Vector3 locals). No source form found for it.
+// garrison loops read the world before the M_407C60 call; ids and the state-4 `next` are plain reads.
+// 2026-12-23 wave 12, agent EE (158 -> 149): the two loops over the scan hits each declare their own index. With that and
+// `target` forced to a priority of 60 every instruction, register and stack slot is the original's (blk 0), so only that
+// priority is open. Its pieces have 132 (first two garrison loops, need <= 72) and 92 (third loop, need <= 79); each loop
+// body adds 80 = two references (vtable load and `this`) * N 5 * weight 4. One reference per loop body would give 52 and
+// 52. No spelling of the virtual call found that counts once (copies, references, inline members, casts all fold back).
 static inline int Count48F990(T48EAE0Pts* p) { return p->count_0c; }
 static inline int Link48F990(C_cluster_4A6990* p) { return p->field_08; }
 static inline int Mode48F990(C_cluster_4A6990* p) { return p->field_0c; }
@@ -2567,10 +2569,10 @@ int RGE_Action_Object::FollowPath_48F990()
             P48->SetCategory_4A6B90(0, 1);
             continue;
         }
-        Dir_4919E0((Vector3*)&position_E4, &pts->GetAt_4A6EE0(P48->step_18), &dir);
+        Dir_4919E0((Vector3*)&position_E4, (Vector3*)&(const Vector3&)pts->GetAt_4A6EE0(P48->step_18), &dir);
         Vector3 to;
         to = Project_492040(&dir, dt);
-        int cls = Classify_491B50(&pts->GetAt_4A6EE0(P48->step_18), (Vector3*)&position_E4, &to);
+        int cls = Classify_491B50((Vector3*)&(const Vector3&)pts->GetAt_4A6EE0(P48->step_18), (Vector3*)&position_E4, &to);
         if (cls == 2) {
             P48->SetCategory_4A6B90(1, 1);
             P48->SetCategory_4A6B90(0, 1);
@@ -2593,8 +2595,7 @@ int RGE_Action_Object::FollowPath_48F990()
             if (g_scan_count_66e3f4 > 0) {
                 int hitTarget = 0;
                 int added = 0;
-                int i;
-                for (i = 0; i < g_scan_count_66e3f4; i++) {
+                for (int i = 0; i < g_scan_count_66e3f4; i++) {
                     if (!g_scan_nodes_66e380[i]->unit_8)
                         continue;
                     RGE_Action_Object* u = (RGE_Action_Object*)sub_48BF10(
@@ -2626,7 +2627,7 @@ int RGE_Action_Object::FollowPath_48F990()
                     continue;
                 }
                 if (added > 0) {
-                    for (i = 0; i < g_scan_count_66e3f4; i++) {
+                    for (int i = 0; i < g_scan_count_66e3f4; i++) {
                         RGE_Static_Object* h = (RGE_Static_Object*)g_scan_nodes_66e380[i]->unit_8;
                         if (h && (P48->field_24 < 0 || h->id_04 != P48->field_24)) {
                             RGE_Action_Object* u =
