@@ -20,7 +20,7 @@ struct TSoundItem51F {
     C_cluster_520720* wave_1c;    // +0x1C
     unsigned char state_20;       // +0x20 1 playing, 2 released
     char pad_21[3];
-    unsigned long time_24;        // +0x24 timeGetTime at play
+    unsigned int time_24;        // +0x24 timeGetTime at play
 };
 
 // was C_cluster_51FB60
@@ -29,7 +29,7 @@ public:
     short playDelay_00;                  // +0x00
     short count_02;               // +0x02 items
     TSoundItem51F* items_04;      // +0x04
-    unsigned long cache_08;       // +0x08 idle release time (ms)
+    unsigned int cache_08;       // +0x08 idle release time (ms)
     short id_0c;               // +0x0C
 
     RGE_Sound* InitText_51FA70(void* f, short id);
@@ -37,7 +37,7 @@ public:
     void Free_51FCB0();
     void Save_51FD20(int fd);
     void Reload_51FDD0(PTRINT a2);
-    void Release_51FEB0(unsigned long now);
+    void Release_51FEB0(unsigned int now);
     void Play_51FF10(int mode, int pan, int volume, short civ, short player);
     TSoundItem51F* Pick_520030();
     void Stop_5200A0();

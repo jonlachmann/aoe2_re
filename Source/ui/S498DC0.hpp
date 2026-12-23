@@ -1,6 +1,7 @@
 // TMusic_System — shared declaration (identical copies were in ui/C_cluster_498AD0.cpp, ui/C_cluster_498E00.cpp, ui/free_ui.cpp)
 #pragma once
 #include "ptrint.h"
+#include "sim/dsound.hpp"
 
 // 0x498DC0 — state-byte setter on the 0x4988E0/0x498AD0 object: unchanged
 // state returns the +0x114 value, otherwise resets through 0x498AD0, stores
@@ -36,32 +37,13 @@ public:
     int fade_start_278;                // +0x278
     int mixer_open_27c;                // +0x27C case-1/2 gate
     int hmixer_280;                // +0x280 HMIXER (callback first argument)
-    int line_cb_284;                // +0x284 MIXERLINE.cbStruct (0xA8 bytes)
-    char pad_288[0x290 - 0x288];
-    int line_id_290;                // +0x290 MIXERLINE.dwLineID
-    char pad_294[0x29c - 0x294];
-    int component_type_29c;                // +0x29C MIXERLINE.dwComponentType
-    char pad_2a0[0x32c - 0x2a0];
-    int ctrls_cb_32c;                // +0x32C MIXERLINECONTROLS.cbStruct (0x18 bytes)
-    int ctrls_line_id_330;                // +0x330 dwLineID
-    int ctrl_type_334;                // +0x334 dwControlType
-    int ctrl_count_338;                // +0x338 cControls
-    int ctrl_size_33c;                // +0x33C cbmxctrl
-    int* ctrl_ptr_340;               // +0x340 pamxctrl
-    int ctrl_cb_344;                // +0x344 MIXERCONTROL.cbStruct (0x94 bytes)
-    int ctrl_id_348;                // +0x348 dwControlID
-    char pad_34c[0x3a8 - 0x34c];
-    int vol_min_3a8;                // +0x3A8 span start
-    int vol_max_3ac;                // +0x3AC span end
-    char pad_3b0[0x3d8 - 0x3b0];
-    int details_cb_3d8;                // +0x3D8 MIXERCONTROLDETAILS.cbStruct (0x18 bytes)
-    int details_ctrl_id_3dc;                // +0x3DC dwControlID
-    int channels_3e0;                // +0x3E0 cChannels
-    int multiple_items_3e4;                // +0x3E4 cMultipleItems
-    int details_size_3e8;                // +0x3E8 cbDetails
-    int* details_ptr_3ec;               // +0x3EC paDetails
-    int level_3f0;                // +0x3F0 scaled result
+    TMixLine line_284;             // +0x284
+    TMixLineCtrls ctrls_32c;       // +0x32C
+    TMixCtrl ctrl_344;             // +0x344
+    TMixCtrlDetails details_3d8;   // +0x3D8
+    unsigned int level_3f0;        // +0x3F0 the control's value
     int field_3f4;                // +0x3F4
+    int field_3f8;                // sizeof 0x3FC
     TMusic_System* Init_498700(char mode, PTRINT a2, PTRINT a3, PTRINT a4, PTRINT a5);
     int OpenMixer_498BF0();
     void Close_498AD0();
@@ -79,6 +61,7 @@ public:
     void FadeTick_499760();
     void EndFade_499850();
     void TrackDone_4999B0();
+    int HandleMessage_4998B0(PTRINT a1, int a2, int a3, PTRINT a4);
     int GetState_499A60(char* mode, int* a2, int* a3, int* a4, char* name, int* a6, int* a7);
     int Open_4988E0();
     int SetMode_498DC0(char a1);

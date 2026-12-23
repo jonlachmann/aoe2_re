@@ -4,20 +4,18 @@
 #include "sim/C_cluster_520720.hpp"
 #include "crt/win32_imports.hpp"
 
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
 
 // new(0x20) wave object; its constructor is 0x520720 (C_cluster_520720::M_520720).
 class TWave51F {
 public:
-    char pad_00[0x20];
+    char pad_00[sizeof(C_cluster_520720)];
     TWave51F(PTRINT a1, PTRINT a2, int a3);
 };
 TWave51F::TWave51F(PTRINT a1, PTRINT a2, int a3)
 {
     ((C_cluster_520720*)this)->M_520720(a1, a2, a3);
 }
-#endif
 
 // 0x51FA70 — load from a text file (constructor body): "%hd" item count, then
 // per item "<resource> <name> <prob> <civ> <player>"; names get ".wav".
@@ -28,23 +26,21 @@ typedef int (__cdecl* TScan5_51FA70)(void* f, char* fmt, int* res, char* name, s
 MATCH_FUNC(0x51FA70)
 RGE_Sound* RGE_Sound::InitText_51FA70(void* f, short id)
 {
-#ifndef MATCHED_NATIVE
     id_0c = id;
     playDelay_00 = 0;
-    ((TScan1_51FA70)sub_5FE1FC)(f, (char*)0x652e58, &count_02);
+    ((TScan1_51FA70)sub_5FE1FC)(f, "%hd", &count_02);
     if (count_02 > 0) {
-        items_04 = (TSoundItem51F*)calloc_5F8FF0(count_02, 0x28);
+        items_04 = (TSoundItem51F*)calloc_5F8FF0(count_02, sizeof(TSoundItem51F));
         for (int i = 0; i < count_02; i++) {
-            ((TScan5_51FA70)sub_5FE1FC)(f, (char*)0x655af4, &items_04[i].resource_10, items_04[i].name_00,
+            ((TScan5_51FA70)sub_5FE1FC)(f, "%d %s %hd %hd %hd", &items_04[i].resource_10, items_04[i].name_00,
                                          &items_04[i].prob_14, &items_04[i].civ_16, &items_04[i].player_18);
-            strcat(items_04[i].name_00, (char*)0x655478);
+            strcat(items_04[i].name_00, ".wav");
             items_04[i].wave_1c = 0;
         }
     } else {
         items_04 = 0;
     }
     cache_08 = 300000;
-#endif
     return this;
 }
 #pragma function(strcat)
@@ -53,13 +49,12 @@ RGE_Sound* RGE_Sound::InitText_51FA70(void* f, short id)
 MATCH_FUNC(0x51FB60)
 RGE_Sound* RGE_Sound::Init_51FB60(int fd, PTRINT a2)
 {
-#ifndef MATCHED_NATIVE
     sub_4BE980(fd, &id_0c, 2);
     sub_4BE980(fd, &playDelay_00, 2);
     sub_4BE980(fd, &count_02, 2);
     sub_4BE980(fd, &cache_08, 4);
     if (count_02 > 0) {
-        items_04 = (TSoundItem51F*)calloc_5F8FF0(count_02, 0x28);
+        items_04 = (TSoundItem51F*)calloc_5F8FF0(count_02, sizeof(TSoundItem51F));
         for (int i = 0; i < count_02; i++) {
             sub_4BE980(fd, items_04[i].name_00, 0xd);
             sub_4BE980(fd, &items_04[i].resource_10, 4);
@@ -72,7 +67,6 @@ RGE_Sound* RGE_Sound::Init_51FB60(int fd, PTRINT a2)
     } else {
         items_04 = 0;
     }
-#endif
     return this;
 }
 
@@ -119,7 +113,6 @@ void RGE_Sound::Save_51FD20(int fd)
 }
 
 // 0x51FDD0 — recreate every item's wave for sound system a2 (none when 0).
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51FDD0)
 void RGE_Sound::Reload_51FDD0(PTRINT a2)
 {
@@ -137,10 +130,9 @@ void RGE_Sound::Reload_51FDD0(PTRINT a2)
         items_04[i].state_20 = 2;
     }
 }
-#endif
 
 MATCH_FUNC(0x51FEB0)
-void RGE_Sound::Release_51FEB0(unsigned long now)
+void RGE_Sound::Release_51FEB0(unsigned int now)
 {
     if (count_02 > 0 && cache_08 > 0) {
         for (int i = 0; i < count_02; i++) {
@@ -153,21 +145,18 @@ void RGE_Sound::Release_51FEB0(unsigned long now)
     }
 }
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 extern unsigned char g_sound_muted_7407cc;
 // Second name for C_cluster_520720::Play_520A80: the original keeps the
 // mode-0 call site separate from the identical one VC6 would merge it with.
 class TWavePlay51F { public: int Play_520A80(char a1); };
-#endif
 
 // 0x51FF10 — pick an item by weighted random among those matching the civ /
 // player filters, set its pan and volume and play it (mode 2: don't restart).
 MATCH_FUNC(0x51FF10)
 void RGE_Sound::Play_51FF10(int mode, int pan, int volume, short civ, short player)
 {
-#ifndef MATCHED_NATIVE
     if (g_sound_muted_7407cc)
         return;
     short n = count_02;
@@ -196,7 +185,6 @@ void RGE_Sound::Play_51FF10(int mode, int pan, int volume, short civ, short play
             }
         }
     }
-#endif
 }
 
 // 0x520030 — pick an item by weighted random (no civ / player filter);
@@ -204,7 +192,6 @@ void RGE_Sound::Play_51FF10(int mode, int pan, int volume, short civ, short play
 MATCH_FUNC(0x520030)
 TSoundItem51F* RGE_Sound::Pick_520030()
 {
-#ifndef MATCHED_NATIVE
     short n = count_02;
     if (n <= 0)
         return 0;
@@ -217,7 +204,6 @@ TSoundItem51F* RGE_Sound::Pick_520030()
             break;
         }
     }
-#endif
     return 0;
 }
 

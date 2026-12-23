@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_vt6258F8.cpp
 #include "ptrint.h"
+#include "sim/C_cluster_5200F0.hpp"
 #include "ui/C_vt6258F8.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -1427,11 +1428,11 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                     g_game_6645c4->playerProfile_1C->ReadSetup2_465120();
             } else {
                 TSound_Driver* snd = g_game_6645c4->soundManager_90;
-                void* mus = g_game_6645c4->soundSystem_80;
+                TSoundMixer* mus = g_game_6645c4->soundSystem_80;
                 if (snd || mus) {
                     PTRINT vol = -10000;
                     if (mus)
-                        vol = ((TPanel*)mus)->Get_4A2060();
+                        vol = mus->Get_4A2060();
                     if (!music_pending_7e4 && vol > -9000) {
                         notify_who_7e8 = who;
                         notify_code_7ec = 1;

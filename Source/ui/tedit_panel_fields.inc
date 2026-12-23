@@ -1,3 +1,4 @@
+#include "ptrint.h"
 // TEditPanel's own fields, +0xF8..+0x173, for the class and its destructor.
     void* hwnd_f8;               // +0xF8
     short maxLen_fc;               // +0xFC
@@ -22,7 +23,7 @@
     unsigned char array_158[6];   // +0x158..+0x15E
     char pad_15e[0x160 - 0x15e];
     int border_160;                // +0x160
-    int field_164;                // +0x164
+    PTRINT field_164;                // +0x164
     int field_168;                // +0x168
     int field_16C;                // +0x16C
     int field_170;                // +0x170

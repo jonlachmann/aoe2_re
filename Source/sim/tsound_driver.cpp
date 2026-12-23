@@ -7,13 +7,9 @@
 #include "ptrint.h"
 #include "C_cluster_5200F0.hpp"
 #include "crt/crt_callees.hpp"
-#include "C_cluster_520170.hpp"
 #include <string.h>
 
 extern TSoundMixer* g_sound_mixer_7407e0;    // global current object at 0x7407E0
-extern "C" int cv_ui_5200f0;
-extern "C" void* cv_config_ptr;
-extern "C" int cv_ui_520410;
 
 // 0x520120 — call the helper then clear the global flag.
 
@@ -25,37 +21,12 @@ extern "C" int cv_ui_520410;
 // primary buffer at +0x10, sets a 22050 Hz PCM format matching the caps and
 // starts it looping. Success sets the +0x04 ready flag, runs 0x520510 and
 // returns it; any failure releases +0x0C and returns 0 (+0x14 keeps the HRESULT).
-// Under MATCHED_NATIVE there is no DirectSound: keep the minimal native path
-// the 0x41E070 gate needs (fallback name at +0x20, hwnd, ready flag).
-// WIP: 2-byte diff only — the stereo reload for nChannels after the
-// `bits16 || stereo` test uses eax in the original, edx in ours
-// (mov/test edx vs eax at +0x129/+0x12F). Tried: ?: / != / !! / ==0 forms of
-// the channel count, bits before channels (worse), unsigned / short temps,
-// reusing stereo/bits16 as the temps (worse), an inline WAVEFORMATEX filler
-// (worse), wfx declared in the block, stereo declared at its init, register
-// bits16, negated / != 0 conditions, store-order permutations (wBitsPerSample
-// last is the best; earlier is worse). Round 4 also tried (no change): every
-// declaration order of stereo/wfx/desc/caps/ch/bits/bits16, ch*bits order,
-// 1+(x!=0) / (x==0)?1:2 / unsigned forms, nested `!a && !b` else-form,
-// assignment-in-condition for CreateSoundBuffer; reading wfx.nChannels back or
-// repeating the ch/bits expressions instead of temps is worse. Batch 12:
-// stereo?2:1, bits-first, (b16!=0)*8+8, (b16!=0)?16:8: no change or worse.
-extern "C" long __stdcall sub_5ECE56(void* guid, TDSound** out, void* outer);
-struct TDSCaps { unsigned long dwSize; unsigned long dwFlags; char rest[0x60 - 8]; };
-struct TDSBufDesc {
-    unsigned long dwSize, dwFlags, dwBufferBytes, dwReserved;
-    void* lpwfxFormat;
-};
-struct TWaveFmt {
-    unsigned short wFormatTag, nChannels;
-    unsigned long nSamplesPerSec, nAvgBytesPerSec;
-    unsigned short nBlockAlign, wBitsPerSample, cbSize;
-};
+extern "C" int __stdcall sub_5ECE56(void* guid, TDSound** out, void* outer);
+struct TDSCaps { unsigned int dwSize; unsigned int dwFlags; char rest[0x60 - 8]; };
 
 // 0x520410 — optional +0x1C replace, then when the +0x124 gate is set compute
 // the scaled +0x298 value from the +0x250/+0x254 span and a1, and publish the
 // +0x128 slot with the +0x280 buffer through the 0x61C3D4 callback.
-// S520410: sim/C_cluster_5200F0.hpp
 
 // 0x520510 — find a mixer whose wave-out source line has a volume control:
 // open each mixer device in turn, query the SRC_WAVEOUT line, its VOLUME
@@ -65,7 +36,6 @@ struct TWaveFmt {
 
 // ---- from Source/sim/C_cluster_520CE0.cpp
 #include "C_cluster_520CE0.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 #include "sim/C_cluster_5200F0.hpp"
 #include <string.h>
 #include "crt/win32_imports.hpp"
@@ -81,12 +51,6 @@ typedef int (__cdecl *Sprintf3)(char*, char*, char*);
 typedef int (__cdecl *Sprintf4)(char*, char*, char*, char*);
 typedef int (__cdecl *Sprintf5)(char*, char*, char*, char*, char*);
 
-extern "C" int cv_ui_520cc0;
-extern "C" int cv_ui_520dd0;
-extern "C" int cv_ui_520e10;
-extern "C" int cv_ui_520e50;
-extern "C" int cv_ui_520e90;
-extern "C" int cv_ui_520ed0;
 
 // 0x520CE0 — sound manager teardown: free the +0x7C list, release the +0x80
 // entries, fclose +0x5B4, close the +0x5BC handle; the trailing +0x59C test
@@ -97,8 +61,6 @@ extern "C" int cv_ui_520ed0;
 #define TRACE_NOP_520CE0 __asm nop
 #endif
 
-extern "C" int cv_ui_520f50;
-extern "C" int cv_ui_521090;
 
 // 0x520F70 — seek a loaded sound's open file to offset v (v > 0).
 
@@ -106,74 +68,46 @@ extern void __stdcall sub_5EE620(PTRINT dec);
 extern void __stdcall sub_5EE2F0(PTRINT dec);
 extern void __stdcall sub_5F0190(PTRINT dec);
 
-// +0x80 chain records: id at +0x00, DirectSound buffer at +0x4C.
-struct T521A10Rec {
-    int id_0;                     // +0x00
-    char pad_04[0x4c - 4];
-    TDSoundBuf* buf_4c;           // +0x4C
-};
-struct T521A10Node {
-    T521A10Node* prev_0;          // +0x00
-    T521A10Node* next_4;          // +0x04
-    T521A10Rec* rec_8;            // +0x08
-};
-
-// IDirectSoundBuffer slot 4 (+0x10) GetCurrentPosition, +0x48 Stop.
-struct T521BE0BufVtbl {
-    char pad_00[0x10];
-    long (__stdcall *GetCurrentPosition)(void* self, unsigned long* play, unsigned long* write);
-    char pad_14[0x48 - 0x14];
-    long (__stdcall *Stop)(void* self);
-};
-struct T521BE0Buf { T521BE0BufVtbl* vt; };
 #ifdef MATCHED_NATIVE
 #define TRACE_NOP_521BE0
 #else
 #define TRACE_NOP_521BE0 __asm nop
 #endif
 
-extern void __stdcall sub_5F0880(int a1);
+extern void __stdcall sub_5F0880(void* a1);
 extern int __stdcall sub_5EF7A0(PTRINT dec, void* buf);
-extern void __stdcall sub_5F0810(int a1, void* a2, int a3);
+extern void __stdcall sub_5F0810(void* a1, void* a2, int a3);
 
-// IDirectSound at +0x70: slot 3 (+0x0C) is CreateSoundBuffer.
-struct T522920DSVtbl {
-    void* pad_00[3];
-    long (__stdcall *CreateSoundBuffer)(void* self, int* desc, void** out, void* outer);
-};
-struct T522920DS {
-    T522920DSVtbl* vt;
-};
-
-// mp3 decoder handle (+0x29C) as seen by 0x5221D0 / 0x522640.
+// The mp3 decoder (+0x29C) as this file sees it: xaudio's decoder object.
 struct T522Mp3Info {
-    char pad_00[8];
-    unsigned long frame_8;        // +0x08 decoded frame bytes
+    int changed_0;                // +0x00
+    void* out_4;                  // +0x04
+    unsigned int frame_8;         // +0x08 decoded frame bytes
     int bytes_c;                  // +0x0C bytes per sample
     int stereo_10;                // +0x10
-    unsigned long rate_14;        // +0x14
+    unsigned int rate_14;         // +0x14
 };
-struct T522Mp3In { char pad_00[0x14]; int h_14; };
+struct T522Mp3In { int pad_00[5]; void* h_14; };
 struct T522Mp3Dec {
-    int pad_00;
+    void* name_0;
     T522Mp3In* in_4;              // +0x04 input stream
-    char pad_08[0x14 - 8];
+    void* pad_08[3];
     T522Mp3Info* info_14;         // +0x14
 };
 struct T5223E0Hdr {
     char riff_0[4];
-    unsigned long riffSize_4;
+    unsigned int riffSize_4;
     char wave_8[4];
     char fmt_c[4];
-    unsigned long fmtSize_10;
+    unsigned int fmtSize_10;
     unsigned short tag_14;
     unsigned short channels_16;
-    unsigned long rate_18;
-    unsigned long avg_1c;
+    unsigned int rate_18;
+    unsigned int avg_1c;
     unsigned short align_20;
     unsigned short bits_22;
     char data_24[4];
-    unsigned long dataSize_28;
+    unsigned int dataSize_28;
 };
 extern int __stdcall sub_5EDA60(PTRINT* a1);
 extern void __stdcall sub_5F08B0(void* a1);
@@ -199,25 +133,6 @@ extern int __stdcall sub_5EE380(PTRINT dec);
 
 extern void (__stdcall *g_pfn_61c2f4)(void* a, int b, int c, int d);
 extern void (__stdcall *g_pfn_61c2ec)(void* p);
-
-// 0x5217F0 — key lookup over the +0x00 gate: try Find_5219E0 then +0x258's
-// dispatch table, otherwise Find_5219B0 then +0x4C's table; the successful
-// dispatch fills a flags local (VC6 reuses the dead a1 slot for it), which
-// then yields 1 for bit 0 or bit 2.
-class T5217F0Dispatch {
-public:
-    char pad_00[0x24];
-    int (__stdcall *fn_24)(void* a1, int* a2);
-    char pad_28[0x30 - 0x28];
-    void (__stdcall *fn_30)(void* a1, int a2, int a3, int a4);
-    void (__stdcall *fn_34)(void* a1, int a2);
-    char pad_38[0x3c - 0x38];
-    int (__stdcall *fn_3c)(void* a1, int a2);
-};
-class T5217F0Sub {
-public:
-    T5217F0Dispatch* field_00;
-};
 
 extern int __stdcall sub_5EE380(PTRINT a1);
 
@@ -260,23 +175,18 @@ extern int __stdcall sub_5EE380(PTRINT a1);
 // wav in ebx (prologue then matches) but drops/changes the hdr copy, so the
 // original's extra wav use is still unidentified.
 // W9: not attempted (diagnosis unchanged, no new lever).
-struct TWavFmt520 { unsigned short wFormatTag, nChannels; unsigned long nSamplesPerSec, nAvgBytesPerSec; unsigned short nBlockAlign, wBitsPerSample, cbSize; };
 struct TWavHdr520 {
-    unsigned long riff, riffSize, wave, fmt, fmtSize;
+    unsigned int riff, riffSize, wave, fmt, fmtSize;
     unsigned short wFormatTag, nChannels;
-    unsigned long nSamplesPerSec, nAvgBytesPerSec;
+    unsigned int nSamplesPerSec, nAvgBytesPerSec;
     unsigned short nBlockAlign, wBitsPerSample;
-    unsigned long data, dataSize;
+    unsigned int data, dataSize;
 };
-struct TDSBufDesc520 { unsigned long dwSize, dwFlags, dwBufferBytes, dwReserved; TWavFmt520* lpwfxFormat; };
 extern PTRINT __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 
 MATCH_FUNC(0x5200F0)
 TSoundMixer* TSoundMixer::M_5200F0(PTRINT a1, PTRINT a2)
 {
-#ifdef MATCHED_NATIVE
-    ++cv_ui_5200f0;
-#endif
     g_sound_mixer_7407e0 = this;
     this->Reset_520130();
     this->Hook_520170(a1, a2);
@@ -306,7 +216,7 @@ int TSoundMixer::Reset_520130()
     this->field_1C = 0;
     this->field_124 = 0;
     this->hmixer_128 = 0;
-    this->flag_20 = 0;
+    this->name_20[0] = 0;
     return result;
 }
 
@@ -316,21 +226,11 @@ int TSoundMixer::Reset_520130()
 MATCH_FUNC(0x520170)
 int TSoundMixer::Hook_520170(PTRINT a1, PTRINT a2)
 {
-#ifdef MATCHED_NATIVE
-    if (cv_config_ptr != 0)
-        strcpy((char*)this + 0x20, (char*)cv_config_ptr + 0xf4e);
-    else
-        ((char*)this)[0x20] = 0;
-    this->field_08 = a1;
-    this->sound_buffer_14 = 0;
-    this->flag_04 = 1;
-    return this->flag_04;
-#else
     int stereo;
     TWaveFmt wfx;
     TDSBufDesc desc;
     TDSCaps caps;
-    ((C_cluster_520170*)this)->SetName_5203C0((char*)(size_t)a2);
+    SetName_5203C0((char*)(size_t)a2);
     field_08 = a1;
     flag_04 = 0;
     sound_buffer_14 = sub_5ECE56(0, &dsound_0c, 0);
@@ -362,7 +262,7 @@ int TSoundMixer::Hook_520170(PTRINT a1, PTRINT a2)
         return 0;
     }
     memset(&desc, 0, sizeof(desc));
-    desc.dwSize = 0x14;
+    desc.dwSize = sizeof(desc);
     desc.dwFlags = 1;
     sound_buffer_14 = dsound_0c->lpVtbl->CreateSoundBuffer(dsound_0c, &desc, &primary_buf_10, 0);
     if (sound_buffer_14 != 0)
@@ -394,7 +294,6 @@ int TSoundMixer::Hook_520170(PTRINT a1, PTRINT a2)
     flag_04 = 1;
     M_520510();
     return flag_04;
-#endif
 }
 
 // 0x520370 — close the mixer, then stop/release the primary buffer and the
@@ -420,14 +319,14 @@ void TSoundMixer::Shutdown_520370()
     }
 }
 
-// 0x5203C0 — guarded string copy into +0x20 (C_cluster_520170 view).
+// 0x5203C0 — guarded string copy into +0x20.
 MATCH_FUNC(0x5203C0)
-void C_cluster_520170::SetName_5203C0(char* src)
+void TSoundMixer::SetName_5203C0(char* src)
 {
     if (src)
-        strcpy(&field_20, src);
+        strcpy(name_20, src);
     else
-        field_20 = 0;
+        name_20[0] = 0;
 }
 
 // 0x520400 — the +0x04 "sound available" flag (the app tests it after the
@@ -439,18 +338,15 @@ int TSoundMixer::Get_520400()
 }
 
 MATCH_FUNC(0x520410)
-void S520410::M_520410(PTRINT a1, int a2)
+void TSoundMixer::M_520410(PTRINT a1, int a2)
 {
-#ifdef MATCHED_NATIVE
-    ++cv_ui_520410;
-#endif
     if (a2 != 0)
-        field_1c = a1;
+        field_1C = a1;
     if (field_124 == 0)
         return;
-    unsigned int scaled = (unsigned int)(field_254 - field_250) * (UPTRINT)(a1 + 0x2710) / 0x2710u;
-    field_298 = scaled;
-    field_14 = g_iat_mixerSetControlDetails_61C3D4(field_128, (&this->field_280), 0);
+    unsigned int scaled = (unsigned int)(ctrl_1EC.lMaximum - ctrl_1EC.lMinimum) * (UPTRINT)(a1 + 0x2710) / 0x2710u;
+    value_298 = scaled;
+    sound_buffer_14 = g_iat_mixerSetControlDetails_61C3D4(hmixer_128, (int*)&det_280, 0);
 }
 
 // 0x520470 — queue a sound (and its byte arg) unless the queue is full or
@@ -467,16 +363,12 @@ int TSoundMixer::QueueSound_520470(C_cluster_520720* s, int a)
     return 0;
 }
 
-// 0x5204C0 — walk the +0x79C count, +0x29C pointer table and +0x69C byte
-// table on the object pointed to by g_game_6645c4+0x80, dispatching each entry.
-// Not a sound-manager method (offsets run past its 0x5C0 bytes): a local view
-// of the 0x7B0 g_game_6645c4+0x80 screen.
+// 0x5204C0 — play the queued sounds.
 MATCH_FUNC(0x5204C0)
-void TSound_Driver::M_5204C0()
+void TSoundMixer::M_5204C0()
 {
-    for (int i = 0; i < *(int*)((char*)this + 0x79c); i++)
-        ((C_cluster_5207B0*)*(int**)((char*)this + 0x29c + i * 4))->Play_520A80(
-            *((char*)this + i + 0x69c));
+    for (int i = 0; i < field_79C; i++)
+        queue_29C[i]->Play_520A80(queueArg_69C[i]);
 }
 
 MATCH_FUNC(0x520500)
@@ -488,9 +380,6 @@ void TSoundMixer::Set_520500()
 MATCH_FUNC(0x520510)
 int TSoundMixer::M_520510()
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     unsigned int n = mixerGetNumDevs();
     if (n <= 0)
         return 0;
@@ -514,7 +403,7 @@ int TSoundMixer::M_520510()
             if (mixerGetLineControlsA(hmixer_128, &lctl_1D4, 2) == 0)
             {
                 memset(&det_280, 0, sizeof(det_280));
-                unsigned long* pv = &value_298;
+                unsigned int* pv = &value_298;
                 *pv = 0;
                 det_280.cbStruct = sizeof(det_280);
                 det_280.dwControlID = ctrl_1EC.dwControlID;
@@ -533,7 +422,6 @@ int TSoundMixer::M_520510()
         hmixer_128 = 0;
     }
     return 0;
-#endif
 }
 
 // 0x5206D0 — restore the saved +0x18 volume (0x520410), close the HMIXER and
@@ -541,12 +429,11 @@ int TSoundMixer::M_520510()
 MATCH_FUNC(0x5206D0)
 void TSoundMixer::MixerClose_5206D0()
 {
-#ifndef MATCHED_NATIVE
     if (field_124)
     {
         if (field_18 != 1)
         {
-            ((S520410*)this)->M_520410(field_18, 0);
+            M_520410(field_18, 0);
             field_18 = 1;
         }
         if (hmixer_128)
@@ -556,7 +443,6 @@ void TSoundMixer::MixerClose_5206D0()
         }
         field_124 = 0;
     }
-#endif
 }
 
 #pragma function(memset)
@@ -610,16 +496,12 @@ void C_cluster_520720::Destroy_520770()
 MATCH_FUNC(0x5207B0)
 int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
 {
-#ifdef MATCHED_NATIVE
-    field_5 = 1;                    // no DirectSound natively: mark unavailable
-    return 0;
-#else
     void* p1;
     void* p2;
-    unsigned long s1;
-    unsigned long s2;
+    unsigned int s1;
+    unsigned int s2;
     int size;
-    TDSBufDesc520 desc = {0};
+    TDSBufDesc desc = {0};
     TWavHdr520 hdr;
     if (!field_5)
     {
@@ -637,7 +519,7 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
                 {
                     hdr = *wav;
                     char* src = (char*)(wav + 1);
-                    TWavFmt520* wfx = (TWavFmt520*)malloc_5F8F80(0x12);
+                    TWaveFmt* wfx = (TWaveFmt*)malloc_5F8F80(0x12);
                     if (!wfx)
                     {
                         field_5 = 1;
@@ -691,7 +573,6 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
         }
     }
     return 0;
-#endif
 }
 
 // 0x520A40 — release the buffer of the root shared sound.
@@ -719,12 +600,8 @@ void C_cluster_520720::Release_520A40()
 MATCH_FUNC(0x520A80)
 int C_cluster_520720::Play_520A80(char a1)
 {
-#ifdef MATCHED_NATIVE
-    (void)a1;
-    return 1;
-#else
     C_cluster_520720* s = field_0;
-    unsigned long status;
+    unsigned int status;
     if (!s)
         s = this;
     if (g_sound_mixer_7407e0 && g_sound_mixer_7407e0->flag_04 && !g_sound_mixer_7407e0->flag_05)
@@ -738,10 +615,10 @@ int C_cluster_520720::Play_520A80(char a1)
         }
         if (!a1 && s->field_1C->lpVtbl->GetStatus(s->field_1C, &status) == 0 && status == 1)
             return 0;
-        unsigned long loop = s->field_18 != 0;
+        unsigned int loop = s->field_18 != 0;
         s->field_1C->lpVtbl->Stop(s->field_1C);
         s->field_1C->lpVtbl->SetCurrentPosition(s->field_1C, 0);
-        if (s->field_1C->lpVtbl->Play(s->field_1C, 0, 0, loop) == (long)0x88780096)
+        if (s->field_1C->lpVtbl->Play(s->field_1C, 0, 0, loop) == (int)0x88780096)
         {
             if (!s->Load_5207B0(0, -1, 0))
                 return 0;
@@ -753,7 +630,6 @@ int C_cluster_520720::Play_520A80(char a1)
         }
     }
     return 1;
-#endif
 }
 
 // 0x520BA0 — stop the root shared sound's buffer.
@@ -793,10 +669,7 @@ void C_cluster_520720::SetPan_520C10(int pan)
 MATCH_FUNC(0x520C40)
 int C_cluster_520720::IsPlaying_520C40()
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
-    unsigned long status;
+    unsigned int status;
     C_cluster_520720* s = field_0;
     if (!s)
         s = this;
@@ -805,7 +678,6 @@ int C_cluster_520720::IsPlaying_520C40()
         && (status == 1 || status == 4))
         return 1;
     return 0;
-#endif
 }
 
 // 0x520C90 — forward to the DirectSound owner (0x520470) unless sound is off.
@@ -824,9 +696,6 @@ int C_cluster_520720::Play_520C90(int a)
 MATCH_FUNC(0x520CC0)
 TSound_Driver* TSound_Driver::Init_520CC0(PTRINT a1, PTRINT a2)
 {
-#ifdef MATCHED_NATIVE
-    ++cv_ui_520cc0;
-#endif
     field_c = a1;
     hwnd_4 = a2;
     Reset_520D20();
@@ -886,9 +755,6 @@ void TSound_Driver::Reset_520D20()
 MATCH_FUNC(0x520DD0)
 void TSound_Driver::CopyName_520DD0(char* a1)
 {
-#ifdef MATCHED_NATIVE
-    ++cv_ui_520dd0;
-#endif
     if (a1)
         strcpy(name_84, a1);
 }
@@ -896,9 +762,6 @@ void TSound_Driver::CopyName_520DD0(char* a1)
 MATCH_FUNC(0x520E10)
 void TSound_Driver::CopyName_520E10(char* a1)
 {
-#ifdef MATCHED_NATIVE
-    ++cv_ui_520e10;
-#endif
     if (a1)
         strcpy(name_188, a1);
 }
@@ -906,9 +769,6 @@ void TSound_Driver::CopyName_520E10(char* a1)
 MATCH_FUNC(0x520E50)
 void TSound_Driver::CopyName_520E50(char* a1)
 {
-#ifdef MATCHED_NATIVE
-    ++cv_ui_520e50;
-#endif
     if (a1)
         strcpy(name_28c, a1);
 }
@@ -916,9 +776,6 @@ void TSound_Driver::CopyName_520E50(char* a1)
 MATCH_FUNC(0x520E90)
 void TSound_Driver::CopyName_520E90(char* a1)
 {
-#ifdef MATCHED_NATIVE
-    ++cv_ui_520e90;
-#endif
     if (a1)
         strcpy(name_390, a1);
 }
@@ -926,9 +783,6 @@ void TSound_Driver::CopyName_520E90(char* a1)
 MATCH_FUNC(0x520ED0)
 void TSound_Driver::CopyName_520ED0(char* a1)
 {
-#ifdef MATCHED_NATIVE
-    ++cv_ui_520ed0;
-#endif
     if (a1)
         strcpy(name_494, a1);
 }
@@ -949,11 +803,8 @@ void TSound_Driver::StopAll_520F10()
 }
 
 MATCH_FUNC(0x520F50)
-void TSound_Driver::SetInt_520F50(int v)
+void TSound_Driver::SetInt_520F50(TDSound* v)
 {
-#ifdef MATCHED_NATIVE
-    ++cv_ui_520f50;
-#endif
     dsound_70 = v;
 }
 
@@ -966,7 +817,7 @@ int TSound_Driver::NextId_520F60()
 MATCH_FUNC(0x520F70)
 int TSound_Driver::Seek_520F70(int id, int v)
 {
-    T5210D0Rec* rec = (T5210D0Rec*)Find_5219E0(id);
+    T5210D0Rec* rec = Find_5219E0(id);
     if (!rec)
         return 0;
     if (!rec->fh_214)
@@ -993,7 +844,7 @@ int TSound_Driver::ListPlaying_520FB0(int max, char* names, int* pos)
         return 0;
     }
     int count = 0;
-    unsigned long status = 0;
+    unsigned int status = 0;
     T5210D0Node* n = sounds_7c;
     while (n) {
         T5210D0Node* next = n->next_4;
@@ -1014,9 +865,6 @@ int TSound_Driver::ListPlaying_520FB0(int max, char* names, int* pos)
 MATCH_FUNC(0x521090)
 int TSound_Driver::LoadEx_521090(PTRINT a1, int a2, int a3, int a4)
 {
-#ifdef MATCHED_NATIVE
-    ++cv_ui_521090;
-#endif
     buf_seconds_78 = a4;
     int r = Load_5210D0((char*)a1, a2, a3);
     if (r != -1 && (a2 & 1))
@@ -1054,11 +902,11 @@ int TSound_Driver::Load_5210D0(char* name, int a2, int a3)
 have:
     if (sounds_7c == 0)
     {
-        sounds_7c = (T5210D0Node*)new_5F8F60(0xc);
+        sounds_7c = (T5210D0Node*)new_5F8F60(sizeof(T5210D0Node));
         sounds_7c->prev_0 = 0;
         sounds_7c->next_4 = 0;
-        sounds_7c->rec_8 = (T5210D0Rec*)new_5F8F60(0x2e4);
-        memset(sounds_7c->rec_8, 0, 0x2e4);
+        sounds_7c->rec_8 = (T5210D0Rec*)new_5F8F60(sizeof(T5210D0Rec));
+        memset(sounds_7c->rec_8, 0, sizeof(T5210D0Rec));
         ((Sprintf3)sub_5FCE14)(sounds_7c->rec_8->name_8, "%s", name);
         if (missing)
             ((Sprintf5)sub_5FCE14)(sounds_7c->rec_8->path_10c, "%sgame\\%s%s",
@@ -1109,11 +957,11 @@ have:
     T5210D0Node* n = sounds_7c;
     while (n->next_4)
         n = n->next_4;
-    n->next_4 = (T5210D0Node*)new_5F8F60(0xc);
+    n->next_4 = (T5210D0Node*)new_5F8F60(sizeof(T5210D0Node));
     n->next_4->prev_0 = n;
     n->next_4->next_4 = 0;
-    n->next_4->rec_8 = (T5210D0Rec*)new_5F8F60(0x2e4);
-    memset(n->next_4->rec_8, 0, 0x2e4);
+    n->next_4->rec_8 = (T5210D0Rec*)new_5F8F60(sizeof(T5210D0Rec));
+    memset(n->next_4->rec_8, 0, sizeof(T5210D0Rec));
     ((Sprintf4)sub_5FCE14)(n->next_4->rec_8->path_10c, "%s%s", name_84, name);
     if (missing)
         ((Sprintf5)sub_5FCE14)(n->next_4->rec_8->path_10c, "%s%s%s",
@@ -1174,7 +1022,7 @@ int TSound_Driver::Release_521470(int a1)
 {
     if (disabled_0 == 0)
     {
-        PTRINT t = Find_5219B0(a1);
+        T521A10Rec* t = Find_5219B0(a1);
         if (Find_5219E0(a1) != 0)
             goto sound;
         if (t != 0 && FreeBuffer_521A10(a1) != 0)
@@ -1215,18 +1063,18 @@ void TSound_Driver::Hook_521500()
         return;
     for (int i = 0; i < entry_count_598; i++)
     {
-        PTRINT e = Find_5219E0(i);
+        T5210D0Rec* e = Find_5219E0(i);
         if (e != 0)
         {
-            if (IsPlaying_5217F0(*(int*)e) != 0)
+            if (IsPlaying_5217F0(e->id_0) != 0)
             {
                 StreamPoll_521BE0(e);
             }
-            else if ((*(unsigned char*)(e + 4) & 1) != 0 &&
-                     *(unsigned char*)(e + 0x210) != 0)
+            else if ((e->field_4 & 1) != 0 &&
+                     e->field_210 != 0)
             {
                 entry_cursor_5b0--;
-                Release_521470(*(int*)e);
+                Release_521470(e->id_0);
             }
         }
     }
@@ -1242,14 +1090,14 @@ void TSound_Driver::Hook_521580()
         return;
     for (int i = 0; i < entry_count_598; i++)
     {
-        PTRINT e = Find_5219B0(i);
-        if (e != 0 && *(unsigned char*)(e + 0x2c) != 0 &&
-            (*(unsigned char*)(e + 8) & 1) != 0)
+        T521A10Rec* e = Find_5219B0(i);
+        if (e != 0 && e->played_2c != 0 &&
+            (e->flags_8 & 1) != 0)
         {
-            if (IsPlaying_5217F0(*(int*)e) == 0)
+            if (IsPlaying_5217F0(e->id_0) == 0)
             {
                 entry_cursor_5b0--;
-                Release_521470(*(int*)e);
+                Release_521470(e->id_0);
             }
         }
     }
@@ -1269,45 +1117,45 @@ int TSound_Driver::Play_5215F0(int a1)
 {
     if (disabled_0 != 0)
         return 0;
-    PTRINT t = Find_5219B0(a1);
-    PTRINT obj = Find_5219E0(a1);
+    T521A10Rec* t = Find_5219B0(a1);
+    T5210D0Rec* obj = Find_5219E0(a1);
     unsigned int flags;
     if (t != 0)
     {
-        if (*(T5217F0Sub**)(t + 0x4c) == 0)
+        if (t->buf_4c == 0)
             return 0;
-        (*(T5217F0Sub**)(t + 0x4c))->field_00->fn_24(
-            *(T5217F0Sub**)(t + 0x4c), (int*)&flags);
+        t->buf_4c->lpVtbl->GetStatus(
+            t->buf_4c, &flags);
         if (flags & 1)
             goto success;
-        (*(T5217F0Sub**)(t + 0x4c))->field_00->fn_3c(
-            *(T5217F0Sub**)(t + 0x4c), volume_5ac);
-        (*(T5217F0Sub**)(t + 0x4c))->field_00->fn_34(
-            *(T5217F0Sub**)(t + 0x4c), 0);
-        (*(T5217F0Sub**)(t + 0x4c))->field_00->fn_30(
-            *(T5217F0Sub**)(t + 0x4c), 0, 0, 0);
-        *(unsigned char*)(t + 0x2c) = 1;
+        t->buf_4c->lpVtbl->SetVolume(
+            t->buf_4c, volume_5ac);
+        t->buf_4c->lpVtbl->SetCurrentPosition(
+            t->buf_4c, 0);
+        t->buf_4c->lpVtbl->Play(
+            t->buf_4c, 0, 0, 0);
+        t->played_2c = 1;
         return 1;
     }
     if (obj != 0)
     {
-        if (*(T5217F0Sub**)(obj + 0x258) == 0)
+        if (obj->dsbuf_258 == 0)
             return 0;
-        (*(T5217F0Sub**)(obj + 0x258))->field_00->fn_24(
-            *(T5217F0Sub**)(obj + 0x258), (int*)&flags);
+        obj->dsbuf_258->lpVtbl->GetStatus(
+            obj->dsbuf_258, &flags);
         if (flags & 1)
             goto success;
-        if (*(unsigned char*)(obj + 0x298) != 0)
-            sub_5EE380(*(int*)(obj + 0x29c));
-        (*(T5217F0Sub**)(obj + 0x258))->field_00->fn_3c(
-            *(T5217F0Sub**)(obj + 0x258), volume_5ac);
-        (*(T5217F0Sub**)(obj + 0x258))->field_00->fn_34(
-            *(T5217F0Sub**)(obj + 0x258), *(int*)(obj + 0x280));
-        Refill0_521DC0((T5210D0Rec*)obj);
-        *(int*)(obj + 0x23c) = *(int*)(obj + 0x28c);
-        (*(T5217F0Sub**)(obj + 0x258))->field_00->fn_30(
-            *(T5217F0Sub**)(obj + 0x258), 0, 0, 1);
-        *(unsigned char*)(obj + 0x210) = 1;
+        if (obj->mp3_298 != 0)
+            sub_5EE380(obj->dec_29c);
+        obj->dsbuf_258->lpVtbl->SetVolume(
+            obj->dsbuf_258, volume_5ac);
+        obj->dsbuf_258->lpVtbl->SetCurrentPosition(
+            obj->dsbuf_258, obj->half0Off_280);
+        Refill0_521DC0(obj);
+        obj->field_23c = obj->half1Off_28c;
+        obj->dsbuf_258->lpVtbl->Play(
+            obj->dsbuf_258, 0, 0, 1);
+        obj->field_210 = 1;
     }
     else
         return 0;
@@ -1322,17 +1170,17 @@ int TSound_Driver::Stop_521720(int a1)
 {
     if (disabled_0 == 0)
     {
-        PTRINT t = Find_5219B0(a1);
-        PTRINT obj = Find_5219E0(a1);
+        T521A10Rec* t = Find_5219B0(a1);
+        T5210D0Rec* obj = Find_5219E0(a1);
         if (obj != 0)
         {
-            TDSoundBuf* b = *(TDSoundBuf**)(obj + 0x258);
+            TDSoundBuf* b = obj->dsbuf_258;
             b->lpVtbl->Stop(b);
             return 1;
         }
         if (t != 0)
         {
-            TDSoundBuf* b = *(TDSoundBuf**)(t + 0x4c);
+            TDSoundBuf* b = t->buf_4c;
             b->lpVtbl->Stop(b);
             return 1;
         }
@@ -1350,30 +1198,30 @@ int TSound_Driver::SetVolume_521780(int a1, int a2)
 {
     if (disabled_0 == 0)
     {
-        PTRINT t = Find_5219B0(a1);
-        PTRINT obj = Find_5219E0(a1);
+        T521A10Rec* t = Find_5219B0(a1);
+        T5210D0Rec* obj = Find_5219E0(a1);
         if (obj != 0)
         {
             // Both arms are identical; VC6 cross-jumps them and leaves the
             // dead test of the +0x298 byte.
             int r;
-            T5217F0Sub* sub;
-            if (*(unsigned char*)(obj + 0x298) != 0)
+            TDSoundBuf* sub;
+            if (obj->mp3_298 != 0)
             {
-                sub = *(T5217F0Sub**)(obj + 0x258);
-                r = !sub->field_00->fn_3c(sub, a2);
+                sub = obj->dsbuf_258;
+                r = !sub->lpVtbl->SetVolume(sub, a2);
             }
             else
             {
-                sub = *(T5217F0Sub**)(obj + 0x258);
-                r = !sub->field_00->fn_3c(sub, a2);
+                sub = obj->dsbuf_258;
+                r = !sub->lpVtbl->SetVolume(sub, a2);
             }
             return r;
         }
         if (t != 0)
         {
-            T5217F0Sub* sub = *(T5217F0Sub**)(t + 0x4c);
-            return sub->field_00->fn_3c(sub, a2) == 0;
+            TDSoundBuf* sub = t->buf_4c;
+            return sub->lpVtbl->SetVolume(sub, a2) == 0;
         }
     }
     return 0;
@@ -1385,13 +1233,13 @@ int TSound_Driver::IsPlaying_5217F0(int a1)
     unsigned int flags;
     if (disabled_0 == 0)
     {
-        PTRINT t = Find_5219B0(a1);
-        PTRINT obj = Find_5219E0(a1);
-        T5217F0Sub* sub;
-        if ((obj != 0 && (sub = *(T5217F0Sub**)(obj + 0x258)) != 0 &&
-             sub->field_00->fn_24(sub, (int*)&flags) == 0) ||
-            (t != 0 && (sub = *(T5217F0Sub**)(t + 0x4c)) != 0 &&
-             sub->field_00->fn_24(sub, (int*)&flags) == 0))
+        T521A10Rec* t = Find_5219B0(a1);
+        T5210D0Rec* obj = Find_5219E0(a1);
+        TDSoundBuf* sub;
+        if ((obj != 0 && (sub = obj->dsbuf_258) != 0 &&
+             sub->lpVtbl->GetStatus(sub, &flags) == 0) ||
+            (t != 0 && (sub = t->buf_4c) != 0 &&
+             sub->lpVtbl->GetStatus(sub, &flags) == 0))
         {
             if (flags & 1)
                 return 1;
@@ -1446,32 +1294,32 @@ void TSound_Driver::ReleaseAll_521970()
 {
     int i;
     for (i = 0; i < entry_count_598; i++) {
-        int* e = (int*)Find_5219B0(i);
+        T521A10Rec* e = Find_5219B0(i);
         if (e)
-            FreeBuffer_521A10(*e);
+            FreeBuffer_521A10(e->id_0);
     }
 }
 
 MATCH_FUNC(0x5219B0)
-PTRINT TSound_Driver::Find_5219B0(int a2)
+T521A10Rec* TSound_Driver::Find_5219B0(int a2)
 {
-    int* v2 = buffers_80;
+    T521A10Node* v2 = buffers_80;
     while (v2) {
-        if (*(int*)(*(int*)((char*)v2 + 8)) == a2)
-            return *(int*)((char*)v2 + 8);
-        v2 = *(int**)((char*)v2 + 4);
+        if (v2->rec_8->id_0 == a2)
+            return v2->rec_8;
+        v2 = v2->next_4;
     }
     return 0;
 }
 
 MATCH_FUNC(0x5219E0)
-PTRINT TSound_Driver::Find_5219E0(int a2)
+T5210D0Rec* TSound_Driver::Find_5219E0(int a2)
 {
-    int* v2 = (int*)sounds_7c;
+    T5210D0Node* v2 = sounds_7c;
     while (v2) {
-        if (*(int*)(*(int*)((char*)v2 + 8)) == a2)
-            return *(int*)((char*)v2 + 8);
-        v2 = *(int**)((char*)v2 + 4);
+        if (v2->rec_8->id_0 == a2)
+            return v2->rec_8;
+        v2 = v2->next_4;
     }
     return 0;
 }
@@ -1481,8 +1329,8 @@ PTRINT TSound_Driver::Find_5219E0(int a2)
 MATCH_FUNC(0x521A10)
 int TSound_Driver::FreeBuffer_521A10(int a1)
 {
-    T521A10Node* head = (T521A10Node*)buffers_80;
-    T521A10Node* n = (T521A10Node*)buffers_80;   // second read: keeps n a copy of head
+    T521A10Node* head = buffers_80;
+    T521A10Node* n = buffers_80;   // second read: keeps n a copy of head
     for (; n; n = n->next_4)
         if (n->rec_8->id_0 == a1)
             goto found;
@@ -1491,7 +1339,7 @@ found:
     T521A10Node* prev = n->prev_0;
     T521A10Node* next = n->next_4;
     if (n == head)
-        buffers_80 = (int*)next;
+        buffers_80 = next;
     if (prev)
     {
         if (next)
@@ -1575,21 +1423,20 @@ found:
 // once the data end was reached in that half and passed, stop and rewind
 // (0x5220B0). Remembers the cursor in +0x23C. Always 0.
 MATCH_FUNC(0x521BE0)
-int TSound_Driver::StreamPoll_521BE0(PTRINT a1)
+int TSound_Driver::StreamPoll_521BE0(T5210D0Rec* rec)
 {
-    T5210D0Rec* rec = (T5210D0Rec*)a1;
-    unsigned long play = 0;
-    unsigned long write = 0;
-    T521BE0Buf* b = (T521BE0Buf*)rec->dsbuf_258;
-    if (b->vt->GetCurrentPosition(b, &play, &write) != 0)
+    unsigned int play = 0;
+    unsigned int write = 0;
+    TDSoundBuf* b = rec->dsbuf_258;
+    if (b->lpVtbl->GetCurrentPosition(b, &play, &write) != 0)
         return 0;
-    if (play > rec->half0End_284 && (unsigned long)rec->field_23c < (unsigned long)rec->half1Off_28c)
+    if (play > rec->half0End_284 && (unsigned int)rec->field_23c < (unsigned int)rec->half1Off_28c)
     {
         if (rec->eof_22c && rec->eofHalf_230 == 1)
         {
-            if (play >= (unsigned long)rec->endPos_240)
+            if (play >= (unsigned int)rec->endPos_240)
             {
-                ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
+                rec->dsbuf_258->lpVtbl->Stop(rec->dsbuf_258);
                 Rewind_5220B0(rec);
             }
         }
@@ -1597,32 +1444,32 @@ int TSound_Driver::StreamPoll_521BE0(PTRINT a1)
             Refill0_521DC0(rec);
         field_5b8++;
     }
-    if (play < (unsigned long)rec->half1Off_28c && (unsigned long)rec->field_23c > rec->half0End_284)
+    if (play < (unsigned int)rec->half1Off_28c && (unsigned int)rec->field_23c > rec->half0End_284)
     {
         if (rec->eof_22c && rec->eofHalf_230 == 2)
         {
-            ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
+            rec->dsbuf_258->lpVtbl->Stop(rec->dsbuf_258);
             Rewind_5220B0(rec);
         }
         else
             Refill1_521F30(rec);
         field_5b8++;
     }
-    if (play > rec->half0End_284 && (unsigned long)rec->field_23c > rec->half0End_284
-        && rec->eof_22c && rec->eofHalf_230 == 2 && play >= (unsigned long)rec->endPos_240)
+    if (play > rec->half0End_284 && (unsigned int)rec->field_23c > rec->half0End_284
+        && rec->eof_22c && rec->eofHalf_230 == 2 && play >= (unsigned int)rec->endPos_240)
     {
-        ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
+        rec->dsbuf_258->lpVtbl->Stop(rec->dsbuf_258);
         Rewind_5220B0(rec);
     }
-    if (play < (unsigned long)rec->half1Off_28c && (unsigned long)rec->field_23c < (unsigned long)rec->half1Off_28c
-        && rec->eof_22c && rec->eofHalf_230 == 1 && play >= (unsigned long)rec->endPos_240)
+    if (play < (unsigned int)rec->half1Off_28c && (unsigned int)rec->field_23c < (unsigned int)rec->half1Off_28c
+        && rec->eof_22c && rec->eofHalf_230 == 1 && play >= (unsigned int)rec->endPos_240)
     {
-        ((T521BE0Buf*)rec->dsbuf_258)->vt->Stop(rec->dsbuf_258);
+        rec->dsbuf_258->lpVtbl->Stop(rec->dsbuf_258);
         Rewind_5220B0(rec);
     }
-    if (play < (unsigned long)rec->half1Off_28c && (unsigned long)rec->field_23c < (unsigned long)rec->half1Off_28c)
+    if (play < (unsigned int)rec->half1Off_28c && (unsigned int)rec->field_23c < (unsigned int)rec->half1Off_28c)
     {
-        if ((unsigned long)rec->field_23c > play)
+        if ((unsigned int)rec->field_23c > play)
         {
             TRACE_NOP_521BE0
         }
@@ -1631,9 +1478,9 @@ int TSound_Driver::StreamPoll_521BE0(PTRINT a1)
             TRACE_NOP_521BE0
         }
     }
-    if (play > rec->half0End_284 && (unsigned long)rec->field_23c > rec->half0End_284)
+    if (play > rec->half0End_284 && (unsigned int)rec->field_23c > rec->half0End_284)
     {
-        if ((unsigned long)rec->field_23c > play)
+        if ((unsigned int)rec->field_23c > play)
         {
             TRACE_NOP_521BE0
             rec->field_23c = play;
@@ -1656,11 +1503,11 @@ MATCH_FUNC(0x521DC0)
 int TSound_Driver::Refill0_521DC0(T5210D0Rec* rec)
 {
     void* p;
-    unsigned long n;
+    unsigned int n;
     if (rec->dsbuf_258->lpVtbl->Lock(rec->dsbuf_258, rec->half0Off_280, rec->half0Size_288, &p, &n, 0, 0, 0) != 0)
         goto fail;
     Silence_522190(rec, p, n);
-    if (n < (unsigned long)rec->half0Size_288)
+    if (n < (unsigned int)rec->half0Size_288)
         goto unlock;
     if (rec->eof_22c) {
     unlock:
@@ -1709,11 +1556,11 @@ MATCH_FUNC(0x521F30)
 int TSound_Driver::Refill1_521F30(T5210D0Rec* rec)
 {
     void* p;
-    unsigned long n;
+    unsigned int n;
     if (rec->dsbuf_258->lpVtbl->Lock(rec->dsbuf_258, rec->half1Off_28c, rec->half1Size_294, &p, &n, 0, 0, 0) != 0)
         goto fail;
     Silence_522190(rec, p, n);
-    if (n < (unsigned long)rec->half1Size_294)
+    if (n < (unsigned int)rec->half1Size_294)
         goto unlock;
     if (rec->eof_22c) {
     unlock:
@@ -1770,7 +1617,7 @@ int TSound_Driver::Rewind_5220B0(T5210D0Rec* rec)
         if (lseek_5FDFB5(rec->fh_214, 0, 0) == -1)
             return 0;
         if (rec->dec_29c)
-            sub_5F0880(*(int*)(*(int*)(rec->dec_29c + 4) + 0x14));
+            sub_5F0880(((T522Mp3Dec*)rec->dec_29c)->in_4->h_14);
         if (rec->buf_2cc)
             memset(rec->buf_2cc, 0, 0x1000);
         if (rec->buf_2cc)
@@ -1788,7 +1635,7 @@ int TSound_Driver::Rewind_5220B0(T5210D0Rec* rec)
 // 0x522190 — fill n bytes at p with silence for rec's format (0x80 for
 // 8-bit samples, else 0).
 MATCH_FUNC(0x522190)
-int TSound_Driver::Silence_522190(T5210D0Rec* rec, void* p, unsigned long n)
+int TSound_Driver::Silence_522190(T5210D0Rec* rec, void* p, unsigned int n)
 {
     if (!rec)
         return 0;
@@ -1818,7 +1665,7 @@ int TSound_Driver::Silence_522190(T5210D0Rec* rec, void* p, unsigned long n)
 // +0x22C/+0x230/+0x240 (half 1 or 2) and returns 0; a missing decoder
 // stream returns 0; otherwise 1.
 MATCH_FUNC(0x5221D0)
-int TSound_Driver::DecodeMp3_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int half)
+int TSound_Driver::DecodeMp3_5221D0(T5210D0Rec* rec, void* p, unsigned int n, int half)
 {
     if (!rec)
         return 0;
@@ -1919,32 +1766,32 @@ int TSound_Driver::OpenWav_5223E0(T5210D0Rec* rec)
     rec->align_268 = hdr.align_20;
     rec->bits_26a = hdr.bits_22;
     rec->cbSize_26c = 0;
-    rec->flags_248 = 0x10108;
-    rec->desc_244 = 0x14;
-    rec->bufBytes_24c = buf_seconds_78 * hdr.avg_1c;
-    rec->wfx_254 = &rec->tag_25c;
-    rec->reserved_250 = 0;
-    while (rec->bufBytes_24c & 1)
-        rec->bufBytes_24c++;
-    if (((T522920DS*)dsound_70)->vt->CreateSoundBuffer((T522920DS*)dsound_70, &rec->desc_244, (void**)&rec->dsbuf_258, 0) != 0)
+    rec->desc_244.dwFlags = 0x10108;
+    rec->desc_244.dwSize = sizeof(TDSBufDesc);
+    rec->desc_244.dwBufferBytes = buf_seconds_78 * hdr.avg_1c;
+    rec->desc_244.lpwfxFormat = (TWaveFmt*)&rec->tag_25c;
+    rec->desc_244.dwReserved = 0;
+    while (rec->desc_244.dwBufferBytes & 1)
+        rec->desc_244.dwBufferBytes++;
+    if (dsound_70->lpVtbl->CreateSoundBuffer(dsound_70, &rec->desc_244, &rec->dsbuf_258, 0) != 0)
         return 0;
     rec->dataStart_220 = tell_5FDFA4(rec->fh_214);
     rec->dataSize_224 = hdr.dataSize_28;
-    rec->bufSize_234 = rec->bufBytes_24c;
-    rec->field_278 = rec->bufBytes_24c;
-    rec->field_27c = rec->bufBytes_24c;
+    rec->bufSize_234 = rec->desc_244.dwBufferBytes;
+    rec->field_278 = rec->desc_244.dwBufferBytes;
+    rec->field_27c = rec->desc_244.dwBufferBytes;
     rec->field_23c = 0;
     rec->endPos_240 = 0;
     rec->field_270 = 0;
     rec->half0Off_280 = 0;
     rec->read_228 = 0;
-    rec->halfSize_238 = rec->bufBytes_24c >> 1;
-    rec->field_274 = rec->bufBytes_24c >> 1;
-    rec->half0End_284 = (rec->bufBytes_24c >> 1) - 1;
-    rec->half0Size_288 = rec->bufBytes_24c >> 1;
-    rec->half1Off_28c = rec->bufBytes_24c >> 1;
-    rec->half1End_290 = rec->bufBytes_24c - 1;
-    rec->half1Size_294 = rec->bufBytes_24c >> 1;
+    rec->halfSize_238 = rec->desc_244.dwBufferBytes >> 1;
+    rec->field_274 = rec->desc_244.dwBufferBytes >> 1;
+    rec->half0End_284 = (rec->desc_244.dwBufferBytes >> 1) - 1;
+    rec->half0Size_288 = rec->desc_244.dwBufferBytes >> 1;
+    rec->half1Off_28c = rec->desc_244.dwBufferBytes >> 1;
+    rec->half1End_290 = rec->desc_244.dwBufferBytes - 1;
+    rec->half1Size_294 = rec->desc_244.dwBufferBytes >> 1;
     return 1;
 fail:
     close_5FDA2B(rec->fh_214);
@@ -1994,36 +1841,36 @@ int TSound_Driver::PrimeMp3_522640(T5210D0Rec* rec)
     rec->avg_264 = d->info_14->bytes_c * rec->rate_260 * rec->channels_25e;
     rec->cbSize_26c = 0;
     rec->align_268 = (unsigned short)((int)(rec->bits_26a * rec->channels_25e) / 8);
-    rec->desc_244 = 0x14;
-    rec->flags_248 = 0x10108;
-    rec->bufBytes_24c = buf_seconds_78 * rec->avg_264;
-    rec->reserved_250 = 0;
-    rec->wfx_254 = &rec->tag_25c;
-    int q = rec->bufBytes_24c / d->info_14->frame_8;
+    rec->desc_244.dwSize = sizeof(TDSBufDesc);
+    rec->desc_244.dwFlags = 0x10108;
+    rec->desc_244.dwBufferBytes = buf_seconds_78 * rec->avg_264;
+    rec->desc_244.dwReserved = 0;
+    rec->desc_244.lpwfxFormat = (TWaveFmt*)&rec->tag_25c;
+    int q = rec->desc_244.dwBufferBytes / d->info_14->frame_8;
     while (q % 2 != 0)
         q++;
-    rec->bufBytes_24c = d->info_14->frame_8 * q;
+    rec->desc_244.dwBufferBytes = d->info_14->frame_8 * q;
     rec->dataStart_220 = 0;
     rec->dataSize_224 = 0;
-    rec->bufSize_234 = rec->bufBytes_24c;
+    rec->bufSize_234 = rec->desc_244.dwBufferBytes;
     rec->field_23c = 0;
     rec->endPos_240 = 0;
     rec->field_270 = 0;
-    rec->field_278 = rec->bufBytes_24c;
-    rec->field_27c = rec->bufBytes_24c;
+    rec->field_278 = rec->desc_244.dwBufferBytes;
+    rec->field_27c = rec->desc_244.dwBufferBytes;
     rec->half0Off_280 = 0;
-    rec->halfSize_238 = rec->bufBytes_24c >> 1;
-    rec->field_274 = rec->bufBytes_24c >> 1;
-    rec->half0End_284 = (rec->bufBytes_24c >> 1) - 1;
-    rec->half0Size_288 = rec->bufBytes_24c >> 1;
-    rec->half1Off_28c = rec->bufBytes_24c >> 1;
-    rec->half1End_290 = rec->bufBytes_24c - 1;
-    rec->half1Size_294 = rec->bufBytes_24c >> 1;
+    rec->halfSize_238 = rec->desc_244.dwBufferBytes >> 1;
+    rec->field_274 = rec->desc_244.dwBufferBytes >> 1;
+    rec->half0End_284 = (rec->desc_244.dwBufferBytes >> 1) - 1;
+    rec->half0Size_288 = rec->desc_244.dwBufferBytes >> 1;
+    rec->half1Off_28c = rec->desc_244.dwBufferBytes >> 1;
+    rec->half1End_290 = rec->desc_244.dwBufferBytes - 1;
+    rec->half1Size_294 = rec->desc_244.dwBufferBytes >> 1;
     rec->read_228 = 0;
     rec->frame_2d4 = d->info_14->frame_8;
     rec->frameCount_2d8 = q;
-    rec->frames_2dc = (rec->bufBytes_24c >> 1) / d->info_14->frame_8;
-    rec->frames_2e0 = (rec->bufBytes_24c >> 1) / d->info_14->frame_8;
+    rec->frames_2dc = (rec->desc_244.dwBufferBytes >> 1) / d->info_14->frame_8;
+    rec->frames_2e0 = (rec->desc_244.dwBufferBytes >> 1) / d->info_14->frame_8;
     lseek_5FDFB5(rec->fh_214, 0, 0);
     sub_5F0880(((T522Mp3Dec*)rec->dec_29c)->in_4->h_14);
     sub_5EE620(rec->dec_29c);
@@ -2067,6 +1914,9 @@ int TSound_Driver::OpenMp3_522920(T5210D0Rec* rec)
     PrimeMp3_522640(rec);
     if (sub_5EDA60(&rec->dec_29c) != 0)
     {
+#ifdef MATCHED_NATIVE
+        close_5FDA2B(rec->fh_214);   // the original leaves it open; without a decoder that is every mp3
+#endif
         if (rec->buf_2cc)
             free_5F90B0(rec->buf_2cc);
         if (rec->buf_2d0)
@@ -2083,9 +1933,9 @@ int TSound_Driver::OpenMp3_522920(T5210D0Rec* rec)
             free_5F90B0(rec->buf_2d0);
         return 0;
     }
-    rec->flags_248 = 0x10188;
-    T522920DS* ds = (T522920DS*)dsound_70;
-    long hr = ds->vt->CreateSoundBuffer(ds, &rec->desc_244, (void**)&rec->dsbuf_258, 0);
+    rec->desc_244.dwFlags = 0x10188;
+    TDSound* ds = dsound_70;
+    int hr = ds->lpVtbl->CreateSoundBuffer(ds, &rec->desc_244, &rec->dsbuf_258, 0);
     if (hr >= 0)
         return 1;
     switch (hr)

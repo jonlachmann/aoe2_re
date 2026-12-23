@@ -355,7 +355,7 @@ int TRIBE_Screen_Credits::Notify_4D67D0(TPanel* who, int code, int a3, int a4)
 
 // 0x4D6810 — leave the credits: stop the music, then return to the game
 // screen if one exists, else build the main menu (0x4EB4B0) and show it.
-#include "ui/C_cluster_498F00.hpp"
+#include "ui/S498DC0.hpp"
 class T4D6810Menu {
 public:
     T4D6810Menu();                // 0x4EB4B0
@@ -371,7 +371,7 @@ void TRIBE_Screen_Credits::Exit_4D6810()
     {
         g_game_6645c4->Hook_421E60();
         if (g_game_6645c4->music_84)
-            ((C_cluster_498F00*)g_game_6645c4->music_84)->Resume_4995B0();
+            g_game_6645c4->music_84->Resume_4995B0();
         if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->last_41F660_B3C == 0)
             g_game_6645c4->Hook_41F730(0, 0);
         g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);

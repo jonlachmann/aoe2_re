@@ -706,7 +706,6 @@ extern "C" int cv_cfg_sound = 0;
 // here it is a method of the screen object, not a RGE_Action_Object view.
 #include "host/matched_pe_aliases.hpp"
 #include "sim/C_cluster_5200F0.hpp"
-// S520410: see sim/C_cluster_5200F0.hpp
 #include "sim/C_cluster_520CE0.hpp"
 #include "ui/C_cluster_4BDE90.hpp"   // TRegistry
 extern void __cdecl sub_520120();
@@ -1064,7 +1063,6 @@ void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2)
 // the original VC6 EH frame is preserved on `new`. 0x5207B0 (the entry cleanup)
 // is still lifted and gets a no-op stub.
 #include "sim/C_cluster_520720.hpp"
-#include "sim/C_cluster_5207B0.hpp"
 extern void __cdecl Hook_41E5D0Ctor(void* p, PTRINT a1, char* a2, int a3);
 T41E5D0Entry::T41E5D0Entry(PTRINT a1, char* a2, int a3)
 {
@@ -1074,14 +1072,6 @@ void __cdecl Hook_41E5D0Ctor(void* p, PTRINT a1, char* a2, int a3)
 {
     ((C_cluster_520720*)p)->M_520720(a1, (PTRINT)(size_t)a2, a3);
 }
-// Native-only: a body visible to VC6 lets it prove the 0x41E5D0 cleanup loop
-// cannot throw and drop the original's final EH-state (-1) store.
-#ifdef MATCHED_NATIVE
-void C_cluster_5207B0::M_5207B0(int a1, int a2, int a3)
-{
-    (void)a1; (void)a2; (void)a3;
-}
-#endif
 
 // 0x41EA60 — post-screen init. WIP success contract.
 // 0x4B9B30 constructs the 0x7E4 dialog object and installs vtable 0x622F54; its
@@ -1261,7 +1251,6 @@ class TRIBE_Game;   // sim/C_vt62C1E0.hpp (derives from RGE_Base_Game)
 #ifdef MATCHED_NATIVE
 class S45EA60 { public: void Clear_45EA60(); };
 #endif
-#include "ui/C_cluster_498F00.hpp"
 
 // DefWindowProcA, IsIconic, IsWindow, GetFocus, GetParent, GetKeyState, GetWindowThreadProcessId:
 // crt/win32_imports.hpp (the VC6 body calls them through the IAT and caches the

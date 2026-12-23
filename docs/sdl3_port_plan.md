@@ -156,7 +156,7 @@ Add a small `Source/platform/` interface under the engine's platform classes. Un
 2. **Window and input:** SDL events become the messages the window procedure handled: mouse, keys, focus, and IME through `SDL_StartTextInput`.
 3. **Video:** the 8-bit buffer, palette and page flip (D5), with dirty rects kept as the engine uses them, plus text (D3).
 4. **Sound:** DirectSound buffers → `SDL_AudioStream`s mixed per voice, with volume and pan as the sound driver sets them.
-5. **Music:** the game's own xaudio MP3 decoder into an SDL audio stream. The CD-audio MCI path is stubbed.
+5. **Music:** the game's own xaudio MP3 decoder into an SDL audio stream. The CD-audio MCI path is stubbed. Until the decoder runs natively, `Source/platform/mp3.cpp` stands in for its entry points and refuses every MP3, so MP3 music and speech are silent.
 6. **Network:** a small DirectPlay 4 implementation on sockets behind the comms handler (D4). The DirectPlay lobby launch is stubbed.
 7. **Intro movies:** last (D6).
 

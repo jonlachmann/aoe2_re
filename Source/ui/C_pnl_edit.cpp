@@ -13,8 +13,8 @@ extern void (*g_pfn_61c0bc)();
 // +0x168 says it was associated), destroy the window if it still exists and
 // let the panel-base destructor 0x4A03B0 finish. Same compiler-emitted vptr
 // trick as 0x4B7FF0 under VC6; natively the raw-store form is kept.
-extern void __stdcall sub_5ED9F4(int a1, int a2, int a3, int a4);
-extern void __stdcall sub_5ED9EE(void* a1, int a2);
+extern void __stdcall sub_5ED9F4(PTRINT a1, int a2, int a3, int a4);
+extern void __stdcall sub_5ED9EE(void* a1, PTRINT a2);
 extern void __cdecl sub_4B2F30(void* a1, int a2);
 #include "ui/C_pnl_edit_pnl_edit_shared.hpp"   // B4B2E30
 class C_pnl_edit_4B2E30 : public B4B2E30 {
@@ -91,10 +91,10 @@ void __cdecl sub_4B2F30(void* a1, int a2);   // moved to Source/ui/pnl_edit.cpp
 // or back to the draw area's window; pull the text when focus was lost,
 // select all on gain (+0x14C), hide the window when unfocused (+0x108), and
 // notify the parent (slot +0xC4, code 3 gained / 4 lost).
-extern int __stdcall sub_5ED9E8(int himc);                  // ImmGetOpenStatus
+extern int __stdcall sub_5ED9E8(PTRINT himc);                  // ImmGetOpenStatus
 extern int __stdcall sub_5ED9E2(void* hwnd);                // ImmGetContext
 extern int __stdcall sub_5ED9D6(PTRINT hwnd, int himc);        // ImmAssociateContext
-extern int __stdcall sub_5ED9DC(int himc, int open);        // ImmSetOpenStatus
+extern int __stdcall sub_5ED9DC(PTRINT himc, int open);        // ImmSetOpenStatus
 extern void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4);
 extern int g_73E344;
 extern int g_edit_in_wndproc_73E348;

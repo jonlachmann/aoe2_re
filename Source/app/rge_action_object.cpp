@@ -341,7 +341,6 @@ public:
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
-#include "ui/C_cluster_498F00.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #endif
 #ifndef MATCHED_NATIVE
