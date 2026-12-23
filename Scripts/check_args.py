@@ -254,7 +254,7 @@ def disagree(a, b):
     return len(a) == len(b) and (a[1:] != b[1:] or {a[0], b[0]} == {"i", "f"})
 
 
-def member_calls(tu):
+def member_calls(tu, kinds=kinds):
     """[(class, slot, bytes, "file:line function")] of the virtual calls in one TU, and how many had no slot"""
     text, _, _ = A.run(M.ROOT, tu, "ast")
     root, tables = A.parse_ast(text), A.vtables(M.ROOT, tu)
