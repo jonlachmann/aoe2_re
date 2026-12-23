@@ -444,7 +444,7 @@ C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
 #endif
 
 MATCH_FUNC(0x45D280)
-void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0Target* t)
+void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, float a5, T6205D0Target* t)
 {
     target_a8 = 0;
     civ_ac = 0;

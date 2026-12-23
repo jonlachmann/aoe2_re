@@ -49,7 +49,7 @@ public:
     C_cluster_4A6990* LastNode_4A6A30();         // last node of the +0x04 chain
     int HasMoreSteps_4A6A50();
     int M_4A6A90(int v);
-    void M_4A6AC0(S4A6Child* obj, int a2, int a3);
+    void M_4A6AC0(S4A6Child* obj, float a2, int a3);
     void M_4A6B10(S4A6Child* obj);
     void M_4A6B50(int a, int b);          // store +0x04/+0x08
     int M_4A6B70();

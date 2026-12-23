@@ -44,7 +44,7 @@ public:
     T5485A0_P4(c0) T5485A0_P4(c1)
     virtual void cx0();
     virtual void cx1();
-    virtual void SetGoal_17C(float x, float y, float z, int a4, int a5, int a6); // +0x17C
+    virtual void SetGoal_17C(float x, float y, float z, float a4, int a5, int a6); // +0x17C
     T5485A0_P4(d0) T5485A0_P4(d1) T5485A0_P4(d2) T5485A0_P4(d3) T5485A0_P4(d4)
     virtual void dx0();
     virtual void dx1();
@@ -142,7 +142,7 @@ public:
     virtual void bx0(); virtual void bx1(); virtual void bx2();
     virtual void Sound_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
     virtual void cx0(); virtual void cx1();
-    virtual void SetGoal_17C(float x, float y, float z, int a4, int a5, int a6); // +0x17C
+    virtual void SetGoal_17C(float x, float y, float z, float a4, int a5, int a6); // +0x17C
     int id_04;                    // +0x04
     T548870Master* master_08;     // +0x08
     char pad_0c[0x38 - 0x0c];

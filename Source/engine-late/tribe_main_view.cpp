@@ -115,7 +115,7 @@ public:
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13();
-    virtual float Move(float x, float y, int a3);                // +0x38
+    virtual float Move(float x, float y, float a3);                // +0x38
     char pad_04[0x38 - 4];
     float x;                      // +0x38
     float y;                      // +0x3C

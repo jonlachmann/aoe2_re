@@ -18,8 +18,8 @@ public:
     T402AF0Player* owner_0c;      // +0x0c
     int field_10;                 // +0x10
     char pad_14[0x24];
-    int f38_38;                   // +0x38
-    int f3c_3c;                   // +0x3c
+    float f38_38;                   // +0x38
+    float f3c_3c;                   // +0x3c
     float z_40;                   // +0x40
 };
 class T402AF0Move {               // 0x44-byte action, ctor 0x4073F0 (vtable 0x61CD2C)
@@ -37,7 +37,7 @@ public:
     virtual void U_10(); virtual void U_14(); virtual void U_18(); virtual void U_1C();
     virtual void U_20(); virtual void U_24(); virtual void U_28(); virtual void U_2C();
     virtual void U_30(); virtual void U_34();
-    virtual float U_38(int a1, int a2, float a3);   // +0x38
+    virtual float U_38(float a1, float a2, float a3);   // +0x38
     virtual void U_3C();
     virtual void U_40(int a1);                      // +0x40
 };

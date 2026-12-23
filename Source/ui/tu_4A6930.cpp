@@ -219,7 +219,7 @@ int C_cluster_4A6990::M_4A6A90(int v)
 }
 
 MATCH_FUNC(0x4A6AC0)
-void C_cluster_4A6990::M_4A6AC0(S4A6Child* obj, int a2, int a3)
+void C_cluster_4A6990::M_4A6AC0(S4A6Child* obj, float a2, int a3)
 {
     if (obj) {
         ReleaseEntry_4A6DD0();
@@ -228,7 +228,7 @@ void C_cluster_4A6990::M_4A6AC0(S4A6Child* obj, int a2, int a3)
         entryId_14 = obj->field_08;
         step_18 = 1;
         state_1c = 2;
-        field_20 = a2;
+        range_20 = a2;
         field_24 = a3;
         field_2c = 10;
     }

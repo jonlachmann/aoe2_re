@@ -868,9 +868,9 @@ void RGE_Unit_Group::SetInt_46A9B0(int v)
 }
 
 MATCH_FUNC(0x46A9C0)
-void RGE_Unit_Group::SetInt_46A9C0(int v)
+void RGE_Unit_Group::SetInt_46A9C0(float v)
 {
-    *(int*)&this->path_z_B0 = v;
+    path_z_B0 = v;
 }
 
 MATCH_FUNC(0x46A9D0)

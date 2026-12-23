@@ -33,7 +33,7 @@ public:
     VS531120(c7)
     virtual TKey545850* V_320(TRIBE_Building_Object* t, float x, float y, float z, int a5); // +0x320
     VS531120(c9) VS531120(ca) VS531120(cb)
-    virtual void V330(int a1, int a2, int a3, int a4, TRIBE_Building_Object* a5, int a6); // +0x330
+    virtual void V330(float a1, float a2, float a3, int a4, TRIBE_Building_Object* a5, int a6); // +0x330
     VS531120(cd) VS531120(ce)
     virtual void V_33C(void* target, int a2, float x, float y, float z, float f); // +0x33C
     VS531120(d0) VS531120(d1) VS531120(d2) VS531120(d3)

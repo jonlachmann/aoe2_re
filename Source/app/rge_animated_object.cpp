@@ -417,7 +417,7 @@ void RGE_Animated_Object::M_41A030(int a, int b, int c, int d)
 }
 
 MATCH_FUNC(0x41A040)
-int __stdcall RGE_Animated_Object::M_41A040(int a1, int a2, int a3, int a4, int* out)
+int __stdcall RGE_Animated_Object::M_41A040(int a1, float a2, float a3, float a4, int* out)
 {
     (void)a1; (void)a2; (void)a3; (void)a4;
     *out = 0;
@@ -425,21 +425,21 @@ int __stdcall RGE_Animated_Object::M_41A040(int a1, int a2, int a3, int a4, int*
 }
 
 MATCH_FUNC(0x41A050)
-bool RGE_Animated_Object::M_41A050(int a, int b, int c, int d)
+bool RGE_Animated_Object::M_41A050(int a, float b, float c, float d)
 {
     (void)a; (void)b; (void)c; (void)d;
     return false;
 }
 
 MATCH_FUNC(0x41A060)
-int RGE_Animated_Object::Get_41A060(int a, int b, int c, int d)
+int RGE_Animated_Object::Get_41A060(int a, float b, float c, float d)
 {
     (void)a; (void)b; (void)c; (void)d;
     return ((int)this->master_08);
 }
 
 MATCH_FUNC(0x41A070)
-int RGE_Animated_Object::M_41A070(int a, int b, int c, int d, int e, int f, int g,
+int RGE_Animated_Object::M_41A070(int a, int b, int c, float d, int e, int f, int g,
                          int h, int i)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g;
@@ -448,7 +448,7 @@ int RGE_Animated_Object::M_41A070(int a, int b, int c, int d, int e, int f, int 
 }
 
 MATCH_FUNC(0x41A080)
-int RGE_Animated_Object::M_41A080(int a, int b, int c, int d, int e, int f, int g,
+int RGE_Animated_Object::M_41A080(int a, int b, int c, float d, int e, int f, int g,
                          int h, int i, int j, int k, int l)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g;
@@ -457,7 +457,7 @@ int RGE_Animated_Object::M_41A080(int a, int b, int c, int d, int e, int f, int 
 }
 
 MATCH_FUNC(0x41A090)
-float RGE_Animated_Object::Get_41A090(int a, int b, int c)
+float RGE_Animated_Object::Get_41A090(float a, float b, float c)
 {
     (void)a; (void)b; (void)c;
     return g_flt_flt_max_61dd2c;
@@ -484,7 +484,7 @@ int RGE_Animated_Object::M_41A0C0(int a, int b, int c)
 }
 
 MATCH_FUNC(0x41A0D0)
-S41A0D0Triple RGE_Animated_Object::M_41A0D0(int a2, int a3)
+S41A0D0Triple RGE_Animated_Object::M_41A0D0(int a2, float a3)
 {
     (void)a2;
     (void)a3;
@@ -519,7 +519,7 @@ T_41A160::T_41A160(int fd, int a2, int a3)
 // 0x41A1D0 — copy-ctor style init: base 0x526B00(a1..a5), clear +0xA4, then
 // 0x52C190(0).
 MATCH_FUNC(0x41A1D0)
-void RGE_Animated_Object::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
+void RGE_Animated_Object::Init_41A1D0(int a1, int a2, float a3, float a4, float a5)
 {
     Reinit_526B00(a1, a2, a3, a4, a5);
     field_a4 = 0;
