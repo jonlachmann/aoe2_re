@@ -7091,104 +7091,97 @@ int TCommunications_Handler::HandleFileAck_430F40(char* msg, int from, int a3)
 // 0x4312B0 — announce a file (kind 1 scenario dir, 2 save dir / c:\, else
 // as given) to `player`: reuse the open send file or open it, fill the 0x1A0
 // "#\1" packet (name, kind, checksum, size) and send it.
-// WIP: 36 lines off. The two send tails cross-jump differently (original keeps
-// the pushes before the +0x1E44 load) and the open-failure `return 0` is
-// merged with the early-out epilogue (original returns a fresh esi = 0).
-// Tried positive guard, success-first open check, store orders; permuter 36.
-// W10: root of the tail miss is arm 1's window: sched.sh gives the dpId load
-// prio 62 (above the pushes), the original issues it after `lea edx`. An
-// inline accessor or id/pkt locals did not move it.
-// blk-near 2026-12-18: 1 try + guided_search (no improvement), best blk 18 (baseline), no drop.
-// Tried early-return open failure (fh == -1 log/return 0 then success block) -> 29; guided_search 18 -> 18.
-// 2026-12-21 wave 6 (18): send tail hoisted after the if/else (55), `return 0` after the else (54), explicit
-// else (18), early `if (fh == -1)` failure (29; the original's failure path has its own `xor esi,esi; ...
-// mov eax,esi` epilogue).
-// 2026-12-22 wave 7 (18): the original's open-failure path (`xor esi,esi` before the log call, `mov eax,esi`
-// after it, own epilogue) appears exactly with an `int ok` result in the else arm (`ok = 0;` before the log,
-// `ok = 1;` after the send, `return ok;`), but the send arm then ends `mov esi,1; mov eax,esi` instead of
-// cross-jumping into arm 1's `mov eax,1` tail (32); ok for the whole function (20), `return fh + 1` (18).
-// The esi it uses is arm 2's registered zero constant (the `push esi` / `mov [..],esi` zeros).
-// 2026-12-23 wave 11, 18: status/result-variable forms and per-site send argument locals 18..32, splits, loop-guard flips: no gain.
-// 2026-12-23 wave 11 (18): joint grid, 7 dimensions: nothing below 18.
-WIP_FUNC(0x4312B0)
+// Each arm has its own packet and path locals (same slots): with shared ones C2 merges the two send tails
+// further up than the original. One result variable, set on every path, one return.
+MATCH_FUNC(0x4312B0)
 int TCommunications_Handler::SendFileAnnounce_4312B0(int player, char* name, int kind)
 {
-    int fh;
-    Pkt4312B0 pkt;
-    char path[0x104];
-    char path2[0x104];
+    int ok = 0;
     if (!IsHumanPlayer_42D610(player) || player == me_10e0 || recvFile_17e4 != -1 || array_1ab4[player] != 4)
-        return 0;
-    if (sendFile_1a50 != -1)
-    {
-        pkt.type_0 = 0x23;
-        pkt.sub_1 = 1;
-        strcpy(pkt.name_2, text_18c0);
-        pkt.size_19c = sendSize_1a54;
-        time_1c18[player] = 0;
-        array_1c40[player] = 0;
-        array_1ab4[player] = 5;
-        array_1a8c[player] = 0;
-        kind_1a60 = kind;
-        pkt.kind_194 = kind;
-        if (kind == 1)
-        {
-            ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, pkt.name_2);
-            pkt.checksum_198 = g_game_6645c4->M_4221E0(path);
-        }
-        if (pkt.kind_194 == 2)
-            pkt.checksum_198 = hdrChecksum_2c3c;
-        FastSend_427550(dpId_1e44[player], (char*)&pkt, 0x1a0, 0, 0, 1);
-        time_1a58 = timeGetTime();
-        ((Log5sFn_4312B0)sub_4378C0)(log_160c, 3, "Sending FILESEND_ANNOUNCE to player %i - %s", player, text_18c0);
-        return 1;
-    }
+        ok = 0;
     else
     {
-        if (kind == 1)
-            ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, name);
-        else if (kind == 2)
+        if (sendFile_1a50 != -1)
         {
-            if (g_game_6645c4->GetB44_421730())
-                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", "c:\\", name);
-            else
-                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, name);
-        }
-        else
-            ((Sprintf1_4312B0)sub_5FCE14)(path, "%s", name);
-        fh = ((Open2_4312B0)sub_5FDCD4)(path, 0x8002);
-        if (fh != -1)
-        {
-            kind_1a60 = kind;
-            pkt.kind_194 = kind;
+            Pkt4312B0 pkt;
+            char path[0x104];
             pkt.type_0 = 0x23;
             pkt.sub_1 = 1;
-            strcpy(pkt.name_2, name);
-            lseek_5FDFB5(fh, 0, 2);
-            pkt.size_19c = tell_5FDFA4(fh);
-            lseek_5FDFB5(fh, 0, 0);
-            sendFile_1a50 = fh;
-            strcpy(text_18c0, name);
-            sendSize_1a54 = pkt.size_19c;
+            strcpy(pkt.name_2, text_18c0);
+            pkt.size_19c = sendSize_1a54;
             time_1c18[player] = 0;
             array_1c40[player] = 0;
-            if (pkt.kind_194 == 1)
+            array_1ab4[player] = 5;
+            array_1a8c[player] = 0;
+            kind_1a60 = kind;
+            pkt.kind_194 = kind;
+            if (kind == 1)
             {
-                ((Sprintf2_4312B0)sub_5FCE14)(path2, "%s%s", g_game_6645c4->progInfo_24->dir_d44, pkt.name_2);
-                pkt.checksum_198 = g_game_6645c4->M_4221E0(path2);
+                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, pkt.name_2);
+                pkt.checksum_198 = g_game_6645c4->M_4221E0(path);
             }
             if (pkt.kind_194 == 2)
                 pkt.checksum_198 = hdrChecksum_2c3c;
-            array_1ab4[player] = 5;
-            array_1a8c[player] = 0;
             FastSend_427550(dpId_1e44[player], (char*)&pkt, 0x1a0, 0, 0, 1);
             time_1a58 = timeGetTime();
             ((Log5sFn_4312B0)sub_4378C0)(log_160c, 3, "Sending FILESEND_ANNOUNCE to player %i - %s", player, text_18c0);
-            return 1;
+            ok = 1;
         }
-        ((Log2Fn_4312B0)sub_4378C0)(log_160c, "FILEXFER ERROR: Host tried to send file - Bad Filename or other error opening file");
-        return 0;
+        else
+        {
+            int fh;
+            Pkt4312B0 pkt;
+            char path[0x104];
+            char path2[0x104];
+            if (kind == 1)
+                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, name);
+            else if (kind == 2)
+            {
+                if (g_game_6645c4->GetB44_421730())
+                    ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", "c:\\", name);
+                else
+                    ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, name);
+            }
+            else
+                ((Sprintf1_4312B0)sub_5FCE14)(path, "%s", name);
+            fh = ((Open2_4312B0)sub_5FDCD4)(path, 0x8002);
+            if (fh != -1)
+            {
+                kind_1a60 = kind;
+                pkt.kind_194 = kind;
+                pkt.type_0 = 0x23;
+                pkt.sub_1 = 1;
+                strcpy(pkt.name_2, name);
+                lseek_5FDFB5(fh, 0, 2);
+                pkt.size_19c = tell_5FDFA4(fh);
+                lseek_5FDFB5(fh, 0, 0);
+                sendFile_1a50 = fh;
+                strcpy(text_18c0, name);
+                sendSize_1a54 = pkt.size_19c;
+                time_1c18[player] = 0;
+                array_1c40[player] = 0;
+                if (pkt.kind_194 == 1)
+                {
+                    ((Sprintf2_4312B0)sub_5FCE14)(path2, "%s%s", g_game_6645c4->progInfo_24->dir_d44, pkt.name_2);
+                    pkt.checksum_198 = g_game_6645c4->M_4221E0(path2);
+                }
+                if (pkt.kind_194 == 2)
+                    pkt.checksum_198 = hdrChecksum_2c3c;
+                array_1ab4[player] = 5;
+                array_1a8c[player] = 0;
+                FastSend_427550(dpId_1e44[player], (char*)&pkt, 0x1a0, 0, 0, 1);
+                time_1a58 = timeGetTime();
+                ((Log5sFn_4312B0)sub_4378C0)(log_160c, 3, "Sending FILESEND_ANNOUNCE to player %i - %s", player, text_18c0);
+                ok = 1;
+            }
+            else
+            {
+                ok = 0;
+                ((Log2Fn_4312B0)sub_4378C0)(log_160c, "FILEXFER ERROR: Host tried to send file - Bad Filename or other error opening file");
+            }
+        }
     }
+    return ok;
 }
 #endif
 
