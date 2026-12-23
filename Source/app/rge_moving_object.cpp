@@ -1909,23 +1909,19 @@ int RGE_Action_Object::SetPath_48EEB0(void* pts, int a2, int a3, int mode)
 
 // 0x48EFC0 — vtable +0x254: make pts the pending path at +0x10C; unless mode
 // is 2, also queue a two-point (first/last) path in front of it.
-// Remaining diff: register swap only (original: np/zero in edi, p in esi;
-// ours the reverse) plus count_0c loaded into eax for the < 2 test. Tried:
-// np declared late, combined mode/AddPath condition; permute.py --climb 8: no gain.
-// W8: `(n = count_0c) < 2` gives the original's eax load (55 -> 50). Left:
-// ralog puts the `new` temp of np (w16, prio 64) ahead of p (w12, prio 46);
-// an inner q local and reusing n for count-1 don't change it.
-// 2026-12-23 wave 11 (34): np filled through a local, inverted null test, the Set_4A6AC0 tail written out per arm, n
-// reused for the last index, np = 0 at three places: 34..99.
-// 2026-12-23 wave 11 round 2 (34): 1500 whole-body forms (np init place, n type, guard shape, world local, call written per
-// mode arm, store order): 34. A search hit at 22 narrowed a3 to short: rejected.
-WIP_FUNC(0x48EFC0)
+// The world, its clock and the point count are read through inline getters: all three together match (any one
+// left as a plain member read scores 26..46).
+#ifndef MATCHED_NATIVE
+static inline RGE_Game_World* World48EFC0() { return g_game_6645c4->world_41C; }
+static inline unsigned int WorldTime48EFC0(RGE_Game_World* w) { return w->world_time_10; }
+static inline int Count48EFC0(T48EAE0Pts* p) { return p->count_0c; }
+#endif
+MATCH_FUNC(0x48EFC0)
 int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
 {
 #ifndef MATCHED_NATIVE
     T48EAE0Path* np = 0;
-    int n;
-    if (!pts || (n = ((T48EAE0Pts*)pts)->count_0c) < 2)
+    if (!pts || Count48EFC0((T48EAE0Pts*)pts) < 2)
         return 0;
     if (!pendingPath_10C) {
         pendingPath_10C = new T48EAE0Path;
@@ -1935,11 +1931,11 @@ int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
         pendingPath_10C->Reset_4A6990();
     }
     if (mode != 2) {
-        T48EAE0Pts* p = (T48EAE0Pts*)g_game_6645c4->world_41C->AddPath_5EACE0();
+        T48EAE0Pts* p = (T48EAE0Pts*)World48EFC0()->AddPath_5EACE0();
         if (p) {
             p->PushFront_4A6F50(((T48EAE0Pts*)pts)->GetAt_4A6EE0(0));
-            p->Append_4A6FF0(((T48EAE0Pts*)pts)->GetAt_4A6EE0(((T48EAE0Pts*)pts)->count_0c - 1));
-            p->time_1c = g_game_6645c4->world_41C->world_time_10;
+            p->Append_4A6FF0(((T48EAE0Pts*)pts)->GetAt_4A6EE0(Count48EFC0((T48EAE0Pts*)pts) - 1));
+            p->time_1c = WorldTime48EFC0(World48EFC0());
             np = new T48EAE0Path;
             if (np) {
                 np->mode_0c = 2;
@@ -1947,7 +1943,7 @@ int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
                 np->f20 = a3;
                 np->f24 = a2;
             } else {
-                g_game_6645c4->world_41C->RemovePath_5EAD90((class TWorldPath*)pts);
+                World48EFC0()->RemovePath_5EAD90((class TWorldPath*)pts);
             }
         }
     }
