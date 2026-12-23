@@ -3869,3 +3869,36 @@ force over which variable each loop uses or the order of independent increments.
   (dropinit's hits all drop a needed init); guided_search (3 rounds) over all 44; strength-reduction escapes for
   0x4F8710's colour loop (unsigned/long, 2D array/struct for colors/civs/ai: 58); `#pragma optimize("p", on)`
   with unnamed bdy/bdx/na for 0x492890 (54); x87/flag folds for 0x5CE750's zero arm (`x -= x`, `x &= 0`: 19).
+- (agent A: tribetechhelpscreen, scr_sed, tribe_action_hunt, pnl_edit, tu_4834F0, stat_obj, tribe_command, rmm
+  script/land modules, pnl_msg, tribe_master_building_object, tu_488160, tzonemapdata, tsound_driver, C_occgrid,
+  tu_43F8B0, tpnl_tml, tribecivilianunitaimodule) **Exit copies are a two-way lever: write one `goto` target out in
+  place and turn one written-out copy into a `goto`, greedily over both (0x4B3DB0 15 -> MATCH).** The edit filter's
+  last diff was the '-' arm's `MessageBeep; return 0;` (the original keeps it as an inline dupB copy of the reject
+  block, ours cross-jumped it into the reject tail); wave 7 had found `goto reject` there alone worse (35..48). With
+  case 4/5's filename refusal written out first (`goto reject` -> its own beep/return, 15 -> 8) the '-' arm's `goto
+  reject` matched. Which copies cross-jump and which jump dupB copies depends on all the copies together, so try
+  the pair moves jointly. Tools (scratchpad/A10/b9t): gotoinl.py (every `goto L` replaced by L's straight-line run
+  up to its jump), gotoinl2.py (+ every written-out copy of a label's run replaced by `goto L`), gotoinl3.py (+ a new
+  label at one block tail and a `goto` to it from an identical tail; most of those hit C2362, jumping past an
+  initialisation). Also 0x488930 189 -> 173 (two exits written out), 0x4C7900 88 -> 69 (gotoinl3: the final
+  `return 1` into the remark block's own `return 1`, i.e. one shared return: written naturally as the remark
+  switch's cases `break`-ing and the rest of the function as its `else`).
+- **Run B9's elsewrap greedy on every pool (0x543560 39 -> 13, 0x488930 212 -> 189, 0x50A8A0 235 -> 193).**
+  0x543560's case 6 `if (!o) {fail}` as `if (o) {rest} else {fail}` let its SetState(0xc) cross-jump (21), then
+  case 11/15's `if (a) {queue} else {fail}` (13). 0x50A8A0's hit (`if (who != button_940) {..} else return 1;`) is
+  the same code as the natural `if (who == button_940 || who == button_944) return 1;`: when a shape tool finds
+  an odd form, try the plain-C spelling of the same control flow.
+- **0x52B110 (diagnosis): the shared #0 constant web is one of a block's N.** prio.sh: o = +6 (blk0, N=3: #0, o,
+  this) - 10 (live through blk1..6) + 30 (3 refs in blk7, N=5: #0, area, o, me, vis). Any source with one block-7
+  range fewer gives o 20 / vis 22 and the original's roles; the #0 web counts there because of the sete's `xor`.
+  Spellings that keep the code but change the constant (`r >= 1` -> `cmp eax,1`), address-taken area, char copies,
+  and goto / do-while(0) / for-break block splits (merged before regalloc) do not move it.
+- **0x585060 (pickdiff, not applied): the first phase break sits at task 0x278's vptr load, one pick early.** An
+  inline copy of the `drop:` tail before it adds two picks (both merged away later, cursor unchanged); the original
+  needs exactly one extra pick (or four) between slot_24's vptr and V_3C's.
+- New tools that found nothing here (record so nobody repeats): elseunwrap.py (`if (C) A else B` with a jumping arm
+  -> guard + fall-through, the inverse of elsewrap), taildup.py (the tail after an if-chain copied into one arm,
+  the 0x4F6610 lever) over all 44 WIPs of this pool; B9 ternret/guardwrap, E9 dropinit/guardx over all of them;
+  ifswap/armswap/cwgreedy over the 8 big C/D WIPs (0x4845F0 .. 0x453FC0). dropinit's constant regex accepts
+  hex-letter identifiers (`T v = b;`), and `T v;` with a one-arm assignment is a logic change: check the original
+  for the initial store (0x4845F0's flag has it; 0x52C240's vis and 0x4858E0's b_s1 hits were rejected).
