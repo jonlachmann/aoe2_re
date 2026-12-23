@@ -84,7 +84,7 @@ RGE_Sprite* RGE_Sprite::Init_525080(int fd, RGE_Sound** sounds, RGE_Color_Table*
     sound_3c = (idx >= 0) ? sounds[idx] : 0;
     if (count_36 > 0) {
         data_38 = (T525Delta*)calloc_5F8FF0(count_36, sizeof(T525Delta));
-        sub_4BE980(fd, data_38, count_36 * 16);
+        READ_RECS(sub_4BE980, fd, data_38, count_36, 16, "2sp4s");
     } else {
         data_38 = 0;
     }
@@ -255,7 +255,7 @@ void RGE_Sprite::Save_525670(int fd)
     sub_4BEBD0(fd, &mirroring_mode_74, 1);
     sub_4BEBD0(fd, &editor_flag_75, 1);
     if (data_38)
-        sub_4BEBD0(fd, data_38, count_36 * 16);
+        WRITE_RECS(sub_4BEBD0, fd, data_38, count_36, 16, "2sp4s");
     if (attack_sound_used_40) {
         for (int i = 0; i < count_60; i++) {
             for (int j = 0; j < 3; j++) {

@@ -201,7 +201,7 @@ C_vt61D4E0* C_vt61D4E0::Load_40DA00(int fd)
     this->groups_20 = (G61D4E0*)operator new(this->groups_1c * (int)sizeof(G61D4E0));
     for (i = 0; i < this->groups_1c; i++) {
         G61D4E0* g = &this->groups_20[i];
-        sub_4BE980(fd, g, 0x10);
+        READ_RECS(sub_4BE980, fd, g, 1, 0x10, "2i2sp");
         if (g->field_00 == 0)
             g->items_0c = 0;
         else {
@@ -213,7 +213,7 @@ C_vt61D4E0* C_vt61D4E0::Load_40DA00(int fd)
     this->links_24 = (L61D4E0*)operator new(this->groups_1c * (int)sizeof(L61D4E0));
     for (i = 0; i < this->groups_1c; i++) {
         L61D4E0* l = &this->links_24[i];
-        sub_4BE980(fd, l, 8);
+        READ_RECS(sub_4BE980, fd, l, 1, 8, "2sp");
         if (this->groups_20[i].field_00 == 0)
             l->links_04 = 0;
         else {
@@ -275,14 +275,14 @@ int C_vt61D4E0::Save_40DE50(int fd)
     sub_4BEBD0(fd, &this->groups_1c, 2);
     for (i = 0; i < this->groups_1c; i++) {
         G61D4E0* g = &this->groups_20[i];
-        sub_4BEBD0(fd, g, 0x10);
+        WRITE_RECS(sub_4BEBD0, fd, g, 1, 0x10, "2i2sp");
         if (g->field_00 && g->items_0c)
             for (int j = 0; j < g->count_0a; j++)
                 sub_4BEBD0(fd, &g->items_0c[j], 0x190);
     }
     for (i = 0; i < this->groups_1c; i++) {
         L61D4E0* l = &this->links_24[i];
-        sub_4BEBD0(fd, l, 8);
+        WRITE_RECS(sub_4BEBD0, fd, l, 1, 8, "2sp");
         if (this->groups_20[i].field_00 && l->links_04)
             sub_4BEBD0(fd, l->links_04, l->field_02 * 2);
     }

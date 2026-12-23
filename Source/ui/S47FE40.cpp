@@ -77,7 +77,7 @@ void RGE_Map::Load_47FE40(int fd)
             }
         }
     } else {
-        sub_4BE980(fd, tiles_04, height * width * 0x1c);
+        READ_RECS(sub_4BE980, fd, tiles_04, height * width, 0x1c, "8s3p");
         for (y = 0; y < height; y++) {
             for (x = 0; x < width; x++) {
                 rows[y][x].objCount = 0;
