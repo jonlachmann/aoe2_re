@@ -1702,23 +1702,11 @@ int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
 #endif
 }
 
-// WIP: 9 instructions differ (was 24; moved `u = obj_854` alias after the hp block, using obj_854 directly for object_state/hp). Left: obj_854/master_08 load registers (orig eax/ecx + edi copy; ours ecx/eax).
-// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 10 (baseline), no drop.
-// Tried alias u before b4==0x50 outer block (24), scoped master_08 pointer for b4 test (10),
-// alias u inside b4 block before object_state/hp (24).
-// W13: early u at block/outer start (24), remove u alias (95), guided baseline --force, test alias o (10); drop.
-// 2026-12-21 (wave 4, 10 -> 3): the type-0x50 test reads obj_854 through a slot pointer (`O5AADObj** pu`)
-// and u = obj_854 is defined right inside that test and used for the state and Hp reads (orig edi). Left:
-// the original copies the type test's load into edi (`mov edi,eax`), ours reloads obj_854 (no pu: the
-// reload too, 24; u = *pu, pu inside the arm: 3); and one rr pick at the final v_0c4 call (eax vs edx).
-// 2026-12-21 (wave 5): no change from `(u = obj_854)->` in the test (24), `u = *pu` (24), u shared with the
-// !a block's o (3), an accessor at the test or at u (24/3), void*/char* casts on the copy (24), the type test
-// joined to `(!a || !b) &&` (24); accx/accg/retshape sweeps: nothing.
-// 2026-12-22 wave 9 (3): ralog: without pu the test load and u are one CSE temp (copy-propagated, prio 1,
-// edi), so the original's `mov edi,eax` must be a split or an unpropagated copy; u before the test, inside
-// the arm, function-scope, shared with the !a block's o, a TRIBE_Master_Building_Object* test local, and
-// every u read through obj_854 (95): no form gives the copy. ifswap/armswap/contwrap/sinkinc/xshape: none.
-WIP_FUNC(0x5AAD10)
+// MATCH (2026-12-23): obj_854 is re-read at each test (no slot pointer) and the screen's two Contains arguments
+// come from inline getters (one more rr pick before the last virtual call).
+static inline int F12d8_5AAD10(O5AADScr* p) { return p->f12d8; }
+static inline int F12dc_5AAD10(O5AADScr* p) { return p->f12dc; }
+MATCH_FUNC(0x5AAD10)
 int TRIBE_Panel_Object::HandleIdle_5AAD10()
 {
 #ifdef MATCHED_NATIVE
@@ -1843,8 +1831,7 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
         }
     }
     if (!a || !b) {
-        O5AADObj** pu = &obj_854;
-        if ((*pu)->master_08->type_04 == 0x50) {
+        if (obj_854->master_08->type_04 == 0x50) {
             O5AADObj* u = obj_854;
             if (u->object_state_48 != object_state_878) {
                 b = 1;
@@ -1874,8 +1861,7 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
                 }
             }
             if (!a || !b) {
-                O5AADObj* o = obj_854;
-                if (o->owner_0c == player_850 && (o->master_08->id_10 == 0x32 || o->master_08->id_10 == 0xc7)) {
+                if (obj_854->owner_0c == player_850 && (obj_854->master_08->id_10 == 0x32 || obj_854->master_08->id_10 == 0xc7)) {
                     O5AADHit* h = u->f130->CurrentAction_406170();
                     if (h) {
                         float r = h->f2c;
@@ -1885,8 +1871,7 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
                 }
             }
             if (!a || !b) {
-                O5AADObj* o = obj_854;
-                if (o->master_08->id_10 == 0x52 && o->owner_0c == player_850) {
+                if (obj_854->master_08->id_10 == 0x52 && obj_854->owner_0c == player_850) {
                     float v = player_850->fa8->fc;
                     if ((f960 < 400.0f && v >= 400.0f) || (f960 >= 400.0f && v < 400.0f)) {
                         b = 1;
@@ -1901,7 +1886,7 @@ tail:
     if (!need_redraw_38)
         SetRedraw_20(1);
     Refresh_5AB490();
-    if (g_game_6645c4->gameMode_1D8 != 7 && Contains_CC(((O5AADScr*)parent_40)->f12d8, ((O5AADScr*)parent_40)->f12dc))
+    if (g_game_6645c4->gameMode_1D8 != 7 && Contains_CC(F12d8_5AAD10((O5AADScr*)parent_40), F12dc_5AAD10((O5AADScr*)parent_40)))
         ((O5AADScr*)parent_40)->Redraw_4E00D0();
     if (b)
         ((O5AADScr*)parent_40)->v_0c4(this, 1, 0, 0);
