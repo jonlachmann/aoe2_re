@@ -7054,9 +7054,9 @@ char* TRIBE_Screen_Sed::SaveDefault_5142F0()
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x514400)
-unsigned char C_cluster_4A6040::Get_514400()
+unsigned char TRIBE_Screen_Sed::Modified_514400()
 {
-    return this->field_900;
+    return this->unsaved_900;
 }
 
 MATCH_FUNC(0x514410)
