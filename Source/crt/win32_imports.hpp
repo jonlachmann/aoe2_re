@@ -13,7 +13,7 @@
 #include "ptrint.h"
 
 extern "C" __declspec(dllimport) int __stdcall BringWindowToTop(int hwnd);
-extern "C" __declspec(dllimport) long __stdcall CallWindowProcA(void* prev, void* hwnd, unsigned msg, unsigned wp, long lp);
+extern "C" __declspec(dllimport) long __stdcall CallWindowProcA(void* prev, void* hwnd, unsigned msg, UPTRINT wp, long lp);
 extern "C" __declspec(dllimport) char* __stdcall CharUpperA(char* s);
 extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, void* pt);
 extern "C" __declspec(dllimport) int __stdcall CloseClipboard(void);
@@ -126,7 +126,7 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* h, long n,
 extern "C" __declspec(dllimport) int __stdcall ResizePalette(void* pal, unsigned n);
 extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* hwnd, void* pt);
 extern "C" __declspec(dllimport) void* __stdcall SelectPalette(void* dc, void* pal, int bg);
-extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, unsigned wp, PTRINT lp);
+extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, UPTRINT wp, PTRINT lp);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetBkColor(void* dc, unsigned long c);
 extern "C" __declspec(dllimport) void* __stdcall SetCapture(void* hwnd);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetClassLongA(void* hwnd, int index, long v);
@@ -188,7 +188,7 @@ extern void (__stdcall *g_iat_GlobalFree_61C168)(void* a1);   // 0x61C168 Global
 extern int (__stdcall *g_iat_MulDiv_61C1A4)(int a1, int a2, int a3);   // 0x61C1A4 MulDiv
 extern unsigned long (__stdcall *g_iat_GetCurrentDirectoryA_61C1B4)(unsigned long n, char* buf);   // 0x61C1B4 GetCurrentDirectoryA
 extern void (__stdcall *g_iat_InvalidateRect_61C278)(void* hwnd, int rect, int erase);   // 0x61C278 InvalidateRect
-extern int (__stdcall *g_iat_GetWindowTextA_61C280)(void* hwnd, int buf, int n);   // 0x61C280 GetWindowTextA
+extern int (__stdcall *g_iat_GetWindowTextA_61C280)(void* hwnd, PTRINT buf, int n);   // 0x61C280 GetWindowTextA
 extern void (__stdcall *g_iat_SetCursor_61C284)(int cursor);   // 0x61C284 SetCursor
 extern void (__stdcall *g_iat_SetClassLongA_61C288)(void* hwnd, int index, int value);   // 0x61C288 SetClassLongA
 extern int (__stdcall *g_iat_FillRect_61C294)(void* dc, void* rect, int brush);   // 0x61C294 FillRect
@@ -200,7 +200,7 @@ extern int (__stdcall *g_iat_GetClientRect_61C2C4)(void* hwnd, void* rect);   //
 extern int (__stdcall *g_iat_UpdateWindow_61C2CC)(void* hwnd);   // 0x61C2CC UpdateWindow
 extern int (__stdcall *g_iat_CharUpperA_61C2D8)(char* a1);   // 0x61C2D8 CharUpperA
 extern void (__stdcall *g_iat_DestroyWindow_61C2EC)(void* a1);   // 0x61C2EC DestroyWindow
-extern int (__stdcall *g_iat_SendMessageA_61C2F4)(void* hwnd, int msg, int w, int l);   // 0x61C2F4 SendMessageA
+extern int (__stdcall *g_iat_SendMessageA_61C2F4)(void* hwnd, int msg, PTRINT w, PTRINT l);   // 0x61C2F4 SendMessageA
 extern void (__stdcall *g_iat_ShowWindow_61C2FC)(void* a1, int a2);   // 0x61C2FC ShowWindow
 extern int (__stdcall *g_iat_SetFocus_61C300)(void* hwnd);   // 0x61C300 SetFocus
 extern int (__stdcall *g_iat_SetTimer_61C304)(void* hwnd, int id, int ms, void* proc);   // 0x61C304 SetTimer
@@ -212,7 +212,7 @@ extern int (__stdcall *g_iat_SetCapture_61C31C)(int a1);   // 0x61C31C SetCaptur
 extern int (__stdcall *g_iat_ReleaseCapture_61C320)();   // 0x61C320 ReleaseCapture
 extern int (__stdcall *g_iat_GetCapture_61C324)();   // 0x61C324 GetCapture
 extern int (__stdcall *g_iat_PostMessageA_61C32C)(void* hwnd, int msg, int w, unsigned int l);   // 0x61C32C PostMessageA
-extern int (__stdcall *g_iat_CallWindowProcA_61C364)(int proc, void* hwnd, int msg, int w, unsigned int l);   // 0x61C364 CallWindowProcA
+extern int (__stdcall *g_iat_CallWindowProcA_61C364)(int proc, void* hwnd, int msg, PTRINT w, UPTRINT l);   // 0x61C364 CallWindowProcA
 extern void* (__stdcall *g_iat_GetWindowLongA_61C370)(int a1, int a2);   // 0x61C370 GetWindowLongA
 extern int (__stdcall *g_iat_CreateWindowExA_61C398)(int ex, char* cls, char* name, int style, int x, int y, int w, int h, int parent, int menu, int inst, void* param);   // 0x61C398 CreateWindowExA
 extern void* (__stdcall *g_iat_GetFocus_61C39C)();   // 0x61C39C GetFocus

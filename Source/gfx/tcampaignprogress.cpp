@@ -8,7 +8,7 @@
 
 // sub_4BE980 = read(fd, buf, size), cdecl.
 extern void __cdecl sub_4BE980(int fd, void* buf, int size);
-extern void __cdecl sub_499C40(int* slot, char* src);
+extern void __cdecl sub_499C40(void** slot, char* src);
 
 // 0x462C10 — read a campaign progress record from fd (name, selection,
 // count, cursor, two dwords, then count flag bytes) and bind it to the
@@ -216,7 +216,7 @@ int TCampaignProgress::ScenarioNames_4631D0(PTRINT a1, PTRINT a2)
         for (int i = 0; i <= unlocked_10c; i++)
         {
             char* p = campaign_110->EntryName_422960(i);
-            sub_499C40(&(*(PTRINT**)a1)[i], p);
+            sub_499C40(&(*(void***)a1)[i], p);
         }
         *(int*)a2 = selected_100;
         return unlocked_10c + 1;

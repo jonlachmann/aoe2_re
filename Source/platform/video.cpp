@@ -59,8 +59,15 @@ static void Show()
     int pitch;
     if (!SDL_LockTexture(g_texture, 0, &px, &pitch))
         return;
+    PlatformBits frame = { g_primary->bits, g_primary->w, g_primary->h, g_primary->pitch };
+    static std::vector<unsigned char> copy;
+    if (PlatformEditsShown()) {   // text boxes lie over the game's own picture
+        copy.assign(frame.bits, frame.bits + frame.pitch * frame.h);
+        frame.bits = &copy[0];
+        PlatformDrawEdits(frame);
+    }
     for (int y = 0; y < g_tex_h; y++) {
-        const unsigned char* s = g_primary->bits + y * g_primary->pitch;
+        const unsigned char* s = frame.bits + y * frame.pitch;
         Uint32* d = (Uint32*)((char*)px + y * pitch);
         for (int x = 0; x < g_tex_w; x++)
             d[x] = lut[s[x]];
@@ -84,7 +91,7 @@ static void Show()
 
 // Drawing marks the picture dirty; the message pump shows it. Loading screens draw without
 // pumping, so a change also shows itself when the last one is a frame old.
-void PlatformPresent() { if (g_dirty) Show(); }
+void PlatformPresent() { if (g_dirty || PlatformEditsBlinked()) Show(); }
 void PlatformRepaint() { g_dirty = true; }
 static void Changed()
 {

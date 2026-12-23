@@ -436,6 +436,9 @@ extern "C" int DrawTextA(int dc, const char* s, int n, int* rc, unsigned fmt)
     return total;
 }
 
+extern "C" int DrawTextExA(int dc, const char* s, int n, int* rc, unsigned fmt, void*) { return DrawTextA(dc, s, n, rc, fmt); }
+extern "C" unsigned GetNearestPaletteIndex(int, unsigned c) { return Index(c); }
+
 // ---- state
 extern "C" int SelectObject(int dc, int h)
 {

@@ -353,3 +353,13 @@ extern "C" int MulDiv(int a, int b, int c)   // rounded to nearest, away from ze
     long long p = (long long)a * b, h = (c < 0 ? -(long long)c : c) / 2;
     return (int)((p < 0 ? p - h : p + h) / c);
 }
+
+// imm32: no input method editor. SDL delivers composed text itself (platform/window.cpp).
+int sub_5ED9D6(long, int) { return 0; }        // ImmAssociateContext
+int sub_5ED9E2(void*) { return 0; }            // ImmGetContext
+int sub_5ED9DC(int, int) { return 0; }         // ImmSetOpenStatus
+int sub_5ED9E8(int) { return 0; }              // ImmGetOpenStatus
+long sub_5ED9FA(long) { return 0; }            // ImmGetDefaultIMEWnd
+void sub_5ED9F4(int, int, int, int) {}         // ImmNotifyIME
+void sub_5ED9EE(void*, int) {}                 // ImmReleaseContext
+extern "C" int ImmGetOpenStatus(void*) { return 0; }

@@ -23,7 +23,8 @@ enum {
     WM_MBUTTONDOWN = 0x207, WM_MOUSEWHEEL = 0x20a
 };
 
-struct Win { bool alive, main, dirty; int parent; int x, y, w, h; };
+typedef long (*Proc)(void*, unsigned, long, long);
+struct Win { bool alive, main, dirty; int parent; int x, y, w, h; bool visible; long user; Proc proc; };
 struct Timer { int hwnd, id; Uint64 every, due; };
 static std::vector<Win> g_win;          // handle - 1
 static std::vector<Timer> g_timers;
@@ -42,17 +43,19 @@ void PlatformSize(int* w, int* h) { *w = g_w; *h = g_h; }
 static Win* Find(int h) { return h > 0 && h <= (int)g_win.size() && g_win[h - 1].alive ? &g_win[h - 1] : 0; }
 static int Pack(int lo, int hi) { return (int)((unsigned)(lo & 0xffff) | (unsigned)(hi & 0xffff) << 16); }
 
-static int Send(int h, unsigned m, int wp, int lp)
+static long Send(int h, unsigned m, long wp, long lp)
 {
     Win* w = Find(h);
-    return w && w->main && g_window_class.proc ? g_window_class.proc((void*)(long)h, m, wp, lp) : 0;
+    if (w && !w->main)
+        return w->proc ? w->proc((void*)(long)h, m, wp, lp) : EditProc(h, m, wp, lp);
+    return w && w->main && g_window_class.proc ? g_window_class.proc((void*)(long)h, m, (int)wp, (int)lp) : 0;
 }
 
 static void Post(int h, unsigned m, int wp, int lp)
 {
     Msg q = { (void*)(long)h, m, wp, lp, (unsigned)SDL_GetTicks(), g_mx, g_my };
     // unread moves collapse into the last one
-    if (m == WM_MOUSEMOVE && !g_queue.empty() && g_queue.back().message == m)
+    if (m == WM_MOUSEMOVE && !g_queue.empty() && g_queue.back().message == m && g_queue.back().hwnd == q.hwnd)
         g_queue.back() = q;
     else
         g_queue.push_back(q);
@@ -76,10 +79,10 @@ void PlatformSetMode(int w, int h)
 }
 
 // ---- windows
-extern "C" void* CreateWindowExA(unsigned long, const char*, const char* title, unsigned long, int x, int y, int w, int h,
-                                 int parent, int, int, void*)
+extern "C" void* CreateWindowExA(unsigned long, const char* cls, const char* title, unsigned long style, int x, int y, int w,
+                                 int h, int parent, int menu, int, void*)
 {
-    Win n = { true, false, false, parent, x, y, w, h };
+    Win n = { true, false, false, parent, x, y, w, h, (style & 0x10000000) != 0, 0, 0 };
     if (!g_sdl && !parent) {
         if (!SDL_Init(SDL_INIT_VIDEO) ||
             !SDL_CreateWindowAndRenderer(title, g_w, g_h, SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE, &g_sdl, &g_renderer)) {
@@ -95,6 +98,10 @@ extern "C" void* CreateWindowExA(unsigned long, const char*, const char* title, 
         SDL_StartTextInput(g_sdl);
     }
     g_win.push_back(n);
+    if (parent && cls && !SDL_strcasecmp(cls, "edit")) {
+        EditCreate((int)g_win.size(), parent, menu, style);
+        EditSetText((int)g_win.size(), title);
+    }
     return (void*)g_win.size();
 }
 
@@ -131,6 +138,11 @@ extern "C" int ShowWindow(int h, int how)
             w->dirty = true;
     } else if (w->main)
         SDL_HideWindow(g_sdl);
+    else {
+        w->visible = how != 0;
+        w->dirty = w->visible;
+        PlatformRepaint();
+    }
     return 1;
 }
 
@@ -144,6 +156,14 @@ extern "C" int DestroyWindow(int h)
     if (!w)
         return 1;
     w->alive = false;
+    if (EditIs(h)) {
+        EditDestroy(h);
+        PlatformRepaint();
+    }
+    if (g_focus == h)
+        g_focus = 0;
+    if (g_capture == h)
+        g_capture = 0;
     for (size_t i = g_timers.size(); i--;)
         if (g_timers[i].hwnd == h)
             g_timers.erase(g_timers.begin() + i);
@@ -167,7 +187,7 @@ extern "C" int DefWindowProcA(int h, unsigned m, int, int)
     return 0;
 }
 
-extern "C" int SendMessageA(int h, unsigned m, int wp, int lp) { return Send(h, m, wp, lp); }
+extern "C" long SendMessageA(int h, unsigned m, long wp, long lp) { return Send(h, m, wp, lp); }
 extern "C" int PostMessageA(int h, unsigned m, int wp, int lp) { Post(h, m, wp, lp); return 1; }
 extern "C" void PostQuitMessage(int code) { g_quit = true; g_quit_code = code; }
 
@@ -210,6 +230,18 @@ extern "C" int GetUpdateRect(int h, int* r, int)
 }
 extern "C" int GetClientRect(int h, int* r) { return Rect(h, r, true); }
 extern "C" int GetWindowRect(int h, int* r) { return Rect(h, r, false); }
+extern "C" int SetWindowPos(int h, int, int x, int y, int cx, int cy, unsigned);
+extern "C" int MoveWindow(int h, int x, int y, int w, int cy, int)
+{
+    InvalidateRect(h, 0, 0);
+    return SetWindowPos(h, 0, x, y, w, cy, 0);
+}
+bool PlatformWindowRect(int h, int* r)
+{
+    Win* w = Find(h);
+    return w && w->visible && !w->main && Rect(h, r, false);
+}
+int PlatformFocus() { return g_focus; }
 extern "C" int SetWindowPos(int h, int, int x, int y, int cx, int cy, unsigned)
 {
     Win* w = Find(h);
@@ -248,14 +280,45 @@ extern "C" void* SetFocus(int h)
     int old = g_focus;
     if (Find(h) || !h)
         g_focus = h;
+    if (old != g_focus && (EditIs(old) || EditIs(g_focus)))
+        PlatformRepaint();   // the caret and the selection show in the box with the focus
     return (void*)(long)old;
 }
 extern "C" int SetWindowTextA(int h, const char* s)
 {
     if (h == g_main && g_sdl)
         SDL_SetWindowTitle(g_sdl, s);
+    EditSetText(h, s);
     return 1;
 }
+extern "C" int GetWindowTextA(int h, char* out, int n)
+{
+    if (n <= 0)
+        return 0;
+    SDL_strlcpy(out, EditText(h), n);
+    return (int)strlen(out);
+}
+extern "C" int MessageBeep(unsigned) { return 1; }
+
+// GWL_WNDPROC (-4) and GWL_USERDATA (-21). The game keeps the old procedure in an int and hands
+// it to CallWindowProc: 1 stands for the control's own.
+extern "C" long GetWindowLongA(int h, int i)
+{
+    Win* w = Find(h);
+    return !w ? 0 : i == -21 ? w->user : i == -4 ? w->proc ? (long)w->proc : 1 : 0;
+}
+extern "C" long SetWindowLongA(int h, int i, long v)
+{
+    long old = GetWindowLongA(h, i);
+    if (Win* w = Find(h)) {
+        if (i == -21)
+            w->user = v;
+        else if (i == -4)
+            w->proc = v == 1 ? 0 : (Proc)v;
+    }
+    return old;
+}
+extern "C" long CallWindowProcA(int, int h, unsigned m, long wp, long lp) { return EditProc(h, m, wp, lp); }
 extern "C" int GetWindowThreadProcessId(int h, int* pid)
 {
     if (pid)
@@ -343,6 +406,21 @@ static void MouseAt(float x, float y)
     g_my = y < 0 ? 0 : y >= g_h ? g_h - 1 : (int)y;
 }
 
+// Mouse messages go to the window that captured the mouse, or else to the text box under it.
+static void PostMouse(unsigned m, int wp)
+{
+    int h = Find(g_capture) ? g_capture : g_main;
+    if (h != g_capture)
+        for (size_t i = 0; i < g_win.size(); i++) {
+            const Win& w = g_win[i];
+            if (w.alive && !w.main && w.visible && g_mx >= w.x && g_mx < w.x + w.w && g_my >= w.y && g_my < w.y + w.h)
+                h = (int)i + 1;
+        }
+    Win* w = Find(h);
+    Post(h, m, wp, Pack(g_mx - (w ? w->x : 0), g_my - (w ? w->y : 0)));
+}
+static int KeyWindow() { return Find(g_focus) ? g_focus : g_main; }
+
 // ---- keyboard
 static int VirtualKey(const SDL_KeyboardEvent& e)
 {
@@ -398,17 +476,17 @@ static void Key(const SDL_KeyboardEvent& e)
     // what the game reads with GetKeyState while it handles this message
     g_keys[vk] = (short)((e.down ? 0x8000 : 0) | ((g_keys[vk] ^ (e.down && !was)) & 1));
     if (e.down)
-        Post(g_main, alt ? WM_SYSKEYDOWN : WM_KEYDOWN, vk, lp);
+        Post(KeyWindow(), alt ? WM_SYSKEYDOWN : WM_KEYDOWN, vk, lp);
     else
-        Post(g_main, alt ? WM_SYSKEYUP : WM_KEYUP, vk, lp);
+        Post(KeyWindow(), alt ? WM_SYSKEYUP : WM_KEYUP, vk, lp);
     if (!e.down || alt)
         return;
     // printable characters arrive as SDL text; these do not
     bool ctrl = g_keys[0x11] < 0;
     if (vk == 13 || vk == 27 || vk == 8 || vk == 9)
-        Post(g_main, WM_CHAR, vk, lp);
+        Post(KeyWindow(), WM_CHAR, vk, lp);
     else if (ctrl && vk >= 'A' && vk <= 'Z')
-        Post(g_main, WM_CHAR, vk - 64, lp);
+        Post(KeyWindow(), WM_CHAR, vk - 64, lp);
 }
 
 // UTF-8 to Windows-1252, a WM_CHAR each
@@ -420,7 +498,7 @@ static void Text(const char* s)
         if (c == SDL_StepUTF8(&e, 0))
             c = 0x80;
         if (c < 0x100)
-            Post(g_main, WM_CHAR, (int)c, 1);
+            Post(KeyWindow(), WM_CHAR, (int)c, 1);
     }
 }
 
@@ -448,7 +526,7 @@ static void Take(SDL_Event& e)
         break;
     case SDL_EVENT_MOUSE_MOTION:
         MouseAt(e.motion.x, e.motion.y);
-        Post(g_main, WM_MOUSEMOVE, MouseKeys(), Pack(g_mx, g_my));
+        PostMouse(WM_MOUSEMOVE, MouseKeys());
         break;
     case SDL_EVENT_MOUSE_BUTTON_DOWN:
     case SDL_EVENT_MOUSE_BUTTON_UP: {
@@ -460,7 +538,7 @@ static void Take(SDL_Event& e)
         unsigned m = vk == 1 ? WM_LBUTTONDOWN : vk == 2 ? WM_RBUTTONDOWN : WM_MBUTTONDOWN;
         // down, up, double click follow each other; every second press of a series is a double click
         m += !e.button.down ? 1 : e.button.clicks % 2 == 0 && (g_window_class.style & 8) ? 2 : 0;
-        Post(g_main, m, MouseKeys(), Pack(g_mx, g_my));
+        PostMouse(m, MouseKeys());
         break;
     }
     case SDL_EVENT_MOUSE_WHEEL: {
@@ -522,7 +600,7 @@ static bool Next(Msg* out, bool remove)
         return true;
     }
     for (size_t i = 0; i < g_win.size(); i++)
-        if (g_win[i].alive && g_win[i].dirty && g_win[i].main) {
+        if (g_win[i].alive && g_win[i].dirty && (g_win[i].main || g_win[i].visible)) {
             m.hwnd = (void*)(i + 1);
             m.message = WM_PAINT;
             *out = m;

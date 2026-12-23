@@ -39,15 +39,13 @@ public:
 // 0x4B3120 — allocate a -0x15 record then configure it with four arguments.
 class T4B3120Target {
 public:
-    void* WndProc_4B3950(PTRINT a1, int a2, PTRINT a3, int a4);
+    void* WndProc_4B3950(PTRINT a1, int a2, PTRINT a3, PTRINT a4);
 };
 
-#ifndef MATCHED_NATIVE
 // 0x4B3220 — pull the window text into the +0x100 buffer (at most +0xFC
 // chars; an overlong text is written back truncated with a beep) and keep the
 // selection length at +0x150.
 extern int (__stdcall *g_61C2F4_e)(void* hwnd, int msg, int* w, int* l);
-#endif
 
 // 0x4B2F60 — panel-edit setup (11 args): record the edit style (+0x12C), max
 // length (+0xFC, +1 for the terminator when positive), font (+0x130) and
@@ -60,7 +58,6 @@ extern int (__stdcall *g_61C2F4_e)(void* hwnd, int msg, int* w, int* l);
 // +0x148 format flags (0x2010 for style 7 else 0x2020; the dead 0x2000 store
 // stays because the if/else assigns in both arms). Returns 1, 0 on failure.
 // Guest-only: the USER32/GDI32 imports are not in the native link.
-#ifndef MATCHED_NATIVE
 extern char s_edit_6536F8[];                                 // "edit"
 extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, UPTRINT w, long l);
 
@@ -71,7 +68,6 @@ extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, UPTRINT w, long l
 
 // 0x4B44F0 — give the edit window the keyboard focus when this panel has it.
 
-#endif
 
 // 0x4B3550 — when the id argument is 0xF029, cancel the timer on the object
 // and re-run the 4B2F30 cleanup.
@@ -121,7 +117,6 @@ extern int g_edit_char_filtered_73E34C;
 // the 0x4B3C30 catalog entry is covered here.
 // Guest-only: the callees (0x4A1C10 as thiscall, 0x4B3220, 0x4B3DB0) and the
 // USER32 slots are not in the native link, and nothing native calls it.
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
@@ -129,9 +124,7 @@ extern int g_edit_char_filtered_73E34C;
 extern int g_664508;
 extern int g_edit_in_wndproc_73E348;
 
-#endif  // MATCHED_NATIVE
 
-#ifndef MATCHED_NATIVE  // guest-only like 0x4B3950 (USER32 imports, 0x73E34C)
 // 0x4B3DB0 — WM_CHAR filter for the edit control (returns 1 to let the key
 // through, 0 to swallow it). The second byte of a refused DBCS lead byte
 // (flag 0x73E34C) is swallowed silently; Tab is swallowed, Enter only passes
@@ -153,7 +146,6 @@ extern int g_edit_in_wndproc_73E348;
 // an inline Beep0() helper for them: identical code (63).
 extern int g_edit_char_filtered_73E34C;
 extern char s_10_653700[];                                  // "10"
-#endif  // MATCHED_NATIVE
 
 // 0x4B4030 — pnl_edit::draw: clear +0x38; when visible, pre-draw (slot +0x28)
 // and paint the background (focused +0x10C: the +0x128 colour's palette
@@ -164,14 +156,12 @@ extern char s_10_653700[];                                  // "10"
 // shown and invalidated; unfocused it is hidden and
 // its text drawn on the area's DC (shadow +0x11C offset by one, text +0x118).
 // VC6 tail-duplicates the final post-draw into the show-window branch.
-#ifndef MATCHED_NATIVE
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(int pal, unsigned int color);
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(PTRINT dc, PTRINT rgn);
 extern "C" __declspec(dllimport) int __stdcall SelectObject(PTRINT dc, PTRINT obj);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(PTRINT dc, int mode);
 extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(PTRINT dc, unsigned int color);
-#endif  // MATCHED_NATIVE
 
 // ---- from Source/ui/C_pnl_inp.cpp
 #include "C_pnl_inp.hpp"
@@ -338,7 +328,6 @@ void __cdecl sub_4B2F30(void* a1, int a2)
         g_iat_SendMessageA_61C2F4(p, 0x282, (a2 != 0) + 1, 0);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B2F60)
 int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
                          short maxlen, char* text, int style, int a11)
@@ -381,11 +370,10 @@ int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
         formatFlags_148 = 0x2020;
     return 1;
 }
-#endif
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4B3120)
-void* __stdcall sub_4B3120(PTRINT a1, int a2, PTRINT a3, int a4)
+void* __stdcall sub_4B3120(PTRINT a1, int a2, PTRINT a3, PTRINT a4)
 {
     void* p = g_iat_GetWindowLongA_61C370(a1, -0x15);
     if (p)
@@ -423,7 +411,6 @@ void TEditPanel::SetText_4B3160(char* a2)
 }
 
 #pragma function(memset)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B3220)
 void TEditPanel::ReadWindowText_4B3220()
 {
@@ -445,7 +432,6 @@ void TEditPanel::ReadWindowText_4B3220()
         field_150 = end - start;
     }
 }
-#endif
 
 MATCH_FUNC(0x4B32E0)
 PTRINT C_cluster_4B3220::GetText_4B32E0()
@@ -526,7 +512,6 @@ void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
     }
 }
 
-#ifndef MATCHED_NATIVE
 // 0x4B3580 — geometry for the static-text edit: forward the four origin/size
 // words to the matched 4A0630, then if the +0xF8 window exists move it into
 // the panel box (+0x160 border, +0x0C/+0x10 origin, +0x14/+0x18 extent) with
@@ -565,7 +550,6 @@ int TEditPanel::SetPosition_4B3580(int a2, int a3, int a4, int a5)
     field_144 = rect_b_9c - border_160;
     return border_160;
 }
-#endif
 
 #pragma intrinsic(strcpy)
 // 0x4B3690 — slot 8: clear the +0x6c flag then free the +0xf8 block.
@@ -694,9 +678,8 @@ PTRINT TEditPanel::HandleInput_4B3860(PTRINT a1, int a2, unsigned int a3, int a4
     return TPanel::HandleMessage_4A0CD0(a1, a2, a3, a4);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B3950)
-PTRINT TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, PTRINT wparam, unsigned int lparam)
+PTRINT TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, PTRINT wparam, UPTRINT lparam)
 {
     int pt[2];
     int a4;
@@ -817,9 +800,7 @@ PTRINT TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, PTRINT wparam, u
     }
     return r;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 2026-12-22 wave 7 (29 -> 15): the switch `break`s to one `return 1` after it and the refusals `goto reject`
 // (beep, return 0) at the end, as the original's single accept block suggests. The in-switch beep copies of
 // the original are dupB copies of the (15-byte) reject block in place of a `jmp reject`: `goto reject` there
@@ -927,9 +908,7 @@ reject:
     MessageBeep(0xffffffff);
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B4030)
 void TEditPanel::Draw_4B4030()
 {
@@ -1035,10 +1014,8 @@ void TEditPanel::Draw_4B4030()
     }
     EndDraw_2C();
 }
-#endif
 
 #pragma intrinsic(strcpy)
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset, strcpy)
 MATCH_FUNC(0x4B4400)
 char* TEditPanel::GetTrimmed_4B4400(char* out, int n)
@@ -1071,9 +1048,7 @@ char* TEditPanel::GetTrimmed_4B4400(char* out, int n)
     return out;
 }
 #pragma function(memset, strcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B44F0)
 void TEditPanel::SyncFocus_4B44F0()
 {
@@ -1085,15 +1060,12 @@ void TEditPanel::SyncFocus_4B44F0()
             SetFocus(w);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B4520)
 void TEditPanel::MouseDown_4B4520(int a1, int a2, int a3, int a4, int a5)
 {
     MouseDown_4A16C0(a1, a2, a3, a4, a5);
 }
-#endif
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4B4550)
