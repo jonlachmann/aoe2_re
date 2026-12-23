@@ -69,7 +69,7 @@ TDebugLog* TDebugLog::Init_440A90()
     SetTimestamp_440BC0(zero);
     SetDateTime_440C00(zero);
     SetFlush_440CC0(zero);
-    Open_440D40((char*)zero, 1);
+    Open_440D40(0, 1);
     Hook_4378C0_2Arg(this, (PTRINT)g_str_logging_65136C);
     LogTime_440C40();
     return this;
@@ -115,7 +115,7 @@ void TDebugLog::SetToOutput_440B80(int a1)
 }
 
 MATCH_FUNC(0x440BC0)
-void TDebugLog::SetTimestamp_440BC0(PTRINT a1)
+void TDebugLog::SetTimestamp_440BC0(int a1)
 {
     if (logger_2c == 0)
         Hook_4378C0(this, 0x6513a8, sub_440F70(a1));
@@ -126,7 +126,7 @@ void TDebugLog::SetTimestamp_440BC0(PTRINT a1)
 }
 
 MATCH_FUNC(0x440C00)
-void TDebugLog::SetDateTime_440C00(PTRINT a1)
+void TDebugLog::SetDateTime_440C00(int a1)
 {
     if (logger_2c == 0)
         Hook_4378C0(this, 0x6513c4, sub_440F70(a1));
@@ -158,7 +158,7 @@ void TDebugLog::LogTime_440C40()
 }
 
 MATCH_FUNC(0x440CC0)
-void TDebugLog::SetFlush_440CC0(PTRINT a1)
+void TDebugLog::SetFlush_440CC0(int a1)
 {
     if (logger_2c == 0)
         Hook_4378C0(this, 0x651404, sub_440F70(a1));
@@ -169,7 +169,7 @@ void TDebugLog::SetFlush_440CC0(PTRINT a1)
 }
 
 MATCH_FUNC(0x440D00)
-void TDebugLog::SetSequence_440D00(PTRINT a1)
+void TDebugLog::SetSequence_440D00(int a1)
 {
     if (a1 != 0)
     {

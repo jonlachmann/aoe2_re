@@ -108,14 +108,14 @@ public:
     void *f_50;  // +0x50
     void *f_54;  // +0x54
     void *f_58;  // +0x58
-    int f_5c;  // +0x5C
+    PTRINT f_5c;  // +0x5C
     char pad_60[0xC];
     int active_6c;                  // +0x6C
     int visible_70;                  // +0x70
     char pad_74[4];                // +0x74
     int have_focus_78;                  // +0x78
     char pad_7c[0x8c - 0x7c];      // +0x7C..+0x8C
-    int font_8c;                  // +0x8C font
+    PTRINT font_8c;                  // +0x8C font
     int f_90;  // +0x90
     int f_94;  // +0x94
     int f_98;  // +0x98

@@ -303,8 +303,13 @@ class Unit:
     def function(self, f):
         k = self.func(f)
         self.site("R%s " % lvl(f.result_type) + k, f, True)
+        shared = re.match(r"[0-9A-Fa-f]{6}/", k)      # another view of this address may spell a pointer as int
+        if shared and f.result_type.get_canonical().kind == T.POINTER:
+            self.seeds.setdefault("R " + k, "another declaration returns a pointer at %s:%d" % self.where(f)[::2])
         for i, a in enumerate(f.get_arguments()):
             self.site("P%d%s " % (i, lvl(a.type)) + k, a)
+            if shared and a.type.get_canonical().kind == T.POINTER:
+                self.seeds.setdefault("P%d " % i + k, "another declaration takes a pointer at %s:%d" % self.where(a)[::2])
         if f.kind == K.CXX_METHOD and f.is_virtual_method():
             n = len(list(f.get_arguments()))
             for o in overridden(f):

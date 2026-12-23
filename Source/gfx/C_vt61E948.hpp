@@ -30,10 +30,10 @@ public:
     TDebugLog* Init_440A90();
     void SetToFile_440B40(int a1);
     void SetToOutput_440B80(int a1);
-    void SetTimestamp_440BC0(PTRINT a1);
-    void SetDateTime_440C00(PTRINT a1);
-    void SetFlush_440CC0(PTRINT a1);
-    void SetSequence_440D00(PTRINT a1);
+    void SetTimestamp_440BC0(int a1);
+    void SetDateTime_440C00(int a1);
+    void SetFlush_440CC0(int a1);
+    void SetSequence_440D00(int a1);
     void Open_440D40(char* a1, int a2);
     void LogTime_440C40();
     void Close_440F00();
