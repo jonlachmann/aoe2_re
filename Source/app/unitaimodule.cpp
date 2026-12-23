@@ -2872,26 +2872,34 @@ out:
 // (its home slot holds obj). Forcing n's priority alone gives 253 at best. Default arm at 10 places, both `||` arms split, with
 // small edits (280 bodies): 223; 91 instructions differ with registers masked. The original keeps the 0x1F9 copy of
 // ClearTarget / V_54(1) / V_1C between the two halves of its `||` test, and the default and 0x1FB jump there.
+// 2026-12-23 wave 12 (223 -> 195, agent HH): blind rewrite. All arms return on their own; case 0x1F9 writes its two copies of
+// ClearTarget / V_54(1) / V_1C apart (the original has the code inside that test), the V_8C arms test one reason at a time, and the
+// default arm goes to case 0x1FB's copy. One decision is left: C2 ranks `n` at 22 (colour priority), so it gets ebx. Forced to 49 or
+// more (above the vtable temp of the V_1BC call, 48) it gets edi, and all but 60 lines agree: the frame is one dword short (0x2c for
+// 0x30; a slot at +0x24 that nothing touches) and in case 0x2BB the count and the capacity swap ecx/edx, so Remove does not reload
+// the capacity. Every extra copy of the V_1C(n) tail adds 6 to `n` (own copies everywhere: 40, not enough).
 WIP_FUNC(0x417A40)
+
 int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
 {
     S417A40AI* self = (S417A40AI*)this;
-    int caller;
-    int busy = 0;
+    int id;
+    int inGroup = 0;
     S417A40Grp* grp = 0;
     if (self->unit_04->field_78 != -1) {
-        grp = ((S417A40Grp*)self->unit_04->owner_0c->world_8c->FindEffect_5EB0F0(self->unit_04->field_78));
-        if (grp != 0 && (grp->F_46E810(0) == 0 || grp->field_f4 == 1))
-            busy = 1;
+        grp = (S417A40Grp*)self->unit_04->owner_0c->world_8c->FindEffect_5EB0F0(self->unit_04->field_78);
+        if (grp && (grp->F_46E810(0) == 0 || grp->field_f4 == 1))
+            inGroup = 1;
     }
     S417A40Obj* tgt = 0;
     if (self->target_34 > -1)
-        tgt = ((S417A40Obj*)self->unit_04->owner_0c->world_8c->GetObject_5EA420(self->target_34));
-
+        tgt = (S417A40Obj*)self->unit_04->owner_0c->world_8c->GetObject_5EA420(self->target_34);
     switch (n->type_8) {
+    default:
+            goto tail;
     case 500:
     case 527: {
-        int already = self->Contains(n->caller_0);
+        int known = self->Contains(n->caller_0);
         self->V_1C(n);
         self->F_413580(n);
         self->unit_04->owner_0c->Notify_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x201, n->caller_0, 0, 0);
@@ -2903,39 +2911,40 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
             return 4;
         }
         S417A40Obj* obj = self->Lookup_419790(n->caller_0);
-        if (obj == 0)
-            break;
+        if (!obj)
+            return 2;
         if (self->unit_04->owner_0c->IsSelf_4AAEE0(obj->owner_0c->player_id) == 1)
-            break;
-        if (!already && self->unit_04->owner_0c->Get_48F970() == 0 && self->target_34 != n->caller_0 && !busy)
+            return 2;
+        if (!known && !self->unit_04->owner_0c->Get_48F970() && self->target_34 != n->caller_0 && !inGroup)
             self->F_417250(n->caller_0);
         if (self->field_30 == 600 && self->target_34 == n->caller_0)
-            break;
-        if (self->order_28 != -1 && self->order_28 != 0x2C7 && self->unit_04->owner_0c->Get_48F970() == 0)
-            break;
-        if (grp != 0 && U417A40(self)->owner_0c->Get_48F970() == 0 && grp->F_46E810(1) == 0)
-            break;
-        if (self->unit_04->owner_0c->Get_48F970() == 1 && self->order_28 == 0x2C1 && obj->owner_0c->player_id != 0)
-            break;
-        caller = n->caller_0;
+            return 2;
+        if (self->order_28 != -1 && self->order_28 != 0x2c7 && !self->unit_04->owner_0c->Get_48F970())
+            return 2;
+        if (grp && !self->unit_04->owner_0c->Get_48F970() && !grp->F_46E810(1))
+            return 2;
+        if (self->unit_04->owner_0c->Get_48F970() == 1 && self->order_28 == 0x2c1 && obj->owner_0c->player_id != 0)
+            return 2;
+        id = n->caller_0;
         if (self->field_18c == -1) {
-            if (tgt != 0)
-                self->field_18c = PickTarget_413810(((RGE_Action_Object*)tgt)->Position_407CB0(), 0, 0, 0, &caller, 1, 1, 0);
+            if (tgt)
+                self->field_18c = PickTarget_413810(((RGE_Action_Object*)tgt)->Position_407CB0(), 0, 0, 0, &id, 1, 1, 0);
             else
-                self->field_18c = PickTarget_413810(unit_04->Position_407CB0(), 0, 0, 0, &caller, 1, 1, 0);
+                self->field_18c = PickTarget_413810(unit_04->Position_407CB0(), 0, 0, 0, &id, 1, 1, 0);
         }
         if (self->field_18c == -1 && self->target_34 == -1 && self->order_28 == -1 && self->field_30 == -1) {
             if (self->unit_04->V_118() < 0.0000001f)
-                break;
-            return self->V_A0(1, -1) == 1 ? 3 : 2;
+                return 2;
+            if (self->V_A0(1, -1) == 1)
+                return 3;
+            return 2;
         }
         if (self->field_18c != n->caller_0)
-            break;
-        int tmp1 = n->caller_0;
-        int r = self->unit_04->V_1BC(tmp1, self->unit_04->V_128(), 0, -1, -1, 0);
-        if (tgt == 0) {
-            if (r == 1) {
-                if (self->order_28 == 0x2C7)
+            return 2;
+        int path = self->unit_04->V_1BC(n->caller_0, self->unit_04->V_128(), 0, -1, -1, 0);
+        if (!tgt) {
+            if (path == 1) {
+                if (self->order_28 == 0x2c7)
                     self->F_419820();
                 if (self->V_58(n->caller_0, 1) == 1)
                     self->order_28 = -1;
@@ -2945,185 +2954,205 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
                 self->V_A0(1, -1);
             return 3;
         }
-        if (r == 0)
-            break;
-        short t = tgt->master_08->cls_16;
-        if ((t == 3 || t == 0x1B || t == 0x34) && self->unit_04->owner_0c->Get_48F970() == 0) {
-            if (self->order_28 == 0x2C7)
+        if (!path)
+            return 2;
+        short cls = tgt->master_08->cls_16;
+        if ((cls == 3 || cls == 0x1b || cls == 0x34) && !self->unit_04->owner_0c->Get_48F970()) {
+            if (self->order_28 == 0x2c7)
                 self->F_419820();
             if (self->V_58(n->caller_0, 1) == 1)
                 self->order_28 = -1;
             return 3;
         }
         if (self->unit_04->owner_0c->Get_48F970() != 1)
-            break;
+            return 2;
         if (tgt->master_08->id_10 == 0x114)
-            break;
+            return 2;
         if (tgt->master_08->cls_16 == 0x34 && obj->master_08->cls_16 == 0x34)
-            break;
-        if (obj->master_08->type == 0x3C)
-            break;
+            return 2;
+        if (obj->master_08->type == 0x3c)
+            return 2;
         if (obj->master_08->cls_16 == 0x34) {
-            short ut = self->unit_04->master_08->cls_16;
-            if (ut != 0xD && ut != 0x36 && ut != 0x16)
-                break;
+            short mine = self->unit_04->master_08->cls_16;
+            if (mine != 13 && mine != 54 && mine != 22)
+                return 2;
         }
-        char tgtAct = tgt->Act_52BDA0() != 0 && tgt->Act_52BDA0()->V_C0(U417A40(self)->id_04, 1) != 0;
-        if ((tgt->V_124() == 0.0f || self->unit_04->V_120(tgt) == 0.0f) && !tgtAct && r == 1) {
-            if (self->order_28 == 0x2C7)
+        char tgtHits = tgt->Act_52BDA0() && tgt->Act_52BDA0()->V_C0(self->unit_04->id_04, 1);
+        if ((tgt->V_124() == 0.0f || self->unit_04->V_120(tgt) == 0.0f) && !tgtHits && path == 1) {
+            if (self->order_28 == 0x2c7)
                 self->F_419820();
             if (self->V_58(n->caller_0, 1) == 1)
                 self->order_28 = -1;
         }
-        float d1 = tgt->V_120(self->unit_04);
-        float q1;
-        if (d1 > 0.0f)
-            q1 = tgt->f_30 / d1;
+        float tgtTime;
+        float dmg = tgt->V_120(self->unit_04);
+        if (dmg > 0.0f)
+            tgtTime = tgt->f_30 / dmg;
         else
-            q1 = 25000.0f;
-        char objAct = obj->Act_52BDA0() != 0 && obj->Act_52BDA0()->V_C0(self->unit_04->id_04, 1) != 0;
-        float d2 = obj->V_120(self->unit_04);
-        float q2;
-        if (d2 > 0.0f)
-            q2 = obj->f_30 / d2;
+            tgtTime = 25000.0f;
+        char objHits = obj->Act_52BDA0() && obj->Act_52BDA0()->V_C0(self->unit_04->id_04, 1);
+        float objTime;
+        dmg = obj->V_120(self->unit_04);
+        if (dmg > 0.0f)
+            objTime = obj->f_30 / dmg;
         else
-            q2 = 25000.0f;
-        if (tgtAct)
+            objTime = 25000.0f;
+        if (tgtHits)
             break;
-        if (!(q2 < q1) && !objAct)
-            break;
-        if (r != 1)
-            break;
-        if (self->order_28 == 0x2C7)
-            self->F_419820();
-        if (self->V_58(n->caller_0, 1) == 1) {
-            self->order_28 = -1;
+        if ((objTime < tgtTime || objHits) && path == 1) {
+            if (self->order_28 == 0x2c7)
+                self->F_419820();
+            if (self->V_58(n->caller_0, 1) == 1)
+                self->order_28 = -1;
+        }
+        return 2;
+    }
+    case 506: {
+        if (self->order_28 != -1 || (grp && grp->field_33c != -1)) {
+            self->hx_16c = self->unit_04->x_38;
+            self->hy_170 = self->unit_04->y_3c;
+        }
+        if (self->order_28 == 0x2bc && n->p1_c == 600) {
+            int r = self->V_D8(0);
+            if (r == 6)
+                return 13;
+            if (r == 5) {
+                self->ClearTarget_416D20();
+                self->V_54(0);
+            }
             return 2;
+        }
+        if ((self->order_28 != -1 && self->field_30 == n->p1_c && self->field_30 + 100 == self->order_28) ||
+            (self->order_28 == -1 && self->field_30 == n->p1_c)) {
+            self->ClearTarget_416D20();
+            self->V_54(1);
+            return 2;
+        }
+        if (self->order_28 == 0x2d4 && n->p1_c == 0x262) {
+            self->ClearTarget_416D20();
+            self->V_54(0);
+            return 2;
+        }
+        if (self->order_28 == 0x2bd && n->p1_c == 0x262) {
+            self->F_412BF0(-1);
+            return 2;
+        }
+        if (n->p1_c == 600) {
+            self->ClearTarget_416D20();
+            self->V_54(1);
         }
         break;
     }
-    case 0x1FA:
-        if (self->order_28 != -1 || (grp != 0 && grp->field_33c != -1)) {
-            self->hx_16c = self->unit_04->x_38;
-            self->hy_170 = self->unit_04->y_3c;
-        }
-        if (self->order_28 == 0x2BC && n->p1_c == 600) {
-            int k = self->V_D8(0);
-            if (k == 6)
-                return 0xD;
-            if (k == 5) {
-                self->ClearTarget_416D20();
-                self->V_54(0);
-                return 2;
-            }
-        } else if ((self->order_28 != -1 && self->field_30 == n->p1_c && self->field_30 + 100 == self->order_28)
-                   || (self->order_28 == -1 && self->field_30 == n->p1_c)) {
-            self->ClearTarget_416D20();
-            self->V_54(1);
-            break;
-        } else if (self->order_28 == 0x2D4 && n->p1_c == 0x262) {
-            self->ClearTarget_416D20();
-            self->V_54(0);
-            return 2;
-        } else if (self->order_28 == 0x2BD && n->p1_c == 0x262) {
-            self->F_412BF0(-1);
-            return 2;
-        } else if (n->p1_c == 600) {
-            self->ClearTarget_416D20();
-            self->V_54(1);
-            return 2;
-        }
-        break;
-    case 0x1F9:
-        if (self->order_28 == 0x2DA)
+    case 505: {
+        if (self->order_28 == 0x2da)
             self->unit_04->owner_0c->Notify_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
-        if (self->order_28 != -1 || (grp != 0 && grp->field_33c != -1)) {
+        if (self->order_28 != -1 || (grp && grp->field_33c != -1)) {
             self->hx_16c = self->unit_04->x_38;
             self->hy_170 = self->unit_04->y_3c;
         }
-        if ((self->order_28 == 0x2BC || self->field_30 == 600) && n->p1_c == 600) {
-            int k = self->V_D8(0);
-            if (k == 5) {
-                if (self->unit_04->owner_0c->Get_48F970() != 0
-                    && self->V_8C(self->tx_3c, self->ty_40, self->tz_44, self->range_48 + 2.0f, 1, 0) != 0) {
-                    self->field_50 = self->order_28;
-                    self->order_28 = -1;
-                    self->field_2c = -1;
+        if ((self->order_28 == 0x2bc || self->field_30 == 600) && n->p1_c == 600) {
+            int r = self->V_D8(0);
+            if (r == 5) {
+                if (self->unit_04->owner_0c->Get_48F970() == 0) {
+                    self->ClearTarget_416D20();
+                    self->V_54(1);
                     return 2;
                 }
-                self->ClearTarget_416D20();
-                self->V_54(1);
+                if (self->V_8C(self->tx_3c, self->ty_40, self->tz_44, self->range_48 + 2.0f, 1, 0) == 0) {
+                    self->ClearTarget_416D20();
+                    self->V_54(1);
+                    return 2;
+                }
+                self->field_50 = self->order_28;
+                self->order_28 = -1;
+                self->field_2c = -1;
                 return 2;
             }
-            if (k == 6)
-                return 0xD;
-        } else if ((self->order_28 != -1 && self->field_30 + 100 == self->order_28)
-                   || (self->order_28 == -1 && self->field_30 == n->p1_c)) {
+            if (r == 6)
+                return 13;
+            break;
+        }
+        if (self->order_28 != -1 && self->field_30 + 100 == self->order_28) {
             self->ClearTarget_416D20();
             self->V_54(1);
             self->V_1C(n);
             return 2;
-        } else if (self->order_28 == 0x2D4 && n->p1_c == 0x262) {
+        }
+        if (self->order_28 == -1 && self->field_30 == n->p1_c) {
+            self->ClearTarget_416D20();
+            self->V_54(1);
+            self->V_1C(n);
+            return 2;
+        }
+        if (self->order_28 == 0x2d4 && n->p1_c == 0x262) {
             self->ClearTarget_416D20();
             self->V_54(0);
             self->V_1C(n);
             return 2;
-        } else if (self->order_28 == 0x2BD && n->p1_c == 0x262) {
+        }
+        if (self->order_28 == 0x2bd && n->p1_c == 0x262) {
             self->F_412BF0(-1);
             return 2;
-        } else if (n->p1_c == 600) {
+        }
+        if (n->p1_c == 600) {
             self->ClearTarget_416D20();
             self->V_54(1);
-            return 2;
         }
-        break;
-    default:
-        self->ClearTarget_416D20();
-        self->V_54(1);
-        self->V_1C(n);
         return 2;
-    case 0x1FB:
-        if (self->order_28 == 0x2BC && n->p1_c == 600) {
+    }
+    case 507: {
+        if (self->order_28 == 0x2bc && n->p1_c == 600) {
             if (self->V_D8(0) == 5) {
-                if (U417A40(self)->owner_0c->Get_48F970() != 0
-                    && self->V_8C(self->tx_3c, self->ty_40, self->tz_44, self->range_48 + 2.0f, 1, 0) != 0) {
-                    self->field_50 = self->order_28;
-                    self->order_28 = -1;
-                    self->field_2c = -1;
+                if (self->unit_04->owner_0c->Get_48F970() == 0) {
+                    self->ClearTarget_416D20();
+                    self->V_54(1);
                     return 2;
                 }
-                self->ClearTarget_416D20();
-                self->V_54(1);
+                if (self->V_8C(self->tx_3c, self->ty_40, self->tz_44, self->range_48 + 2.0f, 1, 0) == 0) {
+                    self->ClearTarget_416D20();
+                    self->V_54(1);
+                    return 2;
+                }
+                self->field_50 = self->order_28;
+                self->order_28 = -1;
+                self->field_2c = -1;
                 return 2;
             }
-        } else if ((self->order_28 != -1 && self->field_30 + 100 == self->order_28)
-                   || (self->order_28 == -1 && self->field_30 == n->p1_c)) {
+            return 2;
+        }
+        if ((self->order_28 != -1 && self->field_30 + 100 == self->order_28) ||
+            (self->order_28 == -1 && self->field_30 == n->p1_c)) {
+tail:
             self->ClearTarget_416D20();
             self->V_54(1);
             self->V_1C(n);
-            return 2;
-        } else if (self->order_28 == 0x2D4 && n->p1_c == 0x262) {
+            break;
+        }
+        if (self->order_28 == 0x2d4 && n->p1_c == 0x262) {
             self->ClearTarget_416D20();
             self->V_54(0);
             self->V_1C(n);
             return 2;
-        } else if (self->order_28 == 0x2BD && n->p1_c == 0x262) {
+        }
+        if (self->order_28 == 0x2bd && n->p1_c == 0x262) {
             self->F_412BF0(-1);
             return 2;
-        } else if (n->p1_c == 600) {
+        }
+        if (n->p1_c == 600) {
             self->ClearTarget_416D20();
             self->V_54(1);
-            return 2;
         }
-        break;
-    case 0x202: {
+        return 2;
+    }
+    case 514: {
         int act = self->field_30;
-        if (act == 0x25D || act == 0x26F || act == 0x276) {
-            int a, b;
+        if (act == 0x25d || act == 0x26f || act == 0x276) {
+            int a;
+            int b;
             if (self->V_44(&a, &b, 1) == 1) {
                 self->F_4156B0(a, b);
-                float sx = self->tx_3c;
-                float sy = self->ty_40;
+                float tx = self->tx_3c;
+                float ty = self->ty_40;
                 if (self->V_7C(a, b, 1) == 0) {
                     self->ClearTarget_416D20();
                     self->V_54(1);
@@ -3131,43 +3160,43 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
                 }
                 self->field_30 = act;
                 if (act == 0x276) {
-                    self->tx_3c = sx;
-                    self->ty_40 = sy;
+                    self->tx_3c = tx;
+                    self->ty_40 = ty;
                 }
                 return 3;
             }
-            if (self->order_28 == 0x2DA) {
+            if (self->order_28 == 0x2da) {
                 self->unit_04->owner_0c->Notify_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
                 self->hx_16c = self->unit_04->x_38;
                 self->hy_170 = self->unit_04->y_3c;
             }
-        } else {
-            if (act != 0x261)
-                break;
-            int id = self->field_38;
-            if (id == -1)
-                id = self->field_5c;
-            int r = self->V_BC(id);
-            if (r != -1)
-                r = self->V_40(r, n->p3_14, -1, 0);
+        } else if (act == 0x261) {
+            int type = self->field_38;
+            if (type == -1)
+                type = self->field_5c;
+            int id = self->V_BC(type);
+            if (id != -1)
+                id = self->V_40(id, n->p3_14, -1, 0);
             else
-                r = self->V_3C(id, -1, -1, -1, -1, 0);
-            if (r != -1 && self->V_64(r, 1) == 1)
+                id = self->V_3C(type, -1, -1, -1, -1, 0);
+            if (id != -1 && self->V_64(id, 1) == 1)
                 return 3;
+        } else {
+            return 2;
         }
         self->ClearTarget_416D20();
         self->V_54(1);
         self->V_1C(n);
         return 2;
     }
-    case 0x20B:
+    case 523:
         self->unit_04->V_1B4();
         self->ClearTarget_416D20();
         self->V_54(1);
         self->F_419700(time);
         self->field_10 = 0;
         return 2;
-    case 0x1FE:
+    case 510:
         self->unit_04->V_1B4();
         self->ClearTarget_416D20();
         self->V_54(1);
@@ -3176,13 +3205,13 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
         self->AddUnique(n->caller_0);
         self->unit_04->V_108(1);
         return 2;
-    case 0x2BB:
+    case 699:
         if (self->Contains(n->caller_0))
             self->Remove(n->caller_0);
-        break;
-    case 0x1F6: case 0x1F7: case 0x1F8: case 0x1FC: case 0x1FD: case 0x1FF: case 0x200: case 0x203:
-    case 0x259: case 0x25A: case 0x25B: case 0x25C: case 0x25D: case 0x25E: case 0x25F: case 0x260:
-    case 0x261: case 0x262: case 0x265: case 0x266: case 0x267: case 0x268: case 0x269:
+        return 2;
+    case 502: case 503: case 504: case 508: case 509: case 511: case 512: case 515:
+    case 601: case 602: case 603: case 604: case 605: case 606: case 607: case 608: case 609: case 610:
+    case 613: case 614: case 615: case 616: case 617:
         break;
     }
     return 2;
