@@ -8,18 +8,18 @@ This replaces the approach in `docs/agent_plan.md` (2026-11-23), which planned t
 
 | | |
 |---|---|
-| Game functions matched | 7000 of 7042 (42 WIP left) |
+| Game functions matched | 7030 of 7041 (11 WIP left, evening of 2026-12-23) |
 | Verified, including CRT | 98.0% of functions (410 of 487 CRT bodies byte-identical) |
-| Native probe build | 347 matched objects compile with clang and link, with stubs |
+| Native probe build | 347 matched objects compile with clang and link; 226 names are still stubs |
 | Platform surface | 13 DLLs, about 250 Win32 / DirectX imports (`docs/platform_imports.md`) |
 
-- **The source is complete in a functional sense already.** Every game function has a body in `Source/`. WIPs are meant to be logic-identical and differ only in codegen. So the port does not have to wait for the last 42 matches. It only needs the logic to be right.
-- **The native build runs the real `WinMain` up to opening the window** (`Scripts/build_matched.sh`, then `Scripts/run_native.sh`; no emulation layer):
+- **The source is complete in a functional sense already.** Every game function has a body in `Source/`. WIPs are meant to be logic-identical and differ only in codegen. So the port does not have to wait for the last matches. It only needs the logic to be right.
+- **The native build opens its window and runs the menus** (`Scripts/build_matched.sh`, then `Scripts/run_native.sh`; no emulation layer). A random map generates to the end; the first world update crashes. See "Screens and the world" below.
   - **Calls bind by address.** Matched files name a function through whatever class they saw it with. `Scripts/native_bind.py` reads every signature from clang's IR and generates a typed forwarder from each such name to the body at that address (about 1,280). The rest are stubs that print `stub: NAME` on first use (`AOE_STUB_ABORT=1` stops there); `build/matched/stubs.txt` lists them with the reason.
   - **Globals are in host layout.** `Scripts/native_data.py` writes each one from the exe's data with its declared type: 4-byte pointers and `long`s widened, pointers resolved to named globals, function bodies, imports and vtable slots.
-  - **C library and files are native:** `Source/host/matched_crt.cpp`, `Source/host/matched_files.cpp`, `Scripts/host_symbols.txt`. `vsprintf` is still a stub (reason in the first file's header). The archive reader, the inflater (zlib) and the game's own compressor are tested on the user's data (`Scripts/matched_files_test.cpp`): every entry of the five archives reads back, and recompressing `empires2.dat` gives the shipped file byte for byte.
+  - **C library and files are native:** `Source/host/matched_crt.cpp`, `Source/host/matched_files.cpp`, `Scripts/host_symbols.txt`. A variadic body forwards with `VSPRINTF(out, fmt)` (`Source/crt/crt_callees.hpp`). The archive reader, the inflater (zlib) and the game's own compressor are tested on the user's data (`Scripts/matched_files_test.cpp`): every entry of the five archives reads back, and recompressing `empires2.dat` gives the shipped file byte for byte.
   - It is compiled with VC6's rules (`-fno-strict-aliasing -fwrapv -ffp-contract=off -ffp-eval-method=double`).
-  - About 2,900 `#ifndef MATCHED_NATIVE` guards still hide declarations and some 380 bodies: constructors and destructors on stand-in base classes (they need the real class hierarchy), bodies that keep pointers in `int` (Phase 3), Windows / DirectPlay code (platform phase), x86 assembly.
+  - About 230 `MATCHED_NATIVE` guards are left in 76 files (2,900 at the start). What remains is mostly host and platform code, x86 assembly and the disc check.
   - About 126 calls pass no `this` or an argument too few: the original left the value in a register. They need a source fix, not a binding.
 - **A wrong call can look right.** The compressor first linked one helper to a stub: output still unpacked correctly, only twice the size. Compare with the original's output (the exe's own code runs under unicorn), not just a round trip.
 - **The lifted game is a working oracle.** `Source/lifted` on win32hle (SDL2-compat on SDL3) boots on macOS and plays Random Map. It is native code we can instrument, which makes it the cheapest reference to diff a port against.
@@ -92,7 +92,7 @@ Phases 1–4 can start now, alongside the last matching. Only Phase 0 depends on
 
 ### Phase 0: finish matching, and relink with VC6 (ongoing)
 
-- Finish the 76 WIPs.
+- Finish the remaining WIPs.
 - Separately, link the whole VC6 object set (matched code, WIPs, the reconstructed CRT) into an exe and run it under Wine.
 
 This is the classic decomp milestone. It proves nothing is missing and that the WIPs behave the same, before any porting starts.
@@ -129,6 +129,18 @@ Audit with the compiler and scripts:
 - About 610 pointer→int and 560 int→pointer casts (clang's count, 2026-12-23): use `PTRINT` (`Source/ptrint.h`) or the real pointer type.
 - Pointers kept in `int` fields: list nodes, user data, `lParam`.
 - Any file I/O that reads or writes whole structs holding pointers.
+
+**The source itself becomes 64-bit clean** (user, 2026-12-23: no WebAssembly or other 32-bit container). One real class per object, pointer fields declared as pointers. Under VC6 a pointer and an `int` give the same code, so nearly all of this is free.
+
+How to convert a class, and the checks that find what the compiler does not:
+
+- `Source/ptrint.h`: `PTRINT` for an integer that holds a pointer, `PAD(vc6, native)` for padding in a partial view, `OFF(CLASS, vc6, native)` for a raw offset. An object id is an `int`, never `PTRINT`: an id of -1 passed as `int` to a 64-bit parameter arrives as 0xFFFFFFFF.
+- Views of one object share a field list (`*_fields.inc`). A stand-in's size is `sizeof(RealClass)` where the class is visible. `Scripts/view_pads.py` computes the pads of the rest from `data/types/view_classes.json`.
+- `Scripts/audit_sizes.py`: allocations smaller than the native class.
+- `Scripts/check_widths.py`: virtual calls whose view passes 32 bits where the body takes 64, or the reverse. VC6 cannot tell them apart, so these match and still crash. Past the eighth argument one wrong width shifts all later ones. Run it after a native build.
+- `Scripts/check_args.py`: the same for int against float.
+- `data/folded.json`: which class owns the native body of a function the linker folded.
+- A header edit can move VC6's symbol numbering and break an unrelated match in the same file (0x41BC80, 0x51A2E0, 0x556D50, 0x501120). Unused `extern` declarations at the top of the file bring it back. Run the whole `match.py`.
 
 **The startup path is done (2026-12-23).** The native game runs its own `WinMain`, both game-object constructors, registry, debug log, command line and window class, and stops at `CreateWindowExA`: the first thing the SDL3 backend has to supply. What that took, and how to do the next class:
 
@@ -167,15 +179,36 @@ Add a small `Source/platform/` interface under the engine's platform classes. Un
 **The window and input step is done (2026-12-23).** With SDL3 installed (`SDL3=PREFIX`, otherwise searched in the usual places) `Scripts/build_matched.sh` builds `Source/platform/` and the native game opens its window, runs the original `Setup`, window procedure, message loop and idle tick, shows its frames and exits cleanly when closed. Without SDL3 those calls stay stubs.
 
 - `window.cpp`: the Win32 window, message, timer, mouse, keyboard and cursor calls the game makes. SDL events become messages for the game's own window procedure. Focus changes from SDL are posted, never sent, because they can arrive while a handler runs.
-- `video.cpp`: small DirectDraw objects behind the game's existing calls, with surfaces in memory and the 8-bit primary shown through its palette. **This departs from D2:** `TDrawSystem` stays as it is, since its original code works and only a few DirectDraw calls are under it. Surface `GetDC` fails for now, so there is no text (D3).
+- `video.cpp`: small DirectDraw objects behind the game's existing calls, with surfaces in memory and the 8-bit primary shown through its palette. **This departs from D2:** `TDrawSystem` stays as it is, since its original code works and only a few DirectDraw calls are under it. 
+- `text.cpp`: device contexts, fonts and text, rasterised by FreeType one bit per pixel, with heights computed as GDI does (D3). `AOE_FONTS` points at another font folder.
+- `audio.cpp`: sound buffers and the music stream. `edit.cpp`: the text input control.
 - `net.cpp`: the network seam. The communications object, its command queue, speed control, sync checker and lobby handler are the matched code; the game reaches DirectPlay, COM and Winsock only through the functions in this file, which report "no service" for now. A DirectPlay over sockets returns objects with the interfaces of `game/dplay.hpp` from here.
 - `Scripts/platform_test.cpp` checks events, messages and blits on SDL's dummy display in every build. `AOE_SHOT=FILE.bmp` saves the frame once a second and `AOE_QUIT_AFTER=SECONDS` presses the close button. Screenshots hold game content: never commit them.
 - `Scripts/native_varargs.pl` corrects variadic calls made through fixed-argument casts, which arm64 passes differently.
 - A vtable slot whose function has no native body now reports itself as `stub: 0xADDR (through a table)`.
-- **Still switched off natively:** `SetupGame` (0x5B17D0) returns before the first UI screen, so the frame is black. Also the panel part of `SetupBlankScreen`, the fonts, and the game's destructor (0x5B1190).
 - **Drawing routines (done):** `crt/this_cod_native.hpp` holds C bodies for the assembly in `crt/this_cod_asm.cpp` (sprite decoder, line, occlusion outline). `Scripts/blit_test.py` runs random sprites through them and through the original code in an emulator and compares every pixel, in every build. The file's header lists the two known differences, both a few pixels at run edges.
-- **Next, the first menu:** past the early return, `SetupGame` first stops in the hotkey table (`THotkeyTable`, 0x53A1C0), whose pointer tables are still laid out for 32 bits. The menu screens need the same treatment, then text (D3). `NOSTARTUP` on the command line skips the intro movie and opens the main menu directly. `view.cpp` (the map) comes after the menus.
 - **Reference:** reG2 (the GTA2 port in the sibling `gta2_re` project) has the same shape: a compat layer under the Win32 names on SDL3 (`Port/compat`), and `Port/docs/64bit.md` for file formats that hold 4-byte pointers.
+
+**Screens and the world (2026-12-23).**
+
+| | State |
+|---|---|
+| Main menu, single player settings, campaigns, saved games, options, hotkeys, history, custom scenario | Work by clicking; frames looked at |
+| Multiplayer, zone and editor lists | Open and work; no network service behind them |
+| Credits, in-game menu, about, save game | Draw correctly when opened by force |
+| Achievements, diplomacy, chat | Tried only with a made-up world |
+| Technology tree | Frame is black: needs civilisation data |
+| Data file, civilisations, sprites, players, random map | Load and generate to the end; the content of the map is not checked yet |
+| First world update | Crashes: the current blocker |
+| In-game screen | Compiles and matches, never run natively |
+| Intro movies | Stub |
+
+Tests without a hand on the mouse:
+
+- `AOE_INPUT="3 move X,Y; 6 click X,Y; 7 key 27; 8 text Anna; 9 shot /abs/FILE.bmp"`: timed input, seconds first.
+- `AOE_TEST_WORLD=SECONDS` starts a random map without the menus (`AOE_TEST_MAP`, `AOE_TEST_SIZE`, `AOE_TEST_PLAYERS`).
+
+The disc check (`CheckCD_41F0C0`) answers yes natively: the installed files stand for the disc. Keep that guard.
 
 ### Phase 5: platform matrix and packaging (after Phase 4)
 
