@@ -6,12 +6,14 @@
 
 #include "Function.hpp"
 
-class C_vt61DEB8_Drawer;
+class RGE_Sprite;
+class RGE_Color_Table;
+class TDrawArea;
 // vtable 0x61DE70 (was C_vt61DE70)
 class RGE_Active_Sprite {
 public:
     char pad_00[4];
-    C_vt61DEB8_Drawer* sprite_04;                 // +0x04 graphic / sprite drawer (C_vt61DEB8_Gfx)
+    RGE_Sprite* sprite_04;        // +0x04 graphic
     char pad_08[4];
     int x_0C;                 // +0x0C draw offset x
     int y_10;                 // +0x10 draw offset y
@@ -23,11 +25,11 @@ public:
     void Init_41ADA0();
     void M_41ADB0(int a, int b);
     void Save_41ADD0(int fd);
-    void M_41AED0(short a1, int x, int y, int a4, int a5, int view);
-    void M_41AF10(short a1, int a2, int a3, int a4, int a5, char a6);
-    char M_41AFD0(int a1, int a2, int a3, int a4, int a5);
-    void Draw_41AE50(short facing, int x, int y, int a4, int a5, int a6,
-                     int a7, struct C_vt61DEB8_View* view);
+    void M_41AED0(short a1, int x, int y, RGE_Color_Table* pal, TDrawArea* area, int view);
+    void M_41AF10(short a1, int x, int y, RGE_Color_Table* pal, TDrawArea* area, char skip);
+    char M_41AFD0(short* minx, short* miny, short* maxx, short* maxy, int a5);
+    void Draw_41AE50(short facing, int x, int y, int x0, int y0, RGE_Color_Table* pal,
+                     TDrawArea* area, struct C_vt61DEB8_View* view);
     void SetFrame_41AF50(unsigned short v);
     void Shadow_41AF60(short facing, struct C_vt61DEB8_View* view);
     bool M_41AF90(int unused);

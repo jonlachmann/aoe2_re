@@ -6,13 +6,13 @@
 #include "C_vt61DE70.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61DEB8.hpp"
+#include "sim/C_cluster_525610.hpp"   // RGE_Sprite
 
 // Scalar deleting destructor wrappers.
 
 // 0x41AC60 — constructor: vtable, graphic, a random start frame for
 // graphics flagged 4 (rand() * frames / 0x7FFF, clamped to the last frame),
 // and with `shadow` the graphic's 0x525880 setup at (a2, a3).
-class G41AC60 { public: void Sound_525880(int a1, int a2, int a3, int a4, int a5, int a6); };
 
 // 0x41AD20 — load ctor: vtable, kind 1, the graphic by saved id from the
 // table (-1 = none), then the draw offset, frame and owner-only flag.
@@ -34,11 +34,6 @@ extern float g_save_version_6611fc;
 // 0x41B000 / 0x41B010 — sprite accessors through the +0x04 graphic object
 // (0x526430 byte, 20 when absent; 0x5267D0 int, 0 when absent). +0x04 holds a
 // guest pointer in an int field, so the bodies are guest-only.
-#ifndef MATCHED_NATIVE
-#include "sim/C_cluster_525610.hpp"   // folded: CC40Sprite, G41A760, S406830, T48F6A0Sub, T48F860Sub, T526430
-#include "sim/C_cluster_525610.hpp"
-
-#endif
 
 // WIP: original keeps `gfx` in eax and copies it to edi only inside the
 // frame branch (mov edi,eax after the flag test); ours holds it in edi from
@@ -59,7 +54,7 @@ RGE_Active_Sprite* RGE_Active_Sprite::Ctor_41AC60(int gfx, int a2, int a3, unsig
 {
     *(int*)this = 0x61de70;
     *((unsigned char*)this + 8) = 1;
-    sprite_04 = (C_vt61DEB8_Drawer*)gfx;
+    sprite_04 = (RGE_Sprite*)gfx;
     x_0C = 0;
     y_10 = 0;
     frame_14 = 0;
@@ -71,7 +66,7 @@ RGE_Active_Sprite* RGE_Active_Sprite::Ctor_41AC60(int gfx, int a2, int a3, unsig
     } else
         frame_14 = 0;
     if (shadow && sprite_04)
-        ((G41AC60*)sprite_04)->Sound_525880(0, 1, a2, a3, 0, 0);
+        sprite_04->Sound_525880(0, 1, a2, (RGE_Static_Object*)a3, 0, 0);
     return this;
 }
 
@@ -92,7 +87,7 @@ RGE_Active_Sprite* RGE_Active_Sprite::Load_41AD20(int fd, int* gfx_table)
     *((unsigned char*)this + 8) = 1;
     sub_4BE980(fd, &id, 2);
     if (id >= 0)
-        sprite_04 = (C_vt61DEB8_Drawer*)gfx_table[id];
+        sprite_04 = (RGE_Sprite*)gfx_table[id];
     else
         sprite_04 = 0;
     sub_4BE980(fd, &x_0C, 4);
@@ -134,32 +129,32 @@ void RGE_Active_Sprite::Save_41ADD0(int fd)
 }
 
 MATCH_FUNC(0x41AE50)
-void RGE_Active_Sprite::Draw_41AE50(short facing, int x, int y, int a4, int a5,
-                             int a6, int a7, C_vt61DEB8_View* view)
+void RGE_Active_Sprite::Draw_41AE50(short facing, int x, int y, int x0, int y0,
+                             RGE_Color_Table* pal, TDrawArea* area, C_vt61DEB8_View* view)
 {
     if (owner_only_16) {
         if (view && view->own_0c->id_9c == view->own_0c->plr_8c->id_94 && sprite_04)
             sprite_04->Draw_525D20(facing, (short)frame_14,
-                x_0C + x, y_10 + y, a4, a5, a6, a7, 0);
+                x_0C + x, y_10 + y, x0, y0, pal, area, 0);
     } else if (sprite_04)
         sprite_04->Draw_525D20(facing, (short)frame_14,
-            x_0C + x, y_10 + y, a4, a5, a6, a7, 0);
+            x_0C + x, y_10 + y, x0, y0, pal, area, 0);
 }
 
 MATCH_FUNC(0x41AED0)
-void RGE_Active_Sprite::M_41AED0(short a1, int x, int y, int a4, int a5, int view)
+void RGE_Active_Sprite::M_41AED0(short a1, int x, int y, RGE_Color_Table* pal, TDrawArea* area, int view)
 {
     (void)view;
     if (sprite_04)
         sprite_04->Draw_525E50(a1, (short)frame_14, x_0C + x,
-            y_10 + y, a4, a5);
+            y_10 + y, pal, area);
 }
 
 MATCH_FUNC(0x41AF10)
-void RGE_Active_Sprite::M_41AF10(short a1, int a2, int a3, int a4, int a5, char a6)
+void RGE_Active_Sprite::M_41AF10(short a1, int x, int y, RGE_Color_Table* pal, TDrawArea* area, char skip)
 {
     if (sprite_04)
-        sprite_04->Draw_525F50(a1, (short)frame_14, a2, a3, a4, a5, a6);
+        sprite_04->Draw_525F50(a1, (short)frame_14, x, y, pal, area, skip);
 }
 
 MATCH_FUNC(0x41AF50)
@@ -172,7 +167,7 @@ MATCH_FUNC(0x41AF60)
 void RGE_Active_Sprite::Shadow_41AF60(short facing, C_vt61DEB8_View* view)
 {
     if (sprite_04)
-        sprite_04->Shadow_525880(0, 1, facing, view, 0, 0);
+        sprite_04->Sound_525880(0, 1, facing, (RGE_Static_Object*)view, 0, 0);
 }
 
 MATCH_FUNC(0x41AF90)
@@ -186,18 +181,18 @@ bool RGE_Active_Sprite::M_41AF90(int unused)
 MATCH_FUNC(0x41AFA0)
 unsigned short RGE_Active_Sprite::Get_41AFA0(short a1)
 {
-    short r = 0;
+    int r = 0;
     if (sprite_04)
         sprite_04->Frame_525A40(a1, 0, &r);
     return r;
 }
 
 MATCH_FUNC(0x41AFD0)
-char RGE_Active_Sprite::M_41AFD0(int a1, int a2, int a3, int a4, int a5)
+char RGE_Active_Sprite::M_41AFD0(short* minx, short* miny, short* maxx, short* maxy, int a5)
 {
     if (!sprite_04)
         return 0;
-    return sprite_04->Box_526160(a1, a2, a3, a4, a5, 0);
+    return sprite_04->Box_526160(minx, miny, maxx, maxy, a5, 0);
 }
 
 #ifndef MATCHED_NATIVE

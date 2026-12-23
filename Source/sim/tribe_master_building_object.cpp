@@ -128,22 +128,8 @@ public:
 // is set) each extra sub-graphic of the graphic's +0x38 list at its offset
 // with the draw-order bias 0x7407A0 raised by the y offset; then when outline
 // is set queue the +0x34/+0x38 footprint diamond on the 0x7407B0 draw list.
-struct T596FC0Sprite;
-struct T596FC0Part {
-    int f0;
-    T596FC0Sprite* sprite_4;      // +0x04
-    short dx_8;                   // +0x08
-    short dy_a;                   // +0x0A
-    int fc;
-};
-struct T596FC0Sprite {
-    char pad_00[0x36];
-    short count_36;               // +0x36
-    T596FC0Part* parts_38;        // +0x38
-    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, void* pal, void* area,
-                    unsigned char a9);
-    T596FC0Part* Part(short i) { return i < count_36 ? &parts_38[i] : 0; }
-};
+#include "sim/C_cluster_525610.hpp"   // RGE_Sprite, T525Delta
+static inline T525Delta* SpritePart_596FC0(RGE_Sprite* s, short i) { return i < s->count_36 ? &s->data_38[i] : 0; }
 class T596FC0Map {
 public:
     void ToScreen_482270(short* sx, short* sy, float x, float y, float z, short ox, short oy);
@@ -523,13 +509,13 @@ TRIBE_Master_Building_Object* TRIBE_Master_Building_Object::Clone_596F50()
 }
 #endif
 
-// 2026-12-23 wave 11 (130 -> 0): p->dx_8 read into a local before the draw key is stored; that extra live value lifts f over
+// 2026-12-23 wave 11 (130 -> 0): p->x_08 read into a local before the draw key is stored; that extra live value lifts f over
 // this in the colouring order.
 MATCH_FUNC(0x596FC0)
 void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
                              int outline, unsigned char color)
 {
-    if (!*(T596FC0Sprite**)((char*)this + 0x18))
+    if (!*(RGE_Sprite**)((char*)this + 0x18))
         return;
     int f = graphics_angle_1c2;
     if (adjacent_mode_1c0) {
@@ -540,23 +526,23 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
             --f;
         }
     }
-    (*(T596FC0Sprite**)((char*)this + 0x18))->Draw_525D20(f, a6, sx, sy, sx, sy, pal, area, 10);
-    if (stack_unit_1c6 != -1 && *(T596FC0Sprite**)((char*)this + 0x18)) {
-        short n = (*(T596FC0Sprite**)((char*)this + 0x18))->count_36;
+    (*(RGE_Sprite**)((char*)this + 0x18))->Draw_525D20(f, a6, sx, sy, sx, sy, (RGE_Color_Table*)pal, (TDrawArea*)area, 10);
+    if (stack_unit_1c6 != -1 && *(RGE_Sprite**)((char*)this + 0x18)) {
+        short n = (*(RGE_Sprite**)((char*)this + 0x18))->count_36;
         if (n > 1) {
             int save = g_shape_draw_key_7407a0;
             for (short i = 0; i < n; i++) {
-                T596FC0Part* p = (*(T596FC0Sprite**)((char*)this + 0x18))->Part(i);
-                if (!p || p->sprite_4 == *(T596FC0Sprite**)((char*)this + 0x18))
+                T525Delta* p = SpritePart_596FC0(*(RGE_Sprite**)((char*)this + 0x18), i);
+                if (!p || p->sprite_04 == *(RGE_Sprite**)((char*)this + 0x18))
                     continue;
-                int dy = p->dy_a;
+                int dy = p->y_0a;
                 if (!dy)
                     continue;
-                int dx = p->dx_8;
+                int dx = p->x_08;
                 g_shape_draw_key_7407a0 = save + dy;
                 int y = dy + sy;
                 int x = dx + sx;
-                p->sprite_4->Draw_525D20(f, a6, x, y, x, y, pal, area, 10);
+                p->sprite_04->Draw_525D20(f, a6, x, y, x, y, (RGE_Color_Table*)pal, (TDrawArea*)area, 10);
             }
             g_shape_draw_key_7407a0 = save;
         }

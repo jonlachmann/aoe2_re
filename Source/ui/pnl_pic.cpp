@@ -46,11 +46,7 @@ public:
 // mode 1: fill with colour +0x23D), then the picture at +0x230/+0x234 by its
 // +0x20C kind (0 bitmap, 1 SLP frame +0x218, 2 sprite +0x240); unlock, drop
 // an on-demand picture again (0x4B83D0) and post-draw (slot +0x2C).
-class T4B8580Sprite {
-public:
-    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, int pal,
-                    TDrawArea* area, int a9);
-};
+#include "sim/C_cluster_525610.hpp"   // RGE_Sprite
 
 // 0x4B7FF0 — pnl_pic destructor: reinstall the 0x622D6C vtable, release the
 // owned picture objects (0x4B83D0) and let the panel-base destructor 0x4A03B0
@@ -617,7 +613,7 @@ void TPicturePanel::Draw_4B8580()
             else if (field_20c == 2)
             {
                 if (field_240)
-                    ((T4B8580Sprite*)field_240)->Draw_525D20(0, frame_218,
+                    ((RGE_Sprite*)field_240)->Draw_525D20(0, frame_218,
                         field_230 + x_0c, y_10 + field_234,
                         field_230 + x_0c, y_10 + field_234, 0, render_area_20, 0);
             }

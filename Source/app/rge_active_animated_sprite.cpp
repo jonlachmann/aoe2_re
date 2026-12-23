@@ -4,6 +4,7 @@
 
 // ---- from Source/app/C_vt61DEB8.cpp
 #include "C_vt61DEB8.hpp"
+#include "sim/C_cluster_525610.hpp"   // RGE_Sprite
 #include "crt/crt_callees.hpp"
 #include "C_vt61DE70.hpp"
 
@@ -608,20 +609,20 @@ void RGE_Active_Animated_Sprite::Update_41B2C0(float dt, float spd)
 // Draw the current frame at the given offset (owner-only when field_16), then
 // redraw the shadow/trail once after a frame change (unless g_shape_draw_flags_74079c).
 MATCH_FUNC(0x41B4D0)
-void RGE_Active_Animated_Sprite::Draw_41B4D0(short facing, int x, int y, int a4, int a5,
-                             int a6, int a7, C_vt61DEB8_View* view)
+void RGE_Active_Animated_Sprite::Draw_41B4D0(short facing, int x, int y, int x0, int y0,
+                             RGE_Color_Table* pal, TDrawArea* area, C_vt61DEB8_View* view)
 {
-    C_vt61DEB8_Drawer* d = (C_vt61DEB8_Drawer*)sprite_04;
+    RGE_Sprite* d = (RGE_Sprite*)sprite_04;
     if (!d)
         return;
     if (!owner_only_16 ||
         (view && view->own_0c->id_9c == view->own_0c->plr_8c->id_94))
-        d->Draw_525D20(facing, frame_14, x_0c + x, y_10 + y, a4, a5, a6,
-                       a7, 0);
+        d->Draw_525D20(facing, frame_14, x_0c + x, y_10 + y, x0, y0, pal,
+                       area, 0);
     if (frame_changed_22) {
         if (!g_shape_draw_flags_74079c)
-            ((C_vt61DEB8_Drawer*)sprite_04)->Shadow_525880(prev_frame_20, frame_14,
-                                                         facing, view, 0, 0);
+            ((RGE_Sprite*)sprite_04)->Sound_525880(prev_frame_20, frame_14,
+                                                         facing, (RGE_Static_Object*)view, 0, 0);
         frame_changed_22 = 0;
     }
 }
@@ -629,16 +630,16 @@ void RGE_Active_Animated_Sprite::Draw_41B4D0(short facing, int x, int y, int a4,
 // 0x41B580 — slot +0x14: the 0x525E50 draw at the offset, then the shadow
 // redraw once after a frame change.
 MATCH_FUNC(0x41B580)
-void RGE_Active_Animated_Sprite::M_41B580(short a1, int x, int y, int a4, int a5,
+void RGE_Active_Animated_Sprite::M_41B580(short a1, int x, int y, RGE_Color_Table* pal, TDrawArea* area,
                           C_vt61DEB8_View* view)
 {
     if (!sprite_04)
         return;
-    ((C_vt61DEB8_Drawer*)sprite_04)->Draw_525E50(a1, frame_14, x_0c + x, y_10 + y,
-                                             a4, a5);
+    ((RGE_Sprite*)sprite_04)->Draw_525E50(a1, frame_14, x_0c + x, y_10 + y,
+                                             pal, area);
     if (frame_changed_22) {
-        ((C_vt61DEB8_Drawer*)sprite_04)->Shadow_525880(prev_frame_20, frame_14, a1,
-                                                     view, 0, 0);
+        ((RGE_Sprite*)sprite_04)->Sound_525880(prev_frame_20, frame_14, a1,
+                                                     (RGE_Static_Object*)view, 0, 0);
         frame_changed_22 = 0;
     }
 }
@@ -685,18 +686,18 @@ char RGE_Active_Animated_Sprite::GetWrapped_41B660()
 MATCH_FUNC(0x41B670)
 short RGE_Active_Animated_Sprite::Get_41B670(short a1)
 {
-    short r = 0;
+    int r = 0;
     if (sprite_04)
-        ((C_vt61DEB8_Drawer*)sprite_04)->Frame_525A40(a1, frame_14, &r);
+        ((RGE_Sprite*)sprite_04)->Frame_525A40(a1, frame_14, &r);
     return r;
 }
 
 MATCH_FUNC(0x41B6A0)
-char RGE_Active_Animated_Sprite::M_41B6A0(int a1, int a2, int a3, int a4, int a5)
+char RGE_Active_Animated_Sprite::M_41B6A0(short* minx, short* miny, short* maxx, short* maxy, int a5)
 {
     if (!sprite_04)
         return 0;
-    return ((C_vt61DEB8_Drawer*)sprite_04)->Box_526160(a1, a2, a3, a4, a5, frame_14);
+    return ((RGE_Sprite*)sprite_04)->Box_526160(minx, miny, maxx, maxy, a5, frame_14);
 }
 
 MATCH_FUNC(0x41B6E0)
