@@ -3103,6 +3103,12 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, PTRINT b)
 // Left: what makes the first case 24's jump total large enough (docs/c2_tools.md, cost rule: over 20 bytes).
 // 2026-12-23 wave 12 round 3 (7): return / break and `== 0` / `!` / `?:` in either case 24, and six kinds of function in front of
 // this one (FPO, naked, inline asm, frame pointer, EH): 7.
+// 2026-12-23 wave 12, agent PP (7): the first switch's jump tables (0x4DEEAC, 0x4DF018) now equal the original's: values 112, 120
+// and 122 have an entry of their own that goes to the exit. `return;` gives it, `break;` is joined with the default. (match.py compares
+// where each value goes, not the entries.) Their place in the switch is a guess. The missing merge, by probe: one more copy of the
+// case 24 statement anywhere from inside case 152 up to case 123 (under an unused value) merges whole into case 24, raises its
+// jump total, and the second case 24 then jumps to 0x4DE3CA; everything but the table is then exact. The original's tables have no
+// value for such a copy, so it was gone or unreachable in the end. Dead code of about 60 kinds is dropped too early for this.
 WIP_FUNC(0x4DE050)
 void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
 {
@@ -3210,6 +3216,7 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
         case 10: M_4E6A90(); return;
         case 116: M_4E6680(); return;
         case 115: M_4E68A0(); return;
+        case 112: case 120: case 122: return;
         case 123:
             if (g_game_6645c4->Hook_41F660(0) == 0) {
                 pnl_1164->M_4B6C60(1, GetString_4A2180(0xc14), 0xf3, 0, 0, 0, 0, -1, 0, -1);
