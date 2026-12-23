@@ -1954,11 +1954,10 @@ void RGE_View::Sub_5D42B0(TRect* area, TRect* old, int dx, int dy)
     scroll_oy_304 = rect_t_94;
 }
 
-// 2026-12-23 wave 10 (parked, 8 -> 4): the blit arm ends with its own `scroll_blits_2ec = 0; return;` copy of the
-// tail (B10 tailcopy.py): &rc now takes ebp like the original. Left: the original stores BltFast's result into
-// force's home (`mov [esp+0x20],eax`, a dead store kept) and loads +0x2F4 after it; `*pf =` / `force =` /
-// `int hr =` / `pf[0] =` (4, 27, 27, 4) all drop the store.
-WIP_FUNC(0x5D45E0)
+// 2026-12-23 wave 11: matched. The blit arm has its own copy of the tail (wave 10), and the HRESULT goes into
+// `force` through a reference that is then tested and reset for a lost surface: C2 drops the test and the
+// reset (nothing reads force after it) but keeps the original's dead `mov [esp+0x20],eax`. The exact test is a guess: any `if (hr ..) hr = 0;` compiles to the same bytes.
+MATCH_FUNC(0x5D45E0)
 void RGE_View::Sub_5D45E0(int force)
 {
     if (!scroll_blits_2ec)
@@ -1975,9 +1974,11 @@ void RGE_View::Sub_5D45E0(int force)
         rc.right = s->src.right + scroll_ox_300 + 1;
         int x = s->dst.left + scroll_ox_300;
         int y = s->dst.top + scroll_oy_304;
-        int* pf = &force;
-        *pf = ((ViewSurface*)render_area_20->Surface_3C)->vt->BltFast(((ViewSurface*)render_area_20->Surface_3C), x, y, ((ViewSurface*)render_area_20->Surface_3C),
+        int& hr = force;
+        hr = ((ViewSurface*)render_area_20->Surface_3C)->vt->BltFast(((ViewSurface*)render_area_20->Surface_3C), x, y, ((ViewSurface*)render_area_20->Surface_3C),
                                                 &rc, 0x10);
+        if (hr == (int)0x887601C2)   // DDERR_SURFACELOST
+            hr = 0;
         if (cur_scroll_2fc + 1 < num_scrolls_2f4)
             return;
         scroll_blits_2ec = 0;
