@@ -1607,10 +1607,8 @@ int S47C4Screen::Init_425750(PTRINT hwnd, PTRINT cfg, int obj664524,
     *(int*)(self + 0x1bac) = 0;
     *(int*)(self + 0x26a4) = 0;
     *(int*)(self + 0x1c68) = 0;
-    if (*(int*)(self + 0x15e8) != 0)
-        ((TCommunications_Handler*)self)->cmdQueue_15e8->M_437410();
-    if (*(int*)(self + 0x15ec) != 0)
-        ((TCommunications_Handler*)self)->command_queue_15ec->M_437410();
+    // stopgap: the two command queues are not reset here; this copy of the constructor still stores
+    // pointers as ints (docs/sdl3_port_plan.md, multiplayer)
     *(int*)(self + 0x3524) = 1;
     ((TCommunications_Handler*)self)->ClearRecvWindow_4308C0();
     *(int*)(self + 0x12b0) = *(int*)(self + 0x12b8);
