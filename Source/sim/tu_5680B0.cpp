@@ -763,84 +763,72 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
 }
 
 #ifndef MATCHED_NATIVE
-// WIP: 29 instructions differ (was 31; permute: ternary for sflag_2c = f1c == 1 ? 25.0f : 0). Left: tot stays on x87 instead of spilling to dead ai slot + colour order.
-// guided search 2026-12-17: blk 26 -> 22 via L229: ternary `c->f1c == 1 ? 25.0f : 0` -> if/else of two statements
-// 2026-12-21 wave 3 (22 -> 6): the +0x1315 test indexes ai->a1315[player] (C_cluster_55FA40 header array)
-// instead of the t pointer: (1) fixed. Left: (2) tot kept on x87 across the class-0x1B test (orig: fst to the dead
-// ai arg slot, reload); 6 tail spellings (nested if, !(<), goto next, master local, else goto) no change.
-// 2026-12-21 wave 4: `c->total_30 = 0;` gives the same `mov [esi+0x20],eax` as the old int-cast store.
-// tot still stays on x87: tot = total re-read, chained `c->total_30 = tot = ...`, a float* to total,
-// tot also assigned in the 0/100/99 paths, compare spellings, inline accessors at every member read: 6.
-// 2026-12-22 wave 8 (6): the sum written twice (`tot = E; c->total_30 = E;`, the 0x468CF0 lever) with E as
-// `(((c->sz_28) + c->sx_20) + c->sflag_2c) + c->sy_24` (plain parens reorder the fadds: 11) keeps the order
-// but tot stays on x87 (6); `*&tot`, a const& compare helper, nested ifs, a goto-next form: 6.
-WIP_FUNC(0x5685F0)
+// 0x5685F0: score the attack candidates: range, order and distance terms plus the flag term, 0..100; fixed scores for
+// special targets.
+// 2026-12-23 wave 11: MATCH (6 -> 0): no `Cand751A28* c` slot pointer, cands_18[i] indexed at every use, and the 99-clamp
+// re-reads cands_18[i].total_30 (C2 forwards tot to it through the stack: the `fst [esp+0x28]` + reload); plain for loop.
+MATCH_FUNC(0x5685F0)
 void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
 {
-    int i = 0;
+    int i;
     TRIBE_Game* g = g_game_6645c4;
     float dx = maxx_04 - minx_00;
     float dy = maxy_0c - miny_08;
     float dz = maxz_14 - minz_10;
     float tot;
-    if (count_d018 <= 0)
-        return;
-    do {
-        Cand751A28* c = &cands_18[i];
-        RGE_Static_Object* o = W()->GetObject_5EA420(c->id_0);
+    for (i = 0; i < count_d018; i++) {
+        RGE_Static_Object* o = W()->GetObject_5EA420(cands_18[i].id_0);
         if (!o) {
-            c->total_30 = 0;
-            goto next;
+            cands_18[i].total_30 = 0;
+            continue;
         }
-        if (c->x_10 < 3.4028235e+38f) {
+        if (cands_18[i].x_10 < 3.4028235e+38f) {
             if (g->Get_5BB150() == 1 && o->master_08->cls_16 == 0x3b) {
-                c->total_30 = 100.0f;
-                goto next;
+                cands_18[i].total_30 = 100.0f;
+                continue;
             }
             char* t = (char*)ai + o->owner_0c->player_id;
             if (t[0x130c] == 1 && (o->master_08->cls_16 == 0x2b || o->master_08->id_10 == 0x68)) {
-                Rec55FA40* r = ai->Find_55F970(c->id_4);
+                Rec55FA40* r = ai->Find_55F970(cands_18[i].id_4);
                 if (r && r->f28 == 1)
-                    c->total_30 = 100.0f;
+                    cands_18[i].total_30 = 100.0f;
                 else
-                    c->total_30 = 99.9f;
-                goto next;
+                    cands_18[i].total_30 = 99.9f;
+                continue;
             }
             if (ai->a1315[o->owner_0c->player_id] == 1 && o->master_08->id_10 == 0x114) {
-                c->total_30 = 100.0f;
-                goto next;
+                cands_18[i].total_30 = 100.0f;
+                continue;
             }
             if (o->master_08->id_10 == 0x68 && ai->player_100->attrs.Get_579640(0x6a) == 1) {
-                c->total_30 = 100.0f;
-                goto next;
+                cands_18[i].total_30 = 100.0f;
+                continue;
             }
         }
         if (dx < 1e-07f)
-            c->sx_20 = 25.0f;
+            cands_18[i].sx_20 = 25.0f;
         else
-            c->sx_20 = 25.0f - (c->x_10 - minx_00) / dx * 25.0f;
+            cands_18[i].sx_20 = 25.0f - (cands_18[i].x_10 - minx_00) / dx * 25.0f;
         if (dy < 1e-07f)
-            c->sy_24 = 25.0f;
+            cands_18[i].sy_24 = 25.0f;
         else
-            c->sy_24 = 25.0f - (c->x_10 - minx_00) / dx * 25.0f;
+            cands_18[i].sy_24 = 25.0f - (cands_18[i].x_10 - minx_00) / dx * 25.0f;
         if (dz < 1e-07f)
-            c->sz_28 = 25.0f;
+            cands_18[i].sz_28 = 25.0f;
         else
-            c->sz_28 = 25.0f - (c->z_18 - minz_10) / dz * 25.0f;
-        if (c->f1c == 1)
-            c->sflag_2c = 25.0f;
+            cands_18[i].sz_28 = 25.0f - (cands_18[i].z_18 - minz_10) / dz * 25.0f;
+        if (cands_18[i].f1c == 1)
+            cands_18[i].sflag_2c = 25.0f;
         else
-            c->sflag_2c = 0;
-        tot = c->sz_28;
-        tot += c->sx_20;
-        tot += c->sflag_2c;
-        tot += c->sy_24;
-        c->total_30 = tot;
-        if (o->master_08->cls_16 == 0x1b && tot >= g_flt_100_61d990)
-            c->total_30 = 99.0f;
-next:
-        i++;
-    } while (i < count_d018);
+            cands_18[i].sflag_2c = 0;
+        tot = cands_18[i].sz_28;
+        tot += cands_18[i].sx_20;
+        tot += cands_18[i].sflag_2c;
+        tot += cands_18[i].sy_24;
+        cands_18[i].total_30 = tot;
+        if (o->master_08->cls_16 == 0x1b && cands_18[i].total_30 >= g_flt_100_61d990)
+            cands_18[i].total_30 = 99.0f;
+    }
 }
 #endif
 
