@@ -4403,68 +4403,52 @@ done:
 }
 
 // 0x4596A0 — hit test: the marked column (cell view at +0x10) or row cell
-// whose box contains (x, y); 0 if none. VC6 reproduces the original's odd
-// row return (row offset IV + i * 0x405C, without the rows base) from this
-// plain source; callers only compare the result.
-// WIP: register roles: orig column-x hit in edi, the shared hit flag in ebx,
-// the row-y hit in memory; ours differ (shared flag tried; block-scoped hx/hy).
-// WIP: 99 instructions differ (was 150; permute: split reassigned hit into hit_s1 in loop, reordered x0/hx and y1/x0 declarations; cleaned pad). Left: register/scheduling differences.
-// 2026-12-23 wave 11 (105): form search from plain bodies ends at 105/106. The original colours the cell-pointer
-// IV before x0/y0 (loop 2: IV eax, x0 edx, y0 esi, y1 edi; loop 1: IV edx, x0 eax, y0 esi, hx edi, y1 spilled),
-// `hit` in ebx.
-// 2026-12-23 wave 11 round 2 (105 -> 75): the same plain test in both loops, hx and hy both cleared at the top of
-// the item (no flag carried over the loops). Left, registers only: loop 1 colours the cell IV edx, hx edi, hy ebx,
-// y1 in the frame (ours: IV edi, hx ebx, hy in the frame, y1 esi), and one more frame slot in ours. Order x0 before
-// y1 is structurally closer (30 against 35 lines) at blk 81. A joint search over 18 choices (an inlined box test,
-// a shared flag, declaration and compare order, own loop variables): 75.
-// prioscan on this body: forcing the cell IV above x0 (loop 2) or y0 (loop 1) gives 63 / 68, best pair 56.
-// Wave 12: still 75. The original reloads x from the stack at every compare
-// and keeps x0 in eax; ours holds x in ebp for the whole function (frame
-// 0x20 against 0x1c). Separate per-item flags, flags in either block, range
-// helpers, hit-test helpers and every order of x0 / y0 / x1 / y1: ~10000
-// bodies, best 68 (y1 declared before x0, y flag zeroed before the cell test,
-// y tested first in loop 1), which is not nearer to the original's layout.
-// 2026-12-23 wave 12 (75, unchanged): the row return does include the rows base ([esp+14] after four pops is [esp+24]).
-// In the original ebp only holds split temps and loop 2's row pointer is coloured before x0 / y0 (eax, loop 1's in
-// edx). About 1700 more bodies (point by struct or pointer, range and point-in-box inlines): nothing below 75.
-// 2026-12-23 wave 12 (75 -> 66): the frame is now the original's 0x1c and x is reloaded at the compares. hx / hy live in the
-// block, hy = 0 stands before the kind test, the x test of the second loop spells the sum out and y0 + height is not named.
-// Left: colour order (loop 1's cell pointer edx, ours esi; loop 2's eax, ours edi), and the original computes both y0 + height
-// sums before the tests (naming them gives 71). About 11000 bodies.
-// 2026-12-23 wave 12, agent Y (66, unchanged): flags shared by both loops or not, cleared at six places, x0 / y0 / y1 shared, offset
-// sums grouped or named, order of the tests: about 5000 bodies, nothing below 70. Best by structure (registers masked): 33 lines
-// against 37 here, at 73.
-WIP_FUNC(0x4596A0)
+// whose box contains (x, y); 0 if none. Callers only compare the result.
+// 2026-12-23 wave 12, agent GG (66 -> 0): the box size of each loop is set in front of it (VC6 rematerialises the
+// two loads inside) and x1 / y1 repeat the whole sum instead of adding to x0 / y0.
+MATCH_FUNC(0x4596A0)
 PTRINT TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 {
-    int i;
+    int i, j, k;
+    int hx, hy;
+    int x0, x1;
+    PTRINT y0, y1;
+    int w = fe4c;
+    int h = fe48;
     for (i = 0; i < colCount_7f8; i++) {
         if (cols_7fc[i].f2a0 == 1) {
-            int hx = 0;
-            int hy = 0;
-            PTRINT y0 = cols_7fc[i].f294 + fee8 + fdc4;
-            int x0 = cols_7fc[i].f290 + fee4 + fdc0;
-            if (x0 <= x && x <= x0 + fe4c)
+            hx = 0;
+            hy = 0;
+            x0 = fee4 + fdc0 + cols_7fc[i].f290;
+            y0 = fee8 + fdc4 + cols_7fc[i].f294;
+            x1 = fee4 + fdc0 + cols_7fc[i].f290 + w;
+            y1 = fee8 + fdc4 + cols_7fc[i].f294 + h;
+            if (x0 <= x && x <= x1)
                 hx = 1;
-            if (y0 <= y && y <= y0 + fe48)
+            if (y0 <= y && y <= y1)
                 hy = 1;
             if (hx == 1 && hy == 1)
                 return (PTRINT)&cols_7fc[i].f10;
         }
     }
+    w = fe54;
+    h = fe50;
     for (i = 0; i < rowCount_800; i++) {
-        for (int r = 0; r < 5; r++) {
-            for (int k = 0; k < 5; k++) {
-                int hy = 0;
-                if (rows_804[i].cell[r][k].kind_204 != 0) {
-                    int hx = 0;
-                    PTRINT y0 = rows_804[i].cell[r][k].f284 + fee8 + fdc4;
-                    if (rows_804[i].cell[r][k].f280 + fee4 + fdc0 <= x && x <= rows_804[i].cell[r][k].f280 + fee4 + fdc0 + fe54)
+        for (j = 0; j < 5; j++) {
+            for (k = 0; k < 5; k++) {
+                hx = 0;
+                hy = 0;
+                if (rows_804[i].cell[j][k].kind_204 != 0) {
+                    x0 = fee4 + fdc0 + rows_804[i].cell[j][k].f280;
+                    y0 = fee8 + fdc4 + rows_804[i].cell[j][k].f284;
+                    x1 = fee4 + fdc0 + rows_804[i].cell[j][k].f280 + w;
+                    y1 = fee8 + fdc4 + rows_804[i].cell[j][k].f284 + h;
+                    if (x0 <= x && x <= x1)
                         hx = 1;
-                    if (y0 <= y && y <= y0 + fe50)
+                    if (y0 <= y && y <= y1)
                         hy = 1;
                     if (hx == 1 && hy == 1)
-                        return (PTRINT)&rows_804[i].cell[r][k];
+                        return (PTRINT)&rows_804[i].cell[j][k];
                 }
             }
         }
