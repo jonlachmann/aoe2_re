@@ -231,15 +231,11 @@ char* __cdecl AiPath_5CEC20(char* out, char* name);
 #endif
 
 #ifndef MATCHED_NATIVE
-// 2026-12-22 wave 9 (5): toy TU: the original's `xor eax,eax; mov [size],eax; jmp test` arm is what C2 emits
-// when the test block is not threaded (a loop-header label before `if (size > 0)` in a toy gives it exactly);
-// in the real body `goto done`/`goto test` labels at the end of `if (f)` or at the test still thread (19).
-// `size *= (fseek(..) == 0)` style forms: neg/sbb/imul (4, not the original's branches).
-// 2026-12-23 wave 10 (5): the `xor eax,eax; mov [size],eax; jmp test` arm is an unconverted select (join value in
-// eax, the else arm's store dropped); our ternary becomes neg/sbb, if-forms thread (19); `x -= x`, `x ^= x`,
-// `x &= 0`, `(int)0.0`, `has - has` all fold (19). guided_search/tailcopy: nothing.
-// 2026-12-23 wave 11 (5): full grid of 228 bodies: nothing below 5.
-WIP_FUNC(0x5CE750)
+// 0x5CE750 - save the world: base save, victory object, then the players' AI scripts: compile them to collect the
+// file list and the first error, and write each .per file with its name and size.
+// W12 (5 -> MATCH): `if (f && size > 0)`. The second test of f is threaded away, but it keeps C2 from threading the
+// `size = 0` arm into the else (its `xor eax,eax; mov [size],eax; jmp test`).
+MATCH_FUNC(0x5CE750)
 void TRIBE_World::Save_5CE750(int fd, char* name)
 {
     int size;
@@ -312,10 +308,11 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
             if (f) {
                 if (fseek_5FFB8D(f, 0, 2) == 0) {
                     size = ftell_5FFE0B(f);
-                    size = fseek_5FFB8D(f, 0, 0) != 0 ? 0 : size;
+                    if (fseek_5FFB8D(f, 0, 0) != 0)
+                        size = 0;
                 }
             }
-            if (size > 0) {
+            if (f && size > 0) {
                 char* data = (char*)malloc_5F8F80(size);
                 if (data) {
                     size = fread_5FFD23(data, 1, size, f);
