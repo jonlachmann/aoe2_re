@@ -5041,6 +5041,10 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // the found path (p then has edi as its one neighbour). Guard spellings, inline Grow, hoists (about 2300 bodies): 12.
 // 2026-12-23 wave 12, agent V (12): 1248 bodies with the best update, the count and the return written once per arm (merged
 // copies add references), on both paths: i and di keep their priorities, 12.
+// 2026-12-23 wave 12, agent CC (12): one missing reference that leaves no code. Either #-1 has one more use at or above the fill loop
+// (a probe store of -1 after `int k;` gives 1, the store itself), or `i` is still live at the clamp of the new-record path (probe 2), or
+// `o` in the found path's best update (7). It is not a priority: a neighbour with only edi left sends the i*24 temp to ebp (ralog
+// terms). No natural source found: k == -1 tests, -1 initialisers, found index / flag, inline Grow, about 7000 guard probes.
 WIP_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(RGE_Static_Object* o)
 {

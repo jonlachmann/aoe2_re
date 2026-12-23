@@ -1,4 +1,5 @@
 #include "ptrint.h"
+#include "vtable.h"
 #include "C_scr_game.hpp"
 #include "globals.hpp"
 #include "game/C_cluster_422A40.hpp"
@@ -20,7 +21,7 @@ public:
     virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
     virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
     virtual void Redraw_20(int a);
-    char pad_04[0x24 - 4];
+    char pad_04[PAD(0x24 - 4, 48)];
     TRect rect_24;      // +0x24
 };
 
@@ -31,14 +32,14 @@ public:
 
 // 0x4DC7B0 — thiscall forwarder to 0x4364F0 with two stacked arguments.
 
-#ifndef MATCHED_NATIVE
 #include <stdio.h>
 #include <string.h>
-extern char g_vt_624914;
 extern unsigned g_tooltip_time_740674;
 extern int g_tooltip_force_740678;
 extern PTRINT g_game_sound_id_740680;
 
+// The classes below only create the panels and dialogs: a pad written PAD(n, 2 * n) is the unused rest
+// of the object, large enough for any 64-bit layout of the real class.
 class G4D70Pnl {                  // panels / buttons built by the game screen
 public:
     virtual void Delete_00();
@@ -79,69 +80,69 @@ public:
     void SetWorld_443D90(void* w);
     void     SetPlayer_4441C0(void* p);
 
-    char pad_04[0xdc - 4];
+    char pad_04[PAD(0xdc - 4, 284)];
     int f_dc;                     // +0xDC creation error
 };
 class G4D70Msg : public G4D70Pnl {                                             // 0x4B6890
 public:
     G4D70Msg(int a1, int a2, int a3);
-    char pad_e0[0x390 - 0xe0];
+    char pad_e0[PAD(0x390 - 0xe0, 704)];
     G4D70Msg* f_390;              // +0x390 radio partners
     G4D70Msg* f_394;              // +0x394
 };
 class G4D70View : public G4D70Pnl {                                            // 0x5C5330
 public:
     G4D70View();
-    char pad_e0[0x364 - 0xe0];
+    char pad_e0[PAD(0x364 - 0xe0, 768)];
     G4D70Msg* f_364;              // +0x364
-    char pad_368[0x978 - 0x368];
+    char pad_368[PAD(0x978 - 0x368, 2 * (0x978 - 0x368))];
 };
 class G4D70Map : public G4D70Pnl {                                             // 0x5C3170
 public:
     G4D70Map();
-    char pad_e0[0x154 - 0xe0];
+    char pad_e0[PAD(0x154 - 0xe0, 140)];
     G4D70View* f_154;             // +0x154
-    char pad_158[0x228 - 0x158];
+    char pad_158[PAD(0x228 - 0x158, 2 * (0x228 - 0x158))];
 };
 class G4D70P68 : public G4D70Pnl {                                             // 0x5A68A0
 public:
     G4D70P68(PTRINT a1, void* a2, int a3, void* a4);
-    char pad_e0[0x194 - 0xe0];
+    char pad_e0[PAD(0x194 - 0xe0, 2 * (0x194 - 0xe0))];
 };
 class G4D70P74 : public G4D70Pnl {                                             // 0x5A7420
 public:
     G4D70P74(PTRINT a1, void* a2, int a3, int a4, int a5, TShape* a6, TShape* a7,
              TShape** a8, void* a9);
-    char pad_e0[0x968 - 0xe0];
+    char pad_e0[PAD(0x968 - 0xe0, 2 * (0x968 - 0xe0))];
 };
 class G4D70Btn : public G4D70Pnl {                                             // 0x5A5C50
 public:
     G4D70Btn(PTRINT a1, void* a2, PTRINT a3, int a4, int a5, int a6, TShape* a7);
-    char pad_e0[0x2e4 - 0xe0];
+    char pad_e0[PAD(0x2e4 - 0xe0, 636)];
     unsigned char f_2e4;          // +0x2E4
     char pad_2e5[0x2e8 - 0x2e5];
-    int bg_shape_2e8;                    // +0x2E8
+    PTRINT bg_shape_2e8;                    // +0x2E8
     char pad_2ec[0x624 - 0x2ec];
 };
 class G4D70Tim : public G4D70Pnl {                                             // 0x5AC2E0
 public:
     G4D70Tim(PTRINT a1, G4D70Pnl* a2);
-    char pad_e0[0x178 - 0xe0];
+    char pad_e0[PAD(0x178 - 0xe0, 2 * (0x178 - 0xe0))];
 };
 class G4D70Txt : public G4D70Pnl {                                             // 0x4B9F70
 public:
     G4D70Txt();
-    char pad_e0[0x1a8 - 0xe0];
+    char pad_e0[PAD(0x1a8 - 0xe0, 2 * (0x1a8 - 0xe0))];
 };
 class G4D70Unit : public G4D70Pnl {                                            // 0x4CC540
 public:
     G4D70Unit(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
               PTRINT a10, void* a11, G4D70Pnl* a12, G4D70Pnl* a13);
-    char pad_e0[0x124 - 0xe0];
+    char pad_e0[PAD(0x124 - 0xe0, 2 * (0x124 - 0xe0))];
 };
 class G4D70Drop : public G4D70Pnl {                                            // 0x4A4ED0 result
 public:
-    char pad_e0[0x100 - 0xe0];
+    char pad_e0[PAD(0x100 - 0xe0, 40)];
     G4D70Pnl* f_100;              // +0x100 its list
 };
 class G4D70Snd { public: PTRINT AddId_524690(int id, int a2, int a3, int a4, int a5, int a6, int a7); };
@@ -163,20 +164,20 @@ public:
                  int a8, int a9);
     void SetCurrChild_4A1DD0(G4D70Pnl* p);
 
-    char pad_00[0x14];
+    char pad_00[PAD(0x14, 32)];
     int width_14;                     // +0x14 width
     int f_18;                     // +0x18 height
-    char pad_1c[0x20 - 0x1c];
-    int render_area_20;                     // +0x20 draw area
-    char pad_24[0xdc - 0x24];
+    char pad_1c[PAD(0x20 - 0x1c, 8)];
+    PTRINT render_area_20;                     // +0x20 draw area
+    char pad_24[PAD(0xdc - 0x24, 236)];
     int error_dc;                     // +0xDC error flag
-    char pad_e0[0x328 - 0xe0];
+    char pad_e0[PAD(0x328 - 0xe0, 596)];
     unsigned char bevel_328[6];       // +0x328 button colours
-    char pad_32e[0x45c - 0x32e];
-    int f_45c;                    // +0x45C
-    char pad_460[0x470 - 0x460];
+    char pad_32e[PAD(0x45c - 0x32e, 302)];
+    PTRINT f_45c;                    // +0x45C
+    char pad_460[PAD(0x470 - 0x460, 20)];
     char f_470;                   // +0x470
-    char pad_471[0x7e4 - 0x471];
+    char pad_471[PAD(0x7e4 - 0x471, 1195)];
 };
 
 class C_scr_game_4D70C0 : public TScr4D70 {
@@ -192,174 +193,19 @@ public:
     void SetPanelMode_4E84C0(int a);
     void M_4E8570();
 
-    int f_7e4;
-    int f_7e8;
-    int f_7ec;
-    int f_7f0[5];
-    int f_804[5];
-    char pad_818[0x82c - 0x818];
-    int mode_82c;
-    char pad_830[0x1008 - 0x830];
-    TShape* shape_1008;
-    TShape* shape_100c;
-    TShape* f_1010;
-    TShape* shape_1014;
-    TShape* shape_1018;
-    TShape* f_101c;
-    TShape* research_shape_1020;
-    TShape* train_shape_1024;
-    TShape* arr_1028[5];
-    char pad_103c[0x1040 - 0x103c];
-    TShape* btn_bg_shape_1040;
-    TShape* f_1044;
-    TShape* f_1048;
-    TShape* f_104c;
-    TShape* shape_1050;
-    TShape* shape_1054;
-    TShape* shape_1058;
-    TShape* shape_105c;
-    TShape* shape_1060;
-    G4D70View* view_1064;
-    G4D70Map* map_1068;
-    G4D70Pnl* pnl_106c;
-    G4D70Pnl* pnl_1070;
-    G4D70Btn* btn_1074[29];
-    G4D70Btn* pnl_10e8;
-    G4D70Btn* pnl_10ec;
-    G4D70Btn* pnl_10f0;
-    G4D70Btn* pnl_10f4;
-    G4D70Btn* pnl_10f8;
-    G4D70Btn* pnl_10fc;
-    G4D70Btn* pnl_1100;
-    G4D70Btn* pnl_1104;
-    int pnl_1108;
-    TShape* shape_110c;
-    int f_1110;
-    char pad_1114[0x1118 - 0x1114];
-    G4D70Pnl* pnl_1118;
-    G4D70Pnl* pnl_111c;
-    G4D70Pnl* pnl_1120;
-    G4D70Pnl* pnl_1124;
-    G4D70Msg* pnl_1128;
-    char pad_112c[0x1130 - 0x112c];
-    G4D70Pnl* pnl_1130;
-    G4D70Pnl* pnl_1134;
-    G4D70Tim* pnl_1138;
-    G4D70Tim* pnl_113c[10];
-    G4D70Msg* pnl_1164;
-    G4D70Msg* pnl_1168;
-    G4D70Msg* pnl_116c;
-    G4D70Msg* pnl_1170;
-    G4D70Msg* pnl_1174;
-    G4D70Msg* pnl_1178;
-    G4D70Msg* chat_117c[8];
-    int chat_n_119c;
-    G4D70Pnl* ovl_11a0;
-    G4D70Txt* pnl_11a4;
-    G4D70Pnl* pnl_11a8;
-    G4D70Txt* pnl_11ac;
-    G4D70Msg* rows_11b0[15];
-    char pad_11ec[0x11f4 - 0x11ec];
-    G4D70Msg* pnl_11f4[3];
-    RGE_Game_World* game_1200;
-    int interval_1204;
-    unsigned long last_1208;
-    int interval_120c;
-    unsigned long last_1210;
-    int player_1214;
-    char pad_1218[0x121c - 0x1218];
-    int records_121c;
-    int records_1220;
-    int records_1224;
-    int rec_1228;
-    short count_122c;
-    short count_122e;
-    short count_1230;
-    short f_1232;
-    short f_1234;
-    char pad_1236[0x12c8 - 0x1236];
-    int interval_12c8;
-    unsigned long last_12cc;
-    int playing_12d0;
-    int start_12d4;
-    int tip_x_12d8;
-    int tip_y_12dc;
-    int tip_time_12e0;
-    int tip_shown_12e4;
-    int help_obj_12e8;
-    int help_12ec;
-    int help_12f0;
-    int help_mode_12f4;
-    int help_id_12f8;
-    int help_12fc;
-    int help_page_1300;
-    int help_1304;
-    char help_text_1308[0x400];
-    int f_1708;
-    int civ_170c;
-    int width_1710;
-    int time_1714;
-    int pending_1718;
-    int chat_shown_171c;
-    int interval_1720;
-    unsigned long last_1724;
-    int f_1728;
-    unsigned long f_172c;
-    int f_1730;
-    int mapmode_1734;
-    int f_1738;
-    int f_173c;
-    int f_1740;
-    int f_1744;
-    int f_1748;
-    int f_174c;
-    int f_1750;
-    int f_1754;
-    int f_1758;
-    int cheat_len_175c;
-    char f_1760;
-    char pad_1761[0x1794 - 0x1761];
-    int f_1794;
-    int interval_1798;
-    unsigned long last_179c;
-    int f_17a0;
-    int over_17a4;
-    int won_17a8;
-    int sound_17ac;
-    int time_17b0;
-    int time_17b4;
-    char f_17b8;
-    char pad_17b9[0x17bc - 0x17b9];
-    int last_toggle_17bc;
-    int flash_17c0;
-    int f_17c4;
-    int chat_end_17c8;
-    int chat_reset_17cc;
-    int f_17d0;
-    int chat_last_17d4;
-    int f_17d8;
-    int f_17dc;
-    int chat_pos_17e0;
-    char chat_jump_17e4;
-    char pad_17e5[0x17e8 - 0x17e5];
-    int f_17e8;
-    int last_idle_vill_17ec;
-    int last_idle_mil_17f0;
-    int f_17f4;
-    char f_17f8;
-    char f_17f9;
-    char f_17fa;
-    char pad_17fb[0x17fc - 0x17fb];
-    int f_17fc;
-    unsigned long f_1800;
-    int track_1804;
-    int f_1808;
-    unsigned char f_180c;
-    unsigned char f_180d;
-    unsigned char f_180e;
-    char pad_180f[0x1814 - 0x180f];
-    int f_1814;
-    int f_1818;
+#define GS_VIEW G4D70View
+#define GS_MAP G4D70Map
+#define GS_PNL G4D70Pnl
+#define GS_BTN G4D70Btn
+#define GS_BTN_10EC G4D70Btn
+#define GS_PNL_1124 G4D70Pnl
+#define GS_TIM G4D70Tim
+#define GS_OVL G4D70Pnl
+#define GS_TXT G4D70Txt
+#define GS_WORLD RGE_Game_World
+#define GS_SOUND SGSound
+#define GS_MSG G4D70Msg
+#include "ui/game_screen_fields.inc"
 };
 
 #define PLAYER4D70 (g_game_6645c4->CurrentPlayer_41F840())
@@ -413,7 +259,6 @@ static inline void Link4D70(G4D70Msg* a, G4D70Msg* b, G4D70Msg* c) { a->f_390 = 
 // edi, the dying &f_1134), the f_113c loop pointer through eax (`lea eax; mov ebp,eax`; a p walk
 // and p[i] compile the same), the f_116c->f_dc re-tests (ours threads them; one || chain is the
 // same code), the dropped 0x42D580 dead store (a block-scoped int and hk: still dropped).
-#endif
 
 class Td4d9b10 {
 public:
@@ -426,7 +271,6 @@ public:
 // delete the child panels (slot 0, flag 1), release the button panels through
 // 0x4A2120, then the screen base dtor 0x4B9B50. Address-suffixed dtor view
 // like 0x4D0AF0 (local view kept: real screen-base dtor for the EH frame).
-#ifndef MATCHED_NATIVE
 #include "sim/C_cluster_520720.hpp"
 class Pnl_4D9B10 {
 public:
@@ -437,66 +281,26 @@ public:
     virtual void vslot_00(int a1);
     ~B4D9B10();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0x1008 - 4];
+    char pad_04[PAD(0x7e4 - 4, 2416)];
 };
 class C_scr_game_4D9B10 : public B4D9B10 {
 public:
     virtual void vslot_00(int a1);
     ~C_scr_game_4D9B10();
-    TShape* shape_1008[8];  // +0x1008..+0x1024
-    TShape* shape_1028[6];  // +0x1028 ([1..4] owned)
-    TShape* shape_1040[9];  // +0x1040..+0x1060
-    Pnl_4D9B10* view_1064;        // +0x1064
-    Pnl_4D9B10* map_1068;         // +0x1068
-    Pnl_4D9B10* pnl_106c;         // +0x106C
-    Pnl_4D9B10* pnl_1070;         // +0x1070
-    Pnl_4D9B10* btn_1074[29];     // +0x1074
-    void* pnl_10e8;               // +0x10E8
-    void* pnl_10ec;
-    void* pnl_10f0;
-    void* pnl_10f4;
-    void* pnl_10f8;
-    void* pnl_10fc;
-    void* pnl_1100;
-    void* pnl_1104;
-    void* pnl_1108;               // +0x1108
-    TShape* shape_110c;     // +0x110C
-    char pad_1110[0x1118 - 0x1110];
-    void* pnl_1118;               // +0x1118
-    void* pnl_111c;
-    void* pnl_1120;
-    void* pnl_1124;
-    Pnl_4D9B10* pnl_1128;         // +0x1128
-    char pad_112c[0x1130 - 0x112c];
-    Pnl_4D9B10* pnl_1130;         // +0x1130
-    Pnl_4D9B10* pnl_1134;
-    Pnl_4D9B10* pnl_1138;
-    Pnl_4D9B10* pnl_113c[10];     // +0x113C
-    Pnl_4D9B10* pnl_1164;
-    Pnl_4D9B10* pnl_1168;
-    Pnl_4D9B10* pnl_116c;
-    Pnl_4D9B10* pnl_1170;
-    Pnl_4D9B10* pnl_1174;
-    Pnl_4D9B10* pnl_1178;
-    Pnl_4D9B10* chat_117c[8];     // +0x117C
-    int chat_n_119c;
-    Pnl_4D9B10* ovl_11a0;         // +0x11A0
-    Pnl_4D9B10* pnl_11a4;
-    Pnl_4D9B10* pnl_11a8;
-    Pnl_4D9B10* pnl_11ac;
-    Pnl_4D9B10* rows_11b0[15];    // +0x11B0
-    char pad_11ec[0x11f4 - 0x11ec];
-    Pnl_4D9B10* pnl_11f4[3];      // +0x11F4
-    SGGame* game_1200;                // +0x1200
-    char pad_1204[0x121c - 0x1204];
-    void* rec_121c;               // +0x121C
-    void* rec_1220;
-    void* rec_1224;
-    void* rec_1228;
-    char pad_122c[0x17ac - 0x122c];
-    C_cluster_520720* sound_17ac;     // +0x17AC
+#define GS_VIEW Pnl_4D9B10
+#define GS_MAP Pnl_4D9B10
+#define GS_PNL Pnl_4D9B10
+#define GS_BTN Pnl_4D9B10
+#define GS_BTN_10EC Pnl_4D9B10
+#define GS_PNL_1124 Pnl_4D9B10
+#define GS_TIM Pnl_4D9B10
+#define GS_OVL Pnl_4D9B10
+#define GS_TXT Pnl_4D9B10
+#define GS_WORLD SGGame
+#define GS_SOUND C_cluster_520720
+#define GS_MSG Pnl_4D9B10
+#include "ui/game_screen_fields.inc"
 };
-#endif
 
 // 0x4DB790 — show (or hide) the paused line in the chat panel: "<paused>
 // (<who>)" when the game is paused, else text 0x2330.
@@ -521,10 +325,8 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 // pick fewer) fixes the +0x1B2 phase through +0x590 (189 -> 156); a
 // copy-through inline getter for the three `new SGSound(soundSystem_80, ...)`
 // args fixes the rest: byte-exact.
-#ifndef MATCHED_NATIVE
 // copy-through getter: the soundSystem arg then reuses the base register (W11)
 static inline PTRINT SndSys_4DB890() { PTRINT s = (PTRINT)g_game_6645c4->soundSystem_80; return s; }
-#endif
 
 // 0x4DC440 — slot +0x80 WM_MOUSEWHEEL: a wheel turn bound as hotkey 2/3/0/1
 // (key 0xFF up / 0xFE down with matching ctrl/shift) runs that view command;
@@ -548,7 +350,6 @@ static inline PTRINT SndSys_4DB890() { PTRINT s = (PTRINT)g_game_6645c4->soundSy
 // (+0x1220) button lists, then Ctrl+F12, Esc and F1.
 // Matching notes: the cheat letter is folded into `key` itself (a copy `c`
 // gave key ebx instead of ctrl); the Alt and Esc/F1 tests are switches.
-#ifndef MATCHED_NATIVE
 #include "game/C_global_6645C4.hpp"   // hotkey table (0x5BC9B0) and its key record
 #include "globals.hpp"
 // local views kept: the save-screen ctors have no class header yet; the
@@ -556,12 +357,12 @@ static inline PTRINT SndSys_4DB890() { PTRINT s = (PTRINT)g_game_6645c4->soundSy
 class SGKeySave {                    // 0x4FFE70 multiplayer save screen
 public:
     SGKeySave(char* name, int a2);
-    char pad[0xa10];
+    char pad[PAD(0xa10, 2 * 0xa10)];
 };
 class SGKeySave2 {                   // 0x504EB0 save screen
 public:
     SGKeySave2(int a1, PTRINT a2, int a3, int a4);
-    char pad[0xa18];
+    char pad[PAD(0xa18, 2 * 0xa18)];
 };
 class SGKeyPanel {
 public:
@@ -570,7 +371,7 @@ public:
     virtual int KeyDown_BC(int key, int count, int alt, int ctrl, int shift);   // +0xBC
     virtual void sc0();
     virtual int Action_C4(SGPnl* who, int code, int a, PTRINT b);   // +0xC4
-    char pad_04[0x6c - 4];
+    char pad_04[PAD(0x6c - 4, 164)];
     int active_6c;                // +0x6C
 };
 class SGKeySnd {
@@ -580,8 +381,7 @@ public:
     virtual void se0(); virtual void se4();
     virtual void V_E8();          // +0xE8
 };
-struct SGKeyUnit { char pad[0x38]; float x_38; float y_3c; };
-#endif
+struct SGKeyUnit { char pad[PAD(0x38, 96)]; float x_38; float y_3c; };
 static inline int KeyDigit(int k) { return k >= '0' && k <= '9'; }
 
 // 0x4DD780 - game-screen action handler (slot +0xC4): the overlay at +0x11A0
@@ -601,14 +401,12 @@ static inline int KeyDigit(int k) { return k >= '0' && k <= '9'; }
 // coloured before the who piece (prio -148) and takes ebx; the original
 // colours who first.
 #include "ui/C_vt622368.hpp"
-#ifndef MATCHED_NATIVE
 #include "sim/C_cluster_520CE0.hpp"
 class SGLoadScr {                    // 0x4EAB30 "Load Saved Game Screen"
 public:
     SGLoadScr();
-    char pad[0x800];
+    char pad[PAD(0x800, 2 * 0x800)];
 };
-#endif
 // guided search 2026-12-17: blk 34 -> 29 via L2669: `g_comm_handler_664520->cmdLog_1610` through a block-scoped TCommandLog*; L2674: `g_comm_handler_664520->cmdLog_1610` through a block-scoped TCommandLog*
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 29 (baseline), no drop.
 // Tried scoped SGGame* g local in pnl_10f0 block (109), swap lock/team decl order (29), swap old_lock/old_team decl order (35);
@@ -638,14 +436,12 @@ static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_16
 // W11 jumps.sh -v: the two case-24 blocks (L2824, L2991) are compared in pass 22
 // with all 11 IL kinds equal, yet no @K (n=2 call+epilogue merges elsewhere in
 // this function do happen); the operand mismatch is not visible in the log.
-#ifndef MATCHED_NATIVE
 // local view kept: 0x58EA60 has no class header yet (also T5B9430Rec in sim).
 class SGRec820 {
 public:
     SGRec820(TRIBE_Screen_Game* game);   // 0x58EA60
-    char pad[0x820];
+    char pad[PAD(0x820, 2 * 0x820)];
 };
-#endif
 
 typedef int (__cdecl* Sprintf1_4DF230)(char*, const char*, int);
 extern char g_str_btnbrda_d_shp_654448[];
@@ -753,10 +549,8 @@ struct SGAttr_4E6680 { char pad[0x148]; float f148; };
 // id/i/pic2/flag slots; ours puts id at 0x10, sel 0x18, i 0x1c, flag 0x2c.
 // Tried: a zero local before the first test, `sel = 0` init. Siblings
 // 0x4E6680/0x4E68A0 sit on the same loop-register plateau.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62B5A0.hpp"   // the player's +0x102C tech tree
 #include "ui/T49AD80List.hpp"   // 0x49AEB0 unit list
-#endif
 // WIP: 140 instructions differ (was 175; permute: decl reorders, expanded id -= 0x14, temp tmp1, ++i, paren remove sel condition, comm swap 10==f17c4, swapped flag declaration/List call; cleaned pads, tmp1, paren around 0x14). Left: register/scheduling differences.
 // WIP: 138 instructions differ (was 140; permute: moved int n decl before bt->overrideId2_144 and field pointer fp1 for f121c->f0 kept for gain; cleaned neutral tmp1). Left: register/scheduling differences.
 // wave 6 2026-12-21 (blk 139 -> 131): the three block-scoped `short k = SlotIndex..` locals as one
@@ -776,9 +570,9 @@ public:
     virtual char V_164();
     int id_4;                     // +0x04
     RGE_Master_Static_Object* master_8;    // +0x08
-    char pad_0c[0x20 - 0xc];
+    char pad_0c[PAD(0x20 - 0xc, 40)];
     SGUnit_4E7A80* owner_20;      // +0x20
-    char pad_24[0x38 - 0x24];
+    char pad_24[PAD(0x38 - 0x24, 24)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     char pad_40[0x48 - 0x40];
@@ -791,9 +585,9 @@ public:
     void SelectGroup_4AD5A0(SGUnit_4E7A80* obj, int a);
     void SetPos_4ACA30(float x, float y, int force);
     void SetView_4ACA10(unsigned short a, unsigned short b);
-    char pad[0x78];
+    char pad[PAD(0x78, 128)];
     SGList_4E7A80* list_78;       // +0x78
-    char pad_7c[0x1a4 - 0x7c];
+    char pad_7c[PAD(0x1a4 - 0x7c, 352)];
     SGUnit_4E7A80* sel_1a4;       // +0x1A4
 };
 
@@ -840,7 +634,7 @@ class T4E7EC0Player {
 public:
     void SetPos_4ACA30(float x, float y, int force);
     void SetView_4ACA10(unsigned short a, unsigned short b);
-    char pad_00[0x1bdc];
+    char pad_00[PAD(0x1bdc, 7400)];
     int f1bdc;                    // +0x1BDC
     float f1be0;                  // +0x1BE0
     float f1be4;                  // +0x1BE4
@@ -856,9 +650,9 @@ class T4E80B0Tree {
 public:
     T4E80B0Tree(TRIBE_Screen_Game* parent, void* player, int a3);   // 0x44F1D0
     virtual void Destroy_00(int flags);
-    char pad_04[0xdc - 4];
+    char pad_04[PAD(0xdc - 4, 284)];
     int field_dc;                 // +0xDC error flag
-    char pad_e0[0x1d98 - 0xe0];
+    char pad_e0[PAD(0x1d98 - 0xe0, 2 * (0x1d98 - 0xe0))];
 };
 
 // 0x4E8230 — two-level live-object predicate.
@@ -867,7 +661,7 @@ public:
 // redraw its eight lines from the comm object's chat ring.
 
 // 0x4E8510 — the +0x1028 table entry of the current player's +0xA1 index.
-class T4E8510Player { public: char pad_00[0xa1]; unsigned char field_a1; };
+class T4E8510Player { public: char pad_00[PAD(0xa1, 205)]; unsigned char field_a1; };
 
 extern "C" int __cdecl abs(int);
 extern unsigned g_tooltip_time_740674;     // last tooltip show time
@@ -904,8 +698,7 @@ typedef int (__cdecl* Sprintf4_4E2370)(char*, const char*, const char*, const ch
 // player can afford it (0x59F7F0), latch the id (+0x424/+0x426/+0x428 of the
 // game object), post string 0xC18/0xC17 and send command 0x15/7; otherwise
 // post the 0x67 "cannot afford" text the game object formats.
-struct SGTechInfo_4E2A50 { char pad[0x5e]; short n_5e; char pad_60[0x70 - 0x60]; unsigned char flags_70; };
-struct SGTech_4E2A50 { char pad[0x16]; short type_16; SGTechInfo_4E2A50* info_18; };
+struct SGTech_4E2A50 { char pad[PAD(0x16, 34)]; short type_16; RGE_Sprite* info_18; };
 class SGPly_4E2A50 {
 public:
     char CanAfford_59F7F0(PTRINT id, short* need, float f, int a, int b, int c);
@@ -921,7 +714,7 @@ public:
     VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
     virtual void x2c(); virtual void x2d();
     virtual void V_B8();          // +0xB8
-    char pad_04[0x78 - 4];
+    char pad_04[PAD(0x78 - 4, 176)];
     int field_78;                 // +0x78 id
 };
 class T4E6160Player {
@@ -938,9 +731,9 @@ public:
     virtual void xf8();
     virtual void V_FC(int id, int a1);   // +0xFC
     virtual void V_100(int id);          // +0x100
-    char pad_04[0x1a4 - 4];
+    char pad_04[PAD(0x1a4 - 4, 480)];
     T4E6160Obj* obj_1a4;          // +0x1A4 selected object
-    char pad_1a8[0x1be0 - 0x1a8];
+    char pad_1a8[PAD(0x1be0 - 0x1a8, 6908)];
     float f1be0;                  // +0x1BE0
     float f1be4;                  // +0x1BE4
     char pad_1be8[0x1bf0 - 0x1be8];
@@ -955,9 +748,9 @@ class SGPly_4E2CD0;
 #include "ui/C_scr_game_scr_sed_shared.hpp"   // SGSel_4E2CD0, SGPly_4E2CD0
 
 // Dialogs the game-screen buttons open (operator new + ctor(screen)).
-class SGDlg_44D7E0 { public: SGDlg_44D7E0(TRIBE_Screen_Game* scr); char pad[0x8fc]; };
-class SGDlg_44EE00 { public: SGDlg_44EE00(TRIBE_Screen_Game* scr, int a); char pad[0x80c]; };
-class SGDlg_449290 { public: SGDlg_449290(TRIBE_Screen_Game* scr); char pad[0xa54]; };
+class SGDlg_44D7E0 { public: SGDlg_44D7E0(TRIBE_Screen_Game* scr); char pad[PAD(0x8fc, 2 * 0x8fc)]; };
+class SGDlg_44EE00 { public: SGDlg_44EE00(TRIBE_Screen_Game* scr, int a); char pad[PAD(0x80c, 2 * 0x80c)]; };
+class SGDlg_449290 { public: SGDlg_449290(TRIBE_Screen_Game* scr); char pad[PAD(0xa54, 2 * 0xa54)]; };
 
 // 0x4E3020 — toggle the explored-map view (world +0x8ECE) when allowed and
 // redraw the view. (0x421C70/0x421C90 take a byte flag here.)
@@ -981,25 +774,10 @@ public:
 
 // 0x4E36B0 — (game mode 6: world manager 0x43A720) pause, open the 0x44BD30
 // dialog.
-class SGDlg_44BD30 { public: SGDlg_44BD30(TRIBE_Screen_Game* scr); char pad[0x830]; };
+class SGDlg_44BD30 { public: SGDlg_44BD30(TRIBE_Screen_Game* scr); char pad[PAD(0x830, 2 * 0x830)]; };
 
 // 0x4E3760 — when the player's slot +0xA8 query succeeds: string 0xBE0,
 // command 4.
-class SGPly_4E3760 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
-    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
-    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
-    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
-    virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b();
-    virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(); virtual void s29();
-    virtual char V_A8(void** out0, short* out1, int a, int b, int c, int d, int e, int f);
-};
 
 // 0x4E3960 — (0x421800) player 0x4AD800, refresh, (screen 6 / +0x1E0 == 1:
 // command 0) then game-object slot +0x14(a).
@@ -1015,7 +793,7 @@ public:
 
 // 0x4E3AB0 — go to the next of the player's objects of type idx (15 unit
 // kinds; town centre 0x6D falls back to 0x1BC): select it, centre the view.
-struct SGObj_4E3AB0 { char pad[8]; RGE_Master_Static_Object* master_8; char pad_0c[0x38 - 0xc]; float x_38; float y_3c; };
+struct SGObj_4E3AB0 { char pad[PAD(8, 16)]; RGE_Master_Static_Object* master_8; char pad_0c[PAD(0x38 - 0xc, 72)]; float x_38; float y_3c; };
 class SGPly_4E3AB0 {
 public:
     SGObj_4E3AB0* NextOfType_59E570(int id, SGObj_4E3AB0* after);
@@ -1023,7 +801,7 @@ public:
     void SelectGroup_4AD5A0(SGObj_4E3AB0* obj, int a);
     void SetPos_4ACA30(float x, float y, int force);
     void SetView_4ACA10(unsigned short a, unsigned short b);
-    char pad[0x1a4];
+    char pad[PAD(0x1a4, 488)];
     SGObj_4E3AB0* sel_1a4;        // +0x1A4
 };
 
@@ -1050,7 +828,7 @@ public:
 // selected building (+0x1214, master type 0x50): full queue posts 0xC10;
 // otherwise try n, n-1, ... until affordable (0x59F7F0), posting the "cannot
 // afford" text when n was not; then latch the id and queue (0x58E590).
-struct SGObj_4E3D00 { char pad[8]; RGE_Master_Static_Object* master_8; char pad_0c[0x1e4 - 0xc]; short queue_1e4; };
+struct SGObj_4E3D00 { char pad[PAD(8, 16)]; RGE_Master_Static_Object* master_8; char pad_0c[PAD(0x1e4 - 0xc, 644)]; short queue_1e4; };
 class SGPly_4E3D00 {
 public:
     char CanAfford_59F7F0(PTRINT id, short* need, float f, int a, int b, int c);
@@ -1074,7 +852,7 @@ class SGPly_4E43A0 { public: char CommonClass_4ADCB0(); };
 // 0x4E4490 — with a player +0x1A4 selection: flash it in the view and hand
 // its id to the object manager 0x58E8B0.
 struct SGSel_4E4490 { void* vptr; int id_4; };
-class SGPly_4E4490 { public: char pad[0x1a4]; SGSel_4E4490* sel_1a4; };
+class SGPly_4E4490 { public: char pad[PAD(0x1a4, 488)]; SGSel_4E4490* sel_1a4; };
 class SGMgr_4E4490 { public: void Send121_58E8B0(int id); };
 
 // 0x4E4510 — does the current player own a building (master type 0x28..0x50)
@@ -1092,7 +870,7 @@ public:
 };
 class T4E4510Player {
 public:
-    char pad_00[0x1a8];
+    char pad_00[PAD(0x1a8, 496)];
     T4E4510Obj* obj_1a8[40];      // +0x1A8
     char pad_248[0x24c - 0x248];
     int count_24c;                // +0x24C
@@ -1114,26 +892,25 @@ public:
 // what keeps the original's early ebx=1 / no global zero register: setting it
 // at the loop, block-scoping it, or a cached btn_1074[3] pointer makes VC6
 // pick a whole-function zero register (ebp/ebx) instead.
-#ifndef MATCHED_NATIVE
 class RGE_Static_Object;
 int __cdecl sub_4654F0(RGE_Static_Object** units, int n);
-#endif
 // Player view for the 0x4E5E40..0x4E6340 command handlers: slot +0xA8 picks
 // a target (out object, out id), +0xF8 selects, +0x1A4 is the selection and
 // +0x1A8 the 0x24C-entry group table.
-struct SGGrp_4E5F60 { char pad[0x37]; unsigned char id_37; };
+struct SGGrp_4E5F60 { char pad[PAD(0x37, 95)]; unsigned char id_37; };
 #include "sim/C_vt627094.hpp"   // folded: SGSel_4E5E40
 class SGPly_4E5E40 {
 public:
     VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9)
     virtual void s28(); virtual void s29();
-    virtual char V_A8(int* out0, int* out1, int a, int b, int c, int d, char e, int f);
+    virtual char V_A8(PTRINT* out0, int* out1, int a, int b, int c, int d, char e, int f);
     VS4(t0) VS4(t1) VS4(t2) VS4(t3)
     virtual void u0(); virtual void u1(); virtual void u2();
     virtual void V_F8(int id);
-    char pad_04[0x1a4 - 4];
+    char pad_04[PAD(0x1a4 - 4, 480)];
     RGE_Static_Object* sel_1a4;        // +0x1A4
-    SGGrp_4E5F60* grp_1a8[41];    // +0x1A8
+    SGGrp_4E5F60* grp_1a8[40];    // +0x1A8
+    char pad_248[4];
     int ngrp_24c;                 // +0x24C
 };
 class SGMgr_4E5E40 {
@@ -1155,26 +932,27 @@ public:
 // body 0x4B9BB0, then app 0x41F980(+0x78 ? 0 : 1).
 #include "ui/C_vt622F54.hpp"
 
+#include "ui/C_vt6258F8.hpp"
+
 #pragma function(memset)
 // 0x4B28B0 — validate the requested row against the +0x100 owner's chain, then
 // (when the +0xF8 child exists) dispatch owner slot +0x11C with the +0x104 row
 // word and hand the pointer plus 0 to the child's +0xFC slot.
 MATCH_FUNC(0x4B28B0)
-int SGPnl::M_4B28B0(int a)
+int TDropDownPanel::M_4B28B0(int a)
 {
-    if (row_owner_100->HasValue_4B6840(a))
+    if (list_100->HasValue_4B6840(a))
     {
-        if (child_f8 != 0)
-            ((TListPanel*)child_f8)->SetTextLines_FC(
-                (PTRINT)row_owner_100->GetLineText_11C(
-                    row_owner_100->GetCurLine_4BCE60()), 0);
+        if (text_f8 != 0)
+            ((TListPanel*)text_f8)->SetTextLines_FC(
+                (PTRINT)list_100->GetLineText_11C(
+                    list_100->GetCurLine_4BCE60()), 0);
         return 1;
     }
     return 0;
 }
 
 #pragma intrinsic(memset)
-#ifndef MATCHED_NATIVE
 // 2026-12-23 wave 12: every creation check reads the error through the inline Error(); that alone sets the round-robin
 // and web order of the whole constructor (0x4D8993, 0x4D89F9, the +0x116C re-tests). The first PlayerState loop counts
 // players for nobody (`count` is never read): the count goes, the store of the call result stays. The checks of
@@ -1194,7 +972,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     int mode;
 
     tip_shown_12e4 = 0;
-    *(void**)this = &g_vt_624914;
+    SET_VTABLE(this, 624914);
     f_17e8 = 0x7fffffff;
     last_idle_vill_17ec = 0x7fffffff;
     last_idle_mil_17f0 = 0x7fffffff;
@@ -1205,19 +983,19 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     chat_pos_17e0 = 0;
     chat_jump_17e4 = 1;
     chat_last_17d4 = 0;
-    f_17f9 = 0;
+    field_17f9 = 0;
     f_17fc = 0;
     shape_1008 = 0;
     shape_100c = 0;
-    f_1010 = 0;
+    shape_1010 = 0;
     shape_1014 = 0;
     shape_1018 = 0;
-    f_101c = 0;
+    shape_101c = 0;
     research_shape_1020 = 0;
     train_shape_1024 = 0;
     btn_bg_shape_1040 = 0;
-    f_1048 = 0;
-    f_104c = 0;
+    shape_1048 = 0;
+    shape_104c = 0;
     shape_1050 = 0;
     shape_1054 = 0;
     shape_1058 = 0;
@@ -1258,7 +1036,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     ovl_11a0 = 0;
     f_470 = 0;
     cheat_len_175c = 0;
-    f_1760 = 0;
+    cheat_1760[0] = 0;
     player_1214 = 0;
     records_121c = 0;
     records_1220 = 0;
@@ -1278,7 +1056,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     f_7e4 = 0;
     f_7e8 = 0;
     f_7ec = 0;
-    f_17c4 = 0;
+    f17c4 = 0;
     chat_end_17c8 = 1;
     chat_reset_17cc = 0;
     f_17d0 = 0;
@@ -1330,7 +1108,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     help_text_1308[0] = 0;
     g_tooltip_force_740678 = 0;
     g_tooltip_time_740674 = 0;
-    f_1708 = 0;
+    f1708 = 0;
     civ_170c = -1;
     width_1710 = 0;
     time_1714 = 0;
@@ -1340,25 +1118,25 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     last_1724 = timeGetTime();
     f_1728 = 1000;
     f_172c = timeGetTime();
-    f_1730 = 0;
-    f_1794 = 1;
+    f1730 = 0;
+    f1794 = 1;
     interval_1798 = 1000;
     last_179c = timeGetTime();
-    f_17a0 = 0;
+    f17a0 = 0;
     over_17a4 = 0;
     won_17a8 = 0;
     sound_17ac = 0;
     time_17b0 = 0;
     time_17b4 = 0;
-    f_17b8 = 0;
+    f17b8 = 0;
     last_toggle_17bc = 0;
     flash_17c0 = 0;
-    f_17fa = 0;
+    field_17fa = 0;
     f_1808 = 0;
     mode = g_game_6645c4->field_1C8C;
-    f_1814 = mode;
-    f_1814 = mode;
-    f_1818 = 1;
+    f1814 = mode;
+    f1814 = mode;
+    f1818 = 1;
     hk = (PTRINT)g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(hk, "game.sin", 0xc388, 1))
         goto fail;
@@ -1369,8 +1147,8 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     research_shape_1020 = new TShape("btn_res.shp", 0xc629);
     if (!research_shape_1020 || !research_shape_1020->valid_14)
         goto fail;
-    f_101c = new TShape("btn_frm.shp", 0xc621);
-    if (!f_101c || !f_101c->valid_14)
+    shape_101c = new TShape("btn_frm.shp", 0xc621);
+    if (!shape_101c || !shape_101c->valid_14)
         goto fail;
     for (i = 1; i <= 4; i++)
     {
@@ -1383,14 +1161,14 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_bg_shape_1040 = new TShape("btnunit.shp", 0xc63f);
     if (!btn_bg_shape_1040 || !btn_bg_shape_1040->valid_14)
         goto fail;
-    f_1044 = new TShape("btngame.shp", 0xc641);
-    if (!f_1044 || !f_1044->valid_14)
+    flashShape_1044 = new TShape("btngame.shp", 0xc641);
+    if (!flashShape_1044 || !flashShape_1044->valid_14)
         goto fail;
-    f_1048 = new TShape("btnmisc.shp", 0xc640);
-    if (!f_1048 || !f_1048->valid_14)
+    shape_1048 = new TShape("btnmisc.shp", 0xc640);
+    if (!shape_1048 || !shape_1048->valid_14)
         goto fail;
-    f_104c = new TShape("btnwrk.shp", 0xc738);
-    if (!f_104c || !f_104c->valid_14)
+    shape_104c = new TShape("btnwrk.shp", 0xc738);
+    if (!shape_104c || !shape_104c->valid_14)
         goto fail;
     shape_1050 = new TShape("ovl1.shp", 0xcf12);
     if (shape_1050 && !*(volatile unsigned char*)&shape_1050->valid_14)
@@ -1464,7 +1242,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70Btn* b = btn_1074[27]; b->f_2e4 = 100; }
     btn_1074[27]->SetInt_5AED50(6);
     { G4D70Btn* b = btn_1074[27]; b->bg_shape_2e8 = 0; }
-    btn_1074[27]->M_4AF360((PTRINT)f_1044, 8, 0, 0, 1, 0);
+    btn_1074[27]->M_4AF360((PTRINT)flashShape_1044, 8, 0, 0, 1, 0);
     btn_1074[27]->Set_4AF930(3, 0x85, 0x83, 0x83, 0x80, 0x80, 0xce);
     SetButton_4DFDB0(btn_1074[27], 0, 0xa8, 0, g_game_6645c4->GetStringStatic_020(0x1031), 0);
 
@@ -1474,7 +1252,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70Btn* b = btn_1074[15]; b->f_2e4 = 100; }
     btn_1074[15]->SetInt_5AED50(6);
     { G4D70Btn* b = btn_1074[15]; b->bg_shape_2e8 = 0; }
-    btn_1074[15]->M_4AF360((PTRINT)f_1044, 2, 0, 0, 1, 0);
+    btn_1074[15]->M_4AF360((PTRINT)flashShape_1044, 2, 0, 0, 1, 0);
     btn_1074[15]->Set_4AF930(3, 0x85, 0x83, 0x83, 0x80, 0x80, 0xce);
     SetButton_4DFDB0(btn_1074[15], 0, 0xd, 0, g_game_6645c4->GetStringStatic_020(0x1011), 0);
 
@@ -1484,7 +1262,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70Btn* b = btn_1074[16]; b->f_2e4 = 100; }
     btn_1074[16]->SetInt_5AED50(6);
     { G4D70Btn* b = btn_1074[16]; b->bg_shape_2e8 = 0; }
-    btn_1074[16]->M_4AF360((PTRINT)f_1044, 6, 0, 0, 1, 0);
+    btn_1074[16]->M_4AF360((PTRINT)flashShape_1044, 6, 0, 0, 1, 0);
     btn_1074[16]->Set_4AF930(3, 0x85, 0x83, 0x83, 0x80, 0x80, 0xce);
     SetButton_4DFDB0(btn_1074[16], 0, 0xe, 0, g_game_6645c4->GetStringStatic_020(0x1012), 0);
 
@@ -1494,7 +1272,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70Btn* b = btn_1074[17]; b->f_2e4 = 100; }
     btn_1074[17]->SetInt_5AED50(6);
     { G4D70Btn* b = btn_1074[17]; b->bg_shape_2e8 = 0; }
-    btn_1074[17]->M_4AF360((PTRINT)f_1044, 0, 0, 0, 1, 0);
+    btn_1074[17]->M_4AF360((PTRINT)flashShape_1044, 0, 0, 0, 1, 0);
     btn_1074[17]->Set_4AF930(3, 0x85, 0x83, 0x83, 0x80, 0x80, 0xce);
     SetButton_4DFDB0(btn_1074[17], 0, 0xf, 0, g_game_6645c4->GetStringStatic_020(0x1013), 0);
 
@@ -1504,7 +1282,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70Btn* b = btn_1074[20]; b->f_2e4 = 100; }
     btn_1074[20]->SetInt_5AED50(6);
     { G4D70Btn* b = btn_1074[20]; b->bg_shape_2e8 = 0; }
-    btn_1074[20]->M_4AF360((PTRINT)f_1044, 4, 0, 0, 1, 0);
+    btn_1074[20]->M_4AF360((PTRINT)flashShape_1044, 4, 0, 0, 1, 0);
     btn_1074[20]->Set_4AF930(3, 0x85, 0x83, 0x83, 0x80, 0x80, 0xce);
     SetButton_4DFDB0(btn_1074[20], 0, 0x95, 0, g_game_6645c4->GetStringStatic_020(0x9ca5), 0);
 
@@ -1513,7 +1291,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[19]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[19]; b->bg_shape_2e8 = 0; }
     btn_1074[19]->Set_5A6790();
-    btn_1074[19]->SetShape_4AF4D0(0, (PTRINT)f_1048, 6);
+    btn_1074[19]->SetShape_4AF4D0(0, (PTRINT)shape_1048, 6);
     if (!((TRIBE_World*)game_1200)->field_214)
     {
         SetButton_4DFDB0(btn_1074[19], 0, 0x18, 0, g_game_6645c4->GetStringStatic_020(0x1014), 0);
@@ -1533,8 +1311,8 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[22]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[22]; b->bg_shape_2e8 = 0; }
     btn_1074[22]->Set_5A6790();
-    btn_1074[22]->SetShape_4AF4D0(0, (PTRINT)f_1048, 8);
-    btn_1074[22]->SetShape_4AF4D0(1, (PTRINT)f_1048, 8);
+    btn_1074[22]->SetShape_4AF4D0(0, (PTRINT)shape_1048, 8);
+    btn_1074[22]->SetShape_4AF4D0(1, (PTRINT)shape_1048, 8);
     SetButton_4DFDB0(btn_1074[22], 0, 0x28, 0, g_game_6645c4->GetStringStatic_020(0x9c72), 0);
 
     btn_1074[23]->Set_4AF4B0(0, 0x29, 0);
@@ -1545,8 +1323,8 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[23]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[23]; b->bg_shape_2e8 = 0; }
     btn_1074[23]->Set_5A6790();
-    btn_1074[23]->SetShape_4AF4D0(0, (PTRINT)f_1048, 4);
-    btn_1074[23]->SetShape_4AF4D0(1, (PTRINT)f_1048, 4);
+    btn_1074[23]->SetShape_4AF4D0(0, (PTRINT)shape_1048, 4);
+    btn_1074[23]->SetShape_4AF4D0(1, (PTRINT)shape_1048, 4);
     SetButton_4DFDB0(btn_1074[23], 0, 0x29, 0, g_game_6645c4->GetStringStatic_020(0x9c73), 0);
 
     btn_1074[24]->Set_4AF4B0(0, 0x2a, 0);
@@ -1557,8 +1335,8 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[24]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[24]; b->bg_shape_2e8 = 0; }
     btn_1074[24]->Set_5A6790();
-    btn_1074[24]->SetShape_4AF4D0(0, (PTRINT)f_1048, 10);
-    btn_1074[24]->SetShape_4AF4D0(1, (PTRINT)f_1048, 10);
+    btn_1074[24]->SetShape_4AF4D0(0, (PTRINT)shape_1048, 10);
+    btn_1074[24]->SetShape_4AF4D0(1, (PTRINT)shape_1048, 10);
     SetButton_4DFDB0(btn_1074[24], 0, 0x2a, 0, g_game_6645c4->GetStringStatic_020(0x9c75), 0);
 
     for (i = 0; i < 3; i++)
@@ -1573,7 +1351,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[25]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[25]; b->bg_shape_2e8 = 0; }
     btn_1074[25]->Set_5A6790();
-    btn_1074[25]->SetShape_4AF4D0(0, (PTRINT)f_1048, 12);
+    btn_1074[25]->SetShape_4AF4D0(0, (PTRINT)shape_1048, 12);
     SetButton_4DFDB0(btn_1074[25], 0, 0xa1, 0, g_game_6645c4->GetStringStatic_020(0x9cac), 0);
 
     btn_1074[26]->Set_4AF4B0(0, 0x32, 0);
@@ -1583,7 +1361,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[26]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[26]; b->bg_shape_2e8 = 0; }
     btn_1074[26]->Set_5A6790();
-    btn_1074[26]->SetShape_4AF4D0(0, (PTRINT)f_1048, 14);
+    btn_1074[26]->SetShape_4AF4D0(0, (PTRINT)shape_1048, 14);
     SetButton_4DFDB0(btn_1074[26], 0, 0x32, 0, g_game_6645c4->GetStringStatic_020(0x102c), 0);
 
     v = g_game_6645c4->helpMode_B48;
@@ -1605,7 +1383,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[18]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[18]; b->bg_shape_2e8 = 0; }
     btn_1074[18]->Set_5A6790();
-    btn_1074[18]->SetShape_4AF4D0(0, (PTRINT)f_1048, 0);
+    btn_1074[18]->SetShape_4AF4D0(0, (PTRINT)shape_1048, 0);
 
     if (g_game_6645c4->field_1C8C)
     {
@@ -1625,7 +1403,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[28]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[28]; b->bg_shape_2e8 = 0; }
     btn_1074[28]->Set_5A6790();
-    btn_1074[28]->SetShape_4AF4D0(0, (PTRINT)f_1048, 16);
+    btn_1074[28]->SetShape_4AF4D0(0, (PTRINT)shape_1048, 16);
 
     pal = (int*)g_game_6645c4->Font_41F6A0(0xb);
     pnl_1128 = new G4D70Msg(pal[0], pal[1], pal[2]);
@@ -1943,7 +1721,6 @@ fail:
     error_dc = 1;
 }
 #pragma function(memset)
-#endif
 
 MATCH_FUNC(0x4D9AF0)
 TRIBE_Screen_Game* TRIBE_Screen_Game::D_4D9AF0(int flags)
@@ -1954,7 +1731,6 @@ TRIBE_Screen_Game* TRIBE_Screen_Game::D_4D9AF0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D9B10)
 C_scr_game_4D9B10::~C_scr_game_4D9B10()
 {
@@ -1971,32 +1747,32 @@ C_scr_game_4D9B10::~C_scr_game_4D9B10()
         delete (SGSound*)sound_17ac;
         sound_17ac = 0;
     }
-    if (shape_1008[0]) { delete shape_1008[0]; shape_1008[0] = 0; }
-    if (shape_1008[1]) { delete shape_1008[1]; shape_1008[1] = 0; }
-    if (shape_1008[2]) { delete shape_1008[2]; shape_1008[2] = 0; }
-    if (shape_1008[3]) { delete shape_1008[3]; shape_1008[3] = 0; }
-    if (shape_1008[4]) { delete shape_1008[4]; shape_1008[4] = 0; }
-    if (shape_1008[5]) { delete shape_1008[5]; shape_1008[5] = 0; }
-    if (shape_1008[6]) { delete shape_1008[6]; shape_1008[6] = 0; }
-    if (shape_1008[7]) { delete shape_1008[7]; shape_1008[7] = 0; }
-    if (shape_1040[0]) { delete shape_1040[0]; shape_1040[0] = 0; }
-    if (shape_1040[1]) { delete shape_1040[1]; shape_1040[1] = 0; }
-    if (shape_1040[2]) { delete shape_1040[2]; shape_1040[2] = 0; }
-    if (shape_1040[3]) { delete shape_1040[3]; shape_1040[3] = 0; }
-    if (shape_1040[4]) { delete shape_1040[4]; shape_1040[4] = 0; }
-    if (shape_1040[5]) { delete shape_1040[5]; shape_1040[5] = 0; }
-    if (shape_1040[6]) { delete shape_1040[6]; shape_1040[6] = 0; }
-    if (shape_1040[7]) { delete shape_1040[7]; shape_1040[7] = 0; }
-    if (shape_1040[8]) { delete shape_1040[8]; shape_1040[8] = 0; }
+    if (shape_1008) { delete shape_1008; shape_1008 = 0; }
+    if (shape_100c) { delete shape_100c; shape_100c = 0; }
+    if (shape_1010) { delete shape_1010; shape_1010 = 0; }
+    if (shape_1014) { delete shape_1014; shape_1014 = 0; }
+    if (shape_1018) { delete shape_1018; shape_1018 = 0; }
+    if (shape_101c) { delete shape_101c; shape_101c = 0; }
+    if (research_shape_1020) { delete research_shape_1020; research_shape_1020 = 0; }
+    if (train_shape_1024) { delete train_shape_1024; train_shape_1024 = 0; }
+    if (btn_bg_shape_1040) { delete btn_bg_shape_1040; btn_bg_shape_1040 = 0; }
+    if (flashShape_1044) { delete flashShape_1044; flashShape_1044 = 0; }
+    if (shape_1048) { delete shape_1048; shape_1048 = 0; }
+    if (shape_104c) { delete shape_104c; shape_104c = 0; }
+    if (shape_1050) { delete shape_1050; shape_1050 = 0; }
+    if (shape_1054) { delete shape_1054; shape_1054 = 0; }
+    if (shape_1058) { delete shape_1058; shape_1058 = 0; }
+    if (shape_105c) { delete shape_105c; shape_105c = 0; }
+    if (shape_1060) { delete shape_1060; shape_1060 = 0; }
     for (i = 1; i < 5; i++) {
-        if (shape_1028[i]) {
-            delete shape_1028[i];
-            shape_1028[i] = 0;
+        if (arr_1028[i]) {
+            delete arr_1028[i];
+            arr_1028[i] = 0;
         }
     }
-    if (rec_121c) { free_5F90B0(rec_121c); rec_121c = 0; }
-    if (rec_1220) { free_5F90B0(rec_1220); rec_1220 = 0; }
-    if (rec_1224) { free_5F90B0(rec_1224); rec_1224 = 0; }
+    if (records_121c) { free_5F90B0(records_121c); records_121c = 0; }
+    if (records_1220) { free_5F90B0(records_1220); records_1220 = 0; }
+    if (records_1224) { free_5F90B0(records_1224); records_1224 = 0; }
     if (rec_1228) { free_5F90B0(rec_1228); rec_1228 = 0; }
     for (i = 0; i < 8; i++) {
         if (chat_117c[i]) { delete chat_117c[i]; chat_117c[i] = 0; }
@@ -2046,7 +1822,6 @@ C_scr_game_4D9B10::~C_scr_game_4D9B10()
     if (view_1064) { delete view_1064; view_1064 = 0; }
     if (map_1068) { delete map_1068; map_1068 = 0; }
 }
-#endif
 
 // 0x4DA260 — re-apply the command buttons' help strings (after a language or
 // mode change): help-mode and +0x1C8C toggles pick the alternative texts.
@@ -2126,7 +1901,6 @@ void TRIBE_Screen_Game::ShowGroup_4DA590(int v)
 MATCH_FUNC(0x4DA600)
 int TRIBE_Screen_Game::M_4DA600(int w, int h)
 {
-#ifndef MATCHED_NATIVE
     int act[3];
     int rows[15];
     TRIBE_Panel_Button** p;
@@ -2346,7 +2120,6 @@ int TRIBE_Screen_Game::M_4DA600(int w, int h)
     }
     if (g_comm_handler_664520)
         Layout_4E45C0(g_comm_handler_664520->cmdLog_1610->playing_4 > 0, width_14, height_18);
-#endif
     return 0;
 }
 
@@ -2358,7 +2131,6 @@ int TRIBE_Screen_Game::M_4DA600(int w, int h)
 MATCH_FUNC(0x4DB5A0)
 int TRIBE_Screen_Game::Draw_4DB5A0()
 {
-#ifndef MATCHED_NATIVE
     if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0 || g_game_6645c4->appActive_30 == 0
         || IsIconic(render_area_20->Wnd_4))
         return 0;
@@ -2394,9 +2166,6 @@ int TRIBE_Screen_Game::Draw_4DB5A0()
     g_game_6645c4->Add_41C800(0x15, total);
     just_drawn_84 = 0;
     return 0;
-#else
-    return 0;
-#endif
 }
 
 // 0x4DB730 - game-screen slot 19 (+0x4C) idle update: run the app's 0x421EC0
@@ -2405,7 +2174,6 @@ int TRIBE_Screen_Game::Draw_4DB5A0()
 MATCH_FUNC(0x4DB730)
 int TRIBE_Screen_Game::Update_4DB730()
 {
-#ifndef MATCHED_NATIVE
     if (g_game_6645c4->active_200 == 0)
         g_game_6645c4->Hook_421EC0();
     if (g_game_6645c4->gameMode_1D8 == 4 || g_game_6645c4->gameMode_1D8 == 6) {
@@ -2416,9 +2184,6 @@ int TRIBE_Screen_Game::Update_4DB730()
         ToggleButton_4E6430();
     Flash_4E6480();
     return this->Idle_4A1160();
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x4DB790)
@@ -2453,7 +2218,6 @@ void TRIBE_Screen_Game::ShowPause_4DB790(int show, char* who)
 MATCH_FUNC(0x4DB890)
 void TRIBE_Screen_Game::Tick_4DB890()
 {
-#ifndef MATCHED_NATIVE
     unsigned total = 0;
     if (timeGetTime() - last_1208 < interval_1204)
         return;
@@ -2623,7 +2387,7 @@ void TRIBE_Screen_Game::Tick_4DB890()
     if (total > 0) {
         if ((int)((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->attr_a8->f18 != f1708)
             CacheAge_4DF830();
-        if (f11e8 && now - last_179c >= interval_1798) {
+        if (rows_11b0[14] && now - last_179c >= interval_1798) {
             RedrawMapOverlay_4E1800();
             last_179c = timeGetTime();
         }
@@ -2643,7 +2407,6 @@ void TRIBE_Screen_Game::Tick_4DB890()
     }
     if (view_1064->f38)
         g_game_6645c4->M_41F8A0();
-#endif
 }
 
 // 0x4DC1E0 - game-screen input hook in front of the shared dispatcher
@@ -2653,7 +2416,6 @@ void TRIBE_Screen_Game::Tick_4DB890()
 MATCH_FUNC(0x4DC1E0)
 int TRIBE_Screen_Game::HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, int lp)
 {
-#ifndef MATCHED_NATIVE
     if (msg == 0x104) {
         if (wp == 0x79 && have_focus_78 && curr_child_3c == (TPanel*)view_1064) {
             M_4E36B0();
@@ -2676,9 +2438,6 @@ int TRIBE_Screen_Game::HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, i
         }
     }
     return TPanel::HandleMessage_4A0CD0(hwnd, msg, wp, lp);
-#else
-    return 0;
-#endif
 }
 
 // 0x4DC330 — slot +0x48 input hook: a right click (kind 3) becomes the 0xFD
@@ -2721,7 +2480,6 @@ int TRIBE_Screen_Game::Wheel_4DC3D0(int a1, int a2, int a3)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4DC440)
 int TRIBE_Screen_Game::MouseWheel_4DC440(unsigned msg, unsigned wp, int lp)
 {
@@ -2813,7 +2571,6 @@ int TRIBE_Screen_Game::MouseWheel_4DC440(unsigned msg, unsigned wp, int lp)
     }
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x4DC7B0)
 void TRIBE_Screen_Game::M_4DC7B0(PTRINT a1, int a2)
@@ -2846,7 +2603,6 @@ void TRIBE_Screen_Game::HideChat_4DC820()
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4DC860)
 void TRIBE_Screen_Game::AddChat_4DC860(int idx)
 {
@@ -2899,7 +2655,6 @@ void TRIBE_Screen_Game::AddChat_4DC860(int idx)
     if (++chat_shown_171c >= chat_n_119c)
         chat_shown_171c = chat_n_119c - 1;
 }
-#endif
 
 // (0x4DCB10, the sound helper declared above)
 MATCH_FUNC(0x4DCB10)
@@ -2937,7 +2692,6 @@ void TRIBE_Screen_Game::ClearMessage_4DCBD0(int idx)
 MATCH_FUNC(0x4DCBF0)
 int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift)
 {
-#ifndef MATCHED_NATIVE
     if (g_panel_system_66ea48.GetFocusPanel_47DA00())
         return 0;
     if (((SGKeyPanel*)ovl_11a0)->active_6c &&
@@ -3133,9 +2887,6 @@ int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int
         break;
     }
     return 0;
-#else
-    return 0;
-#endif
 }
 
 // 2026-12-23 wave 12: the mode is read through an inline getter with two returns of the same field (a range check
@@ -3150,7 +2901,6 @@ static inline int LogMode_4DD780(TCommandLog* log)
 MATCH_FUNC(0x4DD780)
 int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, PTRINT b)
 {
-#ifndef MATCHED_NATIVE
     if (!who)
         return M_4A6360(who, code, a, b);
     if (who != (SGPnl*)ovl_11a0 && ((SGKeyPanel*)ovl_11a0)->active_6c &&
@@ -3178,21 +2928,21 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, PTRINT b)
                     if (LogMode_4DD780(g_comm_handler_664520->cmdLog_1610) == 2) { lock = 1; team = 1; }
                     if (LogMode_4DD780(g_comm_handler_664520->cmdLog_1610) == 3) { lock = 0; team = 1; }
                 }
-                SGGameData* d = game_1200->data_34;
-                int old_lock = d->b8ece;
-                int old_team = d->b8ecd;
+                RGE_Map* d = game_1200->data_34;
+                int old_lock = d->no_fog_8ece;
+                int old_team = d->all_visible_8ecd;
                 int did_lock = 0;
                 int did_team = 0;
                 if (old_lock != lock) {
                     did_lock = 1;
                     ToggleExplored_4E3020();
                 }
-                if (game_1200->data_34->b8ecd != team) {
+                if (game_1200->data_34->all_visible_8ecd != team) {
                     did_team = 1;
                     ToggleAllVisible_4E4140();
                 }
-                if ((did_lock && old_lock == game_1200->data_34->b8ece) ||
-                    (did_team && old_team == game_1200->data_34->b8ecd)) {
+                if ((did_lock && old_lock == game_1200->data_34->no_fog_8ece) ||
+                    (did_team && old_team == game_1200->data_34->all_visible_8ecd)) {
                     ((SGPnl*)pnl_10f0)->V_F4(((SGPnl*)pnl_10f0)->GetState_4AF9F0() == 0);
                 } else {
                     TCommandLog* q = g_comm_handler_664520->cmdLog_1610;
@@ -3345,19 +3095,17 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, PTRINT b)
         }
     }
     return M_4A6360(who, code, a, b);
-#else
-    return 0;
-#endif
 }
 
 // 2026-12-23 wave 11 round 2 (7): joint grid of the case 24 spellings and a search (1171 different bodies): 7.
 // 2026-12-23 wave 12 (7): about 3000 bodies (case 24 through inlines, duplicate arms with dead tests, random return <->
 // break in both switches, each return through one exit): 7 at best, none merges the second case 24 into the first.
 // Left: what makes the first case 24's jump total large enough (docs/c2_tools.md, cost rule: over 20 bytes).
+// 2026-12-23 wave 12 round 3 (7): return / break and `== 0` / `!` / `?:` in either case 24, and six kinds of function in front of
+// this one (FPO, naked, inline asm, frame pointer, EH): 7.
 WIP_FUNC(0x4DE050)
 void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
 {
-#ifndef MATCHED_NATIVE
     if (g_commands_enabled_6542c0) {
         switch (cmd) {
         case 1: M_4E41A0(); return;
@@ -3446,7 +3194,7 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
                 game_1200->cmd_70->M_5247E0(g_game_sound_id_740680, 0);
             T62AAE0XObj** objs;
             int n;
-            if (((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->V_A8((int*)&objs, &n, 3, -1, -1, -1, 0, 0)) {
+            if (((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->V_A8((PTRINT*)&objs, &n, 3, -1, -1, -1, 0, 0)) {
                 ((TRIBE_Command*)game_1200->mgr_68)->SendGatherPoint_58E7D0(objs, (short)n, -1,
                     (int)0xBF800000, (int)0xBF800000);   // -1.0f, -1.0f
                 view_1064->FreeAnims_5DB200();
@@ -3573,7 +3321,6 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
             break;
         }
     }
-#endif
 }
 
 // 0x4DF1A0 — mode change (a = old, b = new): reset the tooltip state, clear
@@ -3602,7 +3349,6 @@ void TRIBE_Screen_Game::SetMode_4DF1A0(int a, int b)
 MATCH_FUNC(0x4DF230)
 void TRIBE_Screen_Game::SetPlayer_4DF230(int unused, int id)
 {
-#ifndef MATCHED_NATIVE
     char name[0x200];
     SGPlayer* p;
     f17c4 = 0;
@@ -3691,7 +3437,6 @@ void TRIBE_Screen_Game::SetPlayer_4DF230(int unused, int id)
         M_4E4CE0();
         ((SGPnl*)this)->V_20(1);
     }
-#endif
 }
 
 // wave 6 2026-12-21: no change (3) from a `int* pp = &player_1214` / `SGSelObj**` slot pointer, an
@@ -3702,7 +3447,6 @@ void TRIBE_Screen_Game::SetPlayer_4DF230(int unused, int id)
 MATCH_FUNC(0x4DF6B0)
 void TRIBE_Screen_Game::TrackSelected_4DF6B0()
 {
-#ifndef MATCHED_NATIVE
     int changed = player_1214 != g_game_6645c4->CurrentPlayer_41F840()->field_1a4;
     player_1214 = g_game_6645c4->CurrentPlayer_41F840()->field_1a4;
     val_1218 = (short)((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->val_24c;
@@ -3735,7 +3479,6 @@ void TRIBE_Screen_Game::TrackSelected_4DF6B0()
     }
     else
         M_4E8180();
-#endif
 }
 
 // 0x4DF830 — cache the current player's attribute +0x18 (the age, as int) in
@@ -3743,7 +3486,6 @@ void TRIBE_Screen_Game::TrackSelected_4DF6B0()
 MATCH_FUNC(0x4DF830)
 void TRIBE_Screen_Game::CacheAge_4DF830()
 {
-#ifndef MATCHED_NATIVE
     f1708 = (int)((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->attr_a8->f18;
     switch (f1708) {
     case 0:
@@ -3760,7 +3502,6 @@ void TRIBE_Screen_Game::CacheAge_4DF830()
         break;
     }
     pnl_11a4->V_20(1);
-#endif
 }
 
 // 0x4DF8F0 — set the +0x11AC text panel unless it already shows `text`.
@@ -3824,7 +3565,6 @@ void TRIBE_Screen_Game::ShowButtons_4DFA20()
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4DFA70)
 char* TRIBE_Screen_Game::M_4DFA70(char* out, void* rec, int type, int id)
 {
@@ -3874,7 +3614,6 @@ char* TRIBE_Screen_Game::M_4DFA70(char* out, void* rec, int type, int id)
     out[0] = 0;
     return out;
 }
-#endif
 
 // 0x4DFC90 — index of a 1-based slot value within its 14-entry bank.
 MATCH_FUNC(0x4DFC90)
@@ -3894,7 +3633,6 @@ short TRIBE_Screen_Game::SlotIndex_4DFC90(unsigned char c)
 MATCH_FUNC(0x4DFCC0)
 int TRIBE_Screen_Game::TypeName_4DFCC0(int id, int type, char* out)
 {
-#ifndef MATCHED_NATIVE
     unsigned char c;
     unsigned char b;
     unsigned char a;
@@ -3937,15 +3675,11 @@ int TRIBE_Screen_Game::TypeName_4DFCC0(int id, int type, char* out)
     }
     strcpy(out, g_game_6645c4->Name_5BCAD0(n, a, b, c));
     return v;
-#else
-    return id;
-#endif
 }
 
 MATCH_FUNC(0x4DFDB0)
 int TRIBE_Screen_Game::SetButton_4DFDB0(TRIBE_Panel_Button* btn, int a2, int type, int a4, char* text, int id)
 {
-#ifndef MATCHED_NATIVE
     unsigned char c;
     unsigned char a;
     TRIBE_Screen_Game* self;
@@ -3985,7 +3719,6 @@ int TRIBE_Screen_Game::SetButton_4DFDB0(TRIBE_Panel_Button* btn, int a2, int typ
     btn->hotkeyShift_2ac = c;
     btn->hotkeyCtrl_2b0 = a;
     btn->hotkeyAlt_2b4 = b;
-#endif
     return 0;
 }
 
@@ -4142,7 +3875,6 @@ int __cdecl Compare_4E0330(const void* a, const void* b)
 MATCH_FUNC(0x4E03B0)
 void TRIBE_Screen_Game::ShowScores_4E03B0()
 {
-#ifndef MATCHED_NATIVE
     SGScoreRec_4E03B0 recs[9];
     char text[0x200];
     char name[0x20];
@@ -4312,13 +4044,11 @@ void TRIBE_Screen_Game::ShowScores_4E03B0()
     for (i = first; i < 15; i++)
         if (rows_11b0[i])
             rows_11b0[i]->V_14(1);
-#endif
 }
 
 MATCH_FUNC(0x4E0A40)
 void TRIBE_Screen_Game::M_4E0A40()
 {
-#ifndef MATCHED_NATIVE
     char* fmt;
     int rows;
     int counts[13];
@@ -4423,14 +4153,12 @@ void TRIBE_Screen_Game::M_4E0A40()
     }
     for (k = 0; k < 15 - rows; k++)
         rows_11b0[k]->V_14(0);
-#endif
 }
 
 #define CNT_4E1060(id) (((RGE_Player*)game_1200->objs_4c[game_1200->cur_94])->type_count2_974[id])
 MATCH_FUNC(0x4E1060)
 void TRIBE_Screen_Game::M_4E1060()
 {
-#ifndef MATCHED_NATIVE
     int shade;
     int color;
     char buf[0x200];
@@ -4493,7 +4221,6 @@ void TRIBE_Screen_Game::M_4E1060()
     }
     for (k = 0; k < 15 - rows; k++)
         rows_11b0[k]->V_14(0);
-#endif
 }
 
 // 0x4E1800 - when the map is shown (game +0x214) redraw the map overlay for
@@ -4518,7 +4245,6 @@ void TRIBE_Screen_Game::RedrawMapOverlay_4E1800()
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E1850)
 void TRIBE_Screen_Game::RefreshResource_4E1850(int res)
 {
@@ -4570,12 +4296,10 @@ void TRIBE_Screen_Game::RefreshResource_4E1850(int res)
     pnl->SetName_5A5E10(help);
     ResetTooltip_4E00D0();
 }
-#endif
 
 MATCH_FUNC(0x4E1AC0)
 void TRIBE_Screen_Game::Draw_4E1AC0()
 {
-#ifndef MATCHED_NATIVE
     TPanel* self = this;
     if (g_6645d8) {
         TRect saved = *(TRect*)self->clip_rect_24;
@@ -4633,7 +4357,6 @@ void TRIBE_Screen_Game::Draw_4E1AC0()
         self->render_area_20->Unlock_45FE10("scr_game::draw4");
     }
     self->EndDraw_2C();
-#endif
 }
 
 // 0x4E1E10 - terrain music: every +0x12C8 ms pick the active player record
@@ -4642,7 +4365,6 @@ void TRIBE_Screen_Game::Draw_4E1AC0()
 MATCH_FUNC(0x4E1E10)
 void TRIBE_Screen_Game::TerrainMusic_4E1E10()
 {
-#ifndef MATCHED_NATIVE
     if (g_game_6645c4->progInfo_24->field_8a8 == 0 || g_game_6645c4->soundSystem_80 == 0 || g_no_music_75FF18 != 0)
         return;
     unsigned now = timeGetTime();
@@ -4665,18 +4387,17 @@ void TRIBE_Screen_Game::TerrainMusic_4E1E10()
     last_12cc = now;
     short best = 0;
     short idx = -1;
-    SGGameData* d = game_1200->data_34;
-    short n = d->count_8ea8;
-    SGPlyRec* ply = (SGPlyRec*)d;
+    RGE_Map* d = game_1200->data_34;
+    short n = d->nTerr_8ea8;
     for (short i = 0; i < n; i++) {
-        if (ply[i].active_8c && (short)ply[i].terr_d9 > best && ply[i].civ_b0) {
+        if (d->trec[i].h.enabled && (short)(unsigned char)d->trec[i].drawn_4d > best && d->trec[i].h.sound_24) {
             idx = i;
-            best = ply[i].terr_d9;
+            best = (unsigned char)d->trec[i].drawn_4d;
         }
     }
     if (idx == -1)
         return;
-    char* name = ply[idx].civ_b0->Name_520030();
+    char* name = ((SGCiv*)d->trec[idx].h.sound_24)->Name_520030();
     if (!name || !*name)
         return;
     timeGetTime();
@@ -4689,7 +4410,6 @@ void TRIBE_Screen_Game::TerrainMusic_4E1E10()
     }
     playing_12d0 = 1;
     start_12d4 = timeGetTime();
-#endif
 }
 
 // 0x4E1FD0 - rollover help / tooltip update for the game screen.
@@ -4702,7 +4422,6 @@ void TRIBE_Screen_Game::TerrainMusic_4E1E10()
 MATCH_FUNC(0x4E1FD0)
 void TRIBE_Screen_Game::UpdateTip_4E1FD0()
 {
-#ifndef MATCHED_NATIVE
     int force = g_tooltip_force_740678;
     g_tooltip_force_740678 = 0;
     void* hwnd = g_game_6645c4->hwnd_28;
@@ -4739,7 +4458,7 @@ void TRIBE_Screen_Game::UpdateTip_4E1FD0()
             return;
         }
     } else if (inpanel) {
-        __asm nop
+        NOP
         tip_time_12e0 = now;
         tip_x_12d8 = pt.x;
         tip_y_12dc = pt.y;
@@ -4785,7 +4504,6 @@ void TRIBE_Screen_Game::UpdateTip_4E1FD0()
         pnl_1128->V_14(1);
     }
     tip_shown_12e4 = 1;
-#endif
 }
 
 // 0x4E2370 - help/rollover lookup for screen point (x, y): clears the help
@@ -4975,7 +4693,6 @@ void TRIBE_Screen_Game::M_4E2A30()
 MATCH_FUNC(0x4E2A50)
 void TRIBE_Screen_Game::M_4E2A50(PTRINT id)
 {
-#ifndef MATCHED_NATIVE
     short need;
     char buf[0x200];
     if (g_game_6645c4->Hook_41F660(0) != 0)
@@ -4983,10 +4700,10 @@ void TRIBE_Screen_Game::M_4E2A50(PTRINT id)
     if (((SGPly_4E2A50*)g_game_6645c4->CurrentPlayer_41F840())->CanAfford_59F7F0(id, &need, 1.0f, 0, 0, 0)) {
         SGTech_4E2A50* t = ((SGPly_4E2A50*)g_game_6645c4->CurrentPlayer_41F840())->tech_74[id];
         short v = 0;
-        if (t->info_18->flags_70 & 4) {
-            v = (short)(rand() * t->info_18->n_5e / 32767);
-            if (v >= t->info_18->n_5e)
-                v = t->info_18->n_5e - 1;
+        if (t->info_18->sequence_type_70 & 4) {
+            v = (short)(rand() * t->info_18->count_5e / 32767);
+            if (v >= t->info_18->count_5e)
+                v = t->info_18->count_5e - 1;
         }
         TRIBE_Game* g = g_game_6645c4;
         g->field_424 = (short)id;
@@ -5005,7 +4722,6 @@ void TRIBE_Screen_Game::M_4E2A50(PTRINT id)
     g_game_6645c4->PlaySound_4222C0(3, 0, 0);
     g_game_6645c4->GetMessageText_028(0x67, 1, need, (PTRINT)buf, 0x200);
     pnl_1164->M_4B6C60(1, buf, 0x24, 0, 0, 0, 0, -1, 0, -1);
-#endif
 }
 
 // 0x4E2C00 — the menu / escape key: a modal screen closes through 0x4A6240;
@@ -5124,7 +4840,7 @@ void TRIBE_Screen_Game::ToggleExplored_4E3020()
 {
     if (!g_game_6645c4->Get9AA_4217C0() && g_game_6645c4->Get9AE_421800())
     {
-        ((T4E3020App*)g_game_6645c4)->M_421C90(game_1200->data_34->b8ece == 0);
+        ((T4E3020App*)g_game_6645c4)->M_421C90(game_1200->data_34->no_fog_8ece == 0);
         view_1064->V_20(2);
     }
 }
@@ -5142,7 +4858,6 @@ void TRIBE_Screen_Game::M_4E3070()
 MATCH_FUNC(0x4E30C0)
 void TRIBE_Screen_Game::M_4E30C0()
 {
-#ifndef MATCHED_NATIVE
     TRIBE_Game* g = g_game_6645c4;
     if (g->field_914 != 0) {
         if (g_timing_stats_75FF48 == 0) {
@@ -5158,7 +4873,6 @@ void TRIBE_Screen_Game::M_4E30C0()
         pnl_11ac->V_14(1);
         pnl_106c->V_14(0);
     }
-#endif
 }
 
 // 0x4E3140 — step the game speed up (faster != 0: 1.0 -> 1.5 -> 2.0) or down
@@ -5167,7 +4881,6 @@ void TRIBE_Screen_Game::M_4E30C0()
 MATCH_FUNC(0x4E3140)
 void TRIBE_Screen_Game::StepSpeed_4E3140(int faster)
 {
-#ifndef MATCHED_NATIVE
     float speed;
     char buf[0x100];
     if (g_game_6645c4->GetC9_421D50())
@@ -5196,7 +4909,6 @@ void TRIBE_Screen_Game::StepSpeed_4E3140(int faster)
         g_comm_handler_664520->ChatToAll_42A6A0(buf);
     }
     game_1200->mgr_68->SetSpeed_58DF50(speed);
-#endif
 }
 
 // 0x4E32D0 — current player 0x4AD970(-1), then refresh (0x4E4CE0).
@@ -5358,13 +5070,20 @@ void TRIBE_Screen_Game::M_4E3740()
         M_4E6680();
 }
 
+// The original passes a short here although GetSelected_A8 writes an int (the value is not used):
+// the native build gives it the room.
+#ifdef MATCHED_NATIVE
+typedef int OutId_4E3760;
+#else
+typedef short OutId_4E3760;
+#endif
 MATCH_FUNC(0x4E3760)
 void TRIBE_Screen_Game::M_4E3760()
 {
     void* obj;
-    short s;
+    OutId_4E3760 s;
     if (g_game_6645c4->Hook_41F660(0) == 0) {
-        if (((SGPly_4E3760*)g_game_6645c4->CurrentPlayer_41F840())->V_A8(&obj, &s, -1, -1, -1, -1, 0, 0)) {
+        if (((C_vt622368_VT*)g_game_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&obj, (int*)&s, -1, -1, -1, -1, 0, 0)) {
             pnl_1164->M_4B6C60(1, GetString_4A2180(0xbe0), 0xf3, 0, 0, 0, 0, -1, 0, -1);
             g_game_6645c4->slot_004(4, 0);
         }
@@ -5389,7 +5108,6 @@ void TRIBE_Screen_Game::M_4E37F0()
 MATCH_FUNC(0x4E3850)
 void TRIBE_Screen_Game::TogglePause_4E3850()
 {
-#ifndef MATCHED_NATIVE
     char buf[0x100];
     unsigned now = timeGetTime();
     if (now - time_17b4 >= 1000 || g_game_6645c4->Get9A9_4217B0() != 0) {
@@ -5418,7 +5136,6 @@ void TRIBE_Screen_Game::TogglePause_4E3850()
         }
         ((SGPnl*)pnl_10fc)->SelectRadio_4AF870();
     }
-#endif
 }
 
 MATCH_FUNC(0x4E3960)
@@ -5436,7 +5153,6 @@ void TRIBE_Screen_Game::M_4E3960(int a)
 MATCH_FUNC(0x4E39D0)
 void TRIBE_Screen_Game::M_4E39D0(PTRINT id)
 {
-#ifndef MATCHED_NATIVE
     short need;
     char buf[0x200];
     if (g_game_6645c4->Hook_41F660(0) != 0)
@@ -5450,13 +5166,11 @@ void TRIBE_Screen_Game::M_4E39D0(PTRINT id)
         return;
     }
     ((SGPly_4E39D0*)g_game_6645c4->CurrentPlayer_41F840())->Cmd_59EF10(id);
-#endif
 }
 
 MATCH_FUNC(0x4E3AB0)
 void TRIBE_Screen_Game::M_4E3AB0(int idx)
 {
-#ifndef MATCHED_NATIVE
     int id;
     SGObj_4E3AB0* obj;
     if (g_game_6645c4->Hook_41F660(0) != 0)
@@ -5501,7 +5215,6 @@ void TRIBE_Screen_Game::M_4E3AB0(int idx)
     ((SGPly_4E3AB0*)g_game_6645c4->CurrentPlayer_41F840())->SetView_4ACA10((unsigned short)(long)obj->x_38,
                                                       (unsigned short)(long)obj->y_3c);
     view_1064->V_20(1);
-#endif
 }
 
 MATCH_FUNC(0x4E3CD0)
@@ -5516,7 +5229,6 @@ void TRIBE_Screen_Game::M_4E3CD0()
 MATCH_FUNC(0x4E3D00)
 void TRIBE_Screen_Game::M_4E3D00(PTRINT id, short n)
 {
-#ifndef MATCHED_NATIVE
     char buf[0x200];
     if (g_game_6645c4->Hook_41F660(0) != 0)
         return;
@@ -5560,7 +5272,6 @@ void TRIBE_Screen_Game::M_4E3D00(PTRINT id, short n)
     g->field_428 = 0;
     g->field_426 = 0;
     game_1200->mgr_68->M_58E590((void*)player_1214, id, n);
-#endif
 }
 
 // 0x4E3F10 — player 0x4ADF60, refresh view and panels (0x4E4CE0).
@@ -5621,7 +5332,6 @@ void TRIBE_Screen_Game::M_4E4080()
 MATCH_FUNC(0x4E40D0)
 void TRIBE_Screen_Game::CenterOnSelected_4E40D0()
 {
-#ifndef MATCHED_NATIVE
     if (g_game_6645c4->Hook_41F660(0) == 0) {
         SGObj_4E3AB0* obj = ((SGPly_4E3AB0*)g_game_6645c4->CurrentPlayer_41F840())->sel_1a4;
         if (obj != 0) {
@@ -5630,7 +5340,6 @@ void TRIBE_Screen_Game::CenterOnSelected_4E40D0()
                                                               (unsigned short)(long)obj->y_3c);
         }
     }
-#endif
 }
 
 // 0x4E4140 — toggle the all-visible view (world +0x8ECD) when allowed and
@@ -5640,7 +5349,7 @@ void TRIBE_Screen_Game::ToggleAllVisible_4E4140()
 {
     if (!g_game_6645c4->Get9AA_4217C0() && g_game_6645c4->Get9AE_421800())
     {
-        ((T4E3020App*)g_game_6645c4)->M_421C70(game_1200->data_34->b8ecd == 0);
+        ((T4E3020App*)g_game_6645c4)->M_421C70(game_1200->data_34->all_visible_8ecd == 0);
         view_1064->V_20(2);
         map_1068->V_20(2);
     }
@@ -5651,9 +5360,9 @@ MATCH_FUNC(0x4E41A0)
 void TRIBE_Screen_Game::M_4E41A0()
 {
     void* obj;
-    short s;
+    OutId_4E3760 s;
     if (g_game_6645c4->Hook_41F660(0) == 0) {
-        if (((SGPly_4E3760*)g_game_6645c4->CurrentPlayer_41F840())->V_A8(&obj, &s, -1, -1, -1, -1, 0, 0)) {
+        if (((C_vt622368_VT*)g_game_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&obj, (int*)&s, -1, -1, -1, -1, 0, 0)) {
             pnl_1164->M_4B6C60(1, GetString_4A2180(0xbe1), 0xf3, 0, 0, 0, 0, -1, 0, -1);
             g_game_6645c4->slot_004(5, 0);
         }
@@ -5709,7 +5418,6 @@ void TRIBE_Screen_Game::M_4E4330()
 MATCH_FUNC(0x4E43A0)
 void TRIBE_Screen_Game::M_4E43A0()
 {
-#ifndef MATCHED_NATIVE
     if (g_game_6645c4->Hook_41F660(0) == 0) {
         if (g_game_6645c4->CurrentPlayer_41F840()->field_1a4) {
             view_1064->FreeAnims_5DB200();
@@ -5727,7 +5435,6 @@ void TRIBE_Screen_Game::M_4E43A0()
             g_game_6645c4->slot_004(0x6f, 0);
         }
     }
-#endif
 }
 
 MATCH_FUNC(0x4E4490)
@@ -5788,7 +5495,6 @@ void TRIBE_Screen_Game::AllOk_4E45B0()
 MATCH_FUNC(0x4E45C0)
 void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
 {
-#ifndef MATCHED_NATIVE
     pnl_1118->V_14(show);
     pnl_111c->V_14(show);
     pnl_1120->V_14(show);
@@ -5869,19 +5575,19 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
         if (g_comm_handler_664520->cmdLog_1610->mode_540 == 2) { a = 1; b = 1; }
         if (g_comm_handler_664520->cmdLog_1610->mode_540 == 3) { a = 0; b = 1; }
     }
-    int x = game_1200->data_34->b8ece;
-    int y = game_1200->data_34->b8ecd;
+    int x = game_1200->data_34->no_fog_8ece;
+    int y = game_1200->data_34->all_visible_8ecd;
     int f1 = 0;
     int f2 = 0;
     if (x != a) {
         f1 = 1;
         ToggleExplored_4E3020();
     }
-    if (game_1200->data_34->b8ecd != b) {
+    if (game_1200->data_34->all_visible_8ecd != b) {
         f2 = 1;
         ToggleAllVisible_4E4140();
     }
-    if ((f1 && x == game_1200->data_34->b8ece) || (f2 && y == game_1200->data_34->b8ecd)) {
+    if ((f1 && x == game_1200->data_34->no_fog_8ece) || (f2 && y == game_1200->data_34->all_visible_8ecd)) {
         ((SGPnl*)pnl_10f0)->V_F4(((SGPnl*)pnl_10f0)->GetState_4AF9F0() == 0);
     } else {
         TCommandLog* p = g_comm_handler_664520->cmdLog_1610;
@@ -5898,7 +5604,7 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
         if (o)
             ((SGPnl*)pnl_1124)->AddText_4B2910(o->name_98, i);
     }
-    ((SGPnl*)pnl_1124)->M_4B28B0(g_comm_handler_664520->cmdLog_1610->field_534);
+    ((TDropDownPanel*)pnl_1124)->M_4B28B0(g_comm_handler_664520->cmdLog_1610->field_534);
     ((SGPnl*)pnl_10f4)->V_F4(g_comm_handler_664520->cmdLog_1610->field_52c);
     pnl_10ec->V_F4(g_comm_handler_664520->cmdLog_1610->field_528);
     int s = g_comm_handler_664520->cmdLog_1610->field_53c;
@@ -5908,7 +5614,6 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
         ((SGPnl*)pnl_1104)->SelectRadio_4AF870();
     else
         ((SGPnl*)pnl_10fc)->SelectRadio_4AF870();
-#endif
 }
 
 // f4 is tested again after its block, so C2 counts the 0 of that test as a use: that starts the zero register at the
@@ -5917,7 +5622,6 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
 MATCH_FUNC(0x4E4CE0)
 void TRIBE_Screen_Game::M_4E4CE0()
 {
-    #ifndef MATCHED_NATIVE
     char text2[0x200];
     char text[0x200];
     SGPlayer* player = (SGPlayer*)g_game_6645c4->CurrentPlayer_41F840();
@@ -6299,7 +6003,6 @@ void TRIBE_Screen_Game::M_4E4CE0()
     }
     done:
     ShowButtons_4DFA20();
-    #endif
 }
 
 // 0x4E5E40 — commands 0x4D/0x4E on a selected type-0x50 object with
@@ -6307,7 +6010,7 @@ void TRIBE_Screen_Game::M_4E4CE0()
 MATCH_FUNC(0x4E5E40)
 void TRIBE_Screen_Game::M_4E5E40(int cmd, PTRINT arg)
 {
-    int obj;
+    PTRINT obj;
     int id;
     if (g_game_6645c4->CurrentPlayer_41F840()->field_1a4 == 0)
         return;
@@ -6426,7 +6129,7 @@ void TRIBE_Screen_Game::M_4E61F0()
 MATCH_FUNC(0x4E6280)
 void TRIBE_Screen_Game::M_4E6280()
 {
-    int obj;
+    PTRINT obj;
     int id;
     if (g_game_6645c4->Hook_41F660(0) == 0) {
         if (g_game_6645c4->CurrentPlayer_41F840()->field_1a4) {
@@ -6441,7 +6144,7 @@ void TRIBE_Screen_Game::M_4E6280()
 MATCH_FUNC(0x4E6340)
 void TRIBE_Screen_Game::M_4E6340()
 {
-    int obj;
+    PTRINT obj;
     int id;
     if (g_game_6645c4->Hook_41F660(0) == 0) {
         if (g_game_6645c4->CurrentPlayer_41F840()->field_1a4) {
@@ -6567,7 +6270,7 @@ void TRIBE_Screen_Game::M_4E6680()
             M_4DFA70(row, &(*plist)[i], 0x13, obj->f_e);
             short sel = SlotIndex_4DFC90(id);
             short h = (*plist)[i].f6 + obj->f1c2;
-            SetupButton_4DFF50(arr_1028[limit], sel, h, 0x13, (*plist)[i].idx_4,
+            SetupButton_4DFF50((PTRINT)arr_1028[limit], sel, h, 0x13, (*plist)[i].idx_4,
                      obj->f_e + 0x4e20, 0, obj->f_ac, 0, (PTRINT)buf, (PTRINT)row, 0);
             int v = (*plist)[i].idx_4;
             TRIBE_Panel_Button* b = btn_1074[sel];
@@ -6622,7 +6325,7 @@ void TRIBE_Screen_Game::M_4E68A0()
             M_4DFA70(row, &(*plist)[i], 0x13, obj->f_e);
             short sel = SlotIndex_4DFC90(id);
             short h = (*plist)[i].f6 + obj->f1c2;
-            SetupButton_4DFF50(arr_1028[limit], sel, h, 0x13, (*plist)[i].idx_4,
+            SetupButton_4DFF50((PTRINT)arr_1028[limit], sel, h, 0x13, (*plist)[i].idx_4,
                      obj->f_e + 0x4e20, 0, obj->f_ac, 0, (PTRINT)buf, (PTRINT)row, 0);
             int v = (*plist)[i].idx_4;
             TRIBE_Panel_Button* b = btn_1074[sel];
@@ -6692,10 +6395,13 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
 // front of `queue_n_1e2 <= 0` (blk 50) fixes (2) only and is wrong: the binary reads f17c4 in the two loops and nowhere between
 // (research would vanish on page 1). Tried: zero inits of i, n, queue, flag moved to earlier blocks (116 bodies), the forms of the
 // 0x2d / f17c / t tests (58), parameter types of SetupButton_4DFF50 (514), statement ablation (2500): none gives (1), best 76.
+// 2026-12-23 wave 12 round 3 (76): (1) comes from C2's joint split (0x107429EE, 110 blocks): it runs after the first loop's two
+// temps are coloured (prio 227 ebp, 213 ebx) and the entry region then keeps only edi free. With the &records_121c temp (prio 698)
+// forced below 213 the entry is exact (player ebx, 0 ebp), the second loop then spills player instead of its offset (blk 159).
+// So one loop temp must rank differently; 247 pairs of natural edits (locals' scope, queue / flag forms, guards): best 76.
 WIP_FUNC(0x4E6C30)
 void TRIBE_Screen_Game::M_4E6C30()
 {
-    #ifndef MATCHED_NATIVE
     short k;
     ResetButtons_4DF9A0();
     SGPlayer* player = (SGPlayer*)g_game_6645c4->CurrentPlayer_41F840();
@@ -6876,7 +6582,6 @@ void TRIBE_Screen_Game::M_4E6C30()
     } else
         f17c4 = 0;
     ShowButtons_4DFA20();
-    #endif
 }
 
 // 0x4E7840 — next idle villager (types 4/0x15/0x13/2) after the selection
@@ -7146,7 +6851,6 @@ void TRIBE_Screen_Game::FreeButtons_4E8020()
     ShowButtons_4DFA20();
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E80B0)
 void TRIBE_Screen_Game::TechTree_4E80B0()
 {
@@ -7165,7 +6869,6 @@ void TRIBE_Screen_Game::TechTree_4E80B0()
         t->Destroy_00(1);
     }
 }
-#endif
 
 // 0x4E8180 — tie the current player id into +0x1214, clear +0x17C4 when it is
 // zero, then dispatch on that current-id word. Byte table 0x4E821C maps kinds
@@ -7193,12 +6896,9 @@ void TRIBE_Screen_Game::M_4E8180()
 MATCH_FUNC(0x4E8230)
 char TRIBE_Screen_Game::Check_4E8230(int a2)
 {
-    int* v2 = (*(int **)&this->game_1200);
-    int* v3 = *(int**)((char*)v2 + 76);
-    int* v4 = *(int**)((char*)v3 + 4 * a2);
-    int* v5 = *(int**)((char*)v4 + 168);
-    if (*(unsigned char*)((char*)v2 + 650) &&
-        *(float*)((char*)v5 + 28) > 0.0f)
+    TRIBE_World* w = (TRIBE_World*)game_1200;
+    float* attr = ((RGE_Player*)w->players_4c[a2])->attrs;
+    if (w->field_28a && attr[7] > 0.0f)
         return (char)1;
     return (char)0;
 }
@@ -7217,7 +6917,6 @@ void TRIBE_Screen_Game::Set_4E8290(unsigned char a, unsigned char b)
     field_17f9 = b;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E82B0)
 void TRIBE_Screen_Game::ScrollChat_4E82B0(int dir)
 {
@@ -7294,7 +6993,6 @@ void TRIBE_Screen_Game::ScrollChat_4E82B0(int dir)
     }
     chat_pos_17e0 = pos;
 }
-#endif
 
 // 0x4E84C0 — set the +0x1138 panel mode and the game's +0x215 flag, refresh
 // the score rows and redraw.
@@ -7313,7 +7011,7 @@ void TRIBE_Screen_Game::SetPanelMode_4E84C0(char on)
 MATCH_FUNC(0x4E8510)
 PTRINT TRIBE_Screen_Game::M_4E8510()
 {
-    return arr_1028[((T4E8510Player*)g_game_6645c4->CurrentPlayer_41F840())->field_a1];
+    return (PTRINT)arr_1028[((T4E8510Player*)g_game_6645c4->CurrentPlayer_41F840())->field_a1];
 }
 
 MATCH_FUNC(0x4E8530)

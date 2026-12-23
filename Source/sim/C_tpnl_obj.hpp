@@ -9,17 +9,17 @@
 #include "sim/C_vt62C1E0.hpp"
 #include "C_cluster_520720.hpp"
 
-class O5AADHit { public: char pad_0[0x2c]; float f2c; };
+class O5AADHit { public: char pad_0[PAD(0x2c, 68)]; float f2c; };
 class O5AADSub130 { public: O5AADHit* CurrentAction_406170(); };
-class O5AADOrd { public: char pad_0[0x169]; char b169; };
+class O5AADOrd { public: char pad_0[PAD(0x169, 397)]; char b169; };
 #include "sim/C_vt62B0A8.hpp"   // folded: T6205D0Type, DmMaster, O5AADType, T541A80Master, TlMaster62B214
 #include "engine-late/C_visgrid.hpp"
 #include "ui/C_vt6213C0.hpp"   // folded: O5AADWld
 class O5AADObj;
 #include "engine-late/C_vt62D238.hpp"   // folded: O5AADGm, O5AADWld2
-class O5AADGrp { public: char pad_0[0xc4]; int fc4; };
+class O5AADGrp { public: char pad_0[PAD(0xc4, 216)]; int fc4; };
 #include "game/C_vt61E15C.hpp"   // folded: O5AADPal, TTechCiv
-class O5AADFound { public: char pad_0[0x38]; float f38; float f3c; };
+class O5AADFound { public: char pad_0[PAD(0x38, 96)]; float f38; float f3c; };
 class O5AADList { public: O5AADFound* Find_49A920(int type, float a, float b, int c, int d, PTRINT e); };
 class O5AADAttr { public: char pad_0[0xc]; float fc; float f10; char pad_14[0x2c - 0x14]; float f2c; };
 class O5AADObj;
@@ -374,7 +374,7 @@ public:
     virtual void v_0bc();
     virtual void v_0c0();
     virtual void v_0c4(TRIBE_Panel_Object* p, int a, int b, int c);
-    char pad_4[0x12d4];
+    char pad_4[PAD(0x12d4, 5740)];
     int f12d8; // 0x12d8
     int f12dc; // 0x12dc
     void Redraw_4E00D0();
@@ -400,75 +400,7 @@ class TRIBE_Panel_Object : public TPanel {
 public:
     // The panel base supplies the vptr, the 61 slots and fields through
     // +0xF7; derived bytes follow at +0xF8.
-    void* font_f8;                 // +0xF8 text font
-    int field_fc;                 // +0xFC
-    int field_100;                // +0x100
-    class TShape* health_shp_104; // +0x104 "health.shp"
-    class TShape* itemicon_shp_108; // +0x108 "itemicon.shp"
-    int field_10c;                // +0x10C
-    PTRINT field_110;                // +0x110
-    PTRINT shape_114;                // +0x114
-    class TShape* sundial_shp_118; // +0x118 "sundial.shp"
-    class TShape* unithalo_shp_11c; // +0x11C "unithalo.shp"
-    S5ABD60Rec rec[0x29]; // 0x120, 0x29 records of 0x2C bytes
-    int pressed_82c; // 0x82c
-    int hover_found_830; // 0x830
-    int row_count_834; // 0x834 row count
-    int rows_838[5]; // 0x838 rows
-    int f84c; // 0x84c
-    O5AADPlr* player_850; // 0x850
-    O5AADObj* obj_854; // 0x854
-    int id_858; // 0x858
-    unsigned long f85c; // 0x85c
-    unsigned long f860; // 0x860
-    char mode_864; // 0x864
-    char pad_865[0x3];
-    TRIBE_Master_Building_Object* master_868; // 0x868
-    char pad_86c[0x4];
-    short attribute_type_held_870; // 0x870
-    char pad_872[0x2];
-    float attribute_amount_held_874; // 0x874
-    char object_state_878; // 0x878
-    char pad_879[0x3];
-    float f87c; // 0x87c
-    short w880; // 0x880
-    char pad_882[0xa];
-    float hp_88c; // 0x88c
-    short w890; // 0x890
-    short w892; // 0x892
-    short w894; // 0x894
-    char pad_896[0x2];
-    float f898; // 0x898
-    float f89c; // 0x89c
-    short w8a0; // 0x8a0
-    short w8a2; // 0x8a2
-    short w8a4; // 0x8a4
-    char f_8a6;  // +0x8A6 aka b8a6
-    char pad_8A7[0x63];
-    char facet_90a; // 0x90a
-    char pad_90b[0x1];
-    float f90c; // 0x90c
-    float line_of_sight_910; // 0x910
-    int f914; // 0x914
-    int f918; // 0x918
-    char sel_group_91c; // 0x91c
-    char pad_91d[0x3];
-    O5AADPlr* owner_920; // 0x920
-    char pad_924[0x4];
-    unsigned char b928; // 0x928
-    char pad_929[0x3];
-    PTRINT f92c[9]; // 0x92c
-    int f950; // 0x950
-    char b954; // 0x954
-    char b955; // 0x955
-    char b956; // 0x956
-    char pad_957[0x1];
-    short w958; // 0x958
-    char pad_95a[0x2];
-    int group_id_95c; // 0x95c
-    float f960; // 0x960
-    short cls_964; // 0x964
-    char pad_966[0x2];
+#include "sim/tribe_panel_object_fields.inc"
     virtual int slot_61(int a1, int a2, int* a3, int* a4, int* a5, int* a6, int* a7, char* a8, int a9); // +0xF4 (0x5ABE20)
     virtual void AddRow_f8(int row, int icon, int mode, PTRINT a, int b, int c, int d, int str); // +0xF8 (0x5A92C0)
     void Draw_5A7950();           // slot +0x30
@@ -516,5 +448,3 @@ public:
     void DrawLine_524130(int row, int icon, int mode, int a, int b); // slot +0xFC
     int Lookup_524320();
 };
-#ifndef MATCHED_NATIVE
-#endif

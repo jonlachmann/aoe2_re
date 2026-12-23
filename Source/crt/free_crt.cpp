@@ -253,6 +253,13 @@ int __cdecl ismbcspace_5FD716(unsigned int a1)
 {
     return a1 == ' ' || (a1 >= 9 && a1 <= 13) || a1 == 0x8140;
 }
+char* __cdecl mbsupr_60020F(char* a1)
+{
+    for (char* p = a1; *p != 0; p++)
+        if (*p >= 'a' && *p <= 'z')
+            *p -= 'a' - 'A';
+    return a1;
+}
 char* __cdecl mbsncat_5FD66E(char* a1, char* a2, int a3)
 {
     if (a3 != 0)

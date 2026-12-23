@@ -1348,7 +1348,10 @@ void TRIBE_Screen_Achievements::SelectPage_4D30E0(int page)
     tabs_ab0[3]->SetTextColors_4BBA80(0xffffff, 0);
     tabs_ab0[4]->SetTextColors_4BBA80(0xffffff, 0);
     tabs_ab0[5]->SetTextColors_4BBA80(0xffffff, 0);
+#ifndef MATCHED_NATIVE
+    // the last one is the return button, where the colours land in unused notify ids
     tabs_ab0[6]->SetTextColors_4BBA80(0xffffff, 0);
+#endif
     switch (page)
     {
     case 1:
@@ -1370,7 +1373,9 @@ void TRIBE_Screen_Achievements::SelectPage_4D30E0(int page)
         tabs_ab0[5]->SetTextColors_4BBA80(0x94edfc, 0);
         break;
     case 7:
+#ifndef MATCHED_NATIVE
         tabs_ab0[6]->SetTextColors_4BBA80(0x94edfc, 0);
+#endif
         break;
     }
     this->SetRedraw_20(1);

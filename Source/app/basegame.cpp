@@ -869,8 +869,6 @@ class T5E28B0 { public: char pad_00[0x1f4]; T5E28B0(); };
 
 // 0x41F710 — notify the +0x1B0 screen (0x42D2E0) and flag the world's +0x28
 // byte.
-class T42D2E0 { public: void TogglePause_42D2E0(); };
-struct W41F710 { char pad_00[0x28]; unsigned char b28; };
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -3785,15 +3783,13 @@ PTRINT RGE_Base_Game::Sound_41F6E0(int i)
 }
 
 #pragma intrinsic(strcpy)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41F710)
 void RGE_Base_Game::M_41F710()
 {
-    ((T42D2E0*)comm_1B0)->TogglePause_42D2E0();
+    ((TCommunications_Handler*)comm_1B0)->TogglePause_42D2E0();
     if (world_41C)
-        ((W41F710*)world_41C)->b28 = 1;
+        world_41C->resync_28 = 1;
 }
-#endif
 
 MATCH_FUNC(0x41F730)
 void RGE_Base_Game::Hook_41F730(int a1, int a2)

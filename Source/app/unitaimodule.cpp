@@ -2867,6 +2867,11 @@ out:
 // budget and send AddUnique out of line. Register priorities alone do not help (batch what-if: no gain).
 // 2026-12-23 wave 12 (213 -> 223, bug fix): the 7 arguments after the position go to 0x413810 (it pops 0x28 bytes), not to slot
 // +0x23C, which takes none. The machine code was right by accident (same pushes), the C++ passed 0x413810 only a point.
+// 2026-12-23 wave 12 round 3 (223): the frame is 0x30 now. `n` loses edi in C2's joint split: id (prio 34), act (25) and the
+// inlined AddUnique's p are coloured before it and take edi; the original has them in ebp and n in edi from entry on, never spilled
+// (its home slot holds obj). Forcing n's priority alone gives 253 at best. Default arm at 10 places, both `||` arms split, with
+// small edits (280 bodies): 223; 91 instructions differ with registers masked. The original keeps the 0x1F9 copy of
+// ClearTarget / V_54(1) / V_1C between the two halves of its `||` test, and the default and 0x1FB jump there.
 WIP_FUNC(0x417A40)
 int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
 {

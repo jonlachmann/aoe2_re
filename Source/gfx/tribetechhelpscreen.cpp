@@ -437,7 +437,7 @@ public:
     char pad_74[PAD(0xf8 - 0x74, 140)];
     int field_f8;                 // +0xF8 hot spots valid
     int field_fc;                 // +0xFC hot spot count
-    struct DrawSpot { int a; int kind; TPopCell_45AFE0* cell; int x; int y; } spot_100[4];   // +0x100 = Spot, typed
+    struct DrawSpot { PTRINT a; PTRINT kind; TPopCell_45AFE0* cell; PTRINT x; PTRINT y; } spot_100[4];   // +0x100 = Spot, typed
     TShape* pic_150;        // +0x150 kind 1 picture
     TShape* pic_154;        // +0x154 kind 3
     TShape* pic_158;        // +0x158 kind 4
