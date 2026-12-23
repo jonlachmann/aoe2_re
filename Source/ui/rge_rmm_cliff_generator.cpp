@@ -103,10 +103,12 @@ char RGE_RMM_Cliff_Generator::Generate_4C0330()
 // 2026-12-23 wave 11 (60 -> 32): joint grid, 1175 compiles: ty/tx locals, x/y declared once, elevation read into an
 // int, ok/special unsigned char with `ok == 1`. Left: the original strength-reduces the row pointer (edi = rows + y*4),
 // keeps rx in ebp and ok in dl; ours rx and ok in memory, the row base in ebp.
+// 2026-12-23 wave 11 (32 -> 28): elevation read at each use instead of the e local, the terrain chain negated. Joint grid
+// (2303 compiles). Left: the original steps one tile pointer (tiles row + 0x1c per rx) and keeps ok in dl, rx in ebp;
+// the row-pointer forms give that loop but put this in ebp, ok in bl (60).
 WIP_FUNC(0x4C0380)
 void RGE_RMM_Cliff_Generator::BuildGrid_4C0380()
 {
-    RGE_RMM_Cliff_Generator* self = this;
     int w3, h3;
     w3 = width / 3;
     h3 = height / 3;
@@ -119,27 +121,26 @@ void RGE_RMM_Cliff_Generator::BuildGrid_4C0380()
         for (x = 0; x < w3; x++)
         {
             int elev = -1;
-            unsigned char ok = 1;
-            unsigned char special = 0;
+            char ok = 1;
+            char special = 0;
             for (int ry = 0; ry < 3; ry++)
             {
                 for (int rx = 0; rx < 3; rx++)
                 {
                     int ty = y * 3 + ry;
                     int tx = x * 3 + rx;
-                    unsigned char tr = self->tiles[ty][tx].terrain;
-                    if (tr == 1 || tr == 0x16 || tr == 0x17 || tr == 4)
+                    unsigned char tr = tiles[ty][tx].terrain;
+                    if (tr != 1 && tr != 0x16 && tr != 0x17 && tr != 4)
                     {
-                        ok = 0;
-                        special = 1;
+                        if (elev < 0)
+                            elev = tiles[ty][tx].elevation;
+                        else if (elev != tiles[ty][tx].elevation)
+                            ok = 0;
                     }
                     else
                     {
-                        int e = tiles[ty][tx].elevation;
-                        if (elev < 0)
-                            elev = e;
-                        else if (elev != e)
-                            ok = 0;
+                        ok = 0;
+                        special = 1;
                     }
                 }
             }
