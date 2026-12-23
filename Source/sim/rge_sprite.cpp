@@ -419,33 +419,16 @@ void RGE_Sprite::Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal,
 // 0x525D20 — draw a sprite: with a delta list, draw every child whose frame
 // filter matches (frame rescaled to the child's count); else draw itself.
 // Types > 10 use the (x1,y1) origin, others (x0,y0). Loop path returns garbage.
-// WIP: ours hoists a zero register (xor ecx/esi at entry, cmp vs reg); original
-// keeps n in si and tests against 0 (test si,si / mov eax,[+38]; test eax,eax).
-// Batch 12 tried (no change): no n temp, inverted early-return form, i outside
-// + return i, short frame_0c temp, pointer/char-offset forms of d, short i,
-// void* p temp for data_38, nested ifs, do-while loop.
-// Sweep 2: permute.py --types --loose best 35 -> 29 (count_36 >= 1, re-read
-// d->sprite_04, short sf), not exact and not kept.
-// Bucket CONST (docs/wip_analysis.md).
-// Wave 5: `n >= 1` (35 -> 34); the zero const still takes esi before n.
-// W10: the loop path really returns i (eax = i at exit, like 0x525E50);
-// writing it (`int i` + `i = 1` + `return i`) costs 38-41, so the body
-// still falls off the end there.
-// W12: 0x525E50's shape (`int i` at top, `i = 1` in the else, `return i`) with/without `short n`:
-// 28-55; `0 < n`, `void* p = data_38`, `for (; n > i;)`: no change (13).
-// blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 13 (baseline), no drop.
-// Tried truthy pointer guard data_38 without != 0 (13), ternary frame reset frame >= count_60 ? 0 : frame (74).
-// 2026-12-23 wave 11 (13 -> 9): the delta is read as data_38[i].x throughout (no pointer local). Left: the #0
-// web still joins the loop's offset IV and takes esi from the entry; the original has n there and separate
-// zeros. 7000 spellings of the guard, loop, delta access and returns: 9.
-WIP_FUNC(0x525D20)
-int RGE_Sprite::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, RGE_Color_Table* pal, TDrawArea* area, unsigned char a9)
+// MATCH (2026-12-23): returns char, with one `i` for the loop count and the direct path's 1, like 0x525E50.
+MATCH_FUNC(0x525D20)
+char RGE_Sprite::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, RGE_Color_Table* pal, TDrawArea* area, unsigned char a9)
 {
+    int i;
     if (frame >= count_60)
         frame = 0;
     short n = count_36;
     if (n > 0 && data_38 != 0) {
-        for (int i = 0; i < count_36; i++) {
+        for (i = 0; i < count_36; i++) {
             if (data_38[i].frame_0c < 0 || data_38[i].frame_0c == frame) {
                 RGE_Sprite* c = data_38[i].sprite_04;
                 int sf = c->count_60 * frame / count_60;
@@ -460,8 +443,9 @@ int RGE_Sprite::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, R
             Draw_525B00(frame, a2, x0, y0, pal, area, a9);
         else
             Draw_525B00(frame, a2, x1, y1, pal, area, a9);
-        return 1;
+        i = 1;
     }
+    return i;
 }
 
 // 0x525E50 — draw only the type-0x14 parts (children with +0x29 == 20, or

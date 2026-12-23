@@ -72,7 +72,7 @@ public:
     void Sound_525880(short from, short to, short facing, class RGE_Static_Object* u, int pan, int vol);
     bool Frame_525A40(int a1, int a2, int* frame);
     void Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal, TDrawArea* area, unsigned char a7);
-    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, RGE_Color_Table* pal, TDrawArea* area, unsigned char a9);
+    char Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, RGE_Color_Table* pal, TDrawArea* area, unsigned char a9);
     char Draw_525E50(int frame, int a2, int x, int y, RGE_Color_Table* pal, TDrawArea* area);
     char Draw_525F50(int frame, int a2, int x, int y, RGE_Color_Table* pal, TDrawArea* area, unsigned char skip);
     int Box_526060(int* x0, int* y0, int* x1, int* y1, int frame);
