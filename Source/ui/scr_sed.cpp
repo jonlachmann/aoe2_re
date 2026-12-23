@@ -3765,6 +3765,15 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
 // 2026-12-23 wave 10 (235 -> 193): the two exit buttons' tests as one `who == button_940 || who ==
 // button_944` (found by B9 elsewrap's `if (who != button_940) {..} else return 1;`, same score); SymPad
 // unchanged (0x51A2E0 stays 4).
+// 2026-12-23 wave 11 (193 -> 186): player_sel before unit_list_kind in the c20 arm, the d60 arm's index
+// test spelled out. The original also computes case 3's age index as `p = sel; if (sel == 0) sel = 8; else
+// sel--; SetAge(p, ..); M_5C1830(sel, age);`, the same if/else in the a84[1] arm and `if (W()->trig_298)`
+// without the tl local: together 174, but each shifts the symbol count and turns 0x51A2E0's two spill reloads
+// round (4 lines; no shift of 1..16 and no declaration order there brings them back), so apply them only with a
+// count-independent 0x51A2E0. Left besides: case 3's block layout (the original keeps the a98 arm's
+// SetCurrChild and lays the edit_a54 loop, the code 3/4 arm and `sel--` out after it; 12 flag, inline-helper
+// and goto spellings of the name test give our layout), who/code read from the stack in case 8, `size` in
+// ebx, and case 10's shared tails (register rotation).
 WIP_FUNC(0x50A8A0)
 int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
 {
@@ -4521,8 +4530,8 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 field_c2c[2]->ForceCancel_4B0E70();
                 SEDCTL(panel_c50)->Clear_4BD5E0();
                 SEDCTL(list_c58)->Clear_4BD5E0();
-                unit_list_kind_8ec = 0;
                 player_sel_8f8 = (short)(SEDCTL(drop_down_panel_c20)->M_4B2710() + 1);
+                unit_list_kind_8ec = 0;
             }
         }
         break;
@@ -4566,8 +4575,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 if (tl)
                 {
                     tl->Del_5C06D0(t);
-                    t = trig_sel_8a4 - 1;
-                    M_5162E0(t >= 0 ? SEDCTL(list_d4c)->M_4BD5B0(t) : -1);
+                    M_5162E0(trig_sel_8a4 - 1 < 0 ? -1 : SEDCTL(list_d4c)->M_4BD5B0(trig_sel_8a4 - 1));
                     t = SEDCTL(list_d4c)->M_4BD5B0(SEDCTL(list_d4c)->M_4BD3E0());
                     trig_sel_8a4 = SEDCTL(list_d4c)->M_4BD3E0();
                     ShowTrigger_516600(t);
