@@ -3262,6 +3262,9 @@ int C_cluster_55FA40::Upgrade_5612F0(int id)
 }
 
 // 2026-12-21 wave 6 (467 -> 423: st->state_10c, player_100->f0f0 and one st->cx_130 read through inline accessors at one site each; E5's accgreedy).
+// 2026-12-23 wave 10 (423 -> 292): the best == -1 exit's `st->state_10c = 0; return 0;` also written at the end of
+// its `cat == 4` arm (B10's tailcopy; the copies cross-jump). Left: frame slots (this 0x20 vs 0x1c, tgt 0x4c vs 0x2c)
+// and the rr phase one pick off right after the inlined Ref(0)/Grow (pickdiff break at +0xB8, as in 0x55CD10).
 WIP_FUNC(0x561340)
 Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, float rad, char* name,
                                           int lo, int hi, int cx, int cy, Place55FA40* st,
@@ -3652,6 +3655,8 @@ fail0:
             prev_f0c[1] = last_f04[1];
             last_f04[0] = -1;
             last_f04[1] = -1;
+            st->state_10c = 0;
+            return 0;
         }
         st->state_10c = 0;
         return 0;
