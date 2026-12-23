@@ -4141,3 +4141,21 @@ More from agent A's second pool (0x449290 160 -> 0, 0x4E6C30 110 -> 76):
   blk 133 with 28 real differences left; blk hid the gradient, the masked count found the next edits at once. When a hit
   is found, revert its edits one by one and keep only those that matter (21 permuter-chain edits became 6).
 - Check a hit's types against the store widths: `double tdist` scored 1 better there, but the original stores a dword.
+- Score structure apart from registers (mask registers, frame slots, branch targets and relocations). A diff that
+  cascades over the whole function then becomes a short list of local differences: score each natural fix alone, then
+  combine them (0x4B7850 124 -> 0, 0x453FC0 176 -> 0).
+- `lea edx, [ecx+eax]; add edx, base` in some statements while the others use the strength-reduced pointer: those
+  statements go through an inline accessor (`Unit(civ, id)`). Use it in every pass that shows it (0x453FC0).
+- `for (...; i++, a = a->next)`: the order in the header fixes the order of the two spill stores. A last pass with its
+  own loop variable fixes the frame slots (0x453FC0).
+- An arm laid out at the end of the function with a shared `dec / test / jge`: one clamp (`if (oy < 0) oy = 0;`) after
+  all the arms, threaded by C2, not one clamp per arm (0x4B7850).
+- Loops over positions: write `200 + col * 75, 22 + row * 44` over the counters; C2 makes the end-position compares
+  itself (0x511830).
+- A search loop with flags and gotos whose start index is copied to a register first: an inlined helper returning the
+  value or -1 (0x455D00 13 -> 12; still a WIP).
+- A flag that seems to be carried over the loops (zeroed at the end of the item) is a plain `int hx = 0;` at the top of
+  the item (0x4596A0 105 -> 75).
+- When a search stalls, start it again from a body in another shape, even a worse one: 0x4688C0 at 73 (`int n` declared
+  between two arrays) has the original's length and mostly one register pair wrong; searches from the
+  older minimum at 67 never reached that shape.
