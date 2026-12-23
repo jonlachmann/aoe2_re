@@ -44,7 +44,7 @@ public:
     void SetRect_522FF0(int l, PTRINT t, int r, PTRINT b);    // 0x522FF0
     void Begin_523060();                                // 0x523060
     void ClipSpan_5230F0(int x0, int x1, PTRINT y);        // 0x5230F0
-    void AddShape_5234B0(int off, T5234B0Shape* s, int dx, int dy, int mirror); // 0x5234B0
+    void AddShape_5234B0(PTRINT data, T5234B0Shape* s, int dx, int dy, int mirror); // 0x5234B0
     void AddLine_5235A0(int x0, int y0, int x1, int y1); // 0x5235A0
     void AddRuns_523700(unsigned char* p, int dx, int dy);   // 0x523700
     void EraseRuns_523750(unsigned char* p, int dx, int dy); // 0x523750
