@@ -1927,11 +1927,6 @@ struct XaL2 {                     // Layer I/II state
     char pad_2db8[0x2eb8 - 0x2db8];
     void* dec_2eb8;               // +0x2EB8
 };
-struct XaWin {
-    int f0[3];
-    float* a_c;                   // +0x0C
-    float* b_10;                  // +0x10
-};
 struct XaSynth {                  // polyphase synthesis state (XaWin view)
     int f0;                       // +0x00
     int f4;                       // +0x04
@@ -1987,50 +1982,6 @@ void __cdecl XaHybridZero_5F1D20(XaHybrid* h, int sb)
     h->c[sb][16] = 0;
     h->b[17][sb] = h->c[sb][17];
     h->c[sb][17] = 0;
-}
-
-// 0x5F1E90 — write silence for the sub-sampled-away output slots.
-MATCH_FUNC(0x5F1E90)
-void __cdecl XaSynthSkip_5F1E90(XaSynth* s)
-{
-    if (s == 0)
-        return;
-    int mask = 0;
-    if (s->f14)
-        mask = (1 << s->f14) - 1;
-    for (int i = 0; i < 32; i++) {
-        if ((mask & i) == 0) {
-            *s->out_1c = 0;
-            s->out_1c += s->stride_20;
-        }
-    }
-}
-
-extern void __cdecl sub_5F3130(XaSynth* s);
-extern void __cdecl sub_5F1F20(XaSynth* s);
-extern void __cdecl sub_5F2C80(XaSynth* s);
-extern void __cdecl sub_5F4280(XaSynth* s);
-
-// 0x5F1ED0 — one synthesis step: window, DCT, output, advance the ring.
-MATCH_FUNC(0x5F1ED0)
-void __cdecl XaSynthStep_5F1ED0(XaSynth* s)
-{
-    if (s->b_10)
-        sub_5F3130(s);
-    sub_5F1F20(s);
-    if (s->f14)
-        sub_5F2C80(s);
-    else
-        sub_5F4280(s);
-    s->f18 = (s->f18 - 1) & 15;
-    s->f8 = (s->f8 == s->f0) ? s->f4 : s->f0;
-}
-
-MATCH_FUNC(0x5F3130)
-void __cdecl XaWinMul_5F3130(XaWin* w)
-{
-    for (int i = 0; i < 32; i++)
-        w->a_c[i] = w->b_10[i] * w->a_c[i];
 }
 
 // Under VC6 (matches under VC5): the original pops after each malloc (add esp,4 twice); VC6 merges them (xaudio lib never defers pops, see 0x5EE520).
