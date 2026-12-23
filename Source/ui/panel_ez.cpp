@@ -2312,36 +2312,36 @@ void TEasy_Panel::Place_4A5BB0(TPanel* child, int x, int y, int w, int h)
 MATCH_FUNC(0x4A5C10)
 void* T4A5C10::Other_4A5C10(int a2)
 {
-    char* self = (char*)this;
+    TEasy_Panel* self = (TEasy_Panel*)this;
     ((TribePopUpHelp*)this)->SetFocus_4A1E20(a2);
-    if (*(int*)(self + 0x78) != 0)
+    if (self->have_focus_78 != 0)
     {
-        if (*(unsigned char*)(self + 0x214) != 0
-            || *(int*)(self + 0x318) >= 0)
+        if (*(unsigned char*)self->name_214 != 0
+            || self->alt_bg_id_318 >= 0)
         {
             PTRINT v3 = ((PTRINT)g_game_6645c4->mousePtr_1E8);
             if (v3 != 0)
                 ((T48A8C0Call*)(size_t)v3)->LoadCursors_48A8C0(
-                    (self + 0x214), *(int*)(self + 0x318), 0);
+                    self->name_214, self->alt_bg_id_318, 0);
         }
-        if (*(int**)(self + 0x20) != 0 && **(int**)(self + 0x20) != 0)
+        if (self->render_area_20 != 0 && self->render_area_20->DrawSystem_0 != 0)
         {
-            void* v5 = *(void**)(self + 0x210);
+            void* v5 = (void*)self->palette_210;
             if (v5 == 0)
                 v5 = ((void*)g_game_6645c4->palette_34);
-            if (v5 != 0 && *(void**)(**(int**)(self + 0x20) + 8) != v5)
+            if (v5 != 0 && ((TDrawSystem*)self->render_area_20->DrawSystem_0)->gdi_pal_08 != v5)
             {
-                (*(TDrawArea**)(self + 0x20))->Fill_460180(0, 0);
-                ((TDrawSystem*)**(int**)(self + 0x20))->Present_45EF10(0);
-                ((TDrawSystem*)**(int**)(self + 0x20))->SetPalette_45F5C0(v5);
+                self->render_area_20->Fill_460180(0, 0);
+                ((TDrawSystem*)self->render_area_20->DrawSystem_0)->Present_45EF10(0);
+                ((TDrawSystem*)self->render_area_20->DrawSystem_0)->SetPalette_45F5C0(v5);
                 this->SetRedraw_20(2);
             }
         }
     }
-    void* result = *(void**)(self + 0x46c);
+    void* result = (void*)(PTRINT)self->f_46c;
     if (result != 0)
     {
-        if (*(int*)(self + 0x78) != 0)
+        if (self->have_focus_78 != 0)
             return (void*)(size_t)((T4A5C10Panels*)&g_panel_system_66ea48)->ReleaseHandle_49FE90();
         return (void*)(size_t)((T4A5C10Panels*)&g_panel_system_66ea48)->M_49FE60();
     }
