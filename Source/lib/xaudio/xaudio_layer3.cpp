@@ -4,8 +4,13 @@
 // bit reader / filter / error helpers; Layer II starts at 0x5F7120, the helpers before 0x5F46A0 serve all layers.
 // VC5 breaks scheduling and operand-order ties by what else the file declares and compiles before a function. With one
 // set of types and tables for the whole layer, in address order, 0x5F5A20 and 0x5F6DB0 match from plain source.
+// <stdio.h>: 0x5F5C60 and 0x5F5A20 both match only with about 250-410 more declarations above them (probed 0-900 in
+// steps of 20); the header gives a number in that range. Which header the library included is not known from this.
 // Prebuilt third-party lib built with VC5 SP3 (see xaudio.cpp); match.py compiles this directory with refs/vc5sp3.
 #include "Function.hpp"
+#ifndef MATCHED_NATIVE
+#include <stdio.h>
+#endif
 
 #ifndef MATCHED_NATIVE
 struct XaHeader {                 // frame header
@@ -680,44 +685,36 @@ void __cdecl XaL3ScaleLsf_5F5A20(XaBits* b, XaL3* s, int ch)
     }
 }
 
+#define MUL(a, b) ((a) * (b))
+
 // get1bit as a statement: "if (next bit) T else F". The original tests the bit
 // in each of the two refill paths and runs its own copy of T/F there (the
 // sign stores appear four times per pair); `if (?:)` on a get1bit expression
 // gives one shared test instead.
-#define XA_IFBIT(b, T, F) \
-    if (--(b)->bits_1c) { if ((*(b)->rd_8 >> (b)->bits_1c) & 1) { T; } else { F; } } \
-    else { (b)->bits_1c = 32; if (*(b)->rd_8++ & 1) { T; } else { F; } }
+#define XA_IFBIT(b, T, F) { if (--(b)->bits_1c) { if ((*(b)->rd_8 >> (b)->bits_1c) & 1) { T; } else { F; } } \
+    else { (b)->bits_1c = 32; if (*(b)->rd_8++ & 1) { T; } else { F; } } part2remain--; }
 
 // 0x5F5C60 — Layer III Huffman decode + requantisation of one granule/channel into the spectrum (get1bit inlined
 // as XA_IFBIT). Short/mixed blocks walk the band table (slot per band, window gain per band); long blocks run
 // sequentially with pretab, then zero the tail and record the count of non-zero subbands. Leftover part2_3 bits are
 // skipped (or pushed back with 0x5F3290).
-// 2026-12-23 wave 12 (549 -> 322): rewritten from the assembly. xr belongs to the short branch only (the original sets
-// its slot after lwin/cb), the long branch sets pretab and scf before gain, the region halves are signed `/ 2`.
-// Differentially tested: 300 random granules (side info, tables, bit positions) give the same state and bit reader.
-// Wave 12, second look (comments only, blk 322 unchanged). Structure found, not used here because it scores worse (376):
-// - there is no count pointer: s->ch[ch].count_1b00 is written directly, = 0 after l[3] and = i / 18 at the end;
-// - the three channel addresses share only `ch * size`, as in the original, when the file declares more in front of the
-//   function (about 220-470 symbols; <stdio.h> alone does it and keeps the other 16 functions matched). What the
-//   original file included is not known.
-// With both, 103 of 1434 instructions have no counterpart (registers and slot numbers ignored). Left: the original
-// spills xrpnt around the first prefix walk, ours keeps it in ebx; the refill block of the other prefix walk goes to the
-// end of the function; six slots (0x34, 0x3c, 0x40, 0x44, 0x48, 0x4c) are shared differently.
-WIP_FUNC(0x5F5C60)
+// 2026-12-23 wave 12 MATCH (322 -> 0): xrpnt second, before part2remain (register order of the prologue); one step
+// after each sign store instead of one per arm; the requantised product is MUL; the counters of the count1 loops are
+// their own variables (stack slots); isshort set last. The operand order needs the declarations of <stdio.h>.
+MATCH_FUNC(0x5F5C60)
 void __cdecl XaL3Huffman_5F5C60(XaBits* b, XaL3* s, int gr, int ch)
 {
     XaGr* g = &s->gr[gr][ch];
+    float* xrpnt = s->ch[ch].h.a[0];
     int part2remain = g->len_0 - g->part2_4;
     int shift = g->sfs_4c + 1;
-    unsigned bv = g->bigv_8 * 2;
-    float* xrpnt = s->ch[ch].h.a[0];
     int mc = 0;
+    unsigned bv = g->bigv_8 * 2;
     float v = 0;
     int l[4];
-    float* fg[3];
-    int i;
-    int* count = &s->ch[ch].count_1b00;
-    *count = 0;
+    int a;
+    short t;
+    short* val;
     if (bv > g->reg1_40) {
         l[0] = g->reg1_40;
         if (bv > g->reg2_44) {
@@ -732,26 +729,28 @@ void __cdecl XaL3Huffman_5F5C60(XaBits* b, XaL3* s, int gr, int ch)
         l[1] = l[2] = 0;
     }
     l[3] = 576 - bv;
+    s->ch[ch].count_1b00 = 0;
     if (g->type_18 == 2) {
         int* scf;
         float* gain = g_xa_l3_gain_pow_639808 - g->gain_c;
         int lwin = 0;
         int cb = 0;
         float* xr = xrpnt;
-        int lim, step, isshort;
+        int i, lim, step, isshort;
+        float* fg[3];
         XaSfb* m;
         if (g->mixed_1c != 0) {
             lim = 8;
             step = 1;
-            isshort = 0;
             m = g_xa_l3_long_bands_635d80[s->hdr.id_0 * 3 + s->hdr.rate_10];
             scf = g->sfl_f0;
+            isshort = 0;
         } else {
             lim = 0;
             step = 3;
-            isshort = 1;
             m = g_xa_l3_short_bands_636738[s->hdr.id_0 * 3 + s->hdr.rate_10];
             scf = g->sfs_54[0];
+            isshort = 1;
         }
         if (s->ms_584 != 0)
             gain += 2;
@@ -762,9 +761,6 @@ void __cdecl XaL3Huffman_5F5C60(XaBits* b, XaL3* s, int gr, int ch)
             XaHuff* h = &g_xa_l3_huff_big_642e78[g->tsel_20[i]];
             int lp;
             for (lp = l[i] / 2; lp != 0; lp--) {
-                int x, y;
-                short t;
-                short* val;
                 if (mc-- == 0) {
                     if (!isshort && cb == lim) {
                         isshort = 1;
@@ -785,17 +781,15 @@ void __cdecl XaL3Huffman_5F5C60(XaBits* b, XaL3* s, int gr, int ch)
                 val = h->table_4;
                 while ((t = *val++) < 0) {
                     XA_IFBIT(b, val -= t, ;)
-                    part2remain--;
                 }
-                x = t >> 4;
-                y = t & 0xf;
+                int x = t >> 4;
+                int y = t & 0xf;
                 if (x != 0) {
                     if (x == 15) {
                         x += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    XA_IFBIT(b, *xrpnt = -(g_xa_pow43_639810[x] * v), *xrpnt = g_xa_pow43_639810[x] * v)
-                    part2remain--;
+                    XA_IFBIT(b, *xrpnt = -MUL(g_xa_pow43_639810[x], v), *xrpnt = MUL(g_xa_pow43_639810[x], v))
                 } else
                     *xrpnt = 0;
                 xrpnt += step;
@@ -804,8 +798,7 @@ void __cdecl XaL3Huffman_5F5C60(XaBits* b, XaL3* s, int gr, int ch)
                         y += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    XA_IFBIT(b, *xrpnt = -(g_xa_pow43_639810[y] * v), *xrpnt = g_xa_pow43_639810[y] * v)
-                    part2remain--;
+                    XA_IFBIT(b, *xrpnt = -MUL(g_xa_pow43_639810[y], v), *xrpnt = MUL(g_xa_pow43_639810[y], v))
                 } else
                     *xrpnt = 0;
                 xrpnt += step;
@@ -813,12 +806,11 @@ void __cdecl XaL3Huffman_5F5C60(XaBits* b, XaL3* s, int gr, int ch)
         }
         {
             XaHuff* h = &g_xa_l3_huff_count1_642f78[g->c1t_50];
+            int i;
             for (i = l[3] / 4; i != 0 && part2remain > 0; i--) {
-                short* val = h->table_4;
-                int a;
+                val = h->table_4;
                 while ((a = *val++) < 0) {
                     XA_IFBIT(b, val -= a, ;)
-                    part2remain--;
                 }
                 if (mc-- == 0) {
                     if (!isshort && cb == lim) {
@@ -839,13 +831,11 @@ void __cdecl XaL3Huffman_5F5C60(XaBits* b, XaL3* s, int gr, int ch)
                 }
                 if (a & 8) {
                     XA_IFBIT(b, *xrpnt = -v, *xrpnt = v)
-                    part2remain--;
                 } else
                     *xrpnt = 0;
                 xrpnt += step;
                 if (a & 4) {
                     XA_IFBIT(b, *xrpnt = -v, *xrpnt = v)
-                    part2remain--;
                 } else
                     *xrpnt = 0;
                 xrpnt += step;
@@ -868,13 +858,11 @@ void __cdecl XaL3Huffman_5F5C60(XaBits* b, XaL3* s, int gr, int ch)
                 }
                 if (a & 2) {
                     XA_IFBIT(b, *xrpnt = -v, *xrpnt = v)
-                    part2remain--;
                 } else
                     *xrpnt = 0;
                 xrpnt += step;
                 if (a & 1) {
                     XA_IFBIT(b, *xrpnt = -v, *xrpnt = v)
-                    part2remain--;
                 } else
                     *xrpnt = 0;
                 xrpnt += step;
@@ -903,6 +891,7 @@ void __cdecl XaL3Huffman_5F5C60(XaBits* b, XaL3* s, int gr, int ch)
         int* pretab;
         float* gain;
         XaSfb* m;
+        int i;
         pretab = g->pre_48 != 0 ? g_xa_l3_pretab_637818 : g_xa_l3_no_pretab_637870;
         scf = g->sfl_f0;
         gain = g_xa_l3_gain_pow_639808 - g->gain_c;
@@ -913,95 +902,75 @@ void __cdecl XaL3Huffman_5F5C60(XaBits* b, XaL3* s, int gr, int ch)
             XaHuff* h = &g_xa_l3_huff_big_642e78[g->tsel_20[i]];
             int lp;
             for (lp = l[i] / 2; lp != 0; lp--) {
-                int x, y;
-                short t;
-                short* val;
                 if (mc-- == 0) {
                     mc = m->width_4 / 2 - 1;
                     m++;
-                    {
-                        int k = *scf++ + *pretab++;
-                        v = gain[k << shift];
-                    }
+                    v = gain[(*scf++ + *pretab++) << shift];
                 }
                 val = h->table_4;
                 while ((t = *val++) < 0) {
                     XA_IFBIT(b, val -= t, ;)
-                    part2remain--;
                 }
-                x = t >> 4;
-                y = t & 0xf;
+                int x = t >> 4;
+                int y = t & 0xf;
                 if (x != 0) {
                     if (x == 15) {
                         x += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    XA_IFBIT(b, *xrpnt = -(g_xa_pow43_639810[x] * v), *xrpnt = g_xa_pow43_639810[x] * v)
-                    xrpnt++;
-                    part2remain--;
+                    XA_IFBIT(b, *xrpnt = -MUL(g_xa_pow43_639810[x], v), *xrpnt = MUL(g_xa_pow43_639810[x], v))
                 } else
-                    *xrpnt++ = 0;
+                    *xrpnt = 0;
+                xrpnt++;
                 if (y != 0) {
                     if (y == 15) {
                         y += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    XA_IFBIT(b, *xrpnt = -(g_xa_pow43_639810[y] * v), *xrpnt = g_xa_pow43_639810[y] * v)
-                    xrpnt++;
-                    part2remain--;
+                    XA_IFBIT(b, *xrpnt = -MUL(g_xa_pow43_639810[y], v), *xrpnt = MUL(g_xa_pow43_639810[y], v))
                 } else
-                    *xrpnt++ = 0;
+                    *xrpnt = 0;
+                xrpnt++;
             }
         }
         {
             XaHuff* h = &g_xa_l3_huff_count1_642f78[g->c1t_50];
+            int i;
             for (i = l[3] / 4; i != 0 && part2remain > 0; i--) {
-                short* val = h->table_4;
-                int a;
+                val = h->table_4;
                 while ((a = *val++) < 0) {
                     XA_IFBIT(b, val -= a, ;)
-                    part2remain--;
                 }
                 if (mc-- == 0) {
                     mc = m->width_4 / 2 - 1;
                     m++;
-                    {
-                        int k = *scf++ + *pretab++;
-                        v = gain[k << shift];
-                    }
+                    v = gain[(*scf++ + *pretab++) << shift];
                 }
                 if (a & 8) {
                     XA_IFBIT(b, *xrpnt++ = -v, *xrpnt++ = v)
-                    part2remain--;
                 } else
                     *xrpnt++ = 0;
                 if (a & 4) {
                     XA_IFBIT(b, *xrpnt++ = -v, *xrpnt++ = v)
-                    part2remain--;
                 } else
                     *xrpnt++ = 0;
                 if (mc-- == 0) {
                     mc = m->width_4 / 2 - 1;
                     m++;
-                    {
-                        int k = *scf++ + *pretab++;
-                        v = gain[k << shift];
-                    }
+                    v = gain[(*scf++ + *pretab++) << shift];
                 }
                 if (a & 2) {
                     XA_IFBIT(b, *xrpnt++ = -v, *xrpnt++ = v)
-                    part2remain--;
                 } else
                     *xrpnt++ = 0;
                 if (a & 1) {
                     XA_IFBIT(b, *xrpnt++ = -v, *xrpnt++ = v)
-                    part2remain--;
                 } else
                     *xrpnt++ = 0;
             }
         }
         i = &s->ch[ch].h.a[32][0] - xrpnt;
-        *count = i / 18;
+        s->ch[ch].count_1b00 = i / 18;
         for (i /= 2; i > 0; i--) {
             *xrpnt++ = 0;
             *xrpnt++ = 0;
@@ -1047,7 +1016,6 @@ void __cdecl XaL3MidSide_5F6D60(XaL3* s, int gr)
         s->ch[0].count_1b00 = s->ch[1].count_1b00;
 }
 
-#define MUL(a, b) ((a) * (b))
 // One alias-reduction butterfly across the band edge at x[18]. Products are a macro with parenthesised operands and
 // result; the locals keep both old values, the products re-read x (that is what the original's loads show).
 #define XA_BFLY(k) \

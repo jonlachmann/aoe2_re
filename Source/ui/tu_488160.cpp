@@ -496,7 +496,9 @@ public:
 };
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 struct TUGGroup_488930 { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
-static inline float Z488930(const Vector3& v) { return v.z; }
+// Flat (x/z) length as a member: at the d3 / d2 compare only a member inline gives the original's own copy of d2.z
+// (a free function or the expression in line is propagated away) and its `fld z; fld st0; fmulp` squares.
+struct Vec488930 : Vector3 { float MagnitudeXZ() const { return (float)sqrt(x * x + (z * z)); } };
 static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z; return (float)sqrt(v.x * v.x + (z * z + y * y)); }
 #define ORD ((TUGOrder*)orders_A8)
 #define POS (*(Vector3*)pos_04)
@@ -538,7 +540,6 @@ static inline int NearGroup488930(RGE_Unit_Group* t) { return t->nearest_B8->gro
 // 2026-12-21 wave 6 (248 -> 224): path->count_0c (two sites) and path->flags_20 (two sites) read through inline
 // accessors (accgreedy).
 static inline int PathCount488930(TUGPath_488930* p) { return p->count_0c; }
-static inline TFlags20 PathFlags488930(TUGPath_488930* p) { return p->flags_20; }
 // 2026-12-22 wave 7 (224 -> 212): the permuter's fp1 slot pointer declared after the new order node, right
 // before AddPath (declmove sweep; still not in the original, which reloads ORD->kind_0c).
 // 2026-12-23 wave 10 (212 -> 189): the end-of-path `if (!nx) goto reset_ret1;` as `if (nx) {link 1/2/3
@@ -847,36 +848,25 @@ void RGE_Unit_Group::M_488900()
 #define POS (*(Vector3*)pos_04)
 #endif
 #ifndef MATCHED_NATIVE
-// 2026-12-23 wave 11 (173 -> 126): fp1 dropped (the original reloads ORD->kind_0c), `orders_A8 = no` before `path = np`,
-// one function-level `res`/`tr`. With [esp+X] masked only 28 of ~1300 instructions differ now, the rest of blk is the
-// frame (ours 0x1b0, original 0x1bc: one Vector3 temp shares a slot). Left: (1) the d3 compare copies d2.z into its own
-// slot (mov), 30x12x12 magnitude inlines (const&/by value/float,float; float or double z) give the copy or the rest,
-// not both; (2) both `bit0 & path->flags_20` exits load the flags into a scratch register, ours into path's ebx;
-// (3) `mov eax,ecx` copy of the order before the link_08 tests; (4) eax/edx in the 0x4A7720 `ids` arm.
-// Round 2: the frame is 12 bytes short. espmap: the original gives `self` and `self2` 8 bytes each (as an int[2] would,
-// blk 123, frame 0x1b8; not applied, the second element is never used, so it would be a padding local) and the last
-// 4 bytes are the d2.z copy of (1). That copy also takes one register pick, shifting all later ones: with plain
-// `(bit0 & path->flags_20.v) > 0` exits the shape is the original's and only the register phase is off (blk 267). About
-// 4000 spellings of the d3 compare tried, C2 propagates the copy away in all of them.
-// 2026-12-23 wave 12 (126): the lone d2.z copy needs an inline that changes its z parameter (`z *= z`). A float z gives no
-// copy, a Vector3 by value gives the original's frame (0x1bc) and the int copy, but copies x and y too. 5000 bodies,
-// statement orders included. Lower blk (112, 117) only by sharing d2.z * d2.z, which the original computes again.
-// 2026-12-23 wave 12, second agent (126, unchanged): 393 more magnitude inlines (13 bodies x 7 parameter kinds, alone and at
-// all four sites): 125 with 38 instead of 28 really different instructions, so not taken.
+// 2026-12-23 wave 12, third agent, blind rewrite (126 -> 7, frame exact): the flat length is a
+// member inline (see Vec488930), one form at all four sites; the one-id lists are int[2] (8 bytes each in the original's
+// frame); World() read into a local inside each 0x4A7720 arm. Left: (1) after `nx = order->next_04` the original
+// copies the order from ecx to eax (`mov eax,ecx`), ours loads it into eax at once; (2) the null test of the last
+// `delete` is `cmp ebx,ebp` (zero register), ours `test ebx,ebx`; (3) eax/ecx swapped in the last path flag test. An own
+// copy of the reset / return 1 exit at either `!nx` site fixes (2) and (3) but shifts the picks at d6 (blk 11).
+// No source form found for (1): locals, getters (free, member, by reference), exits per site, about 4000 bodies.
 WIP_FUNC(0x488930)
 int RGE_Unit_Group::M_488930(int a, PTRINT b)
 {
-    int res;
     float tr;
     Vector3 h;
-    TUGOrder* o = ORD;
-    if (!o)
+    if (!ORD)
         goto ret0;
-    if (o->timer_28 > 0.0f) {
-        ORD->timer_28 = o->timer_28 - World()->DeltaSec_5EB2F0();
+    if (ORD->timer_28 > 0.0f) {
+        ORD->timer_28 = ORD->timer_28 - World()->DeltaSec_5EB2F0();
         if (ORD->timer_28 > 0.0f) {
-            slot_31();              // own copy: its rr pick lines up the loop's registers
-                return 0;
+            slot_31();
+            return 0;
         }
         ORD->timer_28 = 0;
     }
@@ -916,11 +906,10 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
                 float dist = d.Magnitude();
                 float r;
                 if (target) {
-                    TUGOrder* o2 = ORD;
-                    r = target->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - o2->range_20 - 0.1f;
-                    if ((g_order_category_bit2_621884 & o2->flags_30) > 0) {
+                    r = target->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - ORD->range_20 - 0.1f;
+                    if ((g_order_category_bit2_621884 & ORD->flags_30) > 0) {
                         r = 0;
-                        o2->SetCategory_4A6B90(2, 0);
+                        ORD->SetCategory_4A6B90(2, 0);
                     }
                 } else {
                     r = dist - ORD->range_20 - 0.1f;
@@ -943,7 +932,7 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
                 ORD->field_1c = 2;
             }
         }
-        if (4 == ORD->field_1c || ORD->field_1c == 5) {
+        if (ORD->field_1c == 4 || ORD->field_1c == 5) {
             Reached_8C(&path->At_4A6EE0(PathCount488930(path) - 1));
             TUGOrder* nx = ORD->next_04;
             if (nx) {
@@ -971,11 +960,8 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
                     nx->field_1c = 2;
                     continue;
                 }
-            } else {
-                ORD->Reset_4A6990();
-                slot_31();
-                return 1;
-            }
+            } else
+                goto reset_ret1;
         }
         if (ORD->field_1c == 2) {
             RGE_Player* player = nearest_B8->owner_0c;
@@ -1016,7 +1002,7 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
             int quad = 0;
             Vector3 d2;
             d2 = path->At_4A6EE0(ORD->field_18) - POS;
-            float dist2 = (float)sqrt(d2.x * d2.x + d2.z * d2.z);
+            float dist2 = ((Vec488930&)d2).MagnitudeXZ();
             if (ORD->kind_0c == 2 && g_use_quadtree_path_64d4e0 == 1 && dist2 > 5.0f) {
                 C_cluster_483790* pf = ((TUGObj74_46FE80*)World()->obj_74)->Find_487370(nearest_B8->master_08);
                 if (pf) {
@@ -1050,11 +1036,12 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
             if (g_use_short_path_64d4dc == 1 && dist2 <= 10.0f) {
                 quad = 0;
                 np->count_0c = 0;
-                int self = nearest_B8->id_04;
+                int self[2];            // 8 bytes in the original frame, only [0] is used
+                self[0] = nearest_B8->id_04;
                 TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(NearGroup488930(this));
                 int res;
-                RGE_Game_World* w = World();
                 if (grp) {
+                    RGE_Game_World* w = World();
                     int n = grp->count_d0;
                     int* ids = grp->ids_d8;
                     res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->radius_x_34,
@@ -1062,8 +1049,9 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
                         w->tbl_60[nearest_B8->master_08->terrain_table_6E], 0,
                         player->player_id);
                 } else {
+                    RGE_Game_World* w = World();
                     res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->radius_x_34,
-                        ORD->range_20, ORD->target_24, &self, 1, 0, 0, np,
+                        ORD->range_20, ORD->target_24, self, 1, 0, 0, np,
                         w->tbl_60[nearest_B8->master_08->terrain_table_6E], 0,
                         player->player_id);
                 }
@@ -1077,14 +1065,15 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
             have:
             if (!ok) {
                 if (dist2 < 1.0f || tdist < 1.0f) {
-                    int self2 = nearest_B8->id_04;
+                    int self2[2];
+                    self2[0] = nearest_B8->id_04;
                     TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(NearGroup488930(this));
                     if (grp) {
                         int n = grp->count_d0;
                         int* ids = grp->ids_d8;
                         Scan_48BAF0(nearest_B8, POS, path->At_4A6EE0(ORD->field_18), ids, n, 1, 1.0f);
                     } else
-                        Scan_48BAF0(nearest_B8, POS, path->At_4A6EE0(ORD->field_18), &self2, 1, 1, 1.0f);
+                        Scan_48BAF0(nearest_B8, POS, path->At_4A6EE0(ORD->field_18), self2, 1, 1, 1.0f);
                     if (g_scan_count_66e3f4 == 0) {
                         np->count_0c = 0;
                         np->PushFrontV_4A6F50(POS);
@@ -1115,7 +1104,7 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
                     Vector3 d3;
                     int n0 = np->count_0c;
                     d3 = path->At_4A6EE0(ORD->field_18) - np->At_4A6EE0(n0 - 1);
-                    if ((float)sqrt(d3.x * d3.x + (Z488930(d3) * Z488930(d3))) > (float)sqrt(Z488930(d2) * d2.z + d2.x * d2.x)) {
+                    if (((Vec488930&)d3).MagnitudeXZ() > ((Vec488930&)d2).MagnitudeXZ()) {
                         np->count_0c = 0;
                         np->length_18 = 0;
                     }
@@ -1126,7 +1115,7 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
                 delete no;
                 World()->RemovePath_5EAD90((TWorldPath*)np);
                 if (ok == 1) {
-                    if (!((g_order_category_bit0_62187c & PathFlags488930(path).v) > 0)) {
+                    if (!((g_order_category_bit0_62187c & path->flags_20.v) > 0)) {
                         slot_31();
                         ORD->Reset_4A6990();
                         return 1;
@@ -1181,7 +1170,7 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
         }
         Vector3 d5;
         d5 = POS - path->At_4A6EE0(ORD->field_18);
-        if ((float)sqrt(d5.x * d5.x + (Z488930(d5) * Z488930(d5))) < 1e-7f) {
+        if (((Vec488930&)d5).MagnitudeXZ() < 1e-7f) {
             ORD->SetCategory_4A6B90(1, 1);
             ORD->SetCategory_4A6B90(0, 1);
             continue;
@@ -1244,12 +1233,11 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
         }
         if (target) {
             RGE_Action_Object* t = World()->GetObject_5EA420(ORD->target_24);
-            TUGOrder* o3 = ORD;
-            if (fabs(t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - o3->range_20) < g_dbl_1em7_61c590) {
-                o3->SetCategory_4A6B90(0, 1);
+            if (fabs(t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - ORD->range_20) < g_dbl_1em7_61c590) {
+                ORD->SetCategory_4A6B90(0, 1);
                 continue;
             }
-        } else if (!((g_order_category_bit0_62187c & PathFlags488930(path).v) > 0) && ORD->range_20 > 0.1f) {
+        } else if (!((g_order_category_bit0_62187c & path->flags_20.v) > 0) && ORD->range_20 > 0.1f) {
             TUGPath_488930* lp = (TUGPath_488930*)ORD->LastPath_4A6A10();
             if (lp) {
                 Vector3 d6;
@@ -1266,10 +1254,10 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
     {
         h = dir_10;
         h.y = 0.0f;
-        float m = (float)sqrt(h.x * h.x + h.z * h.z);
+        float m = h.Magnitude();
         h.x /= m;
         h.y /= m;
-        h.z = h.z / m;
+        h.z /= m;
         float turn = ((C_cluster_489C60*)this)->Turn_489D40(&h, &dir, World()->DeltaSec_5EB2F0(), 1);
         Rotate_48A010(*(int*)&turn);
         Vat_28(*(int*)&path_z_B0);
