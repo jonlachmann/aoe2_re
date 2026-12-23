@@ -1289,61 +1289,6 @@ public:
 };
 static inline T514World* W519720() { return (T514World*)g_game_6645c4->world_41C; }
 
-// 0x5199A0 — record-filter mode (1..4, see 0x5154F0) of the current player's
-// live master object type `id`; 1 when it isn't found, 0 without a player.
-// WIP: only the last 14 bytes differ. The original's last test (type 0x46, id
-// 0x11D/0x2B0) has its own `mode = 3` copy (`mov ebx,3 ... mov eax,ebx`); a
-// `return mode;` in that arm keeps it apart (every else-if/nested/goto/do-while/
-// switch spelling with `break` merges the two 3s under SP5) but VC6 then
-// constant-propagates it to `mov eax,3`. Tried goto to a second `return mode`,
-// a void inline + outer return, `mode + 0`, dead stores.
-static inline int Mode5199A0(TSedPlayer* p, int id, int& mode)
-{
-    for (int i = 0; i < p->count_70; i++)
-    {
-        TSedMaster* m = p->units_74[i];
-        if (m && m->field_56 != 1 && m->id_10 == id)
-        {
-            m = p->units_74[i];
-            if (m->type_4 == 0x46 && m->field_1b1 == 0)
-            {
-                if (m->id_10 != 0x11d && m->id_10 != 0x11f && m->id_10 != 0x120 &&
-                    m->id_10 != 0x121 && m->id_10 != 0x122 && m->id_10 != 0x124 &&
-                    m->id_10 != 0x126 && m->id_10 != 0x127 && m->id_10 != 0x128 &&
-                    m->id_10 != 0x129 && m->id_10 != 0x12a && m->id_10 != 0x2b0)
-                    mode = 1;
-            }
-            else if (m->type_4 == 0x50)
-            {
-                if (m->id_10 == 0x14b || m->id_10 == 0x2a)
-                    mode = 1;
-                else if (m->id_10 == 0x2aa || m->id_10 == 0x2da || m->id_10 == 0x2ab ||
-                         m->id_10 == 0x2d9)
-                    mode = 4;
-                else if (m->id_10 == 0x1bd || m->id_10 == 0x28f || m->id_10 == 0x2b8 ||
-                         m->id_10 == 0x2b2 || m->id_10 == 0x2ac || m->id_10 == 0x2ad ||
-                         m->id_10 == 0x270 || m->id_10 == 0x272 || m->id_10 == 0x271)
-                    mode = 3;
-                else
-                    mode = 2;
-            }
-            else if (m->type_4 == 0x46 && m->field_1b1 == 1)
-                mode = 4;
-            else if (m->type_4 != 0x46)
-                mode = 3;
-            else if (m->id_10 == 0x11d || m->id_10 == 0x2b0)
-            {
-                mode = 3;
-                return mode;
-            }
-            else
-                mode = 1;
-            break;
-        }
-    }
-    return mode;
-}
-
 // 0x519B40 — debug dump: write "<scenario>.txt" (default "trigger_text.txt")
 // listing every trigger and, for its chat / instruction effects, whether the
 // effect is valid, the player culture, the string table id / message and the
@@ -9469,10 +9414,9 @@ int TRIBE_Screen_Sed::M_519890()
     return 1;
 }
 
-// W7-6: SymPad scan 0..63: no change.
-// W10: `mode += 2; return mode;` also folds to mov eax,3; an `!=`/&& last arm
-// or a ternary loses the return-in-arm layout (448 bytes). Park candidate.
-WIP_FUNC(0x5199A0)
+// 0x5199A0 — record-filter mode (1..4, see 0x5154F0) of the current player's
+// live master object type `id`; 1 when it isn't found, 0 without a player.
+MATCH_FUNC(0x5199A0)
 int TRIBE_Screen_Sed::Mode_5199A0(int id)
 {
     int mode = 1;
@@ -9481,7 +9425,46 @@ int TRIBE_Screen_Sed::Mode_5199A0(int id)
         return 0;
     if (p->count_70 < 1)
         return 0;
-    return Mode5199A0(p, id, mode);
+    for (int i = 0; i < p->count_70; i++)
+    {
+        TSedMaster* m = p->units_74[i];
+        if (m && m->field_56 != 1 && m->id_10 == id)
+        {
+            m = p->units_74[i];
+            if (m->type_4 == 0x46 && m->field_1b1 == 0)
+            {
+                if (m->id_10 != 0x11d && m->id_10 != 0x11f && m->id_10 != 0x120 &&
+                    m->id_10 != 0x121 && m->id_10 != 0x122 && m->id_10 != 0x124 &&
+                    m->id_10 != 0x126 && m->id_10 != 0x127 && m->id_10 != 0x128 &&
+                    m->id_10 != 0x129 && m->id_10 != 0x12a && m->id_10 != 0x2b0)
+                    mode = 1;
+            }
+            else if (m->type_4 == 0x50)
+            {
+                if (m->id_10 == 0x14b || m->id_10 == 0x2a)
+                    mode = 1;
+                else if (m->id_10 == 0x2aa || m->id_10 == 0x2da || m->id_10 == 0x2ab ||
+                         m->id_10 == 0x2d9)
+                    mode = 4;
+                else if (m->id_10 == 0x1bd || m->id_10 == 0x28f || m->id_10 == 0x2b8 ||
+                         m->id_10 == 0x2b2 || m->id_10 == 0x2ac || m->id_10 == 0x2ad ||
+                         m->id_10 == 0x270 || m->id_10 == 0x272 || m->id_10 == 0x271)
+                    mode = 3;
+                else
+                    mode = 2;
+            }
+            else if (m->type_4 == 0x46 && m->field_1b1 == 1)
+                mode = 4;
+            else if (m->type_4 != 0x46)
+                mode = 3;
+            else if (m->type_4 == 0x46 && (m->id_10 == 0x11d || m->id_10 == 0x2b0))
+                mode = 3;
+            else
+                mode = 1;
+            break;
+        }
+    }
+    return mode;
 }
 
 #define TRIGS519B40 ((T519B40Trigs*)W519B40()->trig_298)
@@ -9705,8 +9688,8 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 #pragma intrinsic(strcmp)
 // MATCH 2026-12-23 (wave 11): the name chain is a plain if/else-if with a final `else id = 0;` and one `if (id ==
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
-// else arm merged the inline epilogues), without the permuter's three dead pad locals, SymPad re-scanned.
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12 };   // C1 symbol numbering for 0x51A2E0 (0 at 7, 11, 13, 14, 16, 25, 26, 31, 33, 41, 42, 49, 58 of 0..63; else 2..6): re-scan with Scripts/types/sympad.py after declaration changes above
+// else arm merged the inline epilogues), without the permuter's three dead pad locals. No SymPad needed once 0x5199A0 is
+// written without its helper (0 enumerators, 2026-12-23).
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {
