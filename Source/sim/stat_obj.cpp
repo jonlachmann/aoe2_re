@@ -1263,7 +1263,7 @@ int RGE_Static_Object::Load_526FD0(int fd, RGE_Player* o)
     else
         sprite_10 = 0;
     old_sprite_14 = 0;
-    sub_4BE980(fd, &sub, 4);
+    READ_INT(sub_4BE980, fd, sub);
     if (sub == -1)
         inside_obj_20 = 0;
     else

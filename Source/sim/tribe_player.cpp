@@ -4705,8 +4705,8 @@ C_vt62B750_5A40D0::C_vt62B750_5A40D0(int fd, PTRINT a2, int a3)
     sub_4BE980(fd, &time_1C34, 4);
     sub_4BE980(fd, &field_1C38, 4);
     if (g_save_version_6611fc <= 9.07f) {
-        sub_4BE980(fd, &a2, 4);
-        sub_4BE980(fd, &a2, 4);
+        READ_INT(sub_4BE980, fd, a2);
+        READ_INT(sub_4BE980, fd, a2);
     }
     for (int i = 0; i < 5; i++) {
         recs_1C3C[i].list_0 = new T62B750List();

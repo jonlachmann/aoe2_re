@@ -1201,14 +1201,14 @@ int TRIBE_Building_Object::Load_52D630(int fd, PTRINT a2)
     if (g_save_version_6611fc >= 10.54f)
         sub_4BE980(fd, &s->f220, 4);
     PTRINT id;
-    sub_4BE980(fd, &id, 4);
+    READ_INT(sub_4BE980, fd, id);
     if (id == -1)
         host_1c4 = 0;
     else
         host_1c4 = (TRIBE_Building_Object*)(id + 1);
     int i;
     for (i = 0; i < 4; i++) {
-        sub_4BE980(fd, &id, 4);
+        READ_INT(sub_4BE980, fd, id);
         if (id == -1)
             table[i] = 0;
         else
