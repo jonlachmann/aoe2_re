@@ -468,10 +468,13 @@ public:
 // 2026-12-21 wave 4 (blk 26 -> 21): the player id for the tribute (V4C code 7) read through an inline
 // accessor (scripted lever 2; only this one of the 12 player_f0->id_9c sites helps, the two code-6 sites
 // and the f216 compare stay plain). Left: the tribute loop's i in ebp from `i = 1` (RA-SPILL above).
-static inline int Id_56B130(TPlayer6299* p) { return p->id_9c; }
 #define FIELD(T, off) (*(T*)((char*)this + (off)))
 #define player_f0 (*(TPlayer6299**)((char*)this + 0xf0))
-WIP_FUNC(0x56B130)
+// 0x56B130: per-update AI housekeeping: initial diplomacy log and set-up, the scouted-players tribute/alliance round,
+// the delayed attack-together message, the SN timers. Always 1.
+// 2026-12-23 wave 11: MATCH (21 -> 0). The tribute loop skips with `if (!alive || !flags[i]) continue;` (i then lives in
+// ebp from `i = 1`), and the tribute's player id is a plain read (the inline accessor of wave 4 was a local minimum).
+MATCH_FUNC(0x56B130)
 int TribeMainDecisionAIModule::Update_56B130(int arg)
 {
 #ifdef MATCHED_NATIVE
@@ -560,19 +563,19 @@ int TribeMainDecisionAIModule::Update_56B130(int arg)
                 }
                 for (i = 1; i < w->numPlayers_48; i++) {
                     TPlayer6299* p = w->players_4c[i];
-                    if (p->F_48F970() && flags[i]) {
-                        if (list.Contains(i)) {
-                            p->V4C(Id_56B130(player_f0), 7, amount, 0, 0);
-                            amount *= 2;
-                        }
-                        for (int j = 1; j < w->numPlayers_48; j++) {
-                            if (i != j) {
-                                TPlayer6299* q = w->players_4c[j];
-                                if (q->F_48F970() == 0 && !list.Contains(i))
-                                    p->V4C(player_f0->id_9c, 6, j, 0, 0);
-                                else if (q->F_48F970() == 1)
-                                    p->V4C(player_f0->id_9c, 6, j, 2, 0);
-                            }
+                    if (!p->F_48F970() || !flags[i])
+                        continue;
+                    if (list.Contains(i)) {
+                        p->V4C(player_f0->id_9c, 7, amount, 0, 0);
+                        amount *= 2;
+                    }
+                    for (int j = 1; j < w->numPlayers_48; j++) {
+                        if (i != j) {
+                            TPlayer6299* q = w->players_4c[j];
+                            if (q->F_48F970() == 0 && !list.Contains(i))
+                                p->V4C(player_f0->id_9c, 6, j, 0, 0);
+                            else if (q->F_48F970() == 1)
+                                p->V4C(player_f0->id_9c, 6, j, 2, 0);
                         }
                     }
                 }
