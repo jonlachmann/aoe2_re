@@ -3845,3 +3845,29 @@ force over which variable each loop uses or the order of independent increments.
   the eight tpnl_obj / tribe_map / tribe_game / cliff WIPs; dropinit / guardx over all 42; ternret / guardwrap /
   elsewrap over the 25 non-B, non-xaudio WIPs (hits above only). Tool pitfall: running w8/contwrap, ifswap or
   armswap through a symlinked mirror path breaks `#pragma once` (C2011 redefinitions): pass the real path.
+
+## Lessons from wave 10 (2026-12-23)
+- (agent B: tribe_screen_mp_setup, view, unitaimodule, tribe_world_5CE750, xaudio, tu_4927C0 and small sim/ui TUs)
+  **Give each arm its own copy of the shared tail and let cross-jumping merge them (0x4F6610, 7 -> MATCH; parked
+  0x5D45E0 8 -> 4).** 0x4F6610's `if (-1) {..} else if (changed) {..} else {..}; LoadEx; Play; return 0;` became
+  `LoadEx; Play; return 0;` at the end of the -1 arm and of the changed arm (the same-civ arm keeps the tail after
+  the chain): the two identical copies cross-jump (the changed arm jumps into the -1 block's `ba0 = M()` like the
+  original), and the register allocator saw three copies, which is what the original's manager loads needed. Four
+  waves had tried per-arm locals, gotos, three LoadEx copies; guided_search's goto_join (one copy plus `goto`)
+  found 3 and the second copy 0. A script now does the subsets: scratchpad/B10/tools/tailcopy.py (if/else-if
+  chains followed by a tail ending in return/continue/goto, or the end of a void function; every subset of
+  arms; `GREEDY=1` iterates), tailsw2.py (switch-level `break;` sites -> tail copy, greedy). Over 44 WIPs/parked
+  of this pool: the two hits above, 0x412530 201 -> 175 (whole-function tail copied into two version arms:
+  diagnostic only, not a plausible source), nothing else.
+- **C2's block layout can be read off the IL now (0x4F8000).** `c2.py raw ildump FILE` (variant built once with
+  build/c2/_root Scripts/flowopt/ildump.py) plus scratchpad/B10/tools/rpo.py prints the IL blocks at boundary
+  10765998 (kind 26 = label, 17.389 = jcc, 17.390 = jmp), the simulated reverse postorder (jump target first) and
+  the actual order after the layout/loop-sink pass (107659c0). On 0x4F8000 that order already had loop2's return
+  block right after the loop (as the original); FlowOpts moved it down afterwards. Use it to tell RPO/sinking
+  effects from FlowOpts ones before trying source shapes: `if (c) A else B` puts B (the jcc target) first in the
+  DFS, so an arm only goes out of line when it is the jcc target (`if (!c) B else A`), and an `else ;` alone adds a
+  block that changes register priorities (0x4F8000 5 -> 67).
+- Found nothing (record so nobody repeats): B9 ternret/elsewrap/guardwrap, E9 dropinit/guardx over the whole pool
+  (dropinit's hits all drop a needed init); guided_search (3 rounds) over all 44; strength-reduction escapes for
+  0x4F8710's colour loop (unsigned/long, 2D array/struct for colors/civs/ai: 58); `#pragma optimize("p", on)`
+  with unnamed bdy/bdx/na for 0x492890 (54); x87/flag folds for 0x5CE750's zero arm (`x -= x`, `x &= 0`: 19).
