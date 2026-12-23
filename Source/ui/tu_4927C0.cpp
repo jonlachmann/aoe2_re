@@ -1752,22 +1752,17 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
 // cover it and then swallows every other obstacle it now overlaps (they are
 // parked past nObs for reuse); a box inside one changes nothing; else a new
 // obstacle is made from the box. Returns the obstacle index.
-// WIP (W5-05, 62 -> 32 diff lines): the r == 0 arm written as the explicit
-// latch (`if (++i >= nObs) break; continue;` in a while) fixes the loop
-// layout, `goto done` to the shared return fixes the found = i / eax shape,
-// and a named `o = NewObs(...)` fixes the NEW call order. Left: the merge
-// do-while's exit is `jne top; jmp done` in ours, so dupB copies the 14-byte
-// return there; the original has `je done; jmp top` (no copy). Tried
-// for(;;)+if-goto, goto-again (both polarities), two returns, the hit block
-// after NEW in source (moved up): all identical or worse. W10: an explicit
-// `return found;` after the merge loop: worse (33).
-// W12: for(;;)/while(1) with `if (j == nObs) break/goto done` and do/while(1)+goto: byte-identical.
-WIP_FUNC(0x495880)
+// The r == 0 arm written as the explicit latch (`if (++i >= nObs) break; continue;` in a while) fixes the loop
+// layout, a named `o = NewObs(...)` the NEW call order. 2026-12-23 wave 11: a `hit` flag set before the merge and
+// tested after the loop (C2 threads it away after fixing the block order) replaces `goto done` and gives the merge
+// loop's `je done; jmp top`.
+MATCH_FUNC(0x495880)
 int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
 {
     Pt2_496480* lo = (Pt2_496480*)plo;
     Pt2_496480* hi = (Pt2_496480*)phi;
     Obs_496480* m = 0;
+    int hit = 0;
     int found = -1;
     int i = 0;
     while (i < nObs) {
@@ -1818,9 +1813,10 @@ int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
             continue;
         }
         found = i;
+        hit = 1;
         if (m) {
             int j;
-            do {
+            while (1) {
                 for (j = 0; j < nObs; j++) {
                     Obs_496480* o = obs[j];
                     if (o != m && o && o->Overlaps_492DC0(m)) {
@@ -1835,15 +1831,16 @@ int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
                         break;
                     }
                 }
-            } while (j != nObs);
+                if (j == nObs)
+                    break;
+            }
         }
-        goto done;
+        break;
     }
-    {
+    if (!hit) {
         Obs_496480* o = NewObs_495A40(&found);
         o->SetBox_492AA0(lo, hi);
     }
-done:
     return found;
 }
 #endif
