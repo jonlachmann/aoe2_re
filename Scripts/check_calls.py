@@ -189,9 +189,9 @@ class Unnamed:
                 ok = self.iat.get(to) == tgt[7:].split("@")[0]
             else:
                 wants = name_addrs(tgt)
-                wants = [self.va] if tgt == self.sym else [w for w in wants if w != self.va]
-                if wants and not via:
+                if wants and self.va not in wants and not via:
                     continue                                               # main() checks it
+                wants = [self.va] if tgt == self.sym else [w for w in wants if w != self.va]
                 if wants:
                     ok = any(to == w or thunk_to(self.read, w) == to for w in wants)
                 elif via and via[1].startswith("??_7"):
