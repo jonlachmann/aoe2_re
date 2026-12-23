@@ -1968,33 +1968,9 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
 // scenario players, assign random colours, fix up civ/colour ids for the
 // current game mode, rebuild the per-player tables and close the setup
 // overlay; returns 1 when a game was started, 0 when the launch failed.
-// WIP remainder: (1) colors[] init loop — original `xor edx,edx` before the
-// ai rep-stosd then `lea eax,[edx+1]; mov [esp+edx*4+0x1c],eax; mov edx,eax;
-// cmp edx,8; jl` (index form); ours strength-reduces to a pointer
-// (`lea ecx,[esp+0x1c]; inc eax; mov [ecx],eax; add ecx,4`, +1 byte);
-// tried for/while/1-based/unsigned/block-scoped counters. (2) tail block
-// order: original inlines the fail path and `jne success` to a success tail
-// placed after it; ours keeps success inline and the fail epilogue after
-// (je fail), unchanged by `if (!launched)`, goto-success and launch-result
-// arg forms. (3) dup check `cmp eax,ebp` (original) vs `cmp ebp,eax` (ours).
-// wave 5 2026-12-21 (parked, blk 13 -> 4): (1) the colour counter declared before the ai/civs fills
-// (`int c = 0;`, the original's early `xor edx,edx`) and written `int v = c + 1; colors[c] = v; c = v;`
-// gives the index form; (2) `if (!launched) { MessageBox(.., launched, ..); return 0; }` gives the
-// original's fail-inline layout and `push eax`. Left: the loop compares v (`cmp eax,8` before the copy,
-// orig `mov edx,eax; cmp edx,8`; `c++`/`c = colors[c]`/`colors[c] = ++c`: 6..11) and (3): naming the
-// j-side call result (`int a = Get(j); if (Get(i) != a)`) fixes both compares but swaps ready/n
-// (ebp/ebx) in the second half (21..25 over 15 spellings and n positions).
-// wave 6 2026-12-21 (blk 4 -> 2): both dup compares written `Get(i) != Get(j)` / `Get(i) == Get(j)`:
-// C2 still calls Get(j) first (its call tree has the larger reshaping key) but keeps the source
-// operand order in the cmp (`cmp eax,ebp` like the original). Left: the colour loop compares v
-// (`cmp eax,8` before `mov edx,eax`); do-while/for(;;)-break/c++/int-long-unsigned v and c/`c = *&v`/
-// `int* pc` forms: 2..6.
-// 2026-12-22 wave 9 (2): colour loop as `c = colors[c] = v`, `for (int v; ..; c = v)`, an explicit `if (c >= 8) break`,
-// a dead `continue`, `1 + c`, `8 > c`, `*(colors + c)`, inline Fill helpers: 2..7 (the compare stays on v).
-// 2026-12-23 wave 10 (2): the original's no-SR index form needs the copy `c = v` but a compare on c; every c++ /
-// ++c / for form strength-reduces (4..7), unsigned/long c and v, `i` for c, a 2D tbl[3][8] or struct for the three
-// arrays (58), gotos and explicit breaks: 2..59. guided_search/tailcopy: nothing.
-WIP_FUNC(0x4F8710)
+// MATCH 2026-12-23 (wave 11): the colors/civs/ai defaults are one loop; VC6 splits the two constant
+// fills off into rep stosd and keeps the colour loop in index form.
+MATCH_FUNC(0x4F8710)
 int TRIBE_Screen_MP_Setup::Launch_4F8710()
 {
     int ready = 0;
@@ -2134,15 +2110,10 @@ int TRIBE_Screen_MP_Setup::Launch_4F8710()
         int colors[8];
         int civs[8];
         int ai[8];
-        int c = 0;
-        for (i = 0; i < 8; i++)
-            ai[i] = 1;
-        for (i = 0; i < 8; i++)
+        for (i = 0; i < 8; i++) {
+            colors[i] = i + 1;
             civs[i] = 0x1e;
-        while (c < 8) {
-            int v = c + 1;
-            colors[c] = v;
-            c = v;
+            ai[i] = 1;
         }
         int n = 0;
         for (i = 0; i + 1 < 9; i++) {
