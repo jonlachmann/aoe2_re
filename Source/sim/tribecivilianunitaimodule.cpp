@@ -129,7 +129,7 @@ int TribeCivilianUnitAIModule::Order_584F20(int id, int a2)
 }
 
 MATCH_FUNC(0x584F80)
-int __stdcall TribeCivilianUnitAIModule::M_584F80(char* p)
+int TribeCivilianUnitAIModule::M_584F80(char* p)
 {
     if (p == 0)
         return 0;

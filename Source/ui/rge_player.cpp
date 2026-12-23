@@ -2372,7 +2372,7 @@ void RGE_Player::ClearSelGroup_4ADF60()
 }
 
 MATCH_FUNC(0x4ADF90)
-int __stdcall RGE_Player::GetHelp_4ADF90(int a1, int a2, int a3, int a4, int a5,
+int RGE_Player::GetHelp_4ADF90(int a1, int a2, int a3, int a4, int a5,
                                    int* p6, int* p7)
 {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;

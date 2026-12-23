@@ -911,9 +911,6 @@ extern int g_664540;
 // host-installed trampoline arrays.
 // MATCH (VC6 branch): real user32 dllimports (VC6 caches Translate/Dispatch in
 // edi/ebp), a typed 7-field MSG, and one natural if / else-if / else loop.
-// NOTE: in a standalone one-function scratch TU this exact body cross-jumps the
-// two Translate/Dispatch tails (240 vs 243 bytes); it only matches in this TU
-// (presumably the in-TU T41B0::M_42D210 body / TU context), so keep it here.
 struct TMsg41CF70 {
     void* hwnd;
     unsigned message;
