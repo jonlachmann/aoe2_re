@@ -107,6 +107,10 @@ static void Run()
     }
     printf("world test: map and players made in %u ms\n", timeGetTime() - t);
     PrintPlayers(w);
+    if (getenv("AOE_TEST_VIEW")) {   // go on with the game's own screen and message loop
+        fflush(stdout);
+        return;
+    }
     int n = 0;
     for (t = timeGetTime(); timeGetTime() - t < (unsigned)seconds * 1000; n++) {
         w->Update_0d0();
