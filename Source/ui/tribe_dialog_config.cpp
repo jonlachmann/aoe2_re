@@ -242,6 +242,9 @@ public:
 // local: 2; a y IV (`y = 0x73; .. y += 0x23`) puts `mov edi,0x73` above `xor ebp,ebp` (3); do-while 30.
 // 2026-12-23 wave 11, 2: local/pointer order permutations, `||`/`&&` splits, loop-guard flips: no gain. Left: the IV init order.
 // 2026-12-23 wave 11 (2): joint grid over the mouse loop (1751 compiles: y / text locals, address forms, loop forms, the other two loops): 2.
+// 2026-12-23 wave 12 (2): deleting any other part of the function (400 random ablations) never changes the pair; 600
+// linear forms of i * 35 + 115, 186 two-counter forms and 1500 init orders with real variables: 2 or worse. Only a
+// decreasing y (`0x73 - i * 0x23`, wrong values) puts the lea first, so the y term is what decides the order.
 WIP_FUNC(0x447E00)
 C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     : B447E00_4B0F30("Config Dialog"), field_800(a1)

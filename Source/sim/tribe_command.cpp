@@ -947,6 +947,8 @@ struct Cmd117_58C420 {
 // Left: the order in which this / target and target / c are reloaded at the unit loop and the last loop (the original is the
 // reverse of ours), and the listed-group loop loads `this` into ecx, not eax (without the id local it is ecx, but then the rr phase is
 // one pick short from there on). No effect: real argument types (float range, char force), m / c spellings, shared loop variables.
+// 2026-12-23 wave 12, last pass (10): the loops as while loops with a hand-written advance at each skip (what matched
+// 0x5787C0), 905 bodies: 10.
 WIP_FUNC(0x58C420)
 void TRIBE_Command::Do117_58C420(unsigned char* c)
 {
