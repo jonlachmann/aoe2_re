@@ -4026,7 +4026,7 @@ int TRIBE_Game::M_5B9430()
     screen_game_149c = (TRIBE_Screen_Game*)new T5B9430Game;
     if (screen_game_149c == 0 || GAME_5B9430->construct_failed_dc != 0) {
         if (screen_game_149c != 0) {
-            delete GAME_5B9430;
+            VDEL(GAME_5B9430);
             screen_game_149c = 0;
         }
         WORLD_5B9430->Fail_CC();
@@ -4043,7 +4043,7 @@ int TRIBE_Game::M_5B9430()
             SetGameMode_00C(3);
         } else {
             if (screen_game_149c != 0)
-                delete GAME_5B9430;
+                VDEL(GAME_5B9430);
             screen_game_149c = 0;
             WORLD_5B9430->Fail_CC();
             M_5B4520();

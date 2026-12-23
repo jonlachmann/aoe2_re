@@ -1,6 +1,7 @@
 // AOE_TEST_WORLD=SECONDS: a check of the game world without the screens. Once the main menu is up,
 // it sets up a small random map with one human and one computer player as the setup screen
 // would, starts it, runs world updates for that long, prints what can be checked and exits.
+// AOE_TEST_VIEW=1 shows the game screen instead of running the updates and ending the program.
 // AOE_TEST_MAP, AOE_TEST_SIZE and AOE_TEST_PLAYERS change the map type, its size and the player count.
 #include <math.h>
 #include <stdio.h>
@@ -108,6 +109,7 @@ static void Run()
     printf("world test: map and players made in %u ms\n", timeGetTime() - t);
     PrintPlayers(w);
     if (getenv("AOE_TEST_VIEW")) {   // go on with the game's own screen and message loop
+        printf("world test: game screen %d\n", g->M_5B9430());
         fflush(stdout);
         return;
     }
