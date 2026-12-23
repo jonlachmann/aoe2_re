@@ -206,7 +206,7 @@ struct Rec18_55FA40 {
 // 0x2C-byte slot of the +0xF20 table.
 // 0x28-byte path entry of a slot (0x562620/0x562790).
 // An (x, y) int pair copied as one record (0x562620 copies the path ends whole).
-struct XY55FA40 { int x, y; };
+#include "sim/XY55FA40.hpp"
 struct Entry55FA40 {
     int flag_0;            // +0
     int f4;                // +4
@@ -450,7 +450,7 @@ public:
     void Remove_562D50(int id);
     int Note_562F20(Obj55FA40* o);
     Rec55FA40* Find_55F970(int id);
-    int Land_565E30(int x, int y, int* out, int id, int r, int unit, int target);
+    int Land_565E30(XY55FA40 at, int* out, int id, int r, int unit, int target);
     void RefreshNearest_566E60(int k);
     void Nop_408650(int v);      // 0x408650: COMDAT-folded empty `ret 4`
     int Clamp_564E20(int* pt);

@@ -9,6 +9,7 @@
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "guest_ptr.hpp"
+#include "sim/XY55FA40.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt629C38.hpp"
 
@@ -153,7 +154,7 @@ public:
     T629C5CSite* Nearest_563200(int id);   // nearest recorded enemy (id, short class at +4)
     int Mark_567020(int k, int id, char v);
     int Pick_55EB60(int a, RGE_Action_Object* o, float* p1, float* p2, int* p3, int* skip, int nskip); // target id or -1 (p1/p2: float x/y, 0x55EB60)
-    int Land_565E30(int x, int y, int* out, int a, int r, int unit, int target);
+    int Land_565E30(XY55FA40 at, int* out, int a, int r, int unit, int target);
     int NoteObject_55FF90(RGE_Action_Object* o, int flag);
     int IsType_560620(RGE_Action_Object* o);
     int AddTile_565470(unsigned char b4, unsigned char x, unsigned char y, unsigned char player,

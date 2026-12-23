@@ -2392,10 +2392,11 @@ fail:
         }
         if (!ready)
             return;
-        int x = (int)g->target_x_104;
-        int y = (int)g->target_y_108;
+        XY55FA40 at;
+        at.x = (int)g->target_x_104;
+        at.y = (int)g->target_y_108;
         int fc = g->target_id_fc;
-        if (!player_f4->sites_1658.Land_565E30(x, y, pt, fc, 0x1e,
+        if (!player_f4->sites_1658.Land_565E30(at, pt, fc, 0x1e,
                                                g->NthUnit_570AA0(0), t->id_04)) {
             pt[0] = (int)g->target_x_104;
             pt[1] = (int)g->target_y_108;

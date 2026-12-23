@@ -5027,22 +5027,10 @@ int C_cluster_55FA40::CountNear_565D70(int player, int x, int y, int r)
     return n;
 }
 
-// WIP: instruction stream matches modulo frame offsets (one rnd/P store pair
-// scheduled before `mov eax,[ecx]`); the original frame is 0x14 bigger: it puts
-// no local in a dead param home, ours puts zu/zt/tt/i/a in the x/y/id/unit/
-// target homes. Tried C89 top declarations, block-scoped arrays, a by-value
-// point param; W9 pad scan 0..63: flat (not symbol-sensitive).
-// 2026-12-23 wave 11 (112 -> 109): locals declared at first use, `return 0` for the fail label. The original
-// uses none of the five dead param homes (x, y, id, unit, target: exactly the 0x14 the frame is short); reading
-// a param through its address, const params and an inline wrapper around the body leave ours in the homes.
-// 2026-12-23 wave 11, second pass (109, no code change): why the original leaves the dead param homes alone: C2 only packs
-// locals into them while the frame is small. Adding 8 bytes of locals turns the packing off and every slot lands right
-// (blk 12). The original keeps res in the last 8 bytes of the frame, so it is an 8-byte object (int res[2]); that alone
-// is not enough (slotlog size sum 163, packing stops at 167): one more local of 1..4 bytes that shares a slot is
-// missing. `int res[3]` scores 12 but makes the frame 0x80 (original 0x7c), so it is wrong. Joint searches (900
-// variants of locals, types, scopes, distance / penalty forms) don't find that local.
-WIP_FUNC(0x565E30)
-int C_cluster_55FA40::Land_565E30(int x, int y, int* out, int id, int r, int unit, int target)
+// Matched in wave 12 (109 -> 0): the tile comes in as one by-value struct. A struct parameter is one home slot, so two fewer locals
+// fit in the dead parameter homes, the frame passes 0x70 bytes and C2 then uses no parameter home at all.
+MATCH_FUNC(0x565E30)
+int C_cluster_55FA40::Land_565E30(XY55FA40 at, int* out, int id, int r, int unit, int target)
 {
 #ifndef MATCHED_NATIVE
     Rec55FA40* rec = Find_55F970(id);
@@ -5055,9 +5043,9 @@ int C_cluster_55FA40::Land_565E30(int x, int y, int* out, int id, int r, int uni
     if (!u)
         return 0;
     int p[2];
-    p[0] = x;
-    p[1] = y;
-    u->Spot_52BFB0(x, y, p, 2, 0, 4);
+    p[0] = at.x;
+    p[1] = at.y;
+    u->Spot_52BFB0(at.x, at.y, p, 2, 0, 4);
     char zu = u->ZoneAt_52BDB0(p[0], p[1]);
     char zt = t->Zone_52BEA0();
     int m1 = Paint_5662B0(rec->b_b, rec->x_8, rec->y_9);
@@ -5109,10 +5097,10 @@ int C_cluster_55FA40::Land_565E30(int x, int y, int* out, int id, int r, int uni
             int d = (int)sqrt((double)((rec->x_8 - i) * (rec->x_8 - i) + (rec->y_9 - j) * (rec->y_9 - j)));
             int rnd = rand_5FCA45() % (r * 3);
             int P[2];
-            int res;
+            int res[2];
             P[0] = i;
             P[1] = j;
-            int pen = u->Path_1D8(P, c, 1.0f, &res, 1) == 1 ? r : 0;
+            int pen = u->Path_1D8(P, c, 1.0f, res, 1) == 1 ? r : 0;
             int pen1 = m1 > 0 ? -(((Grid55FA40*)&g_ai_grid_b_7519C8)->Get_473690(i, j) * r / m1) : 0;
             int pen2 = m2 > 0 ? -(((Grid55FA40*)&g_ai_grid_a_7519A0)->Get_473690(i, j) * r / m2) : 0;
             int score = pen2 + pen1 + pen + rnd + d;
