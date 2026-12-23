@@ -578,39 +578,10 @@ public:
     float f54;                    // +0x54
     unsigned char Update_543ED0();
 };
-// W11 (369, 2768 vs 2551 bytes): cross-jumping only. Ours has 30 SetState
-// (+0x5C) call sites vs 24 and 38 vs 34 rets; the shared exit block follows
-// case 7's SetState(8) in ours but case 4's timer SetState(4) in the orig;
-// the orig keeps the late case 8 `SetState(1)/SetState(2)` chain copies and
-// sends case 11/15's into them (ours: L894 -> L659). Not yet attempted.
-// WIP: 101 instructions differ (was 140; permute: expanded timer_2c += to assignment, duplicated merged case body for case 4; cleaned pad). Left: register/scheduling differences.
-// logic-check 2026-12-16: calls 92/95 = codegen: the original cross-jumps repeated `slot +0x5C(n); return 0` exits into shared blocks; ours keeps copies (branch senses inverted, same values)
-// big-WIP 2026-12-17: 101 -> 39. Case 6: the original loads `this`'s vptr once
-// before the work_44 test (both arms picked edx, then head-merged). That needs
-// the SetTarget arm first with its own SetState(3) copy, so the rr cursor puts
-// the SetState(7) vptr on edx too (pickdiff/pickwhatif). Left: case 11/15's
-// SetState(2) copies (0x210, 0x25C) the original sends into case 8's chain.
-// blk-near 2026-12-18: 2 tries + guided_search baseline --force no gain (blk 61);
-// moved case 11/15 after case 8 (82), swapped before case 4 (61), direct return 0
-// in case 11/15 SetState(2) arms (112).
-// 2026-12-21 wave 4 (blk 61 -> 41): greedy break/return-0 flips over the 36 exits (scripted): case 6's
-// two SetState(3) exits and case 10's SetState(4) exit as `return 0`. Per-arm returns in the case 11/15
-// and case 8 SetState(1)/(2) chains (2x3x3 cross product): no gain.
-static inline int Active_543ED0(T543ED0Unit* p) { return p->owner_0c->M_48F970(); }
-// 2026-12-21 wave 6 (41 -> 39): one owner Active test through an inline accessor (E5's accgreedy).
-// 2026-12-22 wave 8 (39 -> 5): `else if (!M_48F970()) SetState(2); else SetState(1);` in case 8's chain and in
-// case 11/15 (the else arm first gives the SetState copies the original's rr registers: the chain's
-// SetState(1) merges with the `== 1 && r` one, all SetState(2) copies into the chain's), kind as an if/else
-// assignment (one spill store after the join), case 4's timer `break` and case 12's outer `break` as
-// `return 0` (pair scan). Left: case 8's `!target2_14` SetState(8) is not cross-jumped into case 7's
-// (jumps.sh: the pair is compared, kinds equal, no merge) and case 12's case-3 SetState(3) copy is merged
-// away (the original keeps it and sends the else arm to case 10's copy). A goto into case 7 (decls
-// hoisted) moves the block: 30.
-// 2026-12-22 wave 9 (5): case 12's `target_10 == 0` arm jumps (je) straight into case 10's `!t` SetState(3)
-// copy (edx vptr) in the original; `goto` from that arm into case 10's block (decl split, break or return 0
-// there, if/else or guard form): 7..16. cwgreedy/ifswap/armswap/sinkinc/initx/guardmerge/posret/typesw,
-// unname7/namesub2/argloc/swapadj/scopex/declmoveg/compound: nothing below 5.
-WIP_FUNC(0x543ED0)
+// MATCH (2026-12-23): case 8's 1/2 arm is `if (target2_14) {..}` falling through to one SetState(8); its 3/4/5
+// cases share one retry; case 12's 1/2/5 exits and case 7's last SetState(8) return 0 directly. The exits'
+// break / return split decides which SetState copy survives cross-jumping.
+MATCH_FUNC(0x543ED0)
 unsigned char C_vt6288B8_543ED0::Update_543ED0()
 {
     if (target_id_18 != -1 && !unit_08->owner_0c->world_8c->GetObject_5EA420(target_id_18))
@@ -718,11 +689,12 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
         case 1:
         case 2:
         case 5:
-            if (target_10)
+            if (target_10) {
                 SetState_5C(4);
-            else
-                SetState_5C(3);
-            break;
+                break;
+            }
+            SetState_5C(3);
+            return 0;
         }
         return 0;
     case 6: {
@@ -813,8 +785,10 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
             target_10->Work_8C(-d, 1, 0);
             unit_08->Work_8C(d, 1, 0);
         }
-        if (d < 0.1f || target_10->work_44 <= 0.0f)
+        if (d < 0.1f || target_10->work_44 <= 0.0f) {
             SetState_5C(8);
+            return 0;
+        }
         break;
     }
     case 8:
@@ -830,84 +804,81 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
         switch (actions_34->State_10()) {
         case 3:
         case 4:
-            timer_2c = -3.0f;
-            unit_08->Idle_2EC();
-            break;
         case 5:
             timer_2c = -3.0f;
             unit_08->Idle_2EC();
             break;
         case 1:
         case 2: {
-            if (!target2_14) {
-                SetState_5C(8);
-                break;
-            }
-            if (unit_08->Dist_52B460(target2_14) > 1.0) {
-                timer_2c = -3.0f;
-                unit_08->Idle_2EC();
-                break;
-            }
-            if (type_30->depositSnd_48)
-                type_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
-            short kind;
-            if (type_30->resOut_18 == -1)
-                kind = unit_08->task_4c;
-            else
-                kind = type_30->resOut_18;
-            unit_08->owner_0c->Give_78(kind, unit_08->work_44, 1);
-            T543ED0Unit* u = unit_08;
-            T543ED0Player* p = u->owner_0c;
-            p->Score_58(u->id_04, kind, (int)u->work_44);
-            unit_08->SetTask_88(-1, 0);
-            if (target_10) {
-                SetTarget2_58(0);
-                SetState_5C(4);
-                break;
-            }
-            int r = -1;
-            if (unit_08->Group_52BDA0()) {
-                if (unit_08->Group_52BDA0()->TargetType_412C10() != -1)
-                    r = unit_08->Group_52BDA0()->Slot_BC(unit_08->Group_52BDA0()->TargetType_412C10());
-                else if (unit_08->Group_52BDA0()->PrevTargetType_412C20() != -1)
-                    r = unit_08->Group_52BDA0()->Slot_BC(unit_08->Group_52BDA0()->PrevTargetType_412C20());
+            if (target2_14) {
+                if (unit_08->Dist_52B460(target2_14) > 1.0) {
+                    timer_2c = -3.0f;
+                    unit_08->Idle_2EC();
+                    break;
+                }
+                if (type_30->depositSnd_48)
+                    type_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
+                short kind;
+                if (type_30->resOut_18 == -1)
+                    kind = unit_08->task_4c;
                 else
-                    r = unit_08->Group_52BDA0()->Slot_BC(target_class_40);
-                if (r != -1) {
-                    int id;
-                    if (r == 0) {
-                        if (target2_14)
-                            id = unit_08->Group_52BDA0()->Pick_40(0, target2_14->id_04, 2, 0);
-                        else
-                            id = unit_08->Group_52BDA0()->Pick_40(0, -1, 2, 0);
-                    } else {
-                        if (target2_14)
-                            id = unit_08->Group_52BDA0()->Pick_40(r, target2_14->id_04, -1, 0);
-                        else
-                            id = unit_08->Group_52BDA0()->Pick_40(r, -1, -1, 0);
-                    }
-                    if (id != -1) {
-                        T543ED0Unit* o = ((T543ED0Unit*)unit_08->owner_0c->world_8c->GetObject_5EA420(id));
-                        if (o)
-                            Move_34(o, o->x_38, o->y_3c, o->z_40);
-                        break;
+                    kind = type_30->resOut_18;
+                unit_08->owner_0c->Give_78(kind, unit_08->work_44, 1);
+                T543ED0Unit* u = unit_08;
+                T543ED0Player* p = u->owner_0c;
+                p->Score_58(u->id_04, kind, (int)u->work_44);
+                unit_08->SetTask_88(-1, 0);
+                if (target_10) {
+                    SetTarget2_58(0);
+                    SetState_5C(4);
+                    return 0;
+                }
+                int r = -1;
+                if (unit_08->Group_52BDA0()) {
+                    if (unit_08->Group_52BDA0()->TargetType_412C10() != -1)
+                        r = unit_08->Group_52BDA0()->Slot_BC(unit_08->Group_52BDA0()->TargetType_412C10());
+                    else if (unit_08->Group_52BDA0()->PrevTargetType_412C20() != -1)
+                        r = unit_08->Group_52BDA0()->Slot_BC(unit_08->Group_52BDA0()->PrevTargetType_412C20());
+                    else
+                        r = unit_08->Group_52BDA0()->Slot_BC(target_class_40);
+                    if (r != -1) {
+                        int id;
+                        if (r == 0) {
+                            if (target2_14)
+                                id = unit_08->Group_52BDA0()->Pick_40(0, target2_14->id_04, 2, 0);
+                            else
+                                id = unit_08->Group_52BDA0()->Pick_40(0, -1, 2, 0);
+                        } else {
+                            if (target2_14)
+                                id = unit_08->Group_52BDA0()->Pick_40(r, target2_14->id_04, -1, 0);
+                            else
+                                id = unit_08->Group_52BDA0()->Pick_40(r, -1, -1, 0);
+                        }
+                        if (id != -1) {
+                            T543ED0Unit* o = ((T543ED0Unit*)unit_08->owner_0c->world_8c->GetObject_5EA420(id));
+                            if (o)
+                                Move_34(o, o->x_38, o->y_3c, o->z_40);
+                            break;
+                        }
                     }
                 }
+                if (unit_08->owner_0c->M_48F970() == 1 && r)
+                    SetState_5C(1);
+                else if (*(int*)&x_20 != 0xbf800000 && *(int*)&y_24 != 0xbf800000)
+                    SetState_5C(0xb);
+                else if (!unit_08->owner_0c->M_48F970())
+                    SetState_5C(2);
+                else
+                    SetState_5C(1);
+                break;
             }
-            if (unit_08->owner_0c->M_48F970() == 1 && r)
-                SetState_5C(1);
-            else if (*(int*)&x_20 != 0xbf800000 && *(int*)&y_24 != 0xbf800000)
-                SetState_5C(0xb);
-            else if (!unit_08->owner_0c->M_48F970())
-                SetState_5C(2);
-            else
-                SetState_5C(1);
+            SetState_5C(8);
             break;
         }
         }
         break;
     case 1:
-        if (!Active_543ED0(unit_08))
+        if (!unit_08->owner_0c->M_48F970())
             SetState_5C(2);
         return 1;
     case 13:
