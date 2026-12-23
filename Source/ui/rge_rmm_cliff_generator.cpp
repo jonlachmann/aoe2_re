@@ -68,54 +68,22 @@ char RGE_RMM_Cliff_Generator::Generate_4C0330()
 }
 
 #pragma intrinsic(memset)
-// 0x4C0380 — rebuild the grid occupancy/list from the map terrain. Divides
-// width/height into 3x3 bands; a band whose nine tiles share one elevation and
-// contain no special terrain increments the +0x2C row cell and pushes it into
-// the +0x4FC head list, otherwise it merges through 4C09F0 (when a special
-// terrain was seen) and clears the cell. The +0x54 99-entry source-triple table
-// is merged next, then isolated occupied cells are cleared/unlinked.
-//
-// WIP (688 vs 687, same layout): rewritten with plain indexed loops; fixed
-// two logic bugs (a qualifying cell is set to elevation+1, not incremented;
-// the isolation pass indexes the byte grid by x, not 4*x). Left: register
-// roles only — orig this in ebx, h3/rx-counter in ebp, ok in dl, band ptr
-// edi, tile ptr esi; ours this ebp, h3/ok ebx, tile ptr edx. Tried bool ok,
-// def orders of elev/ok/special, a row pointer local, permute x5.
-// W5-06: ralog: ok (char, prio -72) is forced into bl because the rx tile IV
-// (prio 112) takes edx first; a tile pointer local, bool/int ok and SIB-order
-// index spellings change nothing (or worse).
-// wave 5 2026-12-21 (parked, blk 60 -> 23): the isolation pass calls Unlink_4BF810 BEFORE clearing the
-// cell (independent: Unlink only touches the node list). NOT the original's order (it stores
-// `mov byte [ecx],0` first through the cell pointer CSE'd from the first test), but the reload of
-// pool_2c after the call adds a `this` use in the inner loop and the whole first half (this ebx, h3/rx
-// ebp, ok dl, band edi, tile esi) then matches. Left: the tail store order, x2/y2 in esi/edi swapped
-// and `lea eax,[edx-1]` for w3 - 1 (ours `dec edx`). Store-first with a cell pointer, an inline
-// clear helper, self/this-> spellings, accessor on pool_2c, x2/y2 declaration positions: 60 or 23.
-// `RGE_RMM_Cliff_Generator* self = this;` with the first tiles read through self (accx MODE=self) fixes the band
-// SIB order (`lea esi,[esi+eax+6]`): 23 -> 22, the first half is exact; the store-first order with
-// self is still 60.
-// wave 6 2026-12-21 (blk 22 -> 60): back to the original's order (clear the cell, then Unlink). The
-// isolation loop is then exact apart from roles (cell CSE in ecx, x neighbours as [ecx-1]/[ecx+1]); left:
-// `this` (prio 90 here, 130 with the reversed order) loses ebx to h3, so ok goes to bl and the band/tile/rx
-// registers rotate, plus `lea eax,[edx-1]` for w3 - 1. Store-first with a cell or row pointer, cell[-1]/[1],
-// self-> at every this read, namesub2/unname/argloc/accx/swapadj/swapcmp sweeps: 60..80.
-// 2026-12-23 wave 11, 60: `||`/`&&` splits, loop-guard flips: no gain. Left: this/h3 priority.
-// 2026-12-23 wave 11 (60 -> 32): joint grid, 1175 compiles: ty/tx locals, x/y declared once, elevation read into an
-// int, ok/special unsigned char with `ok == 1`. Left: the original strength-reduces the row pointer (edi = rows + y*4),
-// keeps rx in ebp and ok in dl; ours rx and ok in memory, the row base in ebp.
-// 2026-12-23 wave 11 (32 -> 28): elevation read at each use instead of the e local, the terrain chain negated. Joint grid
-// (2303 compiles). Left: the original steps one tile pointer (tiles row + 0x1c per rx) and keeps ok in dl, rx in ebp;
-// the row-pointer forms give that loop but put this in ebp, ok in bl (60).
-WIP_FUNC(0x4C0380)
+// 0x4C0380 - rebuild the 3x3-band grid from the map terrain: a band whose nine tiles share one elevation and hold no
+// special terrain stores elevation + 1 and joins the +0x4FC list, else it is cleared (4C09F0 around it when special
+// terrain was seen). Then the avoid areas are cleared and isolated cells dropped.
+MATCH_FUNC(0x4C0380)
 void RGE_RMM_Cliff_Generator::BuildGrid_4C0380()
 {
-    int w3, h3;
-    w3 = width / 3;
-    h3 = height / 3;
+    int y, x;
+    int i;
+    int rx, ry;
+    int w3 = width / 3;
+    int h3 = height / 3;
+    int last = w3 - 1;
+    int lasty = h3 - 1;
     ClearLinks_4BF840();
     InitNode_4BF6B0((int*)&head_4fc);
     memset(pool_28, 1, width * height);
-    int x, y;
     for (y = 0; y < h3; y++)
     {
         for (x = 0; x < w3; x++)
@@ -123,28 +91,28 @@ void RGE_RMM_Cliff_Generator::BuildGrid_4C0380()
             int elev = -1;
             char ok = 1;
             char special = 0;
-            for (int ry = 0; ry < 3; ry++)
+            for (ry = 0; ry < 3; ry++)
             {
-                for (int rx = 0; rx < 3; rx++)
+                for (rx = 0; rx < 3; rx++)
                 {
-                    int ty = y * 3 + ry;
-                    int tx = x * 3 + rx;
-                    unsigned char tr = tiles[ty][tx].terrain;
-                    if (tr != 1 && tr != 0x16 && tr != 0x17 && tr != 4)
-                    {
-                        if (elev < 0)
-                            elev = tiles[ty][tx].elevation;
-                        else if (elev != tiles[ty][tx].elevation)
-                            ok = 0;
-                    }
-                    else
+                    MapTile4BF6B0* t = &tiles[y * 3 + ry][x * 3 + rx];
+                    unsigned char tr = t->terrain;
+                    if (tr == 1 || tr == 0x16 || tr == 0x17 || tr == 4)
                     {
                         ok = 0;
                         special = 1;
                     }
+                    else
+                    {
+                        unsigned char e = t->elevation;
+                        if (elev < 0)
+                            elev = e;
+                        else if (elev != e)
+                            ok = 0;
+                    }
                 }
             }
-            if (ok == 1)
+            if (ok)
             {
                 if (((char**)pool_2c)[y][x] != 0)
                 {
@@ -160,24 +128,25 @@ void RGE_RMM_Cliff_Generator::BuildGrid_4C0380()
             }
         }
     }
-    for (int i = 0; i < avoid_count_4f8; i++)
+    for (i = 0; i < avoid_count_4f8; i++)
         ClearArea_4C09F0(avoid_54[i].a / 3, avoid_54[i].b / 3, avoid_54[i].c / 3 + 2);
-    for (int y2 = 0; y2 < h3; y2++)
+    for (y = 0; y < h3; y++)
     {
-        for (int x2 = 0; x2 < w3; x2++)
+        for (x = 0; x < w3; x++)
         {
-            if (((char**)pool_2c)[y2][x2] == 0)
-                continue;
-            if (y2 > 0 && ((char**)pool_2c)[y2 - 1][x2] != 0)
-                continue;
-            if (x2 > 0 && ((char**)pool_2c)[y2][x2 - 1] != 0)
-                continue;
-            if (y2 < h3 - 1 && ((char**)pool_2c)[y2 + 1][x2] != 0)
-                continue;
-            if (x2 < w3 - 1 && ((char**)pool_2c)[y2][x2 + 1] != 0)
-                continue;
-            ((char**)pool_2c)[y2][x2] = 0;
-            Unlink_4BF810(&rows[y2][x2]);
+            if (((char**)pool_2c)[y][x])
+            {
+                if (y > 0 && ((char**)pool_2c)[y - 1][x])
+                    continue;
+                if (x > 0 && ((char**)pool_2c)[y][x - 1])
+                    continue;
+                if (y < lasty && ((char**)pool_2c)[y + 1][x])
+                    continue;
+                if (x < last && ((char**)pool_2c)[y][x + 1])
+                    continue;
+                ((char**)pool_2c)[y][x] = 0;
+                Unlink_4BF810(&rows[y][x]);
+            }
         }
     }
     TestShuffle_4BF890(&head_4fc);
