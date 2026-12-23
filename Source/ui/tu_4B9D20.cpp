@@ -52,10 +52,6 @@ public:
 // finish. Like 0x4A2C00 the vtable store must be compiler-emitted (before the
 // EH state = 0 store), so under VC6 the dtor uses a local vptr-carrying base
 // (B4B7FF0, dtor = 0x4A03B0); natively the raw-store form is kept.
-#ifndef MATCHED_NATIVE
-#else
-#include "ui/T4A03B0.hpp"
-#endif
 
 // ---- from Source/gfx/C_cluster_443970.cpp
 #include "gfx/C_cluster_443970.hpp"

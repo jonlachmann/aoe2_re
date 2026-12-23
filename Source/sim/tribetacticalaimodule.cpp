@@ -1294,7 +1294,7 @@ MATCH_FUNC(0x573760)
 int TribeTacticalAIModule::Update_573760(int unused)
 {
     C_vt629C5C_Owner* p = player_f4;
-    if (p->info_f0->clock_8c->time_10 - time_c8c > (unsigned int)(Sn(99) * 60000)) {
+    if (p->info_f0->clock_8c->world_time_10 - time_c8c > (unsigned int)(Sn(99) * 60000)) {
         if ((Sn(26) += Sn(94)) < 0)
             Sn(26) = 0;
         if ((Sn(16) += Sn(93)) < 0)
@@ -1304,11 +1304,11 @@ int TribeTacticalAIModule::Update_573760(int unused)
             Sn(16) = hi;
         if (hi < Sn(16))
             Sn(26) = Sn(16);
-        time_c8c = p->info_f0->clock_8c->time_10;
+        time_c8c = p->info_f0->clock_8c->world_time_10;
     }
     p->f174c = 0;
     list_1064.Clear();
-    if (player_f4->info_f0->clock_8c->time_10 / 1000 >= (unsigned int)Sn(104))
+    if (player_f4->info_f0->clock_8c->world_time_10 / 1000 >= (unsigned int)Sn(104))
         EndAttackDelay_580680(2);
     int target = player_f4->diplo_1348.Pick_40D030(Sn(124), Sn(128), Sn(188), Sn(195));
     int ally = player_f4->diplo_1348.Pick_40D160(Sn(124), Sn(128));
@@ -1318,7 +1318,7 @@ int TribeTacticalAIModule::Update_573760(int unused)
     list_ca8.AddUnique(player_f4->info_f0->id_9c);
     if (target != ally)
         list_ca8.AddUnique(ally);
-    for (int i = 1; i < player_f4->info_f0->clock_8c->count_48; i++) {
+    for (int i = 1; i < player_f4->info_f0->clock_8c->player_count_48; i++) {
         if (i == player_f4->info_f0->id_9c)
             continue;
         if (i == target) {
@@ -2547,7 +2547,7 @@ MATCH_FUNC(0x577C00)
 void TribeTacticalAIModule::Retask_577C00(T629C5CGroup* g)
 {
     if (g && g->sub_f8 == 6 && (g->flags_1a0.bits & g_ai_group_bit_masks_629bb8[0]) > 0u) {
-        if ((player_f4->info_f0->clock_8c->time_10 - g->time_130) / 1000 > (unsigned)sn_consecutive_idle_unit_limit_2d8) {
+        if ((player_f4->info_f0->clock_8c->world_time_10 - g->time_130) / 1000 > (unsigned)sn_consecutive_idle_unit_limit_2d8) {
             g->sub_f8 = 6;
             g->Task_570BF0(this, player_f4, 6, 1);
             g->time_130 = g_game_6645c4->world_41C->world_time_10;
@@ -2561,7 +2561,7 @@ MATCH_FUNC(0x577C90)
 void TribeTacticalAIModule::Task_577C90(T629C5CGroup* g)
 {
     if (g && g->sub_f8 == 0x12) {
-        unsigned int dt = player_f4->info_f0->clock_8c->time_10 - g->f250;
+        unsigned int dt = player_f4->info_f0->clock_8c->world_time_10 - g->f250;
         if (((g->flags_1a0.bits & g_ai_group_bit_masks_629bb8[0]) > 0u && dt > 500) || dt > 15000) {
             g->sub_f8 = 1;
             g->Task_570BF0(this, player_f4, 1, 1);
@@ -2759,7 +2759,7 @@ idle:
         pt.z = (int)t->world_z_40;
         T5782D0Pts pts(-1);
         if (!l->Path_48DC00(pt, 0, t->id_04, 0, 1, 0x16, 0x17, -1, -1, &pts)) {
-            Wait5782D0(g, player_f4->info_f0->clock_8c->time_10);
+            Wait5782D0(g, player_f4->info_f0->clock_8c->world_time_10);
         } else {
             float x, y;
             if (l->Line_48DCD0(2, &x, &y, &pts) == 1) {
@@ -2768,7 +2768,7 @@ idle:
                 SetGroupTile(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                 g->f44 = 1;
             } else {
-                WaitB5782D0(g, player_f4->info_f0->clock_8c->time_10);
+                WaitB5782D0(g, player_f4->info_f0->clock_8c->world_time_10);
             }
         }
     } else {

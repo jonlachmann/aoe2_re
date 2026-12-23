@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt61C8E4.cpp
 #include "ptrint.h"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_vt61C8E4.hpp"
 #include "globals.hpp"
 #include "crt/crt_callees.hpp"
@@ -76,7 +77,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // Type-5 (gather) action view used by its slots 0x403FC0 / 0x405440.
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
-class U403FC0;
+class RGE_Static_Object;
 class P403FC0;
 #include "sim/C_vt627094.hpp"   // folded: R403FC0, T4053A0Data
 #include "engine-late/C_vt62D238.hpp"   // folded: W403FC0
@@ -237,23 +238,23 @@ MATCH_FUNC(0x403FC0)
 void RGE_Action_Gather::Restart_403FC0(char a1)
 {
     if (actor_08->attribute_type_held_4c != task_30->resIn_14)
-        ((U403FC0*)actor_08)->V_88(task_30->resIn_14, 0);
+        ((RGE_Static_Object*)actor_08)->SetHeldAttribute_52B330(task_30->resIn_14, 0);
     if (field_40 == 0x31 && target_10 && target_10->worker_num_4f > 1) {
         SetTarget_402960(0);
         SetState_4015F0(1);
         return;
     }
     if (a1) {
-        U403FC0* t = ((U403FC0*)target_10);
+        RGE_Static_Object* t = ((RGE_Static_Object*)target_10);
         if (t) {
-            U403FC0* t2 = t;
-            if (t->master_08->type_04 == 0x50 && t->field_1c4)
-                t2 = t->field_1c4;
-            U403FC0* u = ((U403FC0*)actor_08);
-            if (t->owner_0c == u->owner_0c &&
-                (t2->master_08->id_10 == u->master_08->drop_site_108 ||
-                 t2->master_08->id_10 == u->master_08->drop_site2_10A) &&
-                u->field_44 > 0.0f) {
+            RGE_Static_Object* t2 = t;
+            if (((RGE_Master_Action_Object*)t->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)t)->host_1c4)
+                t2 = ((TRIBE_Building_Object*)t)->host_1c4;
+            RGE_Static_Object* u = ((RGE_Static_Object*)actor_08);
+            if (((P403FC0*)t->owner_0c) == ((P403FC0*)u->owner_0c) &&
+                (((RGE_Master_Action_Object*)t2->master_08)->id_10 == ((RGE_Master_Action_Object*)u->master_08)->drop_site_108 ||
+                 ((RGE_Master_Action_Object*)t2->master_08)->id_10 == ((RGE_Master_Action_Object*)u->master_08)->drop_site2_10A) &&
+                u->attribute_amount_held_44 > 0.0f) {
                 SetTarget2_409B50((RGE_Action_Object*)(t));
                 SetTarget_402960(0);
                 targetX_20 = -1.0f;
@@ -279,35 +280,35 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
     state_0c = st;
     switch (st) {
     case 3: {
-        U403FC0* u = ((U403FC0*)actor_08);
+        RGE_Static_Object* u = ((RGE_Static_Object*)actor_08);
         if (target2_14) {
-            u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, target2_14->id_04);
+            u->Notify_407BF0(u->id_04, u->id_04, 0x202, 0x261, field_40, target2_14->id_04);
             timer_2C = -10.0f;
         } else {
-            RGE_Master_Action_Object* m = u->master_08;
+            RGE_Master_Action_Object* m = ((RGE_Master_Action_Object*)u->master_08);
             short id = m->drop_site_108;
             if (id == -1) {
-                u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, -1);
+                u->Notify_407BF0(u->id_04, u->id_04, 0x202, 0x261, field_40, -1);
                 timer_2C = -10.0f;
             } else {
-                RGE_Static_Object* r = u->owner_0c->field_78->NearestReachable_49A6F0(
-                    id, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, u);
-                u = ((U403FC0*)actor_08);
+                RGE_Static_Object* r = ((P403FC0*)u->owner_0c)->field_78->NearestReachable_49A6F0(
+                    id, m->drop_site2_10A, u->world_x_38, u->world_y_3c, 1, 2, u);
+                u = ((RGE_Static_Object*)actor_08);
                 if (r) {
-                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, r->id_04);
+                    u->Notify_407BF0(u->id_04, u->id_04, 0x202, 0x261, field_40, r->id_04);
                     timer_2C = -10.0f;
                 } else {
-                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, 0);
+                    u->Notify_407BF0(u->id_04, u->id_04, 0x202, 0x261, field_40, 0);
                     timer_2C = -10.0f;
                 }
             }
         }
-        ((U403FC0*)actor_08)->V_40(M_4053F0());
+        ((RGE_Static_Object*)actor_08)->SetGraphic_52A380(M_4053F0());
         return;
     }
     case 2:
         timer_2C = 0;
-        ((U403FC0*)actor_08)->V_40(M_4053F0());
+        ((RGE_Static_Object*)actor_08)->SetGraphic_52A380(M_4053F0());
         SetTarget_402960(0);
         SetTarget2_409B50(0);
         targetX_20 = -1.0f;
@@ -328,19 +329,19 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
     }
     case 4: {
         timer_2C = 0;
-        U403FC0* t = ((U403FC0*)target_10);
+        RGE_Static_Object* t = ((RGE_Static_Object*)target_10);
         if (!t) {
             SetState_4015F0(0xd);
             return;
         }
-        targetX_20 = t->x_38;
-        targetY_24 = t->y_3c;
-        targetZ_28 = t->z_40;
+        targetX_20 = t->world_x_38;
+        targetY_24 = t->world_y_3c;
+        targetZ_28 = t->world_z_40;
         N4073F0* a;
         if (field_44 == 1 || g_game_6645c4->field_9DC) {
             a = (N4073F0*)new N407460(actor_08, (PTRINT)target_10, task_30->workRange_24, M_4053A0());
         } else {
-            RGE_Master_Action_Object* m = t->master_08;
+            RGE_Master_Action_Object* m = ((RGE_Master_Action_Object*)t->master_08);
             int x0 = (int)(targetX_20 - m->radius_x_34);
             int y0 = (int)(targetY_24 - m->radius_y_38);
             int w = (int)(m->radius_x_34 + m->radius_x_34);
@@ -367,11 +368,11 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
         return;
     }
     case 6: {
-        U403FC0* t = ((U403FC0*)target_10);
-        if (t && t->master_08->cls_16 == 0x31 && t->owner_0c != ((U403FC0*)actor_08)->owner_0c)
-            t->V_4C(((U403FC0*)actor_08)->owner_0c);
+        RGE_Static_Object* t = ((RGE_Static_Object*)target_10);
+        if (t && ((RGE_Master_Action_Object*)t->master_08)->cls_16 == 0x31 && ((P403FC0*)t->owner_0c) != ((P403FC0*)((RGE_Static_Object*)actor_08)->owner_0c))
+            t->ChangeOwner_408960((RGE_Player*)(((P403FC0*)((RGE_Static_Object*)actor_08)->owner_0c)));
         timer_2C = 0;
-        ((U403FC0*)actor_08)->V_40(M_4053A0());
+        ((RGE_Static_Object*)actor_08)->SetGraphic_52A380(M_4053A0());
         return;
     }
     case 7:
@@ -379,9 +380,9 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
         {
             short id = task_30->resIn_14;
             if (actor_08->attribute_type_held_4c != id)
-                ((U403FC0*)actor_08)->V_88(id, 0);
+                ((RGE_Static_Object*)actor_08)->SetHeldAttribute_52B330(id, 0);
         }
-        ((U403FC0*)actor_08)->V_40(((PTRINT)task_30->procGfx_38));
+        ((RGE_Static_Object*)actor_08)->SetGraphic_52A380(((PTRINT)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
@@ -389,18 +390,18 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
         field_45 = 0;
         if (actor_08->attribute_amount_held_44 > g_flt_0_61c584) {
             if (!target2_14) {
-                if (((U403FC0*)actor_08)->master_08->drop_site_108 != -1) {
-                    if (((U403FC0*)actor_08)->V_15C() == 1) {
-                        U403FC0* u = ((U403FC0*)actor_08);
-                        RGE_Master_Action_Object* m = u->master_08;
-                        SetTarget2_409B50((RGE_Action_Object*)((U403FC0*)u->owner_0c->field_78->NearestReachable_49A6F0(
-                            m->drop_site_108, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, u)));
+                if (((RGE_Master_Action_Object*)((RGE_Static_Object*)actor_08)->master_08)->drop_site_108 != -1) {
+                    if (((RGE_Static_Object*)actor_08)->IsOther_407BE0() == 1) {
+                        RGE_Static_Object* u = ((RGE_Static_Object*)actor_08);
+                        RGE_Master_Action_Object* m = ((RGE_Master_Action_Object*)u->master_08);
+                        SetTarget2_409B50((RGE_Action_Object*)((RGE_Static_Object*)((P403FC0*)u->owner_0c)->field_78->NearestReachable_49A6F0(
+                            m->drop_site_108, m->drop_site2_10A, u->world_x_38, u->world_y_3c, 1, 2, u)));
                     }
                     if (!target2_14) {
-                        U403FC0* u = ((U403FC0*)actor_08);
-                        RGE_Master_Action_Object* m = u->master_08;
-                        SetTarget2_409B50((RGE_Action_Object*)((U403FC0*)u->owner_0c->field_78->NearestReachable_49A6F0(
-                            m->drop_site_108, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, 0)));
+                        RGE_Static_Object* u = ((RGE_Static_Object*)actor_08);
+                        RGE_Master_Action_Object* m = ((RGE_Master_Action_Object*)u->master_08);
+                        SetTarget2_409B50((RGE_Action_Object*)((RGE_Static_Object*)((P403FC0*)u->owner_0c)->field_78->NearestReachable_49A6F0(
+                            m->drop_site_108, m->drop_site2_10A, u->world_x_38, u->world_y_3c, 1, 2, 0)));
                     }
                 } else
                     SetTarget2_409B50(0);
@@ -415,18 +416,18 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
                 a->SetByte_409E10(1);
                 return;
             }
-            ((U403FC0*)actor_08)->V_170(actor_08->id_04, actor_08->id_04, 0x203, 0x261, 0, 0);
+            ((RGE_Static_Object*)actor_08)->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x261, 0, 0);
             SetState_4015F0(0xd);
             return;
         }
         if (target_10 && target_10->attribute_amount_held_44 <= g_flt_0_61c584 &&
-            !((U403FC0*)actor_08)->V_154(target_10->master_08->id_10))
+            !((RGE_Static_Object*)actor_08)->M_407BC0(target_10->master_08->id_10))
             SetTarget_402960(0);
         SetState_4015F0(3);
         return;
     case 1: case 0xd: case 0xe:
         timer_2C = 0;
-        ((U403FC0*)actor_08)->V_40(M_4053F0());
+        ((RGE_Static_Object*)actor_08)->SetGraphic_52A380(M_4053F0());
         return;
     }
 }
@@ -434,42 +435,42 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
 MATCH_FUNC(0x404850)
 char RGE_Action_Gather::Update_404850()
 {
-    U403FC0* u;
-    U403FC0* t;
+    RGE_Static_Object* u;
+    RGE_Static_Object* t;
     short id;
     if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
     if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
-    if (target_10 && ((U403FC0*)target_10)->state_48 >= 7)
+    if (target_10 && ((RGE_Static_Object*)target_10)->object_state_48 >= 7)
         SetTarget_402960(0);
-    if (target2_14 && ((U403FC0*)target2_14)->state_48 >= 7)
+    if (target2_14 && ((RGE_Static_Object*)target2_14)->object_state_48 >= 7)
         SetTarget2_409B50(0);
     switch (state_0c) {
     case 3:
         if (timer_2C < 0.0) {
-            u = ((U403FC0*)actor_08);
-            timer_2C += u->owner_0c->world_8c->delta_sec_a8;
+            u = ((RGE_Static_Object*)actor_08);
+            timer_2C += ((P403FC0*)u->owner_0c)->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = -10.0f;
                 if (target2_14) {
-                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, target2_14->id_04);
+                    u->Notify_407BF0(u->id_04, u->id_04, 0x202, 0x261, field_40, target2_14->id_04);
                     return 0;
                 }
-                RGE_Master_Action_Object* m = u->master_08;
+                RGE_Master_Action_Object* m = ((RGE_Master_Action_Object*)u->master_08);
                 id = m->drop_site_108;
                 if (id == -1) {
-                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, -1);
+                    u->Notify_407BF0(u->id_04, u->id_04, 0x202, 0x261, field_40, -1);
                     return 0;
                 }
-                RGE_Static_Object* r = u->owner_0c->field_78->NearestReachable_49A6F0(
-                    id, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, u);
-                u = ((U403FC0*)actor_08);
+                RGE_Static_Object* r = ((P403FC0*)u->owner_0c)->field_78->NearestReachable_49A6F0(
+                    id, m->drop_site2_10A, u->world_x_38, u->world_y_3c, 1, 2, u);
+                u = ((RGE_Static_Object*)actor_08);
                 if (r) {
-                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, r->id_04);
+                    u->Notify_407BF0(u->id_04, u->id_04, 0x202, 0x261, field_40, r->id_04);
                     return 0;
                 }
-                u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, 0);
+                u->Notify_407BF0(u->id_04, u->id_04, 0x202, 0x261, field_40, 0);
                 break;
             }
         }
@@ -541,7 +542,7 @@ char RGE_Action_Gather::Update_404850()
                 return 0;
             }
             timer_2C = -3.0f;
-            ((U403FC0*)actor_08)->V_2EC();
+            ((RGE_Action_Object*)actor_08)->Set_48CBB0();
             return 0;
         case 1: case 2:
             SetState_4015F0(6);
@@ -549,14 +550,14 @@ char RGE_Action_Gather::Update_404850()
         }
         return 0;
     case 6:
-        t = ((U403FC0*)target_10);
-        u = ((U403FC0*)actor_08);
+        t = ((RGE_Static_Object*)target_10);
+        u = ((RGE_Static_Object*)actor_08);
         if (!t) {
-            if (u->field_44 > 0.0f) {
+            if (u->attribute_amount_held_44 > 0.0f) {
                 SetState_4015F0(8);
                 return 0;
             }
-            id = u->master_08->id_10;
+            id = ((RGE_Master_Action_Object*)u->master_08)->id_10;
             if (id == 0x103 || id == 0xd6) {
                 SetState_4015F0(0xf2);
                 return 0;
@@ -568,10 +569,10 @@ char RGE_Action_Gather::Update_404850()
             SetState_4015F0(3);
             return 0;
         }
-        if (!u->V_2F0(t, 0, 0))
+        if (!((RGE_Action_Object*)u)->Turn_48CC70((RGE_Action_Object*)(t), 0, 0))
             return 0;
-        t = ((U403FC0*)target_10);
-        if (t->field_44 > 0.0f || ((U403FC0*)actor_08)->V_154(t->master_08->id_10)) {
+        t = ((RGE_Static_Object*)target_10);
+        if (t->attribute_amount_held_44 > 0.0f || ((RGE_Static_Object*)actor_08)->M_407BC0(((RGE_Master_Action_Object*)t->master_08)->id_10)) {
             SetState_4015F0(7);
             field_4c = 0;
             return 0;
@@ -598,7 +599,7 @@ char RGE_Action_Gather::Update_404850()
                 return 0;
             }
         }
-        t = ((U403FC0*)target_10);
+        t = ((RGE_Static_Object*)target_10);
         if (!t) {
             if (actor_08->attribute_amount_held_44 > 0.0f)
                 SetState_4015F0(8);
@@ -607,12 +608,12 @@ char RGE_Action_Gather::Update_404850()
             return 0;
         }
         if (g_game_6645c4->field_9DC)
-            amount = t->field_44;
+            amount = t->attribute_amount_held_44;
         else
-            amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((U403FC0*)actor_08)->master_08->work_rate_104 *
+            amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((RGE_Master_Action_Object*)((RGE_Static_Object*)actor_08)->master_08)->work_rate_104 *
                      task_30->workValue1_1c;
-        if (amount > t->field_44)
-            amount = t->field_44;
+        if (amount > t->attribute_amount_held_44)
+            amount = t->attribute_amount_held_44;
         if (task_30->resMult_16 != -1)
             scale = actor_08->owner_0c->attrs[task_30->resMult_16];
         else
@@ -625,25 +626,25 @@ char RGE_Action_Gather::Update_404850()
             gain = gain - over;
             amount = amount - over / scale;
         }
-        t->V_8C(-amount, 1, 0);
-        t = ((U403FC0*)target_10);
-        if (t->field_44 < 0.1f) {
-            gain = gain + t->field_44 + 0.01f;
-            t->V_8C(0, 0, 0);
+        t->SetAttr_52B350(-amount, 1, 0);
+        t = ((RGE_Static_Object*)target_10);
+        if (t->attribute_amount_held_44 < 0.1f) {
+            gain = gain + t->attribute_amount_held_44 + 0.01f;
+            t->SetAttr_52B350(0, 0, 0);
         }
-        ((U403FC0*)actor_08)->V_8C(gain, 1, 0);
-        u = ((U403FC0*)actor_08);
-        diff = (float)fabs(u->field_44 - cap);
-        if (u->field_44 < cap && diff < 0.1f) {
-            t = ((U403FC0*)target_10);
-            if (!(t->field_44 < diff)) {
-                t->V_8C(-diff, 1, 0);
-                ((U403FC0*)actor_08)->V_8C(diff, 1, 0);
+        ((RGE_Static_Object*)actor_08)->SetAttr_52B350(gain, 1, 0);
+        u = ((RGE_Static_Object*)actor_08);
+        diff = (float)fabs(u->attribute_amount_held_44 - cap);
+        if (u->attribute_amount_held_44 < cap && diff < 0.1f) {
+            t = ((RGE_Static_Object*)target_10);
+            if (!(t->attribute_amount_held_44 < diff)) {
+                t->SetAttr_52B350(-diff, 1, 0);
+                ((RGE_Static_Object*)actor_08)->SetAttr_52B350(diff, 1, 0);
             }
         }
         if (!(diff < 0.1f)) {
-            t = ((U403FC0*)target_10);
-            if (t->field_44 > 0.0f || ((U403FC0*)actor_08)->V_154(t->master_08->id_10))
+            t = ((RGE_Static_Object*)target_10);
+            if (t->attribute_amount_held_44 > 0.0f || ((RGE_Static_Object*)actor_08)->M_407BC0(((RGE_Master_Action_Object*)t->master_08)->id_10))
                 return 0;
         }
         SetState_4015F0(8);
@@ -661,46 +662,46 @@ char RGE_Action_Gather::Update_404850()
         switch (subActions_34->Status_10()) {
         case 3: case 4: case 5:
             timer_2C = -3.0f;
-            ((U403FC0*)actor_08)->V_2EC();
+            ((RGE_Action_Object*)actor_08)->Set_48CBB0();
             return 0;
         case 1: case 2:
             if (target2_14) {
-                if (((U403FC0*)actor_08)->Dist_52B460(((U403FC0*)target2_14)) > 1.0) {
+                if (((RGE_Static_Object*)actor_08)->Dist_52B460(((RGE_Static_Object*)target2_14)) > 1.0) {
                     timer_2C = -3.0f;
-                    ((U403FC0*)actor_08)->V_2EC();
+                    ((RGE_Action_Object*)actor_08)->Set_48CBB0();
                     return 0;
                 }
                 if (task_30->depositSnd_48)
                     task_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
                 id = task_30->resOut_18 == -1 ? actor_08->attribute_type_held_4c : task_30->resOut_18;
-                ((U403FC0*)actor_08)->owner_0c->V_78(id, actor_08->attribute_amount_held_44, 1);
-                u = ((U403FC0*)actor_08);
-                u->owner_0c->V_58(u->field_04, id, (int)u->field_44);
-                ((U403FC0*)actor_08)->V_88(-1, 0);
+                ((P403FC0*)((RGE_Static_Object*)actor_08)->owner_0c)->V_78(id, actor_08->attribute_amount_held_44, 1);
+                u = ((RGE_Static_Object*)actor_08);
+                ((P403FC0*)u->owner_0c)->V_58(u->id_04, id, (int)u->attribute_amount_held_44);
+                ((RGE_Static_Object*)actor_08)->SetHeldAttribute_52B330(-1, 0);
                 if (target_10) {
                     SetTarget2_409B50(0);
                     SetState_4015F0(4);
                     return 0;
                 }
-                if (((U403FC0*)actor_08)->AI_52BDA0()) {
+                if (((RGE_Static_Object*)actor_08)->GetAI_52BDA0()) {
                     int r;
-                    if (((U403FC0*)actor_08)->AI_52BDA0()->GetA_412C10() != -1)
-                        r = ((U403FC0*)actor_08)->AI_52BDA0()->Pick_BC(((U403FC0*)actor_08)->AI_52BDA0()->GetA_412C10());
-                    else if (((U403FC0*)actor_08)->AI_52BDA0()->GetB_412C20() != -1)
-                        r = ((U403FC0*)actor_08)->AI_52BDA0()->Pick_BC(((U403FC0*)actor_08)->AI_52BDA0()->GetB_412C20());
+                    if (((I403FC0*)((RGE_Static_Object*)actor_08)->GetAI_52BDA0())->GetA_412C10() != -1)
+                        r = ((I403FC0*)((RGE_Static_Object*)actor_08)->GetAI_52BDA0())->Pick_BC(((I403FC0*)((RGE_Static_Object*)actor_08)->GetAI_52BDA0())->GetA_412C10());
+                    else if (((I403FC0*)((RGE_Static_Object*)actor_08)->GetAI_52BDA0())->GetB_412C20() != -1)
+                        r = ((I403FC0*)((RGE_Static_Object*)actor_08)->GetAI_52BDA0())->Pick_BC(((I403FC0*)((RGE_Static_Object*)actor_08)->GetAI_52BDA0())->GetB_412C20());
                     else
-                        r = ((U403FC0*)actor_08)->AI_52BDA0()->Pick_BC(field_40);
+                        r = ((I403FC0*)((RGE_Static_Object*)actor_08)->GetAI_52BDA0())->Pick_BC(field_40);
                     if (r != -1) {
                         int found;
                         if (target2_14)
-                            found = ((U403FC0*)actor_08)->AI_52BDA0()->Find_40(r, target2_14->id_04, -1, 0);
+                            found = ((I403FC0*)((RGE_Static_Object*)actor_08)->GetAI_52BDA0())->Find_40(r, target2_14->id_04, -1, 0);
                         else
-                            found = ((U403FC0*)actor_08)->AI_52BDA0()->Find_40(r, -1, -1, 0);
+                            found = ((I403FC0*)((RGE_Static_Object*)actor_08)->GetAI_52BDA0())->Find_40(r, -1, -1, 0);
                         if (found != -1) {
-                            U403FC0* o = ((U403FC0*)actor_08->owner_0c->world_8c->GetObject_5EA420(found));
+                            RGE_Static_Object* o = ((RGE_Static_Object*)actor_08->owner_0c->world_8c->GetObject_5EA420(found));
                             if (!o)
                                 return 0;
-                            Work_34((RGE_Static_Object*)(o), o->x_38, o->y_3c, o->z_40);
+                            Work_34((RGE_Static_Object*)(o), o->world_x_38, o->world_y_3c, o->world_z_40);
                             return 0;
                         }
                     }
@@ -732,7 +733,7 @@ char RGE_Action_Gather::Update_404850()
     case 1:
         return 1;
     case 0xd:
-        ((U403FC0*)actor_08)->V_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x261, 0, 0);
+        ((RGE_Static_Object*)actor_08)->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x261, 0, 0);
         if (actor_08->owner_0c->Get_48F970() == 1) {
             SetState_4015F0(1);
             return 3;
@@ -789,18 +790,18 @@ PTRINT RGE_Action_Gather::M_4053F0()
 // 0x405440 — new target: a drop site of the carried type takes the load
 // (state 8), anything else moves to the point (state 0xF).
 MATCH_FUNC(0x405440)
-int RGE_Action_Gather::SetTarget_405440(U403FC0* t, float x, float y, float z)
+int RGE_Action_Gather::SetTarget_405440(RGE_Static_Object* t, float x, float y, float z)
 {
-    U403FC0* t2 = t;
+    RGE_Static_Object* t2 = t;
     if (t) {
-        if (t->master_08->type_04 == 0x50 && t->field_1c4)
-            t2 = t->field_1c4;
-        U403FC0* u = ((U403FC0*)actor_08);
-        if (t->owner_0c == u->owner_0c &&
-            (t2->master_08->id_10 == u->master_08->drop_site_108 ||
-             t2->master_08->id_10 == u->master_08->drop_site2_10A) &&
-            u->field_44 > 0.0f) {
-            if (t == ((U403FC0*)target2_14) && state_0c == 8)
+        if (((RGE_Master_Action_Object*)t->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)t)->host_1c4)
+            t2 = ((TRIBE_Building_Object*)t)->host_1c4;
+        RGE_Static_Object* u = ((RGE_Static_Object*)actor_08);
+        if (((P403FC0*)t->owner_0c) == ((P403FC0*)u->owner_0c) &&
+            (((RGE_Master_Action_Object*)t2->master_08)->id_10 == ((RGE_Master_Action_Object*)u->master_08)->drop_site_108 ||
+             ((RGE_Master_Action_Object*)t2->master_08)->id_10 == ((RGE_Master_Action_Object*)u->master_08)->drop_site2_10A) &&
+            u->attribute_amount_held_44 > 0.0f) {
+            if (t == ((RGE_Static_Object*)target2_14) && state_0c == 8)
                 return 1;
             SetTarget_402960(0);
             targetX_20 = -1.0f;
@@ -822,27 +823,27 @@ int RGE_Action_Gather::SetTarget_405440(U403FC0* t, float x, float y, float z)
 // 0x405510 — new work target: keep a running gather, refuse an occupied
 // 0x31 source, take a drop site (state 8), else approach it (state 4).
 MATCH_FUNC(0x405510)
-int RGE_Action_Gather::SetWorkTarget_405510(U403FC0* t, float x, float y, float z)
+int RGE_Action_Gather::SetWorkTarget_405510(RGE_Static_Object* t, float x, float y, float z)
 {
     if (t) {
-        if (t == ((U403FC0*)target_10)) {
+        if (t == ((RGE_Static_Object*)target_10)) {
             unsigned char st = state_0c;
             if (st == 4 || st == 6 || st == 7 || st == 0xb || st == 0xf)
                 return 1;
         }
-        if (t != ((U403FC0*)target_10) && t->master_08->id_10 == 0x31 && t->field_4f > 0) {
+        if (t != ((RGE_Static_Object*)target_10) && ((RGE_Master_Action_Object*)t->master_08)->id_10 == 0x31 && t->worker_num_4f > 0) {
             SetTarget_402960(0);
             SetState_4015F0(1);
             return 1;
         }
-        U403FC0* t2 = t;
-        if (t->master_08->type_04 == 0x50 && t->field_1c4)
-            t2 = t->field_1c4;
-        U403FC0* u = ((U403FC0*)actor_08);
-        if (t->owner_0c == u->owner_0c &&
-            (t2->master_08->id_10 == u->master_08->drop_site_108 ||
-             t2->master_08->id_10 == u->master_08->drop_site2_10A) &&
-            u->field_44 > 0.0f) {
+        RGE_Static_Object* t2 = t;
+        if (((RGE_Master_Action_Object*)t->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)t)->host_1c4)
+            t2 = ((TRIBE_Building_Object*)t)->host_1c4;
+        RGE_Static_Object* u = ((RGE_Static_Object*)actor_08);
+        if (((P403FC0*)t->owner_0c) == ((P403FC0*)u->owner_0c) &&
+            (((RGE_Master_Action_Object*)t2->master_08)->id_10 == ((RGE_Master_Action_Object*)u->master_08)->drop_site_108 ||
+             ((RGE_Master_Action_Object*)t2->master_08)->id_10 == ((RGE_Master_Action_Object*)u->master_08)->drop_site2_10A) &&
+            u->attribute_amount_held_44 > 0.0f) {
             timer_2C = 0;
             SetTarget_402960(0);
             targetX_20 = -1.0f;
@@ -853,9 +854,9 @@ int RGE_Action_Gather::SetWorkTarget_405510(U403FC0* t, float x, float y, float 
             return 1;
         }
         SetTarget_402960((RGE_Static_Object*)(t));
-        targetX_20 = t->x_38;
-        targetY_24 = t->y_3c;
-        targetZ_28 = t->z_40;
+        targetX_20 = t->world_x_38;
+        targetY_24 = t->world_y_3c;
+        targetZ_28 = t->world_z_40;
         SetTarget2_409B50(0);
         SetState_4015F0(4);
         return 1;

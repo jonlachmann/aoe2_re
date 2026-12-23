@@ -1976,7 +1976,6 @@ bool RGE_Command::IsRepeat_43D450(unsigned char* cmd, int size)
 MATCH_FUNC(0x43D4A0)
 int RGE_Command::Submit_43D4A0(unsigned char* cmd, int size, int flag)
 {
-#ifndef MATCHED_NATIVE
     Flush_43DAD0();
     int sent = !IsRepeat_43D450(cmd, size);
     if (sent)
@@ -1987,9 +1986,6 @@ int RGE_Command::Submit_43D4A0(unsigned char* cmd, int size, int flag)
     last_size_0c = size;
     last_time_10 = timeGetTime();
     return sent;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x43D500)

@@ -86,12 +86,6 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: U628D40World
 class U628D40Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
 class U628D40Master { public: char pad_00[0x10]; short id_10; char pad_12[0x108 - 0x12]; short drop_108; };
-class U628D40Obj {
-public:
-    char pad_00[8];
-    U628D40Master* master_08;     // +0x08
-    U628D40Player* player_0c;     // +0x0C
-};
 
 #undef T547980_P4
 
@@ -294,12 +288,12 @@ PTRINT TRIBE_Action_Off_Map_Trade::Value_547F20()
 }
 
 MATCH_FUNC(0x547F60)
-int TRIBE_Action_Off_Map_Trade::MoveTo_547F60(U628D40Obj* o, float x, float y, float z)
+int TRIBE_Action_Off_Map_Trade::MoveTo_547F60(RGE_Static_Object* o, float x, float y, float z)
 {
     if (o) {
-        U628D40Obj* u = (U628D40Obj*)actor_08;
-        if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
-            if (o == (U628D40Obj*)target2_14 && state_0c == 8)
+        RGE_Static_Object* u = (RGE_Static_Object*)actor_08;
+        if (((U628D40Player*)o->owner_0c) == ((U628D40Player*)u->owner_0c) && ((U628D40Master*)o->master_08)->id_10 == ((U628D40Master*)u->master_08)->drop_108) {
+            if (o == (RGE_Static_Object*)target2_14 && state_0c == 8)
                 return 1;
             SetTarget2_409B50((RGE_Action_Object*)o);
             SetState_4015F0(8);
@@ -322,13 +316,13 @@ int TRIBE_Action_Off_Map_Trade::MoveTo_547F60(U628D40Obj* o, float x, float y, f
 }
 
 MATCH_FUNC(0x548060)
-int TRIBE_Action_Off_Map_Trade::Work_548060(U628D40Obj* o, float x, float y, float z)
+int TRIBE_Action_Off_Map_Trade::Work_548060(RGE_Static_Object* o, float x, float y, float z)
 {
     if (o) {
-        if (o == (U628D40Obj*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
+        if (o == (RGE_Static_Object*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
             return 1;
-        U628D40Obj* u = (U628D40Obj*)actor_08;
-        if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
+        RGE_Static_Object* u = (RGE_Static_Object*)actor_08;
+        if (((U628D40Player*)o->owner_0c) == ((U628D40Player*)u->owner_0c) && ((U628D40Master*)o->master_08)->id_10 == ((U628D40Master*)u->master_08)->drop_108) {
             SetTarget2_409B50((RGE_Action_Object*)o);
             SetState_4015F0(8);
             return 1;

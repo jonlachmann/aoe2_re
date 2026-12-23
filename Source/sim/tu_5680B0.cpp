@@ -977,7 +977,6 @@ MATCH_FUNC(0x568DA0)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigned int start, int* found,
     int otherZone, int boat, int* ok)
 {
-    #ifndef MATCHED_NATIVE
     if (!g)
         return 0;
     if (!g->units_50 || AcG568DA0_1(g) <= 0) {
@@ -993,7 +992,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
         for (int cn = 0x400; cn; cn--, c++)
             c->Reset_569BC0();
         ((S569C00*)&g_find_cands_751a28)->Reset_569C00();
-        atexit_5FD62D(M_569C70);
+        atexit_5FD62D((void*)&M_569C70);
     }
     if (!((g->flags_1a0.bits & g_ai_bit_masks_6298cc[6]) > 0)) {
         int water = 1;
@@ -1057,12 +1056,12 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
                     continue;
             }
             if (water == 1) {
-                if (IsType_560620((Obj55FA40*)o) == 1)
+                if (IsType_560620((RGE_Static_Object*)o) == 1)
                     continue;
                 if (o->type_8->type_04 == 0x2d)
                     continue;
             }
-            if (!water && !IsType_560620((Obj55FA40*)o) && o->type_8->id_10 != 0x2d) {
+            if (!water && !IsType_560620((RGE_Static_Object*)o) && o->type_8->id_10 != 0x2d) {
                 if (o->type_8->cls_16 != 0x1b)
                     continue;
                 char hit = 0;
@@ -1092,7 +1091,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
                 g_find_list_751a18.count = 0;
                 g_find_list_751a18.limit = 0;
                 g_find_list_751a18.cap = 0;
-                atexit_5FD62D(Free_569C40);
+                atexit_5FD62D((void*)&Free_569C40);
             }
             ((Ai568DA0*)this)->Collect_567070(o->Pos_23C(), &g_find_list_751a18);
             g_find_cands_751a28.Add_5680B0(g->units_50, AcG568DA0_1(g), &g_find_list_751a18, &sum.x, zone, (RGE_Action_Object*)o, i);
@@ -1107,7 +1106,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
             if (t->f14 == player) {
                 if (W568DA0()->world_time_10 <= 900000 || (unsigned int)t->time_28 >= W568DA0()->world_time_10 - 900000) {
                     RGE_Action_Object* tg = W568DA0()->GetObject_5EA420(t->f10);
-                    if (tg && M_5605B0((Obj55FA40*)tg)) {
+                    if (tg && M_5605B0((RGE_Static_Object*)tg)) {
                         int x = (int)t->pos_1c[0];
                         int r = t->f18;
                         int x0 = x - r;
@@ -1199,9 +1198,6 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
     fail:
     Clr568DA0(&g->flags_1a0, 6);
     return 0;
-    #else
-    return 0;
-    #endif
 }
 
 #pragma function(memset)
@@ -1264,7 +1260,6 @@ void M_569C70()
 MATCH_FUNC(0x569C80)
 int C_cluster_55FA40::Center_569C80(int* ids, int n, int* water, int* zone, Vec569C80* sum, int* all12, int* first)
 {
-#ifndef MATCHED_NATIVE
     sum->x = 0;
     sum->y = 0;
     sum->z = 0;
@@ -1273,8 +1268,8 @@ int C_cluster_55FA40::Center_569C80(int* ids, int n, int* water, int* zone, Vec5
         Unit569C80* o = (Unit569C80*)player_100->Get_410F20(ids[i]);
         if (!o)
             return 0;
-        int z = (unsigned char)((Obj55FA40*)o)->Zone_52BEA0();
-        int t = IsType_560620((Obj55FA40*)o);
+        int z = (unsigned char)((RGE_Static_Object*)o)->Sound_52BEA0();
+        int t = IsType_560620((RGE_Static_Object*)o);
         if (i == 0) {
             *zone = z;
             *water = t == 0;
@@ -1299,9 +1294,6 @@ int C_cluster_55FA40::Center_569C80(int* ids, int n, int* water, int* zone, Vec5
     sum->y /= n;
     sum->z /= n;
     return 1;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x569DD0)
@@ -1342,7 +1334,6 @@ void C_cluster_55FA40::Track_569DD0(int id, PTRINT targetId)
 MATCH_FUNC(0x569F40)
 int C_cluster_55FA40::Nearest_569F40(float x, float y)
 {
-#ifndef MATCHED_NATIVE
     float bestD = 3.402823466e+38f;
     int best = -1;
     for (int i = 0; i < list_338.count; i++) {
@@ -1356,15 +1347,11 @@ int C_cluster_55FA40::Nearest_569F40(float x, float y)
         }
     }
     return best;
-#else
-    return -1;
-#endif
 }
 
 MATCH_FUNC(0x56A0A0)
 int C_cluster_55FA40::Pick_56A0A0(Obj56A0A0* self)
 {
-#ifndef MATCHED_NATIVE
     if (!self)
         return -1;
     int best = -1;
@@ -1391,16 +1378,13 @@ int C_cluster_55FA40::Pick_56A0A0(Obj56A0A0* self)
                 continue;
         }
         float cost = (float)((TribeTacticalAIModule*)&player_100->attrs)->Cost_582960(o->type_8->id_10);
-        float s = cost - ((Unit55FA40*)self)->Dist_52B460((Obj55FA40*)o) * 10.0f - o->hp_30 * 0.2f;
+        float s = cost - ((Unit55FA40*)self)->Dist_52B460((RGE_Static_Object*)o) * 10.0f - o->hp_30 * 0.2f;
         if (s > bestS) {
             bestS = s;
             best = o->id_4;
         }
     }
     return best;
-#else
-    return -1;
-#endif
 }
 
 // 0x56A3B0 — rebuild the three candidate lists from the record table (only
@@ -1415,7 +1399,7 @@ void C_cluster_55FA40::Refresh_56A3B0()
         for (int i = 0; i < count_2b8; i++) {
             int id = recs_2bc[i].id_0;
             if (id != -1) {
-                Obj55FA40* o = player_100->f0f0->world_8c->Find_5EA420(id);
+                RGE_Static_Object* o = player_100->f0f0->world_8c->Find_5EA420(id);
                 if (o)
                     FilterCandidate_56A470(o);
             }
@@ -1427,12 +1411,12 @@ void C_cluster_55FA40::Refresh_56A3B0()
 // Filter a candidate object (within attr 0x4a range of the 0x6d unit) into one
 // of the three id lists.
 MATCH_FUNC(0x56A470)
-void C_cluster_55FA40::FilterCandidate_56A470(Obj55FA40* o)
+void C_cluster_55FA40::FilterCandidate_56A470(RGE_Static_Object* o)
 {
     if (!o)
         return;
-    int t = o->info_c->player_id;
-    if (t == 0 && o->type_8->id_10 != 0x7e)
+    int t = o->owner_0c->player_id;
+    if (t == 0 && ((TRIBE_Master_Combat_Object*)o->master_08)->id_10 != 0x7e)
         return;
     if (player_100->f0f0->Check_1c(t))
         return;
@@ -1443,19 +1427,19 @@ void C_cluster_55FA40::FilterCandidate_56A470(Obj55FA40* o)
     if (player_100->attrs.Get_579640(0x4a) < d)
         return;
     if (M_5605B0(o)) {
-        list_2060.AddInline(o->id_4);
+        list_2060.AddInline(o->id_04);
         return;
     }
     if (M_5606A0(o))
-        list_2070.Add(o->id_4);
+        list_2070.Add(o->id_04);
     else
-        list_2080.AddInline(o->id_4);
+        list_2080.AddInline(o->id_04);
 }
 
 MATCH_FUNC(0x56A720)
 char C_cluster_55FA40::Crowded_56A720(int id)
 {
-    Obj55FA40* o = player_100->f0f0->world_8c->Find_5EA420(id);
+    RGE_Static_Object* o = player_100->f0f0->world_8c->Find_5EA420(id);
     if (!o)
         return 0;
     for (int i = 0; i < list_2060.count; i++) {

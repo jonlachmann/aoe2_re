@@ -133,26 +133,6 @@ public:
 // Garrison building view for 0x5836B0: type hit points (+0x2A) and capacity
 // (+0x30), garrison list (+0x24), hit points (+0x30), slot +0x128 range.
 #include "types/game/T5836B0Units.h"
-class T5836B0Obj {
-public:
-    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00C(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01C();
-    virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02C(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03C();
-    virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04C(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05C();
-    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06C(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07C();
-    virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08C(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09C();
-    virtual void v0A0(); virtual void v0A4(); virtual void v0A8(); virtual void v0AC(); virtual void v0B0(); virtual void v0B4(); virtual void v0B8(); virtual void v0BC();
-    virtual void v0C0(); virtual void v0C4(); virtual void v0C8(); virtual void v0CC(); virtual void v0D0(); virtual void v0D4(); virtual void v0D8(); virtual void v0DC();
-    virtual void v0E0(); virtual void v0E4(); virtual void v0E8(); virtual void v0EC(); virtual void v0F0(); virtual void v0F4(); virtual void v0F8(); virtual void v0FC();
-    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11C();
-    virtual void v120(); virtual void v124();
-    virtual float Range_128();    // +0x128
-    int id_04;                    // +0x04
-    RGE_Master_Static_Object* type_08;         // +0x08
-    char pad_0c[0x24 - 0x0c];
-    T5836B0Units* units_24;       // +0x24
-    char pad_28[0x30 - 0x28];
-    float hp_30;                  // +0x30
-};
 
 // 0x583930 — for each of the player's buildings (+0x1990) that is alive
 // (state <= 2), holds units (+0x24 list) and is not busy (slot +0x104):
@@ -416,11 +396,11 @@ void TribeTacticalAIModule::AllyMessage_580BF0(int a, int b, int c)
     if (sn_coop_share_attacking_4b8 != 1)
         return;
     C_vt629C5C_Owner* p = player_f4;
-    unsigned int now = p->info_f0->clock_8c->time_10;
+    unsigned int now = p->info_f0->clock_8c->world_time_10;
     if ((int)(now - time_ec4) / 1000 < sn_coop_share_attacking_interval_4bc)
         return;
     time_ec4 = now;
-    RGE_Game_World* w = (RGE_Game_World*)(C_vt629C5C_Clock*)p->info_f0->clock_8c;
+    RGE_Game_World* w = (RGE_Game_World*)(RGE_Game_World*)p->info_f0->clock_8c;
     int i;
     if (((TRIBE_World*)w)->field_216 == 0xff) {
         int k = 0;
@@ -1303,22 +1283,22 @@ void TribeTacticalAIModule::Garrison_5836B0(RGE_Action_Object* b, RGE_Action_Obj
 {
     if (!b || !threat)
         return;
-    T5836B0Obj* m;
+    RGE_Static_Object* m;
     if (b->master_08->cls_16 == 0x6d)
-        m = (T5836B0Obj*)b;
+        m = (RGE_Static_Object*)b;
     else
-        m = (T5836B0Obj*)player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+        m = (RGE_Static_Object*)player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     if (!m)
         return;
-    if (!(m->type_08->hit_points_2a * 0.2f < m->hp_30))
+    if (!(m->master_08->hit_points_2a * 0.2f < m->hp_30))
         return;
     float d = UNIT(m)->Dist_52B460(UNIT(threat));
-    if (m->Range_128() - 0.5f < d)
+    if (m->GetMaxRange_128() - 0.5f < d)
         return;
-    int have = m->units_24 == 0 ? 0 : m->units_24->count_4;
+    int have = ((T49AD80List*)m->objects_24) == 0 ? 0 : ((T49AD80List*)m->objects_24)->count_4;
     int room = 20;
-    if (m->type_08->garrison_capacity_30 - have <= 20)
-        room = m->type_08->garrison_capacity_30 - have;
+    if (m->master_08->garrison_capacity_30 - have <= 20)
+        room = m->master_08->garrison_capacity_30 - have;
     int n = 0;
     RGE_Action_Object* units[20];
     T629C5CList* l = &list_f8;
@@ -1336,7 +1316,7 @@ void TribeTacticalAIModule::Garrison_5836B0(RGE_Action_Object* b, RGE_Action_Obj
         }
     }
     if (n > 0)
-        player_f4->info_f0->clock_8c->cmd_68->Order_58E4A0(units, n, 5, 0, (RGE_Action_Object*)m, -1.0f, -1.0f, -1);
+        ((T629C5CCmd*)player_f4->info_f0->clock_8c->sim_68)->Order_58E4A0(units, n, 5, 0, (RGE_Action_Object*)m, -1.0f, -1.0f, -1);
 }
 
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
@@ -1409,7 +1389,7 @@ void TribeTacticalAIModule::Scatter_583C40(RGE_Action_Object* src, T629C5CList* 
 MATCH_FUNC(0x583DD0)
 void TribeTacticalAIModule::Scatter_583DD0(PTRINT id)
 {
-    unsigned int now = player_f4->info_f0->clock_8c->time_10;
+    unsigned int now = player_f4->info_f0->clock_8c->world_time_10;
     if (now - time_109c < 3000)
         return;
     time_109c = now;
@@ -1427,7 +1407,7 @@ void TribeTacticalAIModule::Scatter_583DD0(PTRINT id)
 MATCH_FUNC(0x583E60)
 void TribeTacticalAIModule::ScatterFrom_583E60(PTRINT id)
 {
-    unsigned int now = player_f4->info_f0->clock_8c->time_10;
+    unsigned int now = player_f4->info_f0->clock_8c->world_time_10;
     if (now - time_1098 < 3000)
         return;
     time_1098 = now;
@@ -1436,7 +1416,7 @@ void TribeTacticalAIModule::ScatterFrom_583E60(PTRINT id)
         return;
     if (player_f4->info_f0->clock_8c->map_34->TerrainAt_481740((int)o->world_x_38, (int)o->world_y_alias_3c) != 2)
         return;
-    player_f4->info_f0->clock_8c->cmd_68->Order_58E5E0(&o, 1, o->world_x_38, o->world_y_alias_3c, 0, -1);
+    ((T629C5CCmd*)player_f4->info_f0->clock_8c->sim_68)->Order_58E5E0(&o, 1, o->world_x_38, o->world_y_alias_3c, 0, -1);
     Scatter_583C40(o, &list_118, 2.0f, 5.0f);
     Scatter_583C40(o, &list_f8, 2.0f, 5.0f);
 }

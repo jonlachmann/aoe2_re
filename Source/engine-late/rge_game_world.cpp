@@ -566,17 +566,7 @@ public:
     virtual void slot_018();
     virtual void Set_01c(int a, short v);
 };
-struct T5E9D50Obj {
-    char pad_00[0x10];
-    int attr_arg_10;             // +0x10
-    char pad_14[4];
-    T5E9D50Attr* attr_18;        // +0x18
-    char pad_1c[4];
-    int link_20;                 // +0x20
-    char pad_24[0x11];
-    unsigned char hp_35;         // +0x35
-    void SetFacing_52C200(short v);
-};
+#include "sim/C_vt627094.hpp"   // folded: Obj55FA40, U403FC0, U403490, U4093F0, T48F990Obj, T4915B0Node, T5E9D50Obj, Obj55EB60, T57B7B0Obj, T5BD640Obj, TArrUnitRef, T407650Obj, U4066B0, U628D40Obj, U6291ACObj, T5836B0Obj, U53F200, T538150Obj
 
 #include "engine-late/rge_game_world_tribe_map_shared.hpp"   // TWorldTileObj, TWorldTile
 
@@ -4719,17 +4709,17 @@ void RGE_Game_World::Load_5E9D50(int fd, PTRINT a2, int ver)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                T5E9D50Obj* o = ((T5E9D50Obj*)players_4c[map[k]]->Create_4AB250(x, y, z, f28, f24, f20));
+                RGE_Static_Object* o = ((RGE_Static_Object*)players_4c[map[k]]->Create_4AB250(x, y, z, f28, f24, f20));
                 fixed_8c = 0;
                 if (o) {
                     if (attr != -1) {
-                        if (o->attr_18)
-                            o->attr_18->Set_01c(o->attr_arg_10, attr);
-                        else if (attr != 0 && o->hp_35 == 0)
+                        if (o->sprite_list_18)
+                            ((T5E9D50Attr*)o->sprite_list_18)->Set_01c(((int)o->sprite_10), attr);
+                        else if (attr != 0 && o->facet_35 == 0)
                             o->SetFacing_52C200(attr);
                     }
                     if (extra > 0)
-                        o->link_20 = extra + 1;
+                        o->inside_obj_20 = (RGE_Static_Object*)(extra + 1);
                 }
             }
         }
@@ -4919,7 +4909,6 @@ int RGE_Game_World::NextNegId_5EA4D0()
 MATCH_FUNC(0x5EA510)
 int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
 {
-#ifndef MATCHED_NATIVE
     int idx = o->id_04;
     if (idx >= 0) {
         if (id_count_b4 - 1 < idx) {
@@ -4968,9 +4957,6 @@ int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
         neg_id_used_bc++;
     }
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // 0x5EA6E0 — slot +0x118: clear an id slot; negative ids index +0xB8

@@ -529,7 +529,6 @@ int RGE_Animated_Object::Load_41A280(int fd, PTRINT a2)
 MATCH_FUNC(0x41A2C0)
 unsigned char RGE_Animated_Object::Update_41A2C0()
 {
-#ifndef MATCHED_NATIVE
     unsigned char r = Update_529640();
     switch (state_48) {
     case 4:
@@ -558,9 +557,6 @@ unsigned char RGE_Animated_Object::Update_41A2C0()
         }
     }
     return r;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x41A3B0)

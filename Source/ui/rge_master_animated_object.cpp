@@ -598,11 +598,7 @@ void* RGE_Master_Animated_Object::Make_474AC0(S4778C0Arg* arg, float x, float y,
 MATCH_FUNC(0x474B90)
 RGE_Master_Animated_Object* RGE_Master_Animated_Object::Clone_474B90()
 {
-#ifndef MATCHED_NATIVE
     return (RGE_Master_Animated_Object*)new TMasterCopy20_474790(this, 1);
-#else
-    return 0;
-#endif
 }
 
 // 0x474C00 — type-20 update-from: base update 0x479350, then the float at +0xc4.

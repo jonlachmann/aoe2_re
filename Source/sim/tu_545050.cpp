@@ -126,7 +126,6 @@ TObj545850* C_vt6289FC::Load_5450A0(int file, short type)
 MATCH_FUNC(0x545850)
 TObj545850 *C_vt6289FC::Make_545850(TKey545850 *a1, PTRINT a2, int a3, int a4, int a5)
 {
-#ifndef MATCHED_NATIVE
     switch (a1->type_6) {
     case 101:
         if (a2)
@@ -187,9 +186,6 @@ TObj545850 *C_vt6289FC::Make_545850(TKey545850 *a1, PTRINT a2, int a3, int a4, i
     default:
         return ((T405B70 *)this)->Make_405B70(a1, a2, a3, a4, a5);
     }
-#else
-    return 0;
-#endif
 }
 
 // 0x546180 — drop every listed object whose state is 1 or 3 (delete it and

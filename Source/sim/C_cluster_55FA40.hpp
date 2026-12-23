@@ -88,7 +88,7 @@ struct List55FA40 {
 
 #include "sim/C_vt62B198.hpp"   // folded: Type55FA40, T62A544Type
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-struct Obj55FA40;
+class RGE_Static_Object;
 class Vt55FA40;
 // Unit type with the placement test slot +0x24 (0x561340).
 class Obj55FA40Type {
@@ -109,7 +109,7 @@ public:
 };
 class World55FA40 {
 public:
-    Obj55FA40* Find_5EA420(PTRINT id);
+    RGE_Static_Object* Find_5EA420(PTRINT id);
     char pad_00[0x34];
     Map55FA40* map_34;          // +34
     char pad_38[0x48 - 0x38];
@@ -261,29 +261,7 @@ public:
     int FillRectAt_473820(int x1, int y1, int x2, int y2, unsigned char value);
     int Decay_4739A0(int x1, int y1, int x2, int y2, unsigned char amount);
 };
-struct Obj55FA40 {
-    int f0;
-    int id_4;              // +4
-    TRIBE_Master_Combat_Object* type_8;    // +8
-    RGE_Player* info_c;    // +C
-    char pad_10[0x38 - 0x10];
-    float x_38;            // +38
-    float y_3c;            // +3C
-    char pad_40[0x48 - 0x40];
-    unsigned char f48;     // +48 (0x5633D0: <= 2)
-    char pad_49[0x4c - 0x49];
-    short f4c;             // +4C (0x566C80 switch)
-    unsigned char kind_4e; // +4E (0x50: has a carrier at +0x1C4)
-    char pad_4f[0x1c4 - 0x4f];
-    Obj55FA40* f1c4;       // +1C4
-    char pad_1c8[0x21d - 0x1c8];
-    char b_21d;            // +21D
-    char pad_21e[0x24c - 0x21e];
-    int f24c;              // +24C (0x562D50)
-
-    char Zone_52BEA0();                 // map zone of the object's tile
-    char ZoneAt_52BDB0(int x, int y);   // map zone of tile (x, y)
-};
+#include "sim/C_vt627094.hpp"   // folded: Obj55FA40, U403FC0, U403490, U4093F0, T48F990Obj, T4915B0Node, T5E9D50Obj, Obj55EB60, T57B7B0Obj, T5BD640Obj, TArrUnitRef, T407650Obj, U4066B0, U628D40Obj, U6291ACObj, T5836B0Obj, U53F200, T538150Obj
 class Vt55FA40 {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -306,7 +284,7 @@ public:
 };
 class Unit55FA40 {
 public:
-    float Dist_52B460(Obj55FA40* o);
+    float Dist_52B460(RGE_Static_Object* o);
 };
 class Attr55FA40 {
 public:
@@ -319,7 +297,7 @@ public:
 class Player55FA40 {
 public:
     Unit55FA40* Find_410F40(int, int, int, int, int, int, int, int, int, int);
-    Obj55FA40* Get_410F20(PTRINT key);
+    RGE_Static_Object* Get_410F20(PTRINT key);
     char pad_00[0xf0];
     Vt55FA40* f0f0;        // +F0
     char pad_f4[0x1348 - 0xf4];
@@ -413,7 +391,7 @@ public:
     int IsSet_55EAD0(int x, int y);
     void Mark_55E640(int x0, int y0, int x1, int y1);
     void Clear_55EB20(int x, int y);
-    int Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* p3, int* skip, int nskip);
+    int Pick_55EB60(int k, RGE_Static_Object* o, float* x, float* y, int* p3, int* skip, int nskip);
     int Count_55F0E0(int b, int type);
     int Find_55F170(int id);
     int Find_55F1B0(int id);
@@ -424,16 +402,16 @@ public:
     PTRINT Add_55FA40(int id, short type, short cls, unsigned char x, unsigned char y,
                    unsigned char z, char player, short hp, int a9, char a10, float a11,
                    float a12, float a13, void* obj);
-    int NoteObject_55FF90(Obj55FA40* o, int flag);
+    int NoteObject_55FF90(RGE_Static_Object* o, int flag);
     int M_5603C0(PTRINT id);
     int IsType_5603F0(int type);
     int IsType_560430(int type);
     int IsType_560520(int type);
-    int M_5605B0(Obj55FA40* o);
-    int M_560660(Obj55FA40* o);   // bodies: free_sim.cpp sub_560660/680/6A0 (stdcall views)
-    int M_560680(Obj55FA40* o);
-    int M_5606A0(Obj55FA40* o);
-    int IsType_560620(Obj55FA40* o);
+    int M_5605B0(RGE_Static_Object* o);
+    int M_560660(RGE_Static_Object* o);   // bodies: free_sim.cpp sub_560660/680/6A0 (stdcall views)
+    int M_560680(RGE_Static_Object* o);
+    int M_5606A0(RGE_Static_Object* o);
+    int IsType_560620(RGE_Static_Object* o);
     int Class_5606C0(int id);
     int Map_560E10(int id);
     int Upgrade_5612F0(int id);
@@ -448,9 +426,9 @@ public:
     Entry55FA40* Open_5628D0(int k);
     int Pick_562920(int k, int* idx, float* x, float* y, int take);
     Rec55FA40* Nearest_563200(int id);
-    void Add_562AD0(Obj55FA40* o);
+    void Add_562AD0(RGE_Static_Object* o);
     void Remove_562D50(int id);
-    int Note_562F20(Obj55FA40* o);
+    int Note_562F20(RGE_Static_Object* o);
     Rec55FA40* Find_55F970(int id);
     int Land_565E30(XY55FA40 at, int* out, int id, int r, int unit, int target);
     void RefreshNearest_566E60(int k);
@@ -459,7 +437,7 @@ public:
     int Near_564EA0(int* a, int* b, int mode);
     int Dir_564EF0(int* a, int* b);
     int Category_564F60(int cls);
-    int RecordBuilding_566500(Obj55FA40* o);
+    int RecordBuilding_566500(RGE_Static_Object* o);
     void Set_565100(int id, char b5, char b6, char kind);
     void Update_5652C0(int id, char b5, char b6, char kind);
     Rec8_55FA40* Find_565350(int id);
@@ -474,17 +452,17 @@ public:
     int CountNear_565D70(int player, int x, int y, int r);
     int Paint_5662B0(int player, int x0, int y0);
     int Paint_5663C0(int kind, int x0, int y0);
-    Obj55FA40* Nearest_566C80(Obj55FA40* u);
+    RGE_Static_Object* Nearest_566C80(RGE_Static_Object* u);
     void Best_566F80(int k);
     int Mark_567020(int k, int id, char v);
     void Collect_567070(float x, float z, float y, List55FA40* out);
     Rec55FA40* Pick_5671F0(int id);
     int Pick_5673D0();
-    int Group_5675E0(Obj55FA40* o);
+    int Group_5675E0(RGE_Static_Object* o);
     void MarkZone_567EB0(PTRINT id);
     void Append_566470(int k, int v);
-    float Nearest_566A50(Obj55FA40* o, int walls, int* id);
-    void Bounds_5676C0(Obj55FA40* o, int a2, int a3, int* lo, int* hi);
+    float Nearest_566A50(RGE_Static_Object* o, int walls, int* id);
+    void Bounds_5676C0(RGE_Static_Object* o, int a2, int a3, int* lo, int* hi);
     void Rebuild_567A50(PTRINT player, unsigned int since);
     void Add_567980(int id);
     void Bump_567AE0(int player, int col, char inc);
@@ -495,7 +473,7 @@ public:
     void Check_567C90();
     void Track_569DD0(int id, PTRINT targetId);
     void Refresh_56A3B0();
-    void FilterCandidate_56A470(Obj55FA40* o);
+    void FilterCandidate_56A470(RGE_Static_Object* o);
     int Get_562EE0(int index);
     void Set_562F00(int index, int value);
     int Scale_564E80(int n);

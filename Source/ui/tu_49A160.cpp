@@ -168,7 +168,6 @@ void C_vt621ECC::Remove_49A310(TArrItem* p, TArrItem** slot)
 MATCH_FUNC(0x49A3A0)
 void C_vt621ECC::LoadItem_49A3A0(unsigned char kind, int fd, PTRINT a3)
 {
-#ifndef MATCHED_NATIVE
     switch (kind) {
     case 10:
         new C_vt627094_526920(fd, a3, 1);
@@ -191,9 +190,6 @@ void C_vt621ECC::LoadItem_49A3A0(unsigned char kind, int fd, PTRINT a3)
     case 50:
         new C_vt61E328_4347F0(fd, a3, 1);
     }
-#else
-    (void)kind; (void)fd; (void)a3;
-#endif
 }
 
 // 0x49A610 — save: capacity, grow step, every item (slot 0x30), a 0 end byte.
@@ -236,7 +232,7 @@ void C_vt621ECC::SweepDead_49A6A0()
 // 0x49A6F0 — like 0x49A920 for either of two types, skipping items the ref
 // unit has no path to (path result other than 0/1).
 MATCH_FUNC(0x49A6F0)
-TArrItem* C_vt621ECC::NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner, unsigned char owner, TArrUnitRef* ref)
+TArrItem* C_vt621ECC::NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner, unsigned char owner, RGE_Static_Object* ref)
 {
     int zone;
     if (ref && x > -1.0f && y > -1.0f)
@@ -256,11 +252,11 @@ TArrItem* C_vt621ECC::NearestReachable_49A6F0(int type1, int type2, float x, flo
         if (zone > -1 && (unsigned char)((RGE_Static_Object*)ref)->Sound_52BDB0((int)u->x_38, (int)u->y_3c) != zone)
             continue;
         if (ref) {
-            TArrPathMap* map = ((TArrPathRes*)ref->player_c->world_8c->obj_74)->Map_487370(ref->info_8);
+            TArrPathMap* map = ((TArrPathRes*)ref->owner_0c->world_8c->obj_74)->Map_487370(ref->master_08);
             if (map) {
                 TArrPath path(-1);
-                int r = map->FindPath_483F00(&path, ref->x_38, ref->y_3c, u->x_38, u->y_3c,
-                                              u->info_8->radius_x_34 + ref->info_8->radius_x_34, 0, 0, 0, 0);
+                int r = map->FindPath_483F00(&path, ref->world_x_38, ref->world_y_3c, u->x_38, u->y_3c,
+                                              u->info_8->radius_x_34 + ref->master_08->radius_x_34, 0, 0, 0, 0);
                 if (r != 0 && r != 1)
                     continue;
             }

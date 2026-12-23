@@ -30,7 +30,7 @@ public:
 class N403FC0 {                   // owner +0x78 (0x49A6F0 nearest drop site)
 public:
     RGE_Static_Object* NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner,
-                                     unsigned char owner, U403FC0* ref);
+                                     unsigned char owner, RGE_Static_Object* ref);
 };
 
 class P403FC0 {                   // owner player

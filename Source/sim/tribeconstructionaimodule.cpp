@@ -204,7 +204,6 @@ void T6296A0List::Line_550B60(T550B60Obj* o, int x0, int y0, int x1, int y1, int
 MATCH_FUNC(0x550C70)
 T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, PTRINT a3, int a4, int a5)
 {
-#ifndef MATCHED_NATIVE
     if (f2fc > 0.0 && f300 > 0.0 && f308 > f2fc && f30c > f300) {
         if (u->Type_48F970() == 0x2d) {
             T551330Node* n = AddNode_551330((PTRINT)u);
@@ -303,9 +302,6 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, PTRINT a3, int a4, in
         return (T5502B0Node*)res;
     }
     return ((T550C70Info*)ai_314->info_1658)->Place_561340(u, a2, -1, 0, 0, -1, -1, -1, -1, a3, a4);
-#else
-    return 0;
-#endif
 }
 
 // 0x551330 — create a node for `a` over the area (+0x2FC, +0x300) and append

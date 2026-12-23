@@ -181,7 +181,6 @@ void OccGrid::Update_5DCEF0(int id, int b5, int b6, int b7,
 MATCH_FUNC(0x5DD0B0)
 int OccGrid::Gather_5DD0B0(int x, int y, int range, PTRINT row, int* cols, int n, int* kinds)
 {
-#ifndef MATCHED_NATIVE
     int count = 0;
     int y_lo;
     int y_hi;
@@ -207,6 +206,37 @@ int OccGrid::Gather_5DD0B0(int x, int y, int range, PTRINT row, int* cols, int n
     x_hi = x + range + 7;
     y_lo = y - range - 7;
     y_hi = y + range + 7;
+#ifdef MATCHED_NATIVE
+    // the loop of the assembly below
+    unsigned char* dist = (unsigned char*)row;
+    for (; n > 0; n--) {
+        OccCell* cell = &rowp[*cols++];
+        OccEntry* e = cell->items;
+        for (left = (unsigned short)cell->count; left > 0; left--, e++) {
+            int ex = (unsigned char)e->b6;
+            int ey = (unsigned char)e->b7;
+            if (ex > x_hi || ex < x_lo || ey > y_hi || ey < y_lo)
+                continue;
+            int dx = ex >= x ? ex - x : x - ex;
+            int dy = ey >= y ? ey - y : y - ey;
+            int d = dist[(dx & 0x1f) + ((dy & 0x1f) << 5)];
+            if (d > range) {
+                d -= (unsigned char)e->b4;
+                if (d <= 0)
+                    d = 1;
+                else if (d > range)
+                    continue;
+            }
+            int k = kinds[(unsigned char)e->b5];
+            if (g_occ_counts_77224c[k] >= 0x100)
+                continue;
+            OccEntry* o = (OccEntry*)g_occ_buckets_772260[k] + g_occ_counts_77224c[k]++;
+            *o = *e;
+            o->b4 = (char)d;
+            count++;
+        }
+    }
+#else
     __asm {
         push ebx
         push esi
@@ -303,8 +333,6 @@ int OccGrid::Gather_5DD0B0(int x, int y, int range, PTRINT row, int* cols, int n
         pop esi
         pop ebx
     }
-    return count;
-#else
-    return 0;
 #endif
+    return count;
 }

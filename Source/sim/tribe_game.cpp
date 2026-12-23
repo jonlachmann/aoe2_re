@@ -79,7 +79,6 @@ public:
 // player's type-0x50 units by their +0x1EE id into the seven +0x1C68 counters
 // (stamping +0x1C70 with timeGetTime), push the flags to the 0x75FC5C panel
 // (0x5A72E0) and tell the game screen the old / new player (0x4DF230).
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T5B2D00Master
 class T5B2D00Unit {
 public:
@@ -93,7 +92,6 @@ class T5B2D00Player { public: char pad_00[0x78]; T5B2D00List* list_78; };
 #include "app/basegame_shared.hpp"   // T5B2D00Panel, T5B5D00Map, T5B88C0Player, T5B88C0World, T5B9430Game, T5BA220Nib, T5BA220Pack, T5BB930Settings
 class T5B2D00Scr { public: void SetPlayer_4DF230(int old_id, int id); };
 extern T5B2D00Panel* g_inventory_panel_75fc5c;
-#endif
 
 // 0x5B2F20 — slot +0x28 override: text for (kind, id) into buf. Kinds 1 and
 // 0x64..0x69 are the game's own string tables (kind 0x66 id 0x7F..0x86 format
@@ -128,7 +126,6 @@ public:
 // last one (profile 0x464D90/0x464DB0/0x464F00). Then end the world
 // (+0xCC) and show the follow-up screen (0x5B50D0 id 1..4), or chain into
 // the +0x1254 next scenario ("%s.scn" through 0x5BA080).
-#ifndef MATCHED_NATIVE
 class T5B5360Prof {
 public:
     char M_464D90(int campaign);
@@ -138,16 +135,13 @@ public:
 class T5B5360Comm { public: int M_42DBB0(); void SetPlayerState_42D5B0(PTRINT slot, int type); };
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
-#endif
 
 // 0x5B55A0 — restart: back to "Blank Screen", drop the game/status/combat
 // screens, end the world (+0xCC) and restore the eight comm player types
 // (+0x1ABC). A saved game reloads <+0x18B4>.gam (else .mgl), otherwise the
 // game restarts through 0x5B7BC0 (with the +0x4C speed swapped into +0x44).
 // On failure the main menu, with string 0x961 as a message.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt622060.hpp"
-#endif
 
 // 0x5B5740 — show progress string 0x44D, drop the world, build a fresh one
 // (+0xC8) and test-load it by name (+0xC0 with cfg +0x1F8 / +0xF3), then
@@ -157,14 +151,12 @@ typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 // string 0x453, world slot +0xF0 with the +0xB44 flag cleared; on success
 // remember <name> minus its 4-char extension (0x5B2EA0) and go back to the
 // "Game Screen".
-#ifndef MATCHED_NATIVE
 extern int g_io_check_off_6539ac;
 
 // 0x5B59C0 — save the game through world slot +0xFC (modes 4..7 only):
 // progress string 0x450, mark every non-gaia player (0x4CE590), then back
 // to the "Game Screen".
 #include "ui/S4CGetBulk.hpp"
-#endif
 
 // 0x5B5AB0 — format the frame-timing stats: +0x19B8 gets the avg (0x75FF48 == 0,
 // sums / +0x534 count) or max line, +0x430 the avg view time (+0x618 / +0x538).
@@ -189,7 +181,6 @@ struct T5B5CB0Entry {
 // (0x5C3260), chat-log lines when +0xB48 is set (0x422A80 on 0x664524),
 // the +0x44 message slot for the plain ones, and the per-player +0x11C
 // notify / +0xA4 calls for diplomacy and wonder events.
-#ifndef MATCHED_NATIVE
 // local view kept: the player (ui/C_vt622368.hpp) and unit (app/C_vt61CE24.hpp)
 // headers keep raw guest vptrs or disagreeing field types; these slot calls
 // need small vtable views (same pattern as T5B2D00* / T5B9DF0* in this TU).
@@ -215,7 +206,6 @@ extern unsigned char g_status_color_772224;
 #undef SCR_5B5D00
 #undef COMM_5B5D00
 #undef LOG_5B5D00
-#endif
 // 0x5BAB10 — apply a game-settings block (the caller passes it as an int) to
 // the game object through its setters: the leading scalars and name string,
 // the nine per-player byte/int/byte/byte rows, then the trailing option bytes.
@@ -271,22 +261,18 @@ extern char g_title_75fcc4[0x100];
 // 640x480 / 800x600 (16 bpp, else 8 bpp; "8BITVIDEO" forces 8 bpp), noting
 // whether the mode changed (+0x147C) and the double-size flag (+0x1478 /
 // +0x1480). Logs the result, state 1, slot +0xB8, +0x1474 = 1.
-#ifndef MATCHED_NATIVE
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 extern PTRINT g_debug_log_669558;
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #define DRAW_5BC550 ((TDrawSystem*)drawSystem_68)
 #undef DRAW_5BC550
-#endif
 
 // 0x5BC7C0 — end the video: restore the saved display mode (+0x1484/+0x1488,
 // 8 bpp) if it was switched, clear the primary, reapply the saved palette,
 // repaint, state 2, slot +0xBC, the arrow cursor, 0x41F8B0; clear +0x1474.
-#ifndef MATCHED_NATIVE
 #include "gfx/C_cluster_45DF20.hpp"
 #include "gfx/C_cluster_45F5C0.hpp"
-#endif
 
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 // 0x5BC8A0 — leave a multiplayer game: in game modes 4..7 save the world when
@@ -346,7 +332,6 @@ public:
 // bit for the cursor block / numpad divide), else string `id` from the key
 // table (always for F1..F24 and 0xFB..0xFF, or when 0x65D3E4 is set), else
 // the digit/letter itself. Returns the buffer ("" for unknown keys).
-#ifndef MATCHED_NATIVE
 extern int g_65d3e4;
 extern char g_key_name_75fc60[];
 // WIP (first 0x412 bytes match): SP5 cross-jumps the "second GetKeyNameText
@@ -369,7 +354,6 @@ class Cv_5BCAD0 : public TRIBE_Game {   // TU-local view: keeps the shared heade
 public:
     char* KeyName_5BCAD0(int key, int ctrl, int alt, int shift);
 };
-#endif // !MATCHED_NATIVE
 
 #ifdef MATCHED_NATIVE
 extern "C" int g_cvt_ctor41_hits;   // defined in Source/sim/C_vt62C1E0.cpp
@@ -444,13 +428,11 @@ public:
 // five DRS archives and the +0x10A4 object, then the base dtor 0x41C330.
 // Written as a real C++ dtor of a view whose base dtor is the external
 // 0x41C330 so VC6 emits the EH frame (state 0 = base subobject).
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE300(char* name);
 class CvAppBase_41C330 { public: virtual void DeletingDtor_000(); ~CvAppBase_41C330(); };   // 0x41C330 base dtor
 // local view kept: the +0x10A4 object's deleting-dtor slot (T5B1CD0Field comes later in the TU)
 class T5B1190Obj { public: virtual void Vt_00(int flag); };
 class CvApp_5B1190 : public CvAppBase_41C330 { public: ~CvApp_5B1190(); };
-#endif
 
 // 0x5B1560 — unregister every dialog/screen panel from the 0x66EA48 panel
 // list (0x49F960 by name); a1 also drops the game screens and clears +0x149C.
@@ -517,7 +499,6 @@ extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // fo
 // repaints and plays (MCI_PLAY 0x806). Any failure ends the video via
 // 0x5B4B10(1) and returns 0.
 // Guest-only (Win32 IAT, guest globals/screens).
-#ifndef MATCHED_NATIVE
 extern "C" void* __cdecl MCIWndCreate_5ECE3E(void* parent, int inst, int style, char* file); // MSVFW32 thunk
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, int mode);  // _open
 extern "C" long __stdcall WndProc_5B4AE0(void* hwnd, unsigned msg, unsigned wp, long lp);
@@ -552,7 +533,6 @@ public:
 
 #undef VIEW_5B4590
 
-#endif // !MATCHED_NATIVE
 
 // 0x5B4B10 — end-of-video / next-screen dispatcher. Closes the MCI window at
 // +0x1460 (MCIWNDM_GETMODE 0x46A; MCI_STOP 0x808 unless "stopped"; WM_CLOSE),
@@ -566,7 +546,6 @@ public:
 // so the two `new` sites share the test+ctor tail.
 // Guest-only (Win32 IAT, guest globals/screens): the native build keeps the
 // weak no-op stub for Hook_5B4B10 from Scripts/matched_stubs.cpp.
-#ifndef MATCHED_NATIVE
 class T5B4B10View { public: void Clear_45E8F0(); void SetPalette_45F5C0(PTRINT a1); };   // [this+0x68]
 #include "app/T5B4B10Obj.hpp"   // T5B4B10Obj
 class T5B4B10Scen {                                                       // [+0x41C]+0x6C
@@ -581,7 +560,6 @@ class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, int a3); }
 class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
 class T4E91A0 { public: char pad_00[0x978]; T4E91A0(PTRINT a1, int a2, int a3, int a4); };
 
-#endif // !MATCHED_NATIVE
 
 // 0x5B50D0 — open the scenario-editor screens. Ends any video (+0x1474 ->
 // 0x5BC7C0), shows "Blank Screen", drops the dialog panels (0x5B1560(1)) and
@@ -612,19 +590,15 @@ class T5B50D0Save : public T5B50D0Screen { public: char pad_f8[0x838 - 0xf8]; T5
 // 0x5B7B60 — slot +0x44 override: a message for the current player beeps
 // (0x4222C0 id 3) and goes to the game screen's chat box (0x4DF960) in the
 // 0x65E3C7 / 0x772224 colours.
-#ifndef MATCHED_NATIVE
 class T5B7B60Scr { public: void SetStatusText_4DF960(int a, char* text, unsigned char c, unsigned char d); };
-#endif
 
 // 0x5B7BC0 — start a game: pick the scr2/scr3 background (+ string base) from
 // option +0x9A9, stop sounds, show "Blank Screen", drop "Status Screen", run
 // the 0x5B4420 progress text, create the world (0x5B57F0) if needed and start
 // it (0x5B88C0). a1 != 0 continues into 0x5B9430; else the multimedia screen
 // 3 with the world's +0x6C name. Returns 0 on failure.
-#ifndef MATCHED_NATIVE
 extern unsigned char g_75ff34;
 extern int g_comm_quiet_75ff38;
-#endif // !MATCHED_NATIVE
 
 // 0x5B7D90 — load the saved game <name> as a restored multiplayer game: like
 // 0x5B84F0 (status text, end a running game, create the world, world +0xE4
@@ -632,29 +606,24 @@ extern int g_comm_quiet_75ff38;
 // slot owners from the comm object and give each world player without a slot
 // the first free one (named after the player; AI players flagged in +0x1095).
 // Starts through 0x5B9430. Failure goes back to the previous screen.
-#ifndef MATCHED_NATIVE
 #include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
 class T5B7D90Panel { public: char* M_4A2060(); };
 class T5B7D90Snd { public: char pad_00[5]; unsigned char busy_5; };
 extern int g_path_search_budget_64d4c8;
 extern PTRINT g_6645b0, g_6645b4;
 extern unsigned char g_75ff35;
-#endif // !MATCHED_NATIVE
 
 // 0x5B81B0 — start the scenario <name> (copied into +0x1254): drop the
 // "Scenario Editor Screen", set state 0; in campaign-test mode hand the
 // 0x64D4C0 flag over to 0x65D3F8. Try 0x5B8260, then 0x5BA080, then the
 // scenario editor menu (0x5B50D0); if all fail, 0x41F5F0.
-#ifndef MATCHED_NATIVE
 extern PTRINT g_65d3f8;
-#endif // !MATCHED_NATIVE
 
 // 0x5B8260 — start a single-player scenario <name>.scn: reset the game
 // options (scenario mode, no cheats, speed 0x4B, ...), read the scenario's
 // player table (0x41CB00): each active slot gets the next player number,
 // its civ and default team; the first human slot is swapped into player 0.
 // Then the comm slots (1 = human, 2..n = computer, rest closed) and 0x5B7BC0.
-#ifndef MATCHED_NATIVE
 class T41CB00Saved {                // 0x41CB00 result
 public:
     virtual void v00();
@@ -676,7 +645,6 @@ typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 // Any failure goes back to the screen that was current (or 0x5B4520).
 class T5B84F0Panel { public: char* M_4A2060(); };
 class T5B84F0Snd { public: char pad_00[5]; unsigned char busy_5; };
-#endif // !MATCHED_NATIVE
 
 // 0x5B8800 — quit the running game: stop the scenario sound, leave the
 // session (0x5BC8A0); with a +0x1254 next scenario chain into it (0x5B5360),
@@ -689,7 +657,6 @@ class T5B84F0Snd { public: char pad_00[5]; unsigned char busy_5; };
 // player-slot manager / saved-game object, randomises "random" civs, hands
 // the record to the +0x41C world's vtable +0xE8, then sets the game speed
 // tick (0x64D4C8) and caches the slot types at +0x1ABC before 0x5B9240.
-#ifndef MATCHED_NATIVE
 class T5B88C0Setup {
 public:
     char names[9][0x41];           // +0x000
@@ -782,9 +749,7 @@ typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
 
 #undef SLOTS_5B88C0
 #undef WORLD_5B88C0
-#endif // !MATCHED_NATIVE
 
-#ifndef MATCHED_NATIVE
 // 0x5B9240 — timed save: when +0x9D0 is set, let the world flush (+0xD0)
 // with g_664530 forced, build "<name> - <date> <time>.mgl" from the local
 // date/time and save it (world +0xF0); on success write the history (world
@@ -796,14 +761,12 @@ extern int g_64d4b8;
 typedef int (__cdecl* FnSpr5B9240_2)(char* dst, const char* fmt);
 typedef int (__cdecl* FnSpr5B9240_4)(char* dst, const char* fmt, char* a, char* b);
 typedef int (__cdecl* FnSpr5B9240_5)(char* dst, const char* fmt, char* a, char* b, char* c);
-#endif
 
 // 0x5B9430 — enter the game screen: new the 0x181C game screen (0x4D70C0) into
 // +0x149C (a failed one is deleted and the world's +0xCC slot runs), show the
 // multiplayer wait screen unless the slot manager says not to, drop the
 // pre-game menu screens, leave the old screen (0x5B9DF0) outside mode 3 and,
 // for a single-player scenario with a name, new the 0x58EA60 record.
-#ifndef MATCHED_NATIVE
 extern unsigned char g_66bda4;
 class T5B9430Wait {
 public:
@@ -823,16 +786,13 @@ class T5B9430Slots { public: int M_42F640(); };
 #define WORLD_5B9430 ((T5B9430World*)world_41C)
 #undef GAME_5B9430
 #undef WORLD_5B9430
-#endif // !MATCHED_NATIVE
 
 // 0x5B9740 — chat cheat codes: lower-case player `player`'s chat line, decode
 // it through 0x41B700 and compare it with the encoded cheat strings; a hit
 // hands its code (0x64..0x7C) to the world (0x5CD1A0, current player) and
 // returns 1. The first code and the 0x69..0x71 group need option +0x9A9;
 // nothing works unless option +0x9AE (cheats) is set.
-#ifndef MATCHED_NATIVE
 PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
-#endif // !MATCHED_NATIVE
 
 // 0x5B9DF0 — leave a game for the menus: show the blank screen, restore the
 // display mode (FORCE800 = 800x600 full screen), repaint, reset the scenario
@@ -842,7 +802,6 @@ PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // chat recipients, and re-centre the mouse pointer when the window is shown.
 // The catalog splits this body at 0x5B9F0F (size_overrides: 649 bytes).
 // The state test is an if/else chain (a switch gives a jump table).
-#ifndef MATCHED_NATIVE
 #include "game/C_cluster_422A40.hpp"
 #include "ui/C_mouseptr.hpp"
 class T5B9DF0Snd {
@@ -870,13 +829,11 @@ public:
     char pad_e0[0xed4 - 0xe0];
 };
 #include "types/ui/C_cluster_498AD0.h"
-#endif // !MATCHED_NATIVE
 
 // 0x5BA220 — pack the game options (0x4215B0) and settings (0x5BAC30) into a
 // 0x34-byte bitfield record plus the optional name and hand it to the +0x1B0
 // slot manager (0x42FAE0). Speed 1.0/2.0/other -> 1/3/2. The two read-back
 // blocks sit in one local struct: as separate locals VC6 swaps their frame slots.
-#ifndef MATCHED_NATIVE
 struct T5BA220Pack;
 class T5BA220Sink { public: void SetHostOptions_42FAE0(char* buf, int size); T5BA220Pack* GetHostOptions_42FB70(unsigned int* size); };
 struct T5BA220Opts {                 // 0x4215B0 record
@@ -903,7 +860,6 @@ struct T5BA220Set {                  // 0x5BAC30 record (T5BAB10Settings + name)
     char name_70[0x14];
 };
 struct T5BA220Read { T5BA220Opts o; T5BA220Set s; };
-#endif // !MATCHED_NATIVE
 
 // 0x5BA5C0 — the reverse of 0x5BA220: take the host's packed options record
 // (+0x1B0 0x42FB70, >= 0x34 bytes) and apply every field through the option
@@ -914,7 +870,6 @@ struct T5BA220Read { T5BA220Opts o; T5BA220Set s; };
 // settings block, loads the named saved-game header and primes the comm
 // object from it (log on failure), then rebuilds the "MP Setup Screen"
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
-#ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
 #include "app/T5BB930Lobby.hpp"   // T5BB930Lobby
 #include "app/T5BB930Comm.hpp"   // T5BB930Comm
@@ -944,13 +899,11 @@ public:
 typedef void (__cdecl *Log5BB930a)(int h, int lvl, char* fmt);
 typedef void (__cdecl *Log5BB930b)(int h, int lvl, char* fmt, char* a);
 typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int c);
-#endif
 
 // 0x5BBD40 — slot +0x11C override: comm/session notification ids. In mode 3
 // (lobby) a lost-connection id tears down the wait/status screens and shows a
 // message box (0x25C9 / 0x25F6); in game modes 4/5/6 it routes chat, sync and
 // player-drop notifications to the +0x149C game screen.
-#ifndef MATCHED_NATIVE
 typedef int (__cdecl *Fn5BBD40Sprintf)(char* dst, char* fmt, char* a);
 typedef void (__cdecl *Fn5BBD40Log)(int h, char* fmt, char* a);
 #include "types/game/C_global_664524.h"
@@ -962,7 +915,6 @@ class T5BBD40Msg { public: void AddChat_44EC60(int a1); };
 #define GAME_5BBD40 ((C_global_664524*)screen_game_149c)
 
 #pragma function(strcpy)
-#endif // !MATCHED_NATIVE (reopened below)
 
 // ---- 0x5BD400-0x5BD510: trig-table init on the 0x75FF58 object (formerly
 // sim/free_sim.cpp); natively built.
@@ -971,11 +923,9 @@ class T5BBD40Msg { public: void AddChat_44EC60(int a1); };
 // 0x5BD510 — forward through the global object at 0x75FF58.
 extern char g_75FF58;
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 
 #undef GAME_5BBD40
-#endif // !MATCHED_NATIVE
 
 #undef U_5B5AB0
 #undef V4_5B5D00
@@ -1121,7 +1071,6 @@ TRIBE_Game* TRIBE_Game::D_5B1170(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B1190)
 CvApp_5B1190::~CvApp_5B1190()
 {
@@ -1193,7 +1142,6 @@ CvApp_5B1190::~CvApp_5B1190()
     if (self->hotkeys_10A4)
         ((T5B1190Obj*)self->hotkeys_10A4)->Vt_00(1);
 }
-#endif
 
 MATCH_FUNC(0x5B1560)
 void TRIBE_Game::UnregisterPanels_5B1560(int a1)
@@ -1538,11 +1486,7 @@ int TRIBE_Game::LoadSounds_5B1EB0()
 MATCH_FUNC(0x5B2C60)
 RGE_Game_World* TRIBE_Game::NewWorld_5B2C60()
 {
-#ifndef MATCHED_NATIVE
     return (RGE_Game_World*)new C_World5C85D0;
-#else
-    return 0;
-#endif
 }
 
 // 0x5B2CC0 — slot +0x10 override: base state set (0x41F610), then tell the
@@ -1556,7 +1500,6 @@ void TRIBE_Game::Set_5B2CC0(int a, int b)
         ((T4DF8F0*)screen_game_149c)->SetMode_4DF1A0(old, game_state_1DC);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B2D00)
 void TRIBE_Game::SetViewPlayer_5B2D00(short player)
 {
@@ -1601,7 +1544,6 @@ void TRIBE_Game::SetViewPlayer_5B2D00(short player)
     if (world_41C && screen_game_149c)
         ((T5B2D00Scr*)screen_game_149c)->SetPlayer_4DF230(old, world_41C->curr_player_94);
 }
-#endif
 
 // 0x5B2EA0 / 0x5B2EE0 — copy a name into +0x17B0 / +0x18B4 (null = empty).
 MATCH_FUNC(0x5B2EA0)
@@ -2029,31 +1971,19 @@ char* TRIBE_Game::Get_5B42E0()
 MATCH_FUNC(0x5B42F0)
 void* TRIBE_Game::New_5B42F0(int a1)
 {
-#ifndef MATCHED_NATIVE
     return new C_New5C09E0(a1);
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x5B4350)
 void* TRIBE_Game::New_5B4350(PTRINT a1)
 {
-#ifndef MATCHED_NATIVE
     return new C_New5C0950(a1);
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x5B43B0)
 void* TRIBE_Game::New_5B43B0(int a1)
 {
-#ifndef MATCHED_NATIVE
     return new C_New5C0BB0(a1, 0);
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x5B4420)
@@ -2120,11 +2050,8 @@ unsigned char TRIBE_Game::Get_5B4580()
     return this->f_145d;
 }
 
-#ifndef MATCHED_NATIVE
 #define VIEW_5B4590 (((T5B4590View *)this->drawSystem_68))
-#endif
 #pragma function(strcpy)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B4590)
 int TRIBE_Game::StartMovie_5B4590(int id, char* name)
 {
@@ -2237,9 +2164,7 @@ fail:
     Hook_5B4B10(1);
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5B4AE0 — the MCI video window's subclass proc: forward to the game
 // object's 0x5BC480.
 MATCH_FUNC(0x5B4AE0)
@@ -2247,9 +2172,7 @@ extern "C" long __stdcall WndProc_5B4AE0(void* hwnd, unsigned msg, unsigned wp, 
 {
     return g_game_6645c4->VideoWndProc_5BC480(hwnd, msg, wp, lp);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B4B10)
 void TRIBE_Game::Hook_5B4B10(int a1)
 {
@@ -2411,7 +2334,6 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         break;
     }
 }
-#endif
 
 MATCH_FUNC(0x5B50D0)
 int TRIBE_Game::OpenEditor_5B50D0(int a1)
@@ -2461,7 +2383,6 @@ int TRIBE_Game::OpenEditor_5B50D0(int a1)
 }
 
 #pragma intrinsic(strcpy)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B5360)
 void TRIBE_Game::GameOver_5B5360()
 {
@@ -2548,9 +2469,7 @@ cleanup:
     g_panel_system_66ea48.DestroyPanel_49F960("Game Screen");
     this->f_1254 = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B55A0)
 void TRIBE_Game::Restart_5B55A0()
 {
@@ -2592,9 +2511,7 @@ void TRIBE_Game::Restart_5B55A0()
     if (p)
         p->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B5740)
 int TRIBE_Game::TestLoadWorld_5B5740()
 {
@@ -2617,7 +2534,6 @@ int TRIBE_Game::TestLoadWorld_5B5740()
     Hook_421EC0();
     return ok;
 }
-#endif
 
 // 0x5B57F0 — create the game world (vtable +0xC8) if there is none and load
 // it from the config dir (+0x24 +0x1F8); a failed load deletes it again.
@@ -2638,7 +2554,6 @@ int TRIBE_Game::CreateWorld_5B57F0()
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B5860)
 int TRIBE_Game::Save_5B5860(char* name, int a2)
 {
@@ -2676,9 +2591,7 @@ int TRIBE_Game::Save_5B5860(char* name, int a2)
     Hook_421EC0();
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B59C0)
 int TRIBE_Game::Save_5B59C0(char* name)
 {
@@ -2701,13 +2614,11 @@ int TRIBE_Game::Save_5B59C0(char* name)
     Hook_421EC0();
     return 1;
 }
-#endif
 
 #define U_5B5AB0(o) (*(unsigned long*)((char*)this + (o)))
 MATCH_FUNC(0x5B5AB0)
 void TRIBE_Game::TimingStats_5B5AB0()
 {
-#ifndef MATCHED_NATIVE
     static unsigned int s_t = timeGetTime();
     s_t = timeGetTime();
     unsigned long n = U_5B5AB0(0x534);
@@ -2728,7 +2639,6 @@ void TRIBE_Game::TimingStats_5B5AB0()
     if (n == 0)
         n = 1;
     sub_5FCE14(this->text_430, g_str_avg_view_time_u_count_u_65D8E4, U_5B5AB0(0x618) / n, U_5B5AB0(0x538));
-#endif
 }
 
 MATCH_FUNC(0x5B5C50)
@@ -2758,19 +2668,10 @@ char* TRIBE_Game::Name_5B5CB0(PTRINT i)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
 #define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
-#endif
-#ifndef MATCHED_NATIVE
 #define LOG_5B5D00 g_chat_log_664524
-#endif
-#ifndef MATCHED_NATIVE
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B5D00)
 void TRIBE_Game::Notify_5B5D00(int msg, int player, PTRINT a3, PTRINT a4, int a5)
 {
@@ -2783,7 +2684,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, PTRINT a3, PTRINT a4, int a5
     int i;
 
     if (player == world_41C->curr_player_94 && screen_game_149c != 0)
-        __asm nop
+        NOP
     switch (msg) {
     case 100:
         if ((a3 == 0x65 || a3 == 0x66 || a3 == 0x67) && screen_game_149c != 0) {
@@ -3368,10 +3269,8 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, PTRINT a3, PTRINT a4, int a5
         return;
     }
 }
-#endif
 
 #pragma function(strcpy)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B7B60)
 void TRIBE_Game::M_5B7B60(int a1, int player)
 {
@@ -3380,9 +3279,7 @@ void TRIBE_Game::M_5B7B60(int a1, int player)
         ((T5B7B60Scr*)screen_game_149c)->SetStatusText_4DF960(1, GetStringStatic_020(a1), g_color_background_65e3c7, g_status_color_772224);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B7BC0)
 int TRIBE_Game::StartGame_5B7BC0(int a1)
@@ -3426,9 +3323,7 @@ fail:
     return 1;
 }
 #pragma function(strcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B7D90)
 int TRIBE_Game::LoadGame_5B7D90(char* name)
@@ -3543,9 +3438,7 @@ fail:
     return M_5B9430();
 }
 #pragma function(strcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B81B0)
 int TRIBE_Game::StartScenario_5B81B0(char* name)
@@ -3565,9 +3458,7 @@ int TRIBE_Game::StartScenario_5B81B0(char* name)
     return 0;
 }
 #pragma function(strcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B8260)
 int TRIBE_Game::M_5B8260(char* name, int a2)
 {
@@ -3641,9 +3532,7 @@ int TRIBE_Game::M_5B8260(char* name, int a2)
         ((T5B8260Comm*)comm_1B0)->SetPlayerState_42D5B0(i, 0);
     return StartGame_5B7BC0(a2);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 #pragma intrinsic(strcpy)
 // 2026-12-21 (wave 3): MATCH. `ok` is an int (the original zero-extends the
@@ -3738,9 +3627,7 @@ int TRIBE_Game::M_5B84F0(char* name, int a2)
 }
 #pragma function(memset)
 #pragma function(strcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B8800)
 void TRIBE_Game::QuitGame_5B8800()
 {
@@ -3765,17 +3652,11 @@ void TRIBE_Game::QuitGame_5B8800()
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 #define SLOTS_5B88C0 ((C_cluster_42E2F0*)this->comm_1B0)
-#endif
-#ifndef MATCHED_NATIVE
 #define WORLD_5B88C0 ((T5B88C0World*)this->world_41C)
-#endif
 #pragma intrinsic(memset)
 #pragma intrinsic(strcpy)
-#ifndef MATCHED_NATIVE
 // WIP: structure and size match (frame 0xA24); remaining diffs are spill-slot
 // numbering of the scalar locals (count/nextId, anyHuman/dup, p/ptype/k/idx and
 // the strength-reduced names/team/colour pointers), the shared "return 0" block
@@ -4109,9 +3990,7 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
     return ok;
 }
 #pragma function(memset, strcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B9240)
 int TRIBE_Game::QuickSave_5B9240()
 {
@@ -4156,15 +4035,9 @@ fail:
     unlink_5FCC68(path);
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 #define GAME_5B9430 ((T5B9430Game*)screen_game_149c)
-#endif
-#ifndef MATCHED_NATIVE
 #define WORLD_5B9430 ((T5B9430World*)world_41C)
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B9430)
 int TRIBE_Game::M_5B9430()
 {
@@ -4231,9 +4104,7 @@ int TRIBE_Game::M_5B9430()
     SetByte_5BC9F0(4);
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B9740)
 int TRIBE_Game::Cheat_5B9740(int player, char* text)
@@ -4344,15 +4215,9 @@ int TRIBE_Game::Cheat_5B9740(int player, char* text)
     return 0;
 }
 #pragma function(strcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 #define CFG_5B9DF0 ((TCommunications_Handler*)g_comm_handler_664520)
-#endif
-#ifndef MATCHED_NATIVE
 #define CHAT_5B9DF0 g_chat_log_664524
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B9DF0)
 void TRIBE_Game::M_5B9DF0()
 {
@@ -4416,9 +4281,7 @@ void TRIBE_Game::M_5B9DF0()
     Get9AA_4217C0();
     Hook_421EC0();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BA080)
 int TRIBE_Game::M_5BA080(char* name, int a2)
 {
@@ -4450,9 +4313,7 @@ int TRIBE_Game::M_5BA080(char* name, int a2)
     Hook_421EC0();
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BA220)
 void TRIBE_Game::PackOptions_5BA220()
 {
@@ -4535,9 +4396,7 @@ void TRIBE_Game::PackOptions_5BA220()
     ((T5BA220Sink*)comm_1B0)->SetHostOptions_42FAE0(buf, size);
     free_5F90B0(buf);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BA5C0)
 void TRIBE_Game::ApplyOptions_5BA5C0()
 {
@@ -4646,7 +4505,6 @@ void TRIBE_Game::ApplyOptions_5BA5C0()
         M_421A80(g_str_empty_662BE0);
     }
 }
-#endif
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5BAB10)
@@ -5280,11 +5138,8 @@ int TRIBE_Game::OnActivateApp_5BB8A0(int a1, int a2, int a3, int a4)
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 #define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
-#endif
 #pragma function(strcpy)
-#ifndef MATCHED_NATIVE
 // Matched 2026-12-17 (Scripts/guided_search.py, blk 4 -> 0): the restore arm ends
 // with its own `UpdateAllPlayers(); return;`. VC6 cross-jumps it into the shared
 // tail, but the extra copy keeps `push esi` in the entry block and the restore
@@ -5400,13 +5255,9 @@ void TRIBE_Game::LobbyLaunch_5BB930(char restore)
     COMM_5BB930->UpdateAllPlayers_42F0E0();
 }
 #pragma function(memset, strcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 #define GAME_5BBD40 ((C_global_664524*)screen_game_149c)
-#endif
 #pragma intrinsic(strcpy)
-#ifndef MATCHED_NATIVE
 // Matches only in this TU: compiled alone, VC6 duplicates the EH epilogue on
 // the mode-3 exits instead of jumping into the shared epilogue tail.
 MATCH_FUNC(0x5BBD40)
@@ -5538,7 +5389,6 @@ int TRIBE_Game::CommNotify_5BBD40(int id, int arg)
     }
     return 1;
 }
-#endif
 
 // 0x5BC2E0 — slot +0x118 override: while a video plays (mode 1) Esc ends it
 // and Enter/Space end it too (0x5B4B10 flag 0 / 1); else pass (1).
@@ -5619,7 +5469,6 @@ void TRIBE_Game::Clear_5BC460()
         p[i] = 0;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BC480)
 long TRIBE_Game::VideoWndProc_5BC480(void* hwnd, unsigned msg, unsigned wp, long lp)
 {
@@ -5634,7 +5483,6 @@ long TRIBE_Game::VideoWndProc_5BC480(void* hwnd, unsigned msg, unsigned wp, long
     }
     return CallWindowProcA(videoProc_1468, hwnd, msg, wp, lp);
 }
-#endif
 
 MATCH_FUNC(0x5BC4D0)
 void TRIBE_Game::Set_5BC4D0(TCursorHelpEntry* a, int b, TCursorHelpEntry* c, int d)
@@ -5655,10 +5503,7 @@ void TRIBE_Game::M_5BC500()
         this->Set_5BC4D0(g_cursor_help_table_a_659FE0, g_cursor_help_count_a_65B480, g_cursor_help_table_b_65AA30, g_cursor_help_count_b_65B484);
 }
 
-#ifndef MATCHED_NATIVE
 #define DRAW_5BC550 ((TDrawSystem*)drawSystem_68)
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BC550)
 int TRIBE_Game::StartVideo_5BC550()
 {
@@ -5725,9 +5570,7 @@ int TRIBE_Game::StartVideo_5BC550()
     videoPlaying_1474 = 1;
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BC7C0)
 void TRIBE_Game::EndVideo_5BC7C0()
 {
@@ -5753,7 +5596,6 @@ void TRIBE_Game::EndVideo_5BC7C0()
     M_41F8B0();
     videoPlaying_1474 = 0;
 }
-#endif
 
 MATCH_FUNC(0x5BC8A0)
 void TRIBE_Game::LeaveSession_5BC8A0()
@@ -5798,7 +5640,6 @@ PTRINT TRIBE_Game::Get_5BC9B0()
     return ((PTRINT)this->hotkeys_10A4);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BC9C0)
 int TRIBE_Game::M_5BC9C0(int a1)
 {
@@ -5807,7 +5648,6 @@ int TRIBE_Game::M_5BC9C0(int a1)
         return p->Visible_5DB240(a1, 0);
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x5BC9F0)
 void S5BSetBulk::SetByte_5BC9F0(unsigned char v)
@@ -5839,7 +5679,6 @@ void TRIBE_Game::M_5BCA10(int a1, int a2)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BCA60)
 char TRIBE_Game::Set_5BCA60(int a1, unsigned char a2, unsigned char a3)
 {
@@ -5849,9 +5688,7 @@ char TRIBE_Game::Set_5BCA60(int a1, unsigned char a2, unsigned char a3)
     playerProfile_1C->M_464FB0(a2);
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BCAA0)
 void TRIBE_Game::Get_5BCAA0(int* a1, unsigned char* a2, unsigned char* a3)
 {
@@ -5859,9 +5696,7 @@ void TRIBE_Game::Get_5BCAA0(int* a1, unsigned char* a2, unsigned char* a3)
     *a2 = Get_5B4560();
     *a3 = Get_5B4580();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // The scan and no-scan halves are an if/else with one `return` behind both; with a return in the
 // scan arm C2 merges the last GetString copy with the scan arm's.
 MATCH_FUNC(0x5BCAD0)
@@ -6141,9 +5976,7 @@ char* Cv_5BCAD0::KeyName_5BCAD0(int key, int ctrl, int alt, int shift)
                    shift ? shift_s : g_str_empty_662BE0, (char)key);
     return g_key_name_75fc60;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5BD3E0 — true unless the +0x11D8 status is 2 or 3.
 MATCH_FUNC(0x5BD3E0)
 char TRIBE_Game::Check_5BD3E0()
@@ -6153,7 +5986,6 @@ char TRIBE_Game::Check_5BD3E0()
         return 0;
     return 1;
 }
-#endif
 
 #pragma function(strcpy)
 // 0x5BD400 — rebuild the radian and degree trigonometric lookup tables on the

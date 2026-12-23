@@ -180,45 +180,15 @@ public:
 // nearest type-0x6D (else class-3) site of that unit's player; otherwise
 // every garrisoned unit is ejected (slots +0xE4, +0x70). Then drop the cargo
 // (unit slot +0x88).
-class U53F200;
+class RGE_Static_Object;
 class F53F200 {
 public:
-    U53F200* Find_49A920(int type, float x, float y, int a4, int a5, PTRINT a6);
-    U53F200* Find_49AAD0(int cls, float x, float y, int a4, int a5, PTRINT a6);
+    RGE_Static_Object* Find_49A920(int type, float x, float y, int a4, int a5, PTRINT a6);
+    RGE_Static_Object* Find_49AAD0(int cls, float x, float y, int a4, int a5, PTRINT a6);
 };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "vtable.h"
-struct L53F200 { U53F200** items; int count; };
-class U53F200 {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
-    virtual void Eject2_70();   // +0x70
-    virtual void v1d(); virtual void v1e(); virtual void v1f(); virtual void v20(); virtual void v21();
-    virtual void Drop_88(int a, float b);   // +0x88
-    virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void MoveTo_A0(int a, float x, float y, float d);   // +0xA0
-    virtual void v29(); virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d(); virtual void v2e();
-    virtual void v2f(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
-    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
-    virtual void Eject_E4();   // +0xE4
-    virtual void v3a(); virtual void v3b(); virtual void v3c(); virtual void v3d(); virtual void v3e(); virtual void v3f();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
-    virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v4a(); virtual void v4b();
-    virtual void v4c(); virtual void v4d(); virtual void v4e(); virtual void v4f(); virtual void v50(); virtual void v51();
-    virtual void Leave_148(int a);   // +0x148
-    char pad_04[0x0c - 0x04];
-    RGE_Player* player_0c;           // +0x0C
-    char pad_10[0x24 - 0x10];
-    L53F200* list_24;             // +0x24 garrisoned units
-    char pad_28[0x38 - 0x28];
-    float x_38, y_3c;             // +0x38
-    char pad_40[0x4c - 0x40];
-    short res_4c;                 // +0x4C
-};
+struct L53F200 { RGE_Static_Object** items; int count; };
 
 MATCH_FUNC(0x53E820)
 TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::Init_53E820(int a1, PTRINT a2)
@@ -490,7 +460,7 @@ int TRIBE_Action_Kidnap::M_53F040()
     int r = ((RGE_Action_Bird*)this)->M_409A10();
     if (r)
         return r;
-    return ((Cb53F040*)this->actor_08->master_08)->field_18;
+    return (PTRINT)((RGE_Master_Static_Object*)this->actor_08->master_08)->standing_graphic_18;
 }
 
 MATCH_FUNC(0x53F060)
@@ -561,35 +531,35 @@ int TRIBE_Action_Kidnap::Work_53F150(RGE_Action_Object* o, float x, float y, flo
 MATCH_FUNC(0x53F200)
 void TRIBE_Action_Kidnap::M_53F200()
 {
-    U53F200* u = (U53F200*)actor_08;
-    if (u->res_4c == 0x39) {
-        U53F200* o;
-        if (u->list_24 && u->list_24->count > 0)
-            o = u->list_24->items[0];
+    RGE_Static_Object* u = (RGE_Static_Object*)actor_08;
+    if (u->attribute_type_held_4c == 0x39) {
+        RGE_Static_Object* o;
+        if (u->objects_24 && ((L53F200*)u->objects_24)->count > 0)
+            o = ((L53F200*)u->objects_24)->items[0];
         else
             o = 0;
         if ((unsigned char)((RGE_Static_Object*)u)->Scatter_52B840(-1) > 0) {
             if (o) {
-                U53F200* t = ((F53F200*)o->player_0c->list_78)->Find_49A920(0x6d, -1.0f, -1.0f, 0, 0, 0);
+                RGE_Static_Object* t = ((F53F200*)o->owner_0c->list_78)->Find_49A920(0x6d, -1.0f, -1.0f, 0, 0, 0);
                 if (!t) {
-                    t = ((F53F200*)o->player_0c->list_78)->Find_49AAD0(3, -1.0f, -1.0f, 0, 2, 0);
+                    t = ((F53F200*)o->owner_0c->list_78)->Find_49AAD0(3, -1.0f, -1.0f, 0, 2, 0);
                     if (!t)
                         goto DROP;
                 }
-                o->Leave_148(1);
-                o->MoveTo_A0(0, t->x_38, t->y_3c, 0);
+                o->SetByte_48E330(1);
+                o->OrderTask_408060(0, t->world_x_38, t->world_y_3c, 0);
             }
         } else {
-            L53F200* l = ((U53F200*)actor_08)->list_24;
+            L53F200* l = ((L53F200*)((RGE_Static_Object*)actor_08)->objects_24);
             if (l && l->count > 0) {
                 for (int i = l->count - 1; i >= 0; i--) {
-                    U53F200* g = ((U53F200*)actor_08)->list_24->items[i];
-                    g->Eject_E4();
-                    g->Eject2_70();
+                    RGE_Static_Object* g = ((L53F200*)((RGE_Static_Object*)actor_08)->objects_24)->items[i];
+                    g->Ungarrison_52AF30();
+                    g->Kill_408030();
                 }
             }
         }
     }
 DROP:
-    ((U53F200*)actor_08)->Drop_88(-1, 0);
+    ((RGE_Static_Object*)actor_08)->SetHeldAttribute_52B330(-1, 0);
 }

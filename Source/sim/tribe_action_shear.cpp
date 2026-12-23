@@ -588,7 +588,7 @@ int C_cluster_54A3E0::M_54A450()
     int r = Other_54A3E0();
     if (r)
         return r;
-    return ((Cb53F040*)this->field_08->field_08)->field_18;
+    return ((int)((RGE_Master_Static_Object*)this->field_08->field_08)->standing_graphic_18);
 }
 
 // 0x54A470 — new drop site: go to it (code 8) when it accepts the load,

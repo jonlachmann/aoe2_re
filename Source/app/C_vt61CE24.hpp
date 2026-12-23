@@ -279,7 +279,7 @@ public:
     virtual void Kill_408030();                                     // +0x070 0x408030
     virtual void Turn_48E940(int steps);                                     // +0x080 0x48E940
     virtual bool IsReloaded_407B30();                                     // +0x084 0x407B30
-    virtual void SetHeldAttribute_52B330(unsigned short a, float b);            // +0x088 0x52B330
+    virtual void SetHeldAttribute_52B330(short a, float b);            // +0x088 0x52B330
     virtual int CanAffordRepair_407B40();                                      // +0x098 0x407B40
     virtual void OrderTask_408060(void* a1, float a2, float a3, float a4); // +0x0A0 0x408060
     virtual int TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a5); // +0x0A4 0x4080A0

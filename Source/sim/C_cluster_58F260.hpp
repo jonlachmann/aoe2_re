@@ -41,17 +41,14 @@ public:
     virtual void v04();
     virtual void Put_08(short id, PTRINT a);   // +0x08
 };
-struct C_cluster_58F260_Owner {
-    char pad_00[0x58];
-    C_cluster_58F260_Sink* sink_58;          // +0x58
-};
+#include "types/sim/T59C600Tech.h"   // folded: C_cluster_58F260_Owner
 class C_cluster_58F260 {
 public:
     C_cluster_58F260_Rec* recs_0;            // +0x00
     short count_4;                           // +0x04
     char pad_6[2];
-    C_cluster_58F260_Owner* owner_8;         // +0x08
-    C_cluster_58F260* Load_58F260(int fd, C_cluster_58F260_Owner* owner);
+    T59C600Tech* owner_8;         // +0x08
+    C_cluster_58F260* Load_58F260(int fd, T59C600Tech* owner);
     C_cluster_58F260* LoadText_58F65D(char* path);
     void Free_58FA2F();
     bool Forward_58FAA3(short i, PTRINT a);

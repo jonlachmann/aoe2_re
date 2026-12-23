@@ -132,7 +132,6 @@ S58A780* TChatLog::GetDisplay_422A70()
 MATCH_FUNC(0x422A80)
 int TChatLog::AddLine_422A80(const char* from, const char* text, int player, int priv)
 {
-#ifndef MATCHED_NATIVE
     char prefix[0x400];
     char msg[0x800];
     if (*text == ';') {
@@ -171,9 +170,6 @@ int TChatLog::AddLine_422A80(const char* from, const char* text, int player, int
             display_128->Chat_58A810(msg, player == g_comm_handler_664520->GetMe_42D470());
     }
     return 1;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x422CE0)

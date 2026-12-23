@@ -2295,7 +2295,6 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
 MATCH_FUNC(0x5CC840)
 char TRIBE_World::Start_5CC840(PTRINT a1, int a2)
 {
-#ifndef MATCHED_NATIVE
     char r = RGE_Game_World::Start_5E5A00(a1, a2);
     field_288 = 0;
     field_289 = 0;
@@ -2319,9 +2318,6 @@ char TRIBE_World::Start_5CC840(PTRINT a1, int a2)
     if (!obj_298)
         obj_298 = (TWorld298*)new TWorld298Obj(this);
     return r;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x5CC990)

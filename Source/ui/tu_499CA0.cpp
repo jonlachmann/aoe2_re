@@ -154,7 +154,6 @@ TListItem* C_vt621EC8::Find_499E40(int key)
 MATCH_FUNC(0x499E70)
 void C_vt621EC8::Create_499E70(unsigned char kind, int fd, PTRINT a3)
 {
-#ifndef MATCHED_NATIVE
     switch (kind) {
     case 10:
         new C_vt627094_526920(fd, a3, 1);
@@ -177,9 +176,6 @@ void C_vt621EC8::Create_499E70(unsigned char kind, int fd, PTRINT a3)
     case 50:
         new C_vt61E328_4347F0(fd, a3, 1);
     }
-#else
-    (void)kind; (void)fd; (void)a3;
-#endif
 }
 
 // 0x49A0E0 — move the item's node to just after the node at position index.

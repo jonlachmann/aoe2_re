@@ -7,7 +7,7 @@
 
 #include "Function.hpp"
 
-class U4093F0;   // TU-local view in app/C_vt61D1D8.cpp
+class RGE_Static_Object;   // TU-local view in app/C_vt61D1D8.cpp
 class RGE_Task;   // TU-local view in app/C_vt61D1D8.cpp
 class RGE_Action_List;  // app/C_vt61CAB4.hpp (+0x34 action list)
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61D1D8_Base

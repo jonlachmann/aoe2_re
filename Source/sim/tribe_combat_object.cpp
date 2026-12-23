@@ -534,7 +534,6 @@ public:
 // 0x538150 / 0x538200 — alert: remember the current target (slot +0xD8,
 // else the AI's 0x419F60 object) or the unit's own position at +0x188..
 // +0x190 under priority +0x184; resume: go back to it (slot +0x308).
-class T538150Obj { public: char pad_00[4]; int id_04; char pad_08[0x38 - 8]; float field_38, field_3c; };
 class T538150AI { public: int M_419F60(); };
 
 // 0x537150 — class-0x28 stance: pick 2/1/0 from the +0x44 float vs the two
@@ -862,22 +861,6 @@ extern float g_flt_quarter_pi_620b10;
 // 0x48D550 — after the update: mark this unit in the obstruction map
 // (g_object_manager_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
-class T48D550Map {
-public:
-    PTRINT Mark_49BCA0(RGE_Action_Object* u, char v);
-    int Color_49C070(void* p);                          // 0x48D580
-    void Set_49C270(unsigned char a, int* b, int c);    // 0x48D580
-    void Set_49C2F0(unsigned char on, float v);         // 0x48D580
-    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
-                     void** hits, int max, int p9, PTRINT p10, int p11);
-    char pad_00[8];
-    int w_08;                     // +0x08 map width
-    int h_0c;                     // +0x0C map height
-    char pad_10[0x1c - 0x10];
-    unsigned int** rows_1c;       // +0x1C per-tile visibility bits
-    char pad_20[0x1b8 - 0x20];
-    class T48D8D0Obst* obst_1b8;  // +0x1B8 (0x48D8D0)
-};
 
 extern int g_skip_id_66dfd4;
 extern int g_scan_count_66e3f4;
@@ -1040,13 +1023,6 @@ public:
     float field_14c;              // +0x14c
     char pad_150[0x180 - 0x150];
     float field_180;              // +0x180
-};
-class T5336C0Player {
-public:
-    char pad_00[0x8c];
-    T5336C0World* field_8c;       // +0x8c
-    char pad_90[0xa8 - 0x90];
-    T5336C0Attr* field_a8;        // +0xa8
 };
 #include "app/C_vt61DDB0.hpp"   // folded: E5DFAttr18, Spr533A80, T5336C0Sprites
 class T5336C0Check4175B0 { public: int Check_4175B0(); };
@@ -1322,36 +1298,36 @@ unsigned char TRIBE_Combat_Object::Update_5336C0()
 {
     T5336C0Master* m = (T5336C0Master*)master_08;
     if (m->field_16 == 0x12 && object_state_48 == 2) {
-        attribute_amount_held_44 += owner_0c->world_8c->delta_sec_a8 * ((T5336C0Player*)owner_0c)->field_a8->field_8c;
+        attribute_amount_held_44 += owner_0c->world_8c->delta_sec_a8 * ((T5336C0Attr*)((RGE_Player*)owner_0c)->attrs)->field_8c;
         if (!(attribute_amount_held_44 < 100.0f))
             attribute_amount_held_44 = 100.0f;
         attribute_type_held_4c = 0x22;
     }
     if (m->field_16 == 0x35 && object_state_48 == 2) {
-        attribute_amount_held_44 += ((T5336C0Player*)owner_0c)->field_a8->field_14c * owner_0c->world_8c->delta_sec_a8;
+        attribute_amount_held_44 += ((T5336C0Attr*)((RGE_Player*)owner_0c)->attrs)->field_14c * owner_0c->world_8c->delta_sec_a8;
         if (!(attribute_amount_held_44 < 100.0f))
             attribute_amount_held_44 = 100.0f;
         attribute_type_held_4c = 0x22;
     }
     if (m->field_16 == 0x28 && attribute_amount_held_44 > 0.0f) {
-        decayTimer_17C -= ((T5336C0Player*)owner_0c)->field_8c->field_18;
+        decayTimer_17C -= ((T5336C0World*)((RGE_Player*)owner_0c)->world_8c)->field_18;
         if (decayTimer_17C <= 0) {
             attribute_amount_held_44 -= 1.0f;
             for (int i = 0; i < 6; i++)
                 carried_170[i]--;
-            decayTimer_17C = (short)(((T5336C0Player*)owner_0c)->field_a8->field_104 * 1000.0f);
+            decayTimer_17C = (short)(((T5336C0Attr*)((RGE_Player*)owner_0c)->attrs)->field_104 * 1000.0f);
         }
     }
     if (((T5336C0Master*)master_08)->field_1b0 == 2 && ((T5336C0Master*)master_08)->field_1ac > -1) {
         if (ai_6c && ((T5336C0Check4175B0*)ai_6c)->Check_4175B0() && !((T5336C0Check4060A0*)actions_130)->Check_4060A0()) {
             if (!overlayShown_19D) {
-                int id = ((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac];
+                int id = ((T5336C0World*)((RGE_Player*)owner_0c)->world_8c)->field_44[((T5336C0Master*)master_08)->field_1ac];
                 sprite_list_18->Add_41A760(id, 0x3c, 0, 0, facet_35);
                 ((RGE_Active_Sprite_List*)sprite_list_18)->Set_41AC00(id, 2);
                 overlayShown_19D = 1;
             }
         } else if (overlayShown_19D) {
-            sprite_list_18->Remove_41A820(((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac]);
+            sprite_list_18->Remove_41A820(((T5336C0World*)((RGE_Player*)owner_0c)->world_8c)->field_44[((T5336C0Master*)master_08)->field_1ac]);
             overlayShown_19D = 0;
         }
     }
@@ -1363,11 +1339,11 @@ unsigned char TRIBE_Combat_Object::Update_5336C0()
     unsigned char r = M_435AD0();
     T5336C0Master* u = (T5336C0Master*)master_08;
     if ((u->field_10 == 0x2b4 || u->field_10 == 0x2b6) && hp_30 >= 1.0f) {
-        T5336C0Player* p = (T5336C0Player*)owner_0c;
-        if (p->field_a8->field_180 > 0.0f && u->field_2a > hp_30) {
-            regenCarry_1A8 += p->field_8c->field_a8;
-            while (regenCarry_1A8 >= p->field_a8->field_180) {
-                regenCarry_1A8 -= p->field_a8->field_180;
+        RGE_Player* p = (RGE_Player*)owner_0c;
+        if (((T5336C0Attr*)p->attrs)->field_180 > 0.0f && u->field_2a > hp_30) {
+            regenCarry_1A8 += ((T5336C0World*)p->world_8c)->field_a8;
+            while (regenCarry_1A8 >= ((T5336C0Attr*)p->attrs)->field_180) {
+                regenCarry_1A8 -= ((T5336C0Attr*)p->attrs)->field_180;
                 hp_30 += 1.0f;
                 if (hp_30 >= u->field_2a) {
                     hp_30 = u->field_2a;
@@ -3239,17 +3215,17 @@ char TRIBE_Building_Object::Alert_538150(unsigned char prio)
         return 0;
     }
     field_184 = prio;
-    T538150Obj* t = ((T538150Obj*)this->ActionTarget_408A90());
+    RGE_Static_Object* t = ((RGE_Static_Object*)this->ActionTarget_408A90());
     if (!t && (!AI_52BDA0()
-            || !(t = ((T538150Obj*)owner_0c->world_8c->GetObject_5EA420(((T538150AI*)AI_52BDA0())->M_419F60()))))) {
+            || !(t = ((RGE_Static_Object*)owner_0c->world_8c->GetObject_5EA420(((T538150AI*)AI_52BDA0())->M_419F60()))))) {
         id_188 = -1;
         field_18C = world_x_38;
         field_190 = world_y_3c;
         return 1;
     }
     id_188 = t->id_04;
-    field_18C = t->field_38;
-    field_190 = t->field_3c;
+    field_18C = t->world_x_38;
+    field_190 = t->world_y_3c;
     return 1;
 }
 
@@ -3260,7 +3236,7 @@ void TRIBE_Building_Object::Resume_538200()
         int id = id_188;
         field_184 = 0;
         if (id >= 0) {
-            T538150Obj* t = ((T538150Obj*)owner_0c->world_8c->GetObject_5EA420(id));
+            RGE_Static_Object* t = ((RGE_Static_Object*)owner_0c->world_8c->GetObject_5EA420(id));
             this->Order_408370(t, field_18C, field_190, 0, 1, -1);
             return;
         }

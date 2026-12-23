@@ -1600,11 +1600,7 @@ void RGE_Static_Object::DrawSel_527B60(PTRINT area, short x, short y)
     int id, n;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     if (id_04 == g_debug_sel_id_655bc0)
-#ifndef MATCHED_NATIVE
         INT3
-#else
-        ;
-#endif
     float w, h, z;
     unsigned char color;
     if (g_game_6645c4->field_70 == 3)
@@ -3005,7 +3001,7 @@ void RGE_Static_Object::Turn_52B300(int d)
 }
 
 MATCH_FUNC(0x52B330)
-void RGE_Action_Object::SetHeldAttribute_52B330(unsigned short a, float b)
+void RGE_Action_Object::SetHeldAttribute_52B330(short a, float b)
 {
     attribute_type_u_4c = a;
     attribute_amount_held_44 = b;

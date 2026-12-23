@@ -53,7 +53,7 @@ public:
     char pad_08[4];
     RGE_Player* owner_0c;            // +0x0C
     char pad_10[0x24 - 0x10];
-    T5836B0Units* field_24;            // +0x24
+    T49AD80List* field_24;            // +0x24
     char M_52B840(int zone);
     int M_52BF20(int zone, float r);
 };
@@ -65,16 +65,6 @@ public:
 #include "ui/C_vt6213C0.hpp"   // folded: MapT4093F0, Map4090D0
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-class U4093F0 {
-public:
-    char pad_00[8];
-    RGE_Master_Static_Object* master_08;           // +0x08
-    RGE_Player* owner_0c;            // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    unsigned char Zone_52BDB0(int x, int y);
-};
 
 #undef V8
 
@@ -377,12 +367,12 @@ int RGE_Action_Transport::Reached_4093F0()
 {
     if (task_30 && task_30->terrain_0e == -1)
         return 1;
-    U4093F0* u = ((U4093F0*)actor_08);
+    RGE_Static_Object* u = ((RGE_Static_Object*)actor_08);
     RGE_Master_Static_Object* m = u->master_08;
-    int x0 = (int)(u->x_38 - m->radius_x_34 - 2.0f);
-    int y0 = (int)(u->y_3c - m->radius_y_38 - 2.0f);
-    int x1 = (int)(m->radius_x_34 + u->x_38 + 2.0f);
-    int y1 = (int)(u->y_3c + m->radius_y_38 + 2.0f);
+    int x0 = (int)(u->world_x_38 - m->radius_x_34 - 2.0f);
+    int y0 = (int)(u->world_y_3c - m->radius_y_38 - 2.0f);
+    int x1 = (int)(m->radius_x_34 + u->world_x_38 + 2.0f);
+    int y1 = (int)(u->world_y_3c + m->radius_y_38 + 2.0f);
     RGE_Map* map = u->owner_0c->world_8c->map_34;
     if (x0 < 0)
         x0 = 0;
@@ -394,11 +384,11 @@ int RGE_Action_Transport::Reached_4093F0()
         y1 = map->height - 1;
     int zone = M_409560();
     if (targetX_20 != -1.0f)
-        zone = ((U4093F0*)actor_08)->Zone_52BDB0((int)targetX_20, (int)targetY_24);
+        zone = (unsigned char)((RGE_Static_Object*)actor_08)->Sound_52BDB0((int)targetX_20, (int)targetY_24);
     for (int y = y0; y <= y1; y++) {
         for (int x = x0; x <= x1; x++) {
             if (zone != -1) {
-                if (((U4093F0*)actor_08)->Zone_52BDB0(x, y) == zone)
+                if ((unsigned char)((RGE_Static_Object*)actor_08)->Sound_52BDB0(x, y) == zone)
                     return 1;
             } else {
                 if (map->TerrainAt_481740(x, y) == 2)

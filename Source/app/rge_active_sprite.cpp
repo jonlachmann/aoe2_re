@@ -22,7 +22,6 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 // 0x41ADD0 — save: kind byte, the graphic's id (+0x72, -1 without one), the
 // draw offset, frame and owner-only flag.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-struct G41ADD0 { char pad_00[0x72]; short id_72; };
 
 // ---- from Source/app/C_vt61DDB0.cpp
 #include "C_vt61DDB0.hpp"
@@ -119,7 +118,7 @@ void RGE_Active_Sprite::Save_41ADD0(int fd)
 {
     short id;
     if (sprite_04)
-        id = ((G41ADD0*)sprite_04)->id_72;
+        id = ((RGE_Sprite*)sprite_04)->id_72;
     else
         id = -1;
     sub_4BEBD0(fd, pad_08, 1);

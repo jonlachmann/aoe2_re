@@ -236,15 +236,10 @@ class T5BF820 { public: int Id_5BF820(); };
 // the end of the current path against the player's near/far ranges; 0 when
 // all members are movable) and rebuild the layout (+0xF0, previous kept in
 // +0xEC) when the type changes or a stance is forced.
-struct TUGPath46C980 {
-    char pad_00[0xc];
-    int count_0c;                 // +0x0C
-    char pad_10[4];
-    Vector3* pts_14;              // +0x14
-};
+#include "types/ui/C_cluster_494560.h"   // folded: TUGPath46C980
 struct TUGA8_46C980 {
     char pad_00[0x10];
-    TUGPath46C980* path_10;       // +0x10
+    C_cluster_494560* path_10;       // +0x10
     int M_4A69F0();
 };
 static inline float Z46C980(const Vector3& v) { return v.z; }
@@ -1811,10 +1806,10 @@ void RGE_Unit_Group::M_46C980(int stance)
         if (type == 6)
             goto set2;
     } else {
-        TUGPath46C980* path;
-        path = (TUGPath46C980*)World()->FindPath_5EACB0(((TUGA8_46C980*)orders_A8)->M_4A69F0());
+        C_cluster_494560* path;
+        path = (C_cluster_494560*)World()->FindPath_5EACB0(((TUGA8_46C980*)orders_A8)->M_4A69F0());
         if (path || (path = ((TUGA8_46C980*)orders_A8)->path_10) != 0) {
-            Vector3* end = path->count_0c >= 2 ? &path->pts_14[path->count_0c - 1] : &g_zero_vec_66f630;
+            Vector3* end = path->count_0c >= 2 ? &((Vector3*)path->f_14)[path->count_0c - 1] : &g_zero_vec_66f630;
             Vector3 d;
             d = *end - *(Vector3*)pos_04;
             TUGPlayer46C980* pl = (TUGPlayer46C980*)World()->players_4c[player_C8];

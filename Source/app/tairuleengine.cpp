@@ -49,72 +49,51 @@ struct E410570 {
 MATCH_FUNC(0x40EBA0)
 int TAIRuleEngine::AddWord_40EBA0(const char* name, short id)
 {
-#ifndef MATCHED_NATIVE
     C_cluster_40F0C0_SymVal v;
     v.kind = 1;
     v.id = id;
     return syms.Insert_52C7B0(name, &v)->id == v.id;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x40EBE0)
 int TAIRuleEngine::AddFlag_40EBE0(int ctx, const char* name)
 {
-#ifndef MATCHED_NATIVE
     C_cluster_40F0C0_SymVal v;
     v.kind = 5;
     v.id = 1;
     return symtabs[ctx]->Insert_52C7B0(name, &v)->id == v.id;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x40EC20)
 int TAIRuleEngine::AddConst_40EC20(int a, const char* name, short value)
 {
-#ifndef MATCHED_NATIVE
     C_cluster_40F0C0_SymVal v;
     v.kind = 2;
     v.id = value;
     return symtabs[a]->Insert_52C7B0(name, &v)->id == v.id;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x40EC60)
 int TAIRuleEngine::AddFlag_40EC60(const char* name)
 {
-#ifndef MATCHED_NATIVE
     C_cluster_40F0C0_SymVal v;
     v.kind = 5;
     v.id = 1;
     return syms.Insert_52C7B0(name, &v)->id == v.id;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x40ECA0)
 int TAIRuleEngine::AddConst_40ECA0(const char* name, short id)
 {
-#ifndef MATCHED_NATIVE
     C_cluster_40F0C0_SymVal v;
     v.kind = 2;
     v.id = id;
     return syms.Insert_52C7B0(name, &v)->id == v.id;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x40ECE0)
 int TAIRuleEngine::AddOp_40ECE0(const char* name, int kind, int argc, PTRINT fn)
 {
-#ifndef MATCHED_NATIVE
     int r = AddOp_40E060(kind, argc, fn);
     if (r == -1)
         return 0;
@@ -122,15 +101,11 @@ int TAIRuleEngine::AddOp_40ECE0(const char* name, int kind, int argc, PTRINT fn)
     v.kind = 3;
     v.id = r;
     return syms.Insert_52C7B0(name, &v)->id == v.id;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x40ED40)
 int TAIRuleEngine::AddAction_40ED40(const char* name, unsigned char a, int b)
 {
-#ifndef MATCHED_NATIVE
     int r = AddAction_40E0B0(a, b);
     if (r == -1)
         return 0;
@@ -138,22 +113,15 @@ int TAIRuleEngine::AddAction_40ED40(const char* name, unsigned char a, int b)
     v.kind = 0;
     v.id = r;
     return syms.Insert_52C7B0(name, &v)->id == v.id;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x40ED90)
 int TAIRuleEngine::AddCtx_40ED90(short n)
 {
-#ifndef MATCHED_NATIVE
     int r = this->AddSet_40E2E0(n);
     if (r != -1)
         symtabs[r] = (C_cluster_40F0C0_SymTab*)new T40ED90Tab(0xd3);
     return r;
-#else
-    return -1;
-#endif
 }
 
 MATCH_FUNC(0x40EE00)
@@ -173,7 +141,6 @@ int TAIRuleEngine::ResetCtx_40EE00(int idx)
 MATCH_FUNC(0x40EEA0)
 int TAIRuleEngine::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out, char* name), PTRINT a4)
 {
-#ifndef MATCHED_NATIVE
     int i;
     ctx_1D8 = ctx;
     errorOut_3FC = (E410570*)a4;
@@ -192,9 +159,6 @@ int TAIRuleEngine::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out,
         return 0;
     }
     return 1;
-#else
-    return 0;
-#endif
 }
 
 #pragma function(memset)
@@ -202,7 +166,6 @@ int TAIRuleEngine::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out,
 MATCH_FUNC(0x40EF50)
 int TAIRuleEngine::Load_40EF50(const char* name)
 {
-#ifndef MATCHED_NATIVE
     char path[0x108];
     name_3f4 = name;
     fn_F70(path, (char*)name);
@@ -242,9 +205,6 @@ int TAIRuleEngine::Load_40EF50(const char* name)
         return 0;
     }
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // 0x40F0C0 — id of `name` in the current context's table, else a new id
@@ -252,7 +212,6 @@ int TAIRuleEngine::Load_40EF50(const char* name)
 MATCH_FUNC(0x40F0C0)
 short TAIRuleEngine::Intern_40F0C0(const char* name)
 {
-#ifndef MATCHED_NATIVE
     C_cluster_40F0C0_Sym* s = symtabs[ctx_1D8]->Find_52C8C0(name, 4);
     if (s)
         return s->id;
@@ -264,30 +223,22 @@ short TAIRuleEngine::Intern_40F0C0(const char* name)
         symtabs[ctx_1D8]->Insert_52C7B0(name, &v);
     }
     return id;
-#else
-    return -1;
-#endif
 }
 
 // Name lookup: the current context's table first, then the global one.
 MATCH_FUNC(0x40F130)
 C_cluster_40F0C0_Sym* TAIRuleEngine::Lookup_40F130(const char* name, int kind)
 {
-#ifndef MATCHED_NATIVE
     C_cluster_40F0C0_Sym* s = symtabs[ctx_1D8]->Find_52C8C0(name, kind);
     if (!s)
         s = syms.Find_52C8C0(name, kind);
     return s;
-#else
-    return 0;
-#endif
 }
 
 // Expect a ')' token.
 MATCH_FUNC(0x40F170)
 int TAIRuleEngine::Close_40F170()
 {
-#ifndef MATCHED_NATIVE
     int r = Next_40F1F0();
     if (r != 2) {
         if (r == 1)
@@ -299,16 +250,12 @@ int TAIRuleEngine::Close_40F170()
         return 0;
     }
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // Expect a word token.
 MATCH_FUNC(0x40F1B0)
 int TAIRuleEngine::Word_40F1B0()
 {
-#ifndef MATCHED_NATIVE
     int r = Next_40F1F0();
     if (r != 2) {
         if (r == 1)
@@ -320,9 +267,6 @@ int TAIRuleEngine::Word_40F1B0()
         return 0;
     }
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // Tokenizer: skips blanks, reads a new line on NUL or ';' (comment), returns
@@ -332,7 +276,6 @@ int TAIRuleEngine::Word_40F1B0()
 MATCH_FUNC(0x40F1F0)
 int TAIRuleEngine::Next_40F1F0()
 {
-#ifndef MATCHED_NATIVE
     tokp = token;
     *tokp = 0;
     state = 0;
@@ -430,9 +373,6 @@ int TAIRuleEngine::Next_40F1F0()
     }
     *tokp = 0;
     return 2;
-#else
-    return 0;
-#endif
 }
 
 // 0x40F4A0 — no #load-if level open.
@@ -460,21 +400,16 @@ int TAIRuleEngine::Top_40F4C0()
 MATCH_FUNC(0x40F4D0)
 int TAIRuleEngine::Push_40F4D0()
 {
-#ifndef MATCHED_NATIVE
     if (++depth >= 16) {
         Error_410570(0x14, 0);
         return 0;
     }
     return 1;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x40F4F0)
 int TAIRuleEngine::Leaf_40F4F0()
 {
-#ifndef MATCHED_NATIVE
     int r = Next_40F1F0();
     if (r != 2) {
         if (r == 1)
@@ -541,9 +476,6 @@ int TAIRuleEngine::Leaf_40F4F0()
         }
     }
     return Close_40F170();
-#else
-    return 0;
-#endif
 }
 
 // Expression: '(' name args... ')'. A name in table kind 1 is an operator
@@ -552,7 +484,6 @@ int TAIRuleEngine::Leaf_40F4F0()
 MATCH_FUNC(0x40F690)
 int TAIRuleEngine::Expr_40F690(int open_done)
 {
-#ifndef MATCHED_NATIVE
     int r;
     if (!open_done) {
         r = Next_40F1F0();
@@ -638,15 +569,11 @@ int TAIRuleEngine::Expr_40F690(int open_done)
         }
     }
     return Close_40F170();
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x40F8D0)
 int TAIRuleEngine::Form_40F8D0()
 {
-#ifndef MATCHED_NATIVE
     char buf[260];
     int r = Next_40F1F0();
     if (r != 2) {
@@ -741,9 +668,6 @@ int TAIRuleEngine::Form_40F8D0()
     }
     Error_410570(4, token);
     return 0;
-#else
-    return 0;
-#endif
 }
 
 // Preprocessor directives: #load-if-defined / #load-if-not-defined NAME push
@@ -752,7 +676,6 @@ int TAIRuleEngine::Form_40F8D0()
 MATCH_FUNC(0x40FCD0)
 int TAIRuleEngine::Directive_40FCD0()
 {
-#ifndef MATCHED_NATIVE
     char* t = token;
     int kind;
     if (strcmp(t, "#load-if-defined") == 0)
@@ -802,9 +725,6 @@ int TAIRuleEngine::Directive_40FCD0()
         break;
     }
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // load-random: a list of `pct "file"` pairs, optionally ending with a default
@@ -812,7 +732,6 @@ int TAIRuleEngine::Directive_40FCD0()
 MATCH_FUNC(0x40FF00)
 int TAIRuleEngine::LoadRandom_40FF00()
 {
-#ifndef MATCHED_NATIVE
     char deflt[260];
     char name[260];
     char single[260];
@@ -907,15 +826,11 @@ int TAIRuleEngine::LoadRandom_40FF00()
             break;
         }
     }
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x4101D0)
 int TAIRuleEngine::Rule_4101D0()
 {
-#ifndef MATCHED_NATIVE
     int any = 0;
     int r;
     for (;;) {
@@ -977,9 +892,6 @@ int TAIRuleEngine::Rule_4101D0()
         return 0;
     }
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // Leave an #include level: restore the outer file's reader state.

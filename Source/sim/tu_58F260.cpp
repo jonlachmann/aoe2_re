@@ -239,7 +239,7 @@ extern int g_upgrade_scan_ids_75fbec[25];
 // length-prefixed string). Under /Od the local stack slots follow the names:
 // the inner counter must be `m` to land at [ebp-0xC].
 MATCH_FUNC(0x58F260)
-C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, C_cluster_58F260_Owner* owner)
+C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, T59C600Tech* owner)
 {
     short i;
     short len;
@@ -365,7 +365,7 @@ bool C_cluster_58F260::Forward_58FAA3(short i, PTRINT a)
     if (i < 0 || i > count_4)
         return false;
     if (recs_0[i].id_28 >= 0)
-        owner_8->sink_58->Put_08(recs_0[i].id_28, a);
+        ((C_cluster_58F260_Sink*)owner_8->sink_58)->Put_08(recs_0[i].id_28, a);
     return true;
 }
 

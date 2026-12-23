@@ -325,7 +325,6 @@ int RGE_Master_Combat_Object::Copy_474F00(RGE_Master_Combat_Object* src)
 MATCH_FUNC(0x4750D0)
 int RGE_Master_Combat_Object::Load_4750D0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
 {
-#ifndef MATCHED_NATIVE
     short s;
     int i;
 
@@ -406,9 +405,6 @@ int RGE_Master_Combat_Object::Load_4750D0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     displayed_range_160 = max_range_134;
     displayed_reload_164 = reload_time_140;
     return 1;
-#else
-    return 1;
-#endif
 }
 
 // 0x475450 — text-read the type-50 (combat) record after the type-40 read:
@@ -567,11 +563,7 @@ void* RGE_Master_Combat_Object::Make_4759D0(S4778C0Arg* arg, float x, float y, f
 MATCH_FUNC(0x475AA0)
 void* RGE_Master_Combat_Object::Clone_475AA0()
 {
-#ifndef MATCHED_NATIVE
     return new TMasterCopy50_474D10(this, 1);
-#else
-    return 0;
-#endif
 }
 
 // 0x475B10 — type-50 update-from: type-40 update 0x474480, then copy the

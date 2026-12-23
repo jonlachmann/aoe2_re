@@ -127,114 +127,6 @@ public:
 struct Z403490 { char pad_00[0x660]; RGE_Sound* field_660; };
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-class U403490 {
-public:
-    virtual void u_0();
-    virtual void u_4();
-    virtual void u_8();
-    virtual void u_c();
-    virtual void u_10();
-    virtual void u_14();
-    virtual void u_18();
-    virtual void u_1c();
-    virtual void u_20();
-    virtual void u_24();
-    virtual void u_28();
-    virtual void u_2c();
-    virtual void u_30();
-    virtual void u_34();
-    virtual void u_38();
-    virtual void u_3c();
-    virtual void u_40();
-    virtual void u_44();
-    virtual void u_48();
-    virtual void u_4c();
-    virtual void u_50();
-    virtual void u_54();
-    virtual void u_58();
-    virtual void u_5c();
-    virtual void u_60();
-    virtual void u_64();
-    virtual void u_68();
-    virtual void u_6c();
-    virtual void u_70();
-    virtual void u_74();
-    virtual void u_78();
-    virtual void u_7c();
-    virtual void u_80();
-    virtual void u_84();
-    virtual void V_88(int a1, float a2);
-    virtual void u_8c();
-    virtual void u_90();
-    virtual void u_94();
-    virtual void u_98();
-    virtual void u_9c();
-    virtual void u_a0();
-    virtual void u_a4();
-    virtual void u_a8();
-    virtual void u_ac();
-    virtual void u_b0();
-    virtual void u_b4();
-    virtual void u_b8();
-    virtual void u_bc();
-    virtual void u_c0();
-    virtual void u_c4();
-    virtual void u_c8();
-    virtual void u_cc();
-    virtual void u_d0();
-    virtual void u_d4();
-    virtual void u_d8();
-    virtual void u_dc();
-    virtual void V_E0(void* t, int a2);
-    virtual void u_e4();
-    virtual void u_e8();
-    virtual void u_ec();
-    virtual void u_f0();
-    virtual void u_f4();
-    virtual void u_f8();
-    virtual void u_fc();
-    virtual void u_100();
-    virtual void u_104();
-    virtual void u_108();
-    virtual void u_10c();
-    virtual void u_110();
-    virtual void u_114();
-    virtual void u_118();
-    virtual void u_11c();
-    virtual void u_120();
-    virtual void u_124();
-    virtual void u_128();
-    virtual void u_12c();
-    virtual void u_130();
-    virtual void u_134();
-    virtual void u_138();
-    virtual void u_13c();
-    virtual void u_140();
-    virtual void u_144();
-    virtual void u_148();
-    virtual void u_14c();
-    virtual void u_150();
-    virtual void u_154();
-    virtual void u_158();
-    virtual void u_15c();
-    virtual void u_160();
-    virtual void u_164();
-    virtual void u_168();
-    virtual void u_16c();
-    virtual void V_170(int a1, int a2, int a3, int a4, int a5, int a6);
-    int id_04;                    // +0x04
-    RGE_Master_Static_Object* master_08;           // +0x08
-    RGE_Player* owner_0c;            // +0x0C
-    char pad_10[0x20 - 0x10];
-    int field_20;                 // +0x20
-    char pad_24[0x36 - 0x24];
-    unsigned char byte_36;        // +0x36
-    char pad_37[0x44 - 0x37];
-    float field_44;               // +0x44
-    char pad_48[0x4c - 0x48];
-    short field_4c;               // +0x4C
-    char M_52C240(int* x, int* y);
-};
 class H403490 { public: char pad_00[0x24c]; int field_24c; void SelectAdd_4AD680(RGE_Static_Object* t, int a2); };
 #include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
 // 0x403740 — type-3 action target point: the target's position, a free tile
@@ -513,23 +405,23 @@ char RGE_Action_Enter::Update_403250()
 MATCH_FUNC(0x403490)
 int RGE_Action_Enter::Complete_403490()
 {
-    U403490* u = ((U403490*)actor_08);
+    RGE_Static_Object* u = ((RGE_Static_Object*)actor_08);
     if (u->master_08->cls_16 == 4)
     {
         RGE_Master_Static_Object* m = target_10->master_08;
-        if (m->cls_16 != 0x34 && m->id_10 != 0x52 && u->field_44 > 0.0f &&
+        if (m->cls_16 != 0x34 && m->id_10 != 0x52 && u->attribute_amount_held_44 > 0.0f &&
             m->type_04 == 0x50)
         {
-            short type = u->field_4c;
+            short type = u->attribute_type_held_4c;
             if (type == 0xf || type == 0x10 || type == 0x11)
                 type = 0;
             if (type == 0 || type == 1 || type == 2 || type == 3 || type == 0x38)
             {
-            u->field_44 = (float)(int)(u->field_44 + 0.5f);
+            u->attribute_amount_held_44 = (float)(int)(u->attribute_amount_held_44 + 0.5f);
             actor_08->owner_0c->AddAttr_4AC310(type, actor_08->attribute_amount_held_44, 1);
-            u = ((U403490*)actor_08);
-            u->owner_0c->AddSN_4AA5D0(u->id_04, type, (int)u->field_44);
-            ((U403490*)actor_08)->V_88(-1, 0);
+            u = ((RGE_Static_Object*)actor_08);
+            u->owner_0c->AddSN_4AA5D0(u->id_04, type, (int)u->attribute_amount_held_44);
+            ((RGE_Static_Object*)actor_08)->SetHeldAttribute_52B330(-1, 0);
             }
         }
     }
@@ -544,7 +436,7 @@ int RGE_Action_Enter::Complete_403490()
     }
     unsigned char flags = actor_08->selected_36;
     actor_08->Attach_E0(t, 0);
-    if (((U403490*)actor_08)->field_20 != 0)
+    if (((RGE_Static_Object*)actor_08)->inside_obj_20 != 0)
     {
         int x, y;
         if (target_10->master_08->type_04 == 0x50 && actor_08->SoundPos_52C240(&y, &x) &&
@@ -580,7 +472,7 @@ int RGE_Action_Enter::TargetPoint_403740(float* x, float* y)
     int c[2];
     if (((RGE_Action_Object*)target_10) != 0)
     {
-        if (((T5836B0Units*)target_10->objects_24) != 0 &&
+        if (((T49AD80List*)target_10->objects_24) != 0 &&
             target_10->master_08->garrison_capacity_30 <= target_10->objects_24->count_4)
         {
             *x = target_10->world_x_38;

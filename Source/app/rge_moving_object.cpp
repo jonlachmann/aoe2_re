@@ -355,11 +355,7 @@ public:
 // declaration orders, switch vs if-chain, a shared loop counter, permute.py
 // (12 rounds, no gain), per-function pragmas.
 #include "engine-late/T5E5CF0Map.hpp"
-struct T48F990Obj {               // object found by the obstruction scan
-    char pad_00[4];
-    int id_04;                    // +0x04
-    RGE_Master_Static_Object* master_08;     // +0x08
-};
+#include "sim/C_vt627094.hpp"   // folded: Obj55FA40, U403FC0, U403490, U4093F0, T48F990Obj, T4915B0Node, T5E9D50Obj, Obj55EB60, T57B7B0Obj, T5BD640Obj, TArrUnitRef, T407650Obj, U4066B0, U628D40Obj, U6291ACObj, T5836B0Obj, U53F200, T538150Obj
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 class T48F990Quad {
 public:
@@ -412,7 +408,6 @@ struct V48F990 : Vector3 {
 // 0x4915B0 — push the candidate position *pos out of every unit found by the
 // last obstruction scan (g_scan_nodes_66e380[0..g_scan_count_66e3f4)) along the line from the
 // unit's position (+0xE4); returns the number of pushes (*pos updated when > 0).
-struct T4915B0Node { char pad_00[4]; int id_04; };
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 
 // Unit direction from a to b in the ground plane (y dropped); the facing
@@ -1598,7 +1593,6 @@ int RGE_Action_Object::GrowWaypoints_48E4F0(int n)
 MATCH_FUNC(0x48E5C0)
 void* RGE_Action_Object::CopyPath_48E5C0(int* out)
 {
-#ifndef MATCHED_NATIVE
     *out = 0;
     if (!path_108)
         return 0;
@@ -1618,15 +1612,11 @@ void* RGE_Action_Object::CopyPath_48E5C0(int* out)
         n = n->field_04;
     *out = n->step_18;
     return l;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x48E6A0)
 float RGE_Action_Object::PathDist_48E6A0()
 {
-#ifndef MATCHED_NATIVE
     if (!path_108)
         return g_flt_0_61c584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
@@ -1637,15 +1627,11 @@ float RGE_Action_Object::PathDist_48E6A0()
             return g_flt_0_61c584;
     }
     return p->Dist_4A71D0(position_E4);
-#else
-    return 0.0f;
-#endif
 }
 
 MATCH_FUNC(0x48E710)
 float RGE_Action_Object::PathDist_48E710(Vector3 pos)
 {
-#ifndef MATCHED_NATIVE
     if (!path_108)
         return g_flt_0_61c584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
@@ -1656,9 +1642,6 @@ float RGE_Action_Object::PathDist_48E710(Vector3 pos)
             return g_flt_0_61c584;
     }
     return p->Dist_4A71D0(pos);
-#else
-    return 0.0f;
-#endif
 }
 
 // 0x48E790 — vtable +0x208: new point list with the path from the unit to
@@ -1669,7 +1652,6 @@ float RGE_Action_Object::PathDist_48E710(Vector3 pos)
 MATCH_FUNC(0x48E790)
 void* RGE_Action_Object::PathTo_48E790(int* pt, int a2, PTRINT a3)
 {
-#ifndef MATCHED_NATIVE
     int* zid = (&this->sound_id_70);
     if (*zid == -1) {
         RGE_Game_World* w = owner_0c->world_8c;
@@ -1692,9 +1674,6 @@ void* RGE_Action_Object::PathTo_48E790(int* pt, int a2, PTRINT a3)
         return 0;
     g_path_finder_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, pt[0], pt[1], this, a2, a3, 0, -1, -1, l, 0);
     return l;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x48E8F0)
@@ -2169,7 +2148,6 @@ static inline short Class48F990(RGE_Action_Object* t) { return ((RGE_Master_Stat
 WIP_FUNC(0x48F990)
 int RGE_Action_Object::FollowPath_48F990()
 {
-#ifndef MATCHED_NATIVE
     if (IsMode_52C620(2))
         return 1;
     float dt = OW48->DeltaSec_5EB2F0();
@@ -2652,7 +2630,7 @@ int RGE_Action_Object::FollowPath_48F990()
                 }
                 if (added > 0) {
                     for (i = 0; i < g_scan_count_66e3f4; i++) {
-                        T48F990Obj* h = (T48F990Obj*)g_scan_nodes_66e380[i]->unit_8;
+                        RGE_Static_Object* h = (RGE_Static_Object*)g_scan_nodes_66e380[i]->unit_8;
                         if (h && (P48->field_24 < 0 || h->id_04 != P48->field_24)) {
                             RGE_Action_Object* u =
                                 (RGE_Action_Object*)sub_48BF10((PTRINT)OW48->GetObject_5EA420(h->id_04));
@@ -2719,9 +2697,6 @@ int RGE_Action_Object::FollowPath_48F990()
             UpdateSpeed_491CF0(&cur, 0, clamped);
         return 0;
     }
-#else
-    return 0;
-#endif
 }
 
 // WIP: only the frame slots of d and len are swapped (original len at
@@ -2749,7 +2724,7 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
         lo.z = p.z - master_08->radius_y_38;
         hi.x = p.x + master_08->radius_x_34;
         hi.z = p.z + master_08->radius_y_38;
-        T4915B0Node* n = ((T4915B0Node*)h->unit_8);
+        RGE_Static_Object* n = ((RGE_Static_Object*)h->unit_8);
         if (n == 0)
             continue;
         RGE_Action_Object* o = (RGE_Action_Object*)sub_48BF10((PTRINT)owner_0c->world_8c->GetObject_5EA420(n->id_04));
@@ -2997,7 +2972,7 @@ int RGE_Action_Object::UseC8_4921D0()
 MATCH_FUNC(0x4921F0)
 int RGE_Action_Object::M_4921F0()
 {
-    char* q = ((T4921F0*)master_08)->field_18;
+    char* q = ((char*)((RGE_Master_Static_Object*)master_08)->standing_graphic_18);
     if (q != 0) {
         SetGraphic_52A380((PTRINT)q);
         return 1;

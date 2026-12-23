@@ -172,16 +172,6 @@ public:
 extern float g_repair_dist_7409d8;
 class RGE_Action_Object;
 #include "engine-late/C_vt62D238.hpp"   // folded: T548BC0World
-class T548BC0Player {
-public:
-    virtual void p000(); virtual void p004(); virtual void p008(); virtual void p00c();
-    virtual void p010(); virtual void p014(); virtual void p018();
-    virtual int Ally_1C(int player);                          // +0x1C
-    char pad_04[0x8c - 0x04];
-    RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
-    int id_9c;                    // +0x9C
-};
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 #include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 class T548BC0List {
@@ -392,7 +382,7 @@ char TRIBE_Action_Repair::Update_548BC0()
         SetState_4015F0(1);
         return 0;
     }
-    if (target_10 && !((T548BC0Player*)actor_08->owner_0c)->Ally_1C(target_10->owner_0c->player_id)
+    if (target_10 && !((RGE_Player*)actor_08->owner_0c)->IsSelf_4AAEE0(target_10->owner_0c->player_id)
         && target_10->owner_0c->player_id) {
         SetTarget_402960(0);
         SetState_4015F0(1);

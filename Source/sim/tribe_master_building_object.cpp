@@ -293,7 +293,6 @@ int TRIBE_Master_Building_Object::Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sou
 MATCH_FUNC(0x596720)
 int TRIBE_Master_Building_Object::Read_596720(void* f, PTRINT a2, PTRINT a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     short s1c0;
     short s1c4;
     short s1bc;
@@ -322,9 +321,6 @@ int TRIBE_Master_Building_Object::Read_596720(void* f, PTRINT a2, PTRINT a3, int
     can_burn_1ce = (char)s1ce;
     garrison_type_200 = (char)s200;
     return 1;
-#else
-    return 1;
-#endif
 }
 
 MATCH_FUNC(0x5968C0)

@@ -577,7 +577,6 @@ int RGE_Master_Static_Object::Copy_477EA0(RGE_Master_Static_Object* src)
 MATCH_FUNC(0x4781E0)
 int RGE_Master_Static_Object::Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
 {
-#ifndef MATCHED_NATIVE
     short len8;
     short s3_0, s3_1, s3_2, s3_3;
     short s2_0, s2_1, s2_2, s2_3;
@@ -712,9 +711,6 @@ int RGE_Master_Static_Object::Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     dying_graphic_20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
     undead_graphic_24 = s2_3 >= 0 ? tbl2[s2_3] : 0;
     return 1;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x4788C0)

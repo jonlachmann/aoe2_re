@@ -915,7 +915,7 @@ int C_cluster_542410::M_542680()
     int r = (this)->Rate_542410();
     if (r)
         return r;
-    return ((Cb53F040*)((*(Aa53F020 **)&this->unit_08))->field_08)->field_18;
+    return ((int)((RGE_Master_Static_Object*)((*(Aa53F020 **)&this->unit_08))->field_08)->standing_graphic_18);
 }
 
 // WIP: register roles only (as 0x549480): the DropId result should take ecx

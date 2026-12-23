@@ -194,10 +194,6 @@ class T4DB790 { public: void ShowPause_4DB790(int a, PTRINT b); };
 struct Fg5CFScore {
     int Best_5D1F20(unsigned char tag);
 };
-struct Fg5CFPlayer {
-    char pad_00[0x84];
-    Fg5CFScore* score_84;         // +0x84
-};
 
 // 0x5CF810 — outside scenario games (0x421D60 != 1): reset every player's
 // team byte to 1, then give each unteamed valid player and its mutually
@@ -560,17 +556,17 @@ T5C8FF0Obj29C* TRIBE_World::Copy29C_5CF620(int id)
 MATCH_FUNC(0x5CF6E0)
 int TRIBE_World::Score_5CF6E0(short id)
 {
-    Fg5CFPlayer* p = 0;
+    RGE_Player* p = 0;
     if (id > 0 && id < player_count_48)
-        p = (Fg5CFPlayer*)players_4c[id];
+        p = (RGE_Player*)players_4c[id];
     if (p == 0)
         return -1;
-    if (p->score_84 == 0)
+    if (((Fg5CFScore*)p->score_84) == 0)
         return -1;
-    p->score_84->Best_5D1F20(0);
-    int a = p->score_84->Best_5D1F20(0x1f);
-    p->score_84->Best_5D1F20(1);
-    return p->score_84->Best_5D1F20(0x50) + a;
+    ((Fg5CFScore*)p->score_84)->Best_5D1F20(0);
+    int a = ((Fg5CFScore*)p->score_84)->Best_5D1F20(0x1f);
+    ((Fg5CFScore*)p->score_84)->Best_5D1F20(1);
+    return ((Fg5CFScore*)p->score_84)->Best_5D1F20(0x50) + a;
 }
 
 // 0x5CF750 — is player `id` the sole leader of its team (team > 1): no

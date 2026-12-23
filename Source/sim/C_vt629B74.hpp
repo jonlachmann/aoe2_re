@@ -31,10 +31,10 @@ struct Player629B74 {
     char pad_a3[0x1068 - 0xa3];
     char* ai_1068;           // +0x1068 AI player (tactical module at +0x40E4)
 };
-struct ScorePlayer5C30C0;
+class RGE_Player;
 struct Ai629B74 {
     char pad_00[0xf0];
-    ScorePlayer5C30C0* player_f0; // +0x0F0 (+0x84 victory conditions, 0x56E5E0)
+    RGE_Player* player_f0; // +0x0F0 (+0x84 victory conditions, 0x56E5E0)
     char pad_f4[0x5278 - 0xf4];
     Player629B74* player_5278;    // +0x5278
 };

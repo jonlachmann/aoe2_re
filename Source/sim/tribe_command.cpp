@@ -154,9 +154,9 @@ struct T58ACE0Tech { char pad_00[0x70]; char b70; };
 MATCH_FUNC(0x58ACE0)
 void TRIBE_Command::DoCreate_58ACE0(T62AAE0Cmd04* c)
 {
-    if (((T58ACE0Tech**)((RGE_Player*)world_4->players_4c[c->player])->masters_74)[c->id]->b70 == 1)
+    if (((T58ACE0Tech**)((RGE_Player*)((T62AAE0Player**)world_4->players_4c)[c->player])->masters_74)[c->id]->b70 == 1)
         c->r = 9.0f;
-    ((RGE_Player*)world_4->players_4c[c->player])->Make_4AD4F0(c->id, c->x, c->y, c->r, 1);
+    ((RGE_Player*)((T62AAE0Player**)world_4->players_4c)[c->player])->Make_4AD4F0(c->id, c->x, c->y, c->r, 1);
 }
 
 #include "sim/T58AD40Action.hpp"   // T58AD40Action
@@ -172,8 +172,8 @@ MATCH_FUNC(0x58AD40)
 void TRIBE_Command::DoTrain_58AD40(T62AAE0Cmd64* c)
 {
     Target_43E480(c->id, -1, -1.0f, -1.0f);
-    ((T58AD40Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a, 0);
-    T58AD40Unit* o = (T58AD40Unit*)world_4->Get_5EA420(c->id);
+    ((T58AD40Player*)((T62AAE0Player**)world_4->players_4c)[c->player])->SubCosts_5A3830(c->a, 0);
+    T58AD40Unit* o = (T58AD40Unit*)world_4->GetObject_5EA420(c->id);
     if (o) {
         o->f220 = 0;
         T58AD40Tech* t = o->owner_c->techs_74[c->a];
@@ -193,7 +193,7 @@ void TRIBE_Command::DoTrain_58AD40(T62AAE0Cmd64* c)
             }
         }
     }
-    T58AD40Owner* p = (T58AD40Owner*)world_4->players_4c[c->player];
+    T58AD40Owner* p = (T58AD40Owner*)((T62AAE0Player**)world_4->players_4c)[c->player];
     if (p)
         p->M_16C(0, c->a, c->id, c->b);
 }
@@ -237,8 +237,8 @@ MATCH_FUNC(0x58AEC0)
 void TRIBE_Command::DoResearch_58AEC0(T62AAE0Cmd64* c)
 {
     Target_43E480(c->id, -1, -1.0f, -1.0f);
-    ((T58AD40Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a, 1);
-    T58AEC0Unit* o = (T58AEC0Unit*)world_4->Get_5EA420(c->id);
+    ((T58AD40Player*)((T62AAE0Player**)world_4->players_4c)[c->player])->SubCosts_5A3830(c->a, 1);
+    T58AEC0Unit* o = (T58AEC0Unit*)world_4->GetObject_5EA420(c->id);
     if (o) {
         o->f220 = 0;
         if (o->type_8->type == 0x50 && o->state_48 == 2 && o->owner_c->avail_102c->rows_0[c->a].w4 == 1
@@ -254,7 +254,7 @@ void TRIBE_Command::DoResearch_58AEC0(T62AAE0Cmd64* c)
             }
         }
     }
-    T58AEC0Owner* p = (T58AEC0Owner*)world_4->players_4c[c->player];
+    T58AEC0Owner* p = (T58AEC0Owner*)((T62AAE0Player**)world_4->players_4c)[c->player];
     if (p)
         p->Fail_178(c->a, c->id, -1, c->b);
 }
@@ -284,10 +284,10 @@ MATCH_FUNC(0x58B050)
 void TRIBE_Command::DoBuild_58B050(T62AAE0Cmd66* c)
 {
     if (c->player > 0)
-        ((T58B050Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a4, 0);
+        ((T58B050Player*)((T62AAE0Player**)world_4->players_4c)[c->player])->SubCosts_5A3830(c->a4, 0);
     int count = c->count;
     int* ids = c->ids;
-    T58B050Player* p = (T58B050Player*)world_4->players_4c[c->player];
+    T58B050Player* p = (T58B050Player*)((T62AAE0Player**)world_4->players_4c)[c->player];
     if (!p)
         return;
     if (c->a4 == -1)
@@ -433,7 +433,7 @@ struct T58B360Cmd {               // command 105 (0x69): count, player, two tile
 #define PF(o) (*(float*)(c + (o)))
 #define PI(o) (*(int*)(c + (o)))
 #define PS(o) (*(short*)(c + (o)))
-#define world_4x ((T62AAE0XWorld*)(T62AAE0World*)world_4)
+#define world_4x ((T62AAE0XWorld*)(RGE_Game_World*)world_4)
 #include "sim/C_vt627094.hpp"   // folded: T58B360Obj
 class T58B5F0Player : public T62AAE0XBPlayer {
 public:
@@ -448,7 +448,7 @@ void TRIBE_Command::DoWall_58B360(T58B360Cmd* c)
     int count = c->count;
     int* ids = c->ids;
     Target_43E710(ids, count, -1, (float)c->x0, (float)c->y0);
-    T58B5F0Player* p = (T58B5F0Player*)(T62AAE0Player*)world_4->players_4c[c->player];
+    T58B5F0Player* p = (T58B5F0Player*)(T62AAE0Player*)((T62AAE0Player**)world_4->players_4c)[c->player];
     if (!p)
         return;
     if (c->tech == -1)
@@ -1524,8 +1524,8 @@ void TRIBE_Command::SendTrain_58D8D0(int player, int id, int a, int b)
     p->kind = 0x64;
     p->a = (short)a;
     if (Submit_43D4A0(p, 0x10, player)) {
-        world_4->players_4c[player]->AddCosts_5A3780(a, 0);
-        TRIBE_Building_Object* o = world_4->Get_5EA420(id);
+        ((T62AAE0Player**)world_4->players_4c)[player]->AddCosts_5A3780(a, 0);
+        TRIBE_Building_Object* o = ((TRIBE_Building_Object*)world_4->GetObject_5EA420(id));
         if (o)
             o->f_220 = 1;
     }
@@ -1685,7 +1685,7 @@ void TRIBE_Command::SendBuild_58DB40(int player, int* ids, int count, int a4, in
     p->a7 = a7;
     p->player = (char)player;
     if (Submit_43D4A0(p, size, player))
-        world_4->players_4c[player]->AddCosts_5A3780(a4, 0);
+        ((T62AAE0Player**)world_4->players_4c)[player]->AddCosts_5A3780(a4, 0);
 }
 
 struct T62AAE0XC69 {              // 0x69, 0x10 + 4*n bytes
@@ -1877,12 +1877,8 @@ void TRIBE_Command::SendSpies_58DFD0(short a)
     p->kind = 0x67;
     p->a = a;
     p->sub = 0xa;
-#ifndef MATCHED_NATIVE
     if (Submit_43D4A0(p, 0x10, a))
         world_4x->players_4c[a]->Add_5A3760(3, g_flt_400_62aadc);
-#else
-    Submit_43D4A0(p, 0x10, a);
-#endif
 }
 
 // 0x58E030 — command 0x67 sub-kind 0x0B.

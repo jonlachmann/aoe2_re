@@ -359,7 +359,6 @@ int RGE_Master_Moving_Object::Copy_4774C0(RGE_Master_Moving_Object* src)
 MATCH_FUNC(0x477570)
 int RGE_Master_Moving_Object::Load_477570(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
 {
-#ifndef MATCHED_NATIVE
     short a;
     short b;
 
@@ -390,9 +389,6 @@ int RGE_Master_Moving_Object::Load_477570(int fd, RGE_Sprite** tbl2, RGE_Sound**
     max_yaw_stationary_F4 = 3.402823466e+38F;
     ((C_vt620D6C_VT*)this)->InitTurning_50();
     return 1;
-#else
-    return 1;
-#endif
 }
 
 // 0x4776E0 — text-read the type-30 (moving) record after the type-20 read;

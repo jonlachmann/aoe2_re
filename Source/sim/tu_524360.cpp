@@ -71,7 +71,6 @@ static inline float SpritePeriod(RGE_Sprite* s) { return s->frame_duration_68; }
 MATCH_FUNC(0x524420)
 T524Node* C_cluster_524360::Add_524420(RGE_Sprite* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6)
 {
-#ifndef MATCHED_NATIVE
     if (x < 0.0f)
         x = 0;
     else {
@@ -146,9 +145,6 @@ T524Node* C_cluster_524360::Add_524420(RGE_Sprite* sprite, float x, float y, int
     n->slot_18 = -1;
     Play_524F30(n);
     return n;
-#else
-    return 0;
-#endif
 }
 
 // 0x524690 — 0x524420 for world sprite `id` (0 when out of range / unset).

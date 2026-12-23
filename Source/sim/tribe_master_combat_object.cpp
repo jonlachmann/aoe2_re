@@ -246,7 +246,6 @@ int TRIBE_Master_Combat_Object::Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound
 MATCH_FUNC(0x597FC0)
 int TRIBE_Master_Combat_Object::Read_597FC0(void* f, PTRINT a2, PTRINT a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     short c182;
     short c190;
     int b1b0;
@@ -291,9 +290,6 @@ int TRIBE_Master_Combat_Object::Read_597FC0(void* f, PTRINT a2, PTRINT a3, int a
         }
     }
     return 1;
-#else
-    return 1;
-#endif
 }
 
 MATCH_FUNC(0x5981A0)

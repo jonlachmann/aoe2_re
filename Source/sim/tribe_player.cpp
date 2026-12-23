@@ -2573,7 +2573,6 @@ char TRIBE_Player::Cmd_59ED30(short id, float x, float y, int a4)
 MATCH_FUNC(0x59EE50)
 char TRIBE_Player::Cmd_59EE50(short id, int a2, int a3, int a4, int a5)
 {
-#ifndef MATCHED_NATIVE
     TB5Proto* p = ((TB5Proto**)masters_74)[id];
     if (!p || !p->b_5a)
         return 0;
@@ -2587,9 +2586,6 @@ char TRIBE_Player::Cmd_59EE50(short id, int a2, int a3, int a4, int a5)
         ((T59ED30Proto*)((TB5Proto**)masters_74)[0x76])->Hook_30(this);
     ((TB5World68*)world_8c->sim_68)->SendWall_58DBF0(objs, n, id, a2, a3, a4, a5);
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // 0x59EF10 — command 0x65 for the +0x1A4 object when it is a building.
@@ -2932,7 +2928,6 @@ char TRIBE_Player::CanAfford_59F7F0(short id, short* why, float mult, int noPop,
 MATCH_FUNC(0x59F980)
 char TRIBE_Player::Can_59F980(int id, float f, int b)
 {
-#ifndef MATCHED_NATIVE
     if (CanAfford_59F7F0(id, 0, f, b, 0, 0))
     {
         RGE_Master_Static_Object* t = (RGE_Master_Static_Object*)masters_74[(short)id];
@@ -2948,9 +2943,6 @@ char TRIBE_Player::Can_59F980(int id, float f, int b)
         return 1;
     }
     return 0;
-#else
-    return 0;
-#endif
 }
 
 #pragma function(memset)
@@ -2972,11 +2964,7 @@ void TRIBE_Player::AddCost_59FA00(short id)
 MATCH_FUNC(0x59FA60)
 char TRIBE_Player::Can_59FA60(PTRINT id, PTRINT a, int b, int c)
 {
-#ifndef MATCHED_NATIVE
     return ((EJ_Player552*)this)->list_102c->CanAfford_590AFF(id, a, b, c);   // TRIBE_Player +0x102C
-#else
-    return 0;
-#endif
 }
 
 #pragma function(memset)
@@ -3595,13 +3583,9 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
 MATCH_FUNC(0x5A19A0)
 int TRIBE_Player::Load_5A19A0()
 {
-#ifndef MATCHED_NATIVE
     if (view_1068 == 0)
         return 0;
     return view_1068->plan_3818.Load_56F3B0();
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x5A19C0)
@@ -3982,7 +3966,6 @@ void TRIBE_Player::Flags_5A2640()
 WIP_FUNC(0x5A2800)
 int TRIBE_Player::GetHelp_5A2800(int a1, PTRINT a2, int a3, int a4, int a5, int* cursor, int* help)
 {
-#ifndef MATCHED_NATIVE
     T5A2800Self* self = (T5A2800Self*)this;
     int mode = g_game_6645c4->game_state_1DC;
     int base = 0;
@@ -4360,9 +4343,6 @@ garrison:
         *cursor = 14;
     *help = str + bonus;
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // 0x5A3480 / 0x5A3500 — wrap base 0x4ACFC0 / 0x4AD150 with 0x537610 before

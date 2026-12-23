@@ -93,7 +93,7 @@ class T62AAE0XGroup;
 
 // T62AAE0X (the former view of this class) is folded into TRIBE_Command; the
 // executors below see the world and the objects through these views:
-#define world_4x ((T62AAE0XWorld*)(T62AAE0World*)world_4)
+#define world_4x ((T62AAE0XWorld*)(RGE_Game_World*)world_4)
 #define FindX(id) ((T62AAE0XObj*)Find_43A700(id))
 
 #define PB(o) (*(unsigned char*)(c + (o)))

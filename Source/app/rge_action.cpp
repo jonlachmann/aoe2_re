@@ -337,11 +337,7 @@ int RGE_Action::Init_4097C0(RGE_Action_Object* a1)
 MATCH_FUNC(0x409810)
 RGE_Action_List* RGE_Action::MakeActionList_409810(PTRINT a1)
 {
-#ifndef MATCHED_NATIVE
     return (RGE_Action_List*)new N409810(this->actor_08);
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x409880)

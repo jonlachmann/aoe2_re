@@ -898,9 +898,9 @@ void TRIBE_Scenario::Refresh_5C1C30(int apply)
                     v->AddNoneLeft_5D1390(1, conds_1b8c[q][k].obj_type_00, 0);
                 else if (conds_1b8c[q][k].player_08 && conds_1b8c[q][k].obj_type_00)
                     v->AddLost_5D1350(1, conds_1b8c[q][k].obj_type_00, conds_1b8c[q][k].amount_24,
-                                      (ScorePlayer5C30C0*)((TRIBE_Player**)world_08->players_4c)[conds_1b8c[q][k].player_08]);
+                                      (RGE_Player*)((TRIBE_Player**)world_08->players_4c)[conds_1b8c[q][k].player_08]);
                 else if (conds_1b8c[q][k].player_08)
-                    v->AddDefeated_5D13C0(1, (ScorePlayer5C30C0*)((TRIBE_Player**)world_08->players_4c)[conds_1b8c[q][k].player_08]);
+                    v->AddDefeated_5D13C0(1, (RGE_Player*)((TRIBE_Player**)world_08->players_4c)[conds_1b8c[q][k].player_08]);
                 else if (self->GetObject_00(conds_1b8c[q][k].obj_2c))
                     v->AddKeep_5D1320(1, (RGE_Static_Object*)self->GetObject_00(conds_1b8c[q][k].obj_2c));
             }
@@ -1003,7 +1003,6 @@ MATCH_FUNC(0x5C2370)
 TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TRIBE_Master_Building_Object* master, TlUnit62B214* target,
                                          int a4, int a5, int a6, short action, int a8)
 {
-#ifndef MATCHED_NATIVE
     int flag = 0;
 
     if ((a8 == 1 || action == 3) && target != 0 && Allied_5C2370(actor, target) && target->owner->id != 0
@@ -1247,9 +1246,6 @@ skip:
         return 0;
     }
     return Find_58A3C0(actor, master, target, a4, a5, a6, -1, 0);
-#else
-    return 0;
-#endif
 }
 
 // 0x5C3070 — slot 2 task lookup: a task whose +6 type word is 0x68 asks for

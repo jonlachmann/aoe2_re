@@ -169,7 +169,6 @@ int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, PTRINT id
 MATCH_FUNC(0x550870)
 int T5502B0List::Add_550870(int type, int arg)
 {
-#ifndef MATCHED_NATIVE
     if (ai_5c0->diplo_f0->types_74[type]->type != 0x50)
         return 0;
     if (counts_5c4[type] > 0)
@@ -177,9 +176,6 @@ int T5502B0List::Add_550870(int type, int arg)
     count_f24++;
     counts_5c4[type]++;
     return Add_40B1A0(ai_5c0->diplo_f0, type, 0, -1, 1, arg);
-#else
-    return 0;
-#endif
 }
 
 // 0x5508F0 — the per-type count at +0x5C4 (rule-engine context 0x741F64

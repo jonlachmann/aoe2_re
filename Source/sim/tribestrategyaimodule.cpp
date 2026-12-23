@@ -563,7 +563,7 @@ int TribeStrategyAIModule::Update_56E5E0(int a1)
     if (++this->f334 >= 0) {
         this->f334 = 0;
         int kind = 0xb;
-        ScoreNode5C30C0* n = this->ai_f0->player_f0->score->Node_5D17B0(0);
+        ScoreNode5C30C0* n = ((RGE_Victory_Conditions*)this->ai_f0->player_f0->score_84)->Node_5D17B0(0);
         if (n) {
             kind = n->type;
             if (n->obj_28) {

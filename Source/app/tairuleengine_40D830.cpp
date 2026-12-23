@@ -546,7 +546,6 @@ int TAIRuleEngine::Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx)
 MATCH_FUNC(0x40E830)
 int TAIRuleEngine::Fire_40E830(C_cluster_40F0C0_RuleNodes* r)
 {
-#ifndef MATCHED_NATIVE
     int i = 0;
     while (i < r->lhs_end) {
         if (!Eval_40E710(r, &i))
@@ -557,7 +556,4 @@ int TAIRuleEngine::Fire_40E830(C_cluster_40F0C0_RuleNodes* r)
         ops2[n->id].Call_409EC0(n->arg[0], n->arg[1], n->arg[2], n->arg[3]);
     }
     return 1;
-#else
-    return 0;
-#endif
 }

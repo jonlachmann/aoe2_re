@@ -212,17 +212,6 @@ static inline C_vt629C5C_Owner* AcG5787C0_31(TribeTacticalAIModule* p) { return 
 
 // Local views for 0x57B7B0.
 class T57B7B0Action { public: int Id_412BD0(); };
-class T57B7B0Obj {
-public:
-    PTRINT vtbl_00;
-    int id_4;                     // +0x4
-    RGE_Master_Static_Object* type_8;          // +0x8
-    char pad_0c[0x40 - 0x0c];
-    float z_40;                   // +0x40
-    float f44;                    // +0x44
-    T57B7B0Action* Owner_52BDA0();
-    float Dist_52B510(float x, float y, float z);
-};
 
 static inline int ContainsRef(T629C5CList& l, const int& v)
 {
@@ -266,7 +255,7 @@ typedef void (__cdecl *FnLog579600)(void* self, const char* fmt, int id);
 #undef Act579AF0
 
 // 0x57BA60 — is unit id's current action of the given kind?
-struct T57BA60Retask { char pad_00[0x8c]; C_vt629C5C_Clock* objects_8c; };
+struct T57BA60Retask { char pad_00[0x8c]; RGE_Game_World* objects_8c; };
 
 #include "sim/tribetacticalaimodule_5795F0_tribetacticalaimodule_580B60_shared.hpp"   // S57BAC0Ord, S57BAC0Pt, S57BAC0Ent, S57BAC0Arr, S57BAC0Quad
 #define S57BAC0_V4(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
@@ -689,7 +678,7 @@ void TribeTacticalAIModule::SetSn_579660(int i, int v)
         float fc = 1.0f;          // 0x13, 0x14
         int add = 0;              // 0x68
         float fd = 1.0f;          // 0xE3, 0xE4
-        switch (player_f4->info_f0->clock_8c->Difficulty_5EA3A0()) {
+        switch (player_f4->info_f0->clock_8c->Get194_5EA3A0()) {
         case 1:
             if (g_game_6645c4->Get928_421760() == 1) {
                 fb = 0.8f;
@@ -804,7 +793,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, PTRINT other
         if (b && Own579AF0(b)->id_9c == player_f4->info_f0->id_9c && Act579AF0(b)) {
             RGE_Action_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(Act579AF0(b)->Target_412C00());
             if (t)
-                player_f4->info_f0->clock_8c->cmd_68->SendDelete_58E080(t);
+                ((T629C5CCmd*)player_f4->info_f0->clock_8c->sim_68)->SendDelete_58E080(t);
         }
         return;
     }
@@ -832,9 +821,9 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, PTRINT other
         if (Own579AF0(att)->id_9c) {
             if ((list_f8.Contains(id) && !list_108.Contains(id))
                 || (Act579AF0(victim) && Act579AF0(victim)->Id_412BD0() != 0x2c1)) {
-                if (player_f4->info_f0->clock_8c->Difficulty_5EA3A0() == 3)
+                if (player_f4->info_f0->clock_8c->Get194_5EA3A0() == 3)
                     Sn(104) -= 2;
-                else if (player_f4->info_f0->clock_8c->Difficulty_5EA3A0() == 4)
+                else if (player_f4->info_f0->clock_8c->Get194_5EA3A0() == 4)
                     Sn(104)--;
                 else
                     ((TribeTacticalAIModule*)((char*)player_f4 + 0x40e4))->EndAttackDelay_580680(3);
@@ -853,7 +842,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, PTRINT other
                 player_f4->diplo_1348.Add_40CD50(Own579AF0(att)->id_9c, 0, Sn(178));
             }
         } else if (player_f4->info_f0->Rel_1c(Own579AF0(att)->id_9c) == 1
-                   && player_f4->info_f0->clock_8c->players_4c[Own579AF0(att)->id_9c]->Rel_18(
+                   && ((C_vt629C5C_World**)player_f4->info_f0->clock_8c->players_4c)[Own579AF0(att)->id_9c]->Rel_18(
                           player_f4->info_f0->id_9c) == 1) {
             player_f4->diplo_1348.Set_40CFB0(Own579AF0(att)->id_9c, 1);
             player_f4->diplo_1348.Set_40CE70(Own579AF0(att)->id_9c, 0, 0x64);
@@ -865,7 +854,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, PTRINT other
             pl->sites_1658.AddTile_565470(0, (int)victim->world_x_38, (int)victim->world_y_alias_3c,
                                           (unsigned char)Own579AF0(att)->id_9c,
                                           (unsigned char)pl->info_f0->id_9c, 0, 0,
-                                          pl->info_f0->clock_8c->time_10, -1);
+                                          pl->info_f0->clock_8c->world_time_10, -1);
         }
         if (Type579AF0(victim)->cls_16 == 4) {
             M_5815E0(victim->id_04, att->id_04);
@@ -950,7 +939,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, PTRINT other
             if (sent >= cnt)
                 return;
             if (k > 1 && timeGetTime() - t0
-                > (unsigned int)(player_f4->retask_5278->objects_8c->f24 * 10.0f))
+                > (unsigned int)(player_f4->retask_5278->objects_8c->game_speed_24 * 10.0f))
                 return;
             RGE_Action_Object* u = player_f4->retask_5278->objects_8c->GetObject_5EA420(list_cb8.AtG(k));
             if (!u || !Act579AF0(u))
@@ -1202,36 +1191,32 @@ int TribeTacticalAIModule::PickNear_57B420(int mode, int* pt, int flag)
 MATCH_FUNC(0x57B7B0)
 int TribeTacticalAIModule::Nearest_57B7B0(int* pt)
 {
-#ifndef MATCHED_NATIVE
     int best = -1;
     float bestD = 0.0f;
     for (int i = 0; i < list_f8.count; i++) {
         if (ContainsRef(list_cc8, list_f8.AtG(i)))
             continue;
-        T57B7B0Obj* o = (T57B7B0Obj*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(i));
-        if (!o || !o->Owner_52BDA0())
+        RGE_Static_Object* o = (RGE_Static_Object*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(i));
+        if (!o || !o->GetAI_52BDA0())
             continue;
-        short t = o->type_8->id_10;
+        short t = o->master_08->id_10;
         if (t == 0x103 || t == 0xd6)
             continue;
-        if (o->f44 > 7.0f)
+        if (o->attribute_amount_held_44 > 7.0f)
             continue;
-        if (o->Owner_52BDA0()->Id_412BD0() == 0x2be || o->Owner_52BDA0()->Id_412BD0() == 0x2ce
-            || o->Owner_52BDA0()->Id_412BD0() == 0x2bc || o->Owner_52BDA0()->Id_412BD0() == 0x2cd)
+        if (((T57B7B0Action*)o->GetAI_52BDA0())->Id_412BD0() == 0x2be || ((T57B7B0Action*)o->GetAI_52BDA0())->Id_412BD0() == 0x2ce
+            || ((T57B7B0Action*)o->GetAI_52BDA0())->Id_412BD0() == 0x2bc || ((T57B7B0Action*)o->GetAI_52BDA0())->Id_412BD0() == 0x2cd)
             continue;
-        float d = o->Dist_52B510((float)pt[0], (float)pt[1], o->z_40);
+        float d = o->Dist_52B510((float)pt[0], (float)pt[1], o->world_z_40);
         if (best == -1) {
-            best = o->id_4;
+            best = o->id_04;
             bestD = d;
         } else if (bestD > d) {
-            best = o->id_4;
+            best = o->id_04;
             bestD = d;
         }
     }
     return best;
-#else
-    return -1;
-#endif
 }
 
 MATCH_FUNC(0x57BA60)
@@ -1975,7 +1960,6 @@ void TribeTacticalAIModule::Assign_57E250()
 MATCH_FUNC(0x57E4E0)
 int TribeTacticalAIModule::Collect_57E4E0()
 {
-#ifndef MATCHED_NATIVE
     T629C5CList* out = &list_cb8;
     out->count = 0;
     int n = 0;
@@ -1991,9 +1975,6 @@ int TribeTacticalAIModule::Collect_57E4E0()
         n++;
     }
     return n;
-#else
-    return 0;
-#endif
 }
 
 // 0x57E780 — rebuild the 0x66..0x6A groups: disband empty 0x66/0x67 groups,
@@ -2265,7 +2246,6 @@ int TribeTacticalAIModule::Collect_57F9E0()
 MATCH_FUNC(0x57FC20)
 T629C5CGroup* TribeTacticalAIModule::NewGroup_57FC20(int numbered)
 {
-#ifndef MATCHED_NATIVE
     T629C5CGroup* g = new T629C5CGroup;
     if (!g)
         return 0;
@@ -2281,9 +2261,6 @@ T629C5CGroup* TribeTacticalAIModule::NewGroup_57FC20(int numbered)
         group_count_c78++;
     }
     return g;
-#else
-    return 0;
-#endif
 }
 
 // 0x57FCD0 — unlink and delete the group with this id.

@@ -163,14 +163,6 @@ public:
 // player whose type matches the unit type's +0x108 (code 8 via slot +0x58);
 // else move to the point (code 0xB) / work a live (state 2) object (code 4).
 class U6291ACMaster { public: char pad_00[0x10]; short id_10; char pad_12[0x108 - 0x12]; short drop_108; };
-class U6291ACObj {
-public:
-    char pad_00[8];
-    U6291ACMaster* master_08;     // +0x08
-    void* player_0c;              // +0x0C
-    char pad_10[0x48 - 0x10];
-    unsigned char state_48;       // +0x48
-};
 
 #undef T54B2B0_P4
 #undef T54B2B0_P8
@@ -221,7 +213,7 @@ extern void __stdcall sub_4098D0(void* a1);
 
 // Type-5 (gather) action view used by its slots 0x403FC0 / 0x405440.
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
-class U403FC0;
+class RGE_Static_Object;
 class P403FC0;
 #include "sim/C_vt627094.hpp"   // folded: R403FC0, T4053A0Data
 #include "engine-late/C_vt62D238.hpp"   // folded: W403FC0
@@ -682,12 +674,12 @@ int RGE_Action_Gather::M_54BE10()
 }
 
 MATCH_FUNC(0x54BE20)
-int TRIBE_Action_Trade::MoveTo_54BE20(U6291ACObj* o, float x, float y, float z)
+int TRIBE_Action_Trade::MoveTo_54BE20(RGE_Static_Object* o, float x, float y, float z)
 {
     if (o) {
-        U6291ACObj* u = (U6291ACObj*)actor_08;
-        if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
-            if (o == (U6291ACObj*)target2_14 && state_0c == 8)
+        RGE_Static_Object* u = (RGE_Static_Object*)actor_08;
+        if (((void*)o->owner_0c) == ((void*)u->owner_0c) && ((U6291ACMaster*)o->master_08)->id_10 == ((U6291ACMaster*)u->master_08)->drop_108) {
+            if (o == (RGE_Static_Object*)target2_14 && state_0c == 8)
                 return 1;
             SetTarget2_409B50((RGE_Action_Object*)o);
             SetState_4015F0(8);
@@ -703,13 +695,13 @@ int TRIBE_Action_Trade::MoveTo_54BE20(U6291ACObj* o, float x, float y, float z)
 }
 
 MATCH_FUNC(0x54BEB0)
-int TRIBE_Action_Trade::Work_54BEB0(U6291ACObj* o, float x, float y, float z)
+int TRIBE_Action_Trade::Work_54BEB0(RGE_Static_Object* o, float x, float y, float z)
 {
-    if (o && o->state_48 == 2) {
-        if (o == (U6291ACObj*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
+    if (o && o->object_state_48 == 2) {
+        if (o == (RGE_Static_Object*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
             return 1;
-        U6291ACObj* u = (U6291ACObj*)actor_08;
-        if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
+        RGE_Static_Object* u = (RGE_Static_Object*)actor_08;
+        if (((void*)o->owner_0c) == ((void*)u->owner_0c) && ((U6291ACMaster*)o->master_08)->id_10 == ((U6291ACMaster*)u->master_08)->drop_108) {
             SetTarget2_409B50((RGE_Action_Object*)o);
             SetState_4015F0(8);
             return 1;

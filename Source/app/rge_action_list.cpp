@@ -187,7 +187,6 @@ char* RGE_Action_List::Make_4058E0(int fd, short type)
 MATCH_FUNC(0x405B70)
 TObj405B70* RGE_Action_List::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5)
 {
-#ifndef MATCHED_NATIVE
     TObj405B70* r;
     switch (a1->type_6) {
     case 10:
@@ -227,9 +226,6 @@ TObj405B70* RGE_Action_List::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3,
         r = 0;
     }
     return r;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x405E60)

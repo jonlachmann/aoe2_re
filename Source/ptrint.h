@@ -46,11 +46,13 @@ inline void WritePtrs(Write write, PTRINT fd, P* p, int n)
 #define WRITE_PTRS(fn, fd, p, n) fn(fd, p, (n) * 4)
 #endif
 
-// The debug-build checks that the original kept: `__asm int 3`.
+// The debug-build checks that the original kept: `__asm int 3`; and its one `nop` statement.
 #ifdef MATCHED_NATIVE
 #define INT3 __builtin_debugtrap();
+#define NOP ;
 #else
 #define INT3 __asm int 3
+#define NOP __asm nop
 #endif
 
 // EACH_FILE: a definition that several files repeat; VC6 links them apart, clang needs one kept.

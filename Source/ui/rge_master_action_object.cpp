@@ -358,7 +358,6 @@ int RGE_Master_Action_Object::Copy_473E40(RGE_Master_Action_Object* src)
 MATCH_FUNC(0x473EE0)
 int RGE_Master_Action_Object::Load_473EE0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
 {
-#ifndef MATCHED_NATIVE
     short a;
     short b;
 
@@ -389,9 +388,6 @@ int RGE_Master_Action_Object::Load_473EE0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     }
     actions_F8 = ((TMasterActList**)*(char**)(((char *)g_game_6645c4->world_41C) + 0x18c))[id_10];
     return 1;
-#else
-    return 1;
-#endif
 }
 
 MATCH_FUNC(0x474050)
@@ -474,11 +470,7 @@ void* RGE_Master_Action_Object::Make_4742C0(S4778C0Arg* arg, float x, float y, f
 MATCH_FUNC(0x474390)
 RGE_Master_Action_Object* RGE_Master_Action_Object::Clone_474390()
 {
-#ifndef MATCHED_NATIVE
     return (RGE_Master_Action_Object*)new TMasterCopy40_473C10(this, 1);
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x474400)

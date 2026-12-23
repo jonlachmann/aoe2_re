@@ -1039,14 +1039,10 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
     if (count > 0) {
         char* buf = (char*)calloc_5F8FF0(count, 1);
         sub_4BE980(fd, buf, count);
-#ifndef MATCHED_NATIVE
         if ((PTRINT)str_98 == 0)
             str_98 = buf;
         else
             free_5F90B0(buf);
-#else
-        free_5F90B0(buf);
-#endif
     }
     sub_4BE980(fd, &view_x_168, 4);
     sub_4BE980(fd, &view_y_16c, 4);

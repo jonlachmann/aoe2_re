@@ -5,6 +5,7 @@
 
 // ---- from Source/sim/C_cluster_55FA40.cpp
 #include "ptrint.h"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_cluster_55FA40.hpp"
 #include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
@@ -424,20 +425,6 @@ public:
 // (> 4), class bonuses, the use count +0x6 / 50 (/ 150 + 200 for busy walls
 // and gates) and -25 for damaged buildings; lowest score in o's zone wins.
 // Out: x/y of the target, *p3 = its +0x10. Returns its id or -1.
-struct Obj55EB60 {
-    int f0;
-    int id_4;                     // +0x04
-    TRIBE_Master_Combat_Object* type_8;           // +0x08
-    Vt55FA40* owner_c;            // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    char pad_40[0x44 - 0x40];
-    float f44;                    // +0x44
-    unsigned char f48;            // +0x48
-    char pad_49[0x4f - 0x49];
-    unsigned char b4f;            // +0x4F
-};
 
 // 0x55F170 — the build record (0x56C0A0) for the type id's +0x180 key; its
 // +4 value or -1.
@@ -478,12 +465,6 @@ public:
 #include "engine-late/C_zonemap.hpp"   // folded: Grid55F5E0, Water55F200
 struct Bodies55F200 { TZoneMapData* Build_5EC5D0(PTRINT tbl, int n, int* out); };
 struct Tile55F200 { char pad_00[5]; unsigned char terrain_5; char pad_06[0x1c - 6]; };
-struct Map55F200 {
-    char pad_0000[0x8e8c];
-    Tile55F200** rows_8e8c;     // +8E8C
-    char pad_8e90[0x8eec - 0x8e90];
-    Bodies55F200* bodies_8eec;  // +8EEC
-};
 struct Ctx55F200 { char pad_00[0x88]; VisGrid* zmap_88; RGE_Game_World* world_8c; };
 struct Own55F200 { char pad_00[0x74]; RGE_Master_Static_Object** types_74; char pad_78[0x8c - 0x78]; RGE_Game_World* world_8c; };
 struct Block55F200 { PTRINT Blocked_40C980(float x, float y); };
@@ -796,7 +777,7 @@ struct Tile567440 {
     char pad_06[0xd - 6];
     unsigned char count_d;      // +D
     char pad_0e[0x14 - 0xe];
-    Obj55FA40** objs_14;        // +14
+    RGE_Static_Object** objs_14;        // +14
     char pad_18[0x1c - 0x18];
 };
 struct Map567440 { char pad_00[0x8e8c]; Tile567440** rows_8e8c; };
@@ -1818,7 +1799,7 @@ int V55D580::Update_55D580(int a1)
                     continue;
                 int type = o->master_08->cls_16;
                 if (IsType_5603F0(type) == 1)
-                    NoteObject_55FF90((Obj55FA40*)o, 0);
+                    NoteObject_55FF90((RGE_Static_Object*)o, 0);
                 if (type == 0xf)
                     c++;
             }
@@ -2089,8 +2070,8 @@ int V55E710::Spot_55E710(PTRINT id, float x, float y, float* outX, float* outY)
     Obj55E710* o = (Obj55E710*)own->world_8c->Find_5EA420(id);
     if (!o)
         return 0;
-    int kind = M_5606A0((Obj55FA40*)o);
-    char zone = ((Obj55FA40*)o)->Zone_52BEA0();
+    int kind = M_5606A0((RGE_Static_Object*)o);
+    char zone = ((RGE_Static_Object*)o)->Sound_52BEA0();
     int dir = rand_5FCA45() % 4;
     int len = 0;
     struct { int x, y; } c;
@@ -2144,7 +2125,7 @@ int V55E710::Spot_55E710(PTRINT id, float x, float y, float* outX, float* outY)
                 }
                 if (!o->Ok_134((float)c.x, (float)c.y))
                     continue;
-                if (((Obj55FA40*)o)->ZoneAt_52BDB0(c.x, c.y) != zone)
+                if (((RGE_Static_Object*)o)->Sound_52BDB0(c.x, c.y) != zone)
                     continue;
                 int res;
                 Point3i p;
@@ -2215,10 +2196,9 @@ void C_cluster_55FA40::Clear_55EB20(int x, int y)
 // 2026-12-23 (wave 11, 138 -> 0): no copies of the class, record or zone row (recs_114c[k][i].x and
 // t->type_8->cls_16 at every use), the world as a local before GetObject, best stored before the score.
 MATCH_FUNC(0x55EB60)
-int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* p3, int* skip,
+int C_cluster_55FA40::Pick_55EB60(int k, RGE_Static_Object* o, float* x, float* y, int* p3, int* skip,
                                   int nskip)
 {
-#ifndef MATCHED_NATIVE
     char zone;
     int ty;
     Rec18_55FA40* best;
@@ -2228,7 +2208,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
     *p3 = -1;
     if (!o)
         return -1;
-    zone = o->Zone_52BEA0();
+    zone = o->Sound_52BEA0();
     ty = IsType_560620(o);
     best = 0;
     bestScore = -1;
@@ -2248,7 +2228,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
             if (skip[j] == recs_114c[k][i].id_0)
                 goto next;
         RGE_Game_World* w = g_game_6645c4->world_41C;
-        Obj55EB60* t = (Obj55EB60*)w->GetObject_5EA420(recs_114c[k][i].id_0);
+        RGE_Static_Object* t = (RGE_Static_Object*)w->GetObject_5EA420(recs_114c[k][i].id_0);
         if (!t) {
             recs_114c[k][i].b_d = 1;
             if (ids_11cc[k] == recs_114c[k][i].id_0)
@@ -2261,7 +2241,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
         else {
             switch (k) {
             case 0:
-                if (t->type_8->cls_16 == 9 || t->type_8->cls_16 == 0xa)
+                if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 9 || ((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 0xa)
                     lim = player_100->attrs.Get_579640(0xeb);
                 else
                     lim = player_100->attrs.Get_579640(0xea);
@@ -2280,87 +2260,87 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
         if (lim != -1 && recs_114c[k][i].f_e > lim)
             continue;
         if (ty == 1) {
-            if (t->type_8->cls_16 != 5 && t->type_8->cls_16 != 0x1f && t->type_8->cls_16 != 0x21)
+            if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 != 5 && ((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 != 0x1f && ((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 != 0x21)
                 continue;
         } else if (ty == 0) {
-            if (t->type_8->cls_16 == 5 || t->type_8->cls_16 == 0x1f)
+            if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 5 || ((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 0x1f)
                 continue;
         }
-        if (t->type_8->id_10 == 0x32) {
-            if (t->owner_c->id_9c != player_100->f0f0->id_9c)
+        if (((TRIBE_Master_Combat_Object*)t->master_08)->id_10 == 0x32) {
+            if (((Vt55FA40*)t->owner_0c)->id_9c != player_100->f0f0->id_9c)
                 continue;
-            if (t->f48 != 2)
+            if (t->object_state_48 != 2)
                 continue;
-            if (t->b4f > 0)
+            if (t->worker_num_4f > 0)
                 continue;
-            int tmp1 = t->id_4;
+            int tmp1 = t->id_04;
             if (((List55FA40*)((char*)this + 0xf0))->Contains(tmp1))
                 continue;
         }
         if (k == 1) {
-            if (t->b4f > 1)
+            if (t->worker_num_4f > 1)
                 continue;
         } else if (k == 3 || k == 2) {
-            if (t->b4f > 4)
+            if (t->worker_num_4f > 4)
                 continue;
         }
-        if (t->type_8->cls_16 == 7 && t->b4f > 3)
+        if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 7 && t->worker_num_4f > 3)
             continue;
-        if (t->type_8->id_10 == 0x30 && t->f48 == 2
+        if (((TRIBE_Master_Combat_Object*)t->master_08)->id_10 == 0x30 && t->object_state_48 == 2
             && player_100->attrs.CountNear_581020(t) < player_100->attrs.Get_579640(0xcc))
             continue;
-        if (t->type_8->id_10 == 0x30 && t->f48 > 2 && t->b4f > 7)
+        if (((TRIBE_Master_Combat_Object*)t->master_08)->id_10 == 0x30 && t->object_state_48 > 2 && t->worker_num_4f > 7)
             continue;
-        if (t->type_8->cls_16 == 0x3a) {
-            if (t->b4f > 3)
+        if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 0x3a) {
+            if (t->worker_num_4f > 3)
                 continue;
-            if (player_100->f0f0->map_88->Get_5DDB50((int)t->x_38, (int)t->y_3c) != 0xf)
+            if (player_100->f0f0->map_88->Get_5DDB50((int)t->world_x_38, (int)t->world_y_3c) != 0xf)
                 continue;
         }
-        if (t->type_8->cls_16 == 9 && t->b4f > 3)
+        if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 9 && t->worker_num_4f > 3)
             continue;
-        if (t->type_8->cls_16 == 0x21 && t->b4f > 2)
+        if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 0x21 && t->worker_num_4f > 2)
             continue;
-        if ((t->type_8->cls_16 == 5 || t->type_8->cls_16 == 0x1f || t->type_8->cls_16 == 0x21) && t->b4f > 5)
+        if ((((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 5 || ((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 0x1f || ((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 0x21) && t->worker_num_4f > 5)
             continue;
         int score = recs_114c[k][i].f8 * 10;
-        float dx = o->x_38 - t->x_38;
-        float dy = o->y_3c - t->y_3c;
+        float dx = o->world_x_38 - t->world_x_38;
+        float dy = o->world_y_3c - t->world_y_3c;
         float d = (float)sqrt(dy * dy + dx * dx);
         if (d <= 2.0f)
             score -= 40;
         else if (d > 4.0f)
             score += 40;
-        if (t->type_8->cls_16 == 0x3a)
+        if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 0x3a)
             score -= 100;
-        else if (t->type_8->cls_16 == 7)
+        else if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 7)
             score -= 75;
-        else if (t->type_8->cls_16 == 0x21) {
+        else if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 0x21) {
             if (ty)
                 score += 50;
             else
                 score -= 50;
-        } else if (t->type_8->id_10 == 0x32)
+        } else if (((TRIBE_Master_Combat_Object*)t->master_08)->id_10 == 0x32)
             score -= 50;
-        if (t->type_8->cls_16 != 7 && t->type_8->cls_16 != 0x3a)
+        if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 != 7 && ((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 != 0x3a)
             score += (unsigned char)recs_114c[k][i].b_6 / 50;
         else {
             score += (unsigned char)recs_114c[k][i].b_6 / 150;
-            if (t->b4f > 2)
+            if (t->worker_num_4f > 2)
                 score += 200;
         }
-        if ((t->type_8->cls_16 == 9 || t->type_8->cls_16 == 0xa) && t->f48 > 2 && t->f44 > 25.0f)
+        if ((((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 9 || ((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 0xa) && t->object_state_48 > 2 && t->attribute_amount_held_44 > 25.0f)
             score -= 25;
         if (best && score >= bestScore)
             continue;
-        if (t->type_8->cls_16 != 0x21 || ty == 1) {
-            if (zone != o->ZoneAt_52BDB0(recs_114c[k][i].x_4, recs_114c[k][i].y_5))
+        if (((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 != 0x21 || ty == 1) {
+            if (zone != o->Sound_52BDB0(recs_114c[k][i].x_4, recs_114c[k][i].y_5))
                 continue;
         }
         best = &recs_114c[k][i];
         bestScore = score;
-        *x = t->x_38;
-        *y = t->y_3c;
+        *x = t->world_x_38;
+        *y = t->world_y_3c;
         }
 next:;
     }
@@ -2372,9 +2352,6 @@ next:;
         return best->id_0;
     }
     return -1;
-#else
-    return -1;
-#endif
 }
 
 MATCH_FUNC(0x55F0E0)
@@ -2384,8 +2361,8 @@ int C_cluster_55FA40::Count_55F0E0(int b, int type)
     for (int i = 0; i < count_2b8; i++) {
         int id = recs_2bc[i].id_0;
         if (id != -1) {
-            Obj55FA40* o = player_100->ctx_5278->world_8c->Find_5EA420(id);
-            if (o && o->info_c->player_id == type && (b == -1 || b == recs_2bc[i].b_b))
+            RGE_Static_Object* o = player_100->ctx_5278->world_8c->Find_5EA420(id);
+            if (o && o->owner_0c->player_id == type && (b == -1 || b == recs_2bc[i].b_b))
                 n++;
         }
     }
@@ -2395,30 +2372,22 @@ int C_cluster_55FA40::Count_55F0E0(int b, int type)
 MATCH_FUNC(0x55F170)
 int C_cluster_55FA40::Find_55F170(int id)
 {
-#ifndef MATCHED_NATIVE
     Player55F170* p = (Player55F170*)player_100;
     Rec56C0A0* r = p->Find_56C0A0(p->f0f0->types_74[id]->train_location_180);
     if (!r)
         return -1;
     return r->value_4;
-#else
-    return -1;
-#endif
 }
 
 MATCH_FUNC(0x55F1B0)
 int C_cluster_55FA40::Find_55F1B0(int id)
 {
-#ifndef MATCHED_NATIVE
     Player55F1B0* p = (Player55F1B0*)player_100;
     int key = p->f0f0->f8c->f1f4->items[id].f30;
     Rec56C0A0* r = p->Find_56C0A0(key);
     if (!r)
         return -1;
     return r->value_4;
-#else
-    return -1;
-#endif
 }
 
 #pragma intrinsic(memset)
@@ -2426,7 +2395,7 @@ MATCH_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
 {
     VisGrid* zmap = ((Player55F200*)player_100)->ctx_5278->zmap_88;
-    Map55F200* map = ((Map55F200*)((Player55F200*)player_100)->ctx_5278->world_8c->map_34);
+    RGE_Map* map = ((RGE_Map*)((Player55F200*)player_100)->ctx_5278->world_8c->map_34);
     unsigned char seen[256];
     memset(seen, 0xff, sizeof(seen));
     int bestX = -1;
@@ -2440,7 +2409,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
     int ft = ((Player55F200*)player_100)->own_f0->types_74[0x13]->terrain_table_6E;
     int tv = ((int*)((Player55F200*)player_100)->own_f0->world_8c->tbl_60)[ft];
     int cols = ((Player55F200*)player_100)->own_f0->world_8c->tbl_cols_5e;
-    TZoneMapData* water = map->bodies_8eec->Build_5EC5D0(tv, cols, &tmp);
+    TZoneMapData* water = ((Bodies55F200*)map->sub_8eec)->Build_5EC5D0(tv, cols, &tmp);
     int r = rand_5FCA45() % 50;
     for (int i = 1; i < W_55F200(zmap) - 2; i++) {
         for (int j = 1; j < H_55F200(zmap) - 2; j++) {
@@ -2448,7 +2417,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
                 continue;
             if (i - 1 < 0 || j + 1 - 2 < 0 || i + 1 > W_55F200(zmap) - 1 || j + 1 > H_55F200(zmap) - 1)
                 continue;
-            unsigned char t = map->rows_8e8c[j][i].terrain_5;
+            unsigned char t = ((Tile55F200**)map->rows)[j][i].terrain_5;
             if (t != 1 && t != 0x17 && t != 0x16)
                 continue;
             unsigned char body = water->Get_5EC090(i, j);
@@ -2503,20 +2472,16 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
 MATCH_FUNC(0x55F5E0)
 int C_cluster_55FA40::Count_55F5E0(int v, TZoneMapData* grid)
 {
-#ifndef MATCHED_NATIVE
     int n = 0;
     for (int i = 0; i < list_338.count; i++) {
-        Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
-        if (o && o->type_8->id_10 == 0x2d) {
-            unsigned char c = grid->Get_5EC090((int)o->x_38, (int)o->y_3c);
+        RGE_Static_Object* o = (RGE_Static_Object*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
+        if (o && ((TRIBE_Master_Combat_Object*)o->master_08)->id_10 == 0x2d) {
+            unsigned char c = grid->Get_5EC090((int)o->world_x_38, (int)o->world_y_3c);
             if (c == v)
                 n++;
         }
     }
     return n;
-#else
-    return 0;
-#endif
 }
 
 // 0x55F700 — the smallest nonzero tile distance from (x, y) to a listed
@@ -2524,13 +2489,12 @@ int C_cluster_55FA40::Count_55F5E0(int v, TZoneMapData* grid)
 MATCH_FUNC(0x55F700)
 int C_cluster_55FA40::Nearest_55F700(int x, int y)
 {
-#ifndef MATCHED_NATIVE
     int best = -1;
     for (int i = 0; i < list_338.count; i++) {
-        Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
-        if (o && o->type_8->id_10 == 0x2d) {
-            int dx = x - (int)o->x_38;
-            int dy = y - (int)o->y_3c;
+        RGE_Static_Object* o = (RGE_Static_Object*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
+        if (o && ((TRIBE_Master_Combat_Object*)o->master_08)->id_10 == 0x2d) {
+            int dx = x - (int)o->world_x_38;
+            int dy = y - (int)o->world_y_3c;
             int d = (int)sqrt((double)(dx * dx + dy * dy));
             if (d) {
                 if (best == -1 || best > d)
@@ -2539,15 +2503,11 @@ int C_cluster_55FA40::Nearest_55F700(int x, int y)
         }
     }
     return best;
-#else
-    return -1;
-#endif
 }
 
 MATCH_FUNC(0x55F850)
 int C_cluster_55FA40::Near_55F850(int x, int y, int v)
 {
-#ifndef MATCHED_NATIVE
     RGE_Map* m = ((RGE_Map*)((Player55F850*)player_100)->ctx_5278->world_8c->map_34);
     int cx = x;
     int cy = y;
@@ -2563,9 +2523,6 @@ int C_cluster_55FA40::Near_55F850(int x, int y, int v)
             return 1;
     }
     return 0;
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x55F910)
@@ -2601,16 +2558,12 @@ Rec55FA40* C_cluster_55FA40::Find_55F970(int id)
 MATCH_FUNC(0x55F9B0)
 PTRINT C_cluster_55FA40::Add_55F9B0(void* obj)
 {
-#ifndef MATCHED_NATIVE
     Unit55F9B0* o = (Unit55F9B0*)obj;
     if (!o)
         return 0;
     TRIBE_Master_Combat_Object* t = o->type_8;
     return Add_55FA40(o->id_4, t->id_10, t->cls_16, (int)o->x_38, (int)o->y_3c, (int)o->z_40,
         (char)o->info_c->player_id, (int)o->hp_30, 0, 0, o->V124(), o->V11C(), o->V128(), o);
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x55FA40)
@@ -2618,9 +2571,8 @@ PTRINT C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char
                                  unsigned char z, char player, short hp, int a9, char a10,
                                  float a11, float a12, float a13, void* obj)
 {
-#ifndef MATCHED_NATIVE
     Obj55FA40V* o = (Obj55FA40V*)obj;
-    FilterCandidate_56A470((Obj55FA40*)obj);
+    FilterCandidate_56A470((RGE_Static_Object*)obj);
     int i;
     int free = -1;
     for (i = 0; i < count_2b8; i++) {
@@ -2660,7 +2612,7 @@ PTRINT C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char
             && (human == player_100->f0f0->id_9c || human == 0xff)
             && o->owner_c->id_9c > 0 && !o->owner_c->Active_48F970()
             && g_game_6645c4->Get9A9_4217B0() == 1) {
-            int g = Group_5675E0((Obj55FA40*)obj);
+            int g = Group_5675E0((RGE_Static_Object*)obj);
             if (g != -1)
                 a11e0[g]++;
         }
@@ -2729,31 +2681,28 @@ PTRINT C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char
     if ((unsigned char)player != player_100->f0f0->id_9c)
         Add_567980(id);
     return (PTRINT)&recs_2bc[free];
-#else
-    return 0;
-#endif
 }
 
 // 0x55FF90 — take note of an object: (for a carried unit, its carrier) record
 // it in the id lists by type class, optionally forward it to allied AIs, and
 // add it to the record table.
 MATCH_FUNC(0x55FF90)
-int C_cluster_55FA40::NoteObject_55FF90(Obj55FA40* o, int flag)
+int C_cluster_55FA40::NoteObject_55FF90(RGE_Static_Object* o, int flag)
 {
-    if (!o || o->id_4 < 0)
+    if (!o || o->id_04 < 0)
         return 0;
-    int type = o->type_8->cls_16;
+    int type = ((TRIBE_Master_Combat_Object*)o->master_08)->cls_16;
     if (!IsType_5603F0(type))
         return 0;
-    Obj55FA40* p = o;
-    if (o->kind_4e == 0x50) {
-        if (o->f1c4)
-            p = o->f1c4;
-        if (p->b_21d)
+    RGE_Static_Object* p = o;
+    if (o->type_4e == 0x50) {
+        if (((TRIBE_Building_Object*)o)->host_1c4)
+            p = ((TRIBE_Building_Object*)o)->host_1c4;
+        if (((TRIBE_Building_Object*)p)->field_21D)
             return 0;
     }
     World55FA40* w = player_100->f0f0->world_8c;
-    int owner = p->info_c->player_id;
+    int owner = p->owner_0c->player_id;
     if (!flag && owner > 0 && player_100->f0f0->Check_18(owner) && w->count_48 > 3 &&
         player_100->attrs.Get_579640(0xc2) == 1) {
         for (int i = 1; i < w->count_48; i++) {
@@ -2766,13 +2715,13 @@ int C_cluster_55FA40::NoteObject_55FF90(Obj55FA40* o, int flag)
         }
     }
     int added = Note_562F20(p);
-    list_2c0.AddInline(p->id_4);
+    list_2c0.AddInline(p->id_04);
     if (IsType_560430(type) == 1) {
-        list_2d0.AddInline(p->id_4);
-    } else if (p->type_8->id_10 != 0x7e && IsType_560520(type) == 1) {
+        list_2d0.AddInline(p->id_04);
+    } else if (((TRIBE_Master_Combat_Object*)p->master_08)->id_10 != 0x7e && IsType_560520(type) == 1) {
         RecordBuilding_566500(p);
     } else if (((C_cluster_55FF90*)this)->M_560590(type) == 1) {
-        list_2e0.AddInline(p->id_4);
+        list_2e0.AddInline(p->id_04);
     }
     if (IsType_560430(type) == 1 || added == 1)
         Add_55F9B0(p);
@@ -2782,7 +2731,7 @@ int C_cluster_55FA40::NoteObject_55FF90(Obj55FA40* o, int flag)
 MATCH_FUNC(0x5603C0)
 int C_cluster_55FA40::M_5603C0(PTRINT id)
 {
-    Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(id);
+    RGE_Static_Object* o = (RGE_Static_Object*)((C_vt61D5A8*)player_100)->Get_410F20(id);
     return NoteObject_55FF90(o, 0);
 }
 
@@ -2827,9 +2776,9 @@ int C_cluster_55FF90::M_560590(int v)
 #pragma function(strcpy)
 // 0x5605B0 — the object's type class (+0x16) is one of 3/27/39/49/52.
 MATCH_FUNC(0x5605B0)
-int C_cluster_55FA40::M_5605B0(Obj55FA40* o)
+int C_cluster_55FA40::M_5605B0(RGE_Static_Object* o)
 {
-    switch (o->type_8->cls_16) {
+    switch (((TRIBE_Master_Combat_Object*)o->master_08)->cls_16) {
     case 3: case 27: case 39: case 49: case 52:
         return 1;
     }
@@ -2838,9 +2787,9 @@ int C_cluster_55FA40::M_5605B0(Obj55FA40* o)
 
 // 0x560620 — the object's type class (+0x16) is one of 0x15/2/0x14/0x16/0x35.
 MATCH_FUNC(0x560620)
-int C_cluster_55FA40::IsType_560620(Obj55FA40* o)
+int C_cluster_55FA40::IsType_560620(RGE_Static_Object* o)
 {
-    short t = o->type_8->cls_16;
+    short t = ((TRIBE_Master_Combat_Object*)o->master_08)->cls_16;
     if (t == 0x15 || t == 2 || t == 0x14 || t == 0x16 || t == 0x35)
         return 1;
     return 0;
@@ -3220,18 +3169,18 @@ fail0:
         zone = *(int*)((char*)u + 0xb0);
     if (st->state_10c == 0) {
         st->zone_128 = -1;
-        Obj55FA40* tc = (Obj55FA40*)player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
-        Obj55FA40* fixed = player_100->Get_410F20(st->a2_108);
+        RGE_Static_Object* tc = (RGE_Static_Object*)player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+        RGE_Static_Object* fixed = player_100->Get_410F20(st->a2_108);
         int home[2];
         if (tc) {
-            home[0] = (int)tc->x_38;
-            home[1] = (int)tc->y_3c;
+            home[0] = (int)tc->world_x_38;
+            home[1] = (int)tc->world_y_3c;
         } else if (fixed) {
-            home[0] = (int)fixed->x_38;
-            home[1] = (int)fixed->y_3c;
+            home[0] = (int)fixed->world_x_38;
+            home[1] = (int)fixed->world_y_3c;
         } else {
-            home[0] = (int)((Obj55FA40*)tgt)->x_38;
-            home[1] = (int)((Obj55FA40*)tgt)->y_3c;
+            home[0] = (int)((RGE_Static_Object*)tgt)->world_x_38;
+            home[1] = (int)((RGE_Static_Object*)tgt)->world_y_3c;
         }
         if (zone == 0) {
             if (!u && st->state_10c != 1) {
@@ -3242,26 +3191,26 @@ fail0:
                 st->cy_134 = home[1];
             }
             if (tc)
-                st->zone_12c = (unsigned char)tc->Zone_52BEA0();
+                st->zone_12c = (unsigned char)tc->Sound_52BEA0();
             else
-                st->zone_12c = (unsigned char)((Obj55FA40*)tgt)->Zone_52BEA0();
+                st->zone_12c = (unsigned char)((RGE_Static_Object*)tgt)->Sound_52BEA0();
         } else {
             st->zone_128 = ((DiplomacyAIModule*)player_100->rules_1348)->M_40CFE0();
             if (st->zone_128 < 0) {
                 st->state_10c = 0;
                 return 0;
             }
-            Obj55FA40* best = 0;
+            RGE_Static_Object* best = 0;
             float bestD = 3.4028235e38f;
             for (int i = 0; i < count_2b8; i++) {
                 if (recs_2bc[i].id_0 != -1 && recs_2bc[i].b_b == st->zone_128) {
-                    Obj55FA40* o = player_100->Get_410F20(recs_2bc[i].id_0);
-                    if (o && o->f48 <= 2 && M_5605B0(o)) {
-                        float dx = o->x_38 - home[0];
-                        float dy = o->y_3c - home[1];
+                    RGE_Static_Object* o = player_100->Get_410F20(recs_2bc[i].id_0);
+                    if (o && o->object_state_48 <= 2 && M_5605B0(o)) {
+                        float dx = o->world_x_38 - home[0];
+                        float dy = o->world_y_3c - home[1];
                         float d = dx * dx + dy * dy;
                         if (d >= 900.0f) {
-                            if (o->type_8->id_10 == 0x6d) {
+                            if (((TRIBE_Master_Combat_Object*)o->master_08)->id_10 == 0x6d) {
                                 best = o;
                                 break;
                             }
@@ -3277,25 +3226,25 @@ fail0:
                 st->state_10c = 0;
                 return 0;
             }
-            st->zone_12c = (unsigned char)best->Zone_52BEA0();
-            if (tc && (unsigned char)tc->Zone_52BEA0() == st->zone_12c) {
-                float dx = best->x_38 - home[0];
-                float dy = best->y_3c - home[1];
+            st->zone_12c = (unsigned char)best->Sound_52BEA0();
+            if (tc && (unsigned char)tc->Sound_52BEA0() == st->zone_12c) {
+                float dx = best->world_x_38 - home[0];
+                float dy = best->world_y_3c - home[1];
                 float k = 15.0f / (float)sqrt(dx * dx + dy * dy);
                 dx *= k;
                 dy *= k;
-                st->cx_130 = (int)(best->x_38 - dx);
-                st->cy_134 = (int)(best->y_3c - dy);
+                st->cx_130 = (int)(best->world_x_38 - dx);
+                st->cy_134 = (int)(best->world_y_3c - dy);
             } else {
-                st->cx_130 = (int)best->x_38;
-                st->cy_134 = (int)best->y_3c;
+                st->cx_130 = (int)best->world_x_38;
+                st->cy_134 = (int)best->world_y_3c;
             }
         }
         int mn, mx;
         if (!u && st->state_10c != 1) {
             mn = lo;
             mx = hi;
-            st->zone_12c = (unsigned char)((Obj55FA40*)tgt)->ZoneAt_52BDB0(cx, cy);
+            st->zone_12c = (unsigned char)((RGE_Static_Object*)tgt)->Sound_52BDB0(cx, cy);
         } else if (zone == 0) {
             switch (cat) {
             case 1: case 11:
@@ -3814,17 +3763,17 @@ int C_cluster_55FA40::Pick_562920(int k, int* idx, float* x, float* y, int take)
 // to +0x328 (and, when 0x5605B0 accepts it, to +0x338 with the 0x566E60
 // slot refresh for key unit types), then count it by unit type.
 MATCH_FUNC(0x562AD0)
-void C_cluster_55FA40::Add_562AD0(Obj55FA40* o)
+void C_cluster_55FA40::Add_562AD0(RGE_Static_Object* o)
 {
-    if (!o || o->id_4 < 0)
+    if (!o || o->id_04 < 0)
         return;
-    Rec55FA40* r = Find_55F970(o->id_4);
+    Rec55FA40* r = Find_55F970(o->id_04);
     if (r)
-        r->b_b = (unsigned char)o->info_c->player_id;
-    list_328.AddInline(o->id_4);
+        r->b_b = (unsigned char)o->owner_0c->player_id;
+    list_328.AddInline(o->id_04);
     if (M_5605B0(o) == 1) {
-        list_338.AddInline(o->id_4);
-        short t = o->type_8->id_10;
+        list_338.AddInline(o->id_04);
+        short t = ((TRIBE_Master_Combat_Object*)o->master_08)->id_10;
         if (t == 0x6d) {
             RefreshNearest_566E60(0);
             RefreshNearest_566E60(1);
@@ -3838,11 +3787,11 @@ void C_cluster_55FA40::Add_562AD0(Obj55FA40* o)
         } else if (t == 0x232) {
             RefreshNearest_566E60(1);
         }
-        if (o->type_8->id_10 == 0x32)
+        if (((TRIBE_Master_Combat_Object*)o->master_08)->id_10 == 0x32)
             RecordBuilding_566500(o);
         count_f00++;
     }
-    counts_348[o->type_8->id_10]++;
+    counts_348[((TRIBE_Master_Combat_Object*)o->master_08)->id_10]++;
 }
 
 // 0x562D50 — forget an object id: drop it from both id lists, stamp its record
@@ -3853,13 +3802,13 @@ void C_cluster_55FA40::Remove_562D50(int id)
 {
     list_338.Remove(id);
     list_328.Remove(id);
-    Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(id);
+    RGE_Static_Object* o = (RGE_Static_Object*)((C_vt61D5A8*)player_100)->Get_410F20(id);
     if (!o)
         return;
     Rec55FA40* r = Find_55F970(id);
     if (r)
-        r->b_b = (unsigned char)o->info_c->player_id;
-    short t = o->type_8->id_10;
+        r->b_b = (unsigned char)o->owner_0c->player_id;
+    short t = ((TRIBE_Master_Combat_Object*)o->master_08)->id_10;
     if (t == 0x6d) {
         RefreshNearest_566E60(0);
         RefreshNearest_566E60(1);
@@ -3874,8 +3823,8 @@ void C_cluster_55FA40::Remove_562D50(int id)
         RefreshNearest_566E60(1);
     }
     if (M_560680(o) == 1)
-        Nop_408650(o->f24c);
-    counts_348[o->type_8->id_10]--;
+        Nop_408650(((TRIBE_Building_Object*)o)->field_24C);
+    counts_348[((TRIBE_Master_Combat_Object*)o->master_08)->id_10]--;
     if (M_5605B0(o) == 1)
         count_f00--;
 }
@@ -3902,27 +3851,27 @@ void C_cluster_55FA40::Set_562F00(int index, int value)
 // `return 0` / goto to the shared return for 0x9F and the three inner cases, four inner defaults):
 // 0x9F's fail arm `return 0;`, the inner cases' fail arms `break;`, inner `default: return 0;`.
 MATCH_FUNC(0x562F20)
-int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
+int C_cluster_55FA40::Note_562F20(RGE_Static_Object* o)
 {
-    int cls = o->type_8->cls_16;
-    int owner = o->info_c->player_id;
+    int cls = ((TRIBE_Master_Combat_Object*)o->master_08)->cls_16;
+    int owner = o->owner_0c->player_id;
     if (cls != 0x2a) {
-        switch (o->type_8->id_10) {
+        switch (((TRIBE_Master_Combat_Object*)o->master_08)->id_10) {
         case 0x2d:
             if (owner == player_100->f0f0->id_9c && player_100->attrs.Get_579640(0x46) > 0) {
-                list_2f0.Add(o->id_4);
+                list_2f0.Add(o->id_04);
                 return 1;
             }
             return 0;
         case 0x6d:
             if (owner == player_100->f0f0->id_9c && player_100->attrs.Get_579640(0x38) > 0) {
-                list_2f0.Add(o->id_4);
+                list_2f0.Add(o->id_04);
                 return 1;
             }
             return 0;
         case 0x9f:
             if (player_100->attrs.Get_579640(0x37) > 0) {
-                list_2f0.Add(o->id_4);
+                list_2f0.Add(o->id_04);
                 return 1;
             }
             return 0;
@@ -3930,19 +3879,19 @@ int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
             switch (cls) {
             case 7:
                 if (player_100->attrs.Get_579640(0x34) > 0) {
-                    list_2f0.AddUnique_568000(o->id_4);
+                    list_2f0.AddUnique_568000(o->id_04);
                     return 1;
                 }
                 break;
             case 8:
                 if (player_100->attrs.Get_579640(0x33) > 0) {
-                    list_2f0.AddNew(o->id_4);
+                    list_2f0.AddNew(o->id_04);
                     return 1;
                 }
                 break;
             case 0x20:
                 if (player_100->attrs.Get_579640(0x32) > 0) {
-                    list_2f0.AddNew(o->id_4);
+                    list_2f0.AddNew(o->id_04);
                     return 1;
                 }
                 break;
@@ -3952,7 +3901,7 @@ int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
         }
         return 0;
     }
-    list_2f0.Add(o->id_4);
+    list_2f0.Add(o->id_04);
     return 1;
 }
 
@@ -3968,7 +3917,6 @@ int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
 MATCH_FUNC(0x563200)
 Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
 {
-#ifndef MATCHED_NATIVE
     Obj563200* u = (Obj563200*)((C_vt61D5A8*)player_100)->Get_410F20(id);
     if (!u)
         return 0;
@@ -4004,9 +3952,6 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
         }
     }
     return best;
-#else
-    return 0;
-#endif
 }
 
 #define MAP_5633D0 (*(Grid55FA40*)&g_ai_map_grid_7519F0)
@@ -4017,7 +3962,6 @@ MATCH_FUNC(0x5633D0)
 int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi, int full,
                                    unsigned int start, unsigned int budget, int* st)
 {
-#ifndef MATCHED_NATIVE
     int size[2];
     size[0] = width_2ac;
     size[1] = height_2b0;
@@ -4053,30 +3997,30 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 Rec18_55FA40* r = &recs_114c[st[1]][st[3]];
                 if (r->b_d == 1)
                     continue;
-                Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(r->id_0);
+                RGE_Static_Object* o = (RGE_Static_Object*)((C_vt61D5A8*)player_100)->Get_410F20(r->id_0);
                 if (!o)
                     continue;
                 int pt[2];
                 int pt2[2];
                 int c[2];
-                float rx = o->type_8->radius_x_34;
-                float ry = o->type_8->radius_y_38;
-                pt[0] = (int)(o->x_38 - rx - 0.5f);
-                pt[1] = (int)(o->y_3c - ry - 0.5f);
+                float rx = ((TRIBE_Master_Combat_Object*)o->master_08)->radius_x_34;
+                float ry = ((TRIBE_Master_Combat_Object*)o->master_08)->radius_y_38;
+                pt[0] = (int)(o->world_x_38 - rx - 0.5f);
+                pt[1] = (int)(o->world_y_3c - ry - 0.5f);
                 Clamp_564E20(pt);
-                pt2[0] = (int)(ry + o->x_38 + 0.5f);
-                pt2[1] = (int)(ry + o->y_3c + 0.5f);
+                pt2[0] = (int)(ry + o->world_x_38 + 0.5f);
+                pt2[1] = (int)(ry + o->world_y_3c + 0.5f);
                 Clamp_564E20(pt2);
-                c[0] = (int)o->x_38;
-                c[1] = (int)o->y_3c;
+                c[0] = (int)o->world_x_38;
+                c[1] = (int)o->world_y_3c;
                 Clamp_564E20(c);
                 MAP_5633D0.Set_4736C0(c[0], c[1], 0xff);
                 if (mode == 1) {
-                    switch (o->type_8->cls_16) {
+                    switch (((TRIBE_Master_Combat_Object*)o->master_08)->cls_16) {
                     case 8:
                     case 0x20: {
                         unsigned char k = 1;
-                        if ((st[2] == 3 && o->type_8->cls_16 == 0x20) || (st[2] == 2 && o->type_8->cls_16 == 8))
+                        if ((st[2] == 3 && ((TRIBE_Master_Combat_Object*)o->master_08)->cls_16 == 0x20) || (st[2] == 2 && ((TRIBE_Master_Combat_Object*)o->master_08)->cls_16 == 8))
                             k = 2;
                         pt[0]--; pt[1]--;
                         Clamp_564E20(pt);
@@ -4106,7 +4050,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         goto m11_7;
                     }
                 } else if (mode == 2) {
-                    TRIBE_Master_Combat_Object* t = o->type_8;
+                    TRIBE_Master_Combat_Object* t = ((TRIBE_Master_Combat_Object*)o->master_08);
                     switch (t->cls_16) {
                     case 8:
                     case 0x20:
@@ -4156,7 +4100,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         break;
                     }
                 } else if (mode == 11) {
-                    switch (o->type_8->cls_16) {
+                    switch (((TRIBE_Master_Combat_Object*)o->master_08)->cls_16) {
                     case 8:
                     case 0x20:
                         pt[0] -= 3; pt[1] -= 3;
@@ -4192,7 +4136,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         break;
                     }
                 } else {
-                    if (o->type_8->cls_16 != 15) {
+                    if (((TRIBE_Master_Combat_Object*)o->master_08)->cls_16 != 15) {
                         pt[0] -= 2; pt[1] -= 2;
                         Clamp_564E20(pt);
                         pt2[0] += 2; pt2[1] += 2;
@@ -4266,10 +4210,10 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
         if (mode == 1 || mode == 2 || mode == 11 || mode == 12 || mode == 3 || mode == 4 ||
             mode == 0 || mode == 5 || mode == 6 || mode == 10 || mode == 8 || mode == 9) {
             for (int i = 0; i < list_338.count; i++) {
-                Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
+                RGE_Static_Object* o = (RGE_Static_Object*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
                 if (!o)
                     continue;
-                int cat = Category_564F60(o->type_8->id_10);
+                int cat = Category_564F60(((TRIBE_Master_Combat_Object*)o->master_08)->id_10);
                 int p[2];
                 int q[2];
                 Bounds_5676C0(o, cat, mode, p, q);
@@ -4285,7 +4229,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     if (cat == 3)
                         r = ((RGE_Action_Object*)o)->GetMaxRange_128();
                     else
-                        r = o->type_8->line_of_sight_2c;
+                        r = ((TRIBE_Master_Combat_Object*)o->master_08)->line_of_sight_2c;
                     if (mode != 3 && mode != 12)
                         r *= 0.5f;
                     if (cat == 9)
@@ -4316,7 +4260,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
                     }
                 } else if (mode == 1 || mode == 2 || mode == 11) {
-                    float r = o->type_8->line_of_sight_2c;
+                    float r = ((TRIBE_Master_Combat_Object*)o->master_08)->line_of_sight_2c;
                     if (r >= 6.0f)
                         r = 6.0f;
                     if (cat == 9)
@@ -4334,7 +4278,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     Clamp_564E20(v);
                     MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
                 } else if (mode == 9) {
-                    float r = o->type_8->line_of_sight_2c;
+                    float r = ((TRIBE_Master_Combat_Object*)o->master_08)->line_of_sight_2c;
                     if (r >= 6.0f)
                         r = 6.0f;
                     if (cat == 1 || cat == 2 || cat == 11)
@@ -4350,7 +4294,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     Clamp_564E20(v);
                     MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
                 } else if (mode == 5) {
-                    float r = o->type_8->line_of_sight_2c;
+                    float r = ((TRIBE_Master_Combat_Object*)o->master_08)->line_of_sight_2c;
                     if (r >= 6.0f)
                         r = 6.0f;
                     if (cat == 9)
@@ -4367,7 +4311,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 0x3c);
                 } else if (mode == 8) {
                     if (cat == 9 || cat == 2 || cat == 8) {
-                        float r = o->type_8->line_of_sight_2c;
+                        float r = ((TRIBE_Master_Combat_Object*)o->master_08)->line_of_sight_2c;
                         if (r >= 6.0f)
                             r = 6.0f;
                         unsigned char val = 0x3c;
@@ -4410,7 +4354,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         MAP_5633D0.FillRectAt_473820(u[0], u[1], v[0], v[1], val);
                     }
                 } else if (mode == 6) {
-                    float r = o->type_8->line_of_sight_2c;
+                    float r = ((TRIBE_Master_Combat_Object*)o->master_08)->line_of_sight_2c;
                     if (r >= 6.0f)
                         r = 6.0f;
                     unsigned char val = 0x3c;
@@ -4465,20 +4409,20 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
         for (int i = 0; i < count_2b8; i++) {
             if (recs_2bc[i].id_0 == -1)
                 continue;
-            Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
+            RGE_Static_Object* o = (RGE_Static_Object*)((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
             if (!o)
                 continue;
-            if (o->f48 > 2)
+            if (o->object_state_48 > 2)
                 continue;
             if (!M_5605B0(o))
                 continue;
             int ally = player_100->f0f0->Check_1c(recs_2bc[i].b_b);
-            int cat = Category_564F60(o->type_8->id_10);
+            int cat = Category_564F60(((TRIBE_Master_Combat_Object*)o->master_08)->id_10);
             int p[2];
             int q[2];
             Bounds_5676C0(o, cat, -1, p, q);
             if (full && !ally) {
-                int d = (int)o->type_8->line_of_sight_2c;
+                int d = (int)((TRIBE_Master_Combat_Object*)o->master_08)->line_of_sight_2c;
                 int u[2];
                 int v[2];
                 u[0] = p[0] - d - 2;
@@ -4489,7 +4433,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 Clamp_564E20(v);
                 MAP_5633D0.FillRect_473710(u[0], u[1], v[0], v[1], 0xff);
             } else {
-                if (!ally && (cat == 3 || cat == 9 || o->type_8->id_10 == 0x52)) {
+                if (!ally && (cat == 3 || cat == 9 || ((TRIBE_Master_Combat_Object*)o->master_08)->id_10 == 0x52)) {
                     float r = ((RGE_Action_Object*)o)->GetMaxRange_128();
                     p[0] = (int)(p[0] - r + 0.5f);
                     p[1] = (int)(p[1] - r + 0.5f);
@@ -4531,9 +4475,6 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
         st[0] = 8;
     }
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // 0x564E20 — clamp a map point into [0,width) x [0,height); 1 if it moved.
@@ -4856,7 +4797,6 @@ void C_cluster_55FA40::SetInt_565B70(int v)
 MATCH_FUNC(0x565B80)
 int C_cluster_55FA40::Target_565B80(PTRINT id, int* out)
 {
-#ifndef MATCHED_NATIVE
     Unit565B80* u = (Unit565B80*)((C_vt61D5A8*)player_100)->Get_410F20(id);
     if (id) {
         char zone = u->Zone_52BEA0();
@@ -4896,9 +4836,6 @@ int C_cluster_55FA40::Target_565B80(PTRINT id, int* out)
         }
     }
     return 0;
-#else
-    return 0;
-#endif
 }
 
 // 0x565D70 — count +0x2BC records of `player` (-1: any player 0x18 accepts)
@@ -4927,7 +4864,6 @@ int C_cluster_55FA40::CountNear_565D70(int player, int x, int y, int r)
 MATCH_FUNC(0x565E30)
 int C_cluster_55FA40::Land_565E30(XY55FA40 at, int* out, int id, int r, int unit, int target)
 {
-#ifndef MATCHED_NATIVE
     Rec55FA40* rec = Find_55F970(id);
     if (!rec)
         return 0;
@@ -5009,9 +4945,6 @@ int C_cluster_55FA40::Land_565E30(XY55FA40 at, int* out, int id, int r, int unit
     if (best != -1)
         return 1;
     return 0;
-#else
-    return 0;
-#endif
 }
 
 // 0x5662B0 — paint the footprints of `player`'s recorded objects into the
@@ -5019,7 +4952,6 @@ int C_cluster_55FA40::Land_565E30(XY55FA40 at, int* out, int id, int r, int unit
 MATCH_FUNC(0x5662B0)
 int C_cluster_55FA40::Paint_5662B0(int player, int x0, int y0)
 {
-#ifndef MATCHED_NATIVE
     C_vt620BF8* g = (C_vt620BF8*)&g_ai_grid_b_7519C8;
     g->Fill_473500(0);
     g->SetOrigin_41ADB0(x0, y0);
@@ -5039,9 +4971,6 @@ int C_cluster_55FA40::Paint_5662B0(int player, int x0, int y0)
         g->FillRectAt_473820(x1, y1, x2, y2, o->V124() > 0.0f ? 5 : 1);
     }
     return g->Max_473AB0();
-#else
-    return 0;
-#endif
 }
 
 // 0x5663C0 — paint the kind-`kind` +0xF7C rectangles of this AI's player into
@@ -5049,7 +4978,6 @@ int C_cluster_55FA40::Paint_5662B0(int player, int x0, int y0)
 MATCH_FUNC(0x5663C0)
 int C_cluster_55FA40::Paint_5663C0(int kind, int x0, int y0)
 {
-#ifndef MATCHED_NATIVE
     C_vt620BF8* g = (C_vt620BF8*)&g_ai_grid_a_7519A0;
     g->Fill_473500(0);
     g->SetOrigin_41ADB0(x0, y0);
@@ -5058,9 +4986,6 @@ int C_cluster_55FA40::Paint_5663C0(int kind, int x0, int y0)
             g->FillRectAt_473820(recs_f7c[i].x0_5, recs_f7c[i].y0_6, recs_f7c[i].x1_7, recs_f7c[i].y1_8, 1);
     }
     return g->Max_473AB0();
-#else
-    return 0;
-#endif
 }
 
 // 0x566470 — append v to id array k (reallocating it one larger).
@@ -5115,10 +5040,10 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // 2026-12-23 wave 12, agent K (12): random ablation: only the grow guard taken as constant true gives the original registers of
 // the found path (p then has edi as its one neighbour). Guard spellings, inline Grow, hoists (about 2300 bodies): 12.
 WIP_FUNC(0x566500)
-int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
+int C_cluster_55FA40::RecordBuilding_566500(RGE_Static_Object* o)
 {
     int k;
-    short cls = o->type_8->cls_16;
+    short cls = ((TRIBE_Master_Combat_Object*)o->master_08)->cls_16;
     if (cls == 0xf)
         k = 1;
     else if (cls == 8)
@@ -5168,7 +5093,7 @@ int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
     }
     int i;
     for (i = 0; i < counts_115c[k]; i++) {
-        if (recs_114c[k][i].id_0 == o->id_4) {
+        if (recs_114c[k][i].id_0 == o->id_04) {
             int id = -1;
             float d = Nearest_566A50(o, 1, &id);
             if (d > 255.0f)
@@ -5184,9 +5109,9 @@ int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
             return 1;
         }
     }
-    recs_114c[k][counts_115c[k]].id_0 = o->id_4;
-    recs_114c[k][counts_115c[k]].x_4 = (unsigned char)(int)o->x_38;
-    recs_114c[k][counts_115c[k]].y_5 = (unsigned char)(int)o->y_3c;
+    recs_114c[k][counts_115c[k]].id_0 = o->id_04;
+    recs_114c[k][counts_115c[k]].x_4 = (unsigned char)(int)o->world_x_38;
+    recs_114c[k][counts_115c[k]].y_5 = (unsigned char)(int)o->world_y_3c;
     recs_114c[k][counts_115c[k]].b_6 = 0;
     recs_114c[k][counts_115c[k]].b_c = 0;
     recs_114c[k][counts_115c[k]].b_d = 0;
@@ -5208,16 +5133,16 @@ int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
     Unit55FA40* tc = player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     switch (k) {
     case 3:
-        if (!tc || ((Unit55FA40*)o)->Dist_52B460((Obj55FA40*)tc) < (float)player_100->attrs.Get_579640(0x56))
+        if (!tc || ((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)tc) < (float)player_100->attrs.Get_579640(0x56))
             flag_1328 = 1;
         break;
     case 2:
-        if (!tc || ((Unit55FA40*)o)->Dist_52B460((Obj55FA40*)tc) < (float)player_100->attrs.Get_579640(0x56))
+        if (!tc || ((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)tc) < (float)player_100->attrs.Get_579640(0x56))
             flag_132c = 1;
         break;
     case 0:
-        if (o->type_8->cls_16 == 7) {
-            if (!tc || ((Unit55FA40*)o)->Dist_52B460((Obj55FA40*)tc) < (float)player_100->attrs.Get_579640(0x57))
+        if (((TRIBE_Master_Combat_Object*)o->master_08)->cls_16 == 7) {
+            if (!tc || ((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)tc) < (float)player_100->attrs.Get_579640(0x57))
                 flag_1324 = 1;
         }
         break;
@@ -5226,20 +5151,19 @@ int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 }
 
 MATCH_FUNC(0x566A50)
-float C_cluster_55FA40::Nearest_566A50(Obj55FA40* o, int walls, int* id)
+float C_cluster_55FA40::Nearest_566A50(RGE_Static_Object* o, int walls, int* id)
 {
-#ifndef MATCHED_NATIVE
     float best = 3.4028235e38f;
     *id = -1;
-    char zone = o->Zone_52BEA0();
+    char zone = o->Sound_52BEA0();
     for (int i = 0; i < list_338.count; i++) {
-        Obj55FA40* t = World_566A50()->Find_5EA420(list_338.Ref(i));
+        RGE_Static_Object* t = World_566A50()->Find_5EA420(list_338.Ref(i));
         if (!t)
             continue;
-        int type = t->type_8->id_10;
+        int type = ((TRIBE_Master_Combat_Object*)t->master_08)->id_10;
         if (type == 0x6d && !walls)
             continue;
-        short cls = o->type_8->cls_16;
+        short cls = ((TRIBE_Master_Combat_Object*)o->master_08)->cls_16;
         switch (cls) {
         case 7: case 9: case 10: case 33: case 49: case 58:
             if (type != 0x44 && type != 0x6d)
@@ -5260,39 +5184,35 @@ float C_cluster_55FA40::Nearest_566A50(Obj55FA40* o, int walls, int* id)
         default:
             continue;
         }
-        if (cls != 0x21 && o->ZoneAt_52BDB0((int)t->x_38, (int)t->y_3c) != zone)
+        if (cls != 0x21 && o->Sound_52BDB0((int)t->world_x_38, (int)t->world_y_3c) != zone)
             continue;
-        float dx = t->x_38 - o->x_38;
-        float dy = t->y_3c - o->y_3c;
+        float dx = t->world_x_38 - o->world_x_38;
+        float dy = t->world_y_3c - o->world_y_3c;
         float d = dx * dx + dy * dy;
         if (d < best) {
             best = d;
-            *id = t->id_4;
+            *id = t->id_04;
         }
     }
     return (float)sqrt(best);
-#else
-    return 0;
-#endif
 }
 
 // 0x566C80 — the nearest listed (+0x338) building in u's map zone whose class
 // suits u's +0x4C kind (0/15-17: 0x44, 1: 0x232, 2/3: 0x248; walls 0x6D always).
 MATCH_FUNC(0x566C80)
-Obj55FA40* C_cluster_55FA40::Nearest_566C80(Obj55FA40* u)
+RGE_Static_Object* C_cluster_55FA40::Nearest_566C80(RGE_Static_Object* u)
 {
-#ifndef MATCHED_NATIVE
-    Obj55FA40* best = 0;
+    RGE_Static_Object* best = 0;
     float bestd = 1000.0f;
-    char zone = u->Zone_52BEA0();
+    char zone = u->Sound_52BEA0();
     for (int i = 0; i < list_338.count; i++) {
-        Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
+        RGE_Static_Object* o = (RGE_Static_Object*)((C_vt61D5A8*)player_100)->Get_410F20(list_338.Ref(i));
         if (!o)
             continue;
-        if (u->ZoneAt_52BDB0((int)o->x_38, (int)o->y_3c) != zone)
+        if (u->Sound_52BDB0((int)o->world_x_38, (int)o->world_y_3c) != zone)
             continue;
-        int type = o->type_8->id_10;
-        switch (u->f4c) {
+        int type = ((TRIBE_Master_Combat_Object*)o->master_08)->id_10;
+        switch (u->attribute_type_held_4c) {
         case 0: case 15: case 16: case 17:
             if (type != 0x44 && type != 0x6d)
                 continue;
@@ -5309,8 +5229,8 @@ Obj55FA40* C_cluster_55FA40::Nearest_566C80(Obj55FA40* u)
         default:
             continue;
         }
-        float dx = o->x_38 - u->x_38;
-        float dy = o->y_3c - u->y_3c;
+        float dx = o->world_x_38 - u->world_x_38;
+        float dy = o->world_y_3c - u->world_y_3c;
         float d = (float)sqrt(dx * dx + dy * dy);
         if (!best || d < bestd) {
             bestd = d;
@@ -5318,9 +5238,6 @@ Obj55FA40* C_cluster_55FA40::Nearest_566C80(Obj55FA40* u)
         }
     }
     return best;
-#else
-    return 0;
-#endif
 }
 
 // 0x566E60 — per-class nearest-target refresh: reset the class k best/id
@@ -5340,7 +5257,7 @@ void C_cluster_55FA40::RefreshNearest_566E60(int k)
     {
         if (recs_114c[k][i].b_d == 1)
             continue;
-        Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(recs_114c[k][i].id_0);
+        RGE_Static_Object* o = (RGE_Static_Object*)((C_vt61D5A8*)player_100)->Get_410F20(recs_114c[k][i].id_0);
         if (!o)
             continue;
         int id = -1;
@@ -5412,7 +5329,6 @@ void C_cluster_55FA40::Collect_567070(float x, float z, float y, List55FA40* out
 MATCH_FUNC(0x5671F0)
 Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
 {
-#ifndef MATCHED_NATIVE
     RGE_Static_Object* t = ((RGE_Player*)player_100->f0f0)->world_8c->GetObject_5EA420(id);
     if (!t)
         return 0;
@@ -5449,9 +5365,6 @@ Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
         bestd = d;
     }
     return best;
-#else
-    return 0;
-#endif
 }
 
 // 0x5673D0 — class 3 or 2 when its best distance exceeds AI setting 0xA6/0xA5, else -1.
@@ -5478,8 +5391,8 @@ void C_cluster_55FA40::Scan_567440()
             Tile567440* t = &map->rows_8e8c[y][x];
             int n = 0;
             for (int i = 0; i < t->count_d; i++) {
-                Obj55FA40* o = t->objs_14[i];
-                int type = o->type_8->cls_16;
+                RGE_Static_Object* o = t->objs_14[i];
+                int type = ((TRIBE_Master_Combat_Object*)o->master_08)->cls_16;
                 if (IsType_5603F0(type) == 1)
                     NoteObject_55FF90(o, 0);
                 if (type == 0xf)
@@ -5493,9 +5406,9 @@ void C_cluster_55FA40::Scan_567440()
 
 // 0x5675E0 — map the object's unit class (+0x16) to an AI group index.
 MATCH_FUNC(0x5675E0)
-int C_cluster_55FA40::Group_5675E0(Obj55FA40* o)
+int C_cluster_55FA40::Group_5675E0(RGE_Static_Object* o)
 {
-    int c = o->type_8->cls_16;
+    int c = ((TRIBE_Master_Combat_Object*)o->master_08)->cls_16;
     if (c == 0x12 || c == 0x2b)
         return 5;
     if (c == 0x1c || c == 0x2e)
@@ -5518,20 +5431,20 @@ int C_cluster_55FA40::Group_5675E0(Obj55FA40* o)
 }
 
 MATCH_FUNC(0x5676C0)
-void C_cluster_55FA40::Bounds_5676C0(Obj55FA40* o, int a2, int a3, int* lo, int* hi)
+void C_cluster_55FA40::Bounds_5676C0(RGE_Static_Object* o, int a2, int a3, int* lo, int* hi)
 {
-    float rad = o->type_8->radius_x_34;
+    float rad = ((TRIBE_Master_Combat_Object*)o->master_08)->radius_x_34;
     int r = (int)rad;
     if (rad != (float)r) {
-        lo[0] = (int)o->x_38 - r;
-        lo[1] = (int)o->y_3c - r;
-        hi[0] = (int)o->x_38 + r;
-        hi[1] = (int)o->y_3c + r;
+        lo[0] = (int)o->world_x_38 - r;
+        lo[1] = (int)o->world_y_3c - r;
+        hi[0] = (int)o->world_x_38 + r;
+        hi[1] = (int)o->world_y_3c + r;
     } else {
-        lo[0] = (int)o->x_38 - r;
-        lo[1] = (int)o->y_3c - r;
-        hi[0] = (int)o->x_38 + r - 1;
-        hi[1] = (int)o->y_3c + r - 1;
+        lo[0] = (int)o->world_x_38 - r;
+        lo[1] = (int)o->world_y_3c - r;
+        hi[0] = (int)o->world_x_38 + r - 1;
+        hi[1] = (int)o->world_y_3c + r - 1;
     }
 }
 
@@ -5570,7 +5483,7 @@ void C_cluster_55FA40::Hit_5677B0(int id, PTRINT other)
     int y = (int)o->y_3c;
     if (!t || (t->type_8->cls_16 != 0x34 && t->type_8->id_10 != 0x52 && t->type_8->id_10 != 0x6d)) {
         Unit55FA40* w = player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
-        if (w && w->Dist_52B460((Obj55FA40*)o) <= 10.0f)
+        if (w && w->Dist_52B460((RGE_Static_Object*)o) <= 10.0f)
             return;
     }
     for (int k = 0; k < 4; k++) {
@@ -5586,22 +5499,22 @@ void C_cluster_55FA40::Hit_5677B0(int id, PTRINT other)
 MATCH_FUNC(0x567980)
 void C_cluster_55FA40::Add_567980(int id)
 {
-    Obj55FA40* o = ((World55FA40*)World_567BF0())->Find_5EA420(id);
+    RGE_Static_Object* o = ((World55FA40*)World_567BF0())->Find_5EA420(id);
     if (!o)
         return;
-    int col = sub_55A680(o->type_8->id_10, o->type_8->cls_16);
+    int col = sub_55A680(((TRIBE_Master_Combat_Object*)o->master_08)->id_10, ((TRIBE_Master_Combat_Object*)o->master_08)->cls_16);
     if (col < 0)
         return;
-    Bump_567AE0(o->info_c->player_id, col, 1);
+    Bump_567AE0(o->owner_0c->player_id, col, 1);
     if (M_5605B0(o)) {
-        arr_2018[o->info_c->player_id - 1]++;
+        arr_2018[o->owner_0c->player_id - 1]++;
         if (M_560680(o))
             return;
         if (M_560660(o))
             return;
-        arr_1ff8[o->info_c->player_id - 1]++;
+        arr_1ff8[o->owner_0c->player_id - 1]++;
     } else {
-        arr_2038[o->info_c->player_id - 1]++;
+        arr_2038[o->owner_0c->player_id - 1]++;
     }
 }
 
@@ -5670,7 +5583,6 @@ int C_cluster_55FA40::Get_567BE0(int index)
 MATCH_FUNC(0x567BF0)
 float C_cluster_55FA40::Explored_567BF0()
 {
-#ifndef MATCHED_NATIVE
     int w = ((Map567BF0*)World_567BF0()->map_34)->W_47D9F0();
     int h = ((Map567BF0*)World_567BF0()->map_34)->H_47DA00();
     int n = 0;
@@ -5681,9 +5593,6 @@ float C_cluster_55FA40::Explored_567BF0()
                 n++;
         }
     return (float)n / (w * h);
-#else
-    return 0.0f;
-#endif
 }
 
 #pragma intrinsic(strcpy)
@@ -5704,13 +5613,13 @@ void C_cluster_55FA40::Check_567C90()
     if (!flag_1324) {
         for (int i = 0; i < counts_115c[0]; i++) {
             if (recs_114c[0][i].b_d != 1 && recs_114c[0][i].b_c == 0) {
-                Obj55FA40* o = ((World55FA40*)World_567BF0())->Find_5EA420(recs_114c[0][i].id_0);
-                if (o && o->type_8->cls_16 == 7) {
+                RGE_Static_Object* o = ((World55FA40*)World_567BF0())->Find_5EA420(recs_114c[0][i].id_0);
+                if (o && ((TRIBE_Master_Combat_Object*)o->master_08)->cls_16 == 7) {
                     if (!u) {
                         flag_1324 = 1;
                         break;
                     }
-                    float d = ((Unit55FA40*)o)->Dist_52B460((Obj55FA40*)u);
+                    float d = ((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)u);
                     if ((float)player_100->attrs.Get_579640(0x57) > d) {
                         flag_1324 = 1;
                         break;
@@ -5722,13 +5631,13 @@ void C_cluster_55FA40::Check_567C90()
     if (!flag_132c) {
         for (int i = 0; i < counts_115c[2]; i++) {
             if (recs_114c[2][i].b_d != 1 && recs_114c[2][i].b_c == 0) {
-                Obj55FA40* o = ((World55FA40*)World_567BF0())->Find_5EA420(recs_114c[2][i].id_0);
+                RGE_Static_Object* o = ((World55FA40*)World_567BF0())->Find_5EA420(recs_114c[2][i].id_0);
                 if (o) {
                     if (!u) {
                         flag_132c = 1;
                         break;
                     }
-                    float d = ((Unit55FA40*)o)->Dist_52B460((Obj55FA40*)u);
+                    float d = ((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)u);
                     if ((float)player_100->attrs.Get_579640(0x56) > d) {
                         flag_132c = 1;
                         break;
@@ -5740,13 +5649,13 @@ void C_cluster_55FA40::Check_567C90()
     if (!flag_1328) {
         for (int i = 0; i < counts_115c[3]; i++) {
             if (recs_114c[3][i].b_d != 1 && recs_114c[3][i].b_c == 0) {
-                Obj55FA40* o = ((World55FA40*)World_567BF0())->Find_5EA420(recs_114c[3][i].id_0);
+                RGE_Static_Object* o = ((World55FA40*)World_567BF0())->Find_5EA420(recs_114c[3][i].id_0);
                 if (o) {
                     if (!u) {
                         flag_1328 = 1;
                         break;
                     }
-                    float d = ((Unit55FA40*)o)->Dist_52B460((Obj55FA40*)u);
+                    float d = ((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)u);
                     if ((float)player_100->attrs.Get_579640(0x56) > d) {
                         flag_1328 = 1;
                         break;
@@ -5762,14 +5671,14 @@ void C_cluster_55FA40::Check_567C90()
 MATCH_FUNC(0x567EB0)
 void C_cluster_55FA40::MarkZone_567EB0(PTRINT id)
 {
-    Obj55FA40* o = player_100->f0f0->world_8c->Find_5EA420(id);
+    RGE_Static_Object* o = player_100->f0f0->world_8c->Find_5EA420(id);
     if (!o)
         return;
-    char zone = o->Zone_52BEA0();
+    char zone = o->Sound_52BEA0();
     VisGrid* map = player_100->f0f0->map_88;
     for (int x = 0; x < ((Map567EB0*)W_567EB0()->map_34)->Width_47D9F0(); x++) {
         for (int y = 0; y < ((Map567EB0*)W_567EB0()->map_34)->Height_47DA00(); y++) {
-            if (o->ZoneAt_52BDB0(x, y) == zone && grid_300.Get_473690(x, y) != 0xff
+            if (o->Sound_52BDB0(x, y) == zone && grid_300.Get_473690(x, y) != 0xff
                 && map->Get_5DDB50(x, y) != 0xf)
                 grid_300.Set_4736C0(x, y, 2);
         }

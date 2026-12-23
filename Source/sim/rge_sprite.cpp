@@ -503,7 +503,6 @@ char RGE_Sprite::Draw_525F50(int frame, int a2, int x, int y, RGE_Color_Table* p
 MATCH_FUNC(0x526060)
 int RGE_Sprite::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
 {
-#ifndef MATCHED_NATIVE
     if (entry_1c == 0) {
         if (is_loaded_14) {
             char* name = 0;
@@ -517,9 +516,6 @@ int RGE_Sprite::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
         }
     }
     return entry_1c->FrameRect_51EB90(x0, y0, x1, y1, frame);
-#else
-    return 0;
-#endif
 }
 
 // 0x526160 — the record's (minx, miny, maxx, maxy) box: lazily load
@@ -529,7 +525,6 @@ int RGE_Sprite::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
 MATCH_FUNC(0x526160)
 int RGE_Sprite::Box_526160(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2)
 {
-#ifndef MATCHED_NATIVE
     if (entry_1c == 0) {
         if (is_loaded_14) {
             char* name = 0;
@@ -567,9 +562,6 @@ int RGE_Sprite::Box_526160(short* minx, short* miny, short* maxx, short* maxy, i
     if ((*minx || *maxx) && (*miny || *maxy))
         return 1;
     return 0;
-#else
-    return 0;
-#endif
 }
 
 // 0x526350 — grow the (minx, miny, maxx, maxy) box by this record's frame

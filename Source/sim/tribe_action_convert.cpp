@@ -451,7 +451,7 @@ public:
 };
 #include "app/C_vt61CE24.hpp"   // folded: U403FC0, T628B7CUnit, T54B2B0Obj, T53FE60Obj
 class T53FE60Ping { public: void AddPing_5C3260(RGE_Action_Object* o, int notify); };
-class T53FE60Ui { public: char pad_00[0x1068]; T53FE60Ping* ping_1068; };
+#include "ui/C_scr_game.hpp"   // folded: T53FE60Ui
 class T53FE60Type { public: char pad_00[0x1c]; float min_1c; float max_20; };
 class T53FE60List {
 public:
@@ -560,7 +560,7 @@ char C_vt628368_53FE60::Update_53FE60()
                         (int)(time_48 * 100.0f));
                     RGE_Action_Object* t = target_10;
                     t->Notify_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
-                    T53FE60Ping* p = ((T53FE60Ui*)g_game_6645c4->screen_game_149c)->ping_1068;
+                    T53FE60Ping* p = ((T53FE60Ping*)((TRIBE_Screen_Game*)g_game_6645c4->screen_game_149c)->map_1068);
                     if (p)
                         p->AddPing_5C3260(unit_08, 1);
                 }

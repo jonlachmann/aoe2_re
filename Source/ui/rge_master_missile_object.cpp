@@ -372,11 +372,7 @@ void* RGE_Master_Missile_Object::Make_476F70(S4778C0Arg* arg, float x, float y, 
 MATCH_FUNC(0x477040)
 RGE_Master_Missile_Object* RGE_Master_Missile_Object::Clone_477040()
 {
-#ifndef MATCHED_NATIVE
     return (RGE_Master_Missile_Object*)new TMasterCopy60_476B30(this, 1);
-#else
-    return 0;
-#endif
 }
 
 // 0x4770B0 — type-60 update-from: base update 0x475B10, then the type-60 fields.

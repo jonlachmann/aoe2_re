@@ -459,8 +459,8 @@ void RGE_Action_Move_To::SetState_4075D0(int s)
 MATCH_FUNC(0x407650)
 char RGE_Action_Move_To::Update_407650()
 {
-    if ((((T407650Obj*)target_10) != 0 && ((T407650Obj*)target_10)->state_48 >= 7) ||
-        (targetId_18 != -1 && ((T407650Obj*)actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)) == 0))
+    if ((((RGE_Static_Object*)target_10) != 0 && ((RGE_Static_Object*)target_10)->object_state_48 >= 7) ||
+        (targetId_18 != -1 && ((RGE_Static_Object*)actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)) == 0))
     {
         SetTarget_402960(0);
         if (field_3c == 1)
@@ -468,7 +468,7 @@ char RGE_Action_Move_To::Update_407650()
         ((T407650Unit*)actor_08)->Notify_170(actor_08->id_04, actor_08->id_04, 0x1fb, 0x262, targetId_18, 0);
         return 4;
     }
-    if (target2Id_1C != -1 && ((T407650Obj*)actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C)) == 0)
+    if (target2Id_1C != -1 && ((RGE_Static_Object*)actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C)) == 0)
         SetTarget2_409B50(0);
 
     switch (state_0c)
@@ -481,10 +481,10 @@ char RGE_Action_Move_To::Update_407650()
             break;
         }
         {
-            if (((T407650Obj*)target_10) != 0)
+            if (((RGE_Static_Object*)target_10) != 0)
             {
                 targetX_20 = target_10->world_x_38;
-                targetY_24 = ((T407650Obj*)target_10)->y_3c;
+                targetY_24 = ((RGE_Static_Object*)target_10)->world_y_3c;
                 targetZ_28 = target_10->world_z_40;
             }
             int a = 0;
@@ -511,7 +511,7 @@ char RGE_Action_Move_To::Update_407650()
                 }
             }
             int r;
-            if (((T407650Obj*)target_10) != 0)
+            if (((RGE_Static_Object*)target_10) != 0)
                 r = ((T407650Unit*)actor_08)->Move_304(target_10->id_04, targetX_20, targetY_24, targetZ_28, range_40, a, c, b);
             else
                 r = ((T407650Unit*)actor_08)->Move_304(-1, targetX_20, targetY_24, targetZ_28, range_40, a, c, b);
@@ -522,10 +522,10 @@ char RGE_Action_Move_To::Update_407650()
         }
         break;
     case 4:
-        if (((T407650Obj*)target_10) != 0)
+        if (((RGE_Static_Object*)target_10) != 0)
         {
             float dx = targetX_20 - target_10->world_x_38;
-            float dy = targetY_24 - ((T407650Obj*)target_10)->y_3c;
+            float dy = targetY_24 - ((RGE_Static_Object*)target_10)->world_y_3c;
             if (dx < -0.5 || dx > 0.5 || dy < -0.5 || dy > 0.5)
             {
                 char f = field_3d;

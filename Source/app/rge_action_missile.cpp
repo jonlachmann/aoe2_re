@@ -1,6 +1,7 @@
 // RGE_Action_Missile — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "ptrint.h"
+#include "sim/C_vt627844.hpp"   // downcasts of folded views
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61CC40.hpp"
@@ -153,15 +154,6 @@ struct M4066B0 {
     char pad_148[0x168 - 0x148];
     float field_168;              // +0x168
 };
-struct U4066B0 {
-    char pad_00[8];
-    M4066B0* master_08;           // +0x08
-    char pad_0c[0x38 - 0x0c];
-    float field_38;               // +0x38
-    float field_3c;               // +0x3C
-    char pad_40[0x164 - 0x40];
-    int field_164;                // +0x164
-};
 // The scatter spread*dist is a double local: it stays on the FPU stack through
 // the 0x164/0x210 tests (fidiv in place, one fst at the join).
 MATCH_FUNC(0x4066B0)
@@ -170,26 +162,26 @@ void RGE_Action_Missile::GetAim_4066B0(float* x, float* y, float* z)
     *x = this->targetX_20;
     *y = this->targetY_24;
     *z = this->targetZ_28;
-    U4066B0* u = (U4066B0*)this->actor_08;
-    float dx = *x - u->field_38;
-    float dy = *y - u->field_3c;
+    RGE_Static_Object* u = (RGE_Static_Object*)this->actor_08;
+    float dx = *x - u->world_x_38;
+    float dy = *y - u->world_y_3c;
     float dist = (float)sqrt(dx * dx + dy * dy);
     float spread;
     int acc;
-    if (((U4066B0*)this->target2_14) != 0)
+    if (((RGE_Static_Object*)this->target2_14) != 0)
     {
-        spread = ((U4066B0*)this->target2_14)->master_08->field_168;
-        acc = ((U4066B0*)this->target2_14)->master_08->field_146;
+        spread = ((M4066B0*)((RGE_Static_Object*)this->target2_14)->master_08)->field_168;
+        acc = ((M4066B0*)((RGE_Static_Object*)this->target2_14)->master_08)->field_146;
     }
     else
     {
-        acc = u->master_08->field_146;
-        spread = u->master_08->field_168;
+        acc = ((M4066B0*)u->master_08)->field_146;
+        spread = ((M4066B0*)u->master_08)->field_168;
     }
-    if (((U4066B0*)this->target2_14) != 0 && ((U4066B0*)this->target_10) != 0 &&
+    if (((RGE_Static_Object*)this->target2_14) != 0 && ((RGE_Static_Object*)this->target_10) != 0 &&
         this->target2_14->master_08->cls_16 == 0x36)
     {
-        M4066B0* m = ((U4066B0*)this->target_10)->master_08;
+        M4066B0* m = ((M4066B0*)((RGE_Static_Object*)this->target_10)->master_08);
         if (m->field_34 < 1.0f)
         {
             short c = m->field_16;
@@ -201,12 +193,12 @@ void RGE_Action_Missile::GetAim_4066B0(float* x, float* y, float* z)
     {
         if (!this->mode_58)
             this->mode_58 = 1;
-        u = (U4066B0*)this->actor_08;
+        u = (RGE_Static_Object*)this->actor_08;
         double k0 = spread * dist;
-        int n = u->field_164;
+        int n = ((TRIBE_Combat_Object*)u)->field_164;
         if (n > 0)
         {
-            short id = u->master_08->field_10;
+            short id = ((M4066B0*)u->master_08)->field_10;
             if (id != 0x20f && id == 0x210)
                 k0 /= n;
         }

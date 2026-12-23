@@ -548,7 +548,6 @@ static inline T629C5CCmd* Cmd570BF0() { return (T629C5CCmd*)g_game_6645c4->world
 MATCH_FUNC(0x570BF0)
 int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player, int task, int force)
 {
-#ifndef MATCHED_NATIVE
     T629C5CUnit* u;
     T629C5CUnit* t;
     ai->Log_4378C0(id_40, "Entering task:  taskID=%d, oCA=%d.", task, force);
@@ -657,7 +656,7 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
             pt2[1] = (int)target_y_108 + 7;
             player->sites_1658.Clamp_564E20(pt2);
             player->sites_1658.Add_5654B0(0, pt[0], pt[1], pt2[0], pt2[1], player->info_f0->id_9c,
-                                          OWN570BF0(t)->id_9c, 0, 0, player->info_f0->clock_8c->time_10, -1);
+                                          OWN570BF0(t)->id_9c, 0, 0, player->info_f0->clock_8c->world_time_10, -1);
             ai->Log_4378C0(id_40, "      Tasking group to attack targetID=%d.", t->id_04);
             if (f10 > 2) {
                 int n;
@@ -719,9 +718,6 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
     }
     ai->Log_4378C0(id_40, "  Task ID %d (Type %s) doesn't actually need any tasking.", task, TypeName_570710());
     return 0;
-#else
-    return 0;
-#endif
 }
 
 // 0x571540 — 0 when any member stands farther from the group target than the

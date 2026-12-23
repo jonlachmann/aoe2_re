@@ -119,7 +119,6 @@ int TribeCivilianUnitAIModule::Handles_584EF0(int cls)
 MATCH_FUNC(0x584F20)
 int TribeCivilianUnitAIModule::Order_584F20(int id, int a2)
 {
-#ifndef MATCHED_NATIVE
     RGE_Static_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
     if (!o)
         return 0;
@@ -127,9 +126,6 @@ int TribeCivilianUnitAIModule::Order_584F20(int id, int a2)
     if (c == 9 || c == 0xa || c == 0xf)
         return slot_24(id, a2);
     return Base_4157E0(id, a2);
-#else
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x584F80)
