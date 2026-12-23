@@ -569,18 +569,10 @@ void RGE_Action_Attack::SetState_4015F0(unsigned char st)
 // ends on an allied target (0x1FB), then runs the state machine: 4/5/11 poll
 // the approach move, 6 runs the 0x402230 range step, 7 waits for the attack
 // frame and fires through 0x402850, 2 waits for the reload, 13 reports.
-// WIP: one round-robin pick off. Case 4 of the poll switch loads the vtable
-// for SetState(0xE) into edx (original eax), so the dead-target path's
-// SetState(1) (edx) cross-jumps into it instead of keeping its own call:
-// 5 bytes short, all later code identical. Tried: switch on a local, every
-// inner/outer case source order, a goto for the shared 0x1FB tail, permute.py.
-// close2: ralog -l: outer switch index is a pref pick, Poll_10's vptr rr eax
-// (cursor 1), so SetState(0xE) gets edx; orig needs cursor 0 there. Rule-1
-// split of the outer case 4/5/11 bodies: 303 (copies are not merged back).
-// pickwhatif 2026-12-17: only rr cursor -1 just before the SetState(0xE) vptr (pick 54) matches: one rr pick fewer after the Poll_10 vptr (pure count).
-// WIP 2026-12-17 goto-join study (20 tries, build/study/goto_join_log.txt): best 5 (baseline), no drop. Case-4 target SetState(0xE) copies fix the pick (orig eax) but leave a visible branch/call (9-13); V_170 tail copy merges away yet duplicate SetState stays visible (9); dead-path copy 10; locals 36.
-// 2026-12-23 wave 11 (5): form search (failure-exit copies, case orders, dead / lost tails): best 5.
-WIP_FUNC(0x401930)
+// 2026-12-23 wave 12: the poll switch's `case 3` stands first and has its own SetState(0xD) / notify /
+// return 3; the lost-target path (fail:) repeats it after SetTarget(0). The two copies cross-jump, but
+// case 3's copy still takes its round-robin picks ahead of case 4 (5 -> 0).
+MATCH_FUNC(0x401930)
 char RGE_Action_Attack::Update_401930()
 {
     timer_2C += ACT->owner_0c->world_8c->rate_a8;
@@ -697,6 +689,11 @@ char RGE_Action_Attack::Update_401930()
     case 11:
         switch (subActions_34->Status_10())
         {
+        case 3:
+            SetState_4015F0(0xd);
+            if (!field_3c)
+                ACT->V_170(ACT->id_04, ACT->id_04, 0x1f9, 0x258, 0, 0);
+            return 3;
         case 4:
             SetState_4015F0(0xe);
             if (!field_3c)
@@ -729,7 +726,6 @@ char RGE_Action_Attack::Update_401930()
             return 0;
         fail:
             SetTarget_402960(0);
-        case 3:
             SetState_4015F0(0xd);
             if (!field_3c)
                 ACT->V_170(ACT->id_04, ACT->id_04, 0x1f9, 0x258, 0, 0);
