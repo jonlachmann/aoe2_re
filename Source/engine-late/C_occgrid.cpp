@@ -79,23 +79,9 @@ void OccGrid::Free_5DCD10()
 
 // 0x5DCDD0 — 32x32 distance table: span-table radius where a circle covers
 // the cell, else the rounded Euclidean distance.
-// WIP: register allocation. The original keeps r in memory ([esp+0x10], also
-// the byte stored) and the g_circle_spans_661154 cursor in ebp; ours keeps r in a register.
-// Second pass: written with a per-row index (i = y * 32, i++) and a cell
-// pointer it now has the original's shape (row index rebuilt per row, no
-// 0x400 bound); left: the original holds `this` in ebx through pass 1 (cursor
-// ebp, r in memory) and reuses ebx for the cell pointer in pass 2; ours has
-// this=ebp, r=ebx, cursor in memory (sweep 2: 75 -> 56 diff lines).
-// Tried: 2-D table type, index variables, r as int/uchar/char, explicit
-// table-pointer loop, block forms. W8: the original keeps x (esi) and the
-// cell index (edi, y<<5 per row) as two IVs; ours merges them. `dist_20[i]`
-// twice (77, gives the orig lea/mov pair), `dist_20[y*32+x]` (61), separate
-// i++ (77): no gain.
+// Pass 2 computes `i = y * 32 + x` in the inner loop and indexes twice; that also settles pass 1's registers.
 #pragma intrinsic(memset)
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// 2026-12-21 (wave 5): pass-2 index forms (`&dist_20[i++]` 41, `i++` at the end of the body 42, `y << 5`
-// 47, function-scope i 42, no p pointer 46, unsigned i/x/y 42..52): C2 always rewrites i as y*32 + x.
-WIP_FUNC(0x5DCDD0)
+MATCH_FUNC(0x5DCDD0)
 void OccGrid::Reset_5DCDD0()
 {
     if (dist_20)
@@ -121,11 +107,10 @@ void OccGrid::Reset_5DCDD0()
         }
     }
     for (int y = 0; y < 32; y++) {
-        int i = y * 32;
-        for (int x = 0; x < 32; x++, i++) {
-            unsigned char* p = &dist_20[i];
-            if (*p == 0xff)
-                *p = (unsigned char)(sqrt((double)(x * x + y * y)) + 0.5);
+        for (int x = 0; x < 32; x++) {
+            int i = y * 32 + x;
+            if (dist_20[i] == 0xff)
+                dist_20[i] = (unsigned char)(sqrt((double)(x * x + y * y)) + 0.5);
         }
     }
 }
