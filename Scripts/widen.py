@@ -188,6 +188,14 @@ class Unit:
             return
         r = []
         self.roots(e, r)
+        if is_ptr(e.type) and base(e.type)[0].kind in INTS:      # int*: both sides see the same ints
+            x = self.strip(e)
+            if x.kind == K.CSTYLE_CAST_EXPR and x.extent.start.file:
+                self.casts.append((os.path.relpath(x.extent.start.file.name, R), x.extent.start.offset, (dst,)))
+            else:
+                for s in r:
+                    if s:
+                        self.edges.add((dst, s))
         for s in r:
             if s is None:
                 self.seeds.setdefault(dst, "a pointer is cast to int at %s:%d" % (where[0], where[2]))
@@ -379,6 +387,44 @@ def main():
                 todo.append(n)
     for k, v in local.items():
         wide.setdefault(k, v)
+    edit, skipped = {}, collections.Counter()
+    texts = {}
+
+    def text(f):
+        if f not in texts:
+            texts[f] = open(R + "/" + f, "rb").read()
+        return texts[f]
+
+    def token(k, f, off, ret):
+        """where the declaration at off writes its type: (offset, length, new name), or None with what is there"""
+        t = text(f)
+        # the type is written before the name: back to the start of this declarator's declaration
+        param = not ret and (k[0] == "P" or t[t.rfind(b"\n", 0, off):off].count(b"(") > t[t.rfind(b"\n", 0, off):off].count(b")"))
+        i = max(t.rfind(c, 0, off) for c in ((b";", b"{", b"}", b"(", b",", b")", b"\n") if param else (b";", b"{", b"}", b"(", b")", b"\n")))
+        m = re.search(rb"\b(unsigned int|unsigned|int)\b(?! long| char| short)", t[i + 1:off])
+        return (i + 1 + m.start(), m.end() - m.start(), b"PTRINT" if m[1] == b"int" else b"UPTRINT") if m else (None, t[i + 1:off])
+    # names declared in one statement share their type
+    at, share = {}, collections.defaultdict(set)
+    for k, v in sites.items():
+        if k.startswith("V ") and k not in wide:
+            pass
+        for f, off, line, ret in v:
+            if f.startswith("Source/"):
+                m = at[k, f, off, ret] = token(k, f, off, ret)
+                if m[0] is not None:
+                    share[f, m[0]].add(k)
+    for v in share.values():
+        for a in v:
+            edges[a] |= v - {a}
+    todo = list(wide)
+    while todo:
+        k = todo.pop()
+        for n in edges.get(k, ()):
+            if n not in wide and not (n[0] == "F" and PLAIN.search(n.split()[-1])):
+                wide[n] = "from " + k
+                todo.append(n)
+    for k in [k for k in wide if re.match(r"(R|P\d+) c:@F@(abs|labs|atoi|rand|srand|str\w+|mem\w+|\w*printf)$", k)]:
+        del wide[k]                      # the C library keeps its types
     if "--why" in sys.argv:
         for k in wide:
             if sys.argv[-1] in k:
@@ -388,31 +434,19 @@ def main():
                     n = wide[n][5:] if wide[n].startswith("from ") else None
                 print()
         return
-    edit, skipped = {}, collections.Counter()
-    texts = {}
-
-    def text(f):
-        if f not in texts:
-            texts[f] = open(R + "/" + f, "rb").read()
-        return texts[f]
     for k in wide:
         for f, off, line, ret in sites.get(k, ()):
             if not f.startswith("Source/"):
                 continue
-            t = text(f)
-            # the type is written before the name: back to the start of this declarator's declaration
-            i = max(t.rfind(c, 0, off) for c in ((b";", b"{", b"}", b"(", b",", b")", b"\n") if not ret and k[0] == "P" else (b";", b"{", b"}", b"(", b")", b"\n")))
-            m = None
-            for m in re.finditer(rb"\b(unsigned int|unsigned|int)\b(?! long| char| short)", t[i + 1:off]):
-                break
-            if m:
-                edit[f, i + 1 + m.start()] = (m.end() - m.start(), b"PTRINT" if m[1] == b"int" else b"UPTRINT")
-            elif b"PTRINT" not in t[i + 1:off]:
-                skipped[t[i + 1:off].decode("latin1").strip()[:40]] += 1
+            m = at[k, f, off, ret]
+            if m[0] is not None:
+                edit[f, m[0]] = m[1:]
+            elif b"PTRINT" not in m[1]:
+                skipped[m[1].decode("latin1").strip()[:40]] += 1
     ncast = 0
     for (f, off), r in casts.items():
         if f.startswith("Source/") and any(x is None or x in wide for x in r):
-            m = re.match(rb"\((int|unsigned int|unsigned)\)", text(f)[off:off + 16])
+            m = re.match(rb"\((int|unsigned int|unsigned)(?= *\**\))", text(f)[off:off + 16])
             if m:
                 edit[f, off + 1] = (len(m[1]), b"PTRINT" if m[1] == b"int" else b"UPTRINT")
                 ncast += 1
