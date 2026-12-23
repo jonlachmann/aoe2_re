@@ -1011,41 +1011,19 @@ void RGE_Diamond_Map::Mark_4450E0(short x, short y, unsigned char color, short s
 
 // 0x445270 — slot 66: outline the main view's rectangle on the minimap
 // (recomputed when the view tile moved), clipped to the diamond rows.
-// WIP: 87 instructions differ (was 90; permute: comm swap last_y_152 != vy, reordered right/left declarations, field pointer fp1 = &r->x0, ++y). Left: the original re-runs ftol on view_x/view_y for the line index; VC6 CSEs
-// ours into the cached vx/vy (tried float locals, (int)/(short)(int) casts, int
-// locals; plain (int) stops the CSE but drops the movsx), so registers diverge.
-// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// w3 sweep: (short)(int)/(double)/(float)/(long) casts on either side are all
-// still CSE'd (124 lines); permute reaches 114 by line moves only (not applied).
-// W6: re-reading player_fc in the index (`(short)player_fc->view_x_168`) does
-// stop the CSE (ftol re-run), but VC6 then converts view_y before view_x and
-// keeps vy (not vx) in ebp; split/reordered index sums: same (120 lines).
-// W9-6: inline TileX/TileY getters (first part, index, or both) and `* 1.0f` /
-// `* 1.0` in the index are folded and CSE'd as well: 121.
-// WIP: 69 instructions differ (blk 69 unchanged; guided_search L1075 comm swap `x1 >= left` -> `left <= x1`; was 70; permute: comm swap vy/last_y, moved m=vy before bounds check, if->ternary step, comm swap fy addition; cleaned pads; kept (h+4) parens because removing loses gain). Left: register/scheduling differences.
-// logic-check 2026-12-16: calls 13/11 = codegen: the original re-runs _ftol on view_x/view_y for the line index, VC6 CSEs ours into vx/vy (same values, see above)
-// 2026-12-21 wave 6 (69 -> 67): the permuter's `fp1 = &r->x_02` slot pointer removed and guided
-// search's `left <= x1` back to `x1 >= left`. Re-reading player_fc for the line index in 8 sum orders:
-// 71..77.
-// 2026-12-21 wave 6 (67 -> 41): no left/right locals in the edge rows; the span ends are written out like the
-// middle rows' tests (unname sweep: left alone 53, both 41).
-// 2026-12-22 wave 7 (41): a slot pointer `DiamMapPlayer** pp = &player_fc;` read for the index's view_x and
-// player_fc for vy (copysub) re-runs the index ftol like the original (39), but by reloading player_fc
-// where the original keeps p in ebx: not taken. `(RGE_Player*)p` reads, (int)/(long)/(unsigned short)
-// conversions on either side: the ftol is still CSE'd (41).
-WIP_FUNC(0x445270)
+// The edge rows write the span ends out like the middle rows' tests (no left/right locals).
+// 2026-12-23 wave 11 (41 -> 0): player_fc read in place (no p local: the index's two ftol calls are not CSE'd any more)
+// and the smaller coordinate as one ?: after the line pointer.
+MATCH_FUNC(0x445270)
 void RGE_Diamond_Map::DrawView_445270()
 {
-    DiamMapPlayer* p = player_fc;
-    short vx = (short)p->view_x_168;
-    short vy = (short)p->view_y_16c;
+    short vx = (short)player_fc->view_x_168;
+    short vy = (short)player_fc->view_y_16c;
     if (vx != last_x_150 || vy != last_y_152) {
-        short m = vy;
         if (vx < 0 || vx >= map_100->width_08 || vy < 0 || vy >= map_100->height_0c)
             return;
-        DiamMapLine* l = &lines_130[width_134 - (short)p->view_x_168 + (short)p->view_y_16c - 1];
-        if (vx < vy)
-            m = vx;
+        DiamMapLine* l = &lines_130[width_134 - (short)player_fc->view_x_168 + (short)player_fc->view_y_16c - 1];
+        short m = vx < vy ? vx : vy;
         short v;
         v = l->step_20 < 1.0f ? (short)(m * l->step_20) : (short)(m * l->step_18);
         short span = l->span_00;
