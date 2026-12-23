@@ -32,14 +32,8 @@ public:
 // record the attacker and answer the attack by order / task. 0x1F9/0x1FA:
 // the task finished. 0x1FB/0x1FC/0x202: retry the 0x265 / 0x278 / 0x261 /
 // 0x25A / 0x25D task or drop it. The rest go to the base handler 0x417A40.
-// WIP: full size, layout identical; only scratch-register rotation left (vptr loads
-// eax<->edx): 0x278 branch V_3C (orig edx), the shared done block (V_54 orig eax,
-// V_1C orig edx) and the 0x261 V_BC (orig eax). Tried switch(task_30) (jump table),
-// duplicated drop/none tails (no merge), permute.py 5x48 (no gain).
-// W8 ralog -l: picks L341..L338 match; the original needs one extra eax pick
-// between the 0x265 slot_24 test and the 0x278 V_3C, and again before `done`.
-// A duplicated drop tail in the 0x265 arm merges but shifts nothing (3 picks);
-// a duplicated none tail doesn't merge.
+// 2026-12-23 (wave 11, 8 -> 0, choice climb): each task arm written out in full (no shared drop/none/again labels:
+// C2 merges the equal tails itself) and flat `if (id == -1)` tests in the 0x265 arm.
 #ifndef MATCHED_NATIVE
 struct S585060Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
@@ -188,7 +182,7 @@ int TribeCivilianUnitAIModule::Group_584FE0(int cls)
 #define U_585060 ((T585060Unit*)unit_04)
 #endif
 #ifndef MATCHED_NATIVE
-WIP_FUNC(0x585060)
+MATCH_FUNC(0x585060)
 int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
 {
     switch (n->type_8) {
@@ -291,42 +285,52 @@ int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
     case 0x1fb:
     case 0x1fc:
     case 0x202: {
-        int id, r;
+        int r;
+        int id;
         if (task_30 == 0x258)
             goto dflt;
         if (task_30 == 0x265) {
             id = f38;
-            if (id == -1) {
+            if (id == -1)
                 id = f5c;
-                if (id == -1) {
-                    id = n->p2_10;
-                    if (id == -1)
-                        goto done;
-                }
-            }
+            if (id == -1)
+                id = n->p2_10;
+            if (id == -1)
+                goto done;
             r = V_BC(id);
             if (r != -1) {
-                if (r == 0)
-                    r = V_40(0, n->p3_14, 2, 0);
-                else
-                    r = V_40(r, n->p3_14, -1, 0);
+                r = r == 0 ? V_40(0, n->p3_14, 2, 0) : V_40(r, n->p3_14, -1, 0);
             } else if (id == 0x31)
                 r = V_3C(id, -1, -1, -1, 1, 0);
             else
                 r = V_3C(id, -1, -1, -1, -1, 0);
-            if (r == -1)
-                goto none;
-            if (slot_24(r, 1) == 1)
-                return 3;
-            goto drop;
+            if (r != -1) {
+                if (slot_24(r, 1) == 1)
+                    return 3;
+                ClearTarget_416D20();
+                slot_21(1);
+                V_1C(n);
+            } else if (U_585060->owner_c->F_48F970() == 1) {
+                ClearTarget_416D20();
+                slot_21(1);
+                V_1C(n);
+            }
+            goto tail;
         }
         if (task_30 == 0x278) {
             r = V_3C(0x3a, -1, 2, -1, -1, 0);
-            if (r == -1)
-                goto none;
-            if (V_E4(r, 1) == 1)
-                return 3;
-            goto drop;
+            if (r != -1) {
+                if (V_E4(r, 1) == 1)
+                    return 3;
+                ClearTarget_416D20();
+                slot_21(1);
+                V_1C(n);
+            } else if (U_585060->owner_c->F_48F970() == 1) {
+                ClearTarget_416D20();
+                slot_21(1);
+                V_1C(n);
+            }
+            goto tail;
         }
         if (task_30 == 0x261) {
             id = f38;
@@ -354,18 +358,13 @@ int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
             if (r != -1) {
                 if (V_64(r, 1) == 1)
                     return 3;
-            drop:
                 ClearTarget_416D20();
                 slot_21(1);
                 V_1C(n);
-            } else {
-            none:
-                if (U_585060->owner_c->F_48F970() == 1) {
-                again:
-                    ClearTarget_416D20();
-                    slot_21(1);
-                    V_1C(n);
-                }
+            } else if (U_585060->owner_c->F_48F970() == 1) {
+                ClearTarget_416D20();
+                slot_21(1);
+                V_1C(n);
             }
         tail:
             if (n->type_8 == 0x202)
@@ -409,7 +408,10 @@ int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
                 if (V_7C(x, y, 1))
                     return 3;
             }
-            goto again;
+            ClearTarget_416D20();
+            slot_21(1);
+            V_1C(n);
+            goto tail;
         }
         goto tail;
     final:
