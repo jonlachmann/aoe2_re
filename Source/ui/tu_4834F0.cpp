@@ -520,73 +520,68 @@ Node483790* C_cluster_483790::Search_484430(int level, int x, int y, int cx, int
     return r;
 }
 
-// 0x4845F0 — expand quadtree cell (level, x, y) from node src in direction dir:
-// open a search node on a fully covered cell, descend into split cells, else
-// climb to the parent. Returns the node when its cell is a goal cell.
-// WIP (672 vs 652): register allocation in the open-node branch. The original
-// keeps dir in ebx and x/y in edx/eax throughout (cx in edx, cy in edi, dx
-// spilled into the parent slot, 0xC frame); ours puts cy in ebx, spills `half`
-// and reloads dir. Tried: check before c, no `a` local, half inline/swapped,
-// ternary as ||/flag var, a copy of src.
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form;
-// #pragma optimize("p", on) halves the diff (263->154), so check x87 precision first.
-// Sweep 2: permute.py (flipped level>0 arms, dy-first, d2 between x2/y2)
-// 263 -> 175 diff lines; remaining: the d1/d2 imul/fsqrt schedule and dir
-// in ebx vs cl.
-// W11-2: ralog: dir has two webs in ours (reloaded for the ternary); the original
-// keeps dir in ebx and reuses its dead arg slot for `flag` ([ebp+0x1f]). A local copy
-// of dir: coalesced, no change.
-// WIP: 155 instructions differ (was 172; permute: reordered y2/d2 declarations). Left: register/scheduling differences.
-// WIP: 95 instructions differ (was 155; permute: moved p=src->parent declaration early, swapped dy/rr/dx/flag assignment order, moved ex/ey declarations before d1 kept for gain; cleaned pad1 and restored comm swap c->mask&0x10). Left: register/scheduling differences.
-// wave 7 2026-12-22: a clean rewrite from the asm (cx/cy, flag, p, dx/rr/dy in the binary's order): 156..157;
-// copysub's `(*pp)` re-reads of src->parent 87 (rejected: the original reads p from its stack home).
-// 2026-12-23 wave 11 (95 -> 57, joint grid): dx/dy reused for the goal distance, flag cleared before the parent test, no
-// named parent. The registers now follow the original; left: the dir/src->dir test, which is a ternary in the original
-// ((dir == 2 || dir == 4) ? 1/8 : 2/4). As a ternary the whole allocation flips (x and y swap, 77..172).
-// 2026-12-23 wave 11 round 3 (57, no gain): with the ternary in this body (blk 172) prioscan shows what is missing:
-// `level` (prio 113) must rank below `dir` (105): that alone gives 48, with cy below dir too 29. One use fewer of
-// level does it: `(unsigned)level > 3` with `level >= 1` gives 53, but the original has the two signed compares; an
-// `int lv = level - 1` for the four calls 77, but the original computes level - 1 at each call. Inlines (bounds check,
-// cell getter, turn test) coalesce: no change. A clean grid and all pairs of 30 edits: nothing else below 71.
-WIP_FUNC(0x4845F0)
-Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
-Node483790* src, unsigned char dir)
-    {
+// 0x4845F0 - expand quadtree cell (level, x, y) from node src in direction dir: open a search node on a fully
+// covered cell, descend into split cells, else climb to the parent. Returns the node when its cell is a goal cell.
+// A turn right after a turn is measured from the grandparent node (flag, cost x 1.1).
+MATCH_FUNC(0x4845F0)
+Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r, Node483790* src, unsigned char dir)
+{
     Cell483790* c = &levels[level][x][y];
     if (x < 0 || y < 0 || x >= width || y >= height || level < 0 || level > 3)
 #ifdef MATCHED_NATIVE
         __builtin_trap();
 #else
-    __asm int 3
+        __asm int 3
 #endif
-        if (c->a & dir) {
-        if (c->mask & 0x20) {
-            if (!(c->a & 0x20)) {
-                int cy, cx;
-                float rr;
-                if (level > 0) {
-                    cx = (1 << (level - 1)) + (x << level);
-                    cy = (1 << (level - 1)) + (y << level);
-                } else {
+    if (c->a & dir)
+    {
+        if (c->mask & 0x20)
+        {
+            if (!(c->a & 0x20))
+            {
+                int cx, cy;
+                if (level > 0)
+                {
+                    cx = (x << level) + (1 << (level - 1));
+                    cy = (y << level) + (1 << (level - 1));
+                }
+                else
+                {
                     cx = x;
                     cy = y;
                 }
+                Node483790* p = src->parent;
                 unsigned char flag = 0;
-                int dy, dx;
-                if (src->parent != 0 && src->flag == 0 && (((dir == 2 || dir == 4) && (src->dir == 1 || src->dir == 8)) || (dir != 2 && dir != 4 && (src->dir == 2 || src->dir == 4)))) {
-                    flag = 1;
-                    dx = src->parent->cx - cx;
-                    dy = src->parent->cy - cy;
-                    rr = 1.1f * src->parent->travelled;
-                } else {
-                    rr = r;
+                int dx, dy;
+                if (p && src->flag == 0)
+                {
+                    if (dir == 2 || dir == 4)
+                    {
+                        if (src->dir == 1 || src->dir == 8)
+                            flag = 1;
+                    }
+                    else
+                    {
+                        if (src->dir == 2 || src->dir == 4)
+                            flag = 1;
+                    }
+                }
+                if (flag)
+                {
+                    dx = p->cx - cx;
+                    dy = p->cy - cy;
+                    r = p->travelled;
+                    r *= 1.1f;
+                }
+                else
+                {
                     dx = src->cx - cx;
                     dy = src->cy - cy;
                 }
-                float d = (float)sqrt((float)(dy * dy + dx * dx));
+                float len = (float)sqrt((float)(dx * dx + dy * dy));
                 dx = goalX - cx;
                 dy = goalY - cy;
-                Node483790* n = NewNode_484DE0(x, y, level, d + rr, (float)sqrt((float)(dy * dy + dx * dx)), src, dir, cx, cy);
+                Node483790* n = NewNode_484DE0(x, y, level, len + r, (float)sqrt((float)(dx * dx + dy * dy)), src, dir, cx, cy);
                 Insert_484D80(&open, n, 0);
                 n->flag = flag;
                 if (!(c->a & 0x10))
@@ -594,29 +589,42 @@ Node483790* src, unsigned char dir)
                 if (c->mask & 0x10)
                     return n;
             }
-        } else if (c->mask & 0x40) {
-            Node483790* n;
+        }
+        else if (c->mask & 0x40)
+        {
             int x2 = x << 1;
             int y2 = y << 1;
-            if ((dir & 2) != 0 || ((dir & 1) != 0)) {
+            Node483790* n;
+            if ((dir & 2) || (dir & 1))
+            {
                 n = Expand_4845F0(level - 1, x2, y2, r, src, dir);
-                if (n) return n;
+                if (n)
+                    return n;
             }
-            if ((dir & 4) != 0 || ((dir & 1) != 0)) {
+            if ((dir & 4) || (dir & 1))
+            {
                 n = Expand_4845F0(level - 1, x2 + 1, y2, r, src, dir);
-                if (n) return n;
+                if (n)
+                    return n;
             }
-            if ((dir & 2) != 0 || ((dir & 8) != 0)) {
+            if ((dir & 2) || (dir & 8))
+            {
                 n = Expand_4845F0(level - 1, x2, y2 + 1, r, src, dir);
-                if (n) return n;
+                if (n)
+                    return n;
             }
-            if ((dir & 4) != 0 || ((dir & 8) != 0)) {
+            if ((dir & 4) || (dir & 8))
+            {
                 n = Expand_4845F0(level - 1, x2 + 1, y2 + 1, r, src, dir);
-                if (n) return n;
+                if (n)
+                    return n;
             }
-        } else {
+        }
+        else
+        {
             Node483790* n = Expand_4845F0(level + 1, x >> 1, y >> 1, r, src, dir);
-            if (n) return n;
+            if (n)
+                return n;
         }
     }
     return 0;
