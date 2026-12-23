@@ -180,18 +180,9 @@ C_vt61F268_44B470::~C_vt61F268_44B470();   // moved to Source/gfx/tribe_dialog_h
 #include <string.h>
 
 #ifndef MATCHED_NATIVE
-// logic-check 2026-12-17: +0x934 field flag is false positive; original
-// [edx+esi+0x934] indexes stance_930[k+1] (0x938/0x930 are k+2/k), ours uses
-// cached pointers in ebp/ebx/edi for the same slots; 3->1 0x4AF870 call count
-// is tail merging of the three radio-select arms.
-// WIP: 284 instructions differ (was 308; permute: moved any=0 earlier and removed tmp1 temp kept for gain; repaired invalid row++/flag swaps and restored neutral decl/tmp2/compound/comm/parens/pad/flag-if). Left: register/scheduling differences.
-// 2026-12-21 wave 6 (264 -> 160): the third stance button's index `k + 2` named once (`int k2 = k + 2;`,
-// namesub2) at the top of the stance block; naming `k + 1` as well is worse (196).
-// 2026-12-22 wave 8: 0x4AD440 called through RGE_Player::Stance_4AD440 at all three sites (was also a
-// T449290Player::M_4AD440 symbol, two call symbols never cross-jump): blk unchanged (160; 0x44A440 64).
-WIP_FUNC(0x449290) // 3968 vs 4001 B, ~450 diff lines, all in the per-player loop (prologue, labels and tail match): the orig keeps w spilled ([esp+0x20]) with ebp = &stance[k+2] and two spilled -esi constants (frame has 2 more dwords: tab[35] read off the frame), re-indexes stance[k+n] from a saved 12*(i-1) after 0x4AD440 (three separate 0x4AF870 calls); ours enregisters w in ebp and keeps &stance[k+n] live (one merged call). Tried 0-based loop, (i-1)*3 indices, block-scoped w, permute.py
+MATCH_FUNC(0x449290)
 C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
-    : B449290_4B0F30("Diplomacy Dialog")
+: B449290_4B0F30("Diplomacy Dialog")
 {
     TRIBE_Dialog_Diplomacy* s = (TRIBE_Dialog_Diplomacy*)this;
     int i;
@@ -247,7 +238,7 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
     s->time_9b4 = 0;
     s->field_a50 = 0;
     if (!((TDialogPanel*)s)->Setup_4B0FA0((TDrawArea*)parent->GetRenderArea_460650(), parent, 0x31f, 0x211,
-                                         "dlg_dip", 0xc35e, 1))
+        "dlg_dip", 0xc35e, 1))
         return;
     s->SetFixedPos_4A0890(parent->GetWidth_5C07A0() / 2 - 0x17a, parent->GetHeight_5C05A0() / 2 - 0xed, 0x31f, 0x211);
     if (!(s->shape_9a4 = new TShape("tradicon.shp", 0xc62c)))
@@ -275,7 +266,7 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
     if (!s->Text_4A4570(s, &s->text_800[6], 0x267f, 0x1d8, 0x6f, 0x46, 0x14, 0xb, 1, 1, 0))
         return;
     ((TSprintf449290s)sub_5FCE14)(buf, s->GetString_4A2180(0x2680),
-                                  (long)(g_game_6645c4->CurrentPlayer_41F840()->attrs_a8[46] * 100.0f));
+        (long)(g_game_6645c4->CurrentPlayer_41F840()->attrs_a8[46] * 100.0f));
     if (!s->Text_4A4830(s, &s->text_800[7], buf, 0x214, 0x88, 0xb4, 0x1e, 0xb, 0, 1, 0))
         return;
     if (!s->Text_4A4570(s, &s->text_800[8], 0x2681, 0x184, 0x182, 0x12c, 0x1e, 0xb, 0, 1, 0))
@@ -283,24 +274,23 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
     s->selected_a4c = -1;
     w = g_game_6645c4->world_41C;
     row = 0;
-    k = 0;
-    y = 0x88;
-    for (i = 1; i - 1 < w->player_count_48 - 1; i++) {
-        if (i > 0) {
-            if (g_game_6645c4->gameMode_1D8 == 5 || i == w->curr_player_94
-                || ((T449290Player*)w->players_4c[i])->type_a2 != 0)
+    for (i = 0; i < w->player_count_48 - 1; i++) {
+        if (i + 1 > 0) {
+            y = row * 0x1e + 0x88;
+            if (g_game_6645c4->gameMode_1D8 == 5 || i + 1 == w->curr_player_94
+                || ((T449290Player*)w->players_4c[i + 1])->type_a2 != 0)
                 flag = 1;
             else
                 flag = 0;
-            any = 0;
-            if (i == w->curr_player_94)
+            if (i + 1 == w->curr_player_94)
                 s->selected_a4c = row;
-            if (((T449290Player*)w->players_4c[i])->type_a2 == 2)
+            if (((T449290Player*)w->players_4c[i + 1])->type_a2 == 2)
                 goto c8;
             if (!g_game_6645c4->Get9AA_4217C0())
                 goto c11;
+            any = 0;
             for (j = 1; j <= g_game_6645c4->Get9B3_4219F0(); j++) {
-                if (g_game_6645c4->Get_422210(j) == i) {
+                if (g_game_6645c4->Get_422210(j) == i + 1) {
                     int r = g_comm_handler_664520->PlayerState_42D580(j);
                     if (r == 2 || r == 4)
                         any = r;
@@ -308,90 +298,89 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
             }
             if (any == 2 || any == 4)
                 goto c11;
-        c8:
+            c8:
             color = 8;
             goto cd;
-        c11:
+            c11:
             color = 0xb;
-        cd:
-            if (!s->Text_4A4830(s, &s->name_82c[i - 1], w->players_4c[i]->str_98,
-                                0x25, y, 0x82, 0x1e, color, 0, 1, 0))
+            cd:
+            if (!s->Text_4A4830(s, &s->name_82c[i], w->players_4c[i + 1]->str_98,
+                0x25, y, 0x82, 0x1e, color, 0, 1, 0))
                 return;
-            g_game_6645c4->GetMessageText_028(0x69, w->players_4c[i]->civ_155, 0, (int)buf, 100);
-            if (!s->Text_4A4830(s, &s->civ_86c[i - 1], buf, 0xa9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
+            g_game_6645c4->GetMessageText_028(0x69, w->players_4c[i + 1]->civ_155, 0, (int)buf, 100);
+            if (!s->Text_4A4830(s, &s->civ_86c[i], buf, 0xa9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
                 return;
-            if (!s->Text_4A4570(s, &s->stance_88c[i - 1], -1, 0xf9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
+            if (!s->Text_4A4570(s, &s->stance_88c[i], -1, 0xf9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
                 return;
-            if (g_game_6645c4->CurrentPlayer_41F840()->player_id_9c != i) {
-                st = g_game_6645c4->world_41C->players_4c[i]->Stance_4AD440(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c);
-                if (i != w->curr_player_94 && st) {
+            if (g_game_6645c4->CurrentPlayer_41F840()->player_id_9c != i + 1) {
+                RGE_Game_World* world = g_game_6645c4->world_41C;
+                st = world->players_4c[i + 1]->Stance_4AD440(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c);
+                if (i + 1 != w->curr_player_94 && st) {
                     if (st == 1)
-                        s->stance_88c[i - 1]->SetTextId_F8(0x267e);
+                        s->stance_88c[i]->SetTextId_F8(0x267e);
                     else
-                        s->stance_88c[i - 1]->SetTextId_F8(0x267f);
+                        s->stance_88c[i]->SetTextId_F8(0x267f);
                 } else
-                    s->stance_88c[i - 1]->SetTextId_F8(0x267d);
+                    s->stance_88c[i]->SetTextId_F8(0x267d);
             } else
-                s->stance_88c[i - 1]->SetActive_14(0);
-            if (i != w->curr_player_94) {
-                int k2 = k + 2;
+                s->stance_88c[i]->SetActive_14(0);
+            if (i + 1 != w->curr_player_94) {
+                k = i * 3;
                 if (!s->Button_4A4270(s, &s->stance_930[k], 0x160, y, 0x1e, 0x1e, 0, 0))
                     return;
                 s->stance_930[k]->SetHelp_4A21B0(0x768e, -1);
                 if (!s->Button_4A4270(s, &s->stance_930[k + 1], 0x1a6, y, 0x1e, 0x1e, 0, 0))
                     return;
                 s->stance_930[k + 1]->SetHelp_4A21B0(0x768f, -1);
-                if (!s->Button_4A4270(s, &s->stance_930[k2], 0x1ec, y, 0x1e, 0x1e, 0, 0))
+                if (!s->Button_4A4270(s, &s->stance_930[k + 2], 0x1ec, y, 0x1e, 0x1e, 0, 0))
                     return;
-                s->stance_930[k2]->SetHelp_4A21B0(0x7690, -1);
+                s->stance_930[k + 2]->SetHelp_4A21B0(0x7690, -1);
                 if (g_game_6645c4->GetCA_421D60()) {
                     s->stance_930[k]->SetDisabled_4AF980(1);
                     s->stance_930[k + 1]->SetDisabled_4AF980(1);
-                    s->stance_930[k2]->SetDisabled_4AF980(1);
+                    s->stance_930[k + 2]->SetDisabled_4AF980(1);
                 }
                 for (j = k; j < k + 3; j++) {
                     s->stance_930[j]->SetRadioGroup_4AF400(&s->stance_930[k], 3);
                     if (g_game_6645c4->gameMode_1D8 == 5)
                         s->stance_930[j]->SetDisabled_4AF980(1);
                 }
-                st = ((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->Stance_4AD440(i);
-                if (i != w->curr_player_94 && st) {
+                st = ((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->Stance_4AD440((i + 1));
+                if (i + 1 != w->curr_player_94 && st) {
                     if (st == 1)
                         s->stance_930[k + 1]->SelectRadio_4AF870();
                     else
-                        s->stance_930[k2]->SelectRadio_4AF870();
+                        s->stance_930[k + 2]->SelectRadio_4AF870();
                 } else
                     s->stance_930[k]->SelectRadio_4AF870();
             }
             if (!flag) {
                 if (!g_game_6645c4->GetCA_421D60()
-                    || ((T449290Player*)w->players_4c[w->curr_player_94])->IsAlly_1C(i)) {
-                    if (!s->Button_4A3D40(s, &s->buttons_8d0[i - 1], -1, 0, 0x21c, y, 0x28, 0x1e, 0xb, 0, 0))
+                    || ((T449290Player*)w->players_4c[w->curr_player_94])->IsAlly_1C((i + 1))) {
+                    if (!s->Button_4A3D40(s, &s->buttons_8d0[i], -1, 0, 0x21c, y, 0x28, 0x1e, 0xb, 0, 0))
                         return;
-                    if (!s->Button_4A3D40(s, &s->buttons_8f0[i - 1], -1, 0, 0x24d, y, 0x28, 0x1e, 0xb, 0, 0))
+                    if (!s->Button_4A3D40(s, &s->buttons_8f0[i], -1, 0, 0x24d, y, 0x28, 0x1e, 0xb, 0, 0))
                         return;
-                    if (!s->Button_4A3D40(s, &s->buttons_8b0[i - 1], -1, 0, 0x27c, y, 0x28, 0x1e, 0xb, 0, 0))
+                    if (!s->Button_4A3D40(s, &s->buttons_8b0[i], -1, 0, 0x27c, y, 0x28, 0x1e, 0xb, 0, 0))
                         return;
-                    if (!s->Button_4A3D40(s, &s->buttons_910[i - 1], -1, 0, 0x2af, y, 0x28, 0x1e, 0xb, 0, 0))
+                    if (!s->Button_4A3D40(s, &s->buttons_910[i], -1, 0, 0x2af, y, 0x28, 0x1e, 0xb, 0, 0))
                         return;
-                    s->buttons_8d0[i - 1]->SetShape_4AF4D0(0, s->shape_9a4, 0);
-                    s->buttons_8f0[i - 1]->SetShape_4AF4D0(0, s->shape_9a4, 2);
-                    s->buttons_8b0[i - 1]->SetShape_4AF4D0(0, s->shape_9a4, 3);
-                    s->buttons_910[i - 1]->SetShape_4AF4D0(0, s->shape_9a4, 1);
-                    s->buttons_8d0[i - 1]->SetInt_5AED50(10);
-                    s->buttons_8f0[i - 1]->SetInt_5AED50(10);
-                    s->buttons_8b0[i - 1]->SetInt_5AED50(10);
-                    s->buttons_910[i - 1]->SetInt_5AED50(10);
-                    s->buttons_8d0[i - 1]->SetHelp_4A21B0(0x7691, -1);
-                    s->buttons_8f0[i - 1]->SetHelp_4A21B0(0x7692, -1);
-                    s->buttons_8b0[i - 1]->SetHelp_4A21B0(0x7693, -1);
-                    s->buttons_910[i - 1]->SetHelp_4A21B0(0x7694, -1);
+                    s->buttons_8d0[i]->SetShape_4AF4D0(0, s->shape_9a4, 0);
+                    s->buttons_8f0[i]->SetShape_4AF4D0(0, s->shape_9a4, 2);
+                    s->buttons_8b0[i]->SetShape_4AF4D0(0, s->shape_9a4, 3);
+                    s->buttons_910[i]->SetShape_4AF4D0(0, s->shape_9a4, 1);
+                    s->buttons_8d0[i]->SetInt_5AED50(10);
+                    s->buttons_8f0[i]->SetInt_5AED50(10);
+                    s->buttons_8b0[i]->SetInt_5AED50(10);
+                    s->buttons_910[i]->SetInt_5AED50(10);
+                    s->buttons_8d0[i]->SetHelp_4A21B0(0x7691, -1);
+                    s->buttons_8f0[i]->SetHelp_4A21B0(0x7692, -1);
+                    s->buttons_8b0[i]->SetHelp_4A21B0(0x7693, -1);
+                    s->buttons_910[i]->SetHelp_4A21B0(0x7694, -1);
                 }
             }
             row++;
-            y += 0x1e;
         }
-        k += 3;
     }
     if (!s->Button_4A4010(s, &s->btn_990, 0x160, 0x17f, 0x1e, 0x1e, 0, 0))
         return;
