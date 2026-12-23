@@ -844,7 +844,10 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
 // into the reject tail instead (jumps.sh). Left: the '-' arm's beep (a `goto reject` there gives 35-48: ch==9's
 // return then keeps its own epilogue and case 6 cross-jumps into case 4/5's '|' test, the reverse of the
 // original), so it stays written out and is still merged (n=4 with its `jne accept`).
-WIP_FUNC(0x4B3DB0)
+// 2026-12-23 wave 10 (15 -> MATCH): the other way round. Case 4/5's filename refusal written out as its own
+// `MessageBeep; return 0;` (15 -> 8, gotoinl), then the '-' arm's beep as `goto reject` (8 -> 0): with one
+// written-out copy fewer elsewhere, the '-' arm's jump to reject is the one dupB copies inline.
+MATCH_FUNC(0x4B3DB0)
 int TEditPanel::FilterChar_4B3DB0(int ch)
 {
     if (g_edit_char_filtered_73E34C)
@@ -892,8 +895,7 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
                 goto reject;
             if (editStyle_12c != 3)
                 break;
-            MessageBeep(0xffffffff);
-            return 0;
+            goto reject;
         }
         if (ch != '.')
             goto reject;
@@ -915,7 +917,10 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
         }
         if (ch == '\\' || ch == ':' || ch == '/' || ch == '"' || ch == '*' ||
             ch == '?' || ch == '>' || ch == '<' || ch == '|')
-            goto reject;
+        {
+            MessageBeep(0xffffffff);
+            return 0;
+        }
         break;
     case 6:
         ReadWindowText_4B3220();
