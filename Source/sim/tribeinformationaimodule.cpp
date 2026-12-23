@@ -3255,8 +3255,12 @@ int C_cluster_55FA40::Upgrade_5612F0(int id)
 
 // 2026-12-21 wave 6 (467 -> 423: st->state_10c, player_100->f0f0 and one st->cx_130 read through inline accessors at one site each; E5's accgreedy).
 // 2026-12-23 wave 10 (423 -> 292): the best == -1 exit's `st->state_10c = 0; return 0;` also written at the end of
-// its `cat == 4` arm (B10's tailcopy; the copies cross-jump). Left: frame slots (this 0x20 vs 0x1c, tgt 0x4c vs 0x2c)
-// and the rr phase one pick off right after the inlined Ref(0)/Grow (pickdiff break at +0xB8, as in 0x55CD10).
+// its `cat == 4` arm (B10's tailcopy; the copies cross-jump).
+// 2026-12-23 wave 11 (292 -> 56): Grow's delete form, home[2] array, Paint_5633D0 called with (cat, tp, ...) as its
+// (mode, a2) (was tp, x: a wrong argument), lo/hi copied to mn/mx, both saves in the same order, and the home position
+// written in three arms (tc / fixed / tgt; the copies cross-jump but count as slot references). Left: this (0x20)
+// and best/i/dy (0x1c) swap frame slots, bestX/bestY too (a quicksort of the slots by reference count reproduces ours; the
+// original has one reference less on this and on blocked), and inner's 0 is stored before the first cat test.
 WIP_FUNC(0x561340)
 Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, float rad, char* name,
                                           int lo, int hi, int cx, int cy, Place55FA40* st,
@@ -3299,7 +3303,7 @@ fail0:
     int size = (int)r;
     char odd = size % 2 == 1;
     int minScore = size * size * 60;
-    Obj55FA40Type* t = AcG561340_11(player_100)->types_74[tp];
+    Obj55FA40Type* t = player_100->f0f0->types_74[tp];
     if (!t) {
         st->state_10c = 0;
         return 0;
@@ -3316,23 +3320,24 @@ fail0:
         st->zone_128 = -1;
         Obj55FA40* tc = (Obj55FA40*)player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
         Obj55FA40* fixed = player_100->Get_410F20(st->a2_108);
-        int px, py;
+        int home[2];
         if (tc) {
-            px = (int)tc->x_38;
-            py = (int)tc->y_3c;
+            home[0] = (int)tc->x_38;
+            home[1] = (int)tc->y_3c;
+        } else if (fixed) {
+            home[0] = (int)fixed->x_38;
+            home[1] = (int)fixed->y_3c;
         } else {
-            if (!fixed)
-                fixed = (Obj55FA40*)tgt;
-            px = (int)fixed->x_38;
-            py = (int)fixed->y_3c;
+            home[0] = (int)((Obj55FA40*)tgt)->x_38;
+            home[1] = (int)((Obj55FA40*)tgt)->y_3c;
         }
         if (zone == 0) {
             if (!u && st->state_10c != 1) {
                 st->cx_130 = cx;
                 st->cy_134 = cy;
             } else {
-                st->cx_130 = px;
-                st->cy_134 = py;
+                st->cx_130 = home[0];
+                st->cy_134 = home[1];
             }
             if (tc)
                 st->zone_12c = (unsigned char)tc->Zone_52BEA0();
@@ -3350,8 +3355,8 @@ fail0:
                 if (recs_2bc[i].id_0 != -1 && recs_2bc[i].b_b == st->zone_128) {
                     Obj55FA40* o = player_100->Get_410F20(recs_2bc[i].id_0);
                     if (o && o->f48 <= 2 && M_5605B0(o)) {
-                        float dx = o->x_38 - px;
-                        float dy = o->y_3c - py;
+                        float dx = o->x_38 - home[0];
+                        float dy = o->y_3c - home[1];
                         float d = dx * dx + dy * dy;
                         if (d >= 900.0f) {
                             if (o->type_8->id_10 == 0x6d) {
@@ -3372,11 +3377,11 @@ fail0:
             }
             st->zone_12c = (unsigned char)best->Zone_52BEA0();
             if (tc && (unsigned char)tc->Zone_52BEA0() == st->zone_12c) {
-                float dx = best->x_38 - px;
-                float dy = best->y_3c - py;
+                float dx = best->x_38 - home[0];
+                float dy = best->y_3c - home[1];
                 float k = 15.0f / (float)sqrt(dx * dx + dy * dy);
                 dx *= k;
-                dy = k * dy;
+                dy *= k;
                 st->cx_130 = (int)(best->x_38 - dx);
                 st->cy_134 = (int)(best->y_3c - dy);
             } else {
@@ -3384,50 +3389,53 @@ fail0:
                 st->cy_134 = (int)best->y_3c;
             }
         }
+        int mn, mx;
         if (!u && st->state_10c != 1) {
+            mn = lo;
+            mx = hi;
             st->zone_12c = (unsigned char)((Obj55FA40*)tgt)->ZoneAt_52BDB0(cx, cy);
         } else if (zone == 0) {
             switch (cat) {
             case 1: case 11:
-                lo = 7;
-                hi = player_100->attrs.Get_579640(0x56);
+                mn = 7;
+                mx = player_100->attrs.Get_579640(0x56);
                 break;
             case 2:
-                lo = 4;
-                hi = player_100->attrs.Get_579640(0x57);
+                mn = 4;
+                mx = player_100->attrs.Get_579640(0x57);
                 break;
             case 12:
-                lo = player_100->attrs.Get_579640(0x4a);
-                hi = player_100->attrs.Get_579640(0x4a) << 1;
+                mn = player_100->attrs.Get_579640(0x4a);
+                mx = player_100->attrs.Get_579640(0x4a) << 1;
                 break;
             case 3: case 4:
-                lo = player_100->attrs.Get_579640(0x49);
-                hi = player_100->attrs.Get_579640(0x4a);
+                mn = player_100->attrs.Get_579640(0x49);
+                mx = player_100->attrs.Get_579640(0x4a);
                 break;
             default:
-                lo = 4;
-                hi = player_100->attrs.Get_579640(0x4a);
+                mn = 4;
+                mx = player_100->attrs.Get_579640(0x4a);
                 break;
             }
         } else {
-            lo = 0;
-            hi = 0x14;
+            mn = 0;
+            mx = 0x14;
         }
-        if (lo >= hi) {
+        if (mn >= mx) {
             st->state_10c = 0;
             return 0;
         }
-        st->box_138[0][0] = st->cx_130 - hi;
-        st->box_138[0][1] = st->cy_134 - hi;
+        st->box_138[0][0] = st->cx_130 - mx;
+        st->box_138[0][1] = st->cy_134 - mx;
         Clamp_564E20(st->box_138[0]);
-        st->box_138[1][0] = st->cx_130 + hi;
-        st->box_138[1][1] = st->cy_134 + hi;
+        st->box_138[1][0] = st->cx_130 + mx;
+        st->box_138[1][1] = st->cy_134 + mx;
         Clamp_564E20(st->box_138[1]);
-        st->box_138[2][0] = st->cx_130 - lo;
-        st->box_138[2][1] = st->cy_134 - lo;
+        st->box_138[2][0] = st->cx_130 - mn;
+        st->box_138[2][1] = st->cy_134 - mn;
         Clamp_564E20(st->box_138[2]);
-        st->box_138[3][0] = st->cx_130 + lo;
-        st->box_138[3][1] = st->cy_134 + lo;
+        st->box_138[3][0] = st->cx_130 + mn;
+        st->box_138[3][1] = st->cy_134 + mn;
         Clamp_564E20(st->box_138[3]);
     }
     if (u && st->state_10c == 0) {
@@ -3462,14 +3470,14 @@ fail0:
             rnd = rand_5FCA45() % n;
         else
             rnd = 0;
-        x = st->box_138[0][0];
         bestX = -1;
         bestY = -1;
         best = -1;
+        x = st->box_138[0][0];
     } else {
         rnd = st->rnd_120;
-        bestY = st->bestY_114;
         bestX = st->bestX_110;
+        bestY = st->bestY_114;
         x = st->x_11c;
         best = st->best_118;
     }
@@ -3482,7 +3490,7 @@ fail0:
         hi2[0] = st->box_138[1][0] + 2;
         hi2[1] = st->box_138[1][1] + 2;
         Clamp_564E20(hi2);
-        if (!Paint_5633D0(tp, x, &st->cx_130, lo2, hi2, zone, start, budget, &st->step_158)) {
+        if (!Paint_5633D0(cat, tp, &st->cx_130, lo2, hi2, zone, start, budget, &st->step_158)) {
             st->type_0 = tp;
             strncpy_5FCB40(st->name_8, nm, 0xff);
             st->rad_4 = r;
@@ -3498,9 +3506,7 @@ fail0:
         }
     }
     int inner;
-    inner = 0;
-    if (cat == 4 || cat == 3 || cat == 0xc)
-        inner = 1;
+    inner = (cat == 4 || cat == 3 || cat == 0xc);
     int first;
     first = 1;
     for (; x <= st->box_138[1][0]; x++) {
@@ -3509,13 +3515,13 @@ fail0:
                 st->type_0 = tp;
                 strncpy_5FCB40(st->name_8, nm, 0xff);
                 st->rad_4 = r;
-                st->bestX_110 = bestX;
                 st->a2_108 = a2;
+                st->bestX_110 = bestX;
                 st->bestY_114 = bestY;
-                st->rnd_120 = rnd;
-                st->state_10c = 1;
                 st->best_118 = best;
+                st->state_10c = 1;
                 st->x_11c = x;
+                st->rnd_120 = rnd;
                 st->u_124 = (int)u;
                 return 0;
             }
@@ -3586,12 +3592,12 @@ fail0:
                     sum *= 3;
                 if (Dir_564EF0(prev_f0c, last_f04) == d)
                     sum *= 3;
-                int ady = abs(last_f04[1] - st->cy_134);
-                int adx = abs(last_f04[0] - st->cx_130);
-                if (ady < adx) {
+                int adx = last_f04[0] - st->cx_130;
+                int ady = last_f04[1] - st->cy_134;
+                if (abs(ady) < abs(adx)) {
                     if (d == 1 || d == 5)
                         sum *= 3;
-                } else if (ady > adx) {
+                } else if (abs(ady) > abs(adx)) {
                     if (d == 3 || d == 7)
                         sum *= 3;
                 }
@@ -3604,7 +3610,7 @@ fail0:
                         sum /= 10;
                 }
                 if (cat == 1 || cat == 2 || cat == 0xb) {
-                    int dx = x - AcG561340_15(st);
+                    int dx = x - st->cx_130;
                     int dy = y - st->cy_134;
                     int dist = (int)sqrt((float)(dy * dy + dx * dx));
                     dist -= 10;
@@ -3622,7 +3628,8 @@ fail0:
                 float d1 = ax * ax + ay * ay;
                 float bx = (float)(st->cx_130 - bestX);
                 float by = (float)(st->cy_134 - bestY);
-                float diff = d1 - (bx * bx + by * by);
+                float d2 = bx * bx + by * by;
+                float diff = d1 - d2;
                 if (diff > -2.0f && diff < 2.0f)
                     tie = rand_5FCA45() % 2 != 0;
                 else if (diff < 0.0f)
