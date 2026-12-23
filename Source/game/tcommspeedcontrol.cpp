@@ -783,6 +783,9 @@ void TSavedGameList::M_438FD0(char* dst, R438FD0Data* src)
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W9-5: `best = j; t = tmp[best].time_8;` still CSEs (84). Park candidate.
 // 2026-12-23 wave 11 (55): partial form search (compare, loop and copy spellings of the sort): best 55.
+// 2026-12-23 wave 11 round 2 (55, no gain): the original reads the 64-bit time again in the hit arm (no CSE between
+// the compare and the assignment; frame 0x258). 60+ read spellings and casts: 55; joining the time from its two
+// halves gives the frame and 43, a doubled ternary 46: both contrived, not applied.
 WIP_FUNC(0x439030)
 void TSavedGameList::Scan_439030()
 {

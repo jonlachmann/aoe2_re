@@ -1702,6 +1702,9 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
 // rows ctor loops; `int n = 0;` declared there: 117, first or after cnt: 184.
 // 2026-12-23 wave 11 (67): partial form search from a plain body (declaration order, append spelling per arm, link
 // loops): best 69.
+// 2026-12-23 wave 11 round 2 (67, no gain): a 24-dimension body search on the structure score finds nothing better.
+// Left: the row offset is in ebp and j in edi in the original, the other way round in ours, and its zeroes come
+// from two registers (edx, esi) in the entry block.
 WIP_FUNC(0x4688C0)
 void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
 {
