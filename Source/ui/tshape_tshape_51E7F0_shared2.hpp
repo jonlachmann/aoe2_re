@@ -9,6 +9,6 @@
 // the optional colour (0x6199C0), blit (0x619BC0) and undo the mask mode.
 class TDrawSys51E {
 public:
-    void Add_5DC6D0(void* data, TShpRow51E* row, int a3, int x, int y, int flags, int color,
+    void Add_5DC6D0(void* data, TShpRow51E* row, int a3, int x, int y, int flags, PTRINT color,
                   int a8, int a9, int a10, void* shape, int frame);
 };

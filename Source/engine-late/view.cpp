@@ -435,8 +435,8 @@ struct ViewAnimNode {
     virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); \
     virtual void p##7(); virtual void p##8(); virtual void p##9();
 
-extern "C" void __cdecl sub_6199C0(int a1);
-extern "C" void __cdecl sub_619820(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+extern "C" void __cdecl sub_6199C0(PTRINT a1);
+extern "C" void __cdecl sub_619820(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7);
 extern "C" void __cdecl sub_619860(int a1);
 extern "C" void __cdecl sub_619BC0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 extern "C" void __cdecl sub_619940(int a1, int a2);

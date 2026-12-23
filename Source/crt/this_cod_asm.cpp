@@ -8456,4 +8456,6 @@ __declspec(naked) void Asm_61B740()
     }
 }
 }
+#else
+#include "crt/this_cod_native.hpp"
 #endif

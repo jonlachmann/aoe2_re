@@ -172,7 +172,8 @@ Add a small `Source/platform/` interface under the engine's platform classes. Un
 - `Scripts/native_varargs.pl` corrects variadic calls made through fixed-argument casts, which arm64 passes differently.
 - A vtable slot whose function has no native body now reports itself as `stub: 0xADDR (through a table)`.
 - **Still switched off natively:** `SetupGame` (0x5B17D0) returns before the first UI screen, so the frame is black. Also the panel part of `SetupBlankScreen`, the fonts, and the game's destructor (0x5B1190).
-- **Next, drawing:** the screens after `SetupGame`, native bodies for the assembly primitives in `crt/this_cod_asm.cpp` (0x6197C0 to 0x61B740) and `view.cpp`, then text.
+- **Drawing routines (done):** `crt/this_cod_native.hpp` holds C bodies for the assembly in `crt/this_cod_asm.cpp` (sprite decoder, line, occlusion outline). `Scripts/blit_test.py` runs random sprites through them and through the original code in an emulator and compares every pixel, in every build. The file's header lists the two known differences, both a few pixels at run edges.
+- **Next, the first menu:** past the early return, `SetupGame` first stops in the hotkey table (`THotkeyTable`, 0x53A1C0), whose pointer tables are still laid out for 32 bits. The menu screens need the same treatment, then text (D3). `NOSTARTUP` on the command line skips the intro movie and opens the main menu directly. `view.cpp` (the map) comes after the menus.
 - **Reference:** reG2 (the GTA2 port in the sibling `gta2_re` project) has the same shape: a compat layer under the Win32 names on SDL3 (`Port/compat`), and `Port/docs/64bit.md` for file formats that hold 4-byte pointers.
 
 ### Phase 5: platform matrix and packaging (after Phase 4)

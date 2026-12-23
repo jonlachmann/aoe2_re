@@ -156,6 +156,15 @@ if [ -n "$PLATFORM" ]; then
   fi
 fi
 
+# the C drawing routines against the original code (needs unicorn and the executable)
+if [ -f "${AOE_BIN:-$R/reference/AOE2.EXE}" ] && "$R/venv/bin/python" -c "import unicorn" 2>/dev/null; then
+  if "$R/venv/bin/python" "$R/Scripts/blit_test.py" "${AOE_BIN:-$R/reference/AOE2.EXE}" 4000; then
+    echo "blit test: OK"
+  else
+    echo "blit test: FAILED"
+  fi
+fi
+
 # Standard matched objects only (exclude generated glue/extra probes).
 OBJ=""
 for o in "$B"/*.o; do

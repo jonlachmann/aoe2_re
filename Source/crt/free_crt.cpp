@@ -1,5 +1,6 @@
 // free_crt — CRT-region free functions migrated from Source/simple.
 // Standard /O2 bodies (the size-optimized pair lives in free_crt_s.cpp).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include <stdlib.h>
@@ -192,7 +193,7 @@ int __cdecl sub_5F91F0(int a1)
 extern int g_774040;
 
 // 0x6199C0 — store the argument in the global dword (frame pointer kept).
-extern int g_77401C;
+extern PTRINT g_77401C;
 
 // 0x619780 — publish four 4-byte values to paired globals (8 slots).
 extern int g_774060;
@@ -206,9 +207,9 @@ extern int g_77407c;
 
 // 0x619820 — publish seven values to 0x774000..0x77408C (store order a1, a2,
 // a3, a5, a7, a4, a6).
-extern int g_774000;
-extern int g_774004;
-extern int g_774008;
+extern PTRINT g_774000;
+extern PTRINT g_774004;
+extern PTRINT g_774008;
 extern int g_774080;
 extern int g_774084;
 extern int g_774088;
@@ -394,9 +395,9 @@ void __cdecl sub_619780(int a1, int a2, int a3, int a4)
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 MATCH_FUNC(0x619820)
-void __cdecl sub_619820(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+void __cdecl sub_619820(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7)
 {
-    int v;
+    PTRINT v;
     v = a1; g_774000 = v;
     v = a2; g_774004 = v;
     v = a3; g_774008 = v;
@@ -416,7 +417,7 @@ int M_6198E0()
 
 #pragma optimize("y", off)
 MATCH_FUNC(0x6199C0)
-void __cdecl sub_6199C0(int a1)
+void __cdecl sub_6199C0(PTRINT a1)
 {
     g_77401C = a1;
 }

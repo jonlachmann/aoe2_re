@@ -16,8 +16,8 @@ extern void __cdecl sub_4BE6D0(int a1, int a2);
 #include "ui/tshape_tshape_51E7F0_shared.hpp"   // TShpRow51E, TShapeComment51E, TSpan51F
 // The draw-area object 0x51EFF0 clips against (+0xC0 surface, +0xCC/+0xD0
 // clip descriptors).
-struct TSurfInfo51E { char pad_00[0x3c]; int f3c; int f40; char pad_44[0x50 - 0x44]; int f50; char pad_54[0x5c - 0x54]; int f5c; };
-struct TArea51E { char pad_00[0xc0]; int fc0; char pad_c4[0xcc - 0xc4]; TSurfInfo51E* fcc; TSurfInfo51E* fd0; };
+#include "gfx/TDrawArea.hpp"
+#include "sim/C_cluster_522EB0.hpp"   // TClipSpan
 #include "ui/T51E7F0Entry.hpp"
 
 // 0x51E7F0 — shape constructor: clear the slots, then for a negative id load
@@ -304,13 +304,13 @@ int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px, int y,
 extern TDrawSys51E* g_draw_list_7407B0;
 extern int __cdecl sub_6198E0();
 extern void __cdecl sub_619780(int a1, int a2, int a3, int a4);
-extern void __cdecl sub_619820(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-extern void __cdecl sub_6199C0(int a1);
+extern void __cdecl sub_619820(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7);
+extern void __cdecl sub_6199C0(PTRINT a1);
 extern void __cdecl sub_619BC0(void* data, int x, int y, int w, int h, int a6, int a7, int a8);
 MATCH_FUNC(0x51EFF0)
-char TShape::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, int color)
+char TShape::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, PTRINT color)
 {
-    TArea51E* area = (TArea51E*)draw_area;
+    TDrawArea* area = draw_area;
     char restore = 0;
     if (frame < 0 || frame >= count_18 || !valid_14)
         return 0;
@@ -333,9 +333,10 @@ char TShape::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, int colo
         sub_619780(0xff00ff00, v, 0xff00ff, v << 8);
         restore = 1;
     }
-    TSurfInfo51E* s = area->fd0;
-    int d = s->f50;
-    sub_619820(area->fc0, s->f3c, s->f40, 0, 0, s->f5c, area->fcc->f50 < d ? area->fcc->f50 - 1 : d - 1);
+    TClipSpan* s = area->CurClipSpans_D0;
+    int d = s->height_50;
+    sub_619820((PTRINT)area->CurRowPtrs_C0, (PTRINT)s->row_heads_3c, (PTRINT)s->row_tails_40, 0, 0, s->clip_x1_5c,
+               area->ClipSpans_CC->height_50 < d ? area->ClipSpans_CC->height_50 - 1 : d - 1);
     if (color)
         sub_6199C0(color);
     row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
@@ -348,9 +349,9 @@ char TShape::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, int colo
 // 0x51F1A0 — 0x51EFF0 drawn horizontally mirrored (x anchored at the right
 // edge, flags | 2).
 MATCH_FUNC(0x51F1A0)
-char TShape::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, int color)
+char TShape::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, PTRINT color)
 {
-    TArea51E* area = (TArea51E*)draw_area;
+    TDrawArea* area = draw_area;
     char restore = 0;
     if (frame < 0 || frame >= count_18 || !valid_14)
         return 0;
@@ -373,9 +374,10 @@ char TShape::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, int colo
         sub_619780(0xff00ff00, v, 0xff00ff, v << 8);
         restore = 1;
     }
-    TSurfInfo51E* s = area->fd0;
-    int d = s->f50;
-    sub_619820(area->fc0, s->f3c, s->f40, 0, 0, s->f5c, area->fcc->f50 < d ? area->fcc->f50 - 1 : d - 1);
+    TClipSpan* s = area->CurClipSpans_D0;
+    int d = s->height_50;
+    sub_619820((PTRINT)area->CurRowPtrs_C0, (PTRINT)s->row_heads_3c, (PTRINT)s->row_tails_40, 0, 0, s->clip_x1_5c,
+               area->ClipSpans_CC->height_50 < d ? area->ClipSpans_CC->height_50 - 1 : d - 1);
     if (color)
         sub_6199C0(color);
     row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
@@ -394,7 +396,7 @@ void* TShape::Cache_51F360(int index)
     if (index < 0 || index >= count_18)
         return 0;
     if (!frame_buf_08) {
-        frame_buf_08 = (TFrameCache51FA10**)new_5F8F60(count_18 * 4);
+        frame_buf_08 = (TFrameCache51FA10**)new_5F8F60(count_18 * (int)sizeof(void*));
         for (int i = 0; i < count_18; i++)
             ((void**)frame_buf_08)[i] = 0;
     }
@@ -420,7 +422,7 @@ struct TCache51F {
     int width_00;
     int rows_04;
     int count_08;
-    int* rows_0c;
+    PTRINT* rows_0c;
     TSpan51F* spans_10;
 };
 struct TEdge51F {
@@ -430,7 +432,6 @@ struct TEdge51F {
 MATCH_FUNC(0x51F3D0)
 char TShape::BuildCache_51F3D0(int index)
 {
-#ifndef MATCHED_NATIVE   // the per-row table turns pair indices into 32-bit pointers in place
     if (((void**)frame_buf_08)[index])
         return 1;
     unsigned char* shp = (unsigned char*)slp_0c;
@@ -442,7 +443,7 @@ char TShape::BuildCache_51F3D0(int index)
     rec->rows_04 = rows;
     rec->count_08 = 0;
     int n = rows + 1;
-    int* rowbuf = (int*)new_5F8F60(n * 4);
+    PTRINT* rowbuf = (PTRINT*)new_5F8F60(n * (int)sizeof(void*));
     rec->rows_0c = rowbuf;
     g_span_pair_cap_7407c8 = (width / 100 + 1) * rows * 4;
     g_span_pairs_7407c0 = (TSpan51F*)new_5F8F60(g_span_pair_cap_7407c8 * 8);
@@ -557,14 +558,11 @@ char TShape::BuildCache_51F3D0(int index)
     AddSpan_51F910(-1, -1);
     TrimSpans_51F9B0();
     for (y = 0; y <= rows; y++)
-        rowbuf[y] = (int)&g_span_pairs_7407c0[rowbuf[y]];
+        rowbuf[y] = (PTRINT)&g_span_pairs_7407c0[rowbuf[y]];
     rec->spans_10 = g_span_pairs_7407c0;
     rec->count_08 = g_span_pair_count_7407c4;
     g_span_pairs_7407c0 = 0;
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // 0x51F850 — advance *pos by n; opaque pixels extend (or open) the run,

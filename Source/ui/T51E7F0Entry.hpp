@@ -7,6 +7,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "ptrint.h"
 
 class TDrawArea;
 struct TShapeSrc51E9E0;   // 0x51E9E0 source image (ui/T51E7F0Entry.cpp)
@@ -45,8 +46,8 @@ public:
     bool Size_51EB40(int frame, int* w, int* h);
     bool FrameRect_51EB90(int* x0, int* y0, int* x1, int* y1, int index);
     char Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel);
-    char Draw_51EFF0(TDrawArea* area, int x, int y, int frame, int color);
-    char Draw_51F1A0(TDrawArea* area, int x, int y, int frame, int color);  // mirrored variant
+    char Draw_51EFF0(TDrawArea* area, int x, int y, int frame, PTRINT color);
+    char Draw_51F1A0(TDrawArea* area, int x, int y, int frame, PTRINT color);  // mirrored variant
     void* Cache_51F360(int index);           // frame span cache (built on demand)
     char BuildCache_51F3D0(int index);       // decode frame index's SLP rows into spans
     // Dirty-span recorder (0x51F850..0x51F9B0): thiscall members that keep
