@@ -3902,3 +3902,37 @@ force over which variable each loop uses or the order of independent increments.
   ifswap/armswap/cwgreedy over the 8 big C/D WIPs (0x4845F0 .. 0x453FC0). dropinit's constant regex accepts
   hex-letter identifiers (`T v = b;`), and `T v;` with a one-arm assignment is a logic change: check the original
   for the initial store (0x4845F0's flag has it; 0x52C240's vis and 0x4858E0's b_s1 hits were rejected).
+- (agent C: tribeinformationaimodule, rge_unit_group, Com_hand, rge_command, rge_map, pnl_txt, tribe_main_view,
+  rmm modules, tribestrategyaimodule, tribe_action_make_obj and small TUs) **B10's tailcopy over a pool it had not
+  seen: 0x561340 423 -> 292.** The `best == -1` exit's `st->state_10c = 0; return 0;` also written at the end of
+  its `cat == 4` arm: the copies cross-jump, and the deleted copy flips the global roles from the entry on (`this`
+  now ebx as in the original). It also registers #0 at the function's end (`mov [esi+0x10c],ecx`, `cmp [u],ecx`)
+  where the original has immediates, so the shape may not be the original's; the rest is frame slots and an rr
+  phase. tailcopy/tailsw2 over the other 43 WIPs of this pool: nothing.
+- **A by-name raforce scan answers "pure colour order?" in about a minute (~1.3 s a compile): loop every named
+  local over -200..500 (`raforce.py TREE "_x$=V"` + `VC6_ROOT=TREE match.py --func`).** 0x566500: besides wave 8's
+  `_di$`, `_i$` 79..83 matches (a window above the i*24 temp's 78 and below j's 84; 100+ gives 55) and the
+  found-path di alone (`_di$19766` >= 79). 0x546CC0 (v's home store: v, t, id, x, y, u, type, obj) and 0x427600
+  never move below their blk, so those are not colour-order misses (h's field webs print as unnamed `local`
+  ranges and cannot be forced by name).
+- **Read the forced compile's ralog to see why the forced order wins (scratchpad/C10/t/fralog.py TREE FILE ADDR:
+  c2.ralog through a raforce tree).** In 0x566500's forced match the i*24 temp does not win ebp on its own terms:
+  i coloured first in ebp makes the found-path di (which interferes with i) only-edi, and di's `only edi+800`
+  sends the temp to ebp. So the lever is i +26 (2 refs in the found block, N=6; 2 in the latch, N=4, bw=2) or
+  di +37, not the temp.
+- **A tail copied into a clamp arm is constant-folded and never cross-jumps (0x566500, diagnostic).**
+  `if (d > 255) { d = 255; R } R` raised i 53 -> 77 (the copy's references count), but in the clamp arm d == 255.0
+  is known, `(int)d * 2` folds to `mov [..],0x1fe`, and the copies stay apart (125). A tail copy only helps where
+  the arm leaves the copy's inputs unknown.
+- **0x55CD10 and 0x561340 break their rr phase at the same spot: right after an inlined List55FA40::Ref/Grow.**
+  0x561340: the original loads the data pointer into eax with no pick (`mov eax,[esi+0xf8]; mov eax,[eax]`, the
+  dying source merged with v), ours makes an rr pick (ecx). A `int* d = l.data` local in a local Ref copy puts the
+  phase back in step (287) but colours d esi; local Grow/Ref spellings (loop forms, nc forms, by-value/pointer
+  returns): 292. pickwhatif on 0x55CD10 (singles + 544 pairs): no match, best 12. The matched 0x55D920 uses the
+  same Ref in plain `v = l.Ref(i)` loops, so the header inline is right there.
+- Found nothing (record so nobody repeats): B9 ternret/guardwrap/elsewrap, E9 dropinit/guardx over all 44 WIPs of
+  this pool (cross-pool); B10 tailcopy (greedy) and tailsw2 over all 44; A10 gotoinl2 (greedy), gotoinl3, B9
+  elsewrap greedy over all 44 (no change anywhere); inline Find/Cnt/Rec/Id helpers, a found flag (threaded, same
+  code) and the 0x566E60 sibling's `(int)d` spellings for 0x566500 (i stays 53); `k < 50` with `a = &nodes[2k]` for
+  0x4BF890 (16); direct `Get(*ids)` for 0x43CEC0 (49); an unsigned return type for 0x431960 (its #1 web must reach
+  the final `return 1`, the original enters the epilogue past `mov eax,1`).
