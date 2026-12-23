@@ -2263,10 +2263,12 @@ int TribeTechHelpScreen::M_452CE0()
 }
 
 #define TT453_CIV(c) ((T453FC0Civ*)g_game_6645c4->world_41C->entries_54[c])
+static inline T453FC0Unit* Unit_453FC0(int civ, int id) { return TT453_CIV(civ)->units_1c[id]; }
 #pragma function(memset)
-// WIP: 197 instructions differ (was 305; permute: field ptr fp1=&cp->units_1c, temp tmp1 obj_1f4, swapped p1/p2 reads; cleaned tmp1, kept fp1 for gain). Left: register/scheduling differences.
-// 2026-12-21 wave 6 (182 -> 176): the Find_5953D0 result as a local before the Deps_5958F0 call (argloc).
-WIP_FUNC(0x453FC0) // 5456 vs 5582 B, ~300 diff lines: column pass and the two link passes match up to stack slots; the orig frame has one more dword: in the cell pass it keeps a separate cell-offset IV ([esp+0x10], g*0xCD0+k*0x290; outer loop `cmp goff,0x4010`) beside ebx=row+cell offset and rebuilds rows+roff+celloff in the kind-3 block, ours folds it into ebx and counts g down (tried cell[0][g*5+k], store orders, permute.py)
+// 2026-12-23: MATCH (176 -> 0): the unit read through an inline accessor in both passes,
+// the last pass on its own loop variable, r reused for the prereq copy, b for the child
+// links, and both list loops advancing the counter before the node.
+MATCH_FUNC(0x453FC0)
 int TribeTechHelpScreen::M_453FC0()
 {
     int civ;
@@ -2305,14 +2307,14 @@ int TribeTechHelpScreen::M_453FC0()
     cols_7fc = (TTechCol*)calloc_5F8FF0(colCount_7f8, 0x2e8);
     if (cols_7fc == 0)
         return 0;
-    for (a = headA_81c; a && i < colCount_7f8; a = a->next, i++) {
+    for (a = headA_81c; a && i < colCount_7f8; i++, a = a->next) {
         cols_7fc[i].f0 = i;
         cols_7fc[i].id_4 = a->record_id_4;
         cols_7fc[i].f8 = a->f8;
         cols_7fc[i].fc = a->f10;
         cols_7fc[i].f2a4 = a->has_prereqs_20;
-        for (k = 0; k < 5; k++)
-            cols_7fc[i].f2a8[k] = a->prereq[k];
+        for (r = 0; r < 5; r++)
+            cols_7fc[i].f2a8[r] = a->prereq[r];
         cols_7fc[i].f2bc = 0;
         cols_7fc[i].f2a0 = a->f14;
         cols_7fc[i].f2e4 = a->f44;
@@ -2352,8 +2354,8 @@ int TribeTechHelpScreen::M_453FC0()
         cols_7fc[i].line2_18c[0] = 0;
         cols_7fc[i].f1c = cols_7fc[i].id_4;
         cols_7fc[i].f20c = a->f18;
-        if (cols_7fc[i].f18 >= 0 && cols_7fc[i].f18 < (cp = TT453_CIV(civ))->count_18 && cp->units_1c[cols_7fc[i].f18]) {
-            v = cp->units_1c[cols_7fc[i].f18]->s1c2 + cp->units_1c[cols_7fc[i].f18]->s54;
+        if (cols_7fc[i].f18 >= 0 && cols_7fc[i].f18 < (cp = TT453_CIV(civ))->count_18 && Unit_453FC0(civ, cols_7fc[i].f18)) {
+            v = Unit_453FC0(civ, cols_7fc[i].f18)->s1c2 + Unit_453FC0(civ, cols_7fc[i].f18)->s54;
             if (cols_7fc[i].f1c == 0x9b) {
                 cols_7fc[i].f20 = 0x2e;
                 if (player_814 && player_814->civ_155 == civ_818
@@ -2376,23 +2378,23 @@ int TribeTechHelpScreen::M_453FC0()
                     cols_7fc[i].f20c = 5;
             } else
                 cols_7fc[i].f20 = v;
-            cols_7fc[i].f280 = TT453_CIV(civ)->units_1c[cols_7fc[i].f18]->s0c;
-            cols_7fc[i].f284 = TT453_CIV(civ)->units_1c[cols_7fc[i].f18]->s0e;
-            cols_7fc[i].f288 = TT453_CIV(civ)->units_1c[cols_7fc[i].f18]->ia4;
-            cols_7fc[i].f28c = TT453_CIV(civ)->units_1c[cols_7fc[i].f18]->ia8;
+            cols_7fc[i].f280 = Unit_453FC0(civ, cols_7fc[i].f18)->s0c;
+            cols_7fc[i].f284 = Unit_453FC0(civ, cols_7fc[i].f18)->s0e;
+            cols_7fc[i].f288 = Unit_453FC0(civ, cols_7fc[i].f18)->ia4;
+            cols_7fc[i].f28c = Unit_453FC0(civ, cols_7fc[i].f18)->ia8;
             if (cols_7fc[i].f280 > 0)
                 g_game_6645c4->GetString_41C920(cols_7fc[i].f280, cols_7fc[i].name_24, 0x78);
             if (cols_7fc[i].name_24[0] == 0)
-                strcpy(cols_7fc[i].name_24, TT453_CIV(civ)->units_1c[cols_7fc[i].f18]->name_8);
+                strcpy(cols_7fc[i].name_24, Unit_453FC0(civ, cols_7fc[i].f18)->name_8);
             if (cols_7fc[i].f280 > 0)
                 g_game_6645c4->GetString_41C920(cols_7fc[i].f280 + 9000, cols_7fc[i].name_9c, 0x78);
             if (cols_7fc[i].name_9c[0] == 0)
-                strcpy(cols_7fc[i].name_9c, TT453_CIV(civ)->units_1c[cols_7fc[i].f18]->name_8);
+                strcpy(cols_7fc[i].name_9c, Unit_453FC0(civ, cols_7fc[i].f18)->name_8);
         }
         for (k = 0; k < 5; k++) {
-            if (a->child[k] == 0)
+            if ((b = a->child[k]) == 0)
                 break;
-            a->child[k]->f8 = i;
+            b->f8 = i;
         }
     }
     rowCount_800 = 0;
@@ -2403,7 +2405,7 @@ int TribeTechHelpScreen::M_453FC0()
     rows_804 = (TTechRow*)calloc_5F8FF0(rowCount_800, 0x405c);
     if (rows_804 == 0)
         return 0;
-    for (r = 0, b = headB_824; b && r < rowCount_800; b = b->next, r++) {
+    for (r = 0, b = headB_824; b && r < rowCount_800; r++, b = b->next) {
         rows_804[r].f0 = r;
         rows_804[r].f4 = b->f8;
         rows_804[r].f8 = 0;
@@ -2478,23 +2480,22 @@ int TribeTechHelpScreen::M_453FC0()
                 if (rows_804[r].cell[g][k].kind_204 == 3) {
                     if (rows_804[r].cell[g][k].id_8 >= 0
                         && rows_804[r].cell[g][k].id_8 < (cp = TT453_CIV(civ))->count_18
-                        && cp->units_1c[rows_804[r].cell[g][k].id_8]) {
-                        T453FC0Unit*** fp1 = &cp->units_1c;
-                        rows_804[r].cell[g][k].f10 = (*fp1)[rows_804[r].cell[g][k].id_8]->s54;
-                        rows_804[r].cell[g][k].f270 = TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->s0c;
-                        rows_804[r].cell[g][k].f274 = TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->s0e;
-                        rows_804[r].cell[g][k].f278 = TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->ia4;
-                        rows_804[r].cell[g][k].f27c = TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->ia8;
+                        && Unit_453FC0(civ, rows_804[r].cell[g][k].id_8)) {
+                        rows_804[r].cell[g][k].f10 = Unit_453FC0(civ, rows_804[r].cell[g][k].id_8)->s54;
+                        rows_804[r].cell[g][k].f270 = Unit_453FC0(civ, rows_804[r].cell[g][k].id_8)->s0c;
+                        rows_804[r].cell[g][k].f274 = Unit_453FC0(civ, rows_804[r].cell[g][k].id_8)->s0e;
+                        rows_804[r].cell[g][k].f278 = Unit_453FC0(civ, rows_804[r].cell[g][k].id_8)->ia4;
+                        rows_804[r].cell[g][k].f27c = Unit_453FC0(civ, rows_804[r].cell[g][k].id_8)->ia8;
                         if (rows_804[r].cell[g][k].f270 > 0)
                             g_game_6645c4->GetString_41C920(rows_804[r].cell[g][k].f270, rows_804[r].cell[g][k].name_14, 0x78);
                         if (rows_804[r].cell[g][k].name_14[0] == 0)
                             strcpy(rows_804[r].cell[g][k].name_14,
-                                   TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->name_8);
+                                   Unit_453FC0(civ, rows_804[r].cell[g][k].id_8)->name_8);
                         if (rows_804[r].cell[g][k].f270 > 0)
                             g_game_6645c4->GetString_41C920(rows_804[r].cell[g][k].f270 + 9000, rows_804[r].cell[g][k].name_8c, 0x78);
                         if (rows_804[r].cell[g][k].name_8c[0] == 0)
                             strcpy(rows_804[r].cell[g][k].name_8c,
-                                   TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->name_8);
+                                   Unit_453FC0(civ, rows_804[r].cell[g][k].id_8)->name_8);
                     }
                 } else if (rows_804[r].cell[g][k].kind_204 == 4) {
                     tbl = (C_cluster_58F260*)((TRIBE_World*)g_game_6645c4->world_41C)->obj_1f4;
@@ -2597,28 +2598,28 @@ int TribeTechHelpScreen::M_453FC0()
             }
         }
     }
-    for (r = 0; r < colCount_7f8; r++) {
-        if (cols_7fc[r].f18 < 0 || cols_7fc[r].f214 != 1)
+    for (int c = 0; c < colCount_7f8; c++) {
+        if (cols_7fc[c].f18 < 0 || cols_7fc[c].f214 != 1)
             continue;
-        S5953D0Rec* rec = tech_80c->Find_5953D0(cols_7fc[r].f18);
+        S5953D0Rec* rec = tech_80c->Find_5953D0(cols_7fc[c].f18);
         if (tech_80c->Deps_5958F0(&out, rec) != 1)
             continue;
-        cols_7fc[r].b21c = out.count_0;
+        cols_7fc[c].b21c = out.count_0;
         for (j = 0; j < out.count_0; j++) {
-            cols_7fc[r].ids_220[j] = out.id_4[j];
-            cols_7fc[r].res_248[j] = 0;
+            cols_7fc[c].ids_220[j] = out.id_4[j];
+            cols_7fc[c].res_248[j] = 0;
             switch (out.kind_2c[j]) {
             default:
-                cols_7fc[r].res_248[j] = FindItem_459C90(-1, 0);
-                cols_7fc[r].kinds_234[j] = 0;
+                cols_7fc[c].res_248[j] = FindItem_459C90(-1, 0);
+                cols_7fc[c].kinds_234[j] = 0;
                 break;
             case 3:
-                cols_7fc[r].res_248[j] = FindItem_459C90(out.id_4[j], 4);
-                cols_7fc[r].kinds_234[j] = 4;
+                cols_7fc[c].res_248[j] = FindItem_459C90(out.id_4[j], 4);
+                cols_7fc[c].kinds_234[j] = 4;
                 break;
             case 2:
-                cols_7fc[r].res_248[j] = FindItem_459C90(out.id_4[j], 3);
-                cols_7fc[r].kinds_234[j] = 3;
+                cols_7fc[c].res_248[j] = FindItem_459C90(out.id_4[j], 3);
+                cols_7fc[c].kinds_234[j] = 3;
                 break;
             }
         }
