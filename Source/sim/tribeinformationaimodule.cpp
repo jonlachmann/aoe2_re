@@ -3238,18 +3238,11 @@ int C_cluster_55FA40::Upgrade_5612F0(int id)
 // 2026-12-21 wave 6 (467 -> 423: st->state_10c, player_100->f0f0 and one st->cx_130 read through inline accessors at one site each; E5's accgreedy).
 // 2026-12-23 wave 10 (423 -> 292): the best == -1 exit's `st->state_10c = 0; return 0;` also written at the end of
 // its `cat == 4` arm (B10's tailcopy; the copies cross-jump).
-// 2026-12-23 wave 11 (292 -> 56): Grow's delete form, home[2] array, Paint_5633D0 called with (cat, tp, ...) as its
-// (mode, a2) (was tp, x: a wrong argument), lo/hi copied to mn/mx, both saves in the same order, and the home position
-// written in three arms (tc / fixed / tgt; the copies cross-jump but count as slot references). Left: this (0x20)
-// and best/i/dy (0x1c) swap frame slots, bestX/bestY too (a quicksort of the slots by reference count reproduces ours; the
-// original has one reference less on this and on blocked), and inner's 0 is stored before the first cat test.
-// 2026-12-23 wave 11, second pass (56 -> 53): the second save sets state_10c before best_118; x is set before best in the
-// fresh branch and after it in the resumed one. Left, two things. (1) Slots: a simulation of the slot sort needs one
-// reference less on blocked and one less on this (or +1 on two others). The final code already has all other references;
-// the surplus pair is the reload of blocked / this on both exits of the 0xff scan, merged later, so the original's scan
-// has one reloading exit. 40 loop / test / type / inline-helper forms keep both. (2) inner: the original stores 0 before
-// the first cat test, as `int inner = 0; if (..) inner = 1;` does, but here that puts 0 in ecx through the best == -1
-// exit (122 slot-blind lines); dropping either state_10c = 0 store there removes it, and a single store moves this (460).
+// 2026-12-23 wave 12 (53 -> 2): the best point is an int[2] like every other point here (slots 0x44/0x48 ascending); that
+// also settles the this/i/dy slot swap. Left: `inner = 0` is stored before the first cat test in the original
+// (`int inner = 0; if (cat == 4 || ..) inner = 1;`). In that form 0 gets ecx through the best == -1 exit (53). With one
+// clean `state_10c = 0; return 0;` there and a switch for the test the score is 4 (only the 4 / 3 compare order is wrong);
+// with the || chain and that exit, 0 takes ebx from `this` (433). About 330 forms tried.
 WIP_FUNC(0x561340)
 Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, float rad, char* name,
                                           int lo, int hi, int cx, int cy, Place55FA40* st,
@@ -3451,7 +3444,8 @@ fail0:
     unsigned int budget;
     budget = player_100->f0f0->world_8c->budget_118;
     int rnd;
-    int bestX, bestY, best;
+    int bestPt[2];
+    int best;
     int x, y;
     if (st->state_10c == 0) {
         int n = player_100->attrs.Get_579640(0xa8);
@@ -3459,14 +3453,14 @@ fail0:
             rnd = rand_5FCA45() % n;
         else
             rnd = 0;
-        bestX = -1;
-        bestY = -1;
+        bestPt[0] = -1;
+        bestPt[1] = -1;
         x = st->box_138[0][0];
         best = -1;
     } else {
         rnd = st->rnd_120;
-        bestX = st->bestX_110;
-        bestY = st->bestY_114;
+        bestPt[0] = st->bestX_110;
+        bestPt[1] = st->bestY_114;
         best = st->best_118;
         x = st->x_11c;
     }
@@ -3484,8 +3478,8 @@ fail0:
             strncpy_5FCB40(st->name_8, nm, 0xff);
             st->rad_4 = r;
             st->a2_108 = a2;
-            st->bestX_110 = bestX;
-            st->bestY_114 = bestY;
+            st->bestX_110 = bestPt[0];
+            st->bestY_114 = bestPt[1];
             st->best_118 = best;
             st->state_10c = 1;
             st->x_11c = x;
@@ -3505,8 +3499,8 @@ fail0:
                 strncpy_5FCB40(st->name_8, nm, 0xff);
                 st->rad_4 = r;
                 st->a2_108 = a2;
-                st->bestX_110 = bestX;
-                st->bestY_114 = bestY;
+                st->bestX_110 = bestPt[0];
+                st->bestY_114 = bestPt[1];
                 st->state_10c = 1;
                 st->best_118 = best;
                 st->x_11c = x;
@@ -3615,8 +3609,8 @@ fail0:
                 float ax = (float)(st->cx_130 - x);
                 float ay = (float)(st->cy_134 - y);
                 float d1 = ax * ax + ay * ay;
-                float bx = (float)(st->cx_130 - bestX);
-                float by = (float)(st->cy_134 - bestY);
+                float bx = (float)(st->cx_130 - bestPt[0]);
+                float by = (float)(st->cy_134 - bestPt[1]);
                 float d2 = bx * bx + by * by;
                 float diff = d1 - d2;
                 if (diff > -2.0f && diff < 2.0f)
@@ -3629,8 +3623,8 @@ fail0:
                     int hit = -1;
                     if (!t->Blocked_24(player_100->f0f0, (float)x + 0.5f, (float)y + 0.5f, &hit,
                                        1, 1, 1, 1, 1, 1, 0, 0)) {
-                        bestX = x;
-                        bestY = y;
+                        bestPt[0] = x;
+                        bestPt[1] = y;
                         best = sum;
                     }
                 }
@@ -3652,16 +3646,16 @@ fail0:
     if (cat == 4) {
         prev_f0c[0] = last_f04[0];
         prev_f0c[1] = last_f04[1];
-        last_f04[0] = bestX;
-        last_f04[1] = bestY;
+        last_f04[0] = bestPt[0];
+        last_f04[1] = bestPt[1];
     }
     if (!u && st->state_10c != 1) {
-        Set_565100(tp, bestX, bestY, 0);
+        Set_565100(tp, bestPt[0], bestPt[1], 0);
         res = (Node40B540*)1;
     } else if (odd)
-        res = new Node40B540((float)bestX + 0.5f, (float)bestY + 0.5f, 1.0f, r, r, 1.0f, tp, nm);
+        res = new Node40B540((float)bestPt[0] + 0.5f, (float)bestPt[1] + 0.5f, 1.0f, r, r, 1.0f, tp, nm);
     else
-        res = new Node40B540((float)bestX, (float)bestY, 1.0f, r, r, 1.0f, tp, nm);
+        res = new Node40B540((float)bestPt[0], (float)bestPt[1], 1.0f, r, r, 1.0f, tp, nm);
     st->state_10c = 0;
     return res;
 #endif
