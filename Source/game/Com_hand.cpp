@@ -7295,31 +7295,8 @@ void TCommunications_Handler::SendNextFilePacket_4317A0(int player, int a2)
 // DONE (state 6) at their last acked position, stream blocks to state-1
 // players within a 4 KB window, and close the file once every player is idle
 // (4) or gave up.
-// Left: 126 lines. The loop's strength-reduced base is +0x1A64 (orig +0x1AB4),
-// the constant 1 sits in edi (orig eax, copied to edi), the second `st == 1`
-// re-test is folded away (orig re-tests and recomputes pos - ack), 4 extra
-// frame bytes from the strcpy. Tried goto exit for the all-done scan, `> 0xfff`.
-// WIP: 22 instructions differ (was 83; permute: inlined st = array_1ab4[p] reads; cleaned blank line).
-// blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 25 (baseline), no drop.
-// Tried splitting p=1 declaration before for (25), moving p=1 before announce computation (27),
-// changing p unsigned int -> int (25); guided_search 25 -> 25 (22 -> 22).
-// 2026-12-20: blk 25 -> 11. The all-done scan uses a `done` flag (done = 0 on break, `if (done)`):
-// VC6 threads the flag away, giving the original's `ja all-done; jmp top` loop tails and the shared
-// return-1 epilogue (the `j > count` re-test was never threaded). pkt.size_19c stored before the two
-// array stores fixes the sendSize load slot. Left (the "Left" lines above are stale): the loop init,
-// original `mov eax,1; cmp word [count],ax; mov edi,eax` (#1 constant web in eax, copied to p); ours
-// colours #1 edi from p's copy hint. `int p` / `count >= p` break another MATCH in this TU (C1 counter).
-// 2026-12-21 (wave 4, 11): the original's jb to past `mov eax,1` means the #1 constant web (in eax) feeds
-// both p's init and the loop-skip return; ours coalesces #1 into p (edi, ralog own edi-1). int p, split
-// init, `p = 0; ++p <=`, a const local, an early `count < 1` / `!count` return (9-10, adds a test): no fix.
-// 2026-12-22 wave 9 (11): `break` for the all-done return (21), p declared before announce / at the top, while form: 11;
-// prioscan: no.
-// 2026-12-23 wave 10 (11): the original's zero-trip `jb` lands past the shared epilogue's `mov eax,1` (0x35D): its #1
-// web is eax and carries the final `return 1` (the other exits enter at the reload); ours colours #1 edi (p's copy
-// hint) and the return is a fresh immediate. An unsigned return type: 11.
-// 2026-12-23 wave 11, 11: status/result-variable forms 10..21 (none kept), splits, loop-guard flips: no gain.
-// 2026-12-23 wave 11 (11): joint grid and annealed edits (513 compiles): nothing below 11.
-WIP_FUNC(0x431960)
+// One exit: the all-done case breaks out of the player loop to the shared `return 1`.
+MATCH_FUNC(0x431960)
 int C66451C_431960::FileTransferTick_431960()
 {
     unsigned long now = timeGetTime();
@@ -7330,67 +7307,67 @@ int C66451C_431960::FileTransferTick_431960()
         } else
             SendRecvAck_430170(0);
     }
-    if (sendFile_1a50 == -1)
-        return 1;
-    int announce = now - time_1a58 > 500;
-    for (unsigned int p = 1; p <= count_12d8; p++) {
-        if (PlayerState_42D580(p) != 2)
-            array_1ab4[p] = 4;
-        if (array_1ab4[p] == 2 && (int)(now - time_1c18[p]) > 5000 && array_1c40[p] <= 10) {
-            time_1c18[p] = now;
-            array_1c40[p]++;
-            ((Log4Fn_431960)sub_4378C0)(log_160c, 3, "ERROR: Player %d stalled - Priming", p);
-            int save = array_1a64[p];
-            array_1ab4[p] = 1;
-            SendNextFilePacket_4317A0(p, 0);
-            array_1ab4[p] = 2;
-            array_1a64[p] = save;
-        }
-        if (array_1ab4[p] == 5 && announce) {
-            Pkt4312B0 pkt;
-            char path[0x104];
-            pkt.kind_194 = kind_1a60;
-            pkt.type_0 = 0x23;
-            pkt.sub_1 = 1;
-            strcpy(pkt.name_2, text_18c0);
-            pkt.size_19c = sendSize_1a54;
-            array_1ab4[p] = 5;
-            array_1a8c[p] = 0;
-            time_1a58 = now;
-            if (pkt.kind_194 == 1) {
-                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, pkt.name_2);
-                pkt.checksum_198 = g_game_6645c4->M_4221E0(path);
+    if (sendFile_1a50 != -1) {
+        int announce = now - time_1a58 > 500;
+        for (unsigned int p = 1; p <= count_12d8; p++) {
+            if (PlayerState_42D580(p) != 2)
+                array_1ab4[p] = 4;
+            if (array_1ab4[p] == 2 && (int)(now - time_1c18[p]) > 5000 && array_1c40[p] <= 10) {
+                time_1c18[p] = now;
+                array_1c40[p]++;
+                ((Log4Fn_431960)sub_4378C0)(log_160c, 3, "ERROR: Player %d stalled - Priming", p);
+                int save = array_1a64[p];
+                array_1ab4[p] = 1;
+                SendNextFilePacket_4317A0(p, 0);
+                array_1ab4[p] = 2;
+                array_1a64[p] = save;
             }
-            if (pkt.kind_194 == 2)
-                pkt.checksum_198 = hdrChecksum_2c3c;
-            FastSend_427550(dpId_1e44[p], (char*)&pkt, 0x1a0, 0, 0, 1);
-            ((Log5sFn_431960)sub_4378C0)(log_160c, 3, "Resending Announcement to Player %d - %s.", p, text_18c0);
-        }
-        if (array_1ab4[p] == 6 && (int)(now - time_1c18[p]) > 5000) {
-            time_1c18[p] = now;
-            array_1a64[p] = array_1a8c[p];
-            array_1c40[p]++;
-            array_1ab4[p] = 1;
-            ((Log5Fn_431960)sub_4378C0)(log_160c, 3, "ERROR: Player %d stalled while waiting for DONE - Restarting Player at LastAckPos - Total stalls: %d", p, array_1c40[p]);
-        } else if (array_1ab4[p] == 1 && array_1a64[p] - array_1a8c[p] < 0x1000)
-            SendNextFilePacket_4317A0(p, 0);
-        else if (array_1ab4[p] == 1 && array_1a64[p] - array_1a8c[p] >= 0x1000) {
-            array_1ab4[p] = 2;
-            time_1c18[p] = now;
-            array_1c40[p]++;
-        }
-        unsigned int j;
-        int done = 1;
-        for (j = 1; j <= count_12d8; j++)
-            if (array_1ab4[j] != 4 && array_1c40[j] <= 10) {
-                done = 0;
+            if (array_1ab4[p] == 5 && announce) {
+                Pkt4312B0 pkt;
+                char path[0x104];
+                pkt.kind_194 = kind_1a60;
+                pkt.type_0 = 0x23;
+                pkt.sub_1 = 1;
+                strcpy(pkt.name_2, text_18c0);
+                pkt.size_19c = sendSize_1a54;
+                array_1ab4[p] = 5;
+                array_1a8c[p] = 0;
+                time_1a58 = now;
+                if (pkt.kind_194 == 1) {
+                    ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, pkt.name_2);
+                    pkt.checksum_198 = g_game_6645c4->M_4221E0(path);
+                }
+                if (pkt.kind_194 == 2)
+                    pkt.checksum_198 = hdrChecksum_2c3c;
+                FastSend_427550(dpId_1e44[p], (char*)&pkt, 0x1a0, 0, 0, 1);
+                ((Log5sFn_431960)sub_4378C0)(log_160c, 3, "Resending Announcement to Player %d - %s.", p, text_18c0);
+            }
+            if (array_1ab4[p] == 6 && (int)(now - time_1c18[p]) > 5000) {
+                time_1c18[p] = now;
+                array_1a64[p] = array_1a8c[p];
+                array_1c40[p]++;
+                array_1ab4[p] = 1;
+                ((Log5Fn_431960)sub_4378C0)(log_160c, 3, "ERROR: Player %d stalled while waiting for DONE - Restarting Player at LastAckPos - Total stalls: %d", p, array_1c40[p]);
+            } else if (array_1ab4[p] == 1 && array_1a64[p] - array_1a8c[p] < 0x1000)
+                SendNextFilePacket_4317A0(p, 0);
+            else if (array_1ab4[p] == 1 && array_1a64[p] - array_1a8c[p] >= 0x1000) {
+                array_1ab4[p] = 2;
+                time_1c18[p] = now;
+                array_1c40[p]++;
+            }
+            unsigned int j;
+            int done = 1;
+            for (j = 1; j <= count_12d8; j++)
+                if (array_1ab4[j] != 4 && array_1c40[j] <= 10) {
+                    done = 0;
+                    break;
+                }
+            if (done) {
+                AbortSend_431710();
+                ((Log3Fn_431960)sub_4378C0)(log_160c, 3, "All done sending file.");
+                PostToWindow_428470(0x17aa, -1);
                 break;
             }
-        if (done) {
-            AbortSend_431710();
-            ((Log3Fn_431960)sub_4378C0)(log_160c, 3, "All done sending file.");
-            PostToWindow_428470(0x17aa, -1);
-            return 1;
         }
     }
     return 1;
