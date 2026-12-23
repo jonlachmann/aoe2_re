@@ -25,7 +25,7 @@ public:
     int Setup_4B1390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8,
                  unsigned char a9, int a10, int a11, int a12, int a13, int a14,
                  short a15, int a16, int a17, int a18, int a19, int a20,
-                 int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
+                 PTRINT* a21, int a22, int a23, int a24, int a25, int a26, int a27,
                  int a28, int a29);          // child control setup
     int MouseDown_4B17C0(int button, int x, int y, int ctrl, int shift);
     int MouseMove_4B1870(int x, int y, int ctrl, int shift);

@@ -73,7 +73,7 @@ TRIBE_Dialog_Send_Quick_Message* TRIBE_Dialog_Send_Quick_Message::D_44EF00(int f
 // dtor 0x4B11A0.
 class T44EF20Child {
 public:
-    virtual ~T44EF20Child();
+    VDTOR(T44EF20Child);
 };
 class B44EF20_4B11A0 {
 public:
@@ -93,8 +93,8 @@ public:
 MATCH_FUNC(0x44EF20)
 C_vt61FEAC_44EF20::~C_vt61FEAC_44EF20()
 {
-    delete ok_800;
-    delete label_804;
+    VDEL(ok_800);
+    VDEL(label_804);
 }
 
 // 0x44EF90 — edit box notify: Enter (code 0) sends a non-empty message

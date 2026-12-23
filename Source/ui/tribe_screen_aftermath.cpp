@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt624100.hpp"
 #include "crt/crt_callees.hpp"
@@ -115,7 +116,7 @@ TRIBE_Screen_Aftermath* TRIBE_Screen_Aftermath::D_4D3E50(int flags)
 // through their virtual deleting dtors, then the screen base dtor 0x4B9B50.
 class P4D3E70 {
 public:
-    virtual ~P4D3E70();
+    VDTOR(P4D3E70);
 };
 class B4D3E70 {
 public:
@@ -137,13 +138,13 @@ MATCH_FUNC(0x4D3E70)
 C_vt624100_4D3E70::~C_vt624100_4D3E70()
 {
     if (title_7e4)
-        delete title_7e4;
+        VDEL(title_7e4);
     if (text_7e8)
-        delete text_7e8;
+        VDEL(text_7e8);
     if (scrollbar_7ec)
-        delete scrollbar_7ec;
+        VDEL(scrollbar_7ec);
     if (continue_7f0)
-        delete continue_7f0;
+        VDEL(continue_7f0);
 }
 
 // 0x4D3F00 — slot +0x4C (idle): make sure the app is active, then the

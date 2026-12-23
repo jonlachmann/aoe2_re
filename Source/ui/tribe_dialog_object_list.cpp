@@ -44,16 +44,16 @@ public:
 
 
 struct T4BDC00Entry {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     char* name_08;                // +0x08
     short str_0c;                 // +0x0C string id
-    char pad_0e[0x56 - 0x0e];
+    char pad_0e[PAD(0x56 - 0x0e, 108)];
     unsigned char hidden_56;      // +0x56
 };
 struct T4BDC00List {
-    char pad_00[0x70];
+    char pad_00[PAD(0x70, 116)];
     short count_70;               // +0x70
-    char pad_72[2];
+    char pad_72[PAD(2, 2)];
     T4BDC00Entry** items_74;      // +0x74
 };
 

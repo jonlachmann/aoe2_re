@@ -1,5 +1,6 @@
 // TRIBE_Dialog_Mission — the scr_vc panel_ez screen, vtable 0x626B28 (87 slots). Deleting
 // dtor 0x51E500 (slot 0) runs the dtor body 0x51E520.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -152,7 +153,7 @@ TRIBE_Dialog_Mission* TRIBE_Dialog_Mission::D_51E500(int flags)
 // vptr-carrying base (like 0x503E00).
 class T51E520Obj {
 public:
-    virtual ~T51E520Obj();
+    VDTOR(T51E520Obj);
 };
 class B51E520 {
 public:
@@ -174,12 +175,12 @@ public:
 MATCH_FUNC(0x51E520)
 C_scr_vc_51E520::~C_scr_vc_51E520()
 {
-    delete panel_7e4;
-    delete text_7e8;
-    delete panel_7ec;
-    delete ok_btn_7f0;
+    VDEL(panel_7e4);
+    VDEL(text_7e8);
+    VDEL(panel_7ec);
+    VDEL(ok_btn_7f0);
     for (int i = 0; i < 3; i++)
-        delete page_btns_7f4[i];
+        VDEL(page_btns_7f4[i]);
 }
 
 // 0x51E5D0 — slot +0x30 (draw): base draw; with the picture: full redraw

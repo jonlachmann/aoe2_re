@@ -2676,6 +2676,23 @@ int RGE_Action_Object::FollowPath_48F990()
         }
         break;
     }
+    Vector3 fwd = *(Vector3*)&forward_F0;
+    if (IsMode_52C620(3) || IsMode_52C620(4)) {
+        float m = (float)sqrt(fwd.x * fwd.x + fwd.z * fwd.z);
+        fwd.x /= m;
+        fwd.y = 0.0f / m;
+        fwd.z /= m;
+    }
+    int clamped = 0;
+    float ang = TurnAngle_491AA0(&fwd, &dir, dt, &clamped);
+    if (!((g_path_category_bit0_6219a8 & (unsigned int)P48->categoryMask_30) > 0))
+        Rotate_48F6A0(ang);
+    T48EAE0Pts* e = (T48EAE0Pts*)((S4A69F0*)path_108)->M_4A6A10();
+    if (e && fabs(Last48(e)->x - cur.x) < 0.5 && fabs(Last48(e)->z - cur.z) < 0.5)
+        UpdateSpeed_491CF0(&cur, 1, clamped);
+    else
+        UpdateSpeed_491CF0(&cur, 0, clamped);
+    return 0;
 }
 
 // WIP: only the frame slots of d and len are swapped (original len at

@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt6242DC.hpp"
 #include "crt/crt_callees.hpp"
@@ -180,7 +181,7 @@ TRIBE_Screen_Campaign_Editor* TRIBE_Screen_Campaign_Editor::D_4D4460(int flags)
 // dtor 0x4B9B50. Written as an address-suffixed dtor view (like 0x4D5920).
 class P4D4480 {
 public:
-    virtual ~P4D4480();
+    VDTOR(P4D4480);
 };
 class B4D4480 {
 public:
@@ -218,39 +219,39 @@ C_vt6242DC_4D4480::~C_vt6242DC_4D4480()
     g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
     g_panel_system_66ea48.DestroyPanel_49F960("Load Dialog");
     if (panel_7e8)
-        delete panel_7e8;
+        VDEL(panel_7e8);
     if (panel_7f0)
-        delete panel_7f0;
+        VDEL(panel_7f0);
     if (panel_7f4)
-        delete panel_7f4;
+        VDEL(panel_7f4);
     if (scenario_list_7f8)
-        delete scenario_list_7f8;
+        VDEL(scenario_list_7f8);
     if (panel_800)
-        delete panel_800;
+        VDEL(panel_800);
     if (campaign_list_7fc)
-        delete campaign_list_7fc;
+        VDEL(campaign_list_7fc);
     if (panel_804)
-        delete panel_804;
+        VDEL(panel_804);
     if (panel_7ec)
-        delete panel_7ec;
+        VDEL(panel_7ec);
     if (name_edit_808)
-        delete name_edit_808;
+        VDEL(name_edit_808);
     if (campaign_drop_828)
-        delete campaign_drop_828;
+        VDEL(campaign_drop_828);
     if (exit_btn_810)
-        delete exit_btn_810;
+        VDEL(exit_btn_810);
     if (save_btn_814)
-        delete save_btn_814;
+        VDEL(save_btn_814);
     if (cancel_btn_80c)
-        delete cancel_btn_80c;
+        VDEL(cancel_btn_80c);
     if (add_btn_818)
-        delete add_btn_818;
+        VDEL(add_btn_818);
     if (remove_btn_81c)
-        delete remove_btn_81c;
+        VDEL(remove_btn_81c);
     if (up_btn_820)
-        delete up_btn_820;
+        VDEL(up_btn_820);
     if (down_btn_824)
-        delete down_btn_824;
+        VDEL(down_btn_824);
 }
 
 // 0x4D4600 — refill the campaign drop-down with the "<dir>*.cpn" files (minus

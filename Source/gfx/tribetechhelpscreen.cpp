@@ -47,7 +47,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(v
     unsigned long color);
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
 static inline RGE_Game_World* W() { return g_game_6645c4->world_41C; }
-struct TTechPal { char pad_00[8]; void* pal_08; };   // [draw area + 0] palette owner
+struct TTechPal { char pad_00[PAD(8, 16)]; void* pal_08; };   // [draw area + 0] palette owner
 class TScr44F1D0 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
     TScr44F1D0(char* name);
@@ -212,16 +212,16 @@ struct T451A60Point { int x, y; };
 #include "engine-late/C_vt62D238.hpp"
 #include "sim/C_cluster_58F260.hpp"
 struct T453FC0Unit {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     char* name_8;                 // +0x08
     short s0c;                    // +0x0C name string id
     short s0e;                    // +0x0E
-    char pad_10[0x54 - 0x10];
+    char pad_10[PAD(0x54 - 0x10, 104)];
     short s54;                    // +0x54
-    char pad_56[0xa4 - 0x56];
+    char pad_56[PAD(0xa4 - 0x56, 86)];
     int ia4;                      // +0xA4
     int ia8;                      // +0xA8
-    char pad_ac[0x1c2 - 0xac];
+    char pad_ac[PAD(0x1c2 - 0xac, 350)];
     short s1c2;                   // +0x1C2
 };
 struct T453FC0Civ {

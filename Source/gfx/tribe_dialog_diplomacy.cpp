@@ -99,7 +99,7 @@ public:
 // local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
 class TChild44A260 {
 public:
-    virtual ~TChild44A260();
+    VDTOR(TChild44A260);
 };
 class TShape44A260 {
 public:
@@ -460,29 +460,29 @@ C_vt61F084_44A260::~C_vt61F084_44A260()
 {
     int i;
     for (i = 0; i < 11; i++)
-        delete p_800[i];
+        VDEL(p_800[i]);
     for (i = 0; i < 8; i++) {
-        delete text_84c[i];
-        delete a_82c[i];
-        delete c_86c[i];
-        delete d_88c[i];
-        delete buttons_8d0[i];
-        delete g_8f0[i];
-        delete e_8b0[i];
-        delete h_910[i];
+        VDEL(text_84c[i]);
+        VDEL(a_82c[i]);
+        VDEL(c_86c[i]);
+        VDEL(d_88c[i]);
+        VDEL(buttons_8d0[i]);
+        VDEL(g_8f0[i]);
+        VDEL(e_8b0[i]);
+        VDEL(h_910[i]);
     }
     for (i = 0; i < 0x18; i++)
-        delete p_930[i];
-    delete p_990;
-    delete p_994;
-    delete p_99c;
-    delete p_998;
-    delete p_9a0;
-    delete p_9bc;
-    delete p_9c0;
-    delete p_9c4;
-    delete p_9c8;
-    delete p_8ac;
+        VDEL(p_930[i]);
+    VDEL(p_990);
+    VDEL(p_994);
+    VDEL(p_99c);
+    VDEL(p_998);
+    VDEL(p_9a0);
+    VDEL(p_9bc);
+    VDEL(p_9c0);
+    VDEL(p_9c4);
+    VDEL(p_9c8);
+    VDEL(p_8ac);
     delete shape_9a4;
     delete shape_9a8;
 }
