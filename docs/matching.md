@@ -4008,3 +4008,26 @@ force over which variable each loop uses or the order of independent increments.
   alone is not. Re-test old accessor/`_s1` workarounds together with a new structural change (0x5C56B0: 85 -> 76 by
   dropping one). `if (a && b) { rest of loop }` against the `continue` form also decides whether the counter stays in
   its register from `i = 1`.
+- (agent E: tu_4927C0, stat_obj, tsound_driver, ...) **A variant with a worse blk can be the right one: read which
+  defect is left, not the number (0x58EA60, 17 -> 34 -> 0; 0x5207B0, 58 -> 0).** In 0x58EA60 `world = g->world;` as a
+  local gave the missing rr phase but swapped edi/ebp through the whole function (34). A second local
+  (`font = GetFont(); colors[i] = font[0];`) raised N of the last block, so the web used there is coloured first: 0.
+  Each edit alone looks useless. Run prioscan/pickwhatif on the variant whose instruction order and picks are
+  right; a single MATCH hit there names the web to move. Block terms are refs * 2N, so an extra local in the block
+  that uses web A but not web B lifts A over B.
+- **`x = c ? field : param;` into a new local, not `if (c) param = field;` (0x52B110, 8 -> 0; 0x5207B0, 4 -> 0).** For a
+  default argument (`-1` = use the field) the two forms give the same code but other priorities. In 0x5207B0 the
+  ternary also keeps the later `id > -1` test a block of its own until after RA.
+- **The status-flag lever also fixes `jne top` + copied epilogue vs `je done; jmp top` (0x495880, 8 -> 0):** `hit = 1`
+  before the inner loop, `while (1) { ..; if (j == n) break; }`, `break;`, then `if (!hit) { make new }`, instead of
+  `goto done` around the block. `hit = 1` after the loop, or do/while with the same flag, stays at 8.
+- One body per case label or per `||` operand (0x4CA540, 8 -> 0; 0x52C240, 21 -> 0): copies whose picks are a multiple
+  of 3 apart get the same registers and cross-jump; the count of copies sets the phase after them.
+- Below a split reload the statement order decides how many reload candidates there are, so it picks the register
+  (0x520170, 2 -> 0: nChannels stored after nBlockAlign).
+- Many exits with the same call: search the spelling of each exit (`return` / `break` / `goto`) jointly, not one at a
+  time (0x541A80, 21 -> 0: every SetState exit its own copy, two `break`, one `goto done`, one case moved last).
+- Found nothing (agent E): an automatic sweep over 29 WIPs that puts every subexpression in a typed local (type read
+  from the C2440 message), inlines single-use locals, splits `||` / `&&` / case labels, turns `if` into `?:`, moves
+  statements, and tries pairs of the edits that change the code. It has only the 0x52B110 kind of hit; the
+  0x58EA60 fix was found by hand from the priority terms (two edits, one of them three calls long).
