@@ -44,26 +44,8 @@ extern unsigned char g_minimap_color_65DD19;
 // by elevation shape (or the passed colour), let a kind-4 object on any of the
 // 3x3 neighbours override it, then plot count_14 x lines_14c pixels. direct != 0
 // plots at the screen origin (+0x0C/+0x10) into area_20 with color_15c instead.
-// Bucket RA-SPILL (docs/wip_analysis.md). With `tx > -1` the original reloads
-// ty (`mov edx,[esp+0x3c]`) at the top of the inner tx loop (entered via jmp)
-// and again after it; ours reloads once in the latch. permute.py --types found
-// that `tx >= 0` (same test for a short) gives exactly that loop layout and
-// spill; the only remaining difference is the test itself: the original has
-// `cmp bp,-1 / jle`, `>= 0` gives `test bp,bp / jl`. Changing either the tx or
-// the ty test to `>= 0` fixes the layout; every `> -1` spelling tried
-// (-1 < tx, !(tx <= -1), (int)/(short) casts, split ifs, continue) does not.
-// W8: with `tx > -1`, a SymPad scan (0..64 enumerators before the function)
-// gives 98 everywhere: not the C1 symbol counter. Park.
-// blk-near 2026-12-17: 4 tries + guided_search, best blk 2 (baseline), no drop.
-// Left: tx test `cmp bp,-1 / jle` vs `test bp,bp / jl`; tx >= 0 gives the layout/spill
-// but the test; tx > -1 gives the test but reloads ty once in the latch (blk 2 diff).
-// close-0: ralog `> -1` vs `>= 0`: the >= 0 form only raises priorities (ty 75 -> 80,
-// rows[ty] temp 96 -> 112, py 123 -> 126; more ranges referenced in the test block);
-// forcing ty to 78..130 with the what-if tree does not reproduce the layout.
-// close-wave 2026-12-18: with tx > -1 the miss is reload placement only (ours reloads ty in the
-// inner latch before the back edge; orig splits the edge: reload at the loop top, entry jmps past it,
-// plus a second reload on the exit). No change (7) from: rows[ty] + tx, map_100->rows_8e8c[ty][tx]
-// (CSE'd), nested ifs, tx/ty declared outside the loops, n = obj_count local, `k = count` for break.
+// 2026-12-23 wave 11 (2 -> 0): both bounds tests go through a status flag set in the arm and tested after it. The flags
+// are threaded away, but the split edge keeps the original's two ty reloads (inner loop top and exit) with `tx > -1`.
 // 0x5C41F0 — draw an X marker (two diagonals) at map tile (x, y).
 
 // Vtable view of C_diam_map for the plot slot used by 0x5C4880.
@@ -571,7 +553,7 @@ void C_diam_map::DrawX_5C41F0(short sx16, short sy16, int color, short size)
 }
 #endif
 
-WIP_FUNC(0x5C42D0)
+MATCH_FUNC(0x5C42D0)
 void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char color)
 {
 #ifndef MATCHED_NATIVE
@@ -615,9 +597,15 @@ void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char col
             }
         }
         for (short ty = y - 1; ty < y + 2; ty++) {
-            if (ty > -1 && ty < height_136) {
+            int row_in = 0;
+            if (ty > -1 && ty < height_136)
+                row_in = 1;
+            if (row_in) {
                 for (short tx = x - 1; tx < x + 2; tx++) {
-                    if (tx >= 0 && tx < width_134) {
+                    int tile_in = 0;
+                    if (tx > -1 && tx < width_134)
+                        tile_in = 1;
+                    if (tile_in) {
                         DmTile* t = &rows[ty][tx];
                         for (int k = 0; k < t->obj_count_0d; k++) {
                             DmObj* o = t->objs_14[k];
