@@ -8,14 +8,14 @@ This replaces the approach in `docs/agent_plan.md` (2026-11-23), which planned t
 
 | | |
 |---|---|
-| Game functions matched | 6966 of 7042 (76 WIP left, 25 parked) |
+| Game functions matched | 7000 of 7042 (42 WIP left) |
 | Verified, including CRT | 98.0% of functions (410 of 487 CRT bodies byte-identical) |
 | Native probe build | 347 matched objects compile with clang and link, with stubs |
 | Platform surface | 13 DLLs, about 250 Win32 / DirectX imports (`docs/platform_imports.md`) |
 
-- **The source is complete in a functional sense already.** Every game function has a body in `Source/`. WIPs are meant to be logic-identical and differ only in codegen. So the port does not have to wait for the last 76 matches. It only needs the logic to be right.
-- **The native build links and starts the real `WinMain`** (`Scripts/build_matched.sh`, then `Scripts/run_native.sh`; no emulation layer):
-  - **Calls bind by address.** Matched files name a function through whatever class they saw it with. `Scripts/native_bind.py` reads every signature from clang's IR and generates a typed forwarder from each such name to the body at that address (about 1,160). The rest are stubs that print `stub: NAME` on first use (`AOE_STUB_ABORT=1` stops there); `build/matched/stubs.txt` lists them with the reason.
+- **The source is complete in a functional sense already.** Every game function has a body in `Source/`. WIPs are meant to be logic-identical and differ only in codegen. So the port does not have to wait for the last 42 matches. It only needs the logic to be right.
+- **The native build runs the real `WinMain` up to opening the window** (`Scripts/build_matched.sh`, then `Scripts/run_native.sh`; no emulation layer):
+  - **Calls bind by address.** Matched files name a function through whatever class they saw it with. `Scripts/native_bind.py` reads every signature from clang's IR and generates a typed forwarder from each such name to the body at that address (about 1,280). The rest are stubs that print `stub: NAME` on first use (`AOE_STUB_ABORT=1` stops there); `build/matched/stubs.txt` lists them with the reason.
   - **Globals are in host layout.** `Scripts/native_data.py` writes each one from the exe's data with its declared type: 4-byte pointers and `long`s widened, pointers resolved to named globals, function bodies, imports and vtable slots.
   - **C library and files are native:** `Source/host/matched_crt.cpp`, `Source/host/matched_files.cpp`, `Scripts/host_symbols.txt`. `vsprintf` is still a stub (reason in the first file's header). The archive reader, the inflater (zlib) and the game's own compressor are tested on the user's data (`Scripts/matched_files_test.cpp`): every entry of the five archives reads back, and recompressing `empires2.dat` gives the shipped file byte for byte.
   - It is compiled with VC6's rules (`-fno-strict-aliasing -fwrapv -ffp-contract=off -ffp-eval-method=double`).
@@ -130,7 +130,16 @@ Audit with the compiler and scripts:
 - Pointers kept in `int` fields: list nodes, user data, `lParam`.
 - Any file I/O that reads or writes whole structs holding pointers.
 
-This is what stops the native game first. Tried 2026-12-23 with the timer, library and global-memory calls faked: it dies in `0x473AE0`, the string loader, which keeps its buffer pointer in an `int`. Right behind it is the game object's constructor (`0x5B0EC0`), which fills the object by raw 32-bit offsets and stores its vtable as an exe address (about 160 lines in the source assign one like that). So the real classes for the startup path come before the SDL3 window can be reached.
+**The startup path is done (2026-12-23).** The native game runs its own `WinMain`, both game-object constructors, registry, debug log, command line and window class, and stops at `CreateWindowExA`: the first thing the SDL3 backend has to supply. What that took, and how to do the next class:
+
+- *Name the fields.* `RGE_Base_Game` and `TRIBE_Game` have a member for every offset the code uses, so the native layout may differ. Dump the 32-bit layout with clang (`-fdump-record-layouts`) before and after, to prove that no offset moved.
+- *Vtables.* A constructor that stores its vtable by address says `SET_VTABLE(this, 62C1E0)` (`Source/vtable.h`). Natively that is the exe's table with each slot bound to the native function. About 200 such stores are left.
+- *Constructors and destructors* carry no address in their name. `Scripts/check_calls.py --targets` reads from the exe where the original's calls to them go and writes `data/call_targets.json`; `native_bind.py` binds by it. Run it again after adding matches (needs `llvm-undname`).
+- *Object sizes.* `new_5F8F60(0x1c94)` passes a 32-bit size, so natively every block is allocated twice as large and cleared.
+- *Win32 handles stay `int`.* The backend hands out small numbers.
+- `Source/host/matched_win32.cpp` has the Windows calls needed before the window. The registry is `registry.txt` in the run folder.
+
+Past the window, `SetupSound_41E070`, `SetupComm_41DE50` and some other steps in `app/basegame.cpp` still have a native branch that only pretends to succeed. Switch each to the original body when its class is converted, as was done for the ones before the window. The game object's destructor (`0x5B1190`) is also still switched off natively.
 
 Add `static_assert(offsetof(...))` checks that run only in the 32-bit/VC6 build. The original layouts stay documented, and the 64-bit layouts are free to differ.
 

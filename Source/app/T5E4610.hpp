@@ -2,6 +2,4 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5E4610 { public: void SetGame_5E4610(T425750* s); };
-#endif

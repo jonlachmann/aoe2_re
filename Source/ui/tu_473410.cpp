@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_vt620BF8.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt620BF8.cpp
+#include "ptrint.h"
 #include "C_vt620BF8.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -86,7 +87,7 @@ extern int g_path_cost_table_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_galloc_buf_66db6c;
+extern PTRINT g_galloc_buf_66db6c;
 
 // 0x473AE0 — LoadStringA-backed string fetch through the shared 0x66DB6C
 // buffer (grown to max(2*len, 0x1060) via GlobalFree/GlobalAlloc), copy into
@@ -411,7 +412,7 @@ int __stdcall sub_473AE0(int a1, int a2, char* a3, int a4)
         if (want < 0x1060)
             want = 0x1060;
         g_galloc_size_66DB70 = want;
-        g_galloc_buf_66db6c = (int)GlobalAlloc(0x40, want);
+        g_galloc_buf_66db6c = (PTRINT)GlobalAlloc(0x40, want);
         if (g_galloc_buf_66db6c == 0)
             return 0;
     }

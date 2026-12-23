@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x5BD500, 0x5BD510.
 
 // ---- from Source/sim/C_vt62C1E0.cpp
+#include "vtable.h"
 #include "C_vt62C1E0.hpp"
 #include "game/C_global_66451C.hpp"
 #include "globals.hpp"
@@ -383,58 +384,6 @@ extern "C" int g_cvt_slot00_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 extern int g_debug_log_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
 extern int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);
 
-#ifdef MATCHED_NATIVE
-// Native vtable replica for the slots the matched bodies dispatch: +0x00
-// (0x5B1170 dtor), +0x04 (0x41CF70 pump), +0x08 (0x5BB240 message dispatch),
-// +0x18 (+0x60 status getter), +0x24 (0x41C920 string fill), +0x28 (0x5BB240
-// wrapper) and +0xD0 (0x5BB2D0 idle tick). Unmatched slots go to a benign
-// zero-returning trap.
-static int vt62_trap(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6)
-{
-    (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    return 0;
-}
-// 0x5B1170 is modelled below as TRIBE_Game::D_5B1170(int flags).
-static void* vt62_slot00(void* obj, int flags)
-{
-    ++g_cvt_slot00_hits;
-    return (void*)((TRIBE_Game*)obj)->D_5B1170(flags);
-}
-static int vt62_slot04(void* obj)
-{
-    // 0x41CF70 is the window/menu message pump (slot +0x04); run its body.
-    return ((RGE_Base_Game*)obj)->RGE_Base_Game::Run_41CF70();
-}
-static int vt62_slot18(void* obj)
-{
-    ++g_cvt_slot18_hits;
-    return *(int*)((char*)obj + 0x60);
-}
-static char* vt62_slot24(void* obj, int a1, char* buf, int len)
-{
-    ++g_cvt_slot24_hits;
-    (void)obj;
-    if (!Hook_473AE0(g_lang_dll_664510, a1, buf, len))
-        buf[0] = 0;
-    buf[len - 1] = 0;
-    return buf;
-}
-static int vt62_slot28(void* obj, int a1, int a2, int a3, char* a4, int a5)
-{
-    (void)obj; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
-    return 0;
-}
-int __stdcall sub_5BB240(TRIBE_Game* a1, int a2, unsigned int a3, int a4, int a5);   // defined below
-static int vt62_slot50(void* obj, int a1, int a2, int a3, int a4, int a5)
-{
-    return sub_5BB240((TRIBE_Game*)obj, a1, (unsigned int)a2, a3, a4 + a5);
-}
-static int vt62_slot52(void* obj)
-{
-    // 0x5BB2D0 is the menu/game idle tick (slot +0xD0).
-    return ((TRIBE_Game*)obj)->Idle_5BB2D0();
-}
-#endif
 
 // 0x41B700 — copy a string while expanding each 0x41..0x5F byte through the
 // 0x64D3F4 word table until the destination count reaches the limit.
@@ -449,12 +398,9 @@ extern int g_64d3f4[];
 #define CV_PTR(o) (*(char**)((char*)this + (o)))
 #ifdef MATCHED_NATIVE
 extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt61DF78.cpp
-#define CV_CFG() ((char*)cv_config_ptr)
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#else
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#define CV_REGCTX() (this->registry_1D4)
 #endif
+#define CV_CFG() ((char*)this->progInfo_24)
+#define CV_REGCTX() (this->registry_1D4)
 
 // Callees of 0x41B760/0x5B0EC0/0x5B17D0 that are byte-verified members of
 // local classes in other TUs (same class names, so the symbols resolve).
@@ -845,8 +791,8 @@ class T5B88C0Name { public: char* Other_464FD0(); };
 class T5B88C0Flag { public: char pad_00[5]; unsigned char field_5; };
 extern int g_664568, g_path_search_budget_64d4c8, g_75ff4c;
 typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
-#define SLOTS_5B88C0 ((C_cluster_42E2F0*)CV_PTR(0x1b0))
-#define WORLD_5B88C0 ((T5B88C0World*)CV_PTR(0x41c))
+#define SLOTS_5B88C0 ((C_cluster_42E2F0*)this->comm_1B0)
+#define WORLD_5B88C0 ((T5B88C0World*)this->world_41C)
 #pragma intrinsic(memset, strcpy)
 
 #undef SLOTS_5B88C0
@@ -1096,38 +1042,38 @@ CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
 #ifdef MATCHED_NATIVE
     ++g_cvt_ctor5b_hits;
 #endif
-    CV_I32(0x1460) = 0;
-    CV_I32(0x1464) = -1;
-    CV_I32(0x1468) = 0;
-    CV_I32(0x146c) = 0;
-    CV_I32(0x1470) = 0;
-    CV_I32(0x1474) = 0;
-    CV_I32(0x1478) = 0;
-    CV_I32(0x147c) = 0;
-    CV_I32(0x1480) = 0;
-    CV_I32(0x1484) = 0;
-    CV_I32(0x1488) = 0;
-    CV_I32(0x148c) = 0;
-    CV_I32(0x1494) = 0;
-    CV_I32(0x1498) = 0;
-    CV_I32(0x149c) = 0;
-    CV_I32(0x1c54) = 0;
-    CV_I32(0x1c8c) = 0;
-    CV_I32(0x1c90) = 0;
-    *(unsigned int*)this = 0x62c1e0;
+    self->videoWnd_1460 = 0;
+    self->movieId_1464 = -1;
+    self->videoProc_1468 = 0;
+    self->field_146c = 0;
+    self->pollStamp_1470 = 0;
+    self->videoPlaying_1474 = 0;
+    self->videoDouble_1478 = 0;
+    self->modeSwitched_147c = 0;
+    self->field_1480 = 0;
+    self->savedWidth_1484 = 0;
+    self->savedHeight_1488 = 0;
+    self->savedPalette_148c = 0;
+    self->field_1494 = 0;
+    self->debugInfo_1498 = 0;
+    self->screen_game_149c = 0;
+    self->field_1C54 = 0;
+    self->field_1C8C = 0;
+    self->field_1C90 = 0;
+    SET_VTABLE(this, 62C1E0);
     g_64d4c0 = 1;
-    CV_I32(0x200) = 1;
-    CV_I32(0x204) = 0;
-    CV_U8(0x1254) = 0;
-    CV_I32(0x10a4) = 0;
-    CV_U8(0x14a0) = 0;
-    CV_U8(0x15a4) = 0;
-    CV_U8(0x16a8) = 0;
-    CV_U8(0x17b0) = 0;
-    CV_U8(0x18b4) = 0;
-    CV_I32(0x17ac) = 0;
-    CV_U8(0x19b8) = 0;
-    CV_U8(0x1358) = 0;
+    self->active_200 = 1;
+    self->early_exit_204 = 0;
+    self->f_1254 = 0;
+    self->hotkeys_10A4 = 0;
+    self->f_14a0 = 0;
+    self->f_15a4 = 0;
+    self->f_16a8 = 0;
+    self->name_17B0[0] = 0;
+    self->name_18B4[0] = 0;
+    self->f_17ac = 0;
+    self->f_19b8 = 0;
+    self->f_1358 = 0;
     g_no_music_75ff18 = 0;
     g_6645b0 = 0;
     g_6645b4 = 0;
@@ -1136,12 +1082,12 @@ CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
     g_75fdd8 = 0;
     g_75fdd4 = 0;
     g_video_hwnd_75fdd0 = 0;
-    CV_I32(0x1c58) = 0;
-    CV_I32(0x11c0) = 0;
-    CV_I32(0x11c4) = 0;
-    CV_I32(0x11c8) = 0;
-    CV_I32(0x11cc) = 0;
-    CV_I32(0x11d4) = 2;
+    self->field_1C58 = 0;
+    self->cursorHelpAlt_11C0 = 0;
+    self->cursorHelpAltCount_11C4 = 0;
+    self->cursorHelp_11C8 = 0;
+    self->cursorHelpCount_11CC = 0;
+    self->field_11D4 = 2;
     self->M_5BAD80(1);
     self->M_5BAEC0(2);
     self->SetInt_5BAD60(0);
@@ -1161,9 +1107,9 @@ CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
     self->SetByte_5BB200(0x4b);
     self->SetByte_5BB210(0);
     self->SetInt_5BB220(-1);
-    CV_I32(0x1458) = 0;
-    CV_U8(0x145c) = 0;
-    CV_U8(0x145d) = 0;
+    self->f_1458 = 0;
+    self->f_145c = 0;
+    self->f_145d = 0;
     for (i = 0; i < 9; i++)
     {
         self->SetByte_5BAFA0(i, 1);
@@ -1177,31 +1123,11 @@ CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
         g_notified_a_75fde0[i] = 0;
     }
     for (i = 0; i < 9; i++)
-        CV_I32(0x1ab8 + i * 4) = 0;
+        self->array_1AB8[i] = 0;
     self->Set9B3_421B90(4);
     self->Clear_5BC460();
-    if (flag != 0 && !self->SetupGame_5B17D0() && CV_I32(0x60) == 0)
-        CV_I32(0x60) = 1;
-#ifdef MATCHED_NATIVE
-    // Host replica of the five vtable slots WinMain dispatches (see above).
-    static void* s_vt62[87];
-    static int s_vt62_ready;
-    if (!s_vt62_ready)
-    {
-        int k;
-        for (k = 0; k < 87; ++k)
-            s_vt62[k] = (void*)vt62_trap;
-        s_vt62[0] = (void*)vt62_slot00;
-        s_vt62[1] = (void*)vt62_slot04;
-        s_vt62[2] = (void*)vt62_slot50;
-        s_vt62[6] = (void*)vt62_slot18;
-        s_vt62[9] = (void*)vt62_slot24;
-        s_vt62[10] = (void*)vt62_slot28;
-        s_vt62[52] = (void*)vt62_slot52;
-        s_vt62_ready = 1;
-    }
-    *(void**)this = s_vt62;
-#endif
+    if (flag != 0 && !self->SetupGame_5B17D0() && self->errorCode_60 == 0)
+        self->errorCode_60 = 1;
 }
 
 MATCH_FUNC(0x5B1170)
@@ -1340,19 +1266,9 @@ void TRIBE_Game::UnregisterPanels_5B1560(int a1)
 }
 #endif
 
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
+#define CV_CFG() ((char*)this->progInfo_24)
 #define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
 #define CV_REGCTX() (this->registry_1D4)
-#endif
 // 0x5B17D0 — vtable 0x62C1E0 slot +0x74 (override of 0x41BC80): game-session
 // bring-up. Five 0x4BE0F0 registry writes, the base 0x41BC80, a hidden
 // CreateWindowExA child at +0x204, ICInfo('vidc','iv50'), two registry flags
@@ -1373,11 +1289,11 @@ int TRIBE_Game::SetupGame_5B17D0()
     // ponytail: native boot keeps the pre-match path (0x41BC80 only); the full
     // body below faults on virtual calls through 32-bit guest vtables
     // (0x62C220). Drop this when those slots are native.
-    if (CV_I32(0x60) != 0)
+    if (this->errorCode_60 != 0)
         return 0;
     return ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::Setup_41BC80() ? 1 : 0;
 #endif
-    if (CV_I32(0x60) != 0)
+    if (this->errorCode_60 != 0)
         return 0;
     sub_4BE0F0(g_str_sounds_drs_65D43C, g_str_tribe_65D5D8, CV_CFG() + 0x1467, 1);
     sub_4BE0F0(g_str_graphics_drs_65D42C, g_str_tribe_65D5D8, CV_CFG() + 0x1467, 0);
@@ -1388,20 +1304,20 @@ int TRIBE_Game::SetupGame_5B17D0()
         return 0;
     for (i = 0; i < 7; i++)
     {
-        CV_U8(0x1c68 + i) = 0;
-        CV_I32(0x1c70 + i * 4) = 0;
+        this->keyHeld_1C68[i] = 0;
+        this->keyTime_1C70[i] = 0;
     }
-    CV_I32(0x204) = g_iat_CreateWindowExA_61C398(0, g_str_static_65D5BC, g_str_inputdisabledwindow_65D5C4, 0x40000000,
-                             0, 0, 1, 1, CV_I32(0x28), 0, *(int*)(CV_CFG() + 0x410), 0);
+    this->early_exit_204 = g_iat_CreateWindowExA_61C398(0, g_str_static_65D5BC, g_str_inputdisabledwindow_65D5C4, 0x40000000,
+                             0, 0, 1, 1, (int)(PTRINT)this->hwnd_28, 0, this->progInfo_24->hInstance_410, 0);
     g_have_codec_75ff44 = ICInfo_5ECE38(0x63646976, 0x30357669, info);
     if (CV_REGCTX()->ReadInt_4BE080(1, g_str_advanced_buttons_65D570) == 1)
-        CV_I32(0x1c8c) = 1;
+        this->field_1C8C = 1;
     else
-        CV_I32(0x1c8c) = 0;
+        this->field_1C8C = 0;
     if (CV_REGCTX()->ReadInt_4BE080(1, g_str_one_click_garrisoning_65D558) == 1)
-        CV_I32(0x1c90) = 1;
+        this->field_1C90 = 1;
     else
-        CV_I32(0x1c90) = 0;
+        this->field_1C90 = 0;
     char* s = GetStringStatic_020(0x63);
     if (s != 0 && *s == '0')
         g_65d3e4 = 0;
@@ -1409,14 +1325,14 @@ int TRIBE_Game::SetupGame_5B17D0()
         || strstr_5FCC80(CV_CFG() + 0x518, g_str_loaddb_65D5AC) != 0)
     {
         TestLoadWorld_5B5740();
-        CV_I32(0x60) = 4;
+        this->errorCode_60 = 4;
         return 0;
     }
     if (M_422180(g_str_lobby_64D8E8))
     {
         new T51D140((int)(size_t)g_str_status_screen_64D90C, 0x4bf, (int)(size_t)g_str_scr1_6547AC, 0xc383, 0);
         g_panel_system_66ea48.SetCurrentPanel_49F770(g_str_status_screen_64D90C, 0);
-        r = ((T42DBC0*)CV_PTR(0x1b0))->CheckLobbyLaunch_42DBC0();
+        r = ((T42DBC0*)this->comm_1B0)->CheckLobbyLaunch_42DBC0();
         if (r == -1)
         {
             T4F2390* p = new T4F2390();
@@ -1433,9 +1349,9 @@ int TRIBE_Game::SetupGame_5B17D0()
         }
         else
         {
-            CV_I32(0x1c58) = 1;
-            CV_I32(0x1c5c) = g_iat_timeGetTime_61C3C8();
-            if (((T1B0*)CV_PTR(0x1b0))->Get15F0()->field_17c == 1)
+            this->field_1C58 = 1;
+            this->lobbyTick_1C5C = g_iat_timeGetTime_61C3C8();
+            if (((T1B0*)this->comm_1B0)->Get15F0()->field_17c == 1)
             {
                 ((S4320E0*)(size_t)g_comm_handler_664520)->M_4320E0(0);
                 Set9BF_421710(0);
@@ -1465,9 +1381,9 @@ int TRIBE_Game::SetupGame_5B17D0()
     }
     else
     {
-        if (CV_U8(0x14a0) != 0)
+        if (this->f_14a0 != 0)
         {
-            if (!M_5B8260((char*)this + 0x14a0, 1))
+            if (!M_5B8260((char*)&this->f_14a0, 1))
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
@@ -1476,9 +1392,9 @@ int TRIBE_Game::SetupGame_5B17D0()
                     w->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
         }
-        else if (CV_U8(0x15a4) != 0)
+        else if (this->f_15a4 != 0)
         {
-            if (!M_5BA080((char*)this + 0x15a4, 0))
+            if (!M_5BA080((char*)&this->f_15a4, 0))
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
@@ -1487,9 +1403,9 @@ int TRIBE_Game::SetupGame_5B17D0()
                     w->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
         }
-        else if (CV_U8(0x16a8) != 0)
+        else if (this->f_16a8 != 0)
         {
-            if (!M_5B84F0((char*)this + 0x16a8, 0))
+            if (!M_5B84F0((char*)&this->f_16a8, 0))
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
@@ -1681,7 +1597,7 @@ void TRIBE_Game::SetViewPlayer_5B2D00(short player)
     int i;
     for (i = 0; i < 7; i++) {
         ((unsigned char*)this)[0x1c68 + i] = 0;
-        ((int*)((char*)this + 0x1c70))[i] = 0;
+        this->keyTime_1C70[i] = 0;
     }
     T5B2D00Player* p = ((T5B2D00Player**)world_41C->players_4c)[player];
     if (p->list_78) {
@@ -1700,7 +1616,7 @@ void TRIBE_Game::SetViewPlayer_5B2D00(short player)
                 default: continue;
                 }
                 ((unsigned char*)this)[0x1c68 + k]++;
-                ((int*)((char*)this + 0x1c70))[k] = timeGetTime();
+                this->keyTime_1C70[k] = timeGetTime();
             }
         }
     }
@@ -2225,7 +2141,7 @@ unsigned char TRIBE_Game::Get_5B4560()
 MATCH_FUNC(0x5B4570)
 void S5BSetBulk::SetByte_5B4570(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x145d) = v;
+    ((TRIBE_Game*)this)->f_145d = v;
 }
 
 MATCH_FUNC(0x5B4580)
@@ -2290,7 +2206,7 @@ int TRIBE_Game::StartMovie_5B4590(int id, char* name)
             }
         }
     }
-    CV_I32(0x1464) = id;
+    this->movieId_1464 = id;
     if (field_9AA == 1 || name == 0 || *name == 0)
         goto fail;
     sub_5FCE14(path, "%s%s.avi", CV_CFG() + 0x1671, name);
@@ -2305,14 +2221,14 @@ int TRIBE_Game::StartMovie_5B4590(int id, char* name)
     }
     if (g_have_codec_75ff44 == 0)
         goto fail;
-    if (CV_I32(0x1474) == 0 && StartVideo_5BC550() == 0)
+    if (this->videoPlaying_1474 == 0 && StartVideo_5BC550() == 0)
         goto fail;
     videoWnd_1460 = MCIWndCreate_5ECE3E(hwnd_28, *(int*)(CV_CFG() + 0x410), 0x50001f0a, path);
     if (videoWnd_1460 == 0)
         goto fail;
-    CV_I32(0x1468) = GetWindowLongA(videoWnd_1460, -4);
+    *(int*)&this->videoProc_1468 = GetWindowLongA(videoWnd_1460, -4);
     SetWindowLongA(videoWnd_1460, -4, (long)WndProc_5B4AE0);
-    if (CV_I32(0x1480) == 0)
+    if (this->field_1480 == 0)
         VIEW_5B4590->SetPalette_45F5C0(SendMessageA(videoWnd_1460, 0x47e, 0, 0));
     if (*(int*)(CV_CFG() + 0x894) == 1)
     {
@@ -2320,7 +2236,7 @@ int TRIBE_Game::StartMovie_5B4590(int id, char* name)
         desc.dwSize = 0x6c;
         ((T5B4590DD*)drawArea_6C)->prim_00->surf_1c->GetSurfaceDesc(&desc);
         GetClientRect(videoWnd_1460, &rc);
-        if (CV_I32(0x1478) != 0)
+        if (this->videoDouble_1478 != 0)
         {
             rc.right *= 2;
             rc.bottom *= 2;
@@ -2331,7 +2247,7 @@ int TRIBE_Game::StartMovie_5B4590(int id, char* name)
     else
     {
         GetClientRect(videoWnd_1460, &rc);
-        if (CV_I32(0x1478) != 0)
+        if (this->videoDouble_1478 != 0)
         {
             rc.right *= 2;
             rc.bottom *= 2;
@@ -2374,8 +2290,8 @@ MATCH_FUNC(0x5B4B10)
 void TRIBE_Game::Hook_5B4B10(int a1)
 {
     char buf[100];
-    int prev = CV_I32(0x1464);
-    CV_I32(0x1464) = -1;
+    int prev = this->movieId_1464;
+    this->movieId_1464 = -1;
     if (videoWnd_1460 != 0)
     {
         SendMessageA(videoWnd_1460, 0x46a, 100, (int)buf);
@@ -2384,7 +2300,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         SendMessageA(videoWnd_1460, 0x10, 0, 0);
         videoWnd_1460 = 0;
         (((T5B4B10View *)this->drawSystem_68))->Clear_45E8F0();
-        (((T5B4B10View *)this->drawSystem_68))->SetPalette_45F5C0(CV_I32(0x34));
+        (((T5B4B10View *)this->drawSystem_68))->SetPalette_45F5C0(this->palette_34);
         Mark_422420();
         InvalidateRect(hwnd_28, 0, 1);
         SendMessageA(hwnd_28, 0xf, 0, 0);
@@ -2452,7 +2368,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         }
         break;
     case 10:
-        if (CV_I32(0x1474) != 0)
+        if (this->videoPlaying_1474 != 0)
             EndVideo_5BC7C0();
     case 2:
     case 5:
@@ -2464,7 +2380,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         break;
     case 3:
     {
-        if (CV_I32(0x1474) != 0)
+        if (this->videoPlaying_1474 != 0)
             EndVideo_5BC7C0();
         T5B4B10Scen* scen = ((T5B4B10Scen*)world_41C->obj_6c);
         char* name = scen->M_4CE690();
@@ -2479,7 +2395,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
     }
     case 4:
     {
-        if (CV_I32(0x1474) != 0)
+        if (this->videoPlaying_1474 != 0)
             EndVideo_5BC7C0();
         if (world_41C == 0)
             break;
@@ -2510,7 +2426,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         break;
     }
     case 6:
-        if (CV_I32(0x1474) != 0)
+        if (this->videoPlaying_1474 != 0)
             EndVideo_5BC7C0();
         if (world_41C != 0)
         {
@@ -2525,7 +2441,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         break;
     case 8:
     case 9:
-        if (CV_I32(0x1474) != 0)
+        if (this->videoPlaying_1474 != 0)
             EndVideo_5BC7C0();
         PANELS_5B4B10->SetCurrentPanel_49F770("Campaign Game Screen", 0);
         break;
@@ -2544,7 +2460,7 @@ MATCH_FUNC(0x5B50D0)
 int TRIBE_Game::OpenEditor_5B50D0(int a1)
 {
     T5B50D0Screen* s;
-    if (CV_I32(0x1474) != 0)
+    if (this->videoPlaying_1474 != 0)
         EndVideo_5BC7C0();
     PANELS_5B50D0->SetCurrentPanel_49F770("Blank Screen", 0);
     UnregisterPanels_5B1560(1);
@@ -2638,7 +2554,7 @@ void TRIBE_Game::GameOver_5B5360()
                 }
             }
         } else {
-            char* next = (char*)this + 0x1254;
+            char* next = (char*)&this->f_1254;
             if (*next != 0) {
                 UnregisterPanels_5B1560(0);
                 screen_game_149c = 0;
@@ -2674,7 +2590,7 @@ cleanup:
     UnregisterPanels_5B1560(0);
     screen_game_149c = 0;
     g_panel_system_66ea48.DestroyPanel_49F960("Game Screen");
-    *((char*)this + 0x1254) = 0;
+    this->f_1254 = 0;
 }
 #endif
 
@@ -2693,7 +2609,7 @@ void TRIBE_Game::Restart_5B55A0()
     gameMode_1D8 = 0;
     world_41C->Shutdown_0cc();
     for (int i = 1; i < 9; i++)
-        ((T5B5360Comm*)comm_1B0)->SetPlayerState_42D5B0(i, ((int*)((char*)this + 0x1abc))[i - 1]);
+        ((T5B5360Comm*)comm_1B0)->SetPlayerState_42D5B0(i, this->array_1AB8[i]);
     if (Get9D8_421790()) {
         ((Fn5B5360Sprintf)sub_5FCE14)(path, "%s.gam", name_18B4);
         if (M_5B84F0(path, 0))
@@ -2703,12 +2619,12 @@ void TRIBE_Game::Restart_5B55A0()
     } else {
         int saved = 0;
         if (IsZero928_421770() == 1 && !Get9D4_421780()) {
-            saved = *(int*)((char*)this + 0x44);
-            *(int*)((char*)this + 0x44) = *(int*)((char*)this + 0x4c);
+            saved = this->seed_44;
+            this->seed_44 = this->seed_4C;
         }
         ok = StartGame_5B7BC0(1);
         if (IsZero928_421770() && !Get9D4_421780())
-            *(int*)((char*)this + 0x44) = saved;
+            this->seed_44 = saved;
     }
     if (ok)
         return;
@@ -2842,13 +2758,13 @@ void TRIBE_Game::TimingStats_5B5AB0()
     if (n == 0)
         n = 1;
     if (g_timing_stats_75FF48 == 0)
-        sub_5FCE14((char*)this + 0x19b8, g_str_t_u_f_u_avg_r_v_u_m_u_o_u_s_65D95C, U_5B5AB0(0x54c), U_5B5AB0(0x550),
+        sub_5FCE14((char*)&this->f_19b8, g_str_t_u_f_u_avg_r_v_u_m_u_o_u_s_65D95C, U_5B5AB0(0x54c), U_5B5AB0(0x550),
             U_5B5AB0(0x618) / n, U_5B5AB0(0x638) / n, U_5B5AB0(0x7f8) / n, U_5B5AB0(0x5b8) / n,
             U_5B5AB0(0x578) / n, U_5B5AB0(0x718) / n, U_5B5AB0(0x6d8) / n, U_5B5AB0(0x698) / n,
             U_5B5AB0(0x738) / n, U_5B5AB0(0x758) / n, U_5B5AB0(0x6f8) / n, U_5B5AB0(0x5d8) / n,
             U_5B5AB0(0x778) / n);
     else
-        sub_5FCE14((char*)this + 0x19b8, g_str_t_u_f_u_max_r_v_u_m_u_o_u_s_65D904, U_5B5AB0(0x54c), U_5B5AB0(0x550),
+        sub_5FCE14((char*)&this->f_19b8, g_str_t_u_f_u_max_r_v_u_m_u_o_u_s_65D904, U_5B5AB0(0x54c), U_5B5AB0(0x550),
             U_5B5AB0(0x630), U_5B5AB0(0x650), U_5B5AB0(0x810), U_5B5AB0(0x5d0), U_5B5AB0(0x590),
             U_5B5AB0(0x730), U_5B5AB0(0x6f0), U_5B5AB0(0x6b0), U_5B5AB0(0x750), U_5B5AB0(0x770),
             U_5B5AB0(0x710), U_5B5AB0(0x5f0), U_5B5AB0(0x790));
@@ -2864,7 +2780,7 @@ void TRIBE_Game::Wrap_5B5C50()
 {
     if (this->screen_game_149c)
         (((T4DF8F0 *)this->screen_game_149c))->SetChatText_4DF8F0(
-            this->text_430, (char*)this + 0x19b8);
+            this->text_430, (char*)&this->f_19b8);
 }
 
 MATCH_FUNC(0x5B5C70)
@@ -3434,7 +3350,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
                 }
             }
             ((unsigned char*)this)[0x1c68 + k]++;
-            ((int*)((char*)this + 0x1c70))[k] = timeGetTime();
+            this->keyTime_1C70[k] = timeGetTime();
         } else {
             c = ((unsigned char*)this)[0x1c68 + k];
             if (c > 0) {
@@ -3443,7 +3359,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
                 if (c == 0 && g_inventory_panel_75fc5c)
                     g_inventory_panel_75fc5c->SetRowFlag_5A72E0(k, 0);
             }
-            ((int*)((char*)this + 0x1c70))[k] = timeGetTime();
+            this->keyTime_1C70[k] = timeGetTime();
         }
         return;
     }
@@ -3678,7 +3594,7 @@ fail:
 MATCH_FUNC(0x5B81B0)
 int TRIBE_Game::StartScenario_5B81B0(char* name)
 {
-    char* buf = (char*)this + 0x1254;
+    char* buf = (char*)&this->f_1254;
     strcpy(buf, name);
     g_panel_system_66ea48.DestroyPanel_49F960("Scenario Editor Screen");
     SetGameMode_00C(0);
@@ -3875,7 +3791,7 @@ void TRIBE_Game::QuitGame_5B8800()
     if (music_84)
         ((C_cluster_498AD0*)music_84)->Forget_499660();
     LeaveSession_5BC8A0();
-    if (*((char*)this + 0x1254) != 0) {
+    if (this->f_1254 != 0) {
         GameOver_5B5360();
         return;
     }
@@ -3896,10 +3812,10 @@ void TRIBE_Game::QuitGame_5B8800()
 #endif
 
 #ifndef MATCHED_NATIVE
-#define SLOTS_5B88C0 ((C_cluster_42E2F0*)CV_PTR(0x1b0))
+#define SLOTS_5B88C0 ((C_cluster_42E2F0*)this->comm_1B0)
 #endif
 #ifndef MATCHED_NATIVE
-#define WORLD_5B88C0 ((T5B88C0World*)CV_PTR(0x41c))
+#define WORLD_5B88C0 ((T5B88C0World*)this->world_41C)
 #endif
 #pragma intrinsic(memset)
 #pragma intrinsic(strcpy)
@@ -3962,11 +3878,11 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
     int player;
     unsigned char speed;
 
-    CV_I32(0x1c54) = 0;
-    CV_I32(0x9dc) = 0;
-    CV_I32(0x914) = 0;
-    CV_I32(0x918) = 0;
-    CV_I32(0x91c) = 0;
+    this->field_1C54 = 0;
+    this->field_9DC = 0;
+    this->field_914 = 0;
+    this->field_918 = 0;
+    this->field_91C = 0;
     M_421C70(0);
     M_421C90(0);
     if (Get9A9_4217B0() && Get9D4_421780())
@@ -3979,7 +3895,7 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
     g_comm_handler_664520->cmdLog_1610->Reset_423AC0();
     for (i = 1; i < 9; i++)
     {
-        CV_U8(0x1095 + i) = 0;
+        this->array_1095[i] = 0;
         g_notified_d_75fe04[i] = 0;
         g_notified_c_75fdf8[i] = 0;
         g_notified_b_75fdec[i] = 0;
@@ -4141,13 +4057,13 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
         {
             if (Get9D4_421780() && setup.cflag[s] == 0)
             {
-                if (((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0())
-                    strcpy(setup.names[s], ((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0());
+                if (((T5B88C0Name*)this->playerProfile_1C)->Other_464FD0())
+                    strcpy(setup.names[s], ((T5B88C0Name*)this->playerProfile_1C)->Other_464FD0());
             }
             else if (!Get9D4_421780() && IsZero928_421770() && setup.cflag[s] == 0)
             {
-                if (((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0())
-                    strcpy(setup.names[s], ((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0());
+                if (((T5B88C0Name*)this->playerProfile_1C)->Other_464FD0())
+                    strcpy(setup.names[s], ((T5B88C0Name*)this->playerProfile_1C)->Other_464FD0());
             }
             else if (Get9D4_421780() || Get928_421760())
             {
@@ -4158,10 +4074,10 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
             {
                 if (setup.cflag[s] == 0)
                 {
-                    if (!((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0())
+                    if (!((T5B88C0Name*)this->playerProfile_1C)->Other_464FD0())
                         GetString_41C920(0x286d, setup.names[s], 0x41);
                     else
-                        strcpy(setup.names[s], ((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0());
+                        strcpy(setup.names[s], ((T5B88C0Name*)this->playerProfile_1C)->Other_464FD0());
                 }
                 else if (Get9D4_421780())
                     GetString_41C920(M_5BC3A0(setup.civ[s]) + 0x1130, setup.names[s], 0x41);
@@ -4184,20 +4100,20 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
         return 0;
     for (i = 0; i < WORLD_5B88C0->count_48; i++)
         Clear_422240(i);
-    if (CV_PTR(0x80) != 0)
-        ((T5B88C0Flag*)CV_PTR(0x80))->field_5 = 1;
+    if (this->soundSystem_80 != 0)
+        ((T5B88C0Flag*)this->soundSystem_80)->field_5 = 1;
     if (Get9AA_4217C0())
         player = Get_422210(SLOTS_5B88C0->Get_42D470());
     else
         player = Get_422210(1);
-    ok = ((T5B88C0WorldVt*)CV_PTR(0x41c))->Start_E8(&setup, player);
+    ok = ((T5B88C0WorldVt*)this->world_41C)->Start_E8(&setup, player);
     if (ok && WORLD_5B88C0->count_48 < 2)
     {
         ok = 0;
-        ((T5B88C0WorldVt*)CV_PTR(0x41c))->Fail_CC();
+        ((T5B88C0WorldVt*)this->world_41C)->Fail_CC();
     }
-    if (CV_PTR(0x80) != 0)
-        ((T5B88C0Flag*)CV_PTR(0x80))->field_5 = 0;
+    if (this->soundSystem_80 != 0)
+        ((T5B88C0Flag*)this->soundSystem_80)->field_5 = 0;
     WORLD_5B88C0->UpdateAllies_5EA9D0();
     M_421C70(0);
     M_421C90(Get9B1_421830());
@@ -4231,7 +4147,7 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
         break;
     }
     for (i = 1; i < 9; i++)
-        CV_I32(0x1ab8 + i * 4) = SLOTS_5B88C0->PlayerState_42D580(i);
+        this->array_1AB8[i] = SLOTS_5B88C0->PlayerState_42D580(i);
     if (!QuickSave_5B9240())
         return 0;
     return ok;
@@ -4301,7 +4217,7 @@ int TRIBE_Game::M_5B9430()
     slot_004(0, 0);
     for (int i = 0; i < 7; i++) {
         ((unsigned char*)this)[0x1c68 + i] = 0;
-        ((int*)((char*)this + 0x1c70))[i] = 0;
+        this->keyTime_1C70[i] = 0;
     }
     g_66bda4 = 0;
     screen_game_149c = (TRIBE_Screen_Game*)new T5B9430Game;
@@ -4910,7 +4826,7 @@ int TRIBE_Game::Get_5BAEA0()
 MATCH_FUNC(0x5BAEB0)
 char* TRIBE_Game::Get_5BAEB0()
 {
-    return (char*)this + 0x1240;
+    return this->name_1240;
 }
 
 MATCH_FUNC(0x5BAEC0)
@@ -4924,7 +4840,7 @@ void TRIBE_Game::M_5BAEC0(int a1)
 MATCH_FUNC(0x5BAEE0)
 void TRIBE_Game::M_5BAEE0(char* src)
 {
-    strcpy((char*)this + 0x1240, src);
+    strcpy(this->name_1240, src);
 }
 
 MATCH_FUNC(0x5BAF10)
@@ -4973,7 +4889,7 @@ void TRIBE_Game::Set_5BAF70(int a, int b)
 MATCH_FUNC(0x5BAF90)
 int TRIBE_Game::GetId_5BAF90(int index)
 {
-    return *(unsigned char*)((char*)this + 0x11ec + index);
+    return this->array_11EC[index];
 }
 
 MATCH_FUNC(0x5BAFA0)
@@ -4997,7 +4913,7 @@ void TRIBE_Game::SetInt_5BAFD0(int index, int v)
 MATCH_FUNC(0x5BAFF0)
 int TRIBE_Game::Get_5BAFF0(int index)
 {
-    return *(unsigned char*)((char*)this + 0x121c + index);
+    return this->array_121C[index];
 }
 
 // 0x5BB000: reassigning the int parameter a3 gives the full-register copy.
@@ -5015,19 +4931,19 @@ int TRIBE_Game::Set_5BB000(int a2, int a3)
 MATCH_FUNC(0x5BB030)
 int TRIBE_Game::Get_5BB030(int index)
 {
-    return *(unsigned char*)((char*)this + 0x1225 + index);
+    return this->array_1225[index];
 }
 
 MATCH_FUNC(0x5BB040)
 void TRIBE_Game::SetByte2_5BB040(int index, int v)
 {
-    *((unsigned char*)this + 0x1225 + index) = v;
+    this->array_1225[index] = v;
 }
 
 MATCH_FUNC(0x5BB060)
 char* TRIBE_Game::M_5BB060(int index)
 {
-    return (char*)this + 0x10a8 + index * 31;
+    return this->records_10A8[index];
 }
 
 // 0x5BB080 — clear or copy the 0x1F-stride record at +0x10A8.
@@ -5880,7 +5796,7 @@ int TRIBE_Game::M_5BC3A0(int civ)
     int n = atoi_5FD067(buf);
     if (n == 0)
         return -1;
-    unsigned char (*used)[20] = (unsigned char (*)[20])((char*)this + 0x1ae5);
+    unsigned char (*used)[20] = (unsigned char (*)[20])this->keysUsed_1AE5;
     int r;
     int tries = 0;
     do {
@@ -5906,7 +5822,7 @@ int TRIBE_Game::M_5BC3A0(int civ)
 MATCH_FUNC(0x5BC460)
 void TRIBE_Game::Clear_5BC460()
 {
-    int* p = (int*)((char*)this + 0x1ae5);
+    int* p = (int*)this->keysUsed_1AE5;
     for (int i = 0; i < 0x5a; ++i)
         p[i] = 0;
 }
@@ -6106,7 +6022,7 @@ int TRIBE_Game::M_5BC9C0(int a1)
 MATCH_FUNC(0x5BC9F0)
 void S5BSetBulk::SetByte_5BC9F0(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x1ae4) = v;
+    ((TRIBE_Game*)this)->f_1ae4 = v;
 }
 
 MATCH_FUNC(0x5BCA00)

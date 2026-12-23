@@ -21,7 +21,6 @@ public:
     void SetTimestamp_440BC0(int a1);
 };
 
-#ifndef MATCHED_NATIVE
 // The 0x4B8 draw system at +0x68 (ctor 0x45DDB0).
 class T41D7F0Draw {
 public:
@@ -33,4 +32,3 @@ public:
     int Open_45E4C0(int inst, int hwnd, int pal, char fullscreen, char mode,
                  int w, int h, int flag);
 };
-#endif

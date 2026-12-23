@@ -896,13 +896,12 @@ int T41B0::IsPaused_42D210()
 
 // Host-side pointer helpers used by the WIP bring-up bodies. The native build
 // keeps the 32-bit guest field offsets, so scalar store/gather helpers are
-// explicit; the config and registry contexts themselves live in native side
-// globals because the truncated guest dwords cannot hold host pointers.
-static char* Cfg() { return (char*)(cv_config_ptr != 0 ? cv_config_ptr : 0); }
+// explicit.
+static char* Cfg() { return g_game_6645c4 != 0 ? (char*)((RGE_Base_Game*)g_game_6645c4)->progInfo_24 : 0; }
 static int CfgI(int off) { char* c = Cfg(); return c != 0 ? *(int*)(c + off) : 0; }
 static short CfgS(int off) { char* c = Cfg(); return c != 0 ? *(short*)(c + off) : 0; }
 static float CfgF(int off) { char* c = Cfg(); return c != 0 ? *(float*)(c + off) : 0.0f; }
-static TRegistry* Regctx() { return (TRegistry*)cv_regctx; }
+static TRegistry* Regctx() { return g_game_6645c4 != 0 ? ((RGE_Base_Game*)g_game_6645c4)->registry_1D4 : 0; }
 static int RegGet(int which, const char* name)
 {
     TRegistry* r = Regctx();
@@ -912,7 +911,7 @@ static int RegGet(int which, const char* name)
 }
 static int RegSet(int which, const char* name, int v)
 {
-    TRegistry* r = (TRegistry*)cv_regctx;
+    TRegistry* r = Regctx();
     if (r == 0)
         return 0;
     return r->WriteInt_4BDF50(which, name, v);

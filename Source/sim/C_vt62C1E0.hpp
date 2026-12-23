@@ -41,7 +41,8 @@ class TRIBE_Game : public RGE_Base_Game {
 public:
     // +0x000..+0x10A4: RGE_Base_Game (basegame) subobject.
     SGNameTbl* hotkeys_10A4;             // +0x10A4 replaceable 0x539A60 object (0x5B1CD0)
-    char pad_10A8[0x11C0 - 0x10A8];  // +0x10A8..+0x11C0
+    char records_10A8[9][31];     // +0x10A8 per player (0x5BB060)
+    char pad_11BF[0x11C0 - 0x11BF];
     TCursorHelpEntry* cursorHelpAlt_11C0;   // +0x11C0 table used for the alternative mode (0x5A2800)
     int cursorHelpAltCount_11C4;            // +0x11C4
     TCursorHelpEntry* cursorHelp_11C8;      // +0x11C8
@@ -54,8 +55,9 @@ public:
     int field_11E4;               // +0x11E4
     int field_11E8;               // +0x11E8
     unsigned char array_11EC[0xC]; // +0x11EC
-    int array_11F8[0xB];          // +0x11F8
-    char pad_1224_2[0xA];
+    int array_11F8[9];            // +0x11F8 per player (0x5BAFC0)
+    unsigned char array_121C[9];  // +0x121C per player
+    unsigned char array_1225[9];  // +0x1225 per player
     unsigned char f_122e;  // +0x122E
     unsigned char f_122f;  // +0x122F
     unsigned char f_1230;  // +0x1230
@@ -67,7 +69,7 @@ public:
     unsigned char f_123d;  // +0x123D
     unsigned char f_123e;  // +0x123E
     unsigned char f_123f;  // +0x123F
-    char pad_1240[0x14];
+    char name_1240[0x14];         // +0x1240 (0x5BAEE0)
     unsigned char f_1254;  // +0x1254
     char pad_1255[0x103];
     unsigned char f_1358;  // +0x1358
@@ -77,7 +79,7 @@ public:
     unsigned char f_145d;  // +0x145D
     char pad_145E[0x2];
     void* videoWnd_1460;             // +0x1460 MCI video window
-    char pad_1464[4];             // +0x1464
+    int movieId_1464;             // +0x1464 multimedia screen id (0x5B4590), -1 = none
     void* videoProc_1468;             // +0x1468 video window's previous WndProc (0x5BC480)
     int field_146c;               // +0x146C
     int pollStamp_1470;               // +0x1470 SendMessage poll stamp
@@ -102,18 +104,21 @@ public:
     char name_17B0[0x104];        // +0x17B0 (0x5B2EA0)
     char name_18B4[0x104];        // +0x18B4 (0x5B2EE0)
     unsigned char f_19b8;  // +0x19B8
-    char pad_19B9[0x123];
+    char pad_19B9[0x1AB8 - 0x19B9];
+    int array_1AB8[9];            // +0x1AB8 per player
     unsigned char field_1ADC;     // +0x1ADC
     char pad_1ADD[0x1AE0 - 0x1ADD];
     int field_1AE0;               // +0x1AE0
     unsigned char f_1ae4;  // +0x1AE4
-    char pad_1AE5[0x16F];
+    char keysUsed_1AE5[18][20];   // +0x1AE5 (0x5BC460 clears it)
+    char pad_1C4D[0x1C54 - 0x1C4D];
     int field_1C54;               // +0x1C54
     int field_1C58;               // +0x1C58
     int lobbyTick_1C5C;               // +0x1C5C lobby tick stamp
     char pad_1C60_2[0x8];
-    char f_1c68;  // +0x1C68
-    char pad_1C69[0x23];
+    char keyHeld_1C68[7];         // +0x1C68
+    char pad_1C6F[0x1C70 - 0x1C6F];
+    int keyTime_1C70[7];          // +0x1C70
     int field_1C8C;               // +0x1C8C
     int field_1C90;               // +0x1C90
 

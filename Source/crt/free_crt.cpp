@@ -65,14 +65,25 @@ int __cdecl rand_5FCA45()
 // forwards to 0x5F8EE0(size,0,0); 0x5F8FF0(count,size) is the array allocator
 // used by the 0x4732xx tables, and 0x5FA280 is the deallocator behind 0x5F90B0.
 // These keep the original call signatures so the native bodies link directly.
+// The game passes its objects' 32-bit sizes as constants. With 64-bit pointers an object is at
+// most twice that, so natively every block is that big, and cleared so runs repeat.
+#ifdef MATCHED_NATIVE
+#define HOST_BLOCK(n, size) calloc((size_t)(n) * (size) * 2 + 64, 1)
+#else
+#define HOST_BLOCK(n, size) calloc(n, size)
+#endif
 void* __cdecl sub_5F8EE0(void* p, int a1, int a2)
 {
     (void)a1; (void)a2;
+#ifdef MATCHED_NATIVE
+    return HOST_BLOCK((size_t)p, 1);
+#else
     return malloc((size_t)p);
+#endif
 }
 void* __cdecl calloc_5F8FF0(unsigned int a1, unsigned int a2)
 {
-    return calloc(a1, a2);
+    return HOST_BLOCK(a1, a2);
 }
 void __stdcall sub_5FA280(void* p)
 {

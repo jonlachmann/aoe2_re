@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T425750 {                     // 0x47C4 main-menu screen
 public:
     char pad[0x47c4];
@@ -13,4 +12,3 @@ public:
     void M_4256A0(int a1);
     void M_42FD00(int a1);
 };
-#endif

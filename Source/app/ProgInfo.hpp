@@ -4,8 +4,8 @@
 // movsx = short, the 0x8D4 step divisor is converted as unsigned). The 0x105-
 // byte strings from +0xB3A on are the data directories the file screens and
 // loaders prefix to file names (saved games +0xB3A, scenarios +0xD44,
-// campaigns +0xE49, AI scripts +0x156C, ...). Natively the field is a
-// GuestPtr32 (4 bytes, the offsets after it stay put).
+// campaigns +0xE49, AI scripts +0x156C, ...). It holds no pointers, so the
+// native layout is the same.
 #pragma once
 
 struct ProgInfoGuid {             // 16-byte session GUID (+0x910 / +0x920)
@@ -23,7 +23,8 @@ struct ProgInfo {
     int hInstance_410;            // +0x410 module instance
     int field_414;                // +0x414
     char cmdline_418[0x100];      // +0x418 command line
-    char str_518[0x104];          // +0x518
+    char str_518[0x100];          // +0x518 command line, upper-cased copies are searched for options
+    int showCmd_618;              // +0x618 WinMain nCmdShow
     char str_61c[0x29];           // +0x61C window class name
     char cfgname_645[0x29];       // +0x645
     char palette_66e[0x105];      // +0x66E palette file

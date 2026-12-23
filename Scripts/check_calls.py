@@ -19,11 +19,18 @@ match.py first.
   check_calls.py              # all MATCH_FUNCs; exit 1 on a mismatch
   check_calls.py --wip        # WIP_FUNCs too (informational)
   check_calls.py file.cpp     # one TU
+  check_calls.py --targets    # also write data/call_targets.json: where the original's calls to
+                              # the unnamed symbols go (native_bind.py finds their bodies by it)
 """
 import argparse
+import collections
+import glob
+import json
 import os
 import re
+import shutil
 import struct
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -128,10 +135,42 @@ def thunk_to(pe_read, va):
     return None
 
 
+def undecorate(syms):
+    """{VC6 symbol: 'Class::Name/argument count'}; needs llvm-undname"""
+    tool = shutil.which("llvm-undname") or next(iter(sorted(glob.glob("/opt/homebrew/opt/llvm*/bin/llvm-undname"))), None)
+    if not tool:
+        sys.exit("--targets needs llvm-undname (brew install llvm)")
+    out, names = {}, [s for s in sorted(syms) if s.startswith("?")]
+    r = subprocess.run([tool] + names, capture_output=True, text=True).stdout.split("\n\n")
+    for blk in r:
+        l = blk.strip().split("\n")
+        m = len(l) == 2 and re.search(r"(?:__thiscall|__cdecl|__stdcall|__fastcall) (.*?)\((.*)\)", l[1])
+        if m:
+            depth, n = 0, 0 if m.group(2) in ("", "void") else 1
+            for c in m.group(2):
+                depth += (c in "(<") - (c in ")>")
+                n += c == "," and not depth
+            out[l[0]] = "%s/%d" % (m.group(1), n)
+    out.update({s: s.lstrip("_").split("@")[0] + "/c" for s in syms if not s.startswith("?")})
+    return out
+
+
+def write_targets(seen):
+    names, per = undecorate(seen), collections.defaultdict(set)
+    for s, vas in seen.items():
+        if s in names:
+            per[names[s]] |= vas
+    clear = {n: "0x%X" % min(v) for n, v in sorted(per.items()) if len(v) == 1}
+    path = os.path.join(M.ROOT, "data", "call_targets.json")
+    json.dump(clear, open(path, "w"), indent=0)
+    print(f"{len(clear)} unnamed call targets written, {len(per) - len(clear)} go to several addresses")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=__import__("argparse").RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="*")
     ap.add_argument("--wip", action="store_true", help="check WIP_FUNCs too (never fails the run)")
+    ap.add_argument("--targets", action="store_true", help="write data/call_targets.json")
     a = ap.parse_args()
     cat = M.load_catalog()
     import pefile
@@ -140,6 +179,7 @@ def main():
     read = lambda va, n: pe.get_data(va - base, n)
     cpps = [os.path.abspath(f) for f in a.files] or M.all_marked()
     bad = checked = unnamed = funcs_n = 0
+    seen = collections.defaultdict(set)
     for cpp in cpps:
         obj = os.path.join(M.OUT, os.path.splitext(os.path.relpath(cpp, M.ROOT))[0] + ".obj")
         if not os.path.exists(obj):
@@ -164,7 +204,14 @@ def main():
                 wants = name_addrs(tgt)
                 if not wants or va in wants:     # no address, or a local helper named after this caller
                     unnamed += 1
+                    if not wants or tgt.startswith(("??0", "??1")):
+                        if rtype == 0x14 and kind == "MATCH":
+                            got = (va + off + 4 + struct.unpack_from("<i", orig, off)[0]) & 0xFFFFFFFF
+                            seen[tgt].add(thunk_to(read, got) or got)
                     continue
+                if tgt.startswith(("??0", "??1")) and rtype == 0x14 and kind == "MATCH":
+                    got = (va + off + 4 + struct.unpack_from("<i", orig, off)[0]) & 0xFFFFFFFF
+                    seen[tgt].add(thunk_to(read, got) or got)
                 if off == 0 or orig[off - 1] != code[off - 1]:
                     continue                      # WIP drift: this offset isn't the same instruction there
                 ov = struct.unpack_from("<I", orig, off)[0]
@@ -188,6 +235,8 @@ def main():
                           f"  [{os.path.relpath(cpp, M.ROOT)}]")
     print(f"{funcs_n} functions, {checked} named relocations checked, {unnamed} unnamed skipped, "
           f"{bad} MATCH mismatches")
+    if a.targets:
+        write_targets(seen)
     sys.exit(1 if bad else 0)
 
 

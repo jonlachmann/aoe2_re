@@ -102,7 +102,7 @@ else
 fi
 # The statically linked CRT functions the game calls by address name, on the host's libc,
 # and its file functions on POSIX (zlib stands in for the x86 inflater).
-for n in matched_crt matched_files; do
+for n in matched_crt matched_files matched_win32; do
   if "$CC" -std=c++98 -w -O2 $SEM -I"$R/Source" \
       -c "$R/Source/host/$n.cpp" -o "$B/$n.o" 2>"$B/$n.err"; then
     echo "native $n compiled"
@@ -288,7 +288,7 @@ fi
 # Stage 5: link every matched object into one executable. Names no object defines are bound to
 # the body at the same address, or become stubs that report themselves (native_bind.py).
 . "$B/ir.sh"
-for n in matched_pe_aliases matched_crt matched_files; do
+for n in matched_pe_aliases matched_crt matched_files matched_win32; do
   ir "$R/Source/host/$n.cpp" "$B/$n.ll" &
 done
 wait

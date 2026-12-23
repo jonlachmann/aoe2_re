@@ -9,7 +9,7 @@
 #pragma once
 
 #include "Function.hpp"
-#include "guest_ptr.hpp"
+#include "ptrint.h"
 #include "app/ProgInfo.hpp"
 
 // Subobject at [this+0x1b0] used by 0x4213D0.
@@ -41,7 +41,8 @@ struct TAppStat41C800 {
     unsigned total_00;            // +0x00 accumulated
     unsigned field_04;            // +0x04
     unsigned field_08;            // +0x08
-    char pad_0c[0x14 - 0x0C];
+    unsigned field_0c;            // +0x0C
+    unsigned field_10;            // +0x10
     unsigned last_14;             // +0x14 last sample
     unsigned high_18;             // +0x18 high-water
     unsigned field_1c;            // +0x1C
@@ -171,57 +172,75 @@ public:
     int sound_0C;                 // +0x0C sound id
     int victoryMusic_10;                 // +0x10 victory music stream (-1 = not loaded; 0x4D3970)
     int defeatMusic_14;                 // +0x14 defeat music stream (-1 = not loaded)
-    char pad_18[0x1C - 0x18];
+    int sound_18;                 // +0x18 sound id
     RGE_Game_Info* playerProfile_1C;    // +0x1C player-profile list (gfx/T464FD0.hpp)
-    char pad_20[0x24 - 0x20];
-    GPTR(ProgInfo) progInfo_24;   // +0x24 program-information record (app/ProgInfo.hpp)
+    void* scenarioInfo_20;        // +0x20 scenario information (0x4CFAC0, "<scenario dir>scenario.inf")
+    ProgInfo* progInfo_24;   // +0x24 program-information record (app/ProgInfo.hpp)
     void* hwnd_28;               // +0x28 window handle (HWND)
     int window_active_2C;                 // +0x2C window active
     int appActive_30;                 // +0x30
     int palette_34;                 // +0x34, result of the 0x49FB60 build
-    char pad_38[0x44 - 0x38];
+    int instanceMutex_38;         // +0x38 single-instance mutex (0x41F3A0)
+    int field_3C;                 // +0x3C
+    int field_40;                 // +0x40
     int seed_44;                  // +0x44 fixed world random seed (-1 = pick one, 0x5E5450)
     int seed_48;                  // +0x48 fixed random-map seed (-1 = pick one, 0x47FC30)
     int seed_4C;                  // +0x4C world random seed in use (0x5E5450 stores it)
     int seed_50;                  // +0x50 random-map seed in use
-    char pad_54[0x5C - 0x54];
+    int spi_54;                   // +0x54 saved SystemParametersInfo 0x10 (screen saver)
+    int spi_58;                   // +0x58 saved SystemParametersInfo 0x53 (low-power screen saver)
     int fullScreen_5C;                 // +0x5C full-screen flag (0x421F20/0x421F40)
     int errorCode_60;                 // +0x60 bring-up error code
-    char pad_64[0x68 - 0x64];
+    int timer_id_64;              // +0x64 window timer (0x41BC80)
     TDrawSystem* drawSystem_68;               // +0x68 map/view config (+0x2C tile divisor)
-    int drawArea_6C;                 // +0x6C DirectDraw object
+    PTRINT drawArea_6C;              // +0x6C back buffer area (TDrawArea*, 0x41D7F0)
     char field_70;                // +0x70 (0x627094 compares with 3)
     char pad_71[0x74 - 0x71];
     int customMouse_74;                 // +0x74
-    char pad_78[0x7C - 0x78];
+    short shapeCount_78;          // +0x78 entries of shapes_7C
+    char pad_7a[0x7C - 0x7A];
     int* shapes_7C;                // +0x7C int table (0x41F6C0)
     void* soundSystem_80;               // +0x80 music/screen object
     void* music_84;               // +0x84 sound gate object
     short soundCount_88;               // +0x88 sound-table count
     char pad_8a[0x8C - 0x8A];
-    int sounds_8C;                 // +0x8C sound table (int* of entries)
+    PTRINT sounds_8C;              // +0x8C sound table (int* of entries)
     TSound_Driver* soundManager_90;   // +0x90 sound manager
-    char pad_94[0x1B0 - 0x94];
+    char field_94;                // +0x94
+    char pad_95[0x98 - 0x95];
+    int field_98;                 // +0x98
+    int field_9C;                 // +0x9C
+    int field_A0;                 // +0xA0
+    char text_A4[0x1A8 - 0xA4];   // +0xA4
+    int field_1A8;                // +0x1A8
+    int field_1AC;                // +0x1AC
     void* comm_1B0;              // +0x1B0 screen/menu subobject (0x4213D0)
-    char pad_1B4[0x1CC - 0x1B4];
+    int field_1B4;                // +0x1B4 .. +0x1C4: options 0x41DE50 hands to comm_1B0
+    int field_1B8;                // +0x1B8
+    int field_1BC;                // +0x1BC
+    int field_1C0;                // +0x1C0
+    int field_1C4;                // +0x1C4
+    void* debugLog_1C8;           // +0x1C8 debug log (0x440B40; also g_debug_log_669558)
     void* log_sink_1CC;              // +0x1CC debug log sink (0x4378C0 self)
-    char pad_1D0[0x1D4 - 0x1D0];
+    int logToFile_1D0;            // +0x1D0 debug log goes to a file
     TRegistry* registry_1D4;         // +0x1D4 registry (ui/C_cluster_4BDE90.hpp)
     int gameMode_1D8;                // +0x1D8 game mode
     int game_state_1DC;                // +0x1DC game screen/state
     int field_1E0;                // +0x1E0
-    char pad_1E4[0x1E8 - 0x1E4];
+    int field_1E4;                // +0x1E4
     TMousePointer* mousePtr_1E8;        // +0x1E8 mouse pointer (cursor set)
-    char pad_1EC[0x1F4 - 0x1EC];
+    int field_1EC;                // +0x1EC
+    int msync_1F0;                // +0x1F0 "MSYNC" command line option (0x41D070)
     int cursor_enabled_1f4;                // +0x1F4 cursor enable
     int field_1f8;                // +0x1F8
     int cursor_1fc;                // +0x1FC current cursor
     int active_200;                // +0x200 active flag
     int early_exit_204;                // +0x204 early-exit flag
-    char pad_208[0x20C - 0x208];
-    int fonts_20C;                // +0x20C 12-byte record table (0x41F6A0)
-    char installDir_210[4];             // +0x210 install directory (length unknown)
-    char pad_214[0x41C - 0x214];
+    short fontCount_208;          // +0x208 entries of fonts_20C
+    char pad_20a[0x20C - 0x20A];
+    PTRINT fonts_20C;                // +0x20C 12-byte record table (0x41F6A0)
+    char installDir_210[0x105];         // +0x210 install directory
+    char languageDll_315[0x41C - 0x315]; // +0x315 "language.dll"
     RGE_Game_World* world_41C;        // +0x41C game world
     int redrawPending_420;                // +0x420 redraw-pending flag (0x422420)
     short field_424;              // +0x424
@@ -243,7 +262,9 @@ public:
     int rate550;                // +0x550
     TAppStat41C800 stats_554[30]; // +0x554 per-slot timing stats (0x41C800..0x41C8C0)
     int field_914;                // +0x914 (0x4E30C0 toggle)
-    char pad_918[0x924 - 0x918];
+    int field_918;                // +0x918 (calls slot +0x14C when set)
+    int field_91C;                // +0x91C (calls slot +0x150 when set)
+    int field_920;                // +0x920
     // +0x924..+0x9D4: the 0xB0-byte options block (memset by 0x41B760, handed
     // to the +0x1B0 subobject by 0x4213D0).
     float field_924;              // +0x924
@@ -284,13 +305,15 @@ public:
     int field_B44;                // +0xB44
     int helpMode_B48;                // +0xB48 help mode
     int autoSave_B4C;                // +0xB4C
-    char pad_B50[0x108C - 0xB50];
+    char soundNames_B50[5][0x104]; // +0xB50 sounds playing when the driver closes (0x520FB0)
+    int soundPos_1064[5];         // +0x1064 their positions
+    char block_1078[0x108C - 0x1078]; // +0x1078
     float user_speed_108C;             // +0x108C user speed (0x41BC80 fstp, 0x421D10 fld)
     int diff_1090;               // +0x1090
     unsigned char field_1094;     // +0x1094
     unsigned char array_1095[0x10A0 - 0x1095]; // +0x1095 per-player bytes
     TDrawArea* mapSaveArea_10A0;  // +0x10A0 diamond-map save area (0x422340 creates it)
-    // sizeof == 0x10A4 (guest)
+    // sizeof == 0x10A4 (32-bit)
 
     // Base methods matched in sim/C_vt62C1E0.cpp / game/free_game.cpp.
     RGE_Base_Game* M_41B760(void* parent, int flag);  // base constructor body 0x41B760

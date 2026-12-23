@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 struct CfgApp {
     char pad0[0x410]; int hInstance_410;
     char pad1[0x878 - 0x414]; char opt_878; char pad1b[3]; int f87c;
@@ -16,4 +15,3 @@ struct CfgApp {
     char name_f4e[0x105]; char name_1053[0x105]; char name_1158[0x20a];
     char name_1362[4];
 };
-#endif

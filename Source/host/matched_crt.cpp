@@ -19,7 +19,7 @@
 extern unsigned char g_mbctype_plus1_772bc1[256];   // _mbctype + 1; bit 4 = lead byte
 
 // ---- memory (pairs with the free() in crt/free_crt.cpp)
-void* malloc_5F8F80(unsigned int n) { return malloc(n); }
+void* malloc_5F8F80(unsigned int n) { return calloc(n * (size_t)2 + 64, 1); }   // as new_5F8F60, crt/free_crt.cpp
 void sub_5F90B0(void* p) { free(p); }
 void* memcpy_5FE400(void* d, const void* s, int n) { return memmove(d, s, (unsigned)n); }
 void abort_6005A4() { abort(); }
@@ -300,4 +300,14 @@ extern "C" void NativeStub(const char* name, int* hit)
     fprintf(stderr, "stub: %s\n", name);
     if (getenv("AOE_STUB_ABORT"))
         abort();
+}
+
+// the one C-linkage sprintf spelling that is always declared variadic (app/basegame.cpp)
+extern "C" int sub_5FCE14_sprintf(char* out, const char* fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    int r = vsprintf(out, fmt, ap);
+    va_end(ap);
+    return r;
 }

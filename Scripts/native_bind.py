@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, "build", "matched")
 sys.path.insert(0, os.path.join(ROOT, "Scripts"))
 from stub_map import demangle, split_name  # noqa: E402
+import match  # noqa: E402
 import native_data  # noqa: E402
 
 GENERATED = ("matched_globals", "matched_stubs", "matched_bind", "matched_guest_sync", "va_", "probe")
@@ -141,8 +142,9 @@ def plain(t):
     return (t[0] + " " + t[1]).strip()
 
 
-def forward(name, view, body_name, body):
-    """(IR text, None) or (None, reason)"""
+def forward(name, view, body_name, body, xtor=False):
+    """(IR text, None) or (None, reason). xtor: name is a constructor or destructor; arm64 macOS
+    has those return `this`, which the body may not"""
     (_, vret, vargs, vvar, _), (_, bret, bargs, bvar, _) = view, body
     if vvar or bvar:
         return None, "variadic"
@@ -177,7 +179,9 @@ def forward(name, view, body_name, body):
                 vals.append(v)
     call = "call %s %s(%s)" % (bret[1] + " " + bret[0] if bret[1] else bret[0], q(body_name),
                                ", ".join("%s %s" % (plain(a), v) for a, v in zip(bargs, vals)))
-    if bret[0] == "void" or vret[0] == "void":
+    if xtor and vret[0] == "ptr":
+        f.lines += ["  " + (call if bret[0] == "void" else "%%unused = %s" % call), "  ret ptr %a0"]
+    elif bret[0] == "void" or vret[0] == "void":
         f.lines.append("  " + call)
         f.lines.append("  ret void" if vret[0] == "void" else "  ret %s zeroinitializer" % vret[0])
         if vret[0] != "void" and vret[0] != "i32":
@@ -226,7 +230,7 @@ def main():
         s = p[-1][1:]
         if p[-2] == "U":
             users[s].add(f)
-            if f in ("matched_crt", "matched_files") and not s.startswith("g_"):
+            if f in ("matched_crt", "matched_files", "matched_win32") and not s.startswith("g_"):
                 native.add(s)
         else:
             defined[s].add(f)
@@ -258,9 +262,29 @@ def main():
     fmap = json.load(open(ROOT + "/data/function_map.json"))
     owner = {int(r["address"], 16): r["file"].replace("/", "_")[:-4] for r in fmap if r.get("file")}
     by_addr = collections.defaultdict(list)
-    method_addr = lambda s: split_name(dem[s].split("(")[0].rpartition("::")[2])[2]
+    # names without an address: where the original's calls to them go (check_calls.py --targets)
+    path = ROOT + "/data/call_targets.json"
+    targets = {k: int(v, 16) for k, v in json.load(open(path)).items()} if os.path.exists(path) else {}
+    marked = {(c, k): va for va, (c, k, _, n) in match.xtor_markers().items() if n == 1}
+
+    def is_xtor(s):
+        cls, _, meth = dem[s].partition("(")[0].rpartition("::")
+        return bool(cls) and meth.lstrip("~") == cls.rpartition("::")[2]
+
+    def method_addr(s, xtor=False):
+        """the address a name stands for; xtor: also for the constructor or destructor with a marked body"""
+        qual, _, args = dem[s].partition("(")
+        a = split_name(qual.rpartition("::")[2])[2]
+        if a or not targets:
+            return a
+        cls, _, meth = qual.rpartition("::")
+        if xtor and is_xtor(s):
+            return marked.get((cls, "1" if meth[0] == "~" else "0"))
+        args = args.rpartition(")")[0]
+        n = len(split_args(args)) if args != "void" else 0
+        return targets.get("%s/%d" % (qual, n)) or (not dem[s].startswith("operator") and "(" not in dem[s] and targets.get(s + "/c")) or None
     for s, files in defined.items():
-        a = method_addr(s)
+        a = method_addr(s, True)
         if a:
             by_addr[a].append((s, files))
 
@@ -282,7 +306,7 @@ def main():
                 if any(c in needset and method_addr(c) == a for c in g[4]):
                     why = "body forwards to an unbound name"
                     continue
-                ir, why = forward(s, view, d, g)
+                ir, why = forward(s, view, d, g, is_xtor(s))
                 if ir:
                     body = d
                     text.append(ir)

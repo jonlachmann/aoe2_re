@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class AppView {
 public:
     virtual void DeletingDtor_000(); virtual void v1(); virtual void WndProc_008(); virtual void SetGameMode_00C(int a1);
@@ -67,4 +66,3 @@ public:
     // 0x409A10 is a RGE_Action_Bird method reached on this object.
     int M_409A10();
 };
-#endif
