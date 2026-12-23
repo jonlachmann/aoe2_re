@@ -120,10 +120,10 @@ void sub_5F4B20();  // size 578, calls 2, matched, module xaudio
 void sub_5F4D70();  // size 784, calls 6, matched, module xaudio
 void sub_5F5080();  // size 51, calls 2, matched, module xaudio
 void sub_5F50C0();  // size 2394, calls 1, matched, module xaudio
-void sub_5F5A20();  // size 563, calls 1, wip, module xaudio
+void sub_5F5A20();  // size 563, calls 1, matched, module xaudio
 void sub_5F5C60();  // size 4337, calls 2, wip, module xaudio
 void sub_5F6D60();  // size 78, calls 0, matched, module xaudio
-void sub_5F6DB0();  // size 603, calls 0, wip, module xaudio
+void sub_5F6DB0();  // size 603, calls 0, matched, module xaudio
 void sub_5F7010();  // size 169, calls 3, matched, module xaudio
 void sub_5F70C0();  // size 88, calls 1, matched, module xaudio
 void sub_5F7120();  // size 75, calls 0, matched, module xaudio
