@@ -448,7 +448,7 @@ public:
     void Tick_52B420(int a);            // vtable +0xd0
     char M_52BE30(char z, int zone);
     int Sound_52BF20(int a, int b);
-    int Sound_52BFB0(int a, int b, PTRINT c, int d, int f, int g);
+    int Sound_52BFB0(struct ZonePt p, PTRINT c, int d, int f, int g);
     void Push_52C080(int v);
     RGE_Static_Object* D_526900(int flags);   // 0x526900 scalar deleting dtor
     PTRINT Get_529B60(__int16 a2);

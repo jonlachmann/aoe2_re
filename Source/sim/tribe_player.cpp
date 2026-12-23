@@ -3330,7 +3330,7 @@ void __cdecl Log_5A0EE0(TRIBE_Player* p, const char* fmt, ...)
 {
     char buf[1024];
     if (p->view_1068) {
-        vsprintf_5FD11E(buf, fmt, (char*)(&fmt + 1));
+        VSPRINTF(buf, fmt);
         ((FnLog5A0EE0)log_411630)(p->view_1068, buf);
     }
 }

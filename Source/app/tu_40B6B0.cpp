@@ -85,7 +85,7 @@ public:
 };
 typedef void (__cdecl* FnLog_40C240)(C_vt61D384* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog2_40C240)(C_vt61D384* m, char* fmt);
-extern "C" void __cdecl Log_40C240(C_vt61D384* m, char* fmt, ...);   // 0x411630
+extern "C" void __cdecl sub_411630(C_vt61D384* m, char* fmt, ...);   // 0x411630
 extern "C" int __cdecl sub_5FCE14(char* buf, char* fmt, char* a);     // sprintf
 extern "C" int __cdecl sub_5FCD56(char* s, char* fmt, ...);           // sscanf
 typedef int (__cdecl* FnScan2_40C240)(char* s, char* fmt, char* a, char* b);
@@ -538,7 +538,7 @@ int C_vt61D384::Load_40C240(char* name, int w, int h, float dx, float dy, float 
         float a4, a5, a6;
         char nm[64];
         char line[0x100];
-        ((FnLog_40C240)Log_40C240)(this, (char*)ADDR(0x64d2bc), name);
+        ((FnLog_40C240)sub_411630)(this, (char*)ADDR(0x64d2bc), name);
         sub_5FCE14(line, (char*)ADDR(0x64d2b8), name_1f8);
         void* f = fopen_5FCE01(line, (char*)ADDR(0x64d2b4));
         if (f == 0)
@@ -566,7 +566,7 @@ int C_vt61D384::Load_40C240(char* name, int w, int h, float dx, float dy, float 
     } else {
         if (name_1f8[0] == 0)
             strcpy(name_1f8, (char*)ADDR(0x64d280));
-        ((FnLog2_40C240)Log_40C240)(this, (char*)ADDR(0x64d258));
+        ((FnLog2_40C240)sub_411630)(this, (char*)ADDR(0x64d258));
     }
     return 1;
 }

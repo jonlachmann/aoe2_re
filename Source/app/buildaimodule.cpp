@@ -130,7 +130,7 @@ public:
     int GetX_47DA00();
     int Get_47ADA0();
 };
-extern "C" void __cdecl Log_40B060(BuildAIModule* m, char* fmt, ...);   // 0x411630
+extern "C" void __cdecl sub_411630(BuildAIModule* m, char* fmt, ...);   // 0x411630
 typedef void (__cdecl* FnLog3_40B060)(BuildAIModule* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog15_40B060)(BuildAIModule* m, char* fmt, int a1, char* a2, int a3,
                                        int a4, int a5, int a6, int a7, int a8, int a9,
@@ -427,15 +427,15 @@ int BuildAIModule::Save_40AB40(int fd)
 MATCH_FUNC(0x40B060)
 void BuildAIModule::Dump_40B060()
 {
-    ((FnLog3_40B060)Log_40B060)(this, (char*)ADDR(0x64d214), name_1a8);
+    ((FnLog3_40B060)sub_411630)(this, (char*)ADDR(0x64d214), name_1a8);
     for (N40B060* n = (N40B060*)list_f0.field_6c; n != &list_f0 && n; n = (N40B060*)n->field_6c) {
         if (n->Get_40A330() == 1)
-            ((FnLog15_40B060)Log_40B060)(this, (char*)ADDR(0x64d194), n->Get_48F970(), n->Name_40A0D0(),
+            ((FnLog15_40B060)sub_411630)(this, (char*)ADDR(0x64d194), n->Get_48F970(), n->Name_40A0D0(),
                 n->Get_47D9F0(), n->Get_40A310(), n->GetX_47DA00(), n->Get_40A320(),
                 n->Get_40A340(), n->Get_40A140(), n->Get_40A400(), n->Get_40A430(),
                 n->Get_40A350(), n->Get_40A460(), n->Get_47ADA0());
         else
-            ((FnLog15_40B060)Log_40B060)(this, (char*)ADDR(0x64d114), n->Get_48F970(), n->Name_40A0D0(),
+            ((FnLog15_40B060)sub_411630)(this, (char*)ADDR(0x64d114), n->Get_48F970(), n->Name_40A0D0(),
                 n->Get_47D9F0(), n->Get_40A310(), n->GetX_47DA00(), n->Get_40A320(),
                 n->Get_40A340(), n->Get_40A140(), n->Get_40A400(), n->Get_40A430(),
                 n->Get_40A350(), n->Get_40A460(), n->Get_47ADA0());
