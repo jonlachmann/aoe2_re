@@ -4,8 +4,6 @@
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 
-#ifndef MATCHED_NATIVE
-#endif
 
 #include "sim/C_tpnl_tim.hpp"
 #include "sim/S5AGetBulk.hpp"
@@ -28,7 +26,6 @@ public:
 };
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
-#ifndef MATCHED_NATIVE
 // 0x5AC2E0 — constructor: panel base (0x4A0270), vtable 0x62BEF0, font
 // record 0xB, white text, timer state cleared, the three -1 sentinels, then
 // the base setup 0x4A0460(a1, a2); a failed setup sets +0xDC.
@@ -39,38 +36,17 @@ public:
     ~C_tpnl_tim_Base();
     virtual void Delete_00();
     int M_4A0460(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7);
-    char pad_04[0x80 - 4];
+    char pad_04[PAD(0x80 - 4, 184)];
     int field_80;                 // +0x80
-    char pad_84[0xdc - 0x84];
+    char pad_84[PAD(0xdc - 0x84, 96)];
     int error_dc;                 // +0xDC setup failed
-    char pad_e0[0xf8 - 0xe0];
+    char pad_e0[PAD(0xf8 - 0xe0, 24)];
 };
 class C_tpnl_tim_5AC2E0 : public C_tpnl_tim_Base {
 public:
     C_tpnl_tim_5AC2E0(PTRINT a1, PTRINT a2);
     virtual void Delete_00();
-    int font_f8;                 // +0xF8 font
-    int color_fc;                 // +0xFC color
-    int shade_100;                // +0x100
-    int display_mode_104;                // +0x104
-    int shown_mode_108;                // +0x108
-    int icon_state_10c;                // +0x10C
-    int shown_icon_110;                // +0x110
-    int field_114;                // +0x114
-    int clock_118;                // +0x118
-    int player_11c;                // +0x11C
-    int start_time_120;                // +0x120
-    int cur_value_124;                // +0x124
-    int shown_value_128;                // +0x128
-    char pad_12c[4];
-    int shown_draw_130;                // +0x130
-    int old_draw_134;                // +0x134
-    int draw_area_138;                // +0x138
-    char pad_13c[0x15c - 0x13c];
-    TRect rect_15c;         // +0x15C
-    int cached_16c;                // +0x16C
-    int edge_x_170;                // +0x170
-    int edge_y_174;                // +0x174
+#include "sim/tribe_panel_time_fields.inc"
 };
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5AC2E0)
@@ -101,7 +77,6 @@ C_tpnl_tim_5AC2E0::C_tpnl_tim_5AC2E0(PTRINT a1, PTRINT a2)
         error_dc = 1;
 }
 #pragma function(memset)
-#endif
 
 class Td5ac410 {
 public:
@@ -116,16 +91,13 @@ TRIBE_Panel_Time* TRIBE_Panel_Time::D_5AC3F0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x5AC410 — destructor: release the old draw handle (0x61C098) and free the
 // owned 0x208 draw area, then the panel-base dtor.
 class C_tpnl_tim_5AC410 : public C_tpnl_tim_Base {
 public:
     ~C_tpnl_tim_5AC410();
     virtual void Delete_00();
-    char pad_f8[0x134 - 0xf8];
-    PTRINT old_draw_134;                // +0x134
-    TDrawArea* draw_area_138;         // +0x138
+#include "sim/tribe_panel_time_fields.inc"
 };
 MATCH_FUNC(0x5AC410)
 C_tpnl_tim_5AC410::~C_tpnl_tim_5AC410()
@@ -141,7 +113,6 @@ C_tpnl_tim_5AC410::~C_tpnl_tim_5AC410()
         draw_area_138 = 0;
     }
 }
-#endif
 
 // 0x5AC4A0 — vtable +0x0C: configure the timer panel's rect, cull the old draw
 // area and create the 0x208 one, then copy the rect or clear the two sentinels
@@ -199,7 +170,6 @@ void TRIBE_Panel_Time::Refresh_5AC630()
 MATCH_FUNC(0x5AC660)
 void TRIBE_Panel_Time::SetPlayer_5AC660(int mode, int index)
 {
-#ifndef MATCHED_NATIVE
     if (display_mode_104 == mode && (player_11c == 0 || player_11c->field_9c == index))
         return;
     display_mode_104 = mode;
@@ -225,7 +195,6 @@ void TRIBE_Panel_Time::SetPlayer_5AC660(int mode, int index)
     SetRedraw_20(1);
     parent_40->SetRedraw_20(1);
     Idle_4C();
-#endif
 }
 
 MATCH_FUNC(0x5AC760)
@@ -234,7 +203,6 @@ int S5AGetBulk::Get_5AC760()
     return *(int*)((char*)this + 0x104);
 }
 
-#ifndef MATCHED_NATIVE
 #include "gfx/TDrawArea.hpp"
 #include "engine-late/C_vt62D238.hpp"
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
@@ -281,7 +249,7 @@ void TRIBE_Panel_Time::Draw_5AC770()
     }
     if (g_game_6645c4->world_41C->game_speed_24 == 1.5)
     {
-        __asm nop
+        NOP
     }
     if (render_area_20->GetDC_45FE50("tpnl_tim::draw"))
     {
@@ -353,7 +321,6 @@ void TRIBE_Panel_Time::Draw_5AC770()
 done:
     EndDraw_2C();
 }
-#endif
 
 // 0x5ACC00 — the panel's current rect: the copied timer rect (+0x15C) once
 // its draw area exists and the panel is drawable, else the base rect (+0x90).
@@ -421,7 +388,6 @@ int TRIBE_Panel_Time::HandleIdle_5ACC70()
 #endif
 }
 
-#ifndef MATCHED_NATIVE
 // 0x5ACDD0 — tpnl_tim::render_to_image_buffer: draw the timer text (with
 // the game speed name, or "%3.1f" above 2.0) into the owned image buffer
 // (+0x138) with a 4-way shadow, then record the blit rects and the state
@@ -541,4 +507,3 @@ int TRIBE_Panel_Time::Render_5ACDD0()
     cached_16c = 1;
     return 1;
 }
-#endif

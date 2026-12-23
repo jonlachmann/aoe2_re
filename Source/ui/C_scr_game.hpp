@@ -103,7 +103,7 @@ public:
     ~SGSound();                           // 0x520740
     void Play_5207B0(int a, int b, int c);
     void Set_520A80(int a);
-    char pad[0x20];
+    char pad[PAD(0x20, 2 * 0x20)];
 };
 
 class SGRpt {

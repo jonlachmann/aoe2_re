@@ -21,7 +21,7 @@ struct C_tpnl_inv_Res {
 };
 
 struct C_tpnl_inv_Player {
-    char pad_00[0xa8];
+    char pad_00[PAD(0xa8, 216)];
     C_tpnl_inv_Res* field_a8;      // +0xA8 resource array
 };
 
@@ -33,12 +33,9 @@ public:
 };
 
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
-#ifndef MATCHED_NATIVE
 extern int (__stdcall *g_iat_SetRect_61C384)(int* rect, int left, int top, int right, int bottom); // SetRect
 extern int (__stdcall *g_iat_SetTextAlign_61C090)(void* dc, int align);             // SetTextAlign
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5A68A0 — constructor: panel base (0x4A0270), vtable 0x62BAEC, publish
 // itself in g_inventory_panel_75fc5c, clear the cached resources (poll every 500 ms, font
 // a3, white text), five empty row rects, base setup 0x4A0460(a1, a2) (failure
@@ -51,31 +48,16 @@ public:
     ~C_tpnl_inv_Base();
     virtual void Delete_00();
     int M_4A0460(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7);
-    char pad_04[0xdc - 4];
+    char pad_04[PAD(0xdc - 4, 236)];
     int error_dc;                 // +0xDC setup failed
-    char pad_e0[0xf8 - 0xe0];
+    char pad_e0[PAD(0xf8 - 0xe0, 24)];
 };
 class C_tpnl_inv_5A68A0 : public C_tpnl_inv_Base {
 public:
     C_tpnl_inv_5A68A0(PTRINT a1, PTRINT a2, int font, void* player);
     virtual void Delete_00();
     void SetPlayer_5A70E0(void* p);
-    TShape* field_f8;       // +0xF8 "resico.shp"
-    int player_fc;                 // +0xFC player
-    int res_cache_100[7];             // +0x100 cached resources
-    unsigned long last_poll_11c;      // +0x11C
-    unsigned long poll_interval_120;      // +0x120 poll interval
-    int font_124;                // +0x124 font
-    int text_color_128;                // +0x128 text colour
-    int shadow_color_12c;                // +0x12C shadow colour
-    unsigned char row_on_130[7];  // +0x130
-    char pad_137;
-    unsigned long last_blink_138;      // +0x138
-    char blink_13c;               // +0x13C
-    char blink_phase_13d;               // +0x13D
-    char pad_13e[2];
-    int rect_140[5][4];           // +0x140 row rects
-    TShape* row_draw_190;      // +0x190 "pocap.shp"
+#include "sim/tribe_panel_inven_fields.inc"
 };
 extern C_tpnl_inv_5A68A0* g_inventory_panel_75fc5c;
 
@@ -86,11 +68,8 @@ class C_tpnl_inv_5A6AC0 : public C_tpnl_inv_Base {
 public:
     ~C_tpnl_inv_5A6AC0();
     virtual void Delete_00();
-    TShape* field_f8;       // +0xF8
-    char pad_fc[0x190 - 0xfc];
-    TShape* row_draw_190;      // +0x190
+#include "sim/tribe_panel_inven_fields.inc"
 };
-#endif
 
 // Scalar deleting destructor wrappers.
 
@@ -99,11 +78,6 @@ public:
     void Other_5a6ac0();
 };
 
-// 0x5A6AA0 — store two arguments then vtable call with constant one.
-struct VT5A6AA0 {
-    char pad_00[0x20];
-    void (__stdcall *slot_20)(int a1);
-};
 
 // 0x5A73C0 — hit-test the five 0x10-byte row rects at +0x140 (0..4) with the
 // rect test helper 0x4A1D50(x,y,rect); return i+0xA8C1 when a3 is set, i+0xA4D9
@@ -111,22 +85,21 @@ struct VT5A6AA0 {
 #include "ui/C_pnl_lst.hpp"   // folded: S4A1D50Fwd
 
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5A68A0)
 C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(PTRINT a1, PTRINT a2, int font, void* player)
 {
     g_inventory_panel_75fc5c = this;
-    field_f8 = 0;
+    shape_f8 = 0;
     last_poll_11c = 0;
     poll_interval_120 = 500;
     player_fc = 0;
-    res_cache_100[0] = 0;
-    res_cache_100[1] = 0;
-    res_cache_100[2] = 0;
-    res_cache_100[3] = 0;
-    res_cache_100[4] = 0;
-    res_cache_100[5] = 0;
-    res_cache_100[6] = 0;
+    res_cache_100 = 0;
+    res_cache_104 = 0;
+    res_cache_108 = 0;
+    res_cache_10c = 0;
+    res_cache_110 = 0;
+    res_cache_114 = 0;
+    res_cache_118 = 0;
     font_124 = font;
     text_color_128 = 0xffffff;
     shadow_color_12c = 0;
@@ -143,10 +116,10 @@ C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(PTRINT a1, PTRINT a2, int font, void* playe
         return;
     }
     SetPlayer_5A70E0(player);
-    field_f8 = new TShape("resico.shp", 0xc648);
-    if (field_f8 && !field_f8->valid_14) {
-        delete field_f8;
-        field_f8 = 0;
+    shape_f8 = new TShape("resico.shp", 0xc648);
+    if (shape_f8 && !shape_f8->valid_14) {
+        delete shape_f8;
+        shape_f8 = 0;
     }
     row_draw_190 = new TShape("pocap.shp", 0xcf0a);
     if (row_draw_190 && !row_draw_190->valid_14) {
@@ -154,7 +127,6 @@ C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(PTRINT a1, PTRINT a2, int font, void* playe
         row_draw_190 = 0;
     }
 }
-#endif
 
 MATCH_FUNC(0x5A6A80)
 TRIBE_Panel_Inven* TRIBE_Panel_Inven::D_5A6A80(int flags)
@@ -173,14 +145,13 @@ void TRIBE_Panel_Inven::M_5A6AA0(int a1, int a2)
     ((TPanel*)this)->SetRedraw_20(1);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5A6AC0)
 C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 {
     g_inventory_panel_75fc5c = 0;
-    if (field_f8) {
-        delete field_f8;
-        field_f8 = 0;
+    if (shape_f8) {
+        delete shape_f8;
+        shape_f8 = 0;
     }
     if (row_draw_190) {
         delete row_draw_190;
@@ -188,7 +159,6 @@ C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
     }
     ((T4A03B0*)this)->Init_4A03B0();
 }
-#endif
 
 // 0x5A6B60 — tpnl_inv slot +0x30 draw: bail when the draw area, visible or
 // active state is missing; draw the parent background rect, pre-hook, then
@@ -226,7 +196,6 @@ C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 MATCH_FUNC(0x5A6B60)
 void TRIBE_Panel_Inven::Draw_5A6B60()
 {
-#ifndef MATCHED_NATIVE
     if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
     {
         need_redraw_38 = 0;
@@ -245,7 +214,7 @@ void TRIBE_Panel_Inven::Draw_5A6B60()
     int a;
     int oldFont;
     int oldAlign;
-    if (field_f8 != 0 && parent_40->GetWidth_5C07A0() == 0x500)
+    if (shape_f8 != 0 && parent_40->GetWidth_5C07A0() == 0x500)
     {
         idx = 6;
         xoff = -2;
@@ -314,7 +283,6 @@ void TRIBE_Panel_Inven::Draw_5A6B60()
         render_area_20->Unlock_45FE10("tpnl_inv::draw2");
     }
     v_02c();
-#endif
 }
 
 // 0x5A6E80 — inventory-panel row text (5 resource rows at +0x140, 0x10 bytes
@@ -324,7 +292,6 @@ void TRIBE_Panel_Inven::Draw_5A6B60()
 MATCH_FUNC(0x5A6E80)
 void TRIBE_Panel_Inven::DrawRow_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6)
 {
-#ifndef MATCHED_NATIVE
     char buf[0x14];
     a2 += x_0c;
     a3 += y_10;
@@ -339,7 +306,6 @@ void TRIBE_Panel_Inven::DrawRow_5A6E80(int a1, int a2, int a3, char a4, int a5, 
     g_iat_SetTextColor_61C07C((PTRINT)render_area_20->DC_38, text_color_128);
     g_iat_TextOutA_61C078((PTRINT)render_area_20->DC_38, a2, a3, buf, strlen(buf));
     g_iat_SetRect_61C384((int*)((char*)this + 0x140) + a1 * 4, a2 - 0x43, a3, a2 + 2, a3 + 0xf);
-#endif
 }
 
 // 0x5A6F90 — tpnl_inv idle tick: base idle; while the game runs (state

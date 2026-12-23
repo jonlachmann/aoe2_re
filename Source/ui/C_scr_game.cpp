@@ -38,6 +38,8 @@ extern unsigned g_tooltip_time_740674;
 extern int g_tooltip_force_740678;
 extern PTRINT g_game_sound_id_740680;
 
+// The classes below only create the panels and dialogs: a pad written PAD(n, 2 * n) is the unused rest
+// of the object, large enough for any 64-bit layout of the real class.
 class G4D70Pnl {                  // panels / buttons built by the game screen
 public:
     virtual void Delete_00();
@@ -93,25 +95,25 @@ public:
     G4D70View();
     char pad_e0[PAD(0x364 - 0xe0, 768)];
     G4D70Msg* f_364;              // +0x364
-    char pad_368[0x978 - 0x368];
+    char pad_368[PAD(0x978 - 0x368, 2 * (0x978 - 0x368))];
 };
 class G4D70Map : public G4D70Pnl {                                             // 0x5C3170
 public:
     G4D70Map();
     char pad_e0[PAD(0x154 - 0xe0, 140)];
     G4D70View* f_154;             // +0x154
-    char pad_158[0x228 - 0x158];
+    char pad_158[PAD(0x228 - 0x158, 2 * (0x228 - 0x158))];
 };
 class G4D70P68 : public G4D70Pnl {                                             // 0x5A68A0
 public:
     G4D70P68(PTRINT a1, void* a2, int a3, void* a4);
-    char pad_e0[0x194 - 0xe0];
+    char pad_e0[PAD(0x194 - 0xe0, 2 * (0x194 - 0xe0))];
 };
 class G4D70P74 : public G4D70Pnl {                                             // 0x5A7420
 public:
     G4D70P74(PTRINT a1, void* a2, int a3, int a4, int a5, TShape* a6, TShape* a7,
              TShape** a8, void* a9);
-    char pad_e0[0x968 - 0xe0];
+    char pad_e0[PAD(0x968 - 0xe0, 2 * (0x968 - 0xe0))];
 };
 class G4D70Btn : public G4D70Pnl {                                             // 0x5A5C50
 public:
@@ -125,18 +127,18 @@ public:
 class G4D70Tim : public G4D70Pnl {                                             // 0x5AC2E0
 public:
     G4D70Tim(PTRINT a1, G4D70Pnl* a2);
-    char pad_e0[0x178 - 0xe0];
+    char pad_e0[PAD(0x178 - 0xe0, 2 * (0x178 - 0xe0))];
 };
 class G4D70Txt : public G4D70Pnl {                                             // 0x4B9F70
 public:
     G4D70Txt();
-    char pad_e0[0x1a8 - 0xe0];
+    char pad_e0[PAD(0x1a8 - 0xe0, 2 * (0x1a8 - 0xe0))];
 };
 class G4D70Unit : public G4D70Pnl {                                            // 0x4CC540
 public:
     G4D70Unit(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
               PTRINT a10, void* a11, G4D70Pnl* a12, G4D70Pnl* a13);
-    char pad_e0[0x124 - 0xe0];
+    char pad_e0[PAD(0x124 - 0xe0, 2 * (0x124 - 0xe0))];
 };
 class G4D70Drop : public G4D70Pnl {                                            // 0x4A4ED0 result
 public:
@@ -355,12 +357,12 @@ static inline PTRINT SndSys_4DB890() { PTRINT s = (PTRINT)g_game_6645c4->soundSy
 class SGKeySave {                    // 0x4FFE70 multiplayer save screen
 public:
     SGKeySave(char* name, int a2);
-    char pad[0xa10];
+    char pad[PAD(0xa10, 2 * 0xa10)];
 };
 class SGKeySave2 {                   // 0x504EB0 save screen
 public:
     SGKeySave2(int a1, PTRINT a2, int a3, int a4);
-    char pad[0xa18];
+    char pad[PAD(0xa18, 2 * 0xa18)];
 };
 class SGKeyPanel {
 public:
@@ -403,7 +405,7 @@ static inline int KeyDigit(int k) { return k >= '0' && k <= '9'; }
 class SGLoadScr {                    // 0x4EAB30 "Load Saved Game Screen"
 public:
     SGLoadScr();
-    char pad[0x800];
+    char pad[PAD(0x800, 2 * 0x800)];
 };
 // guided search 2026-12-17: blk 34 -> 29 via L2669: `g_comm_handler_664520->cmdLog_1610` through a block-scoped TCommandLog*; L2674: `g_comm_handler_664520->cmdLog_1610` through a block-scoped TCommandLog*
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 29 (baseline), no drop.
@@ -438,7 +440,7 @@ static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_16
 class SGRec820 {
 public:
     SGRec820(TRIBE_Screen_Game* game);   // 0x58EA60
-    char pad[0x820];
+    char pad[PAD(0x820, 2 * 0x820)];
 };
 
 typedef int (__cdecl* Sprintf1_4DF230)(char*, const char*, int);
@@ -650,7 +652,7 @@ public:
     virtual void Destroy_00(int flags);
     char pad_04[PAD(0xdc - 4, 284)];
     int field_dc;                 // +0xDC error flag
-    char pad_e0[0x1d98 - 0xe0];
+    char pad_e0[PAD(0x1d98 - 0xe0, 2 * (0x1d98 - 0xe0))];
 };
 
 // 0x4E8230 — two-level live-object predicate.
@@ -746,9 +748,9 @@ class SGPly_4E2CD0;
 #include "ui/C_scr_game_scr_sed_shared.hpp"   // SGSel_4E2CD0, SGPly_4E2CD0
 
 // Dialogs the game-screen buttons open (operator new + ctor(screen)).
-class SGDlg_44D7E0 { public: SGDlg_44D7E0(TRIBE_Screen_Game* scr); char pad[0x8fc]; };
-class SGDlg_44EE00 { public: SGDlg_44EE00(TRIBE_Screen_Game* scr, int a); char pad[0x80c]; };
-class SGDlg_449290 { public: SGDlg_449290(TRIBE_Screen_Game* scr); char pad[0xa54]; };
+class SGDlg_44D7E0 { public: SGDlg_44D7E0(TRIBE_Screen_Game* scr); char pad[PAD(0x8fc, 2 * 0x8fc)]; };
+class SGDlg_44EE00 { public: SGDlg_44EE00(TRIBE_Screen_Game* scr, int a); char pad[PAD(0x80c, 2 * 0x80c)]; };
+class SGDlg_449290 { public: SGDlg_449290(TRIBE_Screen_Game* scr); char pad[PAD(0xa54, 2 * 0xa54)]; };
 
 // 0x4E3020 — toggle the explored-map view (world +0x8ECE) when allowed and
 // redraw the view. (0x421C70/0x421C90 take a byte flag here.)
@@ -772,7 +774,7 @@ public:
 
 // 0x4E36B0 — (game mode 6: world manager 0x43A720) pause, open the 0x44BD30
 // dialog.
-class SGDlg_44BD30 { public: SGDlg_44BD30(TRIBE_Screen_Game* scr); char pad[0x830]; };
+class SGDlg_44BD30 { public: SGDlg_44BD30(TRIBE_Screen_Game* scr); char pad[PAD(0x830, 2 * 0x830)]; };
 
 // 0x4E3760 — when the player's slot +0xA8 query succeeds: string 0xBE0,
 // command 4.
