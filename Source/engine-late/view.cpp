@@ -1954,6 +1954,10 @@ void RGE_View::Sub_5D42B0(TRect* area, TRect* old, int dx, int dy)
     scroll_oy_304 = rect_t_94;
 }
 
+// 2026-12-23 wave 10 (parked, 8 -> 4): the blit arm ends with its own `scroll_blits_2ec = 0; return;` copy of the
+// tail (B10 tailcopy.py): &rc now takes ebp like the original. Left: the original stores BltFast's result into
+// force's home (`mov [esp+0x20],eax`, a dead store kept) and loads +0x2F4 after it; `*pf =` / `force =` /
+// `int hr =` / `pf[0] =` (4, 27, 27, 4) all drop the store.
 WIP_FUNC(0x5D45E0)
 void RGE_View::Sub_5D45E0(int force)
 {
@@ -1976,6 +1980,8 @@ void RGE_View::Sub_5D45E0(int force)
                                                 &rc, 0x10);
         if (cur_scroll_2fc + 1 < num_scrolls_2f4)
             return;
+        scroll_blits_2ec = 0;
+        return;
     }
     scroll_blits_2ec = 0;
 }
