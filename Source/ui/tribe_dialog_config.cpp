@@ -234,19 +234,10 @@ public:
 // 0x5049E0 does) and returns -1.
 
 #ifndef MATCHED_NATIVE
-// Remaining: 2 instructions differ (mov edi,0x73 order vs lea ebx); tried y
-// locals, constant locals, parens, reordered expressions; park.
-// W12: as the first function of the TU (the lever that matched 0x503350): still 2.
-// 2026-12-21 wave 4: the pair is scheduler window order (xor ebp / mov edi,0x73 / lea ebx all p 4.0, IL order);
-// &text_824 / mouse_834 / y spellings, self->, an m/t pointer local, != loop test: all 2.
-// 2026-12-22 wave 9 (2): address spellings of &text_824[i + 1] / &mouse_834[i], a `j` counter, a `k = i * 0x23`
-// local: 2; a y IV (`y = 0x73; .. y += 0x23`) puts `mov edi,0x73` above `xor ebp,ebp` (3); do-while 30.
-// 2026-12-23 wave 11, 2: local/pointer order permutations, `||`/`&&` splits, loop-guard flips: no gain. Left: the IV init order.
-// 2026-12-23 wave 11 (2): joint grid over the mouse loop (1751 compiles: y / text locals, address forms, loop forms, the other two loops): 2.
-// 2026-12-23 wave 12 (2): deleting any other part of the function (400 random ablations) never changes the pair; 600
-// linear forms of i * 35 + 115, 186 two-counter forms and 1500 init orders with real variables: 2 or worse. Only a
-// decreasing y (`0x73 - i * 0x23`, wrong values) puts the lea first, so the y term is what decides the order.
-WIP_FUNC(0x447E00)
+// 2026-12-23 wave 12, agent V: MATCH (2 -> 0). The mouse rows count from the header row, `y + (i + 1) * 0x23` with y = 0x50 in
+// a local (the other two columns' rows are also header + (i + 1) * 35: 0x50, 0xdc). The constant that C2 folds later makes
+// y a derived counter of a derived counter, created after the button pointer: `lea ebx` before `mov edi,0x73`.
+MATCH_FUNC(0x447E00)
 C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     : B447E00_4B0F30("Config Dialog"), field_800(a1)
 {
@@ -371,10 +362,11 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     scroll_86c->SetPos_4B8B20(scroll_8e4 - 10);
     if (!Label_4A4570(this, &text_824[0], 0x253d, 0x203, 0x4b, 0x6e, 0x28, 0xb, 0, 1, 1))
         return;
+    y = 0x50;
     for (i = 0; i < 3; i++) {
-        if (!Label_4A4570(this, &text_824[i + 1], i + 0x253a, 0x22b, i * 0x23 + 0x73, 0x64, 0x1e, 0xb, 0, 1, 0))
+        if (!Label_4A4570(this, &text_824[i + 1], i + 0x253a, 0x22b, y + (i + 1) * 0x23, 0x64, 0x1e, 0xb, 0, 1, 0))
             return;
-        if (!Button_4A4270(this, &mouse_834[i], 0x208, i * 0x23 + 0x73, 0x1e, 0x1e, 0, 0))
+        if (!Button_4A4270(this, &mouse_834[i], 0x208, y + (i + 1) * 0x23, 0x1e, 0x1e, 0, 0))
             return;
     }
     for (i = 0; i < 3; i++)
