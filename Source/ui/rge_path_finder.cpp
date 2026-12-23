@@ -346,6 +346,8 @@ bool RGE_Path_Finder::Init_4A8320(int a1, int a2, int a3, int a4)
 #ifndef MATCHED_NATIVE
 // 2026-12-22 wave 7 (385 -> 382): the tile-count `cnt` and the FindObj out-count `cnt` as one function-scope
 // local (C7/t/scopex.py greedy over declaration hoists/sinks/block wraps; no other edit helped).
+// 2026-12-23 wave 11 (382 -> 333): searched moves of independent locals/stores (goalY before xhi, iter before the heap
+// stores, step before the cost read) and one `||` for the two found tests.
 WIP_FUNC(0x4A83B0)
 unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r,
                                       int target, float* len, int a9, int a10,
@@ -368,8 +370,8 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
     if (target != -1)
         tobj = field_10->GetObject_5EA420(target);
     int goalX = gx;
-    int xhi = gx;
     int goalY = gy;
+    int xhi = gx;
     int xlo = gx;
     int ylo = gy;
     int yhi = gy;
@@ -411,8 +413,8 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
     int mask2 = (g_object_manager_66db74->Mask_49C070(((float**)field_10->tbl_60)[(*fp1)->terrain_table_6E]) ^ 0xff) | 0x4000;
     id_count_ce638 = 0;
     int ids[255];
-    ids[0] = u->id_04;
     int nids = 1;
+    ids[0] = u->id_04;
     if (tobj) {
         ids[1] = tobj->id_04;
         nids = 2;
@@ -456,11 +458,11 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
     heap_4f61c[1].cost = h;
     heap_4f61c[1].y = (unsigned char)sy;
     int dx = gx - sx;
-    heap_4f61c[1].x = (unsigned char)sx;
+    int iter = 0;
     int dy = gy - sy;
     heap_4f61c[0].cost = -2000000000;
+    heap_4f61c[1].x = (unsigned char)sx;
     int d = (int)sqrt((double)(dy * dy + dx * dx));
-    int iter = 0;
     int budget = d * g_path_search_budget_64d4c8 / 100;
     if (u->owner_0c->Get_48F970() == 1)
         budget = d * 2500 / 100;
@@ -470,14 +472,14 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
             break;
         if (iter > 20000)
             break;
-        cx = heap_4f61c[1].x;
-        int nx = cx;
         cy = heap_4f61c[1].y;
+        cx = heap_4f61c[1].x;
         int ny = cy;
         int ey = gy - cy;
         int hc = sub_4A9630(cx, cy, gx, gy);
         int ex = gx - cx;
         float dist = (float)sqrt((double)(ex * ex + ey * ey));
+        int nx = cx;
         if (!tobj) {
             if (a12) {
                 if (dist - r < 1e-7f)
@@ -485,9 +487,7 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
             } else if (dist < 1.0f)
                 goto found;
         } else {
-            if (u->Dist_52B460(tobj) - r < 1e-7f)
-                goto found;
-            if (dist < 1.0f)
+            if (u->Dist_52B460(tobj) - r < 1e-7f || dist < 1.0f)
                 goto found;
         }
         if (cx >= xlo && cx <= xhi && cy >= ylo && cy <= yhi)
@@ -553,11 +553,11 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
                 goto next;
             {
             int ym = ny - 1;
-            int g = cost_fe18[idx];
             int step = sub_4A9630(cx, cy, nx, ny);
+            int g = cost_fe18[idx];
             g -= sub_4A9630(cx, cy, gx, gy);
-            int nidx = nx * 255 + ny;
             int nc = step + sub_4A9630(nx, ny, gx, gy) + g;
+            int nidx = nx * 255 + ny;
             unsigned char nd;
             unsigned char v = dir_14[nidx];
             if ((unsigned char)field_ce634 == (v & 0xf8))
