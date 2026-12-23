@@ -99,6 +99,6 @@ public:
     virtual void slot_088();  // slot +0x160: sub_4FF020 [matched] — Source/ui/tribe_screen_mp_setup.cpp
     virtual void slot_089();  // slot +0x164: sub_4F5AB0 [matched] — Source/ui/tribe_screen_mp_setup.cpp
     virtual void slot_090();  // slot +0x168: sub_4F8000 [wip] — Source/ui/tribe_screen_mp_setup.cpp
-    virtual void slot_091();  // slot +0x16C: sub_4F8710 [wip] — Source/ui/tribe_screen_mp_setup.cpp
+    virtual void slot_091();  // slot +0x16C: sub_4F8710 [matched] — Source/ui/tribe_screen_mp_setup.cpp
     virtual void slot_092();  // slot +0x170: sub_4FE3B0 [matched] — Source/ui/tribe_screen_mp_setup.cpp
 };

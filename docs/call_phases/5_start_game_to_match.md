@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2188 matched, 90 left to match (85 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2190 matched, 88 left to match (83 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (90)
+## Left to match (88)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -12,7 +12,6 @@
 | 149 | `sub_4BC750` | 53 | WIP | 1_boot_to_menu | TInputPanel::DrawRow_4BC750 |
 | 155 | `sub_4AFAC0` | 153 | WIP | 1_boot_to_menu | TButtonPanel::draw_4AFAC0 |
 | 269 | `sub_4F8000` | 1 | WIP | 5_start_game_to_match | TRIBE_Screen_MP_Setup::LaunchCheck_4F8000 |
-| 315 | `sub_4F8710` | 1 | WIP | 5_start_game_to_match | TRIBE_Screen_MP_Setup::Launch_4F8710 |
 | 553 | `sub_5B88C0` | 1 | WIP | 5_start_game_to_match | TRIBE_Game::LaunchGame_5B88C0 |
 | 591 | `sub_5DCDD0` | 2 | WIP | 5_start_game_to_match | OccGrid::Reset_5DCDD0 |
 | 680 | `sub_593D50` | 4 | WIP | 5_start_game_to_match | C_cluster_593D30::ApplyCivTree_593D50 |
@@ -37,7 +36,6 @@
 | 1086 | `sub_411D20` | 77 | WIP | 5_start_game_to_match | C_cluster_411D20::C_cluster_411D20 |
 | 1101 | `sub_52B110` | 802 | WIP | 5_start_game_to_match | RGE_Static_Object::Unexplore_52B110 |
 | 1113 | `sub_531470` | 3 | WIP | 5_start_game_to_match | TRIBE_Building_Object::M_531470 |
-| 1206 | `sub_412C30` | 4832 | WIP | 5_start_game_to_match | S412C30AI::Update_412C30 |
 | 1244 | `sub_56B130` | 490 | WIP | 5_start_game_to_match | TribeMainDecisionAIModule::Update_56B130 |
 | 1262 | `sub_566500` | 87 | WIP | 5_start_game_to_match | C_cluster_55FA40::RecordBuilding_566500 |
 | 1285 | `sub_534547` | 7 |  | 5_start_game_to_match |  |
@@ -97,7 +95,7 @@
 | 2531 | `sub_534940` | 1 | WIP | 5_start_game_to_match | TRIBE_Building_Object::LaunchProjectile_534940 |
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | TRIBE_Building_Object::LineOfSight_536450 |
 
-## Matched (2188)
+## Matched (2190)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -316,6 +314,7 @@
 | 312 | `sub_4378C0` | 607 | MATCH | 1_boot_to_menu | TEditPanel::M_4378C0 |
 | 313 | `sub_42D580` | 132 | MATCH | 5_start_game_to_match | TCommunications_Handler::PlayerState_42D580 |
 | 314 | `sub_5BB060` | 6 | MATCH | 4_click_random_map | TRIBE_Game::M_5BB060 |
+| 315 | `sub_4F8710` | 1 | MATCH | 5_start_game_to_match | TRIBE_Screen_MP_Setup::Launch_4F8710 |
 | 316 | `sub_5BC460` | 2 | MATCH | 1_boot_to_menu | TRIBE_Game::Clear_5BC460 |
 | 318 | `sub_5BAFA0` | 3 | MATCH | 1_boot_to_menu | TRIBE_Game::SetByte_5BAFA0 |
 | 319 | `sub_5BC3A0` | 3 | MATCH | 5_start_game_to_match | TRIBE_Game::M_5BC3A0 |
@@ -1121,6 +1120,7 @@
 | 1203 | `sub_5DCEF0` | 197 | MATCH | 5_start_game_to_match | OccGrid::Update_5DCEF0 |
 | 1204 | `sub_5E68A0` | 18857 | MATCH | 5_start_game_to_match | RGE_Game_World::IsTurn_5E68A0 |
 | 1205 | `sub_5E68C0` | 4832 | MATCH | 5_start_game_to_match | RGE_Game_World::PlayerTime_5E68C0 |
+| 1206 | `sub_412C30` | 4832 | MATCH | 5_start_game_to_match | S412C30AI::Update_412C30 |
 | 1207 | `sub_419190` | 4832 | MATCH | 5_start_game_to_match | UnitAIModule::F_419190_419190 |
 | 1208 | `sub_4089C0` | 3988 | MATCH | 5_start_game_to_match | RGE_Action_Object::HasAction_4089C0 |
 | 1209 | `sub_4060A0` | 12168 | MATCH | 5_start_game_to_match | S4060A0::Check_4060A0 |

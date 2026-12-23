@@ -89,15 +89,6 @@
   "diff": 24,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x412C30": {
-  "file": "Source/app/unitaimodule.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "lea eax,[ebp+1] in the wrong block",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x54B9D0": {
   "file": "Source/sim/tribe_action_trade.cpp",
   "parked": "2026-12-15",
@@ -121,15 +112,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "SP5 merges identical w/6 case bodies",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5AC770": {
-  "file": "Source/sim/tpnl_tim.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "VC6 folds w-2+l into lea; original sub+add",
   "tried": "see the W8 line in the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -170,15 +152,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x59F7F0": {
-  "file": "Source/sim/tribe_player.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "type_04 CSE'd in every spelling; 3 sessions",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x43E480": {
   "file": "Source/game/rge_command.cpp",
   "parked": "2026-12-15",
@@ -188,30 +161,12 @@
   "diff": 5,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x43C1A0": {
-  "file": "Source/game/rge_command.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "pt[2]=0 store scheduled too low; struct/pointer/order forms fail",
-  "tried": "see the w8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x43C410": {
   "file": "Source/game/rge_command.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "pt[2]=0 store scheduled too low (as 0x43C1A0)",
   "tried": "see the w8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5C3660": {
-  "file": "Source/sim/tu_5C3170.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "edi push shrink-wrapped; 3 sessions, SymPad flat",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
@@ -399,10 +354,10 @@
   "file": "Source/sim/tribeinformationaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
-  "remaining": "scheduler register choice; 3 sessions",
+  "remaining": "scheduler register choice; first divergence now +0x39F inside the inlined Ref/Grow (w10); no single rr-pick shift matches (best 12)",
   "tried": "see the note above the WIP_FUNC",
   "diff": 16,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff (see the wave 10 lessons)"
  },
  "0x566500": {
   "file": "Source/sim/tribeinformationaimodule.cpp",
@@ -489,34 +444,16 @@
   "file": "Source/sim/tribe_building_object.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
-  "remaining": "VC6 inverts the 0x80 test; 4 sessions",
+  "remaining": "top arm's own M_531550 copy fixes the 0x80 test sense (w10); it should cross-jump into the 0x80 arm's copy but its argument register differs (ecx vs eax, original edx)",
   "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5D45E0": {
-  "file": "Source/engine-late/view.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "&rc in ebx (original ebp); +0x2F4 load after the store (w4: volatile hr replaced by int* pf = &force, 6 -> 8, no volatile)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 8,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+  "diff": 16,
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff (see the wave 10 lessons)"
  },
  "0x49F1C0": {
   "file": "Source/ui/rge_object_manager.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "one load scheduled 2 cycles late; several sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x482760": {
-  "file": "Source/ui/rge_map.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "dead lea eax,[t+n] no source form reproduces",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -544,15 +481,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "spill reload register only (edx vs eax)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x460D40": {
-  "file": "Source/gfx/tdrawarea.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "frame homes: locals in different dead-param slots",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -755,23 +683,14 @@
   "diff": 2,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x577200": {
-  "file": "Source/sim/tribetacticalaimodule.cpp",
-  "parked": "2026-12-15",
-  "attempts": "15",
-  "remaining": "6 instructions differ (pt[1]/pt[0] fild vs h stores)",
-  "tried": "parens/casts/float locals/store reorder U1-U5",
-  "diff": 6,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x52B110": {
   "file": "Source/sim/stat_obj.cpp",
   "parked": "2026-12-15",
   "attempts": "15",
-  "remaining": "pure colour order: vis needs > 26 or o < 24",
+  "remaining": "pure colour order: o's priority 26 (+6 blk0, -10 live 1-6, +30 three refs blk7); the shared zero-constant web counts toward blk 0/7; one range fewer in blk 7 gives the original order (w10)",
   "tried": "whatif forcing confirms colour order; early-return structures, area types, inline helpers, dead expressions, vis != 0 (extra test)",
   "diff": 8,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff (see the wave 10 lessons)"
  },
  "0x48D580": {
   "file": "Source/app/rge_moving_object.cpp",
@@ -854,23 +773,14 @@
   "diff": 2,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x5E1470": {
-  "file": "Source/engine-late/tribe_main_view.cpp",
-  "parked": "2026-12-18",
-  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
-  "remaining": "0xBFB block placement between the big block's return 1 and 0xBFC; labels/arm order don't move it",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
-  "diff": 1,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x53ECA0": {
   "file": "Source/sim/tribe_action_kidnap.cpp",
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
-  "remaining": "default: return 0 fixes the layout but keeps the wrong tail-merge copy (blk 7); ~850 return/break combos scripted",
+  "remaining": "dupB places the join (w10 ildump): the original's join follows case 4's SetState(6), which dupB only does when nothing falls into the return-0 block; ours falls in via case 7's SetState(8) chain. 2^6 else-arm product, case/return spellings tried",
   "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
   "diff": 1,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff (see the wave 10 lessons)"
  },
  "0x5D6140": {
   "file": "Source/engine-late/view.cpp",

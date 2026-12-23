@@ -79,7 +79,7 @@ public:
     virtual void slot_069();  // slot +0x114: sub_5D9B00 [wip] — Source/engine-late/view.cpp
     virtual void slot_070();  // slot +0x118: sub_5D9F20 [matched] — Source/engine-late/view.cpp
     virtual void slot_071();  // slot +0x11C: sub_5E1070 [matched] — Source/engine-late/tribe_main_view.cpp
-    virtual void slot_072();  // slot +0x120: sub_5E1470 [wip] — Source/engine-late/tribe_main_view.cpp
+    virtual void slot_072();  // slot +0x120: sub_5E1470 [matched] — Source/engine-late/tribe_main_view.cpp
     virtual void slot_073();  // slot +0x124: sub_5E2370 [matched] — Source/engine-late/tribe_main_view.cpp
     virtual void slot_074();  // slot +0x128: sub_5E2450 [matched] — Source/engine-late/tribe_main_view.cpp
     virtual void slot_075();  // slot +0x12C: sub_5E25D0 [matched] — Source/engine-late/tribe_main_view.cpp

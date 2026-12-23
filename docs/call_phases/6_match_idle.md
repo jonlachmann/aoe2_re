@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 775 matched, 44 left to match (41 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 776 matched, 43 left to match (40 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (44)
+## Left to match (43)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -20,7 +20,6 @@
 | 277 | `sub_4915B0` | 94 | WIP | 5_start_game_to_match | RGE_Action_Object::Avoid_4915B0 |
 | 294 | `sub_496480` | 24 | WIP | 5_start_game_to_match | Path_496480_Sys::Find_496480 |
 | 323 | `sub_5D1D70` | 720 | WIP | 5_start_game_to_match | RGE_Victory_Conditions::UpdateMost_5D1D70 |
-| 327 | `sub_412C30` | 2310 | WIP | 5_start_game_to_match | S412C30AI::Update_412C30 |
 | 340 | `sub_543ED0` | 480 | WIP | 5_start_game_to_match | C_vt6288B8_543ED0::Update_543ED0 |
 | 341 | `sub_401930` | 4 | WIP | 5_start_game_to_match | RGE_Action_Attack::Update_401930 |
 | 345 | `sub_534940` | 1 | WIP | 5_start_game_to_match | TRIBE_Building_Object::LaunchProjectile_534940 |
@@ -51,7 +50,7 @@
 | 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | TribeTacticalAIModule::Locate_5806B0 |
 | 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 
-## Matched (775)
+## Matched (776)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -351,6 +350,7 @@
 | 324 | `sub_5D1A30` | 360 | MATCH | 5_start_game_to_match | RGE_Victory_Conditions::UpdateDiff_5D1A30 |
 | 325 | `sub_5A51E0` | 360 | MATCH | 5_start_game_to_match | TRIBE_Player::Dec_5A51E0 |
 | 326 | `sub_5E68C0` | 2310 | MATCH | 5_start_game_to_match | RGE_Game_World::PlayerTime_5E68C0 |
+| 327 | `sub_412C30` | 2310 | MATCH | 5_start_game_to_match | S412C30AI::Update_412C30 |
 | 328 | `sub_419190` | 2310 | MATCH | 5_start_game_to_match | UnitAIModule::F_419190_419190 |
 | 329 | `sub_531B20` | 420 | MATCH | 5_start_game_to_match | TRIBE_Building_Object::HasAction_531B20 |
 | 330 | `sub_52BC80` | 6294 | MATCH | 5_start_game_to_match | RGE_Action_Object::Get_52BC80 |

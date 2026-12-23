@@ -40499,7 +40499,7 @@
    {
     "address": "0x4F8710",
     "name": "sub_4F8710",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tribe_screen_mp_setup.cpp"
    },
    {
@@ -69882,7 +69882,7 @@
    {
     "address": "0x5E1470",
     "name": "sub_5E1470",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/tribe_main_view.cpp"
    },
    {

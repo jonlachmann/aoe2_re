@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6819 |
-| wip | 215 |
+| matched | 6822 |
+| wip | 212 |
 | verified | 0 |
 | lifted | 487 |
 
@@ -156,7 +156,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x625340` | `C_vt625340` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x62551C` | `C_vt62551C` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x6256F8` | `C_vt6256F8` | 93 | 0 | panel_ez | 90 | 3 |
-| `0x6258F8` | `C_vt6258F8` | 93 | 0 | panel_ez | 89 | 4 |
+| `0x6258F8` | `C_vt6258F8` | 93 | 0 | panel_ez | 90 | 3 |
 | `0x625A6C` | `C_vt625A6C` | 87 | 0 | panel_ez | 85 | 2 |
 | `0x625C48` | `C_vt625C48` | 87 | 1 | panel_ez | 86 | 2 |
 | `0x625DA4` | `C_vt625DA4` | 87 | 1 | panel_ez | 86 | 2 |
@@ -249,7 +249,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x62CBAC` | `C_vt62CBAC` | 4 | 0 | — | 4 | 0 |
 | `0x62CC3C` | `C_view` | 71 | 2 | view | 66 | 7 |
 | `0x62CEE8` | `C_diam_map` | 70 | 1 | diam_map | 68 | 3 |
-| `0x62D080` | `C_vt62D080` | 78 | 0 | — | 71 | 7 |
+| `0x62D080` | `C_vt62D080` | 78 | 0 | — | 72 | 6 |
 | `0x62D238` | `C_vt62D238` | 71 | 1 | — | 71 | 1 |
 
 ## Non-virtual classes (call-site object identity)
@@ -596,7 +596,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Functions with no class evidence
 | Region | Functions | Matched | WIP | Left |
 |---|---|---|---|---|
-| app | 299 | 297 | 2 | 0 |
+| app | 299 | 298 | 1 | 0 |
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 275 | 7 | 0 |
 | game | 424 | 415 | 9 | 0 |
