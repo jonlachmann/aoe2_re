@@ -77,13 +77,6 @@ public:
 // sub-generators (elevation, areas, terrain, objects, cliffs, lands; each
 // registers itself with this grid) and run the grid (0x4BF310). Afterwards
 // forget the generators, close the log and free the command tree.
-// WIP: everything matches except that, after Run_4BF310, the original first
-// stores each of the six generator pointers (+0x144..+0x158, interleaved
-// loads) into the new-temp slot [esp+0x10] before zeroing them - non-volatile
-// dead stores VC6 normally drops (the last one sinks past the log-global
-// load). Tried a scalar / POD struct / non-POD class local, an address-taken
-// local, `delete` through inline empty operator delete (+dtor): all dropped;
-// a volatile local keeps them but in strict order (32 vs 38 diff lines).
 class T4C56B0Log {
 public:
     virtual void Del(int flags);
@@ -224,12 +217,20 @@ C_vt6239A8_4C5640::~C_vt6239A8_4C5640()
         ((RGE_RMM_Script_Module*)this)->FreeTree_4C78B0(&root_28854);
 }
 
-// 2026-12-23 wave 11 (12): delete / placement new / dtor call / scoped object over each pointer with inline empty operator
-// new/delete, ctor and dtor (23 forms): all dropped.
-// Joint search over class shape (inline/virtual/no dtor, own operator delete, base, member) x 16 uses x 3 groupings (2880
-// forms): 12 at best. The slot is the `new` temporaries' ($T, read by the unwind funclets), so what writes it six times
-// must be EH-visible too.
-WIP_FUNC(0x4C56B0)
+// 2026-12-23 wave 12: the six generator pointers are read into a dead stack slot before the members are cleared. That
+// is what an inline helper leaves whose arms all return 0 (the test and its nested copy go only after register
+// allocation); all six calls come before the six stores. What the helper did besides is not in the binary (no
+// delete call, the generators are not freed here), so its name and body are a guess.
+static inline int Released_4C56B0(int gen)
+{
+    if (gen != 0) {
+        if (gen != 0)
+            return 0;
+        return 0;
+    }
+    return 0;
+}
+MATCH_FUNC(0x4C56B0)
 char RGE_RMM_Script_Module::Generate_4C56B0()
 {
     if (!buf_38[0])
@@ -269,12 +270,18 @@ char RGE_RMM_Script_Module::Generate_4C56B0()
     if (b_28851)
         land_gen_158 = (int)new N_4C3030(map, this, land_27414);
     Run_4BF310();
-    elev_gen_144 = 0;
-    connect_gen_148 = 0;
-    terrain_gen_14c = 0;
-    object_gen_150 = 0;
-    cliff_gen_154 = 0;
-    land_gen_158 = 0;
+    int elev = Released_4C56B0(elev_gen_144);
+    int connect = Released_4C56B0(connect_gen_148);
+    int terrain = Released_4C56B0(terrain_gen_14c);
+    int object = Released_4C56B0(object_gen_150);
+    int cliff = Released_4C56B0(cliff_gen_154);
+    int land = Released_4C56B0(land_gen_158);
+    elev_gen_144 = elev;
+    connect_gen_148 = connect;
+    terrain_gen_14c = terrain;
+    object_gen_150 = object;
+    cliff_gen_154 = cliff;
+    land_gen_158 = land;
     if (Log_4C56B0())
         Log_4C56B0()->Del(1);
     Log_4C56B0() = 0;
