@@ -4288,30 +4288,35 @@ void TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 }
 
 #ifndef MATCHED_NATIVE
-// 2026-12-21 (wave 4, 14): h through int* / an inline accessor / a self pointer, f284 through a slot
-// pointer: no change (the load still folds into the post-test sub).
-// wave 7 2026-12-22 (parked 14 -> 10): x before y, then x0 un-named (pairx). Left: the original loads h
-// (+0xE64) into ebp before y, so the f284 load CSE gets no register and y re-reads [f284]; ours CSEs
-// f284 into ebp for the entry test and y and loads h after the clip test. x/y/h orders: 10..23, h first: 37+.
-// 2026-12-22 wave 8 (10): `int h = fe64; .. h -= 2;` gives h's first value one use, so C2 forwards the
-// load into the `h -= 2` after the clip test (the original keeps the load ahead in ebp, which also leaves
-// the f284 CSE without a register). With h read twice (scratch: `(h - 2)` in both TextOuts) the load stays
-// ahead but the -2 folds into the lea (35); h before w / at the top 37/40; a wrapping if: 10.
-WIP_FUNC(0x459310)
+// MATCH 2026-12-23 (wave 11): h = fe64 in each kind arm (the arms' tails merge, so the load stays ahead of y and
+// is not forwarded into `h -= 2`; 10 -> 2); x/y/w/h zeroed at the declaration (dead stores)
+// put y's symbol id before h's (operand order of the last sum).
+MATCH_FUNC(0x459310)
 void TribeTechHelpScreen::DrawNodeText_459310(TTechCell cell)
 {
     if (cell.f284 < 0 || cell.f280 < 0)
         return;
-    int w;
+    int x = 0;
+    int y = 0;
+    int w = 0;
+    int h = 0;
     if (cell.kind_204 == 1)
+    {
         w = fe4c;
+        h = fe64;
+    }
     else if (cell.kind_204 == 3)
+    {
         w = fe54;
+        h = fe64;
+    }
     else
+    {
         w = fe54;
-    int x = (fee4 + fdc0) + cell.f280;
-    int y = fee8 + fdc4 + cell.f284;
-    int h = fe64;
+        h = fe64;
+    }
+    x = (fee4 + fdc0) + cell.f280;
+    y = fee8 + fdc4 + cell.f284;
     if ((fee4 + fdc0) + w + cell.f280 < 0 || x >= width_14)
         return;
     h -= 2;
