@@ -235,6 +235,9 @@ void C_vt62B024::Save_595E70(int fd)
 // 2026-12-23 wave 11 (7): `for (; pick; pick = next) { if (start > t) break; .. }` after a plain first loop has the original's
 // layout; what is left there (40..49) is this/#0 (prio -50 vs -54) and one `field_10 = t` copy per conditional exit, whose
 // picks are 1 apart so they do not merge. ~400 exit/flag/inline spellings of both loops: none merges them and swaps this/#0.
+// 2026-12-23 wave 12 (7): written blind first, same logic. 750 pairs of scan and event loop forms, single `field_10 = t`. Nearest
+// (39, 26 masked): plain for scan, then `int go = 1; if (pick) do { if (start > t) go = 0; else {..} } while (pick && go);`:
+// this in ebx, zero in edi and the scan as in the original, but `go` stays in memory and the epilogue is doubled.
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {

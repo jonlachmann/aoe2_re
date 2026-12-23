@@ -1622,6 +1622,9 @@ void RGE_Static_Object::DrawOutline_527AE0(int area, short x, short y)
 }
 
 // 2026-12-23 wave 11 (9): joint search, about 1500 bodies over 11 groups of spellings: nothing below 9.
+// 2026-12-23 wave 12 (9): 15000 bodies of the bar block (all arm orders, sx1/sy1/sy0 spellings, digit blocks): nothing below 9.
+// ralog reading: the original spills sx1 (hp ecx, max edi, `mov eax,[sx1]` in the full arm), so the full arm is probably
+// `sx2 = sx1`; in that form (21) hp takes eax and sx1 edi. Wanted: whatever keeps hp out of eax there.
 WIP_FUNC(0x527B60)
 void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
 {

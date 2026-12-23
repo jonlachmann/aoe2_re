@@ -592,6 +592,11 @@ C_vt629B74_56E4F0::~C_vt629B74_56E4F0()
 
 // 2026-12-23 wave 11 (5): local copies of the list helpers with `new int[nc]` and an inline max(cap + 32, n) give 3 (not applied:
 // duplicated helpers). Left there: `add ecx,0x20; cmp; mov ebx,ecx` vs our lea into ebx; about 1500 bodies.
+// 2026-12-23 wave 12 (5): the add/lea choice is a preference count. The matched twin 0x56A470 (first AddInline) has `add edx,0x20`
+// because its const #0 fails to colour between the colouring of the count - 1 test's cap piece (prio 24) and of the cap + 32 temp
+// (prio 16): that split re-runs the priority pass, which gives the temp a hint for cap's register. Here the #0 piece over blk 0-58
+// survives until `pick` takes edi (last). Wanted: something that kills it when nc takes ebx. 17000 bodies (list helpers, both
+// loops, call site, first block, panel block): never `add ecx,0x20`; the two SIB orders are fixable (3) with local helper copies.
 WIP_FUNC(0x56E5E0)
 int TribeStrategyAIModule::Update_56E5E0(int a1)
 {

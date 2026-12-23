@@ -3242,6 +3242,7 @@ int C_cluster_55FA40::Upgrade_5612F0(int id)
 // (`int inner = 0; if (cat == 4 || ..) inner = 1;`). In that form 0 gets ecx through the best == -1 exit (53). With one
 // clean `state_10c = 0; return 0;` there and a switch for the test the score is 4 (only the 4 / 3 compare order is wrong);
 // with the || chain and that exit, 0 takes ebx from `this` (433). About 330 forms tried.
+// 2026-12-23 wave 12 (2): 814 joint forms (22 flag spellings incl. inline helpers, 10 exit forms for best == -1): nothing below 2.
 WIP_FUNC(0x561340)
 Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, float rad, char* name,
                                           int lo, int hi, int cx, int cy, Place55FA40* st,
@@ -5198,6 +5199,7 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // ternary 21, split/goto/inverted best updates 12..31, an inline Find helper returning -1 (15: the -1
 // test is not threaded away); ternret/guardwrap/elsewrap/dropinit/guardx: 12.
 // 2026-12-23 wave 11 (12): joint search over 14 spots (di inline or named per path, k chain, copy loops on i): 12.
+// 2026-12-23 wave 12 (12): 3500 joint bodies (loop with found flag or index, arm spellings, clamp, declarations): 12.
 WIP_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 {
