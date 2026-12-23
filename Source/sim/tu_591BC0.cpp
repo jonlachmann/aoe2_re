@@ -132,37 +132,10 @@ struct T593D50World {
 // commands), then every other civ's unique techs (record +0x12 > 0) as
 // unavailable; refresh (0x5942E0); civ 3 also gets techs 0x75/0x1E7.
 // The second pass tests b, the w4 of the last command-2 seen (original).
-// Left: body logic and most layout match; the civ search keeps
-// i in a register only in the original (ours spills it / merges both early
-// return-0 epilogues and pushes ebp at entry instead of after the effect
-// check), effect pointer in ebp (original spills it to +0x20), and the inner
-// command-2 arms (original evaluates w4 == 1 then makes one call).
-// W9: the first M_462B20 arg is int-typed in the original (`movsx eax,[eax+0x2a]`;
-// ours `mov cx`): an `int eid` local gives the movsx but 153 overall. Tried ci set
-// inside the loop (coalesced, no change), an inline FindCiv returning -1 (170),
-// using i after the loop (no change).
-// W11-2 (140 now): orig keeps the !e `return 0` inline and points the civ-loop guard
-// at it (loop exit has its own return). Explicit guard + do/while civ search: 175.
-// WIP: 89 instructions differ (was 96; permute: reordered i/k declarations, field pointers fp1/fp2, named temp for r->w4; cleaned tmp1).
-// 2026-12-21 (wave 5, 93 -> 82): the tech loop reads the records through a `trecs` pointer taken before
-// the loop (the original's +0x44 pointer IV starts from one `recs_0` load ahead of the loop) and the
-// effect lookup / effect entries through plain chains (no fp1/fp2 slot pointers). Left: civ search
-// registers (orig w ecx, i eax; ours w eax, i edx and i spilled); M_462B20 taking int gives the
-// original's movsx push but 85. The first effect lookup through an inline accessor (`Fx_593D50(w)`,
-// accessor sweep): 82 -> 70.
-// 2026-12-21 (wave 6, 70 -> 52): the civ search as a top-exit endless `for` with its own `return 0`
-// (loopx.py), and the effect entries read as `e2->recs_28[j].f` at each use (no r2 local, greedy unname).
-// Left: civ search registers (orig w ecx / i eax, no i spill) and the zero-trip guard jumping to the
-// `!e` return; `int eid` / an int M_462B20 parameter for the movsx push: 54..77. `short b = 0` after the
-// effect lookup (declmove.py): 52 -> 51. One function-scope `int j` for the two effect-entry loops
-// (scopehoist.py): 40; b's position then no longer matters (back at the top, stored first like the original).
-// Left: the civ search (orig w ecx / i eax unspilled, ours w eax / i edx spilled to [esp+0x10]).
-// 2026-12-22 wave 7 (40 -> 31): both effect-entry `case 2` arms take the id into an `int a` local first and
-// make the call in each arm of an if/else (the first one with identical arms: the original keeps the dead
-// `cmp w4,1` of that cross-jumped pair). Left: the civ search as above (i/ci coalesced into one home; ci
-// assigned in the loop, after it, from civ, or civs[ci]: 31..51) and the frame slots that follow from it.
-static inline T593D50Effects* Fx_593D50(T593D50World* w) { return w->effects_58; }
-
+// 2026-12-23 wave 11 (31 -> 0): one `i` counts the civ search, the effect entries and the techs (with separate counters
+// the search's i coalesces with ci and is spilled); the search sets a status flag tested after the loop; the effect id
+// goes through an int local; the world is read from the game each time. Both effect-entry `case 2` arms call per arm
+// (the first with identical arms: the original keeps the dead `cmp w4,1` of that cross-jumped pair).
 // ---- from Source/sim/C_cluster_594060.cpp
 #include "C_cluster_594060.hpp"
 
@@ -903,29 +876,30 @@ int C_cluster_593D30::ApplyCiv_593D30(TRIBE_Player* a1)
     return ApplyCivTree_593D50(a1->civ_155);
 }
 
-WIP_FUNC(0x593D50)
+MATCH_FUNC(0x593D50)
 int C_cluster_593D30::ApplyCivTree_593D50(int civ)
 {
     C_cluster_5942E0* t = (C_cluster_5942E0*)this;
-    T593D50World* w = ((T593D50World*)g_game_6645c4->world_41C);
-    int i;
-    int k;
-    int j;
+    int i, j;
     short b = 0;
-    for (i = 0; ; i++) {
-        if (i >= w->civCount_50)
-            return 0;
-        if (i == civ)
-            goto found;
+    int ci;
+    int ok = 0;
+    for (i = 0; i < ((T593D50World*)g_game_6645c4->world_41C)->civCount_50; i++) {
+        if (i == civ) {
+            ci = i;
+            ok = 1;
+            break;
+        }
     }
-found:
-    int ci = i;
-    T593D50Effect* e = Fx_593D50(w)->M_462B20(w->civs_54[i]->effect_2a);
+    if (!ok)
+        return 0;
+    int eid = ((T593D50World*)g_game_6645c4->world_41C)->civs_54[ci]->effect_2a;
+    T593D50Effect* e = ((T593D50World*)g_game_6645c4->world_41C)->effects_58->M_462B20(eid);
     if (!e)
         return 0;
     T593D50Entry* recs = e->recs_28;
-    for (k = 0; k < e->count_24; k++) {
-        T593D50Entry* r = &recs[k];
+    for (i = 0; i < e->count_24; i++) {
+        T593D50Entry* r = &recs[i];
         switch (r->kind_0) {
         case 2: {
             short a = r->w2;
@@ -978,8 +952,8 @@ found:
         }
     }
     C_cluster_58F260_Rec* trecs = ((T593D50World*)g_game_6645c4->world_41C)->techs_1f4->recs_0;
-    for (int m = 0; m < ((T593D50World*)g_game_6645c4->world_41C)->techs_1f4->count_4; m++) {
-        C_cluster_58F260_Rec tr = trecs[m];
+    for (i = 0; i < ((T593D50World*)g_game_6645c4->world_41C)->techs_1f4->count_4; i++) {
+        C_cluster_58F260_Rec tr = trecs[i];
         if (tr.w12 > 0 && tr.w12 != ci) {
             T593D50Effect* e2 = ((T593D50World*)g_game_6645c4->world_41C)->effects_58->M_462B20(tr.id_28);
             if (e2) {
