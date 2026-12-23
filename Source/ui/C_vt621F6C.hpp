@@ -62,7 +62,7 @@ public:
     virtual int Resize_50(int w, int h);                               // +0x50 resize (0x4A11F0)
     virtual void Paint_54();
     virtual int Key_58(unsigned a4, int a5, int alt, int ctrl, int shift); // +0x58 key
-    virtual int Char_5C(unsigned a4, int a5);                        // +0x5C char
+    virtual int Char_5C(unsigned a4, short a5);                      // +0x5C char
     virtual int Command_60(unsigned a4, int a5);                        // +0x60 WM_COMMAND
     virtual int User_64(unsigned a4, int a5);                        // +0x64 WM_USER
     virtual int Timer_68(unsigned a4, int a5);                        // +0x68 WM_TIMER
@@ -87,7 +87,7 @@ public:
     virtual int RightUp_B4(int x, int y, int ctrl, int shift);          // +0xB4
     virtual int RightDblClick_B8(int x, int y, int ctrl, int shift);          // +0xB8 right double click
     virtual int OwnKey_BC(unsigned a4, int a5, int alt, int ctrl, int shift); // +0xBC own key handler
-    virtual int OwnChar_C0(unsigned a4, int a5);                        // +0xC0 own char handler
+    virtual int OwnChar_C0(unsigned a4, short a5);                      // +0xC0 own char handler
     virtual int Notify_C4(TPanel* who, int code, int id1, int id2); // +0xC4 child notify
     virtual void GetRect_C8();
     virtual int Contains_CC(int x, int y);                               // +0xCC point-in-panel test
@@ -194,7 +194,7 @@ public:
     int Idle_4A1160();               // hold-repeat tick + child slot-19 scan (body in ui/C_pnl_pic.cpp)
     int Resize_4A11F0(int w, int h);
     int Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift); // slot +0x58
-    int Char_4A15B0(unsigned a4, int a5); // slot +0x5C (char)
+    int Char_4A15B0(unsigned a4, short a5); // slot +0x5C (char)
     int ExtraButton_4A1600(unsigned msg, unsigned w, int l); // slot +0x88
     int Wheel_4A1660(unsigned msg, unsigned w, int l); // slot +0x80
     int MouseDown_4A16C0(int button, int x, int y, int ctrl, int shift);
