@@ -946,42 +946,15 @@ char C_cluster_483790::Line_484E70(Node483790* n, int* px, int* py, int qx, int 
 // nearest tile on that edge whose top-level cell has the direction bit set
 // (the y scan's second loop indexes the column by *py, as in the original);
 // clamped to the map.
-// WIP (720 vs 726): register/stack allocation from the start. The original
-// zeroes all four range locals ([esp+14..20]) with eax, keeps dir in a byte
-// of n's arg slot and x/y in edx/ebp; ours zeroes with ebx, keeps one range
-// local in ebp and n in esi. Tried reordering the local declarations.
-// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// Sweep 2: permute.py (re-read n->parent in the level pick, flipped arms)
-// 372 -> 299; enumerating the dir/x0/x1/y0/y1 init order does not move the
-// zero register (orig eax for the four stores, ours ebp/ebx).
-// W11-2: logic re-checked against the asm (all four dir arms, both scans, clamps):
-// matches. ralog: the original keeps py in ebx for the whole body (one web); ours
-// splits py into 3 webs and x0 takes ebx. Recommend park.
-// WIP: 170 instructions differ (was 210; permute: negated/swapped level condition arms, decl reorder, comm swap x0+(1<<lvl), split reassigned best/i into best_s1/i_s1, paren remove lvl-1 shift, swaps dist/best and x/y assignments; cleaned cond/lvl parens, temps tmp1/tmp2/tmp3, dead i_s1 init/restore). Left: register/scheduling differences.
-// wave 7 2026-12-22: a clean rewrite (no best_s1/i_s1, x0..y1 zeroed by declaration or one chained
-// `x0 = x1 = y0 = y1 = 0`): 191..193 against this form's 175.
-// 2026-12-23 wave 11 (175 -> 102, joint grid): switch on dir, `*px += half`, no best_s1/i_s1 copies. Left: the zero of
-// x0..y1 sits in eax in the original and py keeps ebx for the whole body; ours homes the zero in ebx.
-// 2026-12-23 wave 11 round 3 (102 -> 73): the arms are an if chain, as in the original (the switch compiled to a jump
-// table); each scan loads the start into its own local. Everything before the scans now matches. Left, all in the
-// scans: the original reads *px / *py again in the hit block and keeps py in ebx (ours spills py, dir takes bl).
-// prioscan on this body: py above best / dist gives 62, no single range gives a match.
-// 2026-12-23 wave 12 (73): a body written from the assembly alone reaches 138, the same scans put into this body 73 at
-// best (grid, 8 min). Left as above: *px is loaded twice at the x scan's start (start in edi, best spilled).
-// 2026-12-23 wave 12, second pass (73 -> 65): the y scan is the first arm (as in the original's layout), both hit
-// blocks set best before dist, the x scan has no start local. About 30000 further bodies (inline accessors for the reads
-// and the tests, reference setters, shared locals): nothing below 65. Left, all in the scans: the original loads *px /
-// *py from memory again in the hit block and *px twice at the x scan's entry; no spelling tried does that.
-// 2026-12-23 wave 12, sweep lead (65, unchanged): y0 as unsigned short with start as unsigned char scores 28 but is wrong: it adds
-// `and esi, 0xffff` twice and `and ecx, 0xff`; the original keeps both as plain dwords. With int types no grouping of x0..y1 in
-// arrays or structs is below 65. `best` through references, pointers or inline setters (480 bodies) gives the same code as a
-// plain local, so that is not what makes the original load *px / *py again in the hit block.
-WIP_FUNC(0x4851C0)
+// 2026-12-23 wave 12: MATCH. The scans use x and y of the head as the best position (no local of their own), dist is taken from
+// x / y, and the starts are read through px / py each time. With a separate local for the best position VC6 keeps the loaded value
+// and never reads *px / *py again.
+MATCH_FUNC(0x4851C0)
 char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
 {
     if (!n->parent)
         return 0;
-    int lvl, x, y;
+    int lvl, x, y, i, dist;
     char dir = n->dir;
     int x0 = 0;
     int x1 = 0;
@@ -1034,47 +1007,39 @@ char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
     }
     if (lvl > 0) {
         if (dir != 1 && dir != 8) {
-            int i;
-            int best;
-            int start;
-            int dist;
-            best = *py;
+            y = *py;
             dist = 99999;
-            start = best;
-            for (i = start; i <= y1; i++) {
-                if (dir & levels[0][*px][i].a) {
-                    best = i;
-                    dist = i - start;
+            for (i = *py; i <= y1; i++) {
+                if (levels[0][*px][i].a & dir) {
+                    y = i;
+                    dist = y - *py;
                     break;
                 }
             }
-            for (i = start; i >= y0 && dist > 0; i--, dist--) {
-                if (dir & levels[0][*py][i].a) {
-                    best = i;
+            for (i = *py; i >= y0 && dist > 0; i--, dist--) {
+                if (levels[0][*py][i].a & dir) {
+                    y = i;
                     break;
                 }
             }
-            *py = best;
+            *py = y;
         } else {
-            int i;
-            int best;
-            int dist;
+            x = *px;
             dist = 99999;
-            best = *px;
             for (i = *px; i <= x1; i++) {
-                if (dir & levels[0][i][*py].a) {
-                    best = i;
-                    dist = i - *px;
+                if (levels[0][i][*py].a & dir) {
+                    x = i;
+                    dist = x - *px;
                     break;
                 }
             }
             for (i = *px; i >= x0 && dist > 0; i--, dist--) {
-                if (dir & levels[0][i][*py].a) {
-                    best = i;
+                if (levels[0][i][*py].a & dir) {
+                    x = i;
                     break;
                 }
             }
-            *px = best;
+            *px = x;
         }
     }
     if (*px > maxX)
