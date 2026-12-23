@@ -739,13 +739,15 @@ int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
 }
 
 #ifndef MATCHED_NATIVE
-// 2026-12-23 wave 12 (76 -> 36): plain rewrite: case 0x6f's moving target copies its position, clears obj and goes on as a
-// ground point (no gotos); the alt2 search is inside the alt1 one; `case 0xc` stands between 0x68 and 0x65 (its body merges
-// with the default's, the hidden rr pick); case 0x64 as `if (Pick == 0x33) .. else ..`. The rr phase is right everywhere.
-// Left: case 0x64's tail. The original's three exits share case 0x6f's `slot_004(0, 0); return 1` (0x5c64b3), so the source
-// is probably one slot_004 after the if/else; written so, the constant 0 no longer gets ebp (189). With one slot_004 per exit
-// it does (ralog: #0 w=1, just enough), but the pick-fail exit then merges with 0x65's tail (jumps.sh: L1128, n=11).
-WIP_FUNC(0x5C56B0)
+static inline void SetGameState(TRIBE_Game* g, int state, int sub) { g->slot_004(state, sub); }
+
+// 0x5C56B0: a map click in one of the game's command modes (game_state_1DC): attack ground, flare,
+// unload, gather point ... Runs the command, plays sound 3 when it is refused and goes back to state 0. 1 = click used.
+// 2026-12-23 wave 12 (76 -> 0): plain rewrite, no gotos. Cases 0x64 and 0x6f `break` to one SetGameState / return 1 behind the
+// switch (with a call of their own the constant 0 loses ebp or the rr phase is off); the refused attack ground resets the state itself.
+// `case 0xc` stands between 0x68 and 0x65 (its body merges with the default's, the hidden rr pick). `obj` is a local of each
+// case and SetGameState an inline: the symbol ids they take decide the SIB order of the `sel_1a8[i]` load.
+MATCH_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
     int mode = g_game_6645c4->gameMode_1D8;
@@ -755,7 +757,6 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         return 0;
     int scr = g_game_6645c4->game_state_1DC;
     G62C7CCPick pick;
-    RGE_Action_Object* obj;
     switch (scr) {
     case 7:
         if (g_game_6645c4->field_1E0 != 0x65)
@@ -770,6 +771,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
     case 0x64:
         ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
+            RGE_Action_Object* obj;
             ClearMarks_5E2850();
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
                 Snap_5E2690(&pick);
@@ -790,15 +792,14 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 }
                 if (world_10c->Cmd_59F030(pick.x, pick.y)) {
                     Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
-                    g_game_6645c4->slot_004(0, 0);
-                    return 1;
+                    break;
                 }
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-                g_game_6645c4->slot_004(0, 0);
-                return 1;
+                SetGameState(g_game_6645c4, 0, 0);
+            } else {
+                g_game_6645c4->PlaySound_4222C0(3, 0, 0);
+                break;
             }
-            g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
         }
         return 1;
     case 0x66:
@@ -807,7 +808,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             ClearMarks_5E2850();
             if (!Order_120(x, y, 0, 0x69, 0))
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
         return 1;
     case 0x65:
@@ -816,51 +817,60 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             ClearMarks_5E2850();
             if (!Order_120(x, y, 0, 0x68, 0))
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
-        break;
+        return 1;
     case 0x67:
         ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             if (!Order_120(x, y, 0, 7, 0))
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
         return 1;
     case 0x6e:
         ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
+            RGE_Action_Object* obj;
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, -1, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_59F500(obj)) {
                 int id = obj->id_04;
-                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->host_1c4) != 0)
-                    id = obj->id_04;
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50) {
+                    RGE_Action_Object* host = ((TRIBE_Building_Object*)obj)->host_1c4;
+                    if (host)
+                        id = host->id_04;
+                }
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
         return 1;
     case 0x68:
         ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
+            RGE_Action_Object* obj;
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 0x6a, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_59F2A0(obj)) {
                 int id = obj->id_04;
-                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->host_1c4) != 0)
-                    id = obj->id_04;
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50) {
+                    RGE_Action_Object* host = ((TRIBE_Building_Object*)obj)->host_1c4;
+                    if (host)
+                        id = host->id_04;
+                }
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
         return 1;
     case 0x71:
         ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
+            RGE_Action_Object* obj;
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 3, 0, 0, 0, 0);
             if (obj) {
@@ -872,7 +882,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     g_game_6645c4->PlaySound_4222C0(3, 0, 0);
             } else
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
         return 1;
     case 0x69:
@@ -887,7 +897,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     g_game_6645c4->PlaySound_4222C0(3, 0, 0);
             } else
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
         return 1;
     case 0x82:
@@ -910,7 +920,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     g_game_6645c4->PlaySound_4222C0(3, 0, 0);
             } else
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
         return 1;
     case 0x84:
@@ -935,36 +945,44 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             } else
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
         }
-        g_game_6645c4->slot_004(0, 0);
+        SetGameState(g_game_6645c4, 0, 0);
         return 1;
     case 0x6b:
         ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
+            RGE_Action_Object* obj;
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 0xd, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_E4(obj)) {
                 int id = obj->id_04;
-                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->host_1c4) != 0)
-                    id = obj->id_04;
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50) {
+                    RGE_Action_Object* host = ((TRIBE_Building_Object*)obj)->host_1c4;
+                    if (host)
+                        id = host->id_04;
+                }
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
         return 1;
     case 0x6a:
         ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
+            RGE_Action_Object* obj;
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 2, 1, 0, 0, 0);
             if (obj && world_10c->Cmd_E8(obj)) {
                 int id = obj->id_04;
-                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->host_1c4) != 0)
-                    id = obj->id_04;
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50) {
+                    RGE_Action_Object* host = ((TRIBE_Building_Object*)obj)->host_1c4;
+                    if (host)
+                        id = host->id_04;
+                }
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
         return 1;
     case 0x6c:
@@ -979,7 +997,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     g_game_6645c4->PlaySound_4222C0(3, 0, 0);
             } else
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
         return 1;
     case 0x6d:
@@ -1006,6 +1024,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
     case 0x6f:
         ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
+            RGE_Action_Object* obj;
             if (world_10c->f1a4) {
                 void* t;
                 void* alt1 = 0;
@@ -1088,7 +1107,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     } else
                         g_game_6645c4->PlaySound_4222C0(3, 0, 0);
                 }
-                g_game_6645c4->slot_004(0, 0);
+                break;
             }
         }
         return 1;
@@ -1103,12 +1122,13 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
             } else
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-            g_game_6645c4->slot_004(0, 0);
+            SetGameState(g_game_6645c4, 0, 0);
         }
         return 1;
     default:
         return 0;
     }
+    SetGameState(g_game_6645c4, 0, 0);
     return 1;
 }
 #endif
