@@ -21,13 +21,12 @@ extern unsigned int g_ai_group_bit_masks_629bb8[32];   // 0x629BB8 single-bit ma
 // base AI module 0x4119E0): empty id lists, the group ring and +0xF30 node
 // sentinels, zeroed state, -1 strategic numbers and records. One-function
 // ctor view with the 0x571B70 layout.
-// WIP (full size): the original's unwind map has 18 states (base, 11 lists,
-// group, +C98..+CC8, +1054): a dead call in the list ctor reproduces them and
-// their scheduler-window markers (W5-11: 31 -> 19 diff lines; ea0..ea8 now in
-// place). Left: `or ecx,-1; lea edx,[ebx+0xF30]` one store before +0xD08
-// (orig after), the strcpy setup before the node's +0x00 store (orig after
-// +0x118), and at the end ours pops edi early and puts +0x1058/+0x1068 before
-// the +0x104C/+0x1050 edx stores (sched: edx stores lack the ebp->pop edge).
+// MATCH (2026-12-23): the original's unwind map has 18 states (base, 11 lists,
+// group, +C98..+CC8, +1054); a dead call in the list ctor reproduces them.
+// Stores through an embedded object's inline method (list Clear, node link
+// Set, V3 Zero) don't enter `this`'s 31 tracked locations, and
+// that count decides which prologue stores are chained. 0x571B70 matches with
+// the same layout.
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern char g_str_no_target_659c64[];
@@ -41,6 +40,7 @@ public:
 struct L_571760 : T629C5CList {      // id list, dtor 0x40B4C0
     L_571760() { if (0) free_5F90B0(0); data = 0; count = 0; limit = 0; cap = 0; }
     ~L_571760();
+    void Clear() { count = 0; }
 };
 class G_571760 {                     // unit group (TacticalAIGroup): ctor 0x56F9C0, dtor 0x56FAF0
 public:
@@ -54,13 +54,17 @@ public:
 struct V3_571760 {
     float x, z, y;
     V3_571760() { x = 0; z = 0; y = 0; }
+    void Zero() { x = 0; z = 0; y = 0; }
 };
 struct N_571760 {                    // 0x124-byte +0xF30 list node
     int f0, f4, f8, fc, f10, f14;
     char name_18[0x100];
     int f118;
-    N_571760* next_11c;
-    N_571760* prev_120;
+    struct K_571760 {
+        N_571760* next;
+        N_571760* prev;
+        void Set(N_571760* p) { next = p; prev = p; }
+    } link_11c;
     N_571760()
     {
         f0 = 0;
@@ -70,8 +74,7 @@ struct N_571760 {                    // 0x124-byte +0xF30 list node
         f10 = 0;
         f14 = -1;
         f118 = 0;
-        next_11c = this;
-        prev_120 = this;
+        link_11c.Set(this);
         strcpy(name_18, g_str_no_target_659c64);
         f118 = 0;
     }
@@ -120,7 +123,7 @@ public:
     int feac, feb0, feb4, feb8, febc, fec0, fec4, fec8, fecc; // +EAC
     int fed0[11];               // +ED0 (+EF8 cleared)
     int fefc[9];                // +EFC
-    struct Q_571760 { int a, b, c, d; Q_571760() { a = -1; b = -1; c = 0; d = 0; } } ff20; // +F20
+    int ff20, ff24, ff28, ff2c; // +F20
     N_571760 nodes_f30;         // +F30
     L_571760 list_1054;         // +1054
     L_571760 list_1064;         // +1064
@@ -142,18 +145,7 @@ public:
 // (+0xA1C) and the +0xF30 node sentinel, then reads the saved state from fd,
 // gated on the data file version g_save_version_6611fc. One-function ctor view (match.py
 // needs the address in the class name); offsets as in TribeTacticalAIModule.
-// WIP (39 bytes, all in the member-init prologue): the original hoists
-// `or ecx,-1; lea edx,[ebx+0xF30]` right after the +0xD08 store (ours after
-// +0xD30 / +0xD34), and schedules the inline strcpy setup (`mov edi,0x659C64;
-// xor eax,eax`) after the node's +0x118 store (ours before its +0x00 store).
-// Tried: node ctor statement orders (15), SetName helper, structs with inline
-// ctors over +0xD08/+0xD30/+0xEA0/+0xEAC/+0xD30..+0xF2C (only +0xF20 helped).
-// (close2) alias log (c2.py raw alog): +0xD08..+0xD34 sit at the boundary of
-// this's 31 tracked locations (bit 31 = chained). Taking one later this-store
-// off the list (a pointer local for +0x1090) fixes +0xD30, two (+0x1090 and
-// +0x1094) fix +0xD0C but move `or ecx,-1` above +0xD08 (pos_1078 through an
-// inline Zero() takes three off). The original seems to want +0xD08 chained
-// and +0xD0C not, which no count gives here; the node strcpy setup is unchanged.
+// MATCH (2026-12-23): see 0x571760 for the inline-method stores.
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
@@ -168,6 +160,7 @@ public:
 struct L_571B70 : T629C5CList {      // id list, dtor 0x40B4C0
     L_571B70() { data = 0; count = 0; limit = 0; cap = 0; }
     ~L_571B70();
+    void Clear() { count = 0; }
 };
 class G_571B70 {                     // unit group (TacticalAIGroup): ctor 0x56F9C0, dtor 0x56FAF0
 public:
@@ -182,13 +175,17 @@ public:
 struct V3_571B70 {
     float x, z, y;
     V3_571B70() { x = 0; z = 0; y = 0; }
+    void Zero() { x = 0; z = 0; y = 0; }
 };
 struct N_571B70 {                    // 0x124-byte +0xF30 list node
     int f0, f4, f8, fc, f10, f14;
     char name_18[0x100];
     int f118;
-    N_571B70* next_11c;
-    N_571B70* prev_120;
+    struct K_571B70 {
+        N_571B70* next;
+        N_571B70* prev;
+        void Set(N_571B70* p) { next = p; prev = p; }
+    } link_11c;
     N_571B70()
     {
         f0 = 0;
@@ -198,8 +195,7 @@ struct N_571B70 {                    // 0x124-byte +0xF30 list node
         f10 = 0;
         f14 = -1;
         f118 = 0;
-        next_11c = this;
-        prev_120 = this;
+        link_11c.Set(this);
         strcpy(name_18, g_str_no_target_659c64);
         f118 = 0;
     }
@@ -249,7 +245,7 @@ public:
     int feac, feb0, feb4, feb8, febc, fec0, fec4, fec8, fecc; // +EAC
     int fed0[11];               // +ED0 (+EF8 cleared again)
     int fefc[9];                // +EFC
-    struct Q_571B70 { int a, b, c, d; Q_571B70() { a = -1; b = -1; c = 0; d = 0; } } ff20; // +F20
+    int ff20, ff24, ff28, ff2c; // +F20
     N_571B70 nodes_f30;         // +F30
     L_571B70 list_1054;         // +1054
     L_571B70 list_1064;         // +1064
@@ -997,13 +993,13 @@ class TRIBE_Combat_Object;
 #ifndef MATCHED_NATIVE
 // 2026-12-22 wave 7 (14): swap2: nodes_f30 prev before next gives 12 but the binary stores +0x104C
 // (next) first: rejected (store order).
-WIP_FUNC(0x571760)
+MATCH_FUNC(0x571760)
 T_571760::T_571760(int a, int b)
     : B_571760(a, b), f0f0(0), f0f4(0), recCount_a14(0), fa18(0),
       next_group_id_c74(0), group_count_c78(0), fc7c(0), fc80(0), fc84(0), fc88(0), fc8c(0),
       fc90(0), fc94(0), fd08(0), step_d0c(0), fd30(0), fd34(0),
       fea0(-1), fea4(-1), fea8(-1), feac(0), feb0(0), feb4(0), feb8(0), febc(0), fec0(0),
-      fec4(0), fec8(0), fecc(0), f1074(0), f1084(0), f1088(0),
+      fec4(0), fec8(0), fecc(0), ff20(-1), ff24(-1), ff28(0), ff2c(0), f1074(0), f1084(0), f1088(0),
       f1090(0), f1094(0), f1098(0), f109c(0)
 {
     int i;
@@ -1029,10 +1025,10 @@ T_571760::T_571760(int a, int b)
     groups_a1c.prev_3c = &groups_a1c;
     fd38[0x43] = 0;
     fed0[10] = 0;
-    nodes_f30.next_11c = &nodes_f30;
-    nodes_f30.prev_120 = &nodes_f30;
-    list_1054.count = 0;
-    list_1064.count = 0;
+    nodes_f30.link_11c.next = &nodes_f30;
+    nodes_f30.link_11c.prev = &nodes_f30;
+    list_1054.Clear();
+    list_1064.Clear();
 }
 #endif
 
@@ -1045,13 +1041,13 @@ TribeTacticalAIModule* TribeTacticalAIModule::D_571B50(int flags)
     return this;
 }
 
-WIP_FUNC(0x571B70)
+MATCH_FUNC(0x571B70)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 T_571B70::T_571B70(int player, int fd)
     : B_571B70(0, player), f0f0(0), f0f4(0), fc80(0), fd08(0), step_d0c(0), fd30(0), fd34(0),
       fea0(-1), fea4(-1), fea8(-1), feac(0), feb0(0), feb4(0), feb8(0), febc(0), fec0(0),
-      fec4(0), fec8(0), fecc(0), f1074(0),
+      fec4(0), fec8(0), fecc(0), ff20(-1), ff24(-1), ff28(0), ff2c(0), f1074(0),
       f1098(0), f109c(0)
 {
     int n;
@@ -1254,8 +1250,8 @@ T_571B70::T_571B70(int player, int fd)
         for (i = 0; i < 9; i++)
             fefc[i] = 0;
     }
-    list_1054.count = 0;
-    list_1064.count = 0;
+    list_1054.Clear();
+    list_1064.Clear();
     if (g_save_version_6611fc >= 10.97f)
         sub_4BE980(fd, &f1074, 4);
     else
@@ -1263,9 +1259,7 @@ T_571B70::T_571B70(int player, int fd)
     if (g_save_version_6611fc >= 10.99f) {
         sub_4BE980(fd, &pos_1078, 0xc);
     } else {
-        pos_1078.x = 0;
-        pos_1078.z = 0;
-        pos_1078.y = 0;
+        pos_1078.Zero();
     }
     if (g_save_version_6611fc > 11.11f) {
         sub_4BE980(fd, &f1084, 4);
