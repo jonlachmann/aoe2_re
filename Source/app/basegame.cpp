@@ -3393,6 +3393,11 @@ int RGE_Base_Game::CreateFontEx_41EFE0(PTRINT a1, char* a2, int a3, int a4, int 
 MATCH_FUNC(0x41F0C0)
 int RGE_Base_Game::CheckCD_41F0C0(int a1)
 {
+#ifdef MATCHED_NATIVE
+    // the local installation stands for the disc, as in the lifted build (host/overrides.c)
+    (void)a1;
+    return 1;
+#else
     unsigned long serial;
     unsigned long flags;
     unsigned long maxLen;
@@ -3423,6 +3428,7 @@ int RGE_Base_Game::CheckCD_41F0C0(int a1)
                                fsName, 0x100))
         return 0;
     return strcmpi_5FF460(volName, (this->progInfo_24->volume_2fd)) == 0;
+#endif
 }
 
 // 0x41F200 / 0x41F3A0 / 0x41F0C0 / 0x465270 — startup gates. The native build

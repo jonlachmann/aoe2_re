@@ -71,7 +71,7 @@ void RGE_Action_Bird::M_402A40(unsigned char state)
         if (v)
             ((T402AUnitVt*)actor_08)->U_40(v);
         else
-            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((PTRINT)actor_08->master_08) + 0x18));
+            ((T402AUnitVt*)actor_08)->U_40((PTRINT)actor_08->master_08->standing_graphic_18);
         break;
     case 4:
         timer_2C = (float)(rand_5FCA45() * 10 / 32767 + 5);
@@ -79,7 +79,7 @@ void RGE_Action_Bird::M_402A40(unsigned char state)
         if (v)
             ((T402AUnitVt*)actor_08)->U_40(v);
         else
-            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((PTRINT)actor_08->master_08) + 0x18));
+            ((T402AUnitVt*)actor_08)->U_40((PTRINT)actor_08->master_08->standing_graphic_18);
         break;
     default:
         subActions_34->Clear_4058C0();

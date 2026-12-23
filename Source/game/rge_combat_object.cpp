@@ -21,19 +21,20 @@ struct T435EB0Tech { char pad[PAD(0x14c, 396)]; int a_14c; char pad_150[PAD(0x49
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 struct S436B50Ent { short a; short v; };
 struct T435AD0Type {
-    char pad[PAD(4, 8)]; unsigned char kind_4; char pad5[PAD(0x10 - 5, 19)]; short w_10;
+    char pad[PAD(4, 8)]; unsigned char kind_4; char pad5[PAD(0x10 - 5, 23)]; short w_10;
     char pad_12[0x16 - 0x12]; short w_16;
+    NPAD(18, 4)
     PTRINT field_18;                 // +0x18
     char pad_1c[PAD(0x2a - 0x1c, 26)];
     short hp_2a;                  // +0x2A max hit points
-    char pad_2c[PAD(0x4c - 0x2c, 44)];
+    char pad_2c[PAD(0x4c - 0x2c, 32)];
     class RGE_Sound* snd_4c;     // +0x4C damage sound
-    char pad_50[PAD(0xc8 - 0x50, 136)];
+    char pad_50[PAD(0xc8 - 0x50, 144)];
     PTRINT task_c8;                  // +0xC8
     PTRINT task_cc;                  // +0xCC
-    char pad_d0[PAD(0x10c - 0xd0, 64)];
+    char pad_d0[PAD(0x10c - 0xd0, 72)];
     unsigned char b_10c;          // +0x10C
-    char pad_10d[PAD(0x11c - 0x10d, 31)];
+    char pad_10d[PAD(0x11c - 0x10d, 23)];
     PTRINT field_11c;                // +0x11C
     unsigned char armor_kind_120; // +0x120 default armor class
     char pad_121;
@@ -43,16 +44,18 @@ struct T435AD0Type {
     short pad_12a;
     S436B50Ent* ents_12c;         // +0x12C
     short w_130;                  // +0x130 terrain modifier row (-1 none)
-    char pad_132[0x134 - 0x132];
+    char pad_132[PAD(0x134 - 0x132, 6)];
     float f134;                   // +0x134
+    NPAD(138, 4)
     float f138;                   // +0x138
-    char pad_13c[0x144 - 0x13c];
+    char pad_13c[PAD(0x144 - 0x13c, 20)];
     short w_144;                  // +0x144
     short w_146;                  // +0x146
     char pad_148[0x14a - 0x148];
     short w_14a;                  // +0x14A
-    char pad_14c[0x158 - 0x14c];
+    char pad_14c[PAD(0x158 - 0x14c, 32)];
     float f158;                   // +0x158
+    NPAD(15c, 4)
     short w_15c;                  // +0x15C
     short w_15e;                  // +0x15E
 };
