@@ -262,7 +262,7 @@ struct Ext52D2E0 {
     int f1d8;                   // +0x1D8
     NPAD(1dc, 4)
     char p1dc[0x250 - 0x1dc];
-    NPAD(250, 12)
+    NPAD(250, 16)
     unsigned char f250;         // +0x250
 };
 struct Annex52D2E0 { char pad_00[PAD(0x1c4, 616)]; TRIBE_Building_Object* host_1c4; };
@@ -332,6 +332,7 @@ struct Ext52D630 {
     NPAD(220, 4)
     int f220;                   // +0x220
     char p224[0x250 - 0x224];
+    NPAD(250, 4)
     unsigned char f250;         // +0x250
 };
 // v10.64 dropped 3-float block: a zeroing ctor gives the original's immediate stores.

@@ -21,9 +21,9 @@ public:
 class TacticalAIGroup {
 public:
     PTRINT vtbl_00;                  // +0x00 0x629C38
-    char pad_04[0x10 - 0x04];     // +0x04 embedded object (0x4A6E60)
+    char pad_04[PAD(0x10 - 0x04, 28 - 8)];     // +0x04 embedded object (0x4A6E60)
     int f10;                      // +0x10 (embedded +0x0C; 0x5774F0 clears it)
-    char pad_14[0x38 - 0x14];
+    char pad_14[PAD(0x38 - 0x14, 80 - 32)];
     TacticalAIGroup* next_38;     // +0x38
     TacticalAIGroup* prev_3c;     // +0x3C
     int id_40;                    // +0x40

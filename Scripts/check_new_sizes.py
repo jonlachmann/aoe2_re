@@ -3,7 +3,8 @@
 
 A caller often allocates through its own small class with the right 32-bit size. Natively the size is
 sizeof(View), which must be at least the size of every class that uses the object: the class whose
-constructor runs and the other classes that set the same vtable. Needs build/matched/*.ll and bind.json.
+constructor runs and the other classes that set the same vtable. The same goes for local objects: a view
+on the stack must have room for the class whose methods it is passed to. Needs build/matched/*.ll and bind.json.
   check_new_sizes.py            # exit 1 if any are left
 """
 import collections
@@ -23,11 +24,18 @@ B = V.R + "/build/matched/"
 def main():
     bind = json.load(open(B + "bind.json"))
     news = collections.defaultdict(set)                      # ctor symbol -> (size, file)
+    local = collections.defaultdict(set)                     # method symbol -> (view on the stack, file)
     for p in glob.glob(B + "Source_*.ll"):
         at = {}
         for l in open(p, encoding="latin1"):
             if l.startswith("define"):
-                at = {}
+                at, on = {}, {}
+            m = re.search(r'(%\S+) = alloca %"?(?:class|struct)\.([\w:]+)"?,', l)
+            if m:
+                on[m[1]] = m[2]
+            m = re.search(r"@(_ZN\w+)\(ptr[^%,]*(%[\w.]+)", l)
+            if m and m[2] in on:
+                local[m[1]].add((on[m[2]], os.path.basename(p)[7:-3]))
             m = re.search(r"(%\S+) = .*@_Znwm\(i64 noundef (\d+)\)", l)
             if m:
                 at[m[1]] = int(m[2])
@@ -68,7 +76,15 @@ def main():
             for c in same:
                 if rec[c][2] > size and rec[c][1] >= guest:
                     out.append("%s: %s allocates %d, %s needs %d (32-bit size 0x%X)" % (f, sym, size, c, rec[c][2], rec[c][1]))
-    print("\n".join(out))
+    for sym, uses in sorted(local.items()):
+        cls = ((bind.get(sym) or {}).get("body") or "").split("(")[0].rpartition("::")[0].split(" ")[-1]
+        same = {c for c in {cls} | vt.get(of.get(cls), set()) if c in rec}
+        for view, f in sorted(uses):
+            for c in same:
+                if view in rec and view != c and rec[c][2] > rec[view][2] and rec[c][1] <= rec[view][1]:
+                    out.append("%s: local %s has %d bytes, %s in %s needs %d (32-bit 0x%X, 0x%X)" % (
+                        f, view, rec[view][2], c, bind[sym]["body"].split("(")[0], rec[c][2], rec[view][1], rec[c][1]))
+    print("\n".join(dict.fromkeys(out)))
     print("%d too small, %d constructors looked at, %d without a known class" % (len(out), len(news), unknown))
     sys.exit(1 if out else 0)
 

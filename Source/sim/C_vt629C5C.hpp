@@ -258,7 +258,7 @@ public:
     T629C5CList list_36d8;        // +0x36D8 enemy unit ids
     char pad_36e8[PAD(0x3720 - 0x36e8, 72)];
     T629C5CRes res_3720;          // +0x3720
-    char pad_3721[PAD(0x5278 - 0x3721, 7303)];
+    char pad_3721[PAD(0x5278 - 0x3721, 7319)];
     T629C5CRetask* retask_5278; // +0x5278
     RGE_Static_Object* Get_410F20(PTRINT id);
     RGE_Static_Object* Find_410F40(int id, int t10, int t16, int player, int v, int g1,

@@ -1970,7 +1970,7 @@ int Get_5566D0(int b)
 MATCH_FUNC(0x5566F0)
 int Get_5566F0()
 {
-    return *(int*)(((char*)ADDR(g_741f5c)) + OFF(TribeTacticalAIModule, 0x1074, 4400));
+    return *(int*)(((char*)ADDR(g_741f5c)) + OFF(TribeTacticalAIModule, 0x1074, 4416));
 }
 
 MATCH_FUNC(0x556700)

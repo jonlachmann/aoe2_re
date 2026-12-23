@@ -70,10 +70,10 @@ public:
     T550C70Item(T5502B0Node* n);         // 0x40B5A0
     VDTOR(T550C70Item);              // 0x40B5E0
     void SetIndex_5BE8D0(PTRINT type);
-    char pad_04[0x6c - 4];
+    char pad_04[PAD(0x6c - 4, 112 - 8)];
     T550C70Item* next_6c;                // +0x6C
     T550C70Item* prev_70;                // +0x70
-    char pad_74[0x80 - 0x74];
+    char pad_74[PAD(0x80 - 0x74, 144 - 128)];
 };
 #include "sim/C_vt627094.hpp"   // folded: T550C70Zone
 #define V550C70(n) virtual void v550c70_##n();

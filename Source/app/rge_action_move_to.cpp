@@ -458,6 +458,11 @@ void RGE_Action_Move_To::SetState_4075D0(int s)
 MATCH_FUNC(0x407650)
 char RGE_Action_Move_To::Update_407650()
 {
+#ifdef MATCHED_NATIVE
+    // A target that died in the last turn is freed by now; the original reads its state from the freed memory.
+    if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18))
+        target_10 = 0;
+#endif
     if ((((RGE_Static_Object*)target_10) != 0 && ((RGE_Static_Object*)target_10)->object_state_48 >= 7) ||
         (targetId_18 != -1 && ((RGE_Static_Object*)actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)) == 0))
     {

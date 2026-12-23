@@ -1071,11 +1071,11 @@ extern char g_default_scn_name_740698[];
 // the units tab for `kind` (1: buildings, 2: units, 3: techs) from the
 // player's +0x16C0 tables and the scenario's per-player disabled ids of
 // player `player`; 0 without the player's tables.
-struct T514980Rec1 { int id; char pad_04[0x88 - 4]; };
-struct T514980Rec2 { int id; char pad_04[0x7c - 4]; };
-struct T514980Rec3 { int id; char pad_04[0x84 - 4]; };
+struct T514980Rec1 { int id; char pad_04[PAD(0x88 - 4, 156)]; };
+struct T514980Rec2 { int id; char pad_04[PAD(0x7c - 4, 132)]; };
+struct T514980Rec3 { int id; char pad_04[PAD(0x84 - 4, 156)]; };
 struct T514980Lists {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     unsigned char count_8; char pad_09[3]; T514980Rec1* recs_c;
     unsigned char count_10; char pad_11[3]; T514980Rec2* recs_14;
     unsigned char count_18; char pad_19[3]; T514980Rec3* recs_1c;

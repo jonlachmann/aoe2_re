@@ -1104,6 +1104,9 @@ void TribeTacticalAIModule::Reassign_582C10(int slot)
 MATCH_FUNC(0x582CE0)
 char S57BAC0::Keep_582CE0(S57BAC0Ent* e, int* tried, unsigned long t0)
 {
+#ifdef MATCHED_NATIVE
+    if (e->slot >= 0)       // the original writes tried[-1] for a villager without a job
+#endif
     tried[e->slot] = 1;
     int r = Assign_57CCA0(e->id, e->slot, 0, t0, 0);
     if (r == 1)

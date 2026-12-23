@@ -8,7 +8,7 @@ real class, which Scripts/types/collect.py finds for each view (run it first), a
 -w writes the pads (-c REGEX: only for views of these classes) and widens int fields that are pointers in the real class; without it only the differences
 are listed. Run it again after a class changed; no output means that every mapped view agrees.
 Reported and not fixed: a pointer in the view that the real class has as an int or not at all, and fields
-that no pad can move.
+that no pad can move. -r lists the views without a class with the place that points to them.
 """
 import collections, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -136,6 +136,15 @@ def place(c, o):
     if (o - o32) % a[0] == 0:
         return o64 + (o - o32) // a[0] * b[0], t, n
     return None
+
+
+def linear(c, o):
+    """is offset o of class layout c inside a pad with the same size in both builds (nothing in it grows)?"""
+    q = [f for f in c[0] if f[0] <= o]
+    if not q or not PADN.match(q[-1][3]) or q[-1][3].startswith("npad_"):
+        return False
+    a, b = size(q[-1][4], 0), size(q[-1][2], 1)
+    return bool(a and b and a == b and o < q[-1][0] + a[0] * a[1])
 
 
 def base_pad(db, key, name, val, more):
@@ -377,8 +386,8 @@ def main():
                             shift = want - o64
                     prev_pad = None
                     continue
-            if PADN.match(p[2]):
-                prev_pad = None                     # inside a pad of the real class: nothing to compare
+            if PADN.match(p[2]) and (own or isptr(t) or not linear(real[x][1], o32)):
+                prev_pad = None                     # inside a pad that hides pointers: nothing to compare
                 continue
             want = p[0]
             if not PADN.match(p[2]):
@@ -468,6 +477,14 @@ def main():
         if "(widened)" not in t:
             print("  %s [%s] %s" % (k.replace("Source/", ""), c, t))
     offsets(real, find, write, args)
+    if "-r" in sys.argv:                            # where the views without a class are pointed to from
+        for key, c in sorted(cls_of.items()):
+            for o32, o64, t, n, t32 in (layout(key) or [[]])[0]:
+                m = re.match(r"^(?:class |struct )?(\w+) \*+$", t)
+                k = m and [k for k in names.get(m[1], []) if k in nomap]
+                x, p = find(c, o32) if k else (None, None)
+                if k:
+                    print("  %s: %s +0x%X is %s" % (k[0].replace("Source/", ""), x or c, o32, p and p[1:]))
     json.dump(nomap, open(R + "/build/matched/view_nomap.json", "w"), indent=1)
     print("%d views with fields and pads have no class (build/matched/view_nomap.json)" % len(nomap))
 

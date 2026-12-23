@@ -188,13 +188,13 @@ typedef int (__cdecl *Sprintf8_629B74)(char*, char*, char*, char*, int, char*, c
 // 0x56EF40 — save: the module fields, the strategy name (length + bytes) and
 // the three strategic-number lists (count, then each entry).
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-static inline PTRINT& Ref_56EF40(List55FA40& l, int i)
+static inline int& Ref_56EF40(List55FA40& l, int i)
 {
     if (i > l.cap - 1)
         l.Grow(i + 1);
     return *(i + l.data);
 }
-static inline PTRINT& At2_56EF40(List55FA40& l, int i)
+static inline int& At2_56EF40(List55FA40& l, int i)
 {
     if (i > l.cap - 1)
         l.Resize_440A20(i + 1);
@@ -687,7 +687,7 @@ void TribeStrategyAIModule::SetAi_56EEF0(Ai629B74* ai, int noScript)
 MATCH_FUNC(0x56EF40)
 int TribeStrategyAIModule::Save_56EF40(int fd)
 {
-    PTRINT v;
+    int v;
     char buf[260];
     int i;
     sub_4BEBD0(fd, &f0f4, 4);
@@ -843,7 +843,7 @@ void TribeStrategyAIModule::Refresh_56F470(int arg)
 #pragma function(strcpy)
 // 0x56F940 — List55FA40: element i, growing the storage to fit it.
 MATCH_FUNC(0x56F940)
-PTRINT* List55FA40::At_56F940(int i)
+int* List55FA40::At_56F940(int i)
 {
     if (i > cap - 1)
         Grow(i + 1);

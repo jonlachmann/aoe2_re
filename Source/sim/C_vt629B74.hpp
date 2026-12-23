@@ -35,7 +35,7 @@ class RGE_Player;
 struct Ai629B74 {
     char pad_00[PAD(0xf0, 256)];
     RGE_Player* player_f0; // +0x0F0 (+0x84 victory conditions, 0x56E5E0)
-    char pad_f4[PAD(0x5278 - 0xf4, 21520)];
+    char pad_f4[PAD(0x5278 - 0xf4, 21536)];
     Player629B74* player_5278;    // +0x5278
 };
 

@@ -434,7 +434,7 @@ class Player55F170 { public: char pad_00[PAD(0xf0, 256)]; Types55F170* f0f0; Rec
 
 // 0x55F1B0 — the build record (0x56C0A0) for entry id's +0x30 key of the
 // civ table (+0xF0 -> +0x8C -> +0x1F4); its +4 value or -1.
-struct Item55F1B0 { char pad_00[0x30]; short f30; char pad_32[0x44 - 0x32]; };
+struct Item55F1B0 { char* name_00; char pad_04[0x30 - 4]; short f30; char pad_32[0x44 - 0x32]; };
 struct Tab55F1B0 { Item55F1B0* items; };
 struct Civ55F1B0 { char pad_00[PAD(0x1f4, 680)]; Tab55F1B0* f1f4; };
 class Types55F1B0 { public: char pad_00[PAD(0x8c, 168)]; Civ55F1B0* f8c; };
@@ -475,7 +475,7 @@ struct Player55F200 {
     Block55F200 block_1030;     // +1030
     char pad_1031[PAD(0x40e4 - 0x1031, 12847)];
     Attr55FA40 attrs;           // +40E4
-    char pad_41ec[PAD(0x5278 - 0x41ec, 4424)];
+    char pad_41ec[PAD(0x5278 - 0x41ec, 4440)];
     Ctx55F200* ctx_5278;        // +5278
 };
 class V55F200 : public C_cluster_55FA40 {
@@ -519,7 +519,7 @@ static inline int H_55F200(VisGrid* g) { return g->h_18; }
 struct Tile55F850 { char pad_00[5]; unsigned char b5; char pad_06[PAD(0x1c - 6, 34)]; };
 #include "ui/C_vt6213C0.hpp"   // folded: Map531470, Map531960, Map55F850, T48DA30Map
 struct Ctx55F850 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
-struct Player55F850 { char pad_00[PAD(0x5278, 21784)]; Ctx55F850* ctx_5278; };
+struct Player55F850 { char pad_00[PAD(0x5278, 21800)]; Ctx55F850* ctx_5278; };
 
 // 0x55F910 — lazily cache a value from a global-ish chain, field at 171.
 
@@ -1250,25 +1250,25 @@ TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
     return this;
 }
 
-static inline PTRINT Max_55B520(PTRINT a, PTRINT b) { return a > b ? a : b; }
-static inline void Grow_55B520(List55FA40* l, PTRINT n)
+static inline int Max_55B520(int a, int b) { return a > b ? a : b; }
+static inline void Grow_55B520(List55FA40* l, int n)
 {
-    PTRINT nc;
+    int nc;
     if (n < l->cap)
         nc = n;
     else
         nc = Max_55B520(l->cap + 32, n);
-    PTRINT* p = (PTRINT*)new_5F8F60(nc * (int)sizeof(PTRINT));
+    int* p = (int*)new_5F8F60(nc * (int)sizeof(int));
     if (!p)
         return;
     for (int j = 0; j < l->cap && j < nc; j++)
         p[j] = l->data[j];
-    PTRINT* old = l->data;
+    int* old = l->data;
     free_5F90B0(old);
     l->data = p;
     l->cap = nc;
 }
-static inline void Add_55B520(List55FA40* l, PTRINT v)
+static inline void Add_55B520(List55FA40* l, int v)
 {
     if (l->Contains(v))
         return;
@@ -1859,7 +1859,7 @@ int C_cluster_55FA40::Save_55D920(int fd)
     int i;
     int j;
     int k;
-    PTRINT v;
+    int v;
     sub_4BEBD0(fd, &f104, 4);
     sub_4BEBD0(fd, &f1a8, 4);
     for (i = 0; i < 40; i++)
@@ -3156,7 +3156,7 @@ fail0:
     }
     int zone = 0;
     if (u)
-        zone = *(int*)((char*)u + OFF(TRIBE_Master_Combat_Object, 0xb0, 232));
+        zone = *(int*)((char*)u + OFF(C_vt61D324, 0xb0, 188));
     if (st->state_10c == 0) {
         st->zone_128 = -1;
         RGE_Static_Object* tc = (RGE_Static_Object*)player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
