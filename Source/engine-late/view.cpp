@@ -1952,23 +1952,9 @@ void RGE_View::Sub_5D45E0(int force)
 // 8-aligned pixel delta, advances the ring-buffer origin (+0x2E4/+0x2E8) and
 // records the up-to-two exposed strips as dirty rects (+0x2B4..+0x2DC).
 // Catalog size 1247 is short: the body runs to 0x5D4DA6 (+ switch tables).
-// WIP: register allocation in the delta/align block — original dy in bx, dx in cx,
-// zero in edi (ours dx/dy in ax/dx), old_tx/old_sx in bx/esi (ours si/ebx), dst at
-// [esp+0x40] (ours 0x50). The scroll stores go through int* so pnl_wid/pnl_hgt are
-// re-read in the branches as in the original. Tail from the 460D40 call on matches.
-// Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// guided search 2026-12-17: blk 129 -> 100 via `src` (L1768) declared at the top of the block at L1799
-// 2026-12-22 (wave 7, 100): the frame slots differ: the original has r2/src/dst/r1 at frame 0x10/0x20/0x30/0x40
-// (dst before r1), ours r2/src/r1/dst (slotlog refs r2 37, src 18, r1 15, dst 14). Extra dst reads
-// (`width_14 - dst.left` for `- dx`) fold away (identical bytes).
-// 2026-12-22 wave 9 (100, analysis): frame > 0x80, so slots sort by refs*1000/size: the original's
-// final code has dst 16 refs / r1 15 (ours dst 14: dst = 875 < r1 = 937). The 2 missing dst refs are the
-// original's reloads of dst.right (and src.right) in the overlap test, i.e. register pressure there
-// (dx/dy in cx/bx). Diagnostic only: an alias-breaking `((int*)&dst)[3] = height - 1;` makes C2 reload one
-// dst field and flips the slot order to the original's (100 -> 77; a cast workaround, not applied).
-// 2026-12-23 wave 11 (100 -> 14): dx/dy rounding as `if (dx > 0) adj = (dx & ~7) - dx; else ((dx + 7) & ~7) - dx`,
-// sizes written out at each use instead of w/h locals. Left: the two negative arms load the size after dx.
-WIP_FUNC(0x5D46C0)
+// 2026-12-23 (wave 11, 100 -> 0): dx/dy rounding with a full expression per arm, sizes written out at each use
+// (no w/h locals), and in the two negative arms dst.left = 0, dst.right before src.left = -dx.
+MATCH_FUNC(0x5D46C0)
 void RGE_View::Draw_5D46C0()
 {
     TRect r2;
@@ -2040,9 +2026,9 @@ void RGE_View::Draw_5D46C0()
                     dst.right = dst.left + (this->width_14 - dx) - 1;
                     src.right = src.left + (this->width_14 - dx) - 1;
                 } else {
-                    src.left = -dx;
                     dst.left = 0;
                     dst.right = dst.left + (this->width_14 + dx) - 1;
+                    src.left = -dx;
                     src.right = src.left + (this->width_14 + dx) - 1;
                 }
                 if (dy >= 0) {
@@ -2051,9 +2037,9 @@ void RGE_View::Draw_5D46C0()
                     dst.bottom = dst.top + (this->height_18 - dy) - 1;
                     src.bottom = src.top + (this->height_18 - dy) - 1;
                 } else {
-                    src.top = -dy;
                     dst.top = 0;
                     dst.bottom = dst.top + (this->height_18 + dy) - 1;
+                    src.top = -dy;
                     src.bottom = src.top + (this->height_18 + dy) - 1;
                 }
 
