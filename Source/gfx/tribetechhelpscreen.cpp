@@ -2838,6 +2838,9 @@ static inline int Top_455D00(TribeTechHelpScreen* s, int i, int cur)
 // 2026-12-23 wave 12 (12, unchanged): written blind, same logic as below. About 10000 bodies. A helper returning a found
 // flag gives the original's zero register, but the lower scores (10) dropped the `t < 0` test. `hi = 0` first has the
 // original's block structure (two -1 arms) at 21.
+// 2026-12-23 wave 12, sweep lead (12, unchanged): the lead at 6 is wrong, it stores 0 instead of the group number. Two residues
+// are left and no body has both right: the zero register at the last loop's test, and h + t formed before `t < 0`. A helper that
+// returns found (with `if (!found) t = -1`) gives the second one and the original's block layout, but at 21.
 WIP_FUNC(0x455D00)
 void TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -4447,6 +4450,10 @@ done:
 // 2026-12-23 wave 12 (75, unchanged): the row return does include the rows base ([esp+14] after four pops is [esp+24]).
 // In the original ebp only holds split temps and loop 2's row pointer is coloured before x0 / y0 (eax, loop 1's in
 // edx). About 1700 more bodies (point by struct or pointer, range and point-in-box inlines): nothing below 75.
+// 2026-12-23 wave 12 (75 -> 66): the frame is now the original's 0x1c and x is reloaded at the compares. hx / hy live in the
+// block, hy = 0 stands before the kind test, the x test of the second loop spells the sum out and y0 + height is not named.
+// Left: colour order (loop 1's cell pointer edx, ours esi; loop 2's eax, ours edi), and the original computes both y0 + height
+// sums before the tests (naming them gives 71). About 11000 bodies.
 WIP_FUNC(0x4596A0)
 int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 {
@@ -4456,11 +4463,10 @@ int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
             int hx = 0;
             int hy = 0;
             int y0 = cols_7fc[i].f294 + fee8 + fdc4;
-            int y1 = y0 + fe48;
             int x0 = cols_7fc[i].f290 + fee4 + fdc0;
             if (x0 <= x && x <= x0 + fe4c)
                 hx = 1;
-            if (y0 <= y && y <= y1)
+            if (y0 <= y && y <= y0 + fe48)
                 hy = 1;
             if (hx == 1 && hy == 1)
                 return (int)&cols_7fc[i].f10;
@@ -4469,15 +4475,13 @@ int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
     for (i = 0; i < rowCount_800; i++) {
         for (int r = 0; r < 5; r++) {
             for (int k = 0; k < 5; k++) {
+                int hy = 0;
                 if (rows_804[i].cell[r][k].kind_204 != 0) {
                     int hx = 0;
-                    int hy = 0;
                     int y0 = rows_804[i].cell[r][k].f284 + fee8 + fdc4;
-                    int y1 = y0 + fe50;
-                    int x0 = rows_804[i].cell[r][k].f280 + fee4 + fdc0;
-                    if (x0 <= x && x <= x0 + fe54)
+                    if (rows_804[i].cell[r][k].f280 + fee4 + fdc0 <= x && x <= rows_804[i].cell[r][k].f280 + fee4 + fdc0 + fe54)
                         hx = 1;
-                    if (y0 <= y && y <= y1)
+                    if (y0 <= y && y <= y0 + fe50)
                         hy = 1;
                     if (hx == 1 && hy == 1)
                         return (int)&rows_804[i].cell[r][k];
