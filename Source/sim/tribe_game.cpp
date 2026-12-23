@@ -2590,7 +2590,7 @@ int TRIBE_Game::Save_5B59C0(char* name)
     return 1;
 }
 
-#define U_5B5AB0(o) (*(unsigned long*)((char*)this + (o)))
+#define U_5B5AB0(o) (*(unsigned*)((char*)&this->field_534 + (o) - 0x534))   // a counter by its VC6 offset
 MATCH_FUNC(0x5B5AB0)
 void TRIBE_Game::TimingStats_5B5AB0()
 {
@@ -4712,7 +4712,7 @@ int TRIBE_Game::Set_5BB000(int a2, int a3)
         if (a3 == 1)
             a3 = a2;
     }
-    ((char*)this)[a2 + 4636] = a3;
+    array_121C[a2] = a3;
     return a2;
 }
 
@@ -4739,11 +4739,10 @@ MATCH_FUNC(0x5BB080)
 void TRIBE_Game::SetRecord_5BB080(int a1, char* a2)
 {
     if (a2 == 0) {
-        *((char*)this + a1 * 0x1f + 0x10a8) = 0;
+        records_10A8[a1][0] = 0;
     } else {
-        char* rec = (char*)this + a1 * 0x1f;
-        strncpy_5FCB40(rec + 0x10a8, a2, 0x1e);
-        *(rec + 0x10c6) = 0;
+        strncpy_5FCB40(records_10A8[a1], a2, 0x1e);
+        records_10A8[a1][0x1e] = 0;
     }
 }
 
@@ -5641,8 +5640,8 @@ MATCH_FUNC(0x5BCA10)
 void TRIBE_Game::M_5BCA10(int a1, int a2)
 {
     PTRINT e = this->drawArea_6C;
-    int b = *(int*)(e + PAD(0x18, 48));
-    int c = *(int*)(e + PAD(0x1c, 52));
+    int b = ((TDrawArea*)e)->Width;
+    int c = ((TDrawArea*)e)->Height;
     RGE_Base_Game::Resize_421FC0(a1, a2);
     if (a1 != b || a2 != c)
     {

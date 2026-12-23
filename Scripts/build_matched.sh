@@ -170,6 +170,10 @@ if [ -f "${AOE_BIN:-$R/reference/AOE2.EXE}" ] && "$R/venv/bin/python" -c "import
   fi
 fi
 
+# The world test (AOE_TEST_WORLD) uses the matched classes.
+"$CC" -x c++ -std=c++98 -w -O1 -g $SEM -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
+    -I"$R/Source" -c "$R/Source/host/world_test.cpp" -o "$B/world_test.o" || echo "world test: FAILED"
+
 # Standard matched objects only (exclude generated glue/extra probes).
 OBJ=""
 for o in "$B"/*.o; do
@@ -334,10 +338,6 @@ else
   echo "globals exec probe: FAILED"
   head -8 "$B/link_globals_exec.err"
 fi
-
-# The world test (AOE_TEST_WORLD) uses the matched classes.
-"$CC" -x c++ -std=c++98 -w -O1 -g $SEM -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
-    -I"$R/Source" -c "$R/Source/host/world_test.cpp" -o "$B/world_test.o" || echo "world test: FAILED"
 
 # Stage 5: link every matched object into one executable. Names no object defines are bound to
 # the body at the same address, or become stubs that report themselves (native_bind.py).

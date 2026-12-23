@@ -185,12 +185,12 @@ static void Copy(const Edit& e)
     if (!out.empty())
         SDL_SetClipboardText(out.c_str());
 }
-static void Paste(int h)
+// the clipboard's text in Windows-1252; only its first line unless multi
+static std::string ClipText(bool multi)
 {
     char* clip = SDL_GetClipboardText();
     std::string in;
     const char* p = clip;
-    bool multi = Get(h)->multi;
     while (Uint32 c = p ? SDL_StepUTF8(&p, 0) : 0) {
         if (c == '\r')
             continue;
@@ -204,8 +204,24 @@ static void Paste(int h)
             in += (char)c;
     }
     SDL_free(clip);
+    return in;
+}
+static void Paste(int h)
+{
+    std::string in = ClipText(Get(h)->multi);
     if (!in.empty())
         Replace(h, in);
+}
+
+// the clipboard as the game's own input panel reads it (format 1 = text)
+extern "C" int IsClipboardFormatAvailable(unsigned format) { return format == 1 && SDL_HasClipboardText(); }
+extern "C" int OpenClipboard(void*) { return 1; }
+extern "C" int CloseClipboard() { return 1; }
+extern "C" void* GetClipboardData(unsigned)
+{
+    static std::string text;   // stays valid until the next call; GlobalLock returns its argument
+    text = ClipText(true);
+    return (void*)text.c_str();
 }
 
 static void Key(int h, Edit& e, int vk)
