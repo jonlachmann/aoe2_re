@@ -7,13 +7,7 @@
 
 class C_cluster_472AA0 {
 public:
-    char pad_00[4];
-    int groupCount_4;                  // +0x04 command-name count
-    int rowCount_8;                  // +0x08 hotkey row count
-    int** rows_c;                // +0x0C row block table (12-byte cells)
-    int* rowCap_10;                // +0x10 per-row cell counts
-    char* playerName_14;               // +0x14 player-name buffer
-    int* groupNames_18;                // +0x18 command-name id table
+#include "game/hotkey_table_fields.inc"
 
     char LoadPlayer_472B20(int a1, PTRINT a2);   // load player HKI data into +0x14
     void Clear_472B00();

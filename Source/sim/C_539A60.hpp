@@ -7,7 +7,7 @@
 
 class S472AA0Base {
 public:
-    char pad_00[0x1c];
+#include "game/hotkey_table_fields.inc"
     S472AA0Base(int a1, PTRINT a2);
     ~S472AA0Base();
 };

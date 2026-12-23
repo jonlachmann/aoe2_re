@@ -16,30 +16,7 @@ extern T473390Key g_hotkey_key_66db60;
 // was C_global_6645C4
 class THotkeyTable {
 public:
-    char pad_00[4];
-    int groupCount_4;                  // +0x04 count
-    int rowCount_8;                  // +0x08 row count
-    int** rows_c;                // +0x0C block pointer table
-    int* rowCap_10;                // +0x10 row capacity table
-    char pad_14[0x18 - 0x14];
-    int* groupNames_18;                  // +0x18 table base
-    char pad_1c[0x11c - 0x1c];
-    int field_11c;                // +0x11C
-    int field_120;                // +0x120
-    char pad_124[0x128 - 0x124];
-    unsigned char array_128[9];   // +0x128
-    char pad_131[0x134 - 0x131];
-    int slot_134;                // +0x134
-    char pad_138[0x13c - 0x138];
-    unsigned char field_13c;      // +0x13C
-    char f_13d;  // +0x13D aka b_13d
-    char f_13e;  // +0x13E aka b_13e
-    char pad_13F[0x15];
-    PTRINT field_154;                // +0x154
-    char pad_158_2[0x1C];
-    int f_174;  // +0x174 aka field_174
-    char pad_178[0x154];
-    int field_2cc;                // +0x2CC
+#include "game/hotkey_table_fields.inc"
 
     int Find_472FB0(int row, int value, unsigned char f8, unsigned char f9,
                     unsigned char fa);

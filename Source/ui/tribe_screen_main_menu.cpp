@@ -600,7 +600,8 @@ public:
 };
 
 // ---- from Source/ui/C_cluster_4EE210.cpp
-#include "C_cluster_4EE210.hpp"
+#include "sim/C_cluster_520CE0.hpp"
+#include "ui/S498DC0.hpp"   // the music system
 #include "matched_mem.h"
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -1654,24 +1655,24 @@ int TRIBE_Screen_Main_Menu::Key_4EE0A0(int key, int a2, int alt, int ctrl, int s
 MATCH_FUNC(0x4EE210)
 void Free_4EE210()
 {
-    TSound_Driver* sub = (((T4EE210Global*)ADDR(g_game_6645c4)))->sound_driver_90;
+    TSound_Driver* sub = g_game_6645c4->soundManager_90;
     if (sub == 0)
         return;
-    if ((((T4EE210Global*)ADDR(g_game_6645c4)))->field_8 == -1)
-        (((T4EE210Global*)ADDR(g_game_6645c4)))->field_8 = sub->LoadEx_521090((PTRINT)g_str_stream_open_mp3_654658, 0, 0, 8);
-    if ((((T4EE210Global*)ADDR(g_game_6645c4)))->field_c == -1)
-        (((T4EE210Global*)ADDR(g_game_6645c4)))->field_c = sub->LoadEx_521090((PTRINT)g_str_stream_town_mp3_654648, 0, 0, 8);
+    if (g_game_6645c4->sound_08 == -1)
+        g_game_6645c4->sound_08 = sub->LoadEx_521090((PTRINT)g_str_stream_open_mp3_654658, 0, 0, 8);
+    if (g_game_6645c4->sound_0C == -1)
+        g_game_6645c4->sound_0C = sub->LoadEx_521090((PTRINT)g_str_stream_town_mp3_654648, 0, 0, 8);
     if (g_740690 != 0)
         return;
-    if ((((T4EE210Global*)ADDR(g_game_6645c4)))->field_84 != 0)
+    if (g_game_6645c4->music_84 != 0)
     {
-        int v = ((T4EE210Gate*)(((T4EE210Global*)ADDR(g_game_6645c4)))->field_84)->field_254;
+        int v = ((TMusic_System*)g_game_6645c4->music_84)->volume_254;
         if (v > -0x2328)
         {
-            (((T4EE210Global*)ADDR(g_game_6645c4)))->sound_driver_90->SetVolume_521780(
-                (((T4EE210Global*)ADDR(g_game_6645c4)))->field_8, v);
-            (((T4EE210Global*)ADDR(g_game_6645c4)))->sound_driver_90->Play_5215F0(
-                (((T4EE210Global*)ADDR(g_game_6645c4)))->field_8);
+            g_game_6645c4->soundManager_90->SetVolume_521780(
+                g_game_6645c4->sound_08, v);
+            g_game_6645c4->soundManager_90->Play_5215F0(
+                g_game_6645c4->sound_08);
         }
     }
     g_740690 = 1;

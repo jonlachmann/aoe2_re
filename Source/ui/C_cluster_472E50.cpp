@@ -10,17 +10,17 @@ MATCH_FUNC(0x472E50)
 int C_cluster_472E50::GetKey_472E50(int row, int col, unsigned char* f8,
                                  unsigned char* f9, unsigned char* fa)
 {
-    if (row < 0 || row >= rowCount_08 || col < 0 || col >= rowCap_10[row])
+    if (row < 0 || row >= rowCount_8 || col < 0 || col >= rowCap_10[row])
         return 0;
-    *f8 = rows_0c[row][col].flag_8;
-    *f9 = rows_0c[row][col].flag_9;
-    *fa = rows_0c[row][col].flag_a;
+    *f8 = ((T472E50Cell**)rows_c)[row][col].flag_8;
+    *f9 = ((T472E50Cell**)rows_c)[row][col].flag_9;
+    *fa = ((T472E50Cell**)rows_c)[row][col].flag_a;
     int flags = 0;
-    if (rows_0c[row][col].flag_8)
+    if (((T472E50Cell**)rows_c)[row][col].flag_8)
         flags = 0x40000000;
-    if (rows_0c[row][col].flag_9)
+    if (((T472E50Cell**)rows_c)[row][col].flag_9)
         flags |= 0x20000000;
-    if (rows_0c[row][col].flag_a)
+    if (((T472E50Cell**)rows_c)[row][col].flag_a)
         flags |= 0x10000000;
-    return rows_0c[row][col].value | flags;
+    return ((T472E50Cell**)rows_c)[row][col].value | flags;
 }

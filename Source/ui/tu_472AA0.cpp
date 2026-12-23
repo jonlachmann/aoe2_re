@@ -46,7 +46,6 @@ extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
 #include "matched_mem.h"
 
 // 0x472AF0 — install the vtable at 0x620B74 and forward to 0x472DE0.
-extern void sub_472DE0();
 
 // Scalar deleting destructor wrappers.
 
@@ -75,7 +74,7 @@ MATCH_FUNC(0x472AF0)
 void C_vt620B74::M_472AF0()
 {
     SET_VTABLE(this, 620B74);
-    sub_472DE0();
+    ((C_cluster_472AA0*)this)->Free_472DE0();
 }
 
 MATCH_FUNC(0x472B00)

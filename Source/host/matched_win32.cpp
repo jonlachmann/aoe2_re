@@ -363,3 +363,11 @@ long sub_5ED9FA(long) { return 0; }            // ImmGetDefaultIMEWnd
 void sub_5ED9F4(int, int, int, int) {}         // ImmNotifyIME
 void sub_5ED9EE(void*, int) {}                 // ImmReleaseContext
 extern "C" int ImmGetOpenStatus(void*) { return 0; }
+extern "C" int SetRect(int* r, int l, int t, int rt, int b)
+{
+    r[0] = l;
+    r[1] = t;
+    r[2] = rt;
+    r[3] = b;
+    return 1;
+}

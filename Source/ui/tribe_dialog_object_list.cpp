@@ -4,7 +4,6 @@
 #include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 
-struct T6234C8G { char pad[0x424]; short field_424; };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 #ifndef MATCHED_NATIVE   // probe TU: ctor/deleting dtor call out, guest-only
@@ -252,7 +251,7 @@ short TRIBE_Dialog_Object_List::CurrentId_4BDE70()
     switch (mode_81c)
     {
     case 1:
-        return ((T6234C8G*)ADDR(g_game_6645c4))->field_424;
+        return g_game_6645c4->field_424;
     }
     return -1;
 }

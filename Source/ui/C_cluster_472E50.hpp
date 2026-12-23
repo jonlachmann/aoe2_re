@@ -17,10 +17,8 @@ struct T472E50Cell {
 
 class C_cluster_472E50 {
 public:
-    char pad_00[0x08];
-    int rowCount_08;                  // +0x08 row count
-    T472E50Cell** rows_0c;        // +0x0C row pointer array
-    int* rowCap_10;                 // +0x10 per-row count array
+#include "game/hotkey_table_fields.inc"
+
     int GetKey_472E50(int row, int col, unsigned char* f8, unsigned char* f9,
                    unsigned char* fa);
     int Hotkey_53A960(int id);   // moved from THotkeyTable (rename.py)

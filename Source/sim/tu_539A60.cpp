@@ -35,6 +35,7 @@ C_539A60::C_539A60(int a1, PTRINT a2) : S472AA0Base(a1, a2)
 // Scalar deleting destructor wrappers.
 
 #include "sim/C_vt627D48.hpp"
+#include "ui/C_vt620B74.hpp"
 MATCH_FUNC(0x539AD0)
 C_vt627D48* C_vt627D48::D_539AD0(int flags)
 {
@@ -45,10 +46,9 @@ C_vt627D48* C_vt627D48::D_539AD0(int flags)
 }
 
 // 0x539AF0 — destructor: reinstall vtable 0x627D48, then the 0x620B74 base dtor (0x472AF0).
-extern void sub_472AF0();
 MATCH_FUNC(0x539AF0)
 void C_vt627D48::Dtor_539AF0()
 {
     SET_VTABLE(this, 627D48);
-    sub_472AF0();
+    ((C_vt620B74*)this)->M_472AF0();
 }
