@@ -5,7 +5,6 @@
 
 // 0x543310 — ctor (unit, type, target): base action 0x409600(unit, 1),
 // vptr 0x6288B8, code 0x6E; aims at a live target's position.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T543310Master
 #include "app/C_vt61CAB4.hpp"
 class T543310Target {
@@ -112,7 +111,6 @@ C_vt6288B8_543310::C_vt6288B8_543310(void* unit, void* type, T543310Target* targ
         f40 = target->master_08->cls_16;
     }
 }
-#endif
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x5433C0 — five-argument constructor wrapper with constant defaults +0x40..+0x54.
@@ -187,7 +185,6 @@ void TRIBE_Action_Hunt::Done_543480(unsigned char ok)
         SetState_4015F0(3);
 }
 
-#ifndef MATCHED_NATIVE
 #include <math.h>
 // 0x543560 — vtable +0x5C set state: clear the sub-actions, then per state
 // queue a move/attack sub-action (11/15 to the point, 4/8 to the target or the
@@ -425,7 +422,6 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
         break;
     }
 }
-#endif
 
 // 0x543ED0 — vtable update (builder/repair-style action): drop vanished or
 // dead targets; 3 replays the 0x202 note on a timer; 11/15, 4, 12, 8 react to
@@ -440,7 +436,6 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
 // timer=-3/Idle_2EC into case 8's copies) and puts the shared return-0 block
 // after case 4's Vat(4); SP5 keeps the copies and puts it after case 7's
 // Vat(8). Tried return-0 arms instead of break (worse, 1939).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #define T543ED0_P4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 #define T543ED0_P16(p) T543ED0_P4(p##a) T543ED0_P4(p##b) T543ED0_P4(p##c) T543ED0_P4(p##d)
@@ -890,7 +885,6 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
 }
 #undef T543ED0_P16
 #undef T543ED0_P4
-#endif
 
 // 0x544960 — the type's +0x40 value while the unit works on this task with a
 // positive work rate, else its +0x34 value.
@@ -965,7 +959,6 @@ void TRIBE_Action_Hunt::SetTarget_544AB0(RGE_Action_Object* t)
 // 0x544AE0 — gather up to 16 connected objects of type 0x252 (same owner,
 // state 2, idle, slot +0x13C == -1) visible within 3 tiles, recursively,
 // telling each one about `origin` (slot +0xA8). Ids go to g_hunt_ids_740994[g_hunt_count_7409D4].
-#ifndef MATCHED_NATIVE
 #include "types/game/M401930.h"
 class T544AE0Unit;
 struct T544AE0Tile {
@@ -1059,4 +1052,3 @@ void TRIBE_Action_Hunt::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
         }
     }
 }
-#endif

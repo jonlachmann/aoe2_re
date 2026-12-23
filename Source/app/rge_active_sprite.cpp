@@ -197,7 +197,6 @@ char RGE_Active_Sprite::M_41AFD0(short* minx, short* miny, short* maxx, short* m
     return sprite_04->Box_526160(minx, miny, maxx, maxy, a5, 0);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41B000)
 unsigned char T41AAC0::M_41B000()
 {
@@ -205,9 +204,7 @@ unsigned char T41AAC0::M_41B000()
         return ((RGE_Sprite*)id_04)->MinType_526430();
     return 20;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41B010)
 int T41AAC0::M_41B010()
 {
@@ -215,4 +212,3 @@ int T41AAC0::M_41B010()
         return ((RGE_Sprite*)id_04)->Small_5267D0();
     return 0;
 }
-#endif

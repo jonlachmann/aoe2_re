@@ -11,7 +11,6 @@
 
 #include "sim/S4199Rec.hpp"   // S4199Vec / S4199Rec (AI +0x60 memory ring)
 
-#ifndef MATCHED_NATIVE
 
 
 // Embedded vector at +0x9C (ptr/count/pad/cap, 0x10 bytes) with the
@@ -139,4 +138,3 @@ public:
     PTRINT field_19c;                // +0x19C
     int f1a0;                     // +0x1A0
 };
-#endif

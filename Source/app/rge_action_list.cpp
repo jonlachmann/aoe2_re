@@ -52,7 +52,6 @@ public:
 };
 #include "app/T4058C0Target.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x4058E0 — slot +0x04: load one action of the saved type (each class's
 // (fd, owner) load ctor), 0 for unknown types.
 #define LOADCLS(n, sz) class L##n { public: L##n(int fd, int owner); char pad_[sz]; };
@@ -65,7 +64,6 @@ LOADCLS(402990, 0x40)   // type 10
 LOADCLS(405680, 0x40)   // type 13
 LOADCLS(406230, 0x44)   // type 0x15
 #undef LOADCLS
-#endif
 
 #define G ((TGame405B70*)this->owner_04)
 #undef G
@@ -119,7 +117,7 @@ void RGE_Action_List::Load_4057F0(int fd)
         if (type == 0)
             return;
         char* obj = ((V4057F0*)this)->Make_4(fd, type);
-        N4061C0* node = (N4061C0*)calloc_5F8FF0(1, 8);
+        N4061C0* node = (N4061C0*)calloc_5F8FF0(1, sizeof(N4061C0));
         node->obj_0 = (RGE_Action*)obj;
         node->next_4 = 0;
         if (tail != 0)
@@ -158,7 +156,6 @@ void RGE_Action_List::Clear_4058C0()
         this->PopFront_405FD0();
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4058E0)
 char* RGE_Action_List::Make_4058E0(int fd, short type)
 {
@@ -184,7 +181,6 @@ char* RGE_Action_List::Make_4058E0(int fd, short type)
     }
     return 0;
 }
-#endif
 
 #define G ((TGame405B70*)this->owner_04)
 // Base object factory; 0x545850 Make_545850 falls back here.
@@ -292,7 +288,7 @@ void RGE_Action_List::Prepend_405F00(void* a1)
     }
     else
     {
-        N4061C0* node = (N4061C0*)calloc_5F8FF0(1, 8);
+        N4061C0* node = (N4061C0*)calloc_5F8FF0(1, sizeof(N4061C0));
         node->obj_0 = (RGE_Action*)(char*)a1;
         node->next_4 = this->head_08;
         this->head_08 = node;
@@ -311,7 +307,7 @@ void RGE_Action_List::Append_405F50(void* a1)
             ((RGE_Action*)a1)->Delete_00(1);
         return;
     }
-    N4061C0* node = (N4061C0*)calloc_5F8FF0(1, 8);
+    N4061C0* node = (N4061C0*)calloc_5F8FF0(1, sizeof(N4061C0));
     node->next_4 = 0;
     node->obj_0 = (RGE_Action*)(char*)a1;
     if (this->head_08 != 0)
@@ -373,7 +369,7 @@ void RGE_Action_List::M_406060(PTRINT a1)
     }
     else
     {
-        N4061C0* node = (N4061C0*)calloc_5F8FF0(1, 8);
+        N4061C0* node = (N4061C0*)calloc_5F8FF0(1, sizeof(N4061C0));
         node->obj_0 = (RGE_Action*)(char*)a1;
         node->next_4 = this->head_08;
         this->head_08 = node;

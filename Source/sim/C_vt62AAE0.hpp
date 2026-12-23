@@ -8,7 +8,6 @@
 #include "ptrint.h"
 
 #include "Function.hpp"
-#include "guest_ptr.hpp"
 
 // The tribe player as seen from the commands (TRIBE_Player).
 class T62AAE0Player { public: void AddCosts_5A3780(PTRINT id, int tech); };
@@ -18,7 +17,7 @@ class T62AAE0World {
 public:
     TRIBE_Building_Object* Get_5EA420(PTRINT id);
     char pad_00[0x4c];
-    GPTR(GPTR(T62AAE0Player)) players_4c;  // +0x4C
+    T62AAE0Player** players_4c;  // +0x4C
 };
 
 // Command packets.
@@ -70,13 +69,13 @@ class T58B5F0Player;   // view in sim/C_vt62AAE0.cpp
 class TRIBE_Command {
 public:
     PTRINT vtable_00;   // +0x0
-    GPTR(T62AAE0World) world_4;   // +0x04
-    GPTR(void) f_8;               // +0x08 (deref)
+    T62AAE0World* world_4;   // +0x04
+    void* f_8;               // +0x08 (deref)
     char pad_C[0x10];
     int f_1c;  // +0x1C
     int f_20;  // +0x20
     char pad_24[0x259C];
-    GPTR(void) f_25c0;            // +0x25C0 (a C_cluster_42A9F0 object); sizeof 0x25C4: new(0x25C4) before the ctor 0x58AA50 in 0x5C8E70
+    void* f_25c0;            // +0x25C0 (a C_cluster_42A9F0 object); sizeof 0x25C4: new(0x25C4) before the ctor 0x58AA50 in 0x5C8E70
 
     void Dtor_58AA90();
     void Dispatch_58AAA0(void* c);

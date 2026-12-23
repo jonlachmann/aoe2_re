@@ -81,7 +81,6 @@ struct TObHit {                           // 16 bytes
 #include "ui/C_vt621200.hpp"   // folded: T627094Unit, TObType
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 
-#ifndef MATCHED_NATIVE
 #define TOBHELPER_FIELDS \
     void* owner_00; \
     int f_04; \
@@ -103,7 +102,6 @@ struct TObHit {                           // 16 bytes
     TPtListArrC0* c4; \
     int f_c8, f_cc, f_d0, f_d4;
 
-#endif
 
 // NOTE: 0x494680 is already matched as Path_496480_Sys::Clear_494680 in
 // ui/Path_496480.cpp; this 0xD8 helper view is the same object layout, so no
@@ -208,9 +206,7 @@ extern int g_path_cost_table_66f64c[];
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
-#endif
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 
@@ -254,7 +250,6 @@ extern PTRINT g_galloc_buf_66db6c;
 // 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
-#ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
 extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
@@ -268,7 +263,6 @@ extern int g_fade_start_73fe5c;                  // start time
 extern float g_fade_duration_sq_73fe54;                // duration squared
 extern int g_fade_percent_73fe50;                  // percent
 
-#endif
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x49AFB0)
@@ -362,11 +356,11 @@ char RGE_Object_Manager::Init_49B1D0(RGE_Game_World* w)
     fwidth_10 = (float)width_8;
     fheight_14 = (float)height_C;
     tiles_18 = (int*)new_5F8F60(height_C * width_8 * 4);
-    rows_1C = (int**)new_5F8F60(height_C * 4);
+    rows_1C = (int**)new_5F8F60(height_C * sizeof(void*));
     int i;
     for (i = 0; i < height_C; i++)
         rows_1C[i] = &tiles_18[width_8 * i];
-    memset(tiles_18, 0, height_C * width_8 * 4);
+    memset(tiles_18, 0, height_C * width_8 * sizeof(*tiles_18));
     int n = (int)((float)(height_C * width_8) * 0.25f);
     pool_1C4 = new TObPool(n, n / 2);
     int m = width_8;
@@ -385,7 +379,7 @@ char RGE_Object_Manager::Init_49B1D0(RGE_Game_World* w)
         size >>= 1;
         k *= 4;
     }
-    cells_90 = (TObCell*)new_5F8F60(cellCount_94 * 12);
+    cells_90 = (TObCell*)new_5F8F60(cellCount_94 * sizeof(TObCell));
     memset(cells_90, 0, cellCount_94 * 12);
     int base = 0;
     k = 1;
@@ -545,7 +539,7 @@ char RGE_Object_Manager::Add_49B660(RGE_Static_Object* u)
         TObCell* c = &cells_90[cell];
         if (c->count_4 >= c->cap_8) {
             c->cap_8 += 16;
-            TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * 4);
+            TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * sizeof(void*));
             if (c->items_0) {
                 if (c->count_4 > 0)
                     memcpy(p, c->items_0, c->count_4 * sizeof(void*));
@@ -723,7 +717,7 @@ void RGE_Object_Manager::Mark_49BD80(int x, int y)
     TObCell* c = &cells_90[cell];
     if (c->count_4 >= c->cap_8) {
         c->cap_8 += 16;
-        TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * 4);
+        TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * sizeof(void*));
         if (c->items_0) {
             if (c->count_4 > 0)
                 memcpy(p, c->items_0, c->count_4 * sizeof(void*));

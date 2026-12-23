@@ -50,7 +50,6 @@ RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C30C0(PTRINT a1)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C30E0)
 void TRIBE_Victory_Conditions::Check_5C30E0(ScoreNode5C30C0* n)
 {
@@ -59,9 +58,7 @@ void TRIBE_Victory_Conditions::Check_5C30E0(ScoreNode5C30C0* n)
     else
         Tech_5C3100(n);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C3100)
 void TRIBE_Victory_Conditions::Tech_5C3100(ScoreNode5C30C0* n)
 {
@@ -70,7 +67,6 @@ void TRIBE_Victory_Conditions::Tech_5C3100(ScoreNode5C30C0* n)
             n->kind_2e = 2;
     }
 }
-#endif
 
 MATCH_FUNC(0x5C3140)
 bool TRIBE_Victory_Conditions::AddTech_5C3140(unsigned char group, int tech)

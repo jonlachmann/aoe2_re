@@ -3,7 +3,6 @@
 #include "C_vt629FD8.hpp"
 #include "C_cluster_411D20.hpp"
 
-#ifndef MATCHED_NATIVE
 class C_vt629FD8_584870 : public C_cluster_411D20 {
 public:
     C_vt629FD8_584870(PTRINT a, int b);
@@ -41,7 +40,6 @@ C_vt629FD8_584870::C_vt629FD8_584870(PTRINT a, int b) : C_cluster_411D20(a, b)
     ResetTimer_416E60();
     f1a0 = 0;
 }
-#endif
 
 // 0x5849E0 / 0x584A60 — slots 19 / 20: does this expert handle the object's
 // unit class / the given unit class?
@@ -77,7 +75,6 @@ int TribePredatorUnitAIModule::Keeps_584A60(int cls)
 // go to the base handler 0x417A40.
 // The give-up path `break`s to the shared base call: dupB copies that short
 // tail back in place, with the shared block's registers.
-#ifndef MATCHED_NATIVE
 struct Msg584AC0 { char pad_00[8]; int kind_8; int fc; };
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "types/engine-late/C_cluster_5EA420.h"
@@ -114,14 +111,12 @@ int TribePredatorUnitAIModule::Notify_584AC0(Msg584AC0* m, int a2)
     }
     return Notify_417A40(m, a2);
 }
-#endif
 
 // 0x584B90 — slot 54: re-arm the 6 s timer, then pick a target of type 4
 // (any type when none) through slot +0x3C; the allowed range is the unit
 // type's +0x2C scaled by game mode (3: 1/2, 4 / fallback: 1/3;
 // negative = unlimited). In range: order it (slot +0x58), keep +0x1A0, 6;
 // else 5.
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 MATCH_FUNC(0x584B90)
@@ -154,4 +149,3 @@ int TribePredatorUnitAIModule::Update_584B90(int a1)
     }
     return 5;
 }
-#endif

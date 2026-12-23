@@ -52,7 +52,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(PTRINT a1, PTRINT 
         ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_653AB8, &map_count_5718);
         if (map_count_5718 > 0)
         {
-            maps_571c = (S6237E0Map*)calloc_5F8FF0(map_count_5718, 0x48);
+            maps_571c = (S6237E0Map*)calloc_5F8FF0(map_count_5718, sizeof(S6237E0Map));
             for (i = 0; i < map_count_5718; i++)
                 ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, i + maps_571c);
         }
@@ -79,7 +79,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(PTRINT a1, PTRINT 
                     &h->f_08, &h->f_0c, &h->b_10, &h->f_14, &h->b_18, &h->pct_1c);
                 if (h->n_24 > 0)
                 {
-                    h->p_28 = (S6237E0MapLand*)calloc_5F8FF0(h->n_24, 0x2c);
+                    h->p_28 = (S6237E0MapLand*)calloc_5F8FF0(h->n_24, sizeof(S6237E0MapLand));
                     for (int k = 0; k < h->n_24; k++)
                     {
                         S6237E0MapLand* l = h->p_28 + k;
@@ -112,7 +112,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(PTRINT a1, PTRINT 
                 pp = &b->p;
                 if (b->n > 0)
                 {
-                    b->p = (S6237E0MapTerr*)calloc_5F8FF0(b->n, 0x18);
+                    b->p = (S6237E0MapTerr*)calloc_5F8FF0(b->n, sizeof(S6237E0MapTerr));
                     for (int k = 0; k < b->n; k++)
                     {
                         ((Scan5_4C0AE0)sub_5FE1FC)(f, g_str_d_d_d_d_d_653A68, &(*pp)[k].f_00, &(*pp)[k].f_04,
@@ -136,7 +136,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(PTRINT a1, PTRINT 
                 ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, b);
                 if (b->n > 0)
                 {
-                    b->p = (S6237E0MapSpot*)calloc_5F8FF0(b->n, 0x2c);
+                    b->p = (S6237E0MapSpot*)calloc_5F8FF0(b->n, sizeof(S6237E0MapSpot));
                     for (int k = 0; k < b->n; k++)
                     {
                         ((Scan12_4C0AE0)sub_5FE1FC)(f, g_str_d_d_d_d_d_d_d_d_d_d_d_d_653A78, &b->p[k].f_00, &b->p[k].f_04,
@@ -168,7 +168,6 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::D_4C0F70(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x4C0F90 — vtable-0x6237E0 load constructor: base grid init 0x4BF1C0(0,0,0)
 // (real base ctor/dtor view for the EH frame), +0x38 = 0, +0x3C = -1,
 // +0x40 = 0, then read the {count, records} list at +0x5718 from fd: the
@@ -236,14 +235,14 @@ public:
 MATCH_FUNC(0x4C0F90)
 C_vt6237E0_4C0F90::C_vt6237E0_4C0F90(int fd) : B4C0F90(0, 0, 0)
 {
-    vtbl_00 = (void*)0x6237e0;
+    SET_VTABLE(this, 6237E0);
     f_38 = 0;
     f_3c = -1;
     f_40 = 0;
     sub_4BE980(fd, &list_5718, 8);
     if (list_5718.n > 0)
     {
-        list_5718.p = (S4C0F90Rec*)calloc_5F8FF0(list_5718.n, 0x48);
+        list_5718.p = (S4C0F90Rec*)calloc_5F8FF0(list_5718.n, sizeof(S4C0F90Rec));
         sub_4BE980(fd, list_5718.p, list_5718.n * 0x48);
         for (int i = 0; i < list_5718.n; i++)
         {
@@ -254,31 +253,30 @@ C_vt6237E0_4C0F90::C_vt6237E0_4C0F90(int fd) : B4C0F90(0, 0, 0)
             sub_4BE980(fd, h, 0x2c);
             if (h->n_24 > 0)
             {
-                h->p_28 = (S4C0F90Sub2c*)calloc_5F8FF0(h->n_24, 0x2c);
+                h->p_28 = (S4C0F90Sub2c*)calloc_5F8FF0(h->n_24, sizeof(S4C0F90Sub2c));
                 sub_4BE980(fd, h->p_28, h->n_24 * 0x2c);
             }
             sub_4BE980(fd, b1, 8);
             if (b1->n > 0)
             {
-                b1->p = (S4C0F90Sub18*)calloc_5F8FF0(b1->n, 0x18);
+                b1->p = (S4C0F90Sub18*)calloc_5F8FF0(b1->n, sizeof(S4C0F90Sub18));
                 sub_4BE980(fd, b1->p, b1->n * 0x18);
             }
             sub_4BE980(fd, b2, 8);
             if (b2->n > 0)
             {
-                b2->p = (S4C0F90Sub2c*)calloc_5F8FF0(b2->n, 0x2c);
+                b2->p = (S4C0F90Sub2c*)calloc_5F8FF0(b2->n, sizeof(S4C0F90Sub2c));
                 sub_4BE980(fd, b2->p, b2->n * 0x2c);
             }
             sub_4BE980(fd, b3, 8);
             if (b3->n > 0)
             {
-                b3->p = (S4C0F90Sub18*)calloc_5F8FF0(b3->n, 0x18);
+                b3->p = (S4C0F90Sub18*)calloc_5F8FF0(b3->n, sizeof(S4C0F90Sub18));
                 sub_4BE980(fd, b3->p, b3->n * 0x18);
             }
         }
     }
 }
-#endif
 
 // Base grid (RGE_RANDOM_MAP_MODULE) helpers and the raw vtable slots used below.
 // local view kept: RGE_RMM_Database_Module keeps the guest vtable word as a plain field.
@@ -316,7 +314,6 @@ void RGE_RMM_Database_Module::Destroy_4C1160()
     ((RGE_RANDOM_MAP_MODULE*)this)->D_4BF2A0();
 }
 
-#ifndef MATCHED_NATIVE
 // 0x4C1240 — save counterpart of the 0x4C0F90 load ctor: the {count, records}
 // list at +0x5718, then per record its 0x2C-byte header (+ sub-array) and the
 // three {count, array} blocks at +0x30/+0x38/+0x40.
@@ -363,9 +360,7 @@ char RGE_RMM_Database_Module::Save_4C1240(int fd)
     }
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4C13A0 — slot +0x04: create the terrain (0x4CAE20), land (0x4C3030),
 // 0x4C3A50 and elevation (0x4C25B0) sub-generators (each registers itself
 // with this grid), then run the grid (0x4BF310).
@@ -384,7 +379,6 @@ void RGE_RMM_Database_Module::Build_4C13A0()
     new N4C13A0Elev(map_0c, this, elev_4798);
     ((RGE_RANDOM_MAP_MODULE*)this)->Run_4BF310();
 }
-#endif
 
 // 0x4C14B0 — generate: store the +0x38/+0x3C/+0x40 parameters, attach the
 // map and build the grid, then run slots +0x08 (a5), +0x0C, +0x10, +0x14.

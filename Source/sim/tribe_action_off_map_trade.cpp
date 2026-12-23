@@ -9,7 +9,6 @@
 
 // 0x547830 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x628D40, code 0x83; reads +0x40 and +0x44.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 class T547830Action {
 public:
@@ -25,7 +24,6 @@ class C_vt628D40_547830 : public T547830Action {
 public:
     C_vt628D40_547830(int file, PTRINT unit);
 };
-#endif
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x5478B0 — five-argument constructor wrapper with fields at +0x20..+0x30.
@@ -47,7 +45,6 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // 100 hands the gathered load over and walks back (8); 8 finds the drop site
 // (master +0x108) and queues a move to it, else plays 0x203 -> 2; 101 drops
 // a carried kind-3 load.
-#ifndef MATCHED_NATIVE
 extern "C" int __cdecl rand();
 extern float g_flt_inv_32767_61cca0;              // 1 / 32767
 #include "globals.hpp"
@@ -81,7 +78,6 @@ public:
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
-#endif
 
 // 0x547F60 / 0x548060 — vtable +0x30 / +0x34: a drop site of the unit's
 // player whose type matches the unit type's +0x108 (code 8 via slot +0x58),
@@ -103,11 +99,9 @@ public:
 #include "app/C_vt61CE24.hpp"
 #include "app/C_vt61DA40.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
 // vtable (0x61DA40); a3 != 0 also runs the 0x41A280 load.
 #include "app/T_41A160.hpp"
-#endif
 
 // 0x41A210 — slot +0x2E8 init: base init 0x526E10, object kind 0x14, then
 // create the sprite (slot +0x238) and reset the graphic (slot +0x40) when
@@ -119,11 +113,8 @@ public:
 #include "sim/C_vt627094.hpp"   // folded: C_vt61DA40_Init
 #undef V41A210_S8
 
-#ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
 #include "app/C_cluster_41A150.hpp"
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547830)
 C_vt628D40_547830::C_vt628D40_547830(int file, PTRINT unit)
     : T547830Action(file, unit, 1)
@@ -132,7 +123,6 @@ C_vt628D40_547830::C_vt628D40_547830(int file, PTRINT unit)
     sub_4BE980(file, &f40, 4);
     sub_4BE980(file, &f44, 4);
 }
-#endif
 
 MATCH_FUNC(0x5478B0)
 TRIBE_Action_Off_Map_Trade* TRIBE_Action_Off_Map_Trade::Init_5478B0(PTRINT a1, RGE_Task* a2, float a3, float a4, float a5)
@@ -174,7 +164,6 @@ void TRIBE_Action_Off_Map_Trade::Activate_547930(char a)
         SetState_4015F0(3);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547980)
 void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
 {
@@ -279,7 +268,6 @@ void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
         return;
     }
 }
-#endif
 
 MATCH_FUNC(0x547EE0)
 bool RGE_Animated_Object::M_547EE0()

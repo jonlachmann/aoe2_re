@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 // 0x46DEF0 — move the group to (x, z): drop the target; all movable ->
 // 0x46FE80; else (speed +0xB0 > 0) build a world path (0x5EACE0) through
 // +0x04, the +0x330 waypoints and (x, +0x10C, z), flag it direct (bit 0 of
@@ -16,4 +15,3 @@ struct TUGPath46DEF0 {
     int Append_4A6FF0(void* p);
     int ComputeLength_4A70C0();
 };
-#endif

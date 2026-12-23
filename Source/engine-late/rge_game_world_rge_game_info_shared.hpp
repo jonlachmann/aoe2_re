@@ -2,11 +2,9 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class TDPlay465 {
 public:
     virtual long __stdcall QueryInterface(TGuid465* iid, void** out);
     virtual unsigned long __stdcall AddRef();
     virtual unsigned long __stdcall Release();
 };
-#endif

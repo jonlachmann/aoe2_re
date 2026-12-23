@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T585060Owner {
 public:
 #define S585060(n) virtual void s##n();
@@ -20,4 +19,3 @@ public:
     unsigned char f16c4;          // +0x16C4
     int F_48F970();
 };
-#endif

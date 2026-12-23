@@ -72,7 +72,6 @@ void TRIBE_Master_Player::Init_59B890()
 MATCH_FUNC(0x59B8A0)
 void TRIBE_Master_Player::Make_59B8A0(int a1, unsigned char type, PTRINT a3, PTRINT a4, short idx)
 {
-#ifndef MATCHED_NATIVE
     switch (type) {
     case 0x46:
         objs_1c[idx] = new T597A40(a1, a3, a4, 1);
@@ -87,13 +86,11 @@ void TRIBE_Master_Player::Make_59B8A0(int a1, unsigned char type, PTRINT a3, PTR
         ((RGE_Master_Player*)this)->Make_498060(a1, type, a3, a4, idx);
         break;
     }
-#endif
 }
 
 MATCH_FUNC(0x59BA00)
 void TRIBE_Master_Player::Read_59BA00(PTRINT a1, unsigned char type, PTRINT a3, PTRINT a4, short idx)
 {
-#ifndef MATCHED_NATIVE
     switch (type) {
     case 0x46:
         objs_1c[idx] = new TR597AB0(a1, a3, a4, idx, 1);
@@ -108,5 +105,4 @@ void TRIBE_Master_Player::Read_59BA00(PTRINT a1, unsigned char type, PTRINT a3, 
         ((TRead59BA00Base*)this)->Read_498350(a1, type, a3, a4, idx);
         break;
     }
-#endif
 }

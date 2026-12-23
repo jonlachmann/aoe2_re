@@ -168,10 +168,10 @@ void C_cluster_45DAB0::Grow_45DCB0(int by)
     unsigned int** m = (unsigned int**)calloc_5F8FF0(cap_04, sizeof(void*));
     unsigned int* pv = (unsigned int*)calloc_5F8FF0(cap_04, 4);
     int* id = (int*)calloc_5F8FF0(cap_04, 4);
-    memcpy(o, objs_0c, count_08 * 4);
-    memcpy(m, masks_10, count_08 * 4);
-    memcpy(pv, prev_14, count_08 * 4);
-    memcpy(id, ids_18, count_08 * 4);
+    memcpy(o, objs_0c, count_08 * sizeof(*o));
+    memcpy(m, masks_10, count_08 * sizeof(*m));
+    memcpy(pv, prev_14, count_08 * sizeof(*pv));
+    memcpy(id, ids_18, count_08 * sizeof(*id));
     free_5F90B0(objs_0c);
     free_5F90B0(masks_10);
     free_5F90B0(prev_14);

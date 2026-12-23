@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class T5B5D00Comm {
 public:
     char pad_00[0x1610];
@@ -11,4 +10,3 @@ public:
     int GetMe_42D470();
     char* PlayerName_42DB70(PTRINT player);
 };
-#endif

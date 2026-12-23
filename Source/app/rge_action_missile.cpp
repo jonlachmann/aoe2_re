@@ -18,7 +18,6 @@ public:
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x407300 — clear six 4-byte sub-fields through sub_4BEBD0.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
@@ -70,7 +69,6 @@ T_406460::T_406460(int fd, PTRINT a2) : BActCC40(fd, a2, 1)
         sub_4BE980(fd, &this->field_54, 4);
     this->field_5c = 0;
 }
-#endif
 MATCH_FUNC(0x406530)
 RGE_Action_Missile* RGE_Action_Missile::D_406530(int flags)
 {
@@ -79,7 +77,6 @@ RGE_Action_Missile* RGE_Action_Missile::D_406530(int flags)
         free_5F90B0(this);
     return this;
 }
-#ifndef MATCHED_NATIVE
 // 0x406550 — ctor: target a2, object a3, point (x, y, z).
 class T_406550 : public BActCC40 {
 public:
@@ -102,9 +99,7 @@ T_406550::T_406550(UCC40* unit, PTRINT a2, PTRINT a3, float x, float y, float z)
     M_409B50(a2);
     this->field_5c = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x406600 — destructor: delete the +0x5C object (0x52BC10 dtor), then the
 // action base dtor 0x409630.
 class B406600 { public: ~B406600(); virtual void V0(); };   // 0x409630
@@ -121,7 +116,6 @@ T_406600::~T_406600()
     if (field_5c)
         delete field_5c;
 }
-#endif
 MATCH_FUNC(0x406670)
 // 0x406670 — slot +0x1C: gate on a bool and two -1.0f bit patterns, dispatch slot +0x5C.
 void RGE_Action_Missile::M_406670(bool a1)
@@ -141,7 +135,6 @@ void RGE_Action_Missile::M_406670(bool a1)
     else
         SetState_4015F0(4);
 }
-#ifndef MATCHED_NATIVE
 // 0x4066B0 — aim point: the stored point, scattered by a random offset that
 // grows with distance x the shooter's +0x168 spread when a percentage roll
 // beats its +0x146 accuracy (80 against a slow 0x1B/0x34/3 class target when
@@ -223,8 +216,6 @@ void RGE_Action_Missile::GetAim_4066B0(float* x, float* y, float* z)
         *y += rand_5FCA45() * k * 3.0518509e-05f - half;
     }
 }
-#endif
-#ifndef MATCHED_NATIVE
 // 0x406830 — slot +0x5C (set state): 1 stops the projectile unit (+0x74);
 // 3 launches it: aim (0x4066B0), lead a moving target (+0x110 speed capped at
 // 1.15, +0x114 heading) when the master leads (+0x16D), store the direction
@@ -333,8 +324,6 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
     }
     }
 }
-#endif
-#ifndef MATCHED_NATIVE
 // 0x406B70 — projectile action update (slot +0x28): drop dead targets, advance
 // the projectile along its direction (arc 0 straight, 3 instant) with gravity,
 // set its facing frame, then damage what the swept line hits (mode 0/1/2) and
@@ -648,7 +637,6 @@ char RGE_Action_Missile::Update_406B70()
     }
     return 0;
 }
-#endif
 MATCH_FUNC(0x407300)
 void RGE_Action_Missile::M_407300(void* a1)
 {

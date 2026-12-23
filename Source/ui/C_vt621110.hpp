@@ -5,7 +5,6 @@
 #include "ptrint.h"
 
 #include "Function.hpp"
-#include "guest_ptr.hpp"
 #include "ui/C_vt620D6C.hpp"
 
 struct S47A080Obj;
@@ -40,8 +39,8 @@ class RGE_Sound;
 // vtable 0x621110 (was C_vt621110)
 class RGE_Master_Moving_Object : public RGE_Master_Animated_Object {
 public:
-    GPTR(RGE_Sprite) walk_graphic_C8;       // +0xC8
-    GPTR(RGE_Sprite) run_graphic_CC;       // +0xCC
+    RGE_Sprite* walk_graphic_C8;       // +0xC8
+    RGE_Sprite* run_graphic_CC;       // +0xCC
     float turn_speed_D0;               // +0xD0 ('%f' in the text dump)
     char old_size_class_D4;                // +0xD4
     char pad_D5;

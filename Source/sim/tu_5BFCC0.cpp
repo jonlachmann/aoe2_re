@@ -39,7 +39,6 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 // W8-7: the original stores owner, cap, items, order, count, names, accum,
 // flag in that order (same 49 lines in that order); ralog: #0 prio 25 vs the
 // &flag_04 temp 24. `unsigned char* pf` / `int z` locals: 49.
-#ifndef MATCHED_NATIVE
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 29 -> 6: `cap_1c = count_18` written in both arms of the count > 0 test.
 // 2026-12-21 (wave 2): blk 6 -> 2: `cap_1c = 0` first in the init stores (the original stores +0x1C
 // first) and `cap_1c = count_18` first in the count > 0 arm. Left: VC6 head-merges the two arms' cap
@@ -87,7 +86,6 @@ S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
     }
     return this;
 }
-#endif
 
 // 0x5BFE70 — free the two flag tables, remove every trigger, free the arrays.
 MATCH_FUNC(0x5BFE70)
@@ -110,7 +108,6 @@ void S5BFCC0::Free_5BFE70()
 
 // 0x5BFF00 — save: version 1.6, the +0x04 flag, the triggers and the order.
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BFF00)
 void S5BFCC0::Save_5BFF00(int fd)
 {
@@ -124,7 +121,6 @@ void S5BFCC0::Save_5BFF00(int fd)
     for (i = 0; i < count_18; i++)
         sub_4BEBD0(fd, &order_14[i], 4);
 }
-#endif
 
 MATCH_FUNC(0x5BFF90)
 void S5BFCC0::Tick_5BFF90()
@@ -317,15 +313,15 @@ int S5C05A0::Get_5C05A0()
 MATCH_FUNC(0x5C05B0)
 T5BF470* S5BFCC0::Add_5C05B0()
 {
-    T5BF470* p = (T5BF470*)operator new(0x40);
+    T5BF470* p = (T5BF470*)operator new(sizeof(T5BF470));
     T5BF470* item = p ? p->Init_5BEF30(this) : 0;
     if (item) {
         while (count_18 >= cap_1c) {
-            T5BF470** ni = (T5BF470**)operator new((cap_1c + 10) * 4);
+            T5BF470** ni = (T5BF470**)operator new((cap_1c + 10) * sizeof(void*));
             int* no = (int*)operator new((cap_1c + 10) * 4);
             if (cap_1c > 0) {
                 memcpy(ni, items_10, cap_1c * sizeof(T5BF470*));
-                memcpy(no, order_14, cap_1c * 4);
+                memcpy(no, order_14, cap_1c * sizeof(*no));
                 operator delete(items_10);
                 operator delete(order_14);
             }

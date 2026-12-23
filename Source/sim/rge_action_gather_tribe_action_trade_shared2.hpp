@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class U403FC0 {                   // unit / target object
 public:
     virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3();
@@ -55,4 +54,3 @@ public:
     float Dist_52B460(U403FC0* t);    // 0x52B460
     I403FC0* AI_52BDA0();             // 0x52BDA0
 };
-#endif

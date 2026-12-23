@@ -11,7 +11,6 @@
 
 // 0x53E870 — ctor (unit, target): base action 0x409600(unit, 1), vptr
 // 0x628280, code 0x87, then target via 0x409AD0.
-#ifndef MATCHED_NATIVE
 class B53E870Action {
 public:
     B53E870Action(void* unit, int a2);   // 0x409600
@@ -24,7 +23,6 @@ class C_vt628280_53E870 : public B53E870Action {
 public:
     C_vt628280_53E870(void* unit, void* target);
 };
-#endif
 
 // 0x53E8E0 / 0x53F0B0 / 0x53F150 — slot overrides of the 0x628280 action
 // (code 0x87): go to a type-0x6D drop site (code 8) of the unit's own
@@ -41,7 +39,6 @@ public:
 // drop site (0x49A6F0) when carrying resource 0x39 and moves there, 0xB moves
 // to the goal point (ctor 0x4073F0); 1/2/6/7/13/14 hand a task id to the unit
 // (slot +0x40); failures go to state 0xD (4, 2) or 2 (8, 0xB).
-#ifndef MATCHED_NATIVE
 #define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 class T53E9B0Sites { public: void* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, PTRINT a7); };
@@ -53,7 +50,6 @@ public:
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
-#endif
 
 // 0x53ECA0 — vtable +0x28 update: drop vanished / dead / foreign-held
 // targets, then: 4 follows the move (done -> 6), 6 waits until the target is
@@ -71,7 +67,6 @@ public:
 // inverted / if-else / break, case 7 SetState(8)+return, labels/goto fail.
 // W11: an inline Fail() member for the five fail copies, case 7 SetState(8)
 // + return 0: identical output (92).
-#ifndef MATCHED_NATIVE
 class T53ECA0Obj;
 #include "engine-late/C_vt62D238.hpp"   // folded: T53ECA0World
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -163,7 +158,6 @@ public:
     T53ECA0List* actions_34;      // +0x34
     char Update_53ECA0();
 };
-#endif
 
 // 0x53F020 — helper test then nested field at +0xc8.
 #include "app/C_vt61C62C.hpp"
@@ -244,7 +238,6 @@ TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::D_53E850(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x53E870)
 C_vt628280_53E870::C_vt628280_53E870(void* unit, void* target)
     : B53E870Action(unit, 1)
@@ -252,7 +245,6 @@ C_vt628280_53E870::C_vt628280_53E870(void* unit, void* target)
     code_04 = 0x87;
     M_409AD0(target);
 }
-#endif
 
 MATCH_FUNC(0x53E8D0)
 void TRIBE_Action_Kidnap::Init_53E8D0()
@@ -289,7 +281,6 @@ void TRIBE_Action_Kidnap::Activate_53E8E0(char ok)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x53E9B0)
 void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
 {
@@ -357,9 +348,7 @@ void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
         break;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // MATCH (2026-12-23): case 7 is one if / else if with a shared break; which SetState / Notify copy survives
 // cross-jumping, and where the shared `xor al,al` sits, follows from each exit's break / `return 0` choice
 // (found by sampling the split over all exits together, not one at a time).
@@ -485,7 +474,6 @@ char C_vt628280_53ECA0::Update_53ECA0()
     }
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x53F020)
 int TRIBE_Action_Kidnap::M_53F020()

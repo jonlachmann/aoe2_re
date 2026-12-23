@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class P401930 {
 public:
     virtual void p_0(); virtual void p_4(); virtual void p_8(); virtual void p_c(); virtual void p_10(); virtual void p_14();
@@ -14,4 +13,3 @@ public:
     int id_9c;                    // +0x9C
     int Get_48F970();
 };
-#endif

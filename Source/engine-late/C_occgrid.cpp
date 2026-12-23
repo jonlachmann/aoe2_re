@@ -34,12 +34,12 @@ OccGrid* OccGrid::Init_5DCC40(int nrows, int ncols)
     dist_20 = 0;
     rows_00 = (OccCell**)calloc_5F8FF0(nrows, sizeof(void*));
     for (int r = 0; r < nrows_18; r++) {
-        rows_00[r] = (OccCell*)calloc_5F8FF0(ncols_1c, 8);
+        rows_00[r] = (OccCell*)calloc_5F8FF0(ncols_1c, sizeof(OccCell));
         OccCell* c = rows_00[r];
         for (int j = 0; j < ncols_1c; j++) {
             c[j].cap = 0x20;
             c[j].count = 0;
-            c[j].items = (OccEntry*)calloc_5F8FF0(0x20, 8);
+            c[j].items = (OccEntry*)calloc_5F8FF0(0x20, sizeof(OccEntry));
         }
     }
     for (int k = 0; k < 5; k++) {
@@ -135,7 +135,7 @@ void OccGrid::Update_5DCEF0(int id, int b5, int b6, int b7,
             if ((new_bits & 1) == 1) {
                 if (cell->count == cell->cap) {
                     int n = cell->cap;
-                    OccEntry* items = (OccEntry*)calloc_5F8FF0(n * 2, 8);
+                    OccEntry* items = (OccEntry*)calloc_5F8FF0(n * 2, sizeof(OccEntry));
                     memcpy(items, cell->items, n * 8);
                     free_5F90B0(cell->items);
                     cell->items = items;

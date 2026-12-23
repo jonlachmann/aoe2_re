@@ -223,7 +223,6 @@ void TCommandQueue::FlushPlayer_437490(PTRINT key)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x437520)
 int TCommandQueue::Add_437520(int a1, PTRINT a2, int a3, int a4, unsigned char a5, int a6, int a7)
 {
@@ -270,7 +269,6 @@ int TCommandQueue::Add_437520(int a1, PTRINT a2, int a3, int a4, unsigned char a
     last_0 = idx;
     return 1;
 }
-#endif
 
 // 0x4376D0 — a quarter of the sum of tally row `row` (+0x8FC, [8][4]).
 MATCH_FUNC(0x4376D0)

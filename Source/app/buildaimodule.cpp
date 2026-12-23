@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61D328.cpp, Source/app/C_vt61D384.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61D328.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt61D328.hpp"
 #include "crt/crt_callees.hpp"
@@ -14,7 +15,6 @@ class Td40aaa0 {
 public:
     void Other_40aaa0();
 };
-#ifndef MATCHED_NATIVE
 // 0x40A480 — "Build AI" module constructor (vtable 0x61D328, id 0x3E9): AI
 // module base 0x411450, an empty build list (sentinel node at +0xF0, ctor
 // 0x40A190) and four names ("" and three "None").
@@ -37,14 +37,12 @@ public:
 
     T_40A480(int a1, int a2);
 };
-#endif
 
 // 0x40A5E0 — "Build AI" module load ctor (a1, fd): AI module base 0x411450,
 // empty build list, then read the next id, the four names, +0x5AC, the
 // entry count (from 11.02; else the next id) and each entry: name and 22
 // fields, a byte, and +0xB0 (from 10.87). Only entries whose Get_40A330 value
 // is 0 are rebuilt (new 0x40A220 node + setters) and linked at the tail.
-#ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 class N40A5E0 {
@@ -69,12 +67,10 @@ public:
     char pad_74[0xb0 - 0x74];
     int field_b0;                 // +0xB0
 };
-#endif
 
 // 0x40AAA0 — "Build AI" module destructor: vtable 0x61D328, delete the build
 // list nodes (0x40B440), then the members: the +0x5B0 block (inline free),
 // the +0xF0 sentinel (0x40A2F0) and the AI module base (0x4114F0).
-#ifndef MATCHED_NATIVE
 class B40AAA0 {
 public:
     virtual void v0();
@@ -110,11 +106,9 @@ public:
     A40AAA0 block_5b0;            // +0x5B0
     ~T_40AAA0();
 };
-#endif
 
 // 0x40AB40 — save: next id, the four names, +0x5AC, then the build list
 // (count, and per entry its name and every field through its getters).
-#ifndef MATCHED_NATIVE
 #include "C_vt61D324.hpp"
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 class N40AB40 : public C_vt61D324 {
@@ -125,11 +119,9 @@ public:
     int Get_47ADA0();
     int Get_40A390();
 };
-#endif
 
 // 0x40B060 — log the plan name and every build-list entry (two formats by
 // its +0x84 flag).
-#ifndef MATCHED_NATIVE
 #include "C_vt61D324.hpp"
 class N40B060 : public C_vt61D324 {
 public:
@@ -143,13 +135,11 @@ typedef void (__cdecl* FnLog3_40B060)(BuildAIModule* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog15_40B060)(BuildAIModule* m, char* fmt, int a1, char* a2, int a3,
                                        int a4, int a5, int a6, int a7, int a8, int a9,
                                        int a10, int a11, int a12, int a13);
-#endif
 
 // 0x40B1A0 — append a build-list entry (new 0x40A220 node, id = +0x1A4++):
 // kind 6 gets the fixed name and a 3x3 footprint, otherwise the object
 // type's name and twice its radii; reset its counters and link it at the
 // tail of the +0xF0 list.
-#ifndef MATCHED_NATIVE
 class T40B1A0Type {
 public:
     char pad_00[8];
@@ -185,10 +175,8 @@ public:
     char pad_74[0xb0 - 0x74];
     int field_b0;                 // +0xB0
 };
-#endif
 
 // Build list (+0xF0 sentinel node; next +0x15C, prev +0x160) helpers.
-#ifndef MATCHED_NATIVE
 class N40B3B0 {
 public:
     virtual void Delete(int flags);             // +0x00
@@ -203,7 +191,6 @@ public:
     int Get_40A330();
 };
 
-#endif
 
 // ---- from Source/app/C_vt61D384.cpp
 // C_vt61D384 — "ConAI" module (vtable 0x61D384, id 0x3EA): AI module base
@@ -216,19 +203,16 @@ public:
 #include "matched_mem.h"
 #include <string.h>
 
-#ifndef MATCHED_NATIVE
 
 typedef void (__cdecl* FnLog_40C240)(C_vt61D384* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog2_40C240)(C_vt61D384* m, char* fmt);
 typedef int (__cdecl* FnScan2_40C240)(char* s, char* fmt, char* a, char* b);
 typedef int (__cdecl* FnScan8_40C240)(char* s, char* fmt, float* a, float* b, float* c,
                                       float* d, float* e, float* f, int* g, char* h);
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40A480)
 T_40A480::T_40A480(int a1, int a2)
-    : B40A480((char*)0x64d108, 0x3e9, a2, a1)
+    : B40A480((char*)ADDR(0x64d108), 0x3e9, a2, a1)
 {
     field_1a4 = 0;
     field_5ac = 0;
@@ -236,7 +220,7 @@ T_40A480::T_40A480(int a1, int a2)
     field_5b4 = 0;
     field_5b8 = 0;
     field_5bc = 0;
-    vtbl_00 = (void*)0x61d328;
+    SET_VTABLE(this, 61D328);
     list_f0.next_6c = &list_f0;
     list_f0.prev_70 = &list_f0;
     strcpy(name_1a8, g_str_empty_662BE0);
@@ -244,7 +228,6 @@ T_40A480::T_40A480(int a1, int a2)
     strcpy(name_3aa, g_str_none_64D100);
     strcpy(name_4ab, g_str_none_64D100);
 }
-#endif
 
 MATCH_FUNC(0x40A5C0)
 BuildAIModule* BuildAIModule::D_40A5C0(int flags)
@@ -255,10 +238,9 @@ BuildAIModule* BuildAIModule::D_40A5C0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40A5E0)
 T_40A5E0::T_40A5E0(int a1, int fd)
-    : B40A480((char*)0x64d108, 0x3e9, a1, 0), field_1a4(0), field_5ac(0)
+    : B40A480((char*)ADDR(0x64d108), 0x3e9, a1, 0), field_1a4(0), field_5ac(0)
 {
     int len;
     int count;
@@ -270,7 +252,7 @@ T_40A5E0::T_40A5E0(int a1, int fd)
     unsigned char cb;
     int fb0;
 
-    vtbl_00 = (void*)0x61d328;
+    SET_VTABLE(this, 61D328);
     list_f0.next_6c = &list_f0;
     list_f0.prev_70 = &list_f0;
     sub_4BE980(fd, &field_1a4, 4);
@@ -346,17 +328,13 @@ T_40A5E0::T_40A5E0(int a1, int fd)
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40AAA0)
 T_40AAA0::~T_40AAA0()
 {
     ((BuildAIModule*)this)->Clear_40B440();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40AB40)
 int BuildAIModule::Save_40AB40(int fd)
 {
@@ -445,29 +423,25 @@ int BuildAIModule::Save_40AB40(int fd)
     }
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40B060)
 void BuildAIModule::Dump_40B060()
 {
-    ((FnLog3_40B060)Log_40B060)(this, (char*)0x64d214, name_1a8);
+    ((FnLog3_40B060)Log_40B060)(this, (char*)ADDR(0x64d214), name_1a8);
     for (N40B060* n = (N40B060*)list_f0.field_6c; n != &list_f0 && n; n = (N40B060*)n->field_6c) {
         if (n->Get_40A330() == 1)
-            ((FnLog15_40B060)Log_40B060)(this, (char*)0x64d194, n->Get_48F970(), n->Name_40A0D0(),
+            ((FnLog15_40B060)Log_40B060)(this, (char*)ADDR(0x64d194), n->Get_48F970(), n->Name_40A0D0(),
                 n->Get_47D9F0(), n->Get_40A310(), n->GetX_47DA00(), n->Get_40A320(),
                 n->Get_40A340(), n->Get_40A140(), n->Get_40A400(), n->Get_40A430(),
                 n->Get_40A350(), n->Get_40A460(), n->Get_47ADA0());
         else
-            ((FnLog15_40B060)Log_40B060)(this, (char*)0x64d114, n->Get_48F970(), n->Name_40A0D0(),
+            ((FnLog15_40B060)Log_40B060)(this, (char*)ADDR(0x64d114), n->Get_48F970(), n->Name_40A0D0(),
                 n->Get_47D9F0(), n->Get_40A310(), n->GetX_47DA00(), n->Get_40A320(),
                 n->Get_40A340(), n->Get_40A140(), n->Get_40A400(), n->Get_40A430(),
                 n->Get_40A350(), n->Get_40A460(), n->Get_47ADA0());
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40B1A0)
 int BuildAIModule::Add_40B1A0(T40B1A0Owner* owner, int type, int kind, int a4, int a5, int a6)
 {
@@ -479,12 +453,12 @@ int BuildAIModule::Add_40B1A0(T40B1A0Owner* owner, int type, int kind, int a4, i
             w = owner->types_74[type]->radius_x_34 + owner->types_74[type]->radius_x_34;
             h = owner->types_74[type]->radius_y_38 + owner->types_74[type]->radius_y_38;
         } else {
-            strncpy_5FCB40(name, (char*)0x64d23c, 0x3f);
+            strncpy_5FCB40(name, (char*)ADDR(0x64d23c), 0x3f);
             w = 3.0f;
             h = 3.0f;
         }
     } else {
-        strncpy_5FCB40(name, (char*)0x64d228, 0x3f);
+        strncpy_5FCB40(name, (char*)ADDR(0x64d228), 0x3f);
         w = 3.0f;
         h = 3.0f;
     }
@@ -512,7 +486,6 @@ int BuildAIModule::Add_40B1A0(T40B1A0Owner* owner, int type, int kind, int a4, i
     count_1a4++;
     return 1;
 }
-#endif
 
 // Unlink `n` and insert it right after the first list's head.
 MATCH_FUNC(0x40B370)
@@ -530,7 +503,6 @@ void C_vt61D384::MoveToFront_40B370(C_vt61D380* n)
     }
 }
 
-#ifndef MATCHED_NATIVE
 // 0x40B3B0 — unlink node n and delete it (virtual deleting dtor).
 MATCH_FUNC(0x40B3B0)
 void BuildAIModule::Remove_40B3B0(N40B3B0* n)
@@ -541,9 +513,7 @@ void BuildAIModule::Remove_40B3B0(N40B3B0* n)
         n->Delete(1);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x40B3E0 — nodes with 0x48F970 == a and 0x40A310 == b whose 0x40A330 or
 // 0x40A320 flag is 1.
 MATCH_FUNC(0x40B3E0)
@@ -556,9 +526,7 @@ int BuildAIModule::Count_40B3E0(int a, int b)
             n++;
     return n;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x40B440 — delete every node and reset the sentinel links.
 MATCH_FUNC(0x40B440)
 void BuildAIModule::Clear_40B440()
@@ -572,9 +540,7 @@ void BuildAIModule::Clear_40B440()
     list_f0.field_6c = (N40B3B0*)(PTRINT)&list_f0;
     list_f0.field_70 = (PTRINT)&list_f0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x40B480 — the node whose 0x47DA00 id equals `id`, else 0.
 MATCH_FUNC(0x40B480)
 N40B3B0* BuildAIModule::Find_40B480(PTRINT id)
@@ -584,9 +550,7 @@ N40B3B0* BuildAIModule::Find_40B480(PTRINT id)
             return n;
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x40B4C0 — free the +0x00 block and clear the four fields.
 MATCH_FUNC(0x40B4C0)
 void A40B4C0::Free_40B4C0()
@@ -599,4 +563,3 @@ void A40B4C0::Free_40B4C0()
     b_08 = 0;
     c_0c = 0;
 }
-#endif

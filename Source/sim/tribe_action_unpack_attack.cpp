@@ -3,11 +3,9 @@
 #include "ptrint.h"
 #include "C_vt629294.hpp"
 #include "crt/crt_callees.hpp"
-#ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#endif
 
 
 // Scalar deleting destructor wrappers.
@@ -30,7 +28,6 @@ TRIBE_Action_Unpack_Attack* TRIBE_Action_Unpack_Attack::D_54C040(int flags)
 // Kept after the 0x54C040 dtor: as the first function in the TU, 0x54BF70
 // gets its own EH epilogue in the >= 10.27 read branch (any emitted function
 // before it gives the original's shared exit).
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 #include "types/game/M401930.h"
@@ -133,7 +130,6 @@ C_vt629294_54C110::~C_vt629294_54C110()
         }
     }
 }
-#endif
 
 // 0x54C1A0 — vtable +0x14 save: base 0x4098D0, then +0x40 / +0x44 (1) /
 // +0x48 / +0x2C.
@@ -162,7 +158,6 @@ void TRIBE_Action_Unpack_Attack::Activate_54C1F0(unsigned char v)
 // list; 6 hands the master's pending object type (+0x1FA) to the unit (slot
 // +0x5C, keeping the +0x130 stack position) and sets the task (+0x1BC).
 // State 0xD when either cannot be done.
-#ifndef MATCHED_NATIVE
 class T54C210Stack { public: PTRINT M_406020(); void M_406060(PTRINT a); };
 class T54C210Master {
 public:
@@ -380,4 +375,3 @@ unsigned char TRIBE_Action_Unpack_Attack::Update_54C3D0()
     }
     return 0;
 }
-#endif

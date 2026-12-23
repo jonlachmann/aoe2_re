@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 struct R488160_98 {
     float radius_98, period_9c;   // +0x98/+0x9C
     int f_a0;                     // +0xA0
@@ -19,4 +18,3 @@ struct R488160_98 {
         flags_ac = 0;
     }
 };
-#endif

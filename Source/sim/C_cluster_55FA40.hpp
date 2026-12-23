@@ -6,7 +6,6 @@
 
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
-#include "guest_ptr.hpp"
 
 
 struct List55FA40 {
@@ -52,7 +51,7 @@ struct List55FA40 {
             nc = n;
         else
             nc = (cap + 32 > n) ? cap + 32 : n;
-        PTRINT* p = (PTRINT*)new_5F8F60(nc * 4);
+        PTRINT* p = (PTRINT*)new_5F8F60(nc * (int)sizeof(PTRINT));
         if (!p) return;
         for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
         PTRINT* old = data;   // the original: delete [] data
@@ -122,7 +121,7 @@ public:
 };
 struct Ctx55FA40 {
     char pad_00[0x8c];
-    GPTR(World55FA40) world_8c; // +8C
+    World55FA40* world_8c; // +8C
 };
 // Build-spot search state handed to 0x561340 (resumed across ticks).
 struct Place55FA40 {
@@ -227,11 +226,11 @@ struct PathNode55FA40 {
     char pad_05[3];
     union { struct { int x0_8, y0_c; }; XY55FA40 p0_8; };      // +8
     union { struct { int x1_10, y1_14; }; XY55FA40 p1_10; };   // +10
-    GPTR(PathNode55FA40) next_18; // +18
+    PathNode55FA40* next_18; // +18
 };
 struct PathList55FA40 {
     int count_0;           // +0
-    GPTR(PathNode55FA40) first_4; // +4
+    PathNode55FA40* first_4; // +4
 };
 struct Slot55FA40 {
     int flag_0;            // +0
@@ -244,7 +243,7 @@ struct Slot55FA40 {
     int sum_1c;            // +1C
     int cur_20;            // +20
     int f24;               // +24
-    GPTR(Entry55FA40) entries_28; // +28
+    Entry55FA40* entries_28; // +28
 };
 // The grid at +0x300 (byte cells, 0xFF = empty).
 #include "engine-late/C_visgrid.hpp"   // folded: Map55E640, S62AMap, ScoreExplore5C30C0, T5DDB50Target, T628FE4Vis, TB5Obj88, ViewVisMap
@@ -327,7 +326,7 @@ public:
     char rules_1348[0x40e4 - 0x1348]; // +1348 DiplomacyAIModule (0x40CFE0)
     Attr55FA40 attrs;      // +40E4
     char pad_41ec[0x5278 - 0x41ec];
-    GPTR(Ctx55FA40) ctx_5278;   // +5278
+    Ctx55FA40* ctx_5278;   // +5278
 };
 
 class C_cluster_55FA40 {
@@ -343,7 +342,7 @@ public:
     int height_2b0;             // +2B0 (lazily cached, 0x55F940)
     int f2b4;                   // +2B4
     int count_2b8;              // +2B8
-    GPTR(Rec55FA40) recs_2bc;   // +2BC
+    Rec55FA40* recs_2bc;   // +2BC
     List55FA40 list_2c0;        // +2C0
     List55FA40 list_2d0;        // +2D0
     List55FA40 list_2e0;        // +2E0
@@ -361,7 +360,7 @@ public:
     int cur_f1c;                // +F1C slot being stepped (0x562790)
     Slot55FA40 slots_f20[2];    // +F20 0x2C-byte slots (0x562520/0x562550; count unknown)
     int count_f78;              // +F78 entries in recs_f7c
-    GPTR(RecF7C_55FA40) recs_f7c; // +F7C
+    RecF7C_55FA40* recs_f7c; // +F7C
     int f80;                    // +F80
     char name_f84[0x100];       // +F84
     Cell55FA40 cells_1084[4][4]; // +1084 4x4 map-sector counters (0x5654B0)
@@ -404,8 +403,8 @@ public:
         int f10, f14, f18;      // +10
         float pos_1c[3];        // +1C
         int time_28;            // +28
-        GPTR(Track55FA40) next_2c; // +2C
-        GPTR(Track55FA40) prev_30; // +30
+        Track55FA40* next_2c; // +2C
+        Track55FA40* prev_30; // +30
     } tracks_2094;              // +2094 sentinel of the 0x569DD0 ring
 
     int Init_55D4E0();

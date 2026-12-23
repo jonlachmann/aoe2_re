@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 // local view kept: the expert's unit (+0x04) is only modelled as Unit584F20, which has no
 // vptr; this body needs its +0x108..+0x1BC slots.
 class T585060Unit {
@@ -29,4 +28,3 @@ public:
     float x_38, y_3c, z_40;       // +0x38
     float Dist_52B460(RGE_Static_Object* o);
 };
-#endif

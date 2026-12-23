@@ -2,6 +2,4 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5B5D00Set { public: int field_0; int count_4; };
-#endif

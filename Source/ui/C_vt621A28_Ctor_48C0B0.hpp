@@ -5,7 +5,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 // Constructor/destructor shapes for the 0x621A28 unit, written as real C++
 // ctors/dtors so VC6 emits the EH frames. The base subobject is the 0x419FA0
 // unit (dtor 0x526980); its stand-ins only provide the calls.
@@ -118,4 +117,3 @@ class C_vt621A28_Ctor_48C0B0 : public C_vt621A28_Mid {
 public:
     C_vt621A28_Ctor_48C0B0(int a1, PTRINT a2, int a3);
 };
-#endif

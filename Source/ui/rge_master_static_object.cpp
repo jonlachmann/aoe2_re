@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/free_boot.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_cluster_473C10.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -38,7 +39,6 @@ extern float g_save_version_6611fc;
 // Type 30 (moving) = RGE_Master_Moving_Object (ui/C_vt621110.hpp), type 40 (action) =
 // RGE_Master_Action_Object (ui/C_vt620C7C.hpp, with its action list TMasterActList).
 
-#ifndef MATCHED_NATIVE
 #include "ui/rge_master_action_object_shared.hpp"   // TMasterCtorCalls, TMasterCtorCalls4
 #define TMASTER_COPY_BASE(B, FN) \
     class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
@@ -64,10 +64,10 @@ public:
 };
 
 #define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
+    class B { public: B(void* f, PTRINT a2, PTRINT a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
     B::~B() {}
 #define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
+    class B { public: B(int fd, void** tbl, PTRINT a3, PTRINT a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
     B::~B() {}
 TMASTER_READ_BASE(TMasterReadBase10, ReadCtor10)
 TMASTER_READ_BASE(TMasterReadBase20, ReadCtor20)
@@ -80,9 +80,9 @@ TMASTER_TBL_BASE(TMasterTblBase30, TblCtor30)
 TMASTER_TBL_BASE(TMasterTblBase40, TblCtor40)
 TMASTER_TBL_BASE(TMasterTblBase50, TblCtor50)
 #define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
+    class C : public B { public: C(void* f, PTRINT a2, PTRINT a3, int a4, int rd); };
 #define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
+    class C : public B { public: C(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld); };
 TMASTER_READ_CTOR(TMasterRead40_473D40, TMasterReadBase30)
 TMASTER_TBL_CTOR(TMasterTbl40_473DC0, TMasterTblBase30)
 TMASTER_READ_CTOR(TMasterRead20_4748B0, TMasterReadBase10)
@@ -95,13 +95,11 @@ TMASTER_READ_CTOR(TMasterRead60_476C20, TMasterReadBase50)
 TMASTER_TBL_CTOR(TMasterTbl60_476CA0, TMasterTblBase50)
 TMASTER_READ_CTOR(TMasterRead30_477380, TMasterReadBase20)
 TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
-#endif
 
 // 0x474050 — text-read the type-40 (action) record after the type-30 read;
 // the action list comes from the world table, +0xfc = first entry with +4 set.
 #include "sim/S589AF0.hpp"   // the action list's entries (RGE task)
 
-#ifndef MATCHED_NATIVE
 // 0x475980 — type-50 dtor body (vtable 0x620E50): free the two attack arrays,
 // then run the type-40 dtor body 0x474250.
 #include "types/ui/TMasterDtorCalls.h"
@@ -112,7 +110,6 @@ TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
 // the attack/armour entry whose class is the next byte. Other ids go to the
 // type-40 slot 0x474550 (RGE_Master_Action_Object::Add_474550).
 
-#endif
 
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
 // +0x11C object is saved as its +0x72 id (-1 when absent).
@@ -121,12 +118,10 @@ struct TMasterId72 {
     short id_72;                  // +0x72
 };
 
-#ifndef MATCHED_NATIVE
 // 0x4769B0 / 0x476A90 — type-25 master record factory and clone.
 // The returned pool object is a vtable-0x6205D0 unit; slot +0x2EC (index 187)
 // takes the type record, world, x, y, a5 and the target as stack args.
 
-#endif
 
 #include "ui/S4781E0Entry.hpp"
 #include "ui/C_vt621200.hpp"
@@ -218,7 +213,6 @@ struct S479B10Snd { char pad[0xc]; short id; };
 // 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
 
 // 0x476F60 — install the vtable at 0x621028 then forward.
-extern char g_vt_621028;
 
 #include "ui/C_vt620C7C_views.hpp"   // forwarder views shared with host/matched_pe_aliases.cpp
 
@@ -441,11 +435,9 @@ int __cdecl sub_47B620(char* a1);
 MATCH_FUNC(0x477DA0)
 RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477DA0(RGE_Master_Static_Object* src, int copy)
 {
-#ifndef MATCHED_NATIVE
-    *(int*)this = 0x621200;
+    SET_VTABLE(this, 621200);
     if (copy)
         Copy_477EA0(src);
-#endif
     return this;
 }
 
@@ -463,11 +455,9 @@ RGE_Master_Static_Object* RGE_Master_Static_Object::D_477DD0(int flags)
 MATCH_FUNC(0x477DF0)
 RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477DF0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load)
 {
-#ifndef MATCHED_NATIVE
-    *(int*)this = 0x621200;
+    SET_VTABLE(this, 621200);
     if (load)
         Load_4781E0(fd, tbl2, tbl3);
-#endif
     return this;
 }
 
@@ -475,11 +465,9 @@ RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477DF0(int fd, RGE_Spri
 MATCH_FUNC(0x477E20)
 RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477E20(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
 {
-#ifndef MATCHED_NATIVE
-    *(int*)this = 0x621200;
+    SET_VTABLE(this, 621200);
     if (rd)
         Read_4788C0(f, a2, a3, a4);
-#endif
     return this;
 }
 
@@ -487,18 +475,15 @@ RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477E20(void* f, PTRINT 
 MATCH_FUNC(0x477E60)
 RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477E60(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
 {
-#ifndef MATCHED_NATIVE
-    *(int*)this = 0x621200;
+    SET_VTABLE(this, 621200);
     if (ld)
         Load_478DD0(fd, tbl, a3, a4);
-#endif
     return this;
 }
 
 MATCH_FUNC(0x477EA0)
 int RGE_Master_Static_Object::Copy_477EA0(RGE_Master_Static_Object* src)
 {
-#ifndef MATCHED_NATIVE
     short i;
     type = 10;
     recyclable_b0 = src->recyclable_b0;
@@ -574,7 +559,7 @@ int RGE_Master_Static_Object::Copy_477EA0(RGE_Master_Static_Object* src)
     damage_graphic_count_9b = src->damage_graphic_count_9b;
     if (damage_graphic_count_9b > 0)
     {
-        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, 8);
+        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, sizeof(S4781E0Entry));
         for (i = 0; i < damage_graphic_count_9b; i++)
         {
             damage_graphics_9c[i].graphic_00 = src->damage_graphics_9c[i].graphic_00;
@@ -586,7 +571,6 @@ int RGE_Master_Static_Object::Copy_477EA0(RGE_Master_Static_Object* src)
         damage_graphics_9c = 0;
     name_08 = 0;
     sub_499C40(&name_08, (char*)src->name_08);
-#endif
     return 1;
 }
 
@@ -691,7 +675,7 @@ int RGE_Master_Static_Object::Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     }
     sub_4BE980(fd, &damage_graphic_count_9b, 1);
     if (damage_graphic_count_9b > 0) {
-        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, 8);
+        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, sizeof(S4781E0Entry));
         for (i = 0; i < damage_graphic_count_9b; i++) {
             sub_4BE980(fd, &e, 2);
             sub_4BE980(fd, &damage_graphics_9c[i].damage_percent_04, 2);
@@ -736,7 +720,6 @@ int RGE_Master_Static_Object::Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound**
 MATCH_FUNC(0x4788C0)
 int RGE_Master_Static_Object::Read_4788C0(void* f, PTRINT a2, PTRINT a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     char name[120];
     short s2_0, s2_1, s2_2, s2_3;
     short s3_0, s3_1, s3_2, s3_3;
@@ -763,7 +746,7 @@ int RGE_Master_Static_Object::Read_4788C0(void* f, PTRINT a2, PTRINT a3, int a4)
     ((TMasterScan1)sub_5FE1FC)(f, g_str_d_652E58, &cnt);
     damage_graphic_count_9b = (unsigned char)cnt;
     if (damage_graphic_count_9b > 0) {
-        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, 8);
+        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, sizeof(S4781E0Entry));
         for (i = 0; i < damage_graphic_count_9b; i++) {
             ((TMasterScan3)sub_5FE1FC)(f, g_str_d_d_d_652E4C, &e, &e4, &e5);
             damage_graphics_9c[i].graphic_00 = e >= 0 ? tbl2[e] : 0;
@@ -823,7 +806,6 @@ int RGE_Master_Static_Object::Read_4788C0(void* f, PTRINT a2, PTRINT a3, int a4)
         name_08 = 0;
         sub_499C40(&name_08, name);
     }
-#endif
     return 1;
 }
 
@@ -832,7 +814,6 @@ int RGE_Master_Static_Object::Read_4788C0(void* f, PTRINT a2, PTRINT a3, int a4)
 MATCH_FUNC(0x478DD0)
 int RGE_Master_Static_Object::Load_478DD0(int fd, void** tbl, PTRINT a3, PTRINT a4)
 {
-#ifndef MATCHED_NATIVE
     short i;
     RGE_Master_Static_Object* src;
     sub_4BE980(fd, &id_10, 2);
@@ -905,7 +886,7 @@ int RGE_Master_Static_Object::Load_478DD0(int fd, void** tbl, PTRINT a3, PTRINT 
         damage_graphic_count_9b = src->damage_graphic_count_9b;
         if (damage_graphic_count_9b > 0)
         {
-            damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, 8);
+            damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, sizeof(S4781E0Entry));
             for (i = 0; i < damage_graphic_count_9b; i++)
             {
                 damage_graphics_9c[i].graphic_00 = src->damage_graphics_9c[i].graphic_00;
@@ -932,7 +913,6 @@ int RGE_Master_Static_Object::Load_478DD0(int fd, void** tbl, PTRINT a3, PTRINT 
         sub_4BE980(fd, &disabled_5b, 1);
     else
         disabled_5b = 0;
-#endif
     return 1;
 }
 
@@ -940,9 +920,7 @@ int RGE_Master_Static_Object::Load_478DD0(int fd, void** tbl, PTRINT a3, PTRINT 
 MATCH_FUNC(0x4791D0)
 void RGE_Master_Static_Object::Dtor_4791D0()
 {
-#ifndef MATCHED_NATIVE
-    *(int*)this = 0x621200;
-#endif
+    SET_VTABLE(this, 621200);
     if (name_08) {
         free_5F90B0(name_08);
         name_08 = 0;
@@ -977,7 +955,6 @@ void* RGE_Master_Static_Object::Clone_4792E0()
 MATCH_FUNC(0x479350)
 void RGE_Master_Static_Object::Update_479350(RGE_Master_Static_Object* src)
 {
-#ifndef MATCHED_NATIVE
     short id10 = id_10;
     short id14 = base_id_14;
     short id16 = cls_16;
@@ -1071,7 +1048,7 @@ void RGE_Master_Static_Object::Update_479350(RGE_Master_Static_Object* src)
     hide_in_editor_56 = (char)s56;
     src->hide_in_editor_56 = 1;
     if (damage_graphic_count_9b > 0) {
-        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, 8);
+        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, sizeof(S4781E0Entry));
         for (i = 0; i < damage_graphic_count_9b; i++) {
             damage_graphics_9c[i].graphic_00 = src->damage_graphics_9c[i].graphic_00;
             damage_graphics_9c[i].damage_percent_04 = src->damage_graphics_9c[i].damage_percent_04;
@@ -1088,7 +1065,6 @@ void RGE_Master_Static_Object::Update_479350(RGE_Master_Static_Object* src)
     disabled_5b = c5b;
     hotkey_ac = ac;
     src->base_id_14 = id_10;
-#endif
 }
 
 // 0x479760 — tech effect on a type attribute: set (same attrs as 0x479830).

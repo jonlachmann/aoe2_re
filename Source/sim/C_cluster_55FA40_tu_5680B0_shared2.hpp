@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class Unit568DA0 {
 public:
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
@@ -57,4 +56,3 @@ public:
     unsigned char ZoneAt_52BDB0(int x, int y);
     AI568DA0* AI_52BDA0();
 };
-#endif

@@ -29,22 +29,18 @@ typedef void (__cdecl* FnLog411630_2)(AIModule* m, char* fmt);
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "vtable.h"
 
-#ifndef MATCHED_NATIVE
 // 0x40A480 — "Build AI" module constructor (vtable 0x61D328, id 0x3E9): AI
 // module base 0x411450, an empty build list (sentinel node at +0xF0, ctor
 // 0x40A190) and four names ("" and three "None").
 #include <string.h>
 #include "matched_mem.h"
-#endif
 
 // 0x40A5E0 — "Build AI" module load ctor (a1, fd): AI module base 0x411450,
 // empty build list, then read the next id, the four names, +0x5AC, the
 // entry count (from 11.02; else the next id) and each entry: name and 22
 // fields, a byte, and +0xB0 (from 10.87). Only entries whose Get_40A330 value
 // is 0 are rebuilt (new 0x40A220 node + setters) and linked at the tail.
-#ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;
-#endif
 
 // 0x40AAA0 — "Build AI" module destructor: vtable 0x61D328, delete the build
 // list nodes (0x40B440), then the members: the +0x5B0 block (inline free),
@@ -52,19 +48,15 @@ extern float g_save_version_6611fc;
 
 // 0x40AB40 — save: next id, the four names, +0x5AC, then the build list
 // (count, and per entry its name and every field through its getters).
-#ifndef MATCHED_NATIVE
 #include "C_vt61D324.hpp"
-#endif
 
 // 0x40B060 — log the plan name and every build-list entry (two formats by
 // its +0x84 flag).
-#ifndef MATCHED_NATIVE
 #include "C_vt61D324.hpp"
 typedef void (__cdecl* FnLog3_40B060)(BuildAIModule* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog15_40B060)(BuildAIModule* m, char* fmt, int a1, char* a2, int a3,
                                        int a4, int a5, int a6, int a7, int a8, int a9,
                                        int a10, int a11, int a12, int a13);
-#endif
 
 // 0x40B1A0 — append a build-list entry (new 0x40A220 node, id = +0x1A4++):
 // kind 6 gets the fixed name and a 3x3 footprint, otherwise the object
@@ -146,7 +138,6 @@ void AIModule::SetLog_4115A0(int a1)
 MATCH_FUNC(0x411630)
 void __cdecl AIModule::Log_411630(AIModule* m, char* fmt, ...)
 {
-#ifndef MATCHED_NATIVE
     char buf[0x400];
     if (*(int*)0x64d4d0 == -1 || *(int*)0x64d4d0 == m->player_4c)
     {
@@ -154,11 +145,10 @@ void __cdecl AIModule::Log_411630(AIModule* m, char* fmt, ...)
         {
             vsprintf_5FD11E(buf, fmt, (char*)&fmt + 4);
             if (strlen(buf) != 0)
-                ((Fn5FD58E_5)sub_5FD58E)(g_ai_log_file_662BE8, (const char*)0x64d444, m->player_4c, m->named_04.name_08, buf);
+                ((Fn5FD58E_5)sub_5FD58E)(g_ai_log_file_662BE8, (const char*)ADDR(0x64d444), m->player_4c, m->named_04.name_08, buf);
             else
-                ((Fn5FD58E_3)sub_5FD58E)(g_ai_log_file_662BE8, (const char*)0x64d43c, m->player_4c);
+                ((Fn5FD58E_3)sub_5FD58E)(g_ai_log_file_662BE8, (const char*)ADDR(0x64d43c), m->player_4c);
             fflush_5FD481(g_ai_log_file_662BE8);
         }
     }
-#endif
 }

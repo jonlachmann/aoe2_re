@@ -3,13 +3,13 @@
 // Assembled by Scripts/tu_move.py from Source/engine-late/C_vt62D080.cpp, Source/gfx/C_cluster_443970.cpp, Source/sim/C_vt62C7CC.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_btn.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/gfx/C_cluster_443970.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "gfx/C_cluster_443970.hpp"
 #include "crt/crt_callees.hpp"
 
 // 0x5C5330 — constructor of the 0x62C7CC main view (a TRIBE_Main_View game view):
 // base ctor 0x5DEF00 (EH-protected), vtable 0x62C7CC, then the 0x5C53B0 reset.
-#ifndef MATCHED_NATIVE
 class C_vt62C7CC_Base {
 public:
     C_vt62C7CC_Base();            // 0x5DEF00
@@ -20,7 +20,6 @@ class C_vt62C7CC_Ctor_5C5330 : public C_vt62C7CC_Base {
 public:
     C_vt62C7CC_Ctor_5C5330();
 };
-#endif
 
 // ---- from Source/sim/C_vt62C7CC.cpp
 // C_vt62C7CC — main game view (vtable 0x62C7CC, derives the 0x62D080 game
@@ -133,7 +132,6 @@ public:
 // share the x/y param homes (they do when declared inside the Pick block, but
 // the `special:` tail needs them in scope). Case 0xC exists (inner jump table
 // starts at 0xC).
-#ifndef MATCHED_NATIVE
 extern PTRINT g_game_sound_id_740680;
 #include "app/C_vt61CE24.hpp"
 #include "game/C_global_66451C.hpp"
@@ -156,7 +154,6 @@ extern PTRINT g_game_sound_id_740680;
 // accessors (accessor sweep + cross product of the x/y/z sites): 204 -> 131; the selection read of
 // the alt2 Find_130 through a world accessor (greedy accessor search): 131 -> 122. Left: the sound-3 tails
 // still cross-jump into more copies than the original's three; 0x64's Pick failure as an else arm.
-#endif
 
 // 0x5C66F0 — slot 41 (double click): on screen 0, pick an own unit or building
 // (class 3/4, not type class 0x1B) at (x, y); without ctrl/shift clear the
@@ -358,11 +355,9 @@ extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 // garrison pick: record the unit (+0x178) and its four +0x1C8 riders (+0x17C)
 // at the lowest level, select them (game slot 4 (8, 1)) and code 9; others
 // capture the mouse.
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61DDB0.hpp"
 #include "sim/C_cluster_525610.hpp"
 #define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
 
 // 0x5DFF50 — slot 40 (left button down) base: in game modes 4..7. With
 // +0x16C set: cancel (slot +0x104; on screen 0x15 re-run the +0x148 box), then
@@ -410,10 +405,8 @@ extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 // and random frame, records the selection; redraws (2 when the unit's level
 // is 0). Result 9 on screen 8: the new unit (+0xA4) targets the clicked unit
 // (+0x1C4 of a 0x50-class one) and returns 9.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T5E10Type
 #define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
-#endif
 
 // 0x5E2370 — player command +0xB4 at the picked map point (mode 0x2A),
 // unless the pick hit the 0x32 class; a successful command drops marker
@@ -491,7 +484,6 @@ extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 #include "ui/C_pnl_lst.hpp"
 #include "game/C_global_6645C4.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #define CTL503350(p) ((T503350Ctl*)(p))
 
@@ -508,22 +500,16 @@ extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_cluster_498F00.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-#endif
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-#endif
-#ifndef MATCHED_NATIVE
 // 0x448B70 — Config Dialog notify (slot +0xC4): OK applies hotkeys, the
 // check box, game speed, mouse buttons, volumes and the screen size, then
 // returns to the game screen (or the main menu); the sliders apply volume
@@ -539,8 +525,6 @@ extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-#endif
-#ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
 // optional rows from the game state (multiplayer / scenario / host flags),
 // centre the 316x326 frame, then one 220x30 button per row from y (0x18,
@@ -554,9 +538,7 @@ extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x44C1E0 — menu button handler: save (1, 13 = save and quit; the
 // multiplayer save screen outside 0x4217B0 mode), load (2), quit-and-load
 // (3), back to the game (8), quit (4), options (5, 0x447E00), achievements
@@ -564,7 +546,6 @@ extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 // screen built with new (EH states 0..7).
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
-#endif
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -582,17 +563,13 @@ extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_472E50.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #define Hk504110(p) ((T504110Hk*)(p))
-#endif
 
 #define Lst504560(p) ((TListPanel*)(p))
 #define Hk504560(p) ((T504560Hk*)(p))
@@ -612,23 +589,19 @@ extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 // in-place row/col, declaration order, permute.py; w6: separate v/row/col
 // locals (45 lines). w6 also fixed `#ifndef MATCHED_NATIVE#pragma intrinsic`
 // on one line (the strcpy pragma was swallowed; strcpy is now inline).
-#ifndef MATCHED_NATIVE
 #define Lst5049E0(p) ((TListPanel*)(p))
-#endif
 
 // 0x504BB0 — slot +0x58 (key): Enter starts waiting for a key; while
 // waiting, Esc, an unnamed key, F10 and 0..9 cancel, Ctrl/Alt/Shift pass to
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C5330)
 C_vt62C7CC_Ctor_5C5330::C_vt62C7CC_Ctor_5C5330()
 {
-    *(int*)this = 0x62c7cc;
+    SET_VTABLE(this, 62C7CC);
     ((C_cluster_443970*)this)->Reset_5C53B0();
 }
-#endif
 
 MATCH_FUNC(0x5C5380)
 C_vt62C7CC* C_vt62C7CC::D_5C5380(int flags)
@@ -655,7 +628,6 @@ void C_cluster_443970::Reset_5C53B0()
     field_974 = 0;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C53E0)
 void C_vt62C7CC::Flare_5C53E0(float x, float y)
 {
@@ -666,9 +638,7 @@ void C_vt62C7CC::Flare_5C53E0(float x, float y)
         Mark_5E2760(0xb92, x, y, 0, 0, 0);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C5440)
 void C_vt62C7CC::Waypoint_5C5440(float x, float y)
 {
@@ -682,7 +652,6 @@ void C_vt62C7CC::Waypoint_5C5440(float x, float y)
         Mark_5E2760(0xb91, x, y, 0, -1, 1);
     g_game_6645c4->slot_004(0, 0);
 }
-#endif
 
 // 0x5C5500 — clear the view's live markers, then run the game object's
 // slot +0x10 (main tick callback) with (0,0).
@@ -738,7 +707,6 @@ int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
     return Slot45_5E0C90(a, b, c, d);
 }
 
-#ifndef MATCHED_NATIVE
 static inline void SetGameState(TRIBE_Game* g, int state, int sub) { g->slot_004(state, sub); }
 
 // 0x5C56B0: a map click in one of the game's command modes (game_state_1DC): attack ground, flare,
@@ -1131,7 +1099,6 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
     SetGameState(g_game_6645c4, 0, 0);
     return 1;
 }
-#endif
 
 MATCH_FUNC(0x5C66F0)
 int C_vt62C7CC::Slot41_5C66F0(int x, int y, int ctrl, int shift)

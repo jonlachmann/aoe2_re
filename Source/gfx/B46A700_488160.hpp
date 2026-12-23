@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class B46A700_488160 {
 public:
     B46A700_488160();
@@ -25,4 +24,3 @@ public:
     void* self_c0;                // +0xC0
     void M_488380(Vector3 a, Vector3 b, int c);
 };
-#endif

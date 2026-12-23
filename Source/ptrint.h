@@ -45,3 +45,10 @@ inline void WritePtrs(Write write, PTRINT fd, P* p, int n)
 #define READ_PTRS(fn, fd, p, n) fn(fd, p, (n) * 4)
 #define WRITE_PTRS(fn, fd, p, n) fn(fd, p, (n) * 4)
 #endif
+
+// The debug-build checks that the original kept: `__asm int 3`.
+#ifdef MATCHED_NATIVE
+#define INT3 __builtin_debugtrap();
+#else
+#define INT3 __asm int 3
+#endif

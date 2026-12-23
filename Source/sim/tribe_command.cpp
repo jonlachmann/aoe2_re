@@ -58,7 +58,6 @@ void TRIBE_Command::Dtor_58AA90()
     ((RGE_Command*)this)->Dtor_43A3F0();
 }
 
-#ifndef MATCHED_NATIVE
 
 // Declarations for the 0x58AAA0 packet-dispatch arms (all thiscall callees
 // that pop their single argument; only call shapes matter here).
@@ -139,7 +138,6 @@ void TRIBE_Command::Dispatch_58AAA0(void* c)
     }
 }
 
-#endif
 
 // 0x58AD40 — execute command 0x64 (research/train at a building): charge the
 // player, clear the object's pending flag, start the order through slot
@@ -156,11 +154,9 @@ struct T58ACE0Tech { char pad_00[0x70]; char b70; };
 MATCH_FUNC(0x58ACE0)
 void TRIBE_Command::DoCreate_58ACE0(T62AAE0Cmd04* c)
 {
-#ifndef MATCHED_NATIVE
     if (((T58ACE0Tech**)((RGE_Player*)world_4->players_4c[c->player])->masters_74)[c->id]->b70 == 1)
         c->r = 9.0f;
     ((RGE_Player*)world_4->players_4c[c->player])->Make_4AD4F0(c->id, c->x, c->y, c->r, 1);
-#endif
 }
 
 #include "sim/T58AD40Action.hpp"   // T58AD40Action
@@ -175,7 +171,6 @@ class T58AD40Player { public: void SubCosts_5A3830(short a, int b); };
 MATCH_FUNC(0x58AD40)
 void TRIBE_Command::DoTrain_58AD40(T62AAE0Cmd64* c)
 {
-#ifndef MATCHED_NATIVE
     Target_43E480(c->id, -1, -1.0f, -1.0f);
     ((T58AD40Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a, 0);
     T58AD40Unit* o = (T58AD40Unit*)world_4->Get_5EA420(c->id);
@@ -201,7 +196,6 @@ void TRIBE_Command::DoTrain_58AD40(T62AAE0Cmd64* c)
     T58AD40Owner* p = (T58AD40Owner*)world_4->players_4c[c->player];
     if (p)
         p->M_16C(0, c->a, c->id, c->b);
-#endif
 }
 
 // 0x58AEC0 — execute command 0x65 (start a queued tech at a building): as
@@ -242,7 +236,6 @@ public:
 MATCH_FUNC(0x58AEC0)
 void TRIBE_Command::DoResearch_58AEC0(T62AAE0Cmd64* c)
 {
-#ifndef MATCHED_NATIVE
     Target_43E480(c->id, -1, -1.0f, -1.0f);
     ((T58AD40Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a, 1);
     T58AEC0Unit* o = (T58AEC0Unit*)world_4->Get_5EA420(c->id);
@@ -264,7 +257,6 @@ void TRIBE_Command::DoResearch_58AEC0(T62AAE0Cmd64* c)
     T58AEC0Owner* p = (T58AEC0Owner*)world_4->players_4c[c->player];
     if (p)
         p->Fail_178(c->a, c->id, -1, c->b);
-#endif
 }
 
 // 0x58B050 — execute command 0x66 (build/order with a unit list): charge the
@@ -291,7 +283,6 @@ class T58B050Player;
 MATCH_FUNC(0x58B050)
 void TRIBE_Command::DoBuild_58B050(T62AAE0Cmd66* c)
 {
-#ifndef MATCHED_NATIVE
     if (c->player > 0)
         ((T58B050Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a4, 0);
     int count = c->count;
@@ -361,7 +352,6 @@ found:
             o->OrderTask_408060(b, *(float*)&c->a5, *(float*)&c->a6, 0);
         }
     }
-#endif
 }
 
 // ---- packet executors 0x58B870-0x58D8B0 and senders 0x58D950-0x58E3E0 (formerly
@@ -604,7 +594,6 @@ void TRIBE_Command::DoExplore_58BA00(T62AAE0XIds* c)
 // world 0x5CD1C0, 8 sync error (temp screen + save "syncerr%d.gam"), 9
 // player +0x1BFC and cancel its type-0x50 units' +0x1EE (notify 0x7D), 10
 // player 0x5A3810(3, g_flt_400_62aadc), 11 player AI settings (+0x16C4.. by +4).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "game/C_global_66451C.hpp"
@@ -618,11 +607,9 @@ public:
     char pad_00[0x840];
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T58BA90World
-#endif
 MATCH_FUNC(0x58BA90)
 void TRIBE_Command::DoGame_58BA90(T62AAE0Cmd67* c)
 {
-#ifndef MATCHED_NATIVE
     switch ((unsigned char)c->sub) {
     case 5: {
         RGE_Game_World* w = (RGE_Game_World*)world_4;
@@ -728,7 +715,6 @@ void TRIBE_Command::DoGame_58BA90(T62AAE0Cmd67* c)
     }
     }
 done:;
-#endif
 }
 
 // 0x58BE60 — command 106: object (+4) of a building class owned by the
@@ -759,7 +745,6 @@ void TRIBE_Command::DoAttackGround_58BEA0(unsigned char* c)
     }
 }
 
-#ifndef MATCHED_NATIVE   // view keeps a raw world pointer at +0x04
 // 0x58BF30 — command 108 (vtable 0x62AAE0 slot +0x14): tribute amount of
 // resource res from player from to player to; the fee (rate * amount when the
 // amount is positive) is charged on top and both are capped by the sender's
@@ -839,7 +824,6 @@ void Cv_58BF30::Do108_58BF30(T58BF30Cmd* c)
     g_game_6645c4->Notify_40(7, c->from, c->to, c->res, (int)amt);
     world_4->players_4c[c->to]->Tribute_11C(c->from, c->to, 0x20a, c->res, (int)c->amount, 0);
 }
-#endif
 
 // 0x58C2F0 — command 109: set +0x4C of every listed unit (+8 ids).
 MATCH_FUNC(0x58C2F0)
@@ -911,7 +895,6 @@ class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char
 // loop) 297 -> 329. ralog: n splits into two webs (prio 22/14) below the
 // kind-6 loop; the original keeps n in ebx through the Build call and only
 // then zeroes ebx for i (ours: i/zero coalesced into ebx at `target = 0`).
-#ifndef MATCHED_NATIVE
 // logic-check 2026-12-16: imms 0/1 = codegen: the 5/0x6E argument (0x6E for state 0xF/1/0) is mov ecx,const + push ecx in ours, two push-immediate branches in the original
 // 2026-12-17 big-WIP wave: 135 -> 117. The two ternary arguments of the
 // default arm (self-or-0 for 0x49A6F0, 0x6E/5 for V308) are two full calls
@@ -1137,7 +1120,6 @@ void TRIBE_Command::Do117_58C420(unsigned char* c)
         }
     }
 }
-#endif
 
 // 0x58CB30 — command 118: player (+1) trade/tribute request, two shapes.
 MATCH_FUNC(0x58CB30)

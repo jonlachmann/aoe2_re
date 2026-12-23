@@ -39,7 +39,7 @@ RGE_Victory_Conditions* RGE_Victory_Conditions::Load_5CFFB0(ScorePlayer5C30C0* o
     ScoreNode5C30C0** link = &head_4;
     owner_C = owner;
     for (i = 0; i < node_count_8; i++) {
-        ScoreNode5C30C0* n = (ScoreNode5C30C0*)calloc_5F8FF0(1, 0x34);
+        ScoreNode5C30C0* n = (ScoreNode5C30C0*)calloc_5F8FF0(1, sizeof(ScoreNode5C30C0));
         rge_read_4BE980(fd, &n->type, 1);
         rge_read_4BE980(fd, &n->obj_type, 4);
         rge_read_4BE980(fd, &pid, 4);
@@ -285,17 +285,14 @@ done:
 
 // 0x5D0700 — refresh every live item (+0x14 list, vslot 0) and node (+0x04
 // list, vslot 1; kinds 1 and 3 are skipped), then settle +0x10 (0x5D0620).
-#ifndef MATCHED_NATIVE
 class V5D0700 {
 public:
     virtual void Item(ScoreItem5C30C0* it);
     virtual void Node(ScoreNode5C30C0* n);
 };
-#endif
 MATCH_FUNC(0x5D0700)
 unsigned char RGE_Victory_Conditions::Refresh_5D0700()
 {
-#ifndef MATCHED_NATIVE
     ScoreItem5C30C0* it;
     for (it = items_14; it; it = it->next_24)
         if (it->disabled != 3 && it->disabled != 1)
@@ -305,7 +302,6 @@ unsigned char RGE_Victory_Conditions::Refresh_5D0700()
         if (n->kind_2e != 3 && n->kind_2e != 1)
             ((V5D0700*)this)->Node(n);
     Check_5D0620();
-#endif
     return state_10;
 }
 
@@ -712,7 +708,7 @@ void RGE_Victory_Conditions::Score_5D1170(ScoreNode5C30C0* n)
 MATCH_FUNC(0x5D1230)
 ScoreNode5C30C0* RGE_Victory_Conditions::NewNode_5D1230(unsigned char group, unsigned char allied)
 {
-    ScoreNode5C30C0* n = (ScoreNode5C30C0*)calloc_5F8FF0(1, 0x34);
+    ScoreNode5C30C0* n = (ScoreNode5C30C0*)calloc_5F8FF0(1, sizeof(ScoreNode5C30C0));
     if (n) {
         n->kind_2e = 0;
         n->group_2c = group;
@@ -1016,7 +1012,7 @@ ScoreItem5C30C0* RGE_Victory_Conditions::NewItem_5D17E0(unsigned char tag2, unsi
 #ifdef MATCHED_NATIVE
     return 0;   // the +0x14 list keeps guest pointers in an int field
 #else
-    ScoreItem5C30C0* it = (ScoreItem5C30C0*)calloc_5F8FF0(1, 0x28);
+    ScoreItem5C30C0* it = (ScoreItem5C30C0*)calloc_5F8FF0(1, sizeof(ScoreItem5C30C0));
     if (it) {
         it->disabled = 0;
         it->attr = -1;
@@ -1041,7 +1037,6 @@ ScoreItem5C30C0* RGE_Victory_Conditions::NewItem_5D17E0(unsigned char tag2, unsi
 MATCH_FUNC(0x5D1840)
 void RGE_Victory_Conditions::RemoveItem_5D1840(ScoreItem5C30C0* it)
 {
-#ifndef MATCHED_NATIVE
     ScoreItem5C30C0** link = &items_14;
     ScoreItem5C30C0* p;
     for (p = items_14; p; p = p->next_24) {
@@ -1053,7 +1048,6 @@ void RGE_Victory_Conditions::RemoveItem_5D1840(ScoreItem5C30C0* it)
         }
         link = &p->next_24;
     }
-#endif
 }
 
 MATCH_FUNC(0x5D1880)

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61CE24.cpp, Source/ui/C_vt621A28.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt621A28.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "ui/C_vt621A28.hpp"
 #include "crt/win32_imports.hpp"
@@ -26,7 +27,6 @@ public:
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621A28_Ctor_48C0B0.hpp"
 // 0x48BF30 — constructor: base 0x419FA0(a1..a5, 0), clear the 0x621A28
 // fields (+0xF0 = 1.0f, +0x104 = -1.0f, +0xCC/+0xD0 = -1), vtable, reset via
@@ -35,14 +35,12 @@ class C_vt621A28_Ctor_48BF30 : public C_vt621A28_Mid {
 public:
     C_vt621A28_Ctor_48BF30(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
 };
-#endif
 
 class Td48c1f0 {
 public:
     void Other_48c1f0();
 };
 
-#ifndef MATCHED_NATIVE
 // 0x48C1F0 — destructor body: vtable, reset via 0x492210, then the base
 // dtor 0x526980.
 class C_vt621A28_Dtor_48C1F0 : public C_vt621A28_Base {
@@ -50,7 +48,6 @@ public:
     ~C_vt621A28_Dtor_48C1F0();
     virtual void vslot_00();
 };
-#endif
 
 // 0x48C240 — init: reset the movement state, the base 0x41A1D0 init, then a
 // random facing among the sprite's facets (flag bit 1) wrapped to [0, 2pi];
@@ -60,14 +57,12 @@ public:
 // casts, inline helpers for the test and the angle.
 // W4-03: cached `s = sprite_10`, an inline member RandFacing() on a sprite
 // view, explicit n local, `1 < facets`/`>= 2`: no change (19 lines).
-#ifndef MATCHED_NATIVE
 static inline float RandFacing_48C240(C_vt621A28_Sprite* s)
 {
     int n = s->facets_60;
     int r = rand_5FCA45() * n / 32767;
     return (float)(r * (6.2831853 / n));
 }
-#endif
 
 // 0x48E8F0 — master-type change: when the current sprite (+0x10) is the old
 // master's moving (+0xC8) or standing (+0xCC) sprite, switch to the new
@@ -123,11 +118,9 @@ extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 
 #include "app/C_vt61D704.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x407D50 — unit load ctor: base 0x48C0B0(fd, a2, 0), then the unit's own
 // saved fields (0x407ED0) when a3 is set.
 #include "app/T_407D50.hpp"
-#endif
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
@@ -200,7 +193,6 @@ extern float g_flt_quarter_pi_620b10;
 // 0x48D550 — after the update: mark this unit in the obstruction map
 // (g_object_manager_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
-#ifndef MATCHED_NATIVE
 
 extern int g_skip_id_66dfd4;
 extern int g_scan_count_66e3f4;
@@ -211,14 +203,12 @@ extern int g_scan_count_66e3f4;
 // before the owner chain); the rest matches.
 // W8: not retried (scheduler priority, see 0x48D580). Park with 0x48D580.
 extern int g_skip_id_66dfcc;
-#endif
 
 // 0x48D790 — vtable +0x1C0: path from the unit's position (+0xE4) to the tile
 // point (a1, 0, a2) through the cdecl pathfinder 0x4A7900 (a3 unused).
 extern int __cdecl Path_4A7900(RGE_Action_Object* u, PTRINT a5, Vector3 from, Vector3 to,
                                float a4, PTRINT a6, int a7, int a8, int one, int a9, char flag);
 
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 
@@ -246,7 +236,6 @@ extern int g_path_arg7_73e28c;
 extern int g_path_arg8_73e290;
 extern int g_path_arg9_73e294;
 
-#endif
 
 // 0x48E120 — vtable +0x1DC: first tile on the line whose terrain is a4 or a5
 // and (a6 == 1) is standable -> out, 1; else 0.
@@ -258,10 +247,8 @@ extern int g_path_arg9_73e294;
 
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
-#endif
 #include "ui/C_cluster_4A6990.hpp"
 class T48E6A0Pts {
 public:
@@ -269,12 +256,10 @@ public:
 };
 // 0x48E5C0 — vtable +0x1FC: copy the current path's point list into a new
 // list; *out gets the last path node's +0x18 value.
-#ifndef MATCHED_NATIVE
 class T48E5C0Pts {
 public:
     void Copy_4A72F0(T48D8D0Pts* dst);
 };
-#endif
 
 // 0x48E9F0 — vtable +0x210: world time at the end of the path (sum over all
 // path nodes' point coordinates, plus +0x114).
@@ -302,7 +287,6 @@ public:
 // once and reuses it: fld z; ... fld st(1); fmul st(2) / fld st(0); fmulp),
 // plus edx/ecx swaps in the second GetAt call and the flag updates. Tried: a
 // float dz local, field = g | field forms, volatile flags.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 #include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
@@ -328,7 +312,6 @@ public:
 };
 extern unsigned int g_path_category_bit0_6219a8;
 extern unsigned int g_path_category_bit1_6219ac;
-#endif
 // x87 shape: `double dz` keeps d.z on the stack for the first length, an
 // inline Z() accessor called twice gives the second square from the stack,
 // and the GetAt index in a named local fixes the scratch-register rotation.
@@ -342,7 +325,6 @@ public:
     T48F490Path();                // 0x4A68A0
 };
 
-#ifndef MATCHED_NATIVE
 // 0x48F990 — follow the movement path (+0x108, a chain of C_cluster_4A6990
 // segments over world point lists); reached through the slot +0x2A4 jmp at
 // 0x48F980. Count down the wait time (+0x28), measure the target (+0x24, a
@@ -426,15 +408,12 @@ struct V48F990 : Vector3 {
 #undef P48
 #undef OW48
 #undef CLS48
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4915B0 — push the candidate position *pos out of every unit found by the
 // last obstruction scan (g_scan_nodes_66e380[0..g_scan_count_66e3f4)) along the line from the
 // unit's position (+0xE4); returns the number of pushes (*pos updated when > 0).
 struct T4915B0Node { char pad_00[4]; int id_04; };
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
-#endif
 
 // Unit direction from a to b in the ground plane (y dropped); the facing
 // vec_F0 when a == b. Always 1. The b - a temp goes through a by-value copy
@@ -561,9 +540,7 @@ public:
     void M_48D440(int a, int b, int c);
 };
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
-#endif
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 
@@ -599,7 +576,6 @@ extern PTRINT g_galloc_buf_66db6c;
 // 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
-#ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
 extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
@@ -613,20 +589,17 @@ extern int g_fade_start_73fe5c;                  // start time
 extern float g_fade_duration_sq_73fe54;                // duration squared
 extern int g_fade_percent_73fe50;                  // percent
 
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x48BF30)
 C_vt621A28_Ctor_48BF30::C_vt621A28_Ctor_48BF30(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     : C_vt621A28_Mid(a1, a2, a3, a4, a5)
 {
     f_128 = 0;
-    *(int*)this = 0x621a28;
+    SET_VTABLE(this, 621A28);
     ((C_vt621A28_Calls*)this)->Reset_492210();
     if (a6)
         ((C_vt621A28_Calls*)this)->Setup_48C330(a1, a2, a3, a4, a5);
 }
-#endif
 
 MATCH_FUNC(0x48C090)
 RGE_Moving_Object* RGE_Moving_Object::D_48C090(int flags)
@@ -637,7 +610,6 @@ RGE_Moving_Object* RGE_Moving_Object::D_48C090(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x48C0B0 — load constructor: base 0x41A160(a1, a2, 0), the same field
 // clears as 0x48BF30, vtable, reset via 0x492210 and with a3 != 0 the
 // 0x48C430 load (a1, a2).
@@ -646,22 +618,18 @@ C_vt621A28_Ctor_48C0B0::C_vt621A28_Ctor_48C0B0(int a1, PTRINT a2, int a3)
     : C_vt621A28_Mid(a1, a2)
 {
     f_128 = 0;
-    *(int*)this = 0x621a28;
+    SET_VTABLE(this, 621A28);
     ((C_vt621A28_Calls*)this)->Reset_492210();
     if (a3)
         ((C_vt621A28_Calls*)this)->Load_48C430(a1, a2);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x48C1F0)
 C_vt621A28_Dtor_48C1F0::~C_vt621A28_Dtor_48C1F0()
 {
     ((C_vt621A28_Calls*)this)->Reset_492210();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // W7-3: `g = sprite_10` for the test plus `n = sprite_10->facets_60` re-read inside gives
 // the original's memory compare and [reg+0x60] reload, but not the `mov edx,eax` copy
 // (and the tail's mov edx/eax pick); RandFacing(g), a second local h, symbol pads: no.
@@ -693,7 +661,6 @@ void RGE_Moving_Object::Init_48C240(PTRINT a1, PTRINT a2, int a3, int a4, int a5
     }
     ((C_vt621A28_VT*)this)->Sync_2F4();
 }
-#endif
 
 MATCH_FUNC(0x48C330)
 int RGE_Action_Object::Init_48C330(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
@@ -1197,7 +1164,6 @@ unsigned char RGE_Moving_Object::Update_48D490()
     return Update_41A2C0();
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x48D550)
 void RGE_Action_Object::Post_48D550()
 {
@@ -1206,9 +1172,7 @@ void RGE_Action_Object::Post_48D550()
     else
         g_object_manager_66db74->Mark_49BCA0(this, 0);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // 2026-12-22 wave 7 (4 -> 2): the terrain row as a named local (`float* row = ..; Mask(row)`) gives the
 // original's load order (master index first, then the owner chain). Left: row takes eax where the original
@@ -1240,9 +1204,7 @@ int RGE_Action_Object::CanStand_48D580(float x, float y)
     g_object_manager_66db74->SetMargin_49C2F0(0, 0);
     return g_scan_count_66e3f4 <= 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 2026-12-22 wave 7 (4 -> 2): `float* row` local as in 0x48D580; same eax/edx row register left.
 // 2026-12-23 wave 11 (2 -> 0): as 0x48D580.
 MATCH_FUNC(0x48D680)
@@ -1267,7 +1229,6 @@ int RGE_Action_Object::CanStand_48D680(float x, float y, int* ids, int n)
     g_object_manager_66db74->SetMargin_49C2F0(0, 0);
     return g_scan_count_66e3f4 <= 0;
 }
-#endif
 
 MATCH_FUNC(0x48D790)
 int RGE_Action_Object::Path_48D790(Point3i pos, float a4, int a5, PTRINT a6, int a7, int a8, int a9)
@@ -1279,7 +1240,6 @@ int RGE_Action_Object::Path_48D790(Point3i pos, float a4, int a5, PTRINT a6, int
     return Path_4A7900(this, a5, position_E4, to, a4, a6, a7, a8, 1, a9, 0);
 }
 
-#ifndef MATCHED_NATIVE
 // 0x48D820 — vtable +0x1BC: path from the unit's position to object id's
 // position through the cdecl pathfinder 0x4A7900.
 MATCH_FUNC(0x48D820)
@@ -1292,9 +1252,7 @@ int RGE_Action_Object::Path_48D820(PTRINT id, float a2, PTRINT a3, int a4, int a
         return 0;
     return Path_4A7900(this, id, position_E4, u->Position_407CB0(), a2, a3, a4, a5, 1, 0, a6);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x48D8D0 — vtable +0x1C4: can the unit reach object id (obstruction path
 // finder, ignoring the target)? Optionally returns the path length.
 // The length is copied through a static inline field getter (fld/fstp, not
@@ -1320,9 +1278,7 @@ int RGE_Action_Object::Path_48D8D0(int id, float a2, float* out)
     }
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x48DA30 — vtable +0x1C8: pathfind (0x66FA50) to object id when both lie
 // in the same land zone (or the zones connect, 0x5EC0B0).
 // Matched (W8): `int f = w->f5e;` as a named local (see 0x48E790).
@@ -1361,9 +1317,7 @@ int RGE_Action_Object::Path_48DA30(int id, int a2, PTRINT a3, int a4, int a5, vo
         g_path_finder_66FA50.CopyIds_4A9A00(a6);
     return r;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x48DC00 — vtable +0x1CC: pathfind (0x66FA50) to tile (a1, a2) into the
 // point list a12, with the three 0x73E28C search globals set for the call.
 MATCH_FUNC(0x48DC00)
@@ -1383,9 +1337,7 @@ int RGE_Action_Object::Path_48DC00(Point3i pos, int a4, PTRINT a5, PTRINT a6, in
     g_path_arg9_73e294 = -1;
     return r;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x48DCD0 — vtable +0x1D0: walk the point list's segments (tile coords)
 // through slot +0x1DC; the first hit gives the tile centre in (x, y).
 MATCH_FUNC(0x48DCD0)
@@ -1420,7 +1372,6 @@ int RGE_Action_Object::Line_48DCD0(int a1, float* x, float* y, void* pts)
     *y = -1.0f;
     return 0;
 }
-#endif
 
 // 0x48DE30 / 0x48DFC0 / 0x48E120 — walk the line from -> to in half-tile
 // steps through the standable test (slot +0x134).
@@ -1805,7 +1756,6 @@ int RGE_Action_Object::PathTime_48E9F0()
 MATCH_FUNC(0x48EAE0)
 int RGE_Action_Object::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6, int a7, int a8)
 {
-#ifndef MATCHED_NATIVE
     if (!path_108) {
         path_108 = new T48EAE0Path;
         if (!path_108)
@@ -1872,7 +1822,6 @@ int RGE_Action_Object::SetPath_48EAE0(int a1, float x, float y, float z, int a5,
         p->flags_20.Set(g_path_category_bit1_6219ac);
     else
         p->flags_20.Clr(g_path_category_bit1_6219ac);
-#endif
     return 1;
 }
 
@@ -1881,7 +1830,6 @@ int RGE_Action_Object::SetPath_48EAE0(int a1, float x, float y, float z, int a5,
 MATCH_FUNC(0x48EEB0)
 int RGE_Action_Object::SetPath_48EEB0(void* pts, int a2, int a3, int mode)
 {
-#ifndef MATCHED_NATIVE
     if (!pts)
         return 0;
     if (pendingPath_10C)
@@ -1901,7 +1849,6 @@ int RGE_Action_Object::SetPath_48EEB0(void* pts, int a2, int a3, int mode)
     } else {
         path_108->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
     }
-#endif
     return 1;
 }
 
@@ -1909,15 +1856,12 @@ int RGE_Action_Object::SetPath_48EEB0(void* pts, int a2, int a3, int mode)
 // is 2, also queue a two-point (first/last) path in front of it.
 // The world, its clock and the point count are read through inline getters: all three together match (any one
 // left as a plain member read scores 26..46).
-#ifndef MATCHED_NATIVE
 static inline RGE_Game_World* World48EFC0() { return g_game_6645c4->world_41C; }
 static inline unsigned int WorldTime48EFC0(RGE_Game_World* w) { return w->world_time_10; }
 static inline int Count48EFC0(T48EAE0Pts* p) { return p->count_0c; }
-#endif
 MATCH_FUNC(0x48EFC0)
 int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
 {
-#ifndef MATCHED_NATIVE
     T48EAE0Path* np = 0;
     if (!pts || Count48EFC0((T48EAE0Pts*)pts) < 2)
         return 0;
@@ -1949,7 +1893,6 @@ int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
     pendingPath_10C->mode_0c = mode;
     if (np)
         pendingPath_10C->M_4A6B50((PTRINT)np, 1);
-#endif
     return 1;
 }
 
@@ -1958,10 +1901,8 @@ MATCH_FUNC(0x48F170)
 void RGE_Action_Object::Halt_48F170()
 {
     Stop_48F830();
-#ifndef MATCHED_NATIVE
     if (path_108)
         path_108->Reset_4A6990();
-#endif
 }
 
 // 0x48F190 — vtable +0x25C: face along dir (base 0x52C470), keep it as the
@@ -2191,16 +2132,9 @@ int RGE_Action_Object::Follow_48F980()
     return FollowPath_48F990();
 }
 
-#ifndef MATCHED_NATIVE
 #define CLS48(o) (((RGE_Master_Static_Object*)(o)->master_08)->cls_16)
-#endif
-#ifndef MATCHED_NATIVE
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)
-#endif
-#ifndef MATCHED_NATIVE
 #define P48 ((C_cluster_4A6990*)path_108)
-#endif
-#ifndef MATCHED_NATIVE
 // 2026-12-23 wave 12 (362 -> 213): rewritten blind from the listing; the older permuter body is gone. The path node, the point
 // list, the world clock and the target's class are read through inline getters (a member read is re-loaded, a getter value
 // is kept), the Vector3 locals are declared first and then assigned. Logic corrected against the listing: `planned` is
@@ -2789,9 +2723,7 @@ int RGE_Action_Object::FollowPath_48F990()
     return 0;
 #endif
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // WIP: only the frame slots of d and len are swapped (original len at
 // [esp+0x24], d at +0x28). slotlog: the >0x80 frame is a quicksort on
 // refs*1000/size over creation order; ours (d refs 15, len 4) sorts d first,
@@ -2878,7 +2810,6 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
         *pos = p;
     return hits;
 }
-#endif
 
 MATCH_FUNC(0x4919A0)
 double RGE_Action_Object::Get_4919A0(int unused)
@@ -3036,10 +2967,8 @@ Vector3 RGE_Action_Object::Project_492040(Vector3* dir, float t)
 MATCH_FUNC(0x492180)
 int RGE_Action_Object::PathFlag_492180()
 {
-#ifndef MATCHED_NATIVE
     if (path_108 && path_108->pts_10)
         return 0u < (path_108->pts_10->flags_20.v & g_path_category_bit0_6219a8);
-#endif
     return 0;
 }
 

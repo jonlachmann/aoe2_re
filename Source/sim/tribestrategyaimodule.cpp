@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt629B74.cpp
 // TribeStrategyAIModule — "Strategy AI" module (0x56DEA0..0x56F470).
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt629B74.hpp"
 #include "crt/crt_callees.hpp"
@@ -29,7 +30,6 @@ typedef int (__cdecl *Sprintf4_629B74)(char*, char*, char*, char*);
 // the 0x56C630 member ctor is nothrow. Guest-only (base/member ctors carry no
 // address in their names).
 #include "globals.hpp"
-#ifndef MATCHED_NATIVE
 class B56DEA0 {                  // 0x61D6C8 base module: ctor 0x411980, dtor 0x4119D0
 public:
     B56DEA0(int a, int id);
@@ -39,7 +39,7 @@ public:
 };
 struct I4_56DEA0 { int v[4]; I4_56DEA0() { v[0] = -1; v[1] = -1; v[2] = -1; v[3] = -1; } };
 struct L56DEA0 : List55FA40 {
-    L56DEA0() { if (0) free_5F90B0(0); data = 0; count = 0; limit = 0; cap = 0; }
+    L56DEA0() { if (0) free_5F90B0((void*)0); data = 0; count = 0; limit = 0; cap = 0; }
     ~L56DEA0();                    // 0x40B4C0
 };
 struct S56DEA0 {
@@ -75,7 +75,6 @@ public:
     int failed_73c;                // +0x73C
     C_vt629B74_56DEA0(int a1, int a2);
 };
-#endif
 
 class Td56e4f0 {
 public:
@@ -86,7 +85,6 @@ public:
 // empty lists, the strategic-number table (0x56C630), then the module state
 // from the save file; the three number lists are rebuilt through their Add
 // paths (the first two inline, the third via 0x440A20).
-#ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
 class B56E030 {
@@ -134,7 +132,6 @@ public:
     int SetNames_56F350(char* name, PTRINT setFile, char* file);
     C_vt629B74_56E030(int id, int fd);
 };
-#endif
 
 // 0x56E4F0 — destructor: the +0x368 sub-module (0x56CB50), the three
 // buffers at +0x358/+0x348/+0x338, then the 0x61D6C8 base dtor (0x4119D0).
@@ -224,13 +221,11 @@ static inline PTRINT& At2_56EF40(List55FA40& l, int i)
 // loops' count at [0x18] (value [0x1c], copy [0x20]) and the slot loop's at
 // [0x10]; k / the 8- and 40-step down-counters share [0x24]. Block-scoped
 // cnt/val in the k-loop alone: 155.
-#ifndef MATCHED_NATIVE
 #include <string.h>
 extern char g_str_learn_default_uh_659370[];
 extern char g_ai_load_buf_741fa0[];
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#endif
 
 // 0x55CD10 — destructor of the AI player's +0x1658 object (vtable 0x62983C):
 // free the +0x1144 lists, and when learning is on (+0xF80 == 1) write the
@@ -250,13 +245,10 @@ extern char g_ai_load_buf_741fa0[];
 // pick). Tried an inline WriteInt(fd, v) helper, `&(v = count)`, a block local.
 // Separate block-scoped loop counters fixed the [base+index] SIB order and a
 // local for each freed pointer fixed the free() argument registers.
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
-#endif
 
 // 0x55D4E0 — cache the map size (+0x2AC/+0x2B0) and build the AI file
 // name at +0x120C from the current player profile (or the default name).
-#ifndef MATCHED_NATIVE
 #include <math.h>
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/T464FD0.hpp"
@@ -264,7 +256,6 @@ extern char g_ai_load_buf_741fa0[];
 extern char g_str_learn_s_uh_659384[];
 #include "ui/C_vt6213C0.hpp"   // folded: Map55D4E0
 #include "engine-late/C_vt62D238.hpp"   // folded: GWorld55D580, World2_55F200, World55D4E0, World55D580, World55F200, World55F850, World5671F0
-#endif
 
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
@@ -299,10 +290,8 @@ extern char g_str_learn_s_uh_659384[];
 // such object (0x55F700). Prefer the best tile of the biggest free body;
 // else the best tile (with a rand()%50 margin). Returns a new 0x40B540 node
 // at the tile centre with u's parameters, 0 if none.
-#ifndef MATCHED_NATIVE
 #include <string.h>
 #include "engine-late/C_zonemap.hpp"   // folded: Grid55F5E0, Water55F200
-#endif
 
 #include "app/C_vt61D5A8.hpp"
 // 0x55F5E0 — how many listed (+0x338) class-0x2D objects stand on a grid cell
@@ -348,11 +337,9 @@ extern char g_str_learn_s_uh_659384[];
 // distance compare d1-d2 schedules differently (an inline a*a+b*b helper was
 // worse). Tried: dropping the `self` copy, box/lo2/hi2 store order (x first
 // in source gives the original's y-first order), `best < sum`, `dist -= 10`.
-#ifndef MATCHED_NATIVE
 #include "sim/C_cluster_5502B0.hpp"
 #include "app/C_vt61D460.hpp"
 extern char g_ai_map_grid_7519F0;
-#endif
 // logic-check 2026-12-16: calls 62/63 = codegen: the original cross-jumps the three name-copy paths into one strncpy (0x5FCB40) call site; ours keeps two
 // 2026-12-18 slot wave (blk 467, no change): frame size already equal (0x170); the slot order follows the
 // register roles. Original: this in ebx from entry through Category_564F60 (home [esp+0x20]), u loaded into
@@ -368,9 +355,7 @@ extern char g_ai_map_grid_7519F0;
 // 0x562790 — advance the current slot by one path entry: re-trace it with
 // 0x550B60, fold the change into the slot sums and percentage, then move to the
 // next entry / slot.
-#ifndef MATCHED_NATIVE
 #include "sim/C_cluster_5502B0.hpp"
-#endif
 
 // 0x563200 — the nearest recorded enemy object (not allied, class 0x2D, or
 // 0x54 for a class-0x13 unit) whose 0x49A920 match lies at least 0.1 away.
@@ -379,11 +364,9 @@ extern char g_ai_map_grid_7519F0;
 // in ebx, u in edi). Tried pl/owner locals, inline player_100->f0f0, cached
 // u->type_8, want as short / if-assign, best/d compare forms, nested ifs;
 // Scripts/permute.py (18 rounds): no exact form.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt627094.hpp"   // folded: Unit563200
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 #include "ui/C_vt622368.hpp"   // folded: Owner5278_568DA0, Player563200, Player5671F0
-#endif
 
 // 0x5633D0 — time-sliced rebuild of the AI's placement map (the global byte
 // grid 0x7519F0). st[0] is the phase (0 init, 1 own records, 2 terrain rect,
@@ -410,10 +393,8 @@ extern char g_ai_map_grid_7519F0;
 // learn\default.<player> for a null name): map size, the +0xF7C rectangles
 // (0x5654B0) and +0x2BC records (0x55FA40, ids also into +0x2D0), the four
 // +0x114C record arrays, then the +0x2E0 and +0x2F0 id lists.
-#ifndef MATCHED_NATIVE
 extern char g_str_learn_default_d_6593A0[];   // "learn\\default.%d"
 extern char g_str_learn_s_s_d_659390[];   // "learn\\%s%s.%d"
-#endif
 
 // 0x567A50 — clear the per-player tables and re-add every record not owned by
 // `player` (and, unless since == -1, seen at or after `since`).
@@ -423,11 +404,9 @@ extern char g_str_learn_s_s_d_659390[];   // "learn\\%s%s.%d"
 // +0x300 grid, in the unit's map zone) for unit id: its tile goes to out and
 // the grid cell is set to whether the unit's +0x1C0 test fails there.
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt620BF8.hpp"
 extern char g_ai_grid_a_7519A0;
 extern char g_ai_grid_b_7519C8;
-#endif
 // 0x565E30 — landing tile for a transport: around record `id`'s tile (box of
 // radius r, clamped) pick the passable tile (terrain 2, explored, same zones as
 // unit and target) whose 5x5 neighbourhood is all standable for unit (or
@@ -446,27 +425,20 @@ extern char g_ai_grid_b_7519C8;
 // 0x5671F0 — for unit id: the class-0x2A record (refreshing its tile) whose
 // object is idle, accepted by the player's +0x88 map test, in the unit's map
 // zone and not excluded by 0x583670, with the smallest distance * (crowding+1).
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"   // folded: Owner5278_568DA0, Player563200, Player5671F0
 #include "sim/C_vt629C5C.hpp"
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
-#endif
 
 // 0x567BF0 — fraction of map cells whose grid value is 0xFF or 2.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#endif
 #include "sim/S567BC0.hpp"   // S567BC0 / S567BD0
 
 // 0x567FC0 — List55FA40: is v in the list? (by reference)
 // 0x567EB0 — mark every tile of object id's map zone as 2 in the +0x300
 // grid, skipping 0xFF cells and terrain 0xF (0x5DDB50).
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_global_751A28.hpp"
 #include "sim/C_vt629C38.hpp"
 #include "ui/C_vt621ECC.hpp"      // TArrPath (0x4A6E60 point list)
@@ -476,7 +448,6 @@ extern C_global_751A28 g_find_cands_751a28;    // function-local static of 0x568
 extern List55FA40 g_find_list_751a18;         // function-local static of 0x568DA0
 extern unsigned char g_find_statics_guard_75fa50;      // their guard bits
 extern unsigned int g_ai_bit_masks_6298cc[32];   // bit masks
-#endif
 // logic-check 2026-12-16: imms 0/1 = codegen: -0xDBBA0 is our add eax,0xFFF24460 for the original's sub eax,900000
 // 2026-12-17 big-WIP wave: `sub eax,900000` still not reproduced: 900000u,
 // (unsigned)((int)now - 900000), int now, -900000 + now, unsigned cast of the
@@ -493,7 +464,6 @@ extern List55FA40 g_find_list_751a18;
 
 #include "sim/C_vt629C5C.hpp"
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x56DEA0)
 C_vt629B74_56DEA0::C_vt629B74_56DEA0(int a1, int a2)
     : B56DEA0(a1, a2), ai_f0(0), f0f4(-1), f32c(-1), f330(-1), f334(0)
@@ -505,7 +475,7 @@ C_vt629B74_56DEA0::C_vt629B74_56DEA0(int a1, int a2)
     f31c[1] = -1.0f;
     f31c[2] = -1.0f;
     f728 = 0;
-    vtbl_00 = (void*)0x629b74;
+    SET_VTABLE(this, 629B74);
     strcpy(name_f8, g_str_empty_662BE0);
     strcpy(file_1f9, g_str_empty_662BE0);
     f734 = 0;
@@ -513,7 +483,6 @@ C_vt629B74_56DEA0::C_vt629B74_56DEA0(int a1, int a2)
     f738 = 0;
     failed_73c = 0;
 }
-#endif
 
 MATCH_FUNC(0x56E010)
 TribeStrategyAIModule* TribeStrategyAIModule::D_56E010(int flags)
@@ -524,7 +493,6 @@ TribeStrategyAIModule* TribeStrategyAIModule::D_56E010(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // The 0x56C630 member ctor is nothrow: the original stores no EH state before
 // it, and that dropped state store also fixes the zero/&f728 register roles
 // and the inlined Grow's `lea edi,[edx+0x20]`.
@@ -533,7 +501,7 @@ C_vt629B74_56E030::C_vt629B74_56E030(int id, int fd)
     : B56E030(0, id), ai_f0(0)
 {
     f728 = 0;
-    vtbl_00 = (void*)0x629b74;
+    SET_VTABLE(this, 629B74);
     sub_4BE980(fd, &f0f4, 4);
     sub_4BE980(fd, &f2fc[0], 4);
     sub_4BE980(fd, &f2fc[2], 4);
@@ -575,7 +543,6 @@ C_vt629B74_56E030::C_vt629B74_56E030(int id, int fd)
     f738 = 0;
     failed_73c = 0;
 }
-#endif
 
 MATCH_FUNC(0x56E4F0)
 C_vt629B74_56E4F0::~C_vt629B74_56E4F0()
@@ -766,7 +733,6 @@ char* TribeStrategyAIModule::GetName_56F2D0()
 MATCH_FUNC(0x56F2E0)
 char* __cdecl TribeStrategyAIModule::Resolve_56F2E0(char* out, char* name)
 {
-#ifndef MATCHED_NATIVE
     if (g_loading_random_game_75fad4 == 0) {
         ((Sprintf4_629B74)sub_5FCE14)(out, "%s%s.per",
             g_game_6645c4->progInfo_24->dir_156c, name);
@@ -777,7 +743,6 @@ char* __cdecl TribeStrategyAIModule::Resolve_56F2E0(char* out, char* name)
         }
     }
     ((Sprintf3_629B74)sub_5FCE14)(out, "data\\load\\%s.per", name);
-#endif
     return out;
 }
 

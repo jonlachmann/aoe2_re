@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class W401930 {
 public:
     char pad_00[0xa8];
@@ -11,4 +10,3 @@ public:
     U401930* Get_5EA420(PTRINT id);
     O401930* Find_5EB0F0(int id);
 };
-#endif

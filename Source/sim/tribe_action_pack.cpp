@@ -6,7 +6,6 @@
 // 0x548120 / 0x548220 — ctors (saved game / unit, target): base action
 // 0x4095A0 / 0x409600, vptr 0x628E24, code 0x7C; tell the unit's sound
 // object 0x2DB/0x277. Saves before 10.27 lack the +0x2C progress.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T548120Sound {
@@ -54,7 +53,6 @@ C_vt628E24_548120::C_vt628E24_548120(int file, PTRINT unit)
     }
 }
 
-#endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
 class Td5482b0 {
@@ -70,7 +68,6 @@ TRIBE_Action_Pack* TRIBE_Action_Pack::D_548200(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 
 class C_vt628E24_548220 : public T548120Action {
 public:
@@ -185,7 +182,6 @@ C_vt628E24_5482B0::~C_vt628E24_5482B0()
         }
     }
 }
-#endif
 
 // 0x548400 — vtable +0x14 save: base 0x4098D0, then +0x40 / +0x44 (1) / +0x2C.
 #include "sim/TActionView.hpp"

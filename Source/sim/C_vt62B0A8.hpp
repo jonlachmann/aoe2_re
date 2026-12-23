@@ -14,8 +14,8 @@
 // vtable 0x62B0A8 (was C_vt62B0A8)
 class TRIBE_Master_Building_Object : public TRIBE_Master_Combat_Object {
 public:
-    GPTR(void) construction_sound_1b8;        // +0x1b8
-    GPTR(void) construction_graphic_1bc;        // +0x1bc
+    void* construction_sound_1b8;        // +0x1b8
+    void* construction_graphic_1bc;        // +0x1bc
     char adjacent_mode_1c0;              // +0x1c0
     char pad1c1;
     short graphics_angle_1c2;             // +0x1c2
@@ -32,7 +32,7 @@ public:
     float annex_y_1e8[4];          // +0x1e8 ('%f')
     short head_unit_1f8;             // +0x1f8
     short transform_unit_1fa;             // +0x1fa
-    GPTR(void) transform_sound_1fc;        // +0x1fc
+    void* transform_sound_1fc;        // +0x1fc
     unsigned char garrison_type_200;              // +0x200
     char pad201[3];
     float garrison_heal_rate_204;             // +0x204 ('%f' in the 0x596720 text read)

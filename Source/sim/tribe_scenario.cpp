@@ -66,7 +66,6 @@ public:
 // 0x5C20E0 — world object by 1-based id (0 = none).
 
 // 0x5C0AA0 — ctor: base 0x4CD4D0, vptr 0x62C47C, then the table resets.
-#ifndef MATCHED_NATIVE
 class T4CD4D0Base {
 public:
     T4CD4D0Base(PTRINT a1);
@@ -141,7 +140,6 @@ public:
 // 0x5C0BB0 — load ctor: base 0x4CD5C0(fd, a2), vptr 0x62C47C, table resets,
 // then the per-version scenario fields from fd (0x4BE980). 0x5C0D80 is its tail.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-#endif
 
 // ---- from Source/ui/C_cluster_4CED80.cpp
 #include "ui/C_cluster_4CED80.hpp"
@@ -183,7 +181,6 @@ extern int __stdcall sub_58A5C0(TlTask62B214* t);   // base task lookup delegate
 // actor in ebp and action in di with no zero register (test ebx,ebx); ours has #0 in edi, action in bp.
 // The first test's last actor->owner read through an inline accessor (greedy accessor search): 177 -> 175.
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C0AA0)
 C_vt62C47C_5C0AA0::C_vt62C47C_5C0AA0(PTRINT a1) : T4CD4D0Base(a1)
 {
@@ -208,7 +205,6 @@ C_vt62C47C_5C0AA0::C_vt62C47C_5C0AA0(PTRINT a1) : T4CD4D0Base(a1)
     f61f0 = -1;
     f61f4 = -1;
 }
-#endif
 
 MATCH_FUNC(0x5C0B80)
 TRIBE_Scenario* TRIBE_Scenario::D_5C0B80(int flags)
@@ -226,7 +222,6 @@ void TRIBE_Scenario::Dtor_5C0BA0()
     ((RGE_Scenario*)this)->Dtor_4CE010();
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C0BB0)
 C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
 {
@@ -326,7 +321,6 @@ C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
     }
     f1b74 = b_0c;
 }
-#endif
 
 MATCH_FUNC(0x5C1080)
 void TRIBE_Scenario::Save_5C1080(int fd)
@@ -914,7 +908,6 @@ void TRIBE_Scenario::Refresh_5C1C30(int apply)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C20E0)
 void* TRIBE_Scenario::GetObject_5C20E0(int id)
 {
@@ -923,7 +916,6 @@ void* TRIBE_Scenario::GetObject_5C20E0(int id)
         r = world_08->GetObject_5EA420(id - 1);
     return r;
 }
-#endif
 
 // 0x5C2100 — apply the +0x5270 lists to every player (tech 0x59FAD0, off).
 MATCH_FUNC(0x5C2100)

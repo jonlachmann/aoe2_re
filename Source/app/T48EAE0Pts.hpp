@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class T48EAE0Pts {                // point list (TPtList_4A6E60)
 public:
     T48EAE0Pts(int id);           // 0x4A6E60
@@ -26,4 +25,3 @@ public:
     int M_4A7140(int a1, int a2);
     int FindIndex_4A7240(int id);
 };
-#endif

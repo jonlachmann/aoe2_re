@@ -61,7 +61,6 @@ S538660* S538660::Init_538660(Own538660* owner, int a2)
 MATCH_FUNC(0x5387B0)
 void S538660::Free_5387B0()
 {
-#ifndef MATCHED_NATIVE
     if (pts_00)
         free_5F90B0(pts_00);
     while (f04) {
@@ -69,24 +68,20 @@ void S538660::Free_5387B0()
         f04 = (S539870Node*)(PTRINT)n->field_18;
         free_5F90B0(n);
     }
-#endif
 }
 
 // 0x5387F0 — save: marker, point count/+0x0C/capacity, marker, the points
 // (x and y from 10.57, x only before; one byte before 9.83), the site nodes
 // (count, then key/id/+0x0C/+0x10/+0x14 (a byte before 9.35)/time), the
 // counters and per-resource tables, marker.
-#ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write
 extern float g_save_version_6611fc;                                      // data file version
 extern char g_save_marker_0b_655f90;
 extern char g_save_marker_16_655f91;
 extern char g_save_marker_21_655f92;
-#endif
 MATCH_FUNC(0x5387F0)
 void S538660::Save_5387F0(int fd)
 {
-#ifndef MATCHED_NATIVE
     sub_4BEBD0(fd, &g_save_marker_0b_655f90, 1);
     sub_4BEBD0(fd, &count_10, 4);
     sub_4BEBD0(fd, &f0c, 4);
@@ -155,7 +150,6 @@ void S538660::Save_5387F0(int fd)
     sub_4BEBD0(fd, &wc8, 2);
     sub_4BEBD0(fd, &wca, 2);
     sub_4BEBD0(fd, &g_save_marker_21_655f92, 1);
-#endif
 }
 
 // 0x538B50 — load what 0x5387F0 saved (from 9.28 on with the markers): the
@@ -163,14 +157,11 @@ void S538660::Save_5387F0(int fd)
 // order; fields missing from older versions are zeroed), the counters (from
 // 10.57) and the per-resource tables (from 10.83; each table's reads all land
 // in its first element, an original bug).
-#ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BE980(int fd, void* buf, int n); // read
 extern char g_load_marker_740990;
-#endif
 MATCH_FUNC(0x538B50)
 void S538660::Load_538B50(int fd)
 {
-#ifndef MATCHED_NATIVE
     if (g_save_version_6611fc >= 9.28f)
         sub_4BE980(fd, &g_load_marker_740990, 1);
     sub_4BE980(fd, &count_10, 4);
@@ -178,7 +169,7 @@ void S538660::Load_538B50(int fd)
     sub_4BE980(fd, &cap_14, 4);
     if (g_save_version_6611fc >= 9.28f)
         sub_4BE980(fd, &g_load_marker_740990, 1);
-    pts_00 = (Pt538660*)calloc_5F8FF0(cap_14, 4);
+    pts_00 = (Pt538660*)calloc_5F8FF0(cap_14, sizeof(Pt538660));
     int i;
     if (g_save_version_6611fc >= 10.57f) {
         for (i = 0; i < count_10; i++) {
@@ -196,7 +187,7 @@ void S538660::Load_538B50(int fd)
     S539870Node** pp = &f04;
     sub_4BE980(fd, &n, 4);
     for (; n > 0; n--) {
-        S539870Node* p = (S539870Node*)calloc_5F8FF0(1, 0x1c);
+        S539870Node* p = (S539870Node*)calloc_5F8FF0(1, sizeof(S539870Node));
         sub_4BE980(fd, &p->key_0, 1);
         sub_4BE980(fd, &p->id_04, 4);
         if (g_save_version_6611fc >= 9.32f) {
@@ -257,7 +248,6 @@ void S538660::Load_538B50(int fd)
     }
     if (g_save_version_6611fc >= 9.28f)
         sub_4BE980(fd, &g_load_marker_740990, 1);
-#endif
 }
 
 // 0x538F90 — per-tick update: every world interval add the owner's position
@@ -387,9 +377,9 @@ void S538660::Add_539720(char skip, float x, float y)
     if (count_10 >= cap_14) {
         int old = cap_14;
         cap_14 = old + 0x3c;
-        Pt538660* p = (Pt538660*)calloc_5F8FF0(old + 0x3c, 4);
+        Pt538660* p = (Pt538660*)calloc_5F8FF0(old + 0x3c, sizeof(Pt538660));
         if (old > 0) {
-            memcpy(p, pts_00, old * 4);
+            memcpy(p, pts_00, old * sizeof(*p));
             free_5F90B0(pts_00);
         }
         pts_00 = p;
@@ -422,9 +412,8 @@ int S538660::Get_5397A0(char raw, int i, float* x, float* y)
 MATCH_FUNC(0x5397F0)
 void S538660::AddSite_5397F0(char mode, float a2, float a3, unsigned char a4)
 {
-#ifndef MATCHED_NATIVE
     if (count_10 > 0) {
-        S539870Node* n = (S539870Node*)calloc_5F8FF0(1, 0x1c);
+        S539870Node* n = (S539870Node*)calloc_5F8FF0(1, sizeof(S539870Node));
         n->field_18 = f04;
         n->id_04 = count_10;
         int t = g_game_6645c4->world_41C->world_time_10;
@@ -437,7 +426,6 @@ void S538660::AddSite_5397F0(char mode, float a2, float a3, unsigned char a4)
         if (mode == 11)
             Trim_539980(n);
     }
-#endif
 }
 
 MATCH_FUNC(0x539870)
@@ -528,7 +516,6 @@ char S538660::Count_539910(int id, int* first, char* count)
 MATCH_FUNC(0x539980)
 char S538660::Trim_539980(S539870Node* n)
 {
-#ifndef MATCHED_NATIVE
     char found = 0;
     int cnt = 0;
     S539870Node* best = 0;
@@ -569,6 +556,5 @@ char S538660::Trim_539980(S539870Node* n)
     }
     f04 = (S539870Node*)(PTRINT)n->field_18;
     free_5F90B0(n);
-#endif
     return 0;
 }

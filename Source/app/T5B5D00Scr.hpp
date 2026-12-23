@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5B5D00Scr {
 public:
     char pad_00[0x1068];
@@ -14,4 +13,3 @@ public:
     void RefreshResource_4E1850(int res);
     void Set_4E8290(int a, unsigned char b);
 };
-#endif

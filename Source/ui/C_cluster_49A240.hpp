@@ -8,7 +8,6 @@
 // Master object fields the unit collectors test (0x49AC80 / 0x49AEB0).
 #include "ui/C_vt621200.hpp"   // folded: TCollectMaster
 
-#ifndef MATCHED_NATIVE
 class C_cluster_49A240 {
 public:
     virtual ~C_cluster_49A240();
@@ -22,4 +21,3 @@ public:
                        RGE_Action_Object** out);
     void D_49A240();
 };
-#endif

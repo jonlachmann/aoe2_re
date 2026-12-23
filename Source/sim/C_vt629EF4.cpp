@@ -20,7 +20,6 @@
 #include "app/C_vt61D890.hpp"   // base unit AI (0x419B20)
 #include "globals.hpp"
 
-#ifndef MATCHED_NATIVE
 class C_vt629EF4_584580 : public C_cluster_411D20 {
 public:
     C_vt629EF4_584580(RGE_Action_Object* unit, int b);
@@ -101,10 +100,8 @@ int TribeBoarUnitAIModule::Update_584770(int a1)
     }
     return 5;
 }
-#endif
 
 // ---- TribeSoldierUnitAIModule (vtable 0x62A544) ----
-#ifndef MATCHED_NATIVE
 class T62A544Player { public: int F_48F970(); };
 #include "sim/C_vt62B198.hpp"   // folded: Type55FA40, T62A544Type
 struct T62A544Unit { char pad_00[8]; TRIBE_Master_Combat_Object* type_08; T62A544Player* owner_0c; };
@@ -489,4 +486,3 @@ int TribeSoldierUnitAIModule::Update_588090(int a1)
     }
     return 5;
 }
-#endif

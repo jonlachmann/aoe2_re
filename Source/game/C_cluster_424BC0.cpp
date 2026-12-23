@@ -15,7 +15,6 @@ TDPlayErrorReporter* TDPlayErrorReporter::Init_424BC0(PTRINT v)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x424BE0 — post WM_USER (msg, param) to the window and log it.
 #include "globals.hpp"
 extern PTRINT g_debug_log_669558;
@@ -230,4 +229,3 @@ void TDPlayErrorReporter::ReportError_424C20(long hr, const char* where)
         return;
     }
 }
-#endif

@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 // Unit AI (0x52BDA0).
 class A401930 {
 public:
@@ -26,4 +25,3 @@ public:
     float HomeX() { return hx_16c; }
     float HomeY() { return hy_170; }
 };
-#endif

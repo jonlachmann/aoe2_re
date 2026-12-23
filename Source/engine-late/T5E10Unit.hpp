@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5E10Unit {
 public:
 #define T5E10V(n) virtual void u##n##a(); virtual void u##n##b(); virtual void u##n##c(); \
@@ -30,4 +29,3 @@ public:
     unsigned char b21c;           // +0x21C
     void SetFacing_52C200(char v);
 };
-#endif

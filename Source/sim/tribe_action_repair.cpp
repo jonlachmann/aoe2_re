@@ -23,7 +23,6 @@ extern char g_vt_628F04f;
 // 0x5485A0 / 0x548640 — ctors (saved game / unit, target, target object):
 // base action 0x4095A0 / 0x409600, vptr 0x628F04, code 0x6A. +0x44 holds a
 // claim on a resource object (its +0x194 user count, released by the dtor).
-#ifndef MATCHED_NATIVE
 #define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
 class T5485A0Obj;
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
@@ -88,28 +87,21 @@ class C_vt628F04_5485A0 : public T5485A0Action {
 public:
     C_vt628F04_5485A0(int file, PTRINT unit, int load);
 };
-#endif
-#ifndef MATCHED_NATIVE
 class C_vt628F04_548640 : public T5485A0Action {
 public:
     C_vt628F04_548640(PTRINT unit, PTRINT target, T5485A0Obj* obj);
 };
-#endif
 // 0x548720 — dtor: release the resource claim at +0x44, then the base
 // action dtor 0x409630.
-#ifndef MATCHED_NATIVE
 class C_vt628F04_548720 : public T5485A0Action {
 public:
     ~C_vt628F04_548720();
 };
-#endif
 // 0x548790 — load: base action load 0x409660, then the +0x40 flag (data
 // version >= 6.5) and the +0x44 claim (>= 10.47); older files clear them.
-#ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;                // data file version
 extern void __cdecl sub_4BE980(int file, void* buf, int len);
 class T548790Base { public: int Load_409660(int file, PTRINT unit); };
-#endif
 
 // 0x548870 — vtable +0x5C: release the resource claim (+0x44), store the
 // state; 3 / 1 play the work sound (0x202 / 0x1FA unless +0x3C) and, like 2,
@@ -117,7 +109,6 @@ class T548790Base { public: int Load_409660(int file, PTRINT unit); };
 // target (0x407460, range = master +0x134); 10 re-aims a dock-class target
 // (class 20-22, 2, 53) whose +0x134 matches +0x40; 6 / 7 set the type's
 // work task (+0x34 / +0x38), 7 pings +0x44 and claims the resource.
-#ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
@@ -198,7 +189,6 @@ public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual unsigned char Status_10();                        // +0x10
 };
-#endif
 
 // 0x548FF0 — vtable +0x30: go to the point (x, y, z): drop the target, code 0xB.
 #include "sim/TActionView.hpp"
@@ -211,7 +201,6 @@ public:
 // 2, 53) take a free spot next to it (FindSpot +0x1DC) unless another
 // unit of type 0x9C already works it, then send the target there.
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5485A0)
 C_vt628F04_5485A0::C_vt628F04_5485A0(int file, PTRINT unit, int load)
     : T5485A0Action(file, unit, 0)
@@ -221,7 +210,6 @@ C_vt628F04_5485A0::C_vt628F04_5485A0(int file, PTRINT unit, int load)
         ((TRIBE_Action_Repair*)this)->Load_548790(file, unit);
     code_04 = 0x6a;
 }
-#endif
 
 MATCH_FUNC(0x548620)
 TRIBE_Action_Repair* TRIBE_Action_Repair::D_548620(int flags)
@@ -232,7 +220,6 @@ TRIBE_Action_Repair* TRIBE_Action_Repair::D_548620(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548640)
 C_vt628F04_548640::C_vt628F04_548640(PTRINT unit, PTRINT target, T5485A0Obj* obj)
     : T5485A0Action(unit, 1)
@@ -249,7 +236,6 @@ C_vt628F04_548640::C_vt628F04_548640(PTRINT unit, PTRINT target, T5485A0Obj* obj
         ((TRIBE_Action_Repair*)this)->Aim_5490C0();
     }
 }
-#endif
 
 MATCH_FUNC(0x5486D0)
 TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
@@ -266,7 +252,6 @@ TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(PTRINT a1, PTRINT a2, floa
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548720)
 C_vt628F04_548720::~C_vt628F04_548720()
 {
@@ -277,9 +262,7 @@ C_vt628F04_548720::~C_vt628F04_548720()
         f44 = 0;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548790)
 int TRIBE_Action_Repair::Load_548790(int file, PTRINT unit)
 {
@@ -294,7 +277,6 @@ int TRIBE_Action_Repair::Load_548790(int file, PTRINT unit)
         counted_user_44 = 0;
     return r;
 }
-#endif
 
 MATCH_FUNC(0x548810)
 void TRIBE_Action_Repair::Save_548810(PTRINT a1)
@@ -313,7 +295,6 @@ void TRIBE_Action_Repair::Activate_548840(unsigned char v)
         SetState_4015F0(3);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548870)
 void TRIBE_Action_Repair::SetState_548870(unsigned char s)
 {
@@ -395,9 +376,7 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
         return;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548BC0)
 char TRIBE_Action_Repair::Update_548BC0()
 {
@@ -525,7 +504,6 @@ char TRIBE_Action_Repair::Update_548BC0()
     }
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x548FF0)
 int TRIBE_Action_Repair::MoveTo_548FF0(RGE_Action_Object* t, float x, float y, float z)
@@ -562,7 +540,6 @@ int TRIBE_Action_Repair::Work_549030(RGE_Action_Object* t, float x, float y, flo
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5490C0)
 void TRIBE_Action_Repair::Aim_5490C0()
 {
@@ -601,7 +578,6 @@ void TRIBE_Action_Repair::Aim_5490C0()
         b40 = ((T5485A0Obj*)target_10)->b134;
     }
 }
-#endif
 
 MATCH_FUNC(0x549260)
 void TRIBE_Action_Repair::SetTarget_549260(RGE_Action_Object* t)

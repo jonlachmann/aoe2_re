@@ -21,7 +21,6 @@ S5BDBD0* S5BDBD0::Init_5BD520(int** table, int a2)
     return this;
 }
 
-#ifndef MATCHED_NATIVE   // guest file I/O
 // 0x5BD550 — load ctor: the type, then 13 fields (version <= 1.0) or a
 // counted field block; missing fields stay -1.
 MATCH_FUNC(0x5BD550)
@@ -55,7 +54,6 @@ void S5BDBD0::Save_5BD600(int fd)
     sub_4BEBD0(fd, field_0c, 0x40);
 }
 
-#endif
 
 // 0x5BD640 — evaluate the condition at game time `time`: 2 when it is not
 // valid (0x5BDC20) or of an unknown type, else 1 when it holds, 0 when not.
@@ -64,7 +62,6 @@ void S5BDBD0::Save_5BD600(int fd)
 // reached, 9/17 research state 3/2, 10 timer, 11 object selected, 12 AI
 // signal, 13 player defeated, 14 object garrisoned in / of type, 15/16 unit
 // visible / not, 18 garrison count, 19 difficulty.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T5BD640Obj {
@@ -232,7 +229,6 @@ unsigned char S5BDBD0::Check_5BD640(int time, RGE_Game_World* world)
     }
     return r;
 }
-#endif
 
 // 0x5BDBD0 — clear the type and set all 16 fields to -1.
 MATCH_FUNC(0x5BDBD0)
@@ -259,7 +255,6 @@ char S5BDBD0::Set_5BDBF0(int a2, int a3)
 // with a world, fields 2/3 must name live objects (except type 6), field 5 a
 // player and fields 9..12 lie inside the map. Hands back the resolved objects
 // and player.
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
 #include "engine-late/T5E5CF0Map.hpp"
 MATCH_FUNC(0x5BDC20)
@@ -333,4 +328,3 @@ char S5BDBD0::Valid_5BDC20(RGE_Game_World* world, RGE_Action_Object** obj1, RGE_
         *player = p;
     return 1;
 }
-#endif

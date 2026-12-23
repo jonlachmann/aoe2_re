@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 // The chain's constructors, written as real C++ constructors so VC6 emits the
 // EH frame (base subobject = state 0). Each takes (src, copy) or
 // (fd, tbl2, tbl3, load): base ctor with 0, the literal vtable store, then the
@@ -26,9 +25,7 @@ public:
     void LoadCtor40(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);
     void LoadCtor50(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // Text-read ctors (f, a2, a3, a4, read): 10 0x477E20, 20 0x4748B0,
 // 25 0x4767E0, 30 0x477380, 40 0x473D40, 50 0x474E00, 60 0x476C20.
 // Table-load ctors (fd, tbl, a3, a4, load): 10 0x477E60, 20 0x474930,
@@ -46,4 +43,3 @@ public:
     void TblCtor40(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
     void TblCtor50(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
 };
-#endif

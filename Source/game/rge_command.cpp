@@ -273,7 +273,6 @@ extern float g_save_version_6611fc;                                       // sav
 #include "app/S48F970Get.hpp"
 
 #include "ui/C_scr_game.hpp"
-#ifndef MATCHED_NATIVE
 // 0x43A750 — slot +0x0C: execute one received command by its kind byte
 // (0x00..0x1F); kind 0x1B is chat: a cheat/message line goes to the world
 // (+0xF0); outside single player (or with the +0xA2 player type) a plain
@@ -284,7 +283,6 @@ public:
     virtual void Cmd_00(unsigned char* cmd);
     virtual void Cmd_04(unsigned char* cmd);
 };
-#endif
 
 struct TCmdPlayerSet {            // player settings command (0x43D210)
     unsigned char kind_00;
@@ -345,7 +343,6 @@ struct TCmd03 {
 // refresh the +0x20 value for orders 0x2BC/0x2D9, re-target (orders
 // 0x2C1/0x2C2 at most once a minute), then hand it to the issuing player's
 // slot +0x34.
-#ifndef MATCHED_NATIVE
 #include "app/S48F970Get.hpp"   // 0x48F970 return +4
 
 // 0x43BCA0 — player command: forwarded to the player's slot +0x78 when the
@@ -451,7 +448,6 @@ struct TCmdPoint {                // point order command (0x43CE30)
     int ids_0c[1];                // +0x0C
 };
 
-#endif
 
 struct TCmd04 {
     unsigned char kind_00;
@@ -661,7 +657,6 @@ void RGE_Command::Poll_43A720()
         Handle_0C(cmd);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43A750)
 void RGE_Command::DoCommand_43A750(unsigned char* cmd)
 {
@@ -767,7 +762,6 @@ void RGE_Command::DoCommand_43A750(unsigned char* cmd)
         break;
     }
 }
-#endif
 
 // 0x43AB50 — execute a kind-0 order command (TCmd03 layout): recall the id
 // list, target it (0x43E710), split it into groups (0x665660) and give each
@@ -975,7 +969,6 @@ void RGE_Command::DoStop_43B150(unsigned char* cmd)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43B200)
 void RGE_Command::Group_43B200(TCmd02* cmd)
 {
@@ -1042,7 +1035,6 @@ void RGE_Command::Group_43B200(TCmd02* cmd)
         u->Move_0AC(target, cmd->a_0c, cmd->a_10, 0);
     }
 }
-#endif
 
 // 0x43B4A0 — execute a kind-3 move command (TCmd03): recall the id list,
 // re-target the first unit, split the list into groups (0x665660) and order
@@ -1238,16 +1230,13 @@ void RGE_Command::DoMove_43B4A0(TCmd03* cmd)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43BC60)
 void RGE_Command::Cmd_43BC60(unsigned char* cmd)
 {
     TCmd43BC60* c = (TCmd43BC60*)cmd;
     ((TPl43BC60*)((TCmdPlayer**)world_04->players_4c)[c->player_04])->Slot_A4(c->w_02, c->a_08, c->a_0c, c->a_10, 1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43BCA0)
 void RGE_Command::DoAddAttribute_43BCA0(unsigned char* cmd)
 {
@@ -1255,9 +1244,7 @@ void RGE_Command::DoAddAttribute_43BCA0(unsigned char* cmd)
         || g_game_6645c4->Get9AE_421800() || g_game_6645c4->Get9B4_421850())
         ((TCmdPlayer**)world_04->players_4c)[cmd[1]]->Slot_078(cmd[2], *(int*)(cmd + 4), 0);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43BD10)
 void RGE_Command::Cmd_43BD10(unsigned char* cmd)
 {
@@ -1270,9 +1257,7 @@ void RGE_Command::Cmd_43BD10(unsigned char* cmd)
         ((TPl43BD10*)((TCmdPlayer**)world_04->players_4c)[c->to_02])->Notify_11C(c->from_01, c->to_02, 0x20a, c->res_03, (int)c->amount_04, 0);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43BDF0)
 void RGE_Command::Exec_43BDF0(TCmdBatchEntry* cmd)
 {
@@ -1308,9 +1293,7 @@ void RGE_Command::Exec_43BDF0(TCmdBatchEntry* cmd)
             cmd->b10, cmd->f14, cmd->f18, cmd->f1c, cmd->f20, cmd->b24, cmd->b25, cmd->b0a);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x43BF40 — order every listed unit: retarget (0x43E710), then hand each
 // unit the order with its own position for any coordinate given as -1.
 MATCH_FUNC(0x43BF40)
@@ -1343,9 +1326,7 @@ void RGE_Command::Cmd_43BF40(TCmdOrder* cmd)
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43C050)
 void RGE_Command::DoResign_43C050(unsigned char* cmd)
 {
@@ -1374,18 +1355,14 @@ void RGE_Command::DoResign_43C050(unsigned char* cmd)
     else
         g_game_6645c4->Notify_40(9, cmd[1], cmd[3], cmd[2], 0);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43C160)
 void RGE_Command::Cmd_43C160(unsigned char* cmd)
 {
     if (world_04->GetObject_5EA420(*(int*)(cmd + 4)))
         ((TPl43C160*)((TCmdPlayer**)world_04->players_4c)[cmd[1]])->Slot_48(*(int*)(cmd + 4), cmd + 9, cmd[8]);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x43C1A0 — single-waypoint group order: regroup the player cmd[1] unit
 // list (0x43A660, ids at cmd+5) through 0x665660, give each world group the
 // tile point (cmd[3], cmd[4]) centred +0.5 (0x46E1B0), cross-link the touched
@@ -1465,9 +1442,7 @@ void RGE_Command::DoWaypoint_43C1A0(unsigned char* cmd)
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x43C410 — waypoint group order: regroup the cmd[1] units at cmd+3
 // (0x665660) into world unit groups, give each group the cmd[2] tile points
 // (x bytes then y bytes after the ids, centred +0.5) through 0x46E1B0,
@@ -1550,9 +1525,7 @@ void RGE_Command::Cmd_43C410(unsigned char* cmd)
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x43C6E0 — stance command: cmd[2] stance for the cmd[1] units at cmd+3;
 // a whole world group (+0xF4 == 1) takes it through 0x46AE50, and every unit
 // with an action object through 0x4174A0 (stances 1/2 skip type ids 0x33 and
@@ -1585,9 +1558,7 @@ void RGE_Command::DoStance_43C6E0(unsigned char* cmd)
     if (changed && g_game_6645c4->screen_game_149c)
         g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x43C7E0 — order the cmd[1] units at cmd+8 (order 0x2BD, range 2.5) on
 // the object *(cmd+4), dropping their world groups first.
 MATCH_FUNC(0x43C7E0)
@@ -1610,9 +1581,7 @@ void RGE_Command::DoGuard_43C7E0(unsigned char* cmd)
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x43C8C0 — as 0x43C7E0 with order 0x2C8 and half the unit type's +0x2C
 // as the range.
 MATCH_FUNC(0x43C8C0)
@@ -1636,9 +1605,7 @@ void RGE_Command::DoFollow_43C8C0(unsigned char* cmd)
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x43C9B0 — patrol command: regroup the listed units (0x665660, singles
 // in range of the last point allowed) into world unit groups and give each
 // group the waypoints (points closer than 1 tile to the previous one are
@@ -1765,9 +1732,7 @@ void RGE_Command::DoPatrol_43C9B0(unsigned char* cmd)
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x43CE30 — order the listed units with an action object to the point
 // (x, y) at their own z (order 0x2DA, range 7).
 MATCH_FUNC(0x43CE30)
@@ -1783,9 +1748,7 @@ void RGE_Command::Cmd_43CE30(TCmdPoint* cmd)
                 cmd->x_04, cmd->y_08, o->z_40, 7.0f, 1, 0, 100);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x43CEC0 — stop command: release the listed units whose action object is
 // on order 0x2BD/0x2C8, regroup the list (0x665660) into world unit groups,
 // releasing those units again for a fresh group, hand each group *(cmd+4)
@@ -1872,7 +1835,6 @@ void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
     if ((short)cmd[2] == world_04->curr_player_94 && g_game_6645c4->screen_game_149c)
         g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
-#endif
 
 // 0x43D180 — delete the world unit group *(cmd+4); refresh the game screen
 // for the local player (cmd[1]).
@@ -2003,11 +1965,9 @@ bool RGE_Command::Same_43D400(unsigned char* cmd)
 MATCH_FUNC(0x43D450)
 bool RGE_Command::IsRepeat_43D450(unsigned char* cmd, int size)
 {
-#ifndef MATCHED_NATIVE
     if (last_08 && last_size_0c == size && *last_08 == *cmd
         && (int)(timeGetTime() - last_time_10) < 500)
         return Same_43D400(cmd);
-#endif
     return false;
 }
 
@@ -2571,7 +2531,6 @@ void RGE_Command::Send1E_43E440(unsigned char a1, int a2, int a3)
     Submit_43D4A0(c, 0xc, a1);
 }
 
-#ifndef MATCHED_NATIVE
 // The world local spans the check and the first lookup only; the second lookup reads the member again.
 MATCH_FUNC(0x43E480)
 void RGE_Command::Target_43E480(int id, int id2, float x, float y)
@@ -2651,7 +2610,6 @@ void RGE_Command::Target_43E480(int id, int id2, float x, float y)
     else if (dx > 2 || dy > 2)
         p->Scroll_4AED80(x, y);
 }
-#endif
 
 // 0x43E710 — target callback: forward the first id of a non-empty list.
 MATCH_FUNC(0x43E710)

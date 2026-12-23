@@ -8,7 +8,6 @@
 #include "Function.hpp"
 #include "sim/C_vt629B70.hpp"
 #include "sim/C_cluster_55FA40.hpp"
-#include "guest_ptr.hpp"
 
 // World rule engine (app/C_cluster_40F0C0), only the calls used here.
 class Rules629B74 {
@@ -30,7 +29,7 @@ struct Player629B74 {
     char pad_a0[2];
     unsigned char state_a2;       // +0xA2 nonzero once out of the game (0x56E5E0)
     char pad_a3[0x1068 - 0xa3];
-    GPTR(char) ai_1068;           // +0x1068 AI player (tactical module at +0x40E4)
+    char* ai_1068;           // +0x1068 AI player (tactical module at +0x40E4)
 };
 struct ScorePlayer5C30C0;
 struct Ai629B74 {

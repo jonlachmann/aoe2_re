@@ -2,10 +2,8 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 struct T48EAE0Flags {
     unsigned int v;
     void Clr(unsigned int m) { v &= ~m; }
     void Set(unsigned int m) { v |= m; }
 };
-#endif

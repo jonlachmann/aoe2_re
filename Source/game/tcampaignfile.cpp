@@ -24,7 +24,7 @@ TCampaignFile* TCampaignFile::Init_422460(const char* fname)
     if (fd >= 0) {
         read_5FDADE(fd, this, 0x108);
         if (count_104 > 0) {
-            entries_108 = (S422460Entry*)calloc_5F8FF0(count_104, 0x208);
+            entries_108 = (S422460Entry*)calloc_5F8FF0(count_104, sizeof(S422460Entry));
             read_5FDADE(fd, entries_108, count_104 * 0x208);
         } else {
             entries_108 = 0;
@@ -48,7 +48,7 @@ TCampaignFile* TCampaignFile::Init_422560(const char* fname, const char* title, 
     strcpy(name_4, title);
     count_104 = count;
     if (count > 0) {
-        entries_108 = (S422460Entry*)calloc_5F8FF0(count, 0x208);
+        entries_108 = (S422460Entry*)calloc_5F8FF0(count, sizeof(S422460Entry));
         for (int i = 0; i < count; i++) {
             strcpy(entries_108[i].name_8, names[i]);
             strcpy(entries_108[i].file_107, files[i]);

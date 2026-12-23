@@ -30,7 +30,6 @@
 // loops' count at [0x18] (value [0x1c], copy [0x20]) and the slot loop's at
 // [0x10]; k / the 8- and 40-step down-counters share [0x24]. Block-scoped
 // cnt/val in the k-loop alone: 155.
-#ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
 void __cdecl sub_4BE980(int fd, void* buf, int n);
@@ -213,7 +212,6 @@ public:
     unsigned int next_2090;     // +2090
     Trk_55B520 tracks_2094;     // +2094
 };
-#endif
 
 // 0x55CD10 — destructor of the AI player's +0x1658 object (vtable 0x62983C):
 // free the +0x1144 lists, and when learning is on (+0xF80 == 1) write the
@@ -233,7 +231,6 @@ public:
 // pick). Tried an inline WriteInt(fd, v) helper, `&(v = count)`, a block local.
 // Separate block-scoped loop counters fixed the [base+index] SIB order and a
 // local for each freed pointer fixed the free() argument registers.
-#ifndef MATCHED_NATIVE
 int __cdecl sub_4BE7E0(PTRINT a1, int a2, int a3);           // open
 int __cdecl sub_4BE860(int a1);                           // close
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write
@@ -314,11 +311,9 @@ public:
     ListD55FA40 list_2070;         // +2070
     ListD55FA40 list_2080;         // +2080
 };
-#endif
 
 // 0x55D4E0 — cache the map size (+0x2AC/+0x2B0) and build the AI file
 // name at +0x120C from the current player profile (or the default name).
-#ifndef MATCHED_NATIVE
 #include <math.h>
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/T464FD0.hpp"
@@ -330,10 +325,7 @@ extern char g_str_learn_s_uh_659384[];
 struct Res55D4E0 { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 struct Player55D4E0 { char pad_00[0xf0]; Res55D4E0* res_f0; };
 #pragma intrinsic(strcpy)
-#endif
-#ifndef MATCHED_NATIVE
 #pragma function(strcpy)
-#endif
 
 // 0x55D580 — per-tick update: scan the tiles the player newly explored (the
 // last `k` of its +0xAC list) like 0x567440 (sector counts, grid byte, the
@@ -371,9 +363,7 @@ struct Own55D580 {
     Seen55D580 seen_ac;         // +AC
 };
 struct Player55D580 { char pad_00[0xf0]; Own55D580* own_f0; };
-#ifndef MATCHED_NATIVE
 static inline RGE_Game_World* W55D580() { return g_game_6645c4->world_41C; }
-#endif
 class V55D580 : public C_cluster_55FA40 {
 public:
     int Update_55D580(int a1);
@@ -434,7 +424,6 @@ public:
 // (> 4), class bonuses, the use count +0x6 / 50 (/ 150 + 200 for busy walls
 // and gates) and -25 for damaged buildings; lowest score in o's zone wins.
 // Out: x/y of the target, *p3 = its +0x10. Returns its id or -1.
-#ifndef MATCHED_NATIVE
 struct Obj55EB60 {
     int f0;
     int id_4;                     // +0x04
@@ -449,7 +438,6 @@ struct Obj55EB60 {
     char pad_49[0x4f - 0x49];
     unsigned char b4f;            // +0x4F
 };
-#endif
 
 // 0x55F170 — the build record (0x56C0A0) for the type id's +0x180 key; its
 // +4 value or -1.
@@ -473,7 +461,6 @@ class Player55F1B0 { public: char pad_00[0xf0]; Types55F1B0* f0f0; Rec56C0A0* Fi
 // such object (0x55F700). Prefer the best tile of the biggest free body;
 // else the best tile (with a rand()%50 margin). Returns a new 0x40B540 node
 // at the tile centre with u's parameters, 0 if none.
-#ifndef MATCHED_NATIVE
 #include <string.h>
 class Node55F200 {
 public:
@@ -541,7 +528,6 @@ public:
 // tbl_cols_5e;` (both, not either alone): the original's IL evaluates tv, cols, then &tmp.
 static inline int W_55F200(VisGrid* g) { return g->w_14; }
 static inline int H_55F200(VisGrid* g) { return g->h_18; }
-#endif
 
 #include "app/C_vt61D5A8.hpp"
 // 0x55F5E0 — how many listed (+0x338) class-0x2D objects stand on a grid cell
@@ -601,7 +587,6 @@ public:
 // and a foreign object goes to 0x567980. +0x24 is the world time, +0x28 the
 // object's +0x218 slot. Counts the human's visible objects (sn 0xC9) per
 // 0x5675E0 group at +0x11E0. Returns the record.
-#ifndef MATCHED_NATIVE
 class Obj55FA40V {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b(); virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b(); virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s4a(); virtual void s4b(); virtual void s4c(); virtual void s4d(); virtual void s4e(); virtual void s4f(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s5a(); virtual void s5b(); virtual void s5c(); virtual void s5d(); virtual void s5e(); virtual void s5f(); virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63(); virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67(); virtual void s68(); virtual void s69(); virtual void s6a(); virtual void s6b(); virtual void s6c(); virtual void s6d(); virtual void s6e(); virtual void s6f(); virtual void s70(); virtual void s71(); virtual void s72(); virtual void s73(); virtual void s74(); virtual void s75(); virtual void s76(); virtual void s77(); virtual void s78(); virtual void s79(); virtual void s7a(); virtual void s7b(); virtual void s7c(); virtual void s7d(); virtual void s7e(); virtual void s7f(); virtual void s80(); virtual void s81(); virtual void s82(); virtual void s83(); virtual void s84(); virtual void s85();
@@ -610,7 +595,6 @@ public:
     TRIBE_Master_Combat_Object* type_8;           // +0x08
     Vt55FA40* owner_c;            // +0x0C
 };
-#endif
 
 #include "C_cluster_55FF90.hpp"
 
@@ -646,7 +630,6 @@ struct S5606 {
 // distance compare d1-d2 schedules differently (an inline a*a+b*b helper was
 // worse). Tried: dropping the `self` copy, box/lo2/hi2 store order (x first
 // in source gives the original's y-first order), `best < sum`, `dist -= 10`.
-#ifndef MATCHED_NATIVE
 #include "sim/C_cluster_5502B0.hpp"
 #include "app/C_vt61D460.hpp"
 // local view kept: C_vt61D380 is embedded by value in C_vt61D384, so the
@@ -657,7 +640,6 @@ public:
     char pad_00[0x80];
 };
 extern char g_ai_map_grid_7519F0;
-#endif
 // logic-check 2026-12-16: calls 62/63 = codegen: the original cross-jumps the three name-copy paths into one strncpy (0x5FCB40) call site; ours keeps two
 // 2026-12-18 slot wave (blk 467, no change): frame size already equal (0x170); the slot order follows the
 // register roles. Original: this in ebx from entry through Category_564F60 (home [esp+0x20]), u loaded into
@@ -666,11 +648,9 @@ extern char g_ai_map_grid_7519F0;
 // reloaded after the shared strncpy). Orig->ours slots: sum 0x10/0x14, this 0x20/0x10, tp 0x2c/0x48,
 // cat 0x30/0x34, size 0x34/0x38, r 0x40/0x3c. Arg counts of Blocked_24 and the other calls checked equal.
 // Tried: zone as ternary/if-else/`u != 0`, `!st->state_10c`: no gain.
-#ifndef MATCHED_NATIVE
 static inline int AcG561340_3(Place55FA40* p) { return p->state_10c; }
 static inline Vt55FA40* AcG561340_11(Player55FA40* p) { return p->f0f0; }
 static inline int AcG561340_15(Place55FA40* p) { return p->cx_130; }
-#endif
 
 // sub_562550 (VA 0x562550) - member: dword +8 of entry i in the 44-byte table
 // at +0xf20, when entry+0 is nonzero and entry+4 >= 1.
@@ -678,11 +658,9 @@ static inline int AcG561340_15(Place55FA40* p) { return p->cx_130; }
 // 0x562790 — advance the current slot by one path entry: re-trace it with
 // 0x550B60, fold the change into the slot sums and percentage, then move to the
 // next entry / slot.
-#ifndef MATCHED_NATIVE
 #include "sim/C_cluster_5502B0.hpp"
 struct Map562790 { char pad_00[0x120]; T550B60Obj* obj_120; };
 struct Res562790 { char pad_00[0x74]; Map562790* map_74; };
-#endif
 
 // 0x563200 — the nearest recorded enemy object (not allied, class 0x2D, or
 // 0x54 for a class-0x13 unit) whose 0x49A920 match lies at least 0.1 away.
@@ -691,7 +669,6 @@ struct Res562790 { char pad_00[0x74]; Map562790* map_74; };
 // in ebx, u in edi). Tried pl/owner locals, inline player_100->f0f0, cached
 // u->type_8, want as short / if-assign, best/d compare forms, nested ifs;
 // Scripts/permute.py (18 rounds): no exact form.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt627094.hpp"   // folded: Unit563200
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 struct Obj563200 {
@@ -707,7 +684,6 @@ public:
     RGE_Static_Object* Find_49A920(int type, float x, float y, int c, int d, Obj563200* o);
 };
 #include "ui/C_vt622368.hpp"   // folded: Owner5278_568DA0, Player563200, Player5671F0
-#endif
 
 // 0x5633D0 — time-sliced rebuild of the AI's placement map (the global byte
 // grid 0x7519F0). st[0] is the phase (0 init, 1 own records, 2 terrain rect,
@@ -736,11 +712,9 @@ extern char g_ai_map_grid_7519F0;
 // learn\default.<player> for a null name): map size, the +0xF7C rectangles
 // (0x5654B0) and +0x2BC records (0x55FA40, ids also into +0x2D0), the four
 // +0x114C record arrays, then the +0x2E0 and +0x2F0 id lists.
-#ifndef MATCHED_NATIVE
 extern int __cdecl sub_4BE760(char* path, int mode);
 extern char g_str_learn_default_d_6593A0[];   // "learn\\default.%d"
 extern char g_str_learn_s_s_d_659390[];   // "learn\\%s%s.%d"
-#endif
 
 // 0x567A50 — clear the per-player tables and re-add every record not owned by
 // `player` (and, unless since == -1, seen at or after `since`).
@@ -749,7 +723,6 @@ extern char g_str_learn_s_s_d_659390[];   // "learn\\%s%s.%d"
 // 0x565B80 — the nearest recorded non-gaia enemy object (not yet marked in the
 // +0x300 grid, in the unit's map zone) for unit id: its tile goes to out and
 // the grid cell is set to whether the unit's +0x1C0 test fails there.
-#ifndef MATCHED_NATIVE
 class Unit565B80 {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b(); virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b(); virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s4a(); virtual void s4b(); virtual void s4c(); virtual void s4d(); virtual void s4e(); virtual void s4f(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s5a(); virtual void s5b(); virtual void s5c(); virtual void s5d(); virtual void s5e(); virtual void s5f(); virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63(); virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67(); virtual void s68(); virtual void s69(); virtual void s6a(); virtual void s6b(); virtual void s6c(); virtual void s6d(); virtual void s6e(); virtual void s6f();
@@ -762,20 +735,16 @@ public:
     char pad_0c[0x40 - 0xc];
     float z_40;
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt620BF8.hpp"
 extern char g_ai_grid_a_7519A0;
 extern char g_ai_grid_b_7519C8;
-#endif
 // 0x565E30 — landing tile for a transport: around record `id`'s tile (box of
 // radius r, clamped) pick the passable tile (terrain 2, explored, same zones as
 // unit and target) whose 5x5 neighbourhood is all standable for unit (or
 // water/shore 1/0x16/0x17), scoring distance + rand()%(3r) + r if unit can
 // path to the record, minus the 0x7519C8/0x7519A0 occupancy shares; the best
 // goes to out. 1 if found.
-#ifndef MATCHED_NATIVE
 class Unit565E30 {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b(); virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b(); virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s4a(); virtual void s4b(); virtual void s4c();
@@ -788,19 +757,15 @@ public:
 };
 struct Tile565E30 { char pad_00[5]; unsigned char terrain_5; char pad_06[0x1c - 6]; };
 struct Map565E30 { char pad_00[0x8e8c]; Tile565E30** rows_8e8c; };
-#endif
 
 // 0x566A50 — distance to the nearest listed (+0x338) building that o's unit
 // class can use (by building class; walls 0x6D only if walls) in o's map zone;
 // its id goes to *id (-1 if none).
-#ifndef MATCHED_NATIVE
 inline World55FA40* World_566A50() { return (World55FA40*)g_game_6645c4->world_41C; }
-#endif
 
 // 0x567070 — collect into `out` the ids of recorded objects of players 0x18
 // accepts that are alive, at most state 2 and whose range (+0x128) reaches
 // (x, y).
-#ifndef MATCHED_NATIVE
 class Unit567070 {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b(); virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b(); virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49();
@@ -812,15 +777,12 @@ public:
     char pad_34[0x48 - 0x34];
     unsigned char state_48;
 };
-#endif
 
 // 0x5671F0 — for unit id: the class-0x2A record (refreshing its tile) whose
 // object is idle, accepted by the player's +0x88 map test, in the unit's map
 // zone and not excluded by 0x583670, with the smallest distance * (crowding+1).
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"   // folded: Owner5278_568DA0, Player563200, Player5671F0
 #include "sim/C_vt629C5C.hpp"
-#endif
 
 // 0x5676C0 — the object's footprint: [x-r, y-r] .. [x+r, y+r] for a radius r
 // truncated from the type's +0x34; an integral radius ends one tile earlier.
@@ -859,21 +821,16 @@ public:
     char state_48;              // +48
 };
 struct Sim5677B0 { void Note_58E080(Obj5677B0* o); };
-#ifndef MATCHED_NATIVE
 static inline RGE_Game_World* W5677B0() { return g_game_6645c4->world_41C; }
-#endif
 
 int __cdecl sub_55A680(short type, short cls);   // defined below
 // 0x567980 — count one object into the per-player tables (by class column)
 // and the three per-player totals.
 int __cdecl sub_55A680(short a, short b);
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
 inline RGE_Game_World* World_567BF0() { return g_game_6645c4->world_41C; }
-#endif
 
 // 0x567BF0 — fraction of map cells whose grid value is 0xFF or 2.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 class Map567BF0 {
@@ -881,18 +838,14 @@ public:
     int W_47D9F0();
     int H_47DA00();
 };
-#endif
 #include "sim/S567BC0.hpp"   // S567BC0 / S567BD0
 
 // 0x567FC0 — List55FA40: is v in the list? (by reference)
 // 0x567EB0 — mark every tile of object id's map zone as 2 in the +0x300
 // grid, skipping 0xFF cells and terrain 0xF (0x5DDB50).
-#ifndef MATCHED_NATIVE
 class Map567EB0 { public: int Width_47D9F0(); int Height_47DA00(); };
 inline RGE_Game_World* W_567EB0() { return g_game_6645c4->world_41C; }
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_global_751A28.hpp"
 #include "sim/C_vt629C38.hpp"
 #include "ui/C_vt621ECC.hpp"      // TArrPath (0x4A6E60 point list)
@@ -905,14 +858,11 @@ extern unsigned int g_ai_bit_masks_6298cc[32];   // bit masks
 void M_569C70();
 static inline RGE_Game_World* W568DA0() { return g_game_6645c4->world_41C; }
 #pragma intrinsic(memset)
-#endif
 // logic-check 2026-12-16: imms 0/1 = codegen: -0xDBBA0 is our add eax,0xFFF24460 for the original's sub eax,900000
 // 2026-12-17 big-WIP wave: `sub eax,900000` still not reproduced: 900000u,
 // (unsigned)((int)now - 900000), int now, -900000 + now, unsigned cast of the
 // literal all give add -900000.
-#ifndef MATCHED_NATIVE
 #pragma function(memset)
-#endif
 
 // 0x569C40 — free the static id list at 0x751A18 (atexit cleanup).
 extern List55FA40 g_find_list_751a18;
@@ -977,11 +927,9 @@ extern float g_flt_neg1_61c5a8;
 
 #include "app/C_vt61D704.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x407D50 — unit load ctor: base 0x48C0B0(fd, a2, 0), then the unit's own
 // saved fields (0x407ED0) when a3 is set.
 #include "app/T_407D50.hpp"
-#endif
 
 extern float g_save_version_6611fc;
 
@@ -1026,7 +974,6 @@ extern float g_flt_quarter_pi_620b10;
 // 0x48D550 — after the update: mark this unit in the obstruction map
 // (g_object_manager_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
-#ifndef MATCHED_NATIVE
 
 extern int g_skip_id_66dfd4;
 extern int g_scan_count_66e3f4;
@@ -1037,9 +984,7 @@ extern int g_scan_count_66e3f4;
 // before the owner chain); the rest matches.
 // W8: not retried (scheduler priority, see 0x48D580). Park with 0x48D580.
 extern int g_skip_id_66dfcc;
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 
@@ -1053,7 +998,6 @@ extern int g_path_arg7_73e28c;
 extern int g_path_arg8_73e290;
 extern int g_path_arg9_73e294;
 
-#endif
 
 // 0x48E120 — vtable +0x1DC: first tile on the line whose terrain is a4 or a5
 // and (a6 == 1) is standable -> out, 1; else 0.
@@ -1067,10 +1011,8 @@ extern int g_path_arg9_73e294;
 
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
-#endif
 #include "ui/C_cluster_4A6990.hpp"
 // 0x48E5C0 — vtable +0x1FC: copy the current path's point list into a new
 // list; *out gets the last path node's +0x18 value.
@@ -1085,20 +1027,17 @@ extern int g_path_arg9_73e294;
 // once and reuses it: fld z; ... fld st(1); fmul st(2) / fld st(0); fmulp),
 // plus edx/ecx swaps in the second GetAt call and the flag updates. Tried: a
 // float dz local, field = g | field forms, volatile flags.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 #include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
 #include "app/T48EAE0Pts.hpp"   // T48EAE0Pts
 extern unsigned int g_path_category_bit0_6219a8;
 extern unsigned int g_path_category_bit1_6219ac;
-#endif
 // x87 shape: `double dz` keeps d.z on the stack for the first length, an
 // inline Z() accessor called twice gives the second square from the stack,
 // and the GetAt index in a named local fixes the scratch-register rotation.
 static inline float Z_48EAE0(const Vector3& v) { return v.z; }
 
-#ifndef MATCHED_NATIVE
 // 0x48F990 — follow the movement path (+0x108, a chain of C_cluster_4A6990
 // segments over world point lists); reached through the slot +0x2A4 jmp at
 // 0x48F980. Count down the wait time (+0x28), measure the target (+0x24, a
@@ -1149,7 +1088,6 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 #undef P48
 #undef OW48
 #undef CLS48
-#endif
 
 #include "sim/C_vt627844.hpp"
 
@@ -1196,7 +1134,6 @@ int __cdecl sub_55A680(short type, short cls);   // defined in Source/sim/C_clus
 // order the SIB base/index of the +0x1144 and +0x2BC clear loops
 // (docs/matching.md, "SIB base/index order").
 MATCH_FUNC(0x55AE40)
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 T_55AE40::T_55AE40(PTRINT a, int player)
     : B_55B520(a, player), f100(0), f104(-1), f1a8(-1), f2ac(-1), f2b0(-1), f2b4(0),
@@ -1214,7 +1151,7 @@ T_55AE40::T_55AE40(PTRINT a, int player)
             a1ac[i][j] = 0;
             a22c[i][j] = 0;
         }
-    lists_1144 = (int**)operator new(0x10);
+    lists_1144 = (int**)operator new(4 * sizeof(void*));
     counts_1148 = (int*)operator new(0x10);
     int*** lp = &lists_1144;
     for (i = 0; i < 4; i++) {
@@ -1324,7 +1261,6 @@ T_55AE40::T_55AE40(PTRINT a, int player)
     tracks_2094.prev_30 = &tracks_2094;
 }
 #pragma function(memset)
-#endif
 
 // 0x53CBC0 — constructor of the 0x627D4C object: base 0x526890(a1..a5, 0),
 // vtable 0x627D4C; a6 != 0 also runs the base init 0x526E10(a1..a5).
@@ -1337,7 +1273,6 @@ TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 static inline PTRINT Max_55B520(PTRINT a, PTRINT b) { return a > b ? a : b; }
 static inline void Grow_55B520(List55FA40* l, PTRINT n)
 {
@@ -1346,7 +1281,7 @@ static inline void Grow_55B520(List55FA40* l, PTRINT n)
         nc = n;
     else
         nc = Max_55B520(l->cap + 32, n);
-    PTRINT* p = (PTRINT*)new_5F8F60(nc * 4);
+    PTRINT* p = (PTRINT*)new_5F8F60(nc * (int)sizeof(PTRINT));
     if (!p)
         return;
     for (int j = 0; j < l->cap && j < nc; j++)
@@ -1365,9 +1300,7 @@ static inline void Add_55B520(List55FA40* l, PTRINT v)
     l->data[l->count] = v;
     l->count++;
 }
-#endif
 MATCH_FUNC(0x55B520)
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 T_55B520::T_55B520(PTRINT player, PTRINT fd)
     : B_55B520(0, player), f100(0), grid_300(0xff, 0xff, 0xff), f80(0), f11dc(0), f1320(0),
@@ -1387,7 +1320,7 @@ T_55B520::T_55B520(PTRINT player, PTRINT fd)
             sub_4BE980(fd, &a1ac[i2][j1], 4);
             sub_4BE980(fd, &a22c[i2][j1], 4);
         }
-    lists_1144 = (int**)operator new(0x10);
+    lists_1144 = (int**)operator new(4 * sizeof(void*));
     counts_1148 = (int*)operator new(0x10);
     for (int i3 = 0; i3 < 4; i3++) {
         i3[counts_1148] = 0;
@@ -1722,9 +1655,7 @@ T_55B520::T_55B520(PTRINT player, PTRINT fd)
     }
 }
 #pragma function(memset)
-#endif
 
-#ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11: matched. The list's inlined Grow frees its old array through a pointer local (C_cluster_55FA40.hpp;
 // `delete [] data` gives the same code), which fixes the phase after each Ref; then the plain `v = list.Ref(i);`
 // without the permuter's named temps.
@@ -1826,12 +1757,10 @@ T_55CD10::~T_55CD10()
         }
     }
 }
-#endif
 
 MATCH_FUNC(0x55D4E0)
 int C_cluster_55FA40::Init_55D4E0()
 {
-#ifndef MATCHED_NATIVE
     RGE_Map* m = ((Player55D4E0*)player_100)->res_f0->world_8c->map_34;
     width_2ac = m->width;
     height_2b0 = m->height;
@@ -1841,7 +1770,6 @@ int C_cluster_55FA40::Init_55D4E0()
         return 1;
     }
     strcpy(name_120c, g_str_learn_default_uh_659370);
-#endif
     return 1;
 }
 
@@ -1863,7 +1791,6 @@ int C_cluster_55FA40::Init_55D4E0()
 MATCH_FUNC(0x55D580)
 int V55D580::Update_55D580(int a1)
 {
-#ifndef MATCHED_NATIVE
     Pt55D580* tiles;
     int n;
     Player55D580* pl = (Player55D580*)player_100;
@@ -1936,7 +1863,6 @@ int V55D580::Update_55D580(int a1)
     }
     if (t - next_2090 > 15000)
         Refresh_56A3B0();
-#endif
     return 1;
 }
 
@@ -2158,7 +2084,6 @@ void C_cluster_55FA40::Mark_55E640(int x0, int y0, int x1, int y1)
 MATCH_FUNC(0x55E710)
 int V55E710::Spot_55E710(PTRINT id, float x, float y, float* outX, float* outY)
 {
-#ifndef MATCHED_NATIVE
     Own55E710* own = ((Player55E710*)player_100)->own_f0;
     VisGrid* zones = own->zones_88;
     Obj55E710* o = (Obj55E710*)own->world_8c->Find_5EA420(id);
@@ -2267,7 +2192,6 @@ int V55E710::Spot_55E710(PTRINT id, float x, float y, float* outX, float* outY)
         }
     }
     MarkZone_567EB0(id);
-#endif
     return 0;
 }
 
@@ -2498,7 +2422,6 @@ int C_cluster_55FA40::Find_55F1B0(int id)
 }
 
 #pragma intrinsic(memset)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
 {
@@ -2576,7 +2499,6 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
                           u->A_40A130(), u->Type_48F970(), u->Name_40A0D0());
 }
 #pragma function(memset)
-#endif
 
 MATCH_FUNC(0x55F5E0)
 int C_cluster_55FA40::Count_55F5E0(int v, TZoneMapData* grid)
@@ -3738,7 +3660,6 @@ int C_cluster_55FA40::Sum_5625F0(int i)
 MATCH_FUNC(0x562620)
 void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
 {
-#ifndef MATCHED_NATIVE
     if (k < 0 || k >= 2)
         return;
     Slot55FA40* s = &slots_f20[k];
@@ -3786,13 +3707,11 @@ void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
     s->sum_18 = s->total_14;
     s->sum_1c = 0;
     s->pct_10 = 100 - (s->sum_1c + s->sum_18) * 100 / s->total_14;
-#endif
 }
 
 MATCH_FUNC(0x562790)
 void C_cluster_55FA40::Step_562790()
 {
-#ifndef MATCHED_NATIVE
     int out[2];
     Slot55FA40* s = &slots_f20[cur_f1c];
     if (s->flag_0 && s->count_4 >= 1) {
@@ -3817,7 +3736,6 @@ void C_cluster_55FA40::Step_562790()
     }
     if (++cur_f1c >= 2)
         cur_f1c = 0;
-#endif
 }
 
 // 0x5628D0 — first path entry of slot k with no last_10 but some last_14.
@@ -4887,7 +4805,6 @@ int C_cluster_55FA40::Add_5654B0(unsigned char b4, unsigned char x0, unsigned ch
 MATCH_FUNC(0x565670)
 void C_cluster_55FA40::Learn_565670(char* name)
 {
-#ifndef MATCHED_NATIVE
     if (!name)
         sub_5FCE14(name_f84, g_str_learn_default_d_6593A0, player_100->f0f0->id_9c);
     else {
@@ -4921,7 +4838,7 @@ void C_cluster_55FA40::Learn_565670(char* name)
     for (int k = 0; k < 4; k++) {
         sub_4BE980(fd, &caps_116c[k], 4);
         sub_4BE980(fd, &counts_115c[k], 4);
-        recs_114c[k] = (Rec18_55FA40*)new_5F8F60(caps_116c[k] * 0x18);
+        recs_114c[k] = (Rec18_55FA40*)new_5F8F60(caps_116c[k] * sizeof(Rec18_55FA40));
         sub_4BE980(fd, recs_114c[k], caps_116c[k] * 0x18);
     }
     sub_4BE980(fd, &m, 4);
@@ -4935,7 +4852,6 @@ void C_cluster_55FA40::Learn_565670(char* name)
         list_2f0.AddInline(v);
     }
     sub_4BE860(fd);
-#endif
 }
 
 MATCH_FUNC(0x565B70)
@@ -5208,7 +5124,6 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 WIP_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 {
-#ifndef MATCHED_NATIVE
     int k;
     short cls = o->type_8->cls_16;
     if (cls == 0xf)
@@ -5314,7 +5229,6 @@ int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
         }
         break;
     }
-#endif
     return 1;
 }
 
@@ -5484,7 +5398,6 @@ int C_cluster_55FA40::Mark_567020(int k, int id, char v)
 MATCH_FUNC(0x567070)
 void C_cluster_55FA40::Collect_567070(float x, float z, float y, List55FA40* out)
 {
-#ifndef MATCHED_NATIVE
     out->count = 0;
     for (int i = 0; i < count_2b8; i++) {
         if (!player_100->f0f0->Check_18(recs_2bc[i].b_b))
@@ -5501,7 +5414,6 @@ void C_cluster_55FA40::Collect_567070(float x, float z, float y, List55FA40* out
             continue;
         out->AddInline(o->id_4);
     }
-#endif
 }
 
 MATCH_FUNC(0x5671F0)
@@ -5647,7 +5559,6 @@ void C_cluster_55FA40::Set_567790(int index, unsigned char value)
 MATCH_FUNC(0x5677B0)
 void C_cluster_55FA40::Hit_5677B0(int id, PTRINT other)
 {
-#ifndef MATCHED_NATIVE
     if (id < 0)
         return;
     Obj5677B0* o = ((Obj5677B0*)W5677B0()->GetObject_5EA420(id));
@@ -5677,13 +5588,11 @@ void C_cluster_55FA40::Hit_5677B0(int id, PTRINT other)
                 recs_114c[k][i].f14 = W5677B0()->world_time_10;
         }
     }
-#endif
 }
 
 MATCH_FUNC(0x567980)
 void C_cluster_55FA40::Add_567980(int id)
 {
-#ifndef MATCHED_NATIVE
     Obj55FA40* o = ((World55FA40*)World_567BF0())->Find_5EA420(id);
     if (!o)
         return;
@@ -5701,7 +5610,6 @@ void C_cluster_55FA40::Add_567980(int id)
     } else {
         arr_2038[o->info_c->player_id - 1]++;
     }
-#endif
 }
 
 #pragma intrinsic(memset)
@@ -5799,7 +5707,6 @@ void C_cluster_55FA40::sub_567C80()
 MATCH_FUNC(0x567C90)
 void C_cluster_55FA40::Check_567C90()
 {
-#ifndef MATCHED_NATIVE
     Unit55FA40* u = player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     if (!flag_1324) {
         for (int i = 0; i < counts_115c[0]; i++) {
@@ -5855,7 +5762,6 @@ void C_cluster_55FA40::Check_567C90()
             }
         }
     }
-#endif
 }
 
 // The world getter returns a view with a typed map_34 and the body spells
@@ -5863,7 +5769,6 @@ void C_cluster_55FA40::Check_567C90()
 MATCH_FUNC(0x567EB0)
 void C_cluster_55FA40::MarkZone_567EB0(PTRINT id)
 {
-#ifndef MATCHED_NATIVE
     Obj55FA40* o = player_100->f0f0->world_8c->Find_5EA420(id);
     if (!o)
         return;
@@ -5876,5 +5781,4 @@ void C_cluster_55FA40::MarkZone_567EB0(PTRINT id)
                 grid_300.Set_4736C0(x, y, 2);
         }
     }
-#endif
 }

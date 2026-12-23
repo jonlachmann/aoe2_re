@@ -6,7 +6,6 @@
 #include "ptrint.h"
 
 #include "Function.hpp"
-#include "guest_ptr.hpp"
 #include "ui/T4A22A0.hpp"
 #include "ui/T51E7F0Entry.hpp"
 #include "sim/C_tpnl_btn.hpp"
@@ -47,7 +46,7 @@ struct SGPlayer {
     struct { int f0; int id_4; }* color_158; // +0x158 player colour (+4 = colour index, 0x4E1060)
     char pad_15c[0x1a4 - 0x15c];
     PTRINT id_1a4;                   // +0x1A4
-    GPTR(struct SGSelObj) grp_1a8[41]; // +0x1A8 selected objects
+    struct SGSelObj* grp_1a8[41]; // +0x1A8 selected objects
     int val_24c;                  // +0x24C selection count
     char pad_250[0x102c - 0x250];
     class TB5Tech* tech_102c;     // +0x102C tech tree (0x4E6C30)
@@ -173,7 +172,7 @@ struct SGSelMaster {
 };
 struct SGOrder { char pad[0x169]; unsigned char stance_169; };  // 0x52BDA0 record
 struct SGSelObj;
-struct SGSelList { GPTR(GPTR(SGSelObj)) items; int count; };
+struct SGSelList { SGSelObj** items; int count; };
 struct SGSelObj {
 #ifndef MATCHED_NATIVE
     VS4(s00) VS4(s01) VS4(s02) VS4(s03) VS4(s04) VS4(s05) VS4(s06) VS4(s07) VS4(s08) VS4(s09)
@@ -195,7 +194,7 @@ struct SGSelObj {
     SGSelMaster* master_8;        // +0x08
     void* owner_c;                // +0x0C
     char pad_10[0x24 - 0x10];
-    GPTR(struct SGSelList) list_24;  // +0x24 {items, count}
+    struct SGSelList* list_24;  // +0x24 {items, count}
     char pad_28[0x48 - 0x28];
     unsigned char b48;            // +0x48 state (0x4E6C30)
     char pad_49[0x184 - 0x49];

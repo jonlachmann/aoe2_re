@@ -358,7 +358,7 @@ int RGE_Diamond_Map::LoadMask_443B50(char* name, int id)
     }
     short h = (short)bmp->height_18;
     short w = (short)bmp->width_14;
-    spans_12c = (DmCol*)calloc_5F8FF0(h, 6);
+    spans_12c = (DmCol*)calloc_5F8FF0(h, sizeof(DmCol));
     unsigned char* row;
     short pitch;
     if (bmp->top_down_1c == 1) {
@@ -422,7 +422,7 @@ void RGE_Diamond_Map::SetWorld_443D90(RGE_Game_World* world)
     diag_13e = width_134 + h - 1;
     if (lines_130)
         free_5F90B0(lines_130);
-    lines_130 = (DiamMapLine*)calloc_5F8FF0(diag_13e, 0x24);
+    lines_130 = (DiamMapLine*)calloc_5F8FF0(diag_13e, sizeof(DiamMapLine));
     float half = 0;
     step_140 = (float)diag_13e / h_13c;
     if (diag_13e > h_13c)

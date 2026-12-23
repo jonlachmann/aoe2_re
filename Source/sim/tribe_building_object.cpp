@@ -17,7 +17,6 @@
 // defaults +0x1B4..+0x254, vtable 0x627428, optional Init_52D2E0(a1..a5)
 // when a7, then a map-cell registration via owner->+0x90 (0x45DA00).
 // Local base/derived view (the shared header has no base class); guest-only.
-#ifndef MATCHED_NATIVE
 extern char g_vt_627428;
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 struct Map52C930 { int Add_45DA00(void* o, unsigned int* cell); };
@@ -82,7 +81,6 @@ public:
     void Init_52D2E0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     void M_408770(short v);
 };
-#endif
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -117,7 +115,6 @@ public:
 
 // 0x52CB90 — constructor (6 args): the 0x52C930 body without the +0x24C
 // argument (+0x24C = -1) and with Init_52D2E0 gated on a6.
-#ifndef MATCHED_NATIVE
 class U_52CB90 : public B52C930 {
 public:
     unsigned char f1b4, f1b5; char p1b6[2];
@@ -138,12 +135,10 @@ public:
     U_52CB90(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     void Init_52D2E0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
-#endif
 
 // 0x52CD90 — stream constructor (fd, a2, load): base 0x532DE0(fd, a2, 0),
 // the 0x52CB90 defaults (no +0x24C), Load_52D630(fd, a2) when load, then the
 // map-cell registration.
-#ifndef MATCHED_NATIVE
 class B52CD90 {
 public:
     B52CD90(int a1, PTRINT a2, int a3);   // 0x532DE0
@@ -176,7 +171,6 @@ public:
     U_52CD90(int a1, PTRINT a2, int a3);
     int Load_52D630(int fd, PTRINT a2);
 };
-#endif
 
 // 0x52CF70 — 0x627428 destructor: unregister from the map cell (0x45DAB0)
 // and the owner's observer list, unlink the four +0x1C8 links and the
@@ -184,7 +178,6 @@ public:
 // lists (0x531050), delete +0x1E8, free +0x1DC, drop the +0x214 group entry,
 // the type-0x165 notice (0x531470), re-place the footprint, then the
 // 0x627844 destructor 0x532EB0.
-#ifndef MATCHED_NATIVE
 class T52CF70Del { public: virtual void Delete(int flags); };
 struct T52CF70Group { TRIBE_Building_Object* Find_499E40(int id); void Remove_499DD0(void* u, PTRINT a2); };
 struct T52CF70World {
@@ -231,15 +224,12 @@ public:
     void DrainCarried_531050();
     void M_531470(char a1);
 };
-#endif
 
 // 0x52D170 — reset on death/conversion: clear the three action lists and the
 // carried list, drop the +0x214 group entry, the type-0x165 / blocked
 // type-0x32 notice (0x531470), clear +0x224..+0x248, then base 0x407E30.
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"
 class T52D170List { public: void Clear_4058C0(); };
-#endif
 
 // 0x52D2E0 — vtable +0x384: init for master m, owner o at (x, y, z). Flags
 // class 0x33/0x36 (walls/gates) in +0x251, runs the 0x532FB0 base init, then
@@ -415,7 +405,6 @@ class T530CA0Owner { public: void AddCost_59FA00(short type); };
 // +0x93 and unregisters from the obstruction map; 0x52F510 deletes the clone,
 // restores the owner's type (+0x74[id]) and re-registers the map cell.
 // Local vptr-carrying view (the shared header has no vtable); guest-only.
-#ifndef MATCHED_NATIVE
 extern char g_str_tribebuildingobj_roo_655c58;
 #define VF52F(n) virtual void vf_##n();
 #define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
@@ -484,7 +473,6 @@ public:
     virtual void Notify_160(int code, int a2, int a3, float x, float y, int a6, int a7);  // +0x160
 };
 
-#endif
 
 // 0x52F8A0 — take damage (slot +0x78): forwarded to the +0x1C4 object when
 // a6 is set; otherwise the RGE_Combat_Object base applies it (at least 1 hp), and a
@@ -535,7 +523,6 @@ struct S531BC0Lookup { char pad_00[0x10]; int f10; };
 // +0x240 is set; 0x531D80 scans the obstruction grid between the ends
 // (skipping this and both ends, margin 0.4) for live units and counts those
 // the owner treats as allied (vtable +0x1C == 1). Guest-only (g_object_manager_66db74 view).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
@@ -543,17 +530,14 @@ extern float g_flt_1em7_61d998;
 extern int g_skip_ids_7408ec[3];
 extern int g_scan_ids_7408fc[];
 
-#endif
 
 // 0x533170 — load (TRIBE_Combat_Object, called by the 0x532DE0 stream ctor): base
 // load 0x4349F0, +0x4E = 0x46, then the version-gated +0x170.. state; the
 // +0x195 own-master flag reads a private type-70 (0x597A40) or type-80
 // (0x5961B0) master against the owner's tables, a set +0x6C flag re-inits
 // the AI (slot +0x374) and loads it.
-#ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;                                         // save version
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
-#endif
 
 // 0x533570 — save (TRIBE_Combat_Object slot +0x30): base 0x434B20, then the +0x170..
 // state; the +0x195 own-master flag saves the master, +0x6C AI saves itself.
@@ -563,7 +547,6 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
 // 0x535EE0 — (re)build the unit's AI object at +0x6C: delete the old one,
 // then pick the AI class by the master's class (+0x16) and id (+0x10).
-#ifndef MATCHED_NATIVE
 class RGE_Action_Object;
 struct T62A544Unit;
 #define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
@@ -581,7 +564,6 @@ AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
 AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
 AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: virtual ~Del535EE0(); };
-#endif
 #include "game/TaskList627428.hpp"   // TaskList627428
 
 extern Dir655C70 g_build_dirs_655c70[];
@@ -903,7 +885,6 @@ class T436D50Call { public: float M_436D50(float a1, float a2, float a3); };
 // +0x318; other kinds relay the six move args to 0x436370.
 #include "game/C_vt61E328.hpp"
 
-#ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11: MATCH (blk 2 -> 0): +0x214..+0x238 as one inline-ctor member (S52C930g), +0x23C/+0x240/+0x244 plain.
 MATCH_FUNC(0x52C930)
 U_52C930::U_52C930(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7)
@@ -928,7 +909,6 @@ U_52C930::U_52C930(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7)
         f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[y][x]);
     }
 }
-#endif
 
 MATCH_FUNC(0x52CB50)
 int TRIBE_Building_Object::ConverterCount_52CB50()
@@ -951,7 +931,6 @@ TRIBE_Building_Object* TRIBE_Building_Object::D_52CB70(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11: MATCH (blk 2 -> 0): +0x214..+0x238 as one inline-ctor member (S52C930g), +0x23C/+0x240/+0x244 plain.
 MATCH_FUNC(0x52CB90)
 U_52CB90::U_52CB90(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
@@ -974,9 +953,7 @@ U_52CB90::U_52CB90(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
         f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[y][x]);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11: MATCH (blk 2 -> 0): +0x214..+0x238 as one inline-ctor member (S52C930g), +0x23C/+0x240/+0x244 plain.
 MATCH_FUNC(0x52CD90)
 U_52CD90::U_52CD90(int a1, PTRINT a2, int a3)
@@ -999,9 +976,7 @@ U_52CD90::U_52CD90(int a1, PTRINT a2, int a3)
         f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[y][x]);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x52CF70)
 U_52CF70::~U_52CF70()
 {
@@ -1055,9 +1030,7 @@ U_52CF70::~U_52CF70()
         field_0c->world_8c->map_34->Place_47CB80(x0, y0, x1, y1);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x52D170)
 void TRIBE_Building_Object::Reset_52D170()
 {
@@ -1102,7 +1075,6 @@ void TRIBE_Building_Object::Reset_52D170()
     pending_terrain_248 = (char)0xff;
     Destroy_407E30();
 }
-#endif
 
 MATCH_FUNC(0x52D2E0)
 int TRIBE_Building_Object::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x, float y, float z)
@@ -1313,13 +1285,11 @@ void TRIBE_Building_Object::NotifyAttrs_52DB00()
 MATCH_FUNC(0x52DB60)
 void TRIBE_Building_Object::Kill_52DB60()
 {
-#ifndef MATCHED_NATIVE
     if (object_state_48 == 2)
         this->Slot_37C();
     RGE_Action_Object::Kill_408030();
     ((Map52F480*)owner_0c->field_90)->Remove_45DAB0(this);
     field_254 = 0;
-#endif
 }
 
 MATCH_FUNC(0x52DBA0)
@@ -1368,7 +1338,6 @@ char TRIBE_Building_Object::Repair_52DC20(float amount, Own536B20* payer, int a3
 MATCH_FUNC(0x52DD40)
 void TRIBE_Building_Object::SetState_52DD40(unsigned char st)
 {
-#ifndef MATCHED_NATIVE
     char built = 0;
     char died = 0;
     for (int i = 0; i < 4; i++)
@@ -1485,13 +1454,11 @@ void TRIBE_Building_Object::SetState_52DD40(unsigned char st)
     }
     if (built && M52DD40->b1c4)
         this->Kill_408030();
-#endif
 }
 
 MATCH_FUNC(0x52E380)
 void TRIBE_Building_Object::Relink_52E380()
 {
-#ifndef MATCHED_NATIVE
     RGE_Action_Object::Relink_407FB0();
     if (g_game_6645c4->Get9D8_421790()) {
         if (host_1c4) {
@@ -1508,7 +1475,6 @@ void TRIBE_Building_Object::Relink_52E380()
     ((T4058C0Target*)actions_1B8)->Clear_405860();
     ((T4058C0Target*)action_list_1bc)->Clear_405860();
     ((T4058C0Target*)acts_1E8)->Clear_405860();
-#endif
 }
 
 #define M52E420 ((TRIBE_Master_Building_Object*)master_08)
@@ -1817,8 +1783,6 @@ void TRIBE_Building_Object::SetType_52F020(PTRINT a1)
     this->SetType_533A60(a1);
 }
 
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x52F030)
 int TRIBE_Building_Object::Neighbours_52F030(TRIBE_Building_Object** out)
 {
@@ -1863,10 +1827,7 @@ int TRIBE_Building_Object::Neighbours_52F030(TRIBE_Building_Object** out)
     }
     return count;
 }
-#endif
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x52F210 — wall/gate facing from the connected neighbours (N+S -> 1,
 // W+E -> 0, NW+SE -> 3, NE+SW -> 4, else 2); with `recurse`, refresh the
 // neighbours too.
@@ -1896,9 +1857,7 @@ void TRIBE_Building_Object::Connect_52F210(int recurse)
                 n[i]->Connect_52F210(0);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x52F300 — remember the facing (+0x34) in +0x1B4, flag +0x1A4, then 0x52F320.
 MATCH_FUNC(0x52F300)
 void TRIBE_Building_Object::Delete_52F300()
@@ -1908,9 +1867,7 @@ void TRIBE_Building_Object::Delete_52F300()
     facing_1B4 = f;
     Cancel_52F320();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // W7-6: `frac = 0` as the else arm (18 -> 8 lines): the block now sits after
 // the compute block; the original puts it after the +0x21D block (a goto to an
 // `if (0) { zero: ...; goto back; }` after it lays out the same as the else).
@@ -1950,9 +1907,7 @@ void TRIBE_Building_Object::Cancel_52F320()
         this->Kill_408030();
     ((Vt52F320Owner*)owner_0c)->Notify_160(6, -1, 0, world_x_38, world_y_3c, field_24C, -1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x52F480)
 void C_vt627428_52F480::Found_52F480()
 {
@@ -1968,9 +1923,7 @@ void C_vt627428_52F480::Found_52F480()
         field_21d = 1;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x52F510)
 void C_vt627428_52F480::Unfound_52F510()
 {
@@ -1991,7 +1944,6 @@ void C_vt627428_52F480::Unfound_52F510()
         field_114 = field_0c->world_8c->world_time_10;
     }
 }
-#endif
 
 MATCH_FUNC(0x52F5D0)
 char TRIBE_Building_Object::AddBuildProgress_52F5D0(float amt)
@@ -2405,7 +2357,7 @@ void TRIBE_Building_Object::AddCarried_530AD0(short type, short amt)
         carriedTotal_1E4 += amt;
     } else {
         if (carriedCount_1E2 == carriedCap_1E0) {
-            Pair627428* p = (Pair627428*)calloc_5F8FF0(carriedCap_1E0 + 10, 4);
+            Pair627428* p = (Pair627428*)calloc_5F8FF0(carriedCap_1E0 + 10, sizeof(Pair627428));
             if (!p)
                 return;
             if (id_1DC) {
@@ -2923,7 +2875,6 @@ void TRIBE_Building_Object::SetLocked_531BC0(int a1)
         moveTime_114 = ((S531BC0Lookup*)g_game_6645c4->world_41C)->f10;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x531BF0)
 void TRIBE_Building_Object::UpdateGate_531BF0()
 {
@@ -2958,9 +2909,7 @@ void TRIBE_Building_Object::UpdateGate_531BF0()
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x531D80)
 void TRIBE_Building_Object::Scan_531D80(int* ids, int* count, int max, int* allied)
 {
@@ -2995,7 +2944,6 @@ void TRIBE_Building_Object::Scan_531D80(int* ids, int* count, int max, int* alli
     }
     g_object_manager_66db74->SetMargin_49C2F0(0, 0);
 }
-#endif
 
 MATCH_FUNC(0x531F00)
 int TRIBE_Building_Object::Get_531F00(int index)

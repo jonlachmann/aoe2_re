@@ -123,7 +123,6 @@ extern unsigned char g_64d4ac;
 // checkboxes act on the app; a click on one of the nine mode buttons switches
 // the menu mode (0x4EFD70), on one of the sub-panel buttons runs 0x4F0480;
 // +0x8A0 stops the menu sounds. Everything else goes to the base 0x4A6360.
-#ifndef MATCHED_NATIVE
 #include <string.h>
 
 #include "sim/C_cluster_520CE0.hpp"
@@ -160,7 +159,6 @@ extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 
 #include "gfx/C_vt61F900.hpp"   // the PlayerName dialog (0x44CFC0)
 
-#endif
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -170,14 +168,12 @@ extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 // list from the sessions (string 0x2402 prefix for flagged ones) keeping the
 // selection, or show string 0x2403. Returns whether the list is valid.
 
-#ifndef MATCHED_NATIVE
 
 // 0x4EE0A0 — main-menu key handler (slot +0xBC): with Ctrl, 'S' shows the CPU
 // speed estimate, 'L' test-loads the game world (message 0x7D7 on failure) and
 // 'C' opens the "Credits Screen" in place of the "Main Menu".
 #include "ui/C_vt624614.hpp"
 
-#endif
 
 // 0x4EEC90 — mode 7 (options) sub-panel: title 0x2522, hide the other
 // sub-panel controls, set the scroll-speed / sound / music sliders from the
@@ -200,21 +196,17 @@ extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 // the scenario dir has only aoecomb.scn/default*, and the load button when
 // there is no saved game (*.gam) or recorded game (*.mgl). The enabled ones
 // become the tab order (slot +0xD8), +0x854 gets the focus, then redraw.
-#ifndef MATCHED_NATIVE
 typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 
 #include "sim/C_cluster_5B4530.hpp"   // folded: T4EF220App
 
-#endif
 
 // 0x4EF780 — multiplayer sub-panel: rescan the saved multiplayer games,
 // clear the nine comm player slots, title 0x251D, lay out and label the four
 // buttons (+0x854.., strings 0x2411..0x2414), show the service list; without
 // a loadable saved game the fourth button is hidden and the third moves to
 // its place. Help strings, service notify (0x4EE340), tab ring, redraw.
-#ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-#endif
 
 // 0x4F0480 — run a main-menu sub-panel button (a1 = button index): set the
 // game-mode flags and open the scenario / campaign / saved-game / editor /
@@ -222,7 +214,6 @@ typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 // destroyed), join a multiplayer service (9: TCP/IP-aware session create via
 // closedpw.exe, then "MP Setup Screen" or "Create Dialog"), or launch the
 // browser command line (+0xA08).
-#ifndef MATCHED_NATIVE
 typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
 extern T6251Guid g_DPSPGUID_TCPIP_62e3b8;
 extern T6251Guid g_DPSPGUID_MODEM_62e3d8;
@@ -240,7 +231,6 @@ public:
 };
 #define NET480 ((T4F0480Net*)g_comm_handler_664520)
 
-#endif
 
 #include "game/tu_4378D0_shared2.hpp"   // G4F0D70
 #include <string.h>
@@ -276,11 +266,9 @@ extern char g_cpu_speed_done_73fac8;
 // errors 0x2F52..0x2F56); for the matchmaking service remember the session
 // in the registry's ten RecentGameName/Addr slots (newest last), then pass
 // the session name to the comm object and wait for the launch (+0xC0C/+0xC10).
-#ifndef MATCHED_NATIVE
 typedef void (__cdecl* Log4F1440a)(int h, int lvl, const char* fmt, int a, int b, int c);
 typedef void (__cdecl* Log4F1440b)(int h, int lvl, const char* fmt, char* a, int b);
 typedef int (__cdecl* Sprintf4F1440)(char* dst, const char* fmt, int a);
-#endif
 
 // 0x4F1C80 — host the saved multiplayer game `a1`: show the "Join Screen"
 // status text (0x4C3 for the matchmaking service), run closedpw.exe around
@@ -296,7 +284,6 @@ typedef int (__cdecl* Sprintf4F1440)(char* dst, const char* fmt, int a);
 // SP5 cross-jumps the identical tails of the two `new` arms, the two 0x2418
 // error boxes and the 0x17B1/0x17B2 drop paths unless one copy calls its
 // callees by a second name (Alias_4F1F50).
-#ifndef MATCHED_NATIVE
 #include "ui/C_scr_game_views.hpp"
 // Second names for callees the identical arms share (batch 43 trick): call
 // targets are masked, but SP5 no longer cross-jumps the arms.
@@ -309,7 +296,6 @@ struct Alias_4F1F50
     void Box_4A5CE0(int t, PTRINT a2, int a3, int a4, int a5);   // = MessageBoxId_4A5CE0
 };
 #define AL4F1F50(p) ((Alias_4F1F50*)(p))
-#endif
 
 #include "ui/T4A22A0.hpp"
 
@@ -359,15 +345,13 @@ void TSessionList::Clear_437C10()
 }
 
 #pragma function(memset)
-#ifndef MATCHED_NATIVE
 // 0x437C40 — log the join object's +0 word, then return it.
 MATCH_FUNC(0x437C40)
 int T4EE340Join::M_437C40()
 {
-    sub_4378C0(g_debug_log_669558, (char*)0x650f04, *(int*)this);
+    sub_4378C0(g_debug_log_669558, (char*)ADDR(0x650f04), *(int*)this);
     return *(int*)this;
 }
-#endif
 
 MATCH_FUNC(0x437C60)
 R437B50* TSessionList::Get_437C60(int i)

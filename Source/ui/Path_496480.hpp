@@ -87,7 +87,7 @@ public:
                 cap = 1;
             while (n > cap)
                 cap *= 2;
-            Node_496480** nb = (Node_496480**)operator new(cap * 4);
+            Node_496480** nb = (Node_496480**)operator new(cap * sizeof(void*));
             if (nb == 0)
                 return;
             int m = (n < count) ? n : count;  // ternary: setg/dec/and for n == 0 (0x494680)

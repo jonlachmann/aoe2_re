@@ -7,7 +7,6 @@
 // 0x53F310 / 0x53F470 — ctors (saved game / unit, type, target): base action
 // 0x4095A0 / 0x409600, vptr 0x628368, code 0x68, defaults +0x44 = 1,
 // +0x48 = -1, +0x5C = -1.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T53F310Target { public: char pad_00[0x38]; float x_38, y_3c, z_40; };
@@ -62,7 +61,6 @@ C_vt628368_53F310::C_vt628368_53F310(int file, PTRINT unit)
         sub_4BE980(file, &target_id_5c, 4);
     }
 }
-#endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
 class Td53f590 {
@@ -78,7 +76,6 @@ TRIBE_Action_Convert* TRIBE_Action_Convert::D_53F450(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 class C_vt628368_53F470 : public T53F310Action {
 public:
     C_vt628368_53F470(PTRINT unit, PTRINT type, T53F310Target* target);
@@ -110,7 +107,6 @@ C_vt628368_53F470::C_vt628368_53F470(PTRINT unit, PTRINT type, T53F310Target* ta
     }
     b40 = 0;
 }
-#endif
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x53F520 — five-argument constructor wrapper with default fields at +0x40..+0x5c.
@@ -140,7 +136,6 @@ TRIBE_Action_Convert* TRIBE_Action_Convert::Init_53F520(PTRINT a1, PTRINT a2, in
 
 // 0x53F590 — dtor: release the engaged target (0x540730), then the base
 // action dtor 0x409630.
-#ifndef MATCHED_NATIVE
 class B53F590Action {
 public:
     ~B53F590Action();             // 0x409630
@@ -155,10 +150,8 @@ C_vt628368_53F590::~C_vt628368_53F590()
 {
     ((TRIBE_Action_Convert*)this)->Release_540730();
 }
-#endif
 
 // 0x53F5E0 — vtable +0x14 save: base 0x4098D0, then +0x40..+0x5C.
-#ifndef MATCHED_NATIVE
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x53F5E0)
@@ -175,7 +168,6 @@ void TRIBE_Action_Convert::Save_53F5E0(int file)
     sub_4BEBD0(file, &seen_y_58, 4);
     sub_4BEBD0(file, &target_id_5c, 4);
 }
-#endif
 
 // 0x53F670 — vtable +0x1C (start): with a target, remember whether it is our
 // own (+0x40) and refuse what the unit cannot attack: class 0x3A; walls, gates
@@ -192,7 +184,6 @@ void TRIBE_Action_Convert::Save_53F5E0(int file)
 // W9-3 ralog: u is the split piece 2/2 of the unit_08 CSE temp (prio 2 -> ebx),
 // the target temp piece -> edx. Same 412 with u replaced by unit_08 everywhere
 // and with a named `up = u->player_0c` (orig loads it into ebx for the +0x40 test).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class T53F670Res {
 public:
@@ -336,7 +327,6 @@ void C_vt628368_53F670::Start_53F670(char ok)
     } else
         SetState_5C(3);
 }
-#endif
 
 // 0x53FB30 — vtable +0x5C: release the engaged target and store the state;
 // 2/3/1/13/14 hand the type's idle task to the unit (3 also reports
@@ -344,7 +334,6 @@ void C_vt628368_53F670::Start_53F670(char ok)
 // target / goal point at range +0x44 (state 0xD when it cannot be built),
 // 6 / 7 start the type's +0x34 / +0x38 task (7 plays its sound and the
 // attack effect 0x70 and reloads +0x2C).
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 #include "ui/C_vt622368.hpp"   // folded: T53E1C0Player, T53FB30Player, T53FE60Player
@@ -422,7 +411,6 @@ void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
         break;
     }
 }
-#endif
 
 // 0x53FE60 — vtable +0x28 update of the convert action: drop a vanished /
 // dead / held target (state 3), a vanished +0x1C target; stop on a target
@@ -440,7 +428,6 @@ void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
 // case 0xB's 1/2/5 SetState(3) keeps an edx copy (ours merges it into the
 // prologue's), case 4's status-3 failure jumps into case 0xB's 0xD copy, and
 // ebx/ebp swap in cases 6/7. permute.py 8x40: no gain.
-#ifndef MATCHED_NATIVE
 class RGE_Action_Object;
 class RGE_Player;
 #include "engine-late/C_vt62D238.hpp"   // folded: T53FE60World
@@ -659,7 +646,6 @@ char C_vt628368_53FE60::Update_53FE60()
     }
     return 0;
 }
-#endif
 
 // 0x540510 — vtable +0x30: chase object o (code via slot +0x1C), keeping
 // its position as the goal and last seen spot.
@@ -684,7 +670,6 @@ int TRIBE_Action_Convert::Target_540510(RGE_Static_Object* o, float x, float y, 
 
 // 0x540580 — re-acquire the remembered target id when idle, then chase:
 // 1 = in range, 3 = moving to the last seen spot, 4 = out of range, 5 = wait.
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x540580)
 int TRIBE_Action_Convert::Update_540580()
 {
@@ -729,7 +714,6 @@ int TRIBE_Action_Convert::Update_540580()
     }
     return 5;
 }
-#endif
 
 // 0x540700 — engage the target once (slot +0x21C), remembering it in +0x4C.
 MATCH_FUNC(0x540700)

@@ -13,7 +13,6 @@
 // 0x5492A0 / 0x549350 — ctors (saved game / unit, target, target object):
 // base action 0x4095A0 / 0x409600, vptr 0x628FE4, code 0x95; tell the unit's
 // sound object 0x2DC/0x278.
-#ifndef MATCHED_NATIVE
 class T5492A0Sound {
 public:
     void SetOrder_412BE0(int id);
@@ -52,7 +51,6 @@ public:
     C_vt628FE4_5492A0(int file, PTRINT unit);
 };
 
-#endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
 class Td549400 {
@@ -60,7 +58,6 @@ public:
     void Other_549400();
 };
 
-#ifndef MATCHED_NATIVE
 
 class C_vt628FE4_549350 : public T5492A0Action {
 public:
@@ -73,7 +70,6 @@ class C_vt628FE4_549400 : public T5492A0Action {
 public:
     ~C_vt628FE4_549400();
 };
-#endif
 
 // 0x5495B0 — vtable +0x5C: store the state and start it. 3 waits (-10 s
 // timer), 2/1/13/14 set the idle graphic (0x54A450) and 2 also drops both
@@ -81,9 +77,7 @@ public:
 // work target (0x407460), 6 the walk graphic (0x54A430), 0xCA a 2 s timer,
 // 7 the work graphic and sound, 8 finds the nearest own drop site
 // (0x49A6F0) and moves there; failures go to state 0xD (4, 11, 15) or 2 (8).
-#ifndef MATCHED_NATIVE
 #include "sim/C_cluster_54A3E0.hpp"
-#endif
 
 // 0x549B20 — slot +0x28 update: drop dead/foreign targets, then step the
 // gather state machine (3 wait, 4 go to work, 6 face, 0xCA claim, 7 work,
@@ -99,11 +93,9 @@ public:
 // W9-5: jumps.sh: the jump list to the shared return is in descending source line
 // order and earlier entries become targets, so case 7's copies (L409/L412) beat
 // 0xCA's (L393/L396); only putting 0xCA's code later in source flips it. Park.
-#ifndef MATCHED_NATIVE
 #include <math.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "sim/C_vt627094.hpp"
-#endif
 
 // ---- from Source/sim/C_cluster_54A3E0.cpp
 // C_cluster_54A3E0 — bodies moved out of free_sim.cpp by owner evidence
@@ -134,7 +126,6 @@ struct T54A3E0Tbl { char pad_00[0x1904]; int f1904; char pad_1908[0x1e98 - 0x190
 // table local put the master in eax and the global in ecx).
 static inline T54A3E0Tbl* W54A3E0() { return ((T54A3E0Tbl *)g_game_6645c4->world_41C->sprites_44); }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5492A0)
 C_vt628FE4_5492A0::C_vt628FE4_5492A0(int file, PTRINT unit)
     : T5492A0Action(file, unit, 1)
@@ -145,7 +136,6 @@ C_vt628FE4_5492A0::C_vt628FE4_5492A0(int file, PTRINT unit)
         unit_08->Get_52BDA0()->SetAction_412BF0(0x278);
     }
 }
-#endif
 
 MATCH_FUNC(0x549330)
 TRIBE_Action_Shear* TRIBE_Action_Shear::D_549330(int flags)
@@ -156,7 +146,6 @@ TRIBE_Action_Shear* TRIBE_Action_Shear::D_549330(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x549350)
 C_vt628FE4_549350::C_vt628FE4_549350(T5492A0Unit* unit, PTRINT target, T5492A0Obj* obj)
     : T5492A0Action(unit, 1)
@@ -174,9 +163,7 @@ C_vt628FE4_549350::C_vt628FE4_549350(T5492A0Unit* unit, PTRINT target, T5492A0Ob
         unit_08->Get_52BDA0()->SetAction_412BF0(0x278);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x549400)
 C_vt628FE4_549400::~C_vt628FE4_549400()
 {
@@ -186,7 +173,6 @@ C_vt628FE4_549400::~C_vt628FE4_549400()
         ((RGE_Action_Object*)u)->Notify_407BF0(u->id_04, u->id_04, 0x1fa, 0x278, 0, 0);
     }
 }
-#endif
 
 // 0x549480 — arrived: hand the load to the drop site target (+0x10) when it
 // belongs to the unit's player and accepts the resource.
@@ -229,7 +215,6 @@ void TRIBE_Action_Shear::Activate_549480(char ok)
     SetState_4015F0(3);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5495B0)
 void TRIBE_Action_Shear::SetState_5495B0(unsigned char s)
 {
@@ -333,9 +318,7 @@ void TRIBE_Action_Shear::SetState_5495B0(unsigned char s)
         break;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // Which exits `break` to the final `return 0` and which return directly decides the cross-jump that folds case 7's
 // "no target" copy into case 0xCA's; the mix below is the one that matches (found by a joint search over all 38 exits,
 // single flips never got below blk 9).
@@ -574,7 +557,6 @@ char TRIBE_Action_Shear::Update_549B20()
     }
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x54A3E0)
 int C_cluster_54A3E0::Other_54A3E0()

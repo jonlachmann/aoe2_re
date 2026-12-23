@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T583930Obj {
 public:
     virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C(); virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
@@ -29,4 +28,3 @@ public:
     char pad_49[0x180 - 0x49];
     int f180;                     // +0x180
 };
-#endif

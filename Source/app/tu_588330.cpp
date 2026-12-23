@@ -13,7 +13,6 @@
 
 // C_vt62A628 — AI expert-family class (vtable 0x62A628, base C_cluster_411D20).
 
-#ifndef MATCHED_NATIVE
 // VC6-only vtable view of the +0x04 unit object: slot +0x4C takes one
 // pointer. (The native build omits these slot bodies like the ctor.)
 #include "app/C_vt61CE24.hpp"   // folded: SGHit_4E43A0, VtU588830
@@ -80,9 +79,7 @@ public:
     int Notify_588560(S62ANote* n, unsigned long t);   // slot 53
 };
 
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x588330 — C_vt62A628 constructor: 32-entry type table.
 MATCH_FUNC(0x588330)
 C_vt62A628_588330::C_vt62A628_588330(PTRINT a, int b) : C_cluster_411D20(a, b)
@@ -127,9 +124,7 @@ C_vt62A628_588330::C_vt62A628_588330(PTRINT a, int b) : C_cluster_411D20(a, b)
     period_13c = 0x1388;
     ResetTimer_416E60();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x588560: slot 53 (notify): 0x1FC keeps the order while the target stands on terrain 0xF, 0x1F9-0x1FB unless the
 // order matches, 0x258 records the caller, the listed types are ignored, every other type drops the order. Always 2.
 // 2026-12-23 wave 11: MATCH (29 -> 0). The 0x1F9-0x1FB test is two ifs, each with its own reset copy (`if (f28 != -1
@@ -211,9 +206,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
     }
     return 2;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x588830 — slot +0xD8: six-arg vtable query (-1,-1,-1,-1,-1,0); return 6
 // when the found object's +0x0C differs from the unit's owner, else 5.
 MATCH_FUNC(0x588830)
@@ -233,9 +226,7 @@ int C_vt62A628::M_588830(int)
     }
     return 5;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x588890 — slot +0xDC: slot +0xD8 with 1; only result 6 resets the timer,
 // calls slot +0x54 and clears +0x134 (returning 10), else 9.
 MATCH_FUNC(0x588890)
@@ -249,4 +240,3 @@ int C_vt62A628::M_588890()
     }
     return 9;
 }
-#endif

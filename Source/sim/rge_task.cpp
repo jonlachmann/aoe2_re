@@ -26,7 +26,6 @@
 // between the 0x265 slot_24 test and the 0x278 V_3C, and again before `done`.
 // A duplicated drop tail in the 0x265 arm merges but shifts nothing (3 picks);
 // a duplicated none tail doesn't merge.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T585060Owner;
 #include "sim/C_vt627094.hpp"   // folded: T585060Obj
@@ -34,7 +33,6 @@ class T585060Owner;
 #include "sim/rge_task_tribecivilianunitaimodule_shared2.hpp"   // T585060Unit
 #define U_585060 ((T585060Unit*)unit_04)
 #undef U_585060
-#endif
 
 MATCH_FUNC(0x589AE0)
 int TribeCivilianUnitAIModule::M_589AE0(int unused)
@@ -205,9 +203,7 @@ void RGE_Task::Save_589F20(int fd)
 // 0x585C50 — slot 58: with no task yet (or a forced a), board the nearest
 // transport within 10 (class 0x6D, then 0x34) that has room: unit +0x180 =
 // 0x2D and order it in (+0x308); otherwise the base 0x416610.
-#ifndef MATCHED_NATIVE
 class RGE_Action_Object;
 // local view kept: the expert's unit (+0x04) is only modelled as Unit584F20, which has no
 // vptr; this call needs the +0x308 order slot and the transport fields.
 #include "app/C_vt61CE24.hpp"   // folded: T585C50Unit
-#endif

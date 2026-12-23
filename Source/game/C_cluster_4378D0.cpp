@@ -115,7 +115,6 @@ public:
     virtual unsigned long __stdcall Release();
 };
 extern int __stdcall sub_5ECE4A(void* guid, IUnknown437AD0** out, void* outer);
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x437AD0)
 int __stdcall Cb_437AD0(void* guid, char* name, int major, int minor, void* ctx)
 {
@@ -134,4 +133,3 @@ int __stdcall Cb_437AD0(void* guid, char* name, int major, int minor, void* ctx)
     ((TServiceProviderList*)ctx)->Inc_437960();
     return 1;
 }
-#endif

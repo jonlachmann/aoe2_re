@@ -6,7 +6,6 @@
 #include "S62AExpert.hpp"
 #include "app/C_vt61CE24.hpp"
 
-#ifndef MATCHED_NATIVE
 class C_vt62A37C_586FC0 : public C_cluster_411D20 {
 public:
     C_vt62A37C_586FC0(PTRINT a, int b);
@@ -73,7 +72,6 @@ int TribeTransportShipUnitAIModule::Notify_5870B0(S62ANote* n, unsigned long t)
         Flee_A0(1, -1);
     return 3;
 }
-#endif
 
 // 0x5872E0 — nested pointer call returning constant five.
 #include "app/S48F970Get.hpp"   // T48F970

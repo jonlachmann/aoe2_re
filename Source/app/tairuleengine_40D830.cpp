@@ -5,6 +5,7 @@
 // ---- from Source/app/C_vt61D4E0.cpp
 // C_vt61D4E0 — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -56,7 +57,6 @@ struct L61D4E0 {
 
 // 0x40DA00 — load ctor: the string table, both entry arrays (empty), the
 // groups with their items and the link tables (unused tail slots -1).
-#ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 class R40DA00 {
 public:
@@ -64,17 +64,14 @@ public:
     ~R40DA00();                   // 0x4378C0 (empty, folded)
     char body_[0x190];
 };
-#endif
 
 // 0x40DD20 — destructor body: free the strings, both entry arrays, every
 // used group's items and link table, then the group tables.
-#ifndef MATCHED_NATIVE
 class R40DD20 {
 public:
     ~R40DD20();                   // 0x4378C0 (empty, folded)
     char body_[0x190];
 };
-#endif
 
 // 0x40DE50 — save: the string table (length-prefixed), the array caps, then
 // every group record with its items and every link table of a used group.
@@ -84,13 +81,11 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 #include "C_cluster_40E1C0.hpp"
 #include <string.h>
 
-#ifndef MATCHED_NATIVE
 struct T40E2E0Tbl {
     short cap;                    // +0
     short count;                  // +2
     short* ids;                   // +4
 };
-#endif
 
 // 0x40E270 / 0x40E2A0 — called on the rule engine instance (ecx = [0x7409F0])
 // by the 0x54Dxxx-0x54Fxxx AI glue; local views of this object.
@@ -105,35 +100,29 @@ extern char g_str_empty_662BE4;
 // 0x40E2E0 — claim the first free rule set: n rules (new[] of 0x190-byte
 // rules, ctor 0x411900, empty dtor) and a 100-entry -1 short table at
 // +0x24[i]. Returns its index, -1 when all sets are in use.
-#ifndef MATCHED_NATIVE
 class R40E2E0 {
 public:
     R40E2E0();                    // 0x411900
     ~R40E2E0();                   // 0x4378C0 (empty, folded)
     char body_[0x190];
 };
-#endif
 
 // sub_40E600 (VA 0x40E600, 0x15 bytes) - member: when the +0x28 object
 // exists, clears its +4 dword and returns 1 (0 otherwise).
 // T40E600: app/C_cluster_40E1C0.hpp
 
-#ifndef MATCHED_NATIVE
 // 0x40E620 / 0x40E680 — disable / enable the chain of rules (next index at
 // +0xA) listed at entry idx of the current set's id table (+0x30).
 // The SIB order [offset+rules] needs the rules pointer in a local re-read
 // for each access.
 struct R40E620 { int field_0; int active_4; short field_8; short next_0a; char rest_[0x190 - 0xc]; };
-#endif
 
 // ---- from Source/app/C_cluster_40F0C0.cpp
 #include "C_cluster_40F0C0.hpp"
 
-#ifndef MATCHED_NATIVE
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#endif
 
 // Call a 12-byte action descriptor with its declared number of arguments.
 typedef void (__cdecl* Op2Fn1)(int);
@@ -143,9 +132,7 @@ typedef void (__cdecl* Op2Fn4)(int, int, int, int);
 
 // 0x40ED90 — add a rule context: claim a rule set (0x40E2E0) and give it a
 // 0xD3-bucket name table (0x52C6B0) at +0x3C[index].
-#ifndef MATCHED_NATIVE
 #include "app/C_cluster_40E1C0.hpp"
-#endif
 
 // 0x40EE00 — reset rule context idx: reset its rule set (0x40E400) and
 // replace its name table with a fresh 0xD3-bucket one.
@@ -153,23 +140,22 @@ typedef void (__cdecl* Op2Fn4)(int, int, int, int);
 MATCH_FUNC(0x40D830)
 C_vt61D4E0* C_vt61D4E0::Init_40D830(short a1, short a2, short a3, short a4)
 {
-#ifndef MATCHED_NATIVE
     int i;
     this->groups_1c = a4;
     this->field_28 = 0;
     this->field_2c = 0;
     this->field_30 = 0;
-    this->vtbl_00 = (void*)0x61d4e0;
+    SET_VTABLE(this, 61D4E0);
     this->cap_04 = a1;
     this->count_06 = 0;
-    this->strings_08 = (char**)operator new(a1 * 4);
+    this->strings_08 = (char**)operator new(a1 * sizeof(void*));
     this->cap_0c = a2;
     this->count_0e = 0;
     this->entries_10 = new E61D4E0_24[a2];
     this->cap_14 = a3;
     this->count_16 = 0;
     this->entries_18 = new E61D4E0_12[a3];
-    this->groups_20 = (G61D4E0*)operator new(this->groups_1c * 16);
+    this->groups_20 = (G61D4E0*)operator new(this->groups_1c * (int)sizeof(G61D4E0));
     for (i = 0; i < this->groups_1c; i++)
     {
         this->groups_20[i].field_00 = 0;
@@ -178,14 +164,13 @@ C_vt61D4E0* C_vt61D4E0::Init_40D830(short a1, short a2, short a3, short a4)
         this->groups_20[i].count_0a = 0;
         this->groups_20[i].items_0c = 0;
     }
-    this->links_24 = (L61D4E0*)operator new(this->groups_1c * 8);
+    this->links_24 = (L61D4E0*)operator new(this->groups_1c * (int)sizeof(L61D4E0));
     for (i = 0; i < this->groups_1c; i++)
     {
         this->links_24[i].field_00 = 0;
         this->links_24[i].field_02 = 0;
         this->links_24[i].links_04 = 0;
     }
-#endif
     return this;
 }
 
@@ -201,11 +186,10 @@ C_vt61D4E0* C_vt61D4E0::D_40D9E0(int flags)
 MATCH_FUNC(0x40DA00)
 C_vt61D4E0* C_vt61D4E0::Load_40DA00(int fd)
 {
-#ifndef MATCHED_NATIVE
     int i;
-    this->vtbl_00 = (void*)0x61d4e0;
+    SET_VTABLE(this, 61D4E0);
     sub_4BE980(fd, &this->cap_04, 8);
-    this->strings_08 = (char**)operator new(this->cap_04 * 4);
+    this->strings_08 = (char**)operator new(this->cap_04 * (int)sizeof(void*));
     for (i = 0; i < this->count_06; i++) {
         int len;
         sub_4BE980(fd, &len, 4);
@@ -220,7 +204,7 @@ C_vt61D4E0* C_vt61D4E0::Load_40DA00(int fd)
     this->count_16 = 0;
     this->entries_18 = new E61D4E0_12[this->cap_14];
     sub_4BE980(fd, &this->groups_1c, 2);
-    this->groups_20 = (G61D4E0*)operator new(this->groups_1c * 16);
+    this->groups_20 = (G61D4E0*)operator new(this->groups_1c * (int)sizeof(G61D4E0));
     for (i = 0; i < this->groups_1c; i++) {
         G61D4E0* g = &this->groups_20[i];
         sub_4BE980(fd, g, 0x10);
@@ -232,7 +216,7 @@ C_vt61D4E0* C_vt61D4E0::Load_40DA00(int fd)
                 sub_4BE980(fd, &g->items_0c[j], 0x190);
         }
     }
-    this->links_24 = (L61D4E0*)operator new(this->groups_1c * 8);
+    this->links_24 = (L61D4E0*)operator new(this->groups_1c * (int)sizeof(L61D4E0));
     for (i = 0; i < this->groups_1c; i++) {
         L61D4E0* l = &this->links_24[i];
         sub_4BE980(fd, l, 8);
@@ -248,16 +232,14 @@ C_vt61D4E0* C_vt61D4E0::Load_40DA00(int fd)
     this->field_28 = 0;
     this->field_2c = 0;
     this->field_30 = 0;
-#endif
     return this;
 }
 
 MATCH_FUNC(0x40DD20)
 void C_vt61D4E0::Dtor_40DD20()
 {
-#ifndef MATCHED_NATIVE
     int i;
-    this->vtbl_00 = (void*)0x61d4e0;
+    SET_VTABLE(this, 61D4E0);
     for (i = 0; i < this->count_06; i++)
         operator delete(this->strings_08[i]);
     if (this->strings_08)
@@ -282,7 +264,6 @@ void C_vt61D4E0::Dtor_40DD20()
     this->field_28 = 0;
     this->field_2c = 0;
     this->field_30 = 0;
-#endif
 }
 
 MATCH_FUNC(0x40DE50)
@@ -360,7 +341,6 @@ int C_vt61D4E0::AddItem_40E100(int g, int link, I61D4E0* src)
     return gr->count_0a++;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x40E1C0 — append an id slot to set i's id table (grown by 100 up to 2000,
 // new slots -1); returns the slot index, -1 when i is unused or full.
 MATCH_FUNC(0x40E1C0)
@@ -382,7 +362,6 @@ int TAIRuleEngine::AddId_40E1C0(int i)
     }
     return t->count++;
 }
-#endif
 
 MATCH_FUNC(0x40E270)
 char* TAIRuleEngine::Item_40E270(int index)
@@ -411,7 +390,6 @@ void C_vt61D4E0::M_40E2B0()
 MATCH_FUNC(0x40E2E0)
 int TAIRuleEngine::AddSet_40E2E0(short n)
 {
-#ifndef MATCHED_NATIVE
     for (int i = 0; i < nsets_1C; i++) {
         if (sets_20[i].used_0 == 0) {
             C_cluster_40E1C0_Set* s = &sets_20[i];
@@ -429,7 +407,6 @@ int TAIRuleEngine::AddSet_40E2E0(short n)
             return s->index_4;
         }
     }
-#endif
     return -1;
 }
 
@@ -438,7 +415,6 @@ int TAIRuleEngine::AddSet_40E2E0(short n)
 MATCH_FUNC(0x40E400)
 int TAIRuleEngine::Reset_40E400(int i)
 {
-#ifndef MATCHED_NATIVE
     if (!IsSetUsed_40E6E0(i))
         return 0;
     C_cluster_40E1C0_Set* s = &sets_20[i];
@@ -454,7 +430,6 @@ int TAIRuleEngine::Reset_40E400(int i)
     t->ids = (short*)operator new(200);
     for (int j = 0; j < 100; j++)
         t->ids[j] = -1;
-#endif
     return 1;
 }
 
@@ -500,7 +475,6 @@ int T40E600::Other_40E600()
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40E620)
 int TAIRuleEngine::Disable_40E620(int idx)
 {
@@ -517,9 +491,7 @@ int TAIRuleEngine::Disable_40E620(int idx)
     }
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40E680)
 int TAIRuleEngine::Enable_40E680(int idx)
 {
@@ -536,7 +508,6 @@ int TAIRuleEngine::Enable_40E680(int idx)
     }
     return 1;
 }
-#endif
 
 MATCH_FUNC(0x40E6E0)
 int TAIRuleEngine::IsSetUsed_40E6E0(int i)

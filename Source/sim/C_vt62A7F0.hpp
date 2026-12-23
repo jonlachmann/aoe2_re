@@ -6,7 +6,6 @@
 #include "C_cluster_411D20.hpp"
 #include "app/C_vt61D890.hpp"
 
-#ifndef MATCHED_NATIVE
 struct S62ANote;   // sim/S62AExpert.hpp
 // vtable 0x62A7F0 (was C_vt62A7F0)
 class TribeSiegeWeaponUnitAIModule : public UnitAIModule {
@@ -19,4 +18,3 @@ public:
     int CanTarget_588FC0(class RGE_Action_Object* o);   // slot +0x4C
     int Notify_589310(S62ANote* n, unsigned long t);   // slot 53
 };
-#endif

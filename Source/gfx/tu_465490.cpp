@@ -87,10 +87,8 @@ int __cdecl Clip_445E70(PTRINT bmp, TRect* clip, int* x, int* y, int* w, int* h,
                         int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);
 PTRINT __cdecl sub_446050(PTRINT a1, unsigned int* a2, PTRINT* a3, int* a4);
 
-#ifndef MATCHED_NATIVE
 extern int g_blit_src_x_66a9a4[];            // per-column source x of a scaled blit
 
-#endif
 
 int __cdecl Clip_445E70(PTRINT bmp, TRect* clip, int* x, int* y, int* w, int* h, int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);   // moved to Source/gfx/tu_445850.cpp
 
@@ -253,7 +251,6 @@ void __cdecl sub_4655B0(float* p);   // defined below
 // clamped into the map (0x4655B0).
 extern void __cdecl sub_4655B0(Vector3* p);
 
-#ifndef MATCHED_NATIVE
 // 0x468560 — debug draw (g_formation_debug_66db5c) of the layout into list 3: mode 3 goes to
 // 0x4688C0; else per live slot the member's current path (colour 0x65E3C9)
 // and a line to its record point (0x65E3C7), or to the slot point (0x65E3C5)
@@ -283,7 +280,6 @@ public:
     Vector3 RecPos_46C6C0(int id);
 };
 
-#endif
 
 #pragma function(memset)
 // 0x465490 — tail-call forwarder to the array clear.
@@ -1623,7 +1619,6 @@ void C_cluster_465B10::SetStamp_468530(int v)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x468560)
 void C_cluster_465B10::M_468560(TFormGroup* grp)
 {
@@ -1678,9 +1673,7 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4688C0 — debug draw mode 3: the outline of the formation rows. Each
 // row keeps its first unit, every unit where the heading to the next one
 // turns (0x489D40 against +x), and its last unit; the outline then runs
@@ -1749,7 +1742,6 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
     }
 }
 #pragma function(memset)
-#endif
 
 // 0x468CF0 — spread n points round the lo..hi square (x/z): fixed layouts
 // for 1..8, else walk the perimeter from (hi.x, lo.z) in steps of

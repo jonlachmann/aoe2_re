@@ -11,14 +11,12 @@
 #include "C_cluster_411D20.hpp"
 #include <math.h>
 
-#ifndef MATCHED_NATIVE
 class C_vt62A0C0_584C90 : public C_cluster_411D20 {
 public:
     C_vt62A0C0_584C90(PTRINT a, int b);
     virtual void vslot_00();
 };
 
-#endif
 
 // 0x584F20 — slot 22: order object id; classes 9/0xA/0xF through slot 24,
 // the rest through the base 0x4157E0.
@@ -36,7 +34,6 @@ public:
 // 0x25A / 0x25D task or drop it. The rest go to the base handler 0x417A40.
 // 2026-12-23 (wave 11, 8 -> 0, choice climb): each task arm written out in full (no shared drop/none/again labels:
 // C2 merges the equal tails itself) and flat `if (id == -1)` tests in the 0x265 arm.
-#ifndef MATCHED_NATIVE
 struct S585060Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T585060Owner;
@@ -45,7 +42,6 @@ class T585060Owner;
 #include "sim/rge_task_tribecivilianunitaimodule_shared2.hpp"   // T585060Unit
 #define U_585060 ((T585060Unit*)unit_04)
 #undef U_585060
-#endif
 
 // 0x4C-byte record (ctor 0x589AF0, load 0x589B70): sim/S589AF0.hpp.
 #include "sim/S589AF0.hpp"
@@ -53,7 +49,6 @@ class T585060Owner;
 // 0x585C50 — slot 58: with no task yet (or a forced a), board the nearest
 // transport within 10 (class 0x6D, then 0x34) that has room: unit +0x180 =
 // 0x2D and order it in (+0x308); otherwise the base 0x416610.
-#ifndef MATCHED_NATIVE
 class RGE_Action_Object;
 class T585C50Objs {
 public:
@@ -63,9 +58,7 @@ public:
 // local view kept: the expert's unit (+0x04) is only modelled as Unit584F20, which has no
 // vptr; this call needs the +0x308 order slot and the transport fields.
 #include "app/C_vt61CE24.hpp"   // folded: T585C50Unit
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x584C90 — TribeCivilianUnitAIModule constructor: 37-entry type table.
 MATCH_FUNC(0x584C90)
 C_vt62A0C0_584C90::C_vt62A0C0_584C90(PTRINT a, int b) : C_cluster_411D20(a, b)
@@ -113,7 +106,6 @@ C_vt62A0C0_584C90::C_vt62A0C0_584C90(PTRINT a, int b) : C_cluster_411D20(a, b)
     }
     f169 = 0;
 }
-#endif
 
 // 0x584EF0 — slot 9: unit classes this expert handles (7-10, 0xF, 0x20).
 MATCH_FUNC(0x584EF0)
@@ -180,10 +172,7 @@ int TribeCivilianUnitAIModule::Group_584FE0(int cls)
     return -1;
 }
 
-#ifndef MATCHED_NATIVE
 #define U_585060 ((T585060Unit*)unit_04)
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x585060)
 int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
 {
@@ -429,7 +418,6 @@ int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
 dflt:
     return Notify_417A40(n, t);
 }
-#endif
 
 // 0x585BB0 — slot 57: take over object id (unless the 0x278 task is already
 // set and a2 is 0): when the unit accepts it (0x537DE0), switch to task 0x278
@@ -437,7 +425,6 @@ dflt:
 MATCH_FUNC(0x585BB0)
 int TribeCivilianUnitAIModule::Take_585BB0(int id, int a2)
 {
-#ifndef MATCHED_NATIVE
     if ((a2 != 0 || task_30 != 0x278) && unit_04->Task_537DE0(id, a2) == 1) {
         RGE_Static_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
         SetTask_412BF0(0x278);
@@ -447,14 +434,12 @@ int TribeCivilianUnitAIModule::Take_585BB0(int id, int a2)
             Note_416DA0(id, o->master_08->cls_16, o->world_x_38, o->world_y_3c, o->world_z_40);
         return 1;
     }
-#endif
     return 0;
 }
 
 MATCH_FUNC(0x585C50)
 int TribeCivilianUnitAIModule::Board_585C50(int a)
 {
-#ifndef MATCHED_NATIVE
     if (((RGE_Action_Object*)unit_04)->owner_0c->Get_48F970()) {
         if ((f169 == 2 || f169 == 3) && ((RGE_Action_Object*)unit_04)->owner_0c->player_id != 0)
             return 0;
@@ -489,7 +474,6 @@ int TribeCivilianUnitAIModule::Board_585C50(int a)
             return 1;
         }
     }
-#endif
     return ((UnitAIModule*)this)->Flee_416610(a, -1);
 }
 

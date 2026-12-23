@@ -105,7 +105,6 @@ void C_cluster_436E30::Remove_436FC0(RGE_Combat_Object* o)
 MATCH_FUNC(0x437030)
 void C_cluster_436E30::Refresh_437030()
 {
-#ifndef MATCHED_NATIVE
     S437030Ent* e = ents_c;
     for (int i = 0; i < count_8; i++, e++) {
         unsigned int bits;
@@ -124,5 +123,4 @@ void C_cluster_436E30::Refresh_437030()
             o->vis_15c = bits;
         }
     }
-#endif
 }

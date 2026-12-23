@@ -10,7 +10,6 @@
 #include "engine-late/C_vt62C9CC.hpp"
 #include "ui/C_cluster_4ACA10.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x599220 — constructor: map base (0x47B730 with fd/remap, no tiles),
 // vtable 0x62B308, optional 0x599820 world object, clear the four +0x916C
 // slots and the 256 +0x9180 transition entries, then register the 20
@@ -33,21 +32,17 @@ public:
     char pad_917c[4];
     T599220Entry tab_9180[0x100]; // +0x9180
 };
-#endif
 
 // Scalar deleting destructor wrappers.
 
 // 0x599570 — constructor (8 args): map base 0x47B840 without a2, then
 // vtable 0x62B308.
-#ifndef MATCHED_NATIVE
 class C_vt62B308_599570 : public C_vt62B308_Base {
 public:
     C_vt62B308_599570(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8);
     virtual void vslot_00();
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5995D0 — generate a random map from script name.rms: world mode 3 while
 // running, seed from the game (+0x48, -1 = rand()) recorded at +0x50 and
 // logged, base map setup 0x47C210 (w/h default to +0x08/+0x0C), then the
@@ -76,7 +71,6 @@ extern PTRINT g_debug_log_669558;
 #include "globals.hpp"
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
 typedef int (__cdecl* FnSpr5995D0)(char* buf, const char* fmt, char* a);
-#endif
 
 // 0x5998F0 — draw the clamped a3-wide box around (a1,a2); the lit path uses
 // a2 as the tile id, the unlit path uses a4.
@@ -219,7 +213,6 @@ struct S59B730VT {
 
 // 0x59B780 — for every object of kind `kind` on the tiles of the rect, call
 // its slot +0x70.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: S59B780Type
 struct S59B780Obj {
 #define S59BVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
@@ -236,11 +229,9 @@ struct S59B780Tile {        // 0x1C bytes
     S59B780Obj** objs_14;   // +0x14
     char pad_18[4];
 };
-#endif
 
 // 0x599820 — build the 0x5720-byte C_vt4CA000 object (ctor 4CA000 with a1) and
 // store it at +0x8EE4.
-#ifndef MATCHED_NATIVE
 class TNew599820 {
 public:
     char pad_00[0x5720];          // guest object size 0x5720
@@ -254,7 +245,6 @@ public:
     char pad_00[0x5720];          // guest object size 0x5720
     TNew599880(PTRINT p2, PTRINT p3, PTRINT p4, PTRINT p1);
 };
-#endif
 #undef T59AC20
 
 // ---- from Source/engine-late/C_vt62D238.cpp
@@ -315,9 +305,7 @@ typedef void (__cdecl* TWorldLogFn)(int log, const char* fmt, int v);
 // set) or generate a map (slot +0x6C, then the players get the default AI
 // file names), and pick the next free "Auto-save" name. Logs the RNG state
 // between steps.
-#ifndef MATCHED_NATIVE
 #include "types/ui/C_cluster_4AD450.h"
-#endif
 
 // 0x5E6A70 — slot +0x70: save the world state: clocks, speed, RNG seed
 // (a fresh rand() reseeded after), turn/player state, the map (0x480180),
@@ -371,7 +359,6 @@ struct S599Obj {
 #include "ui/C_vt622368.hpp"
 #include "vtable.h"
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599220)
 C_vt62B308_599220::C_vt62B308_599220(int fd, int* remap, char world)
     : C_vt62B308_Base(fd, remap, 0)
@@ -415,7 +402,6 @@ C_vt62B308_599220::C_vt62B308_599220(int fd, int* remap, char world)
     SetEntry_599DD0(-1, 0, -1, 0, 0x10a, 0xb, 0x10a, 0xa, 1.5f, 1.5f);
     SetEntry_599DD0(0, -1, 0, -1, 0x109, 8, 0x109, 7, 1.5f, 1.5f);
 }
-#endif
 
 MATCH_FUNC(0x599550)
 TRIBE_Map* TRIBE_Map::D_599550(int flags)
@@ -426,13 +412,11 @@ TRIBE_Map* TRIBE_Map::D_599550(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599570)
 C_vt62B308_599570::C_vt62B308_599570(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8)
     : C_vt62B308_Base(a1, a3, a4, a5, a6, a7, a8)
 {
 }
-#endif
 
 MATCH_FUNC(0x5995B0)
 void TRIBE_Map::Init_5995B0()
@@ -447,7 +431,6 @@ void TRIBE_Map::InitOffsets_5995C0()
     InitOffsets_47BED0();
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5995D0)
 void TRIBE_Map::Generate_5995D0(int w, int h, char* name, int players)
 {
@@ -501,23 +484,18 @@ void TRIBE_Map::Generate_5995D0(int w, int h, char* name, int players)
     sub_4378C0(g_debug_log_669558, "After Random Map Generation random number is %d", rand_5FCA45());
     self->world_8ee8->game_state_29 = mode;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599820)
 void TRIBE_Map::Vt_599820(int a1)
 {
     this->zone_8ee4 = (TGenVt47FD50*)new TNew599820(a1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599880)
 void TRIBE_Map::Vt_599880(PTRINT p1, PTRINT p2, PTRINT p3, PTRINT p4)
 {
     this->zone_8ee4 = (TGenVt47FD50*)new TNew599880(p2, p3, p4, p1);
 }
-#endif
 
 MATCH_FUNC(0x5998F0)
 bool TRIBE_Map::M_5998F0(int a1, int a2, int a3, int a4)
@@ -1355,7 +1333,6 @@ void TRIBE_Map::Dry_59B020(int x0, int y0, int x1, int y1)
 MATCH_FUNC(0x59B0E0)
 void TRIBE_Map::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain)
 {
-#ifndef MATCHED_NATIVE
     RGE_Map* map = this;
     T59AC20Map* w = (T59AC20Map*)this;
     short wd = (short)map->width;
@@ -1456,7 +1433,6 @@ void TRIBE_Map::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain
     } while (changed);
     Shore_59AC20(x0, y0, x1, y1, terrain);
     ((T481BA0*)this)->Paint_481BA0(0, 0, x0, y0, x1, y1, 0, 0, 0);
-#endif
 }
 
 MATCH_FUNC(0x59B730)
@@ -1478,7 +1454,6 @@ bool TRIBE_Map::M_59B730(int x0, int y0, int x1, int y1, int a5)
 MATCH_FUNC(0x59B780)
 bool TRIBE_Map::KillType_59B780(int x0, int y0, int x1, int y1, char kind)
 {
-#ifndef MATCHED_NATIVE
     int n = 0;
     for (int x = x0; x <= x1; x++) {
         for (int y = y0; y <= y1; y++) {
@@ -1491,6 +1466,5 @@ bool TRIBE_Map::KillType_59B780(int x0, int y0, int x1, int y1, char kind)
             }
         }
     }
-#endif
     return true;
 }

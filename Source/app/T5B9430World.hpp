@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5B9430World {
 public:
     virtual void w00(); virtual void w04(); virtual void w08(); virtual void w0C();
@@ -22,4 +21,3 @@ public:
     char pad_04[0x68];
     T5B9430Scen* field_6c;
 };
-#endif

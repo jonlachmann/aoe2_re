@@ -17,7 +17,6 @@ struct S492890Seg { Pt2_496480 a; Pt2_496480 b; };
 struct S492890Pt { float x, y; };
 extern char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out);
 
-#ifndef MATCHED_NATIVE
 // 0x4929C0 — obstacle polygon ctor (new'd 0x2C bytes by 0x495A40): 16
 // points + 16 values, 8 boxes; counts the live obstacles in g_obstacle_count_66e800.
 extern int g_obstacle_count_66e800;
@@ -26,7 +25,6 @@ extern int g_obstacle_count_66e800;
 // last live obstacle also frees the shared g_obstacle_pts_66e804 scratch buffer.
 extern Pt2_496480* g_obstacle_pts_66e804;
 extern PTRINT g_obstacle_pts_cap_66e808;
-#endif // MATCHED_NATIVE
 
 // 0x492F80 — add n points to the polygon and rebuild it as their convex hull
 // (gift wrapping on a pseudo-angle, starting from the max-y/max-x point);
@@ -107,7 +105,6 @@ extern unsigned char g_terrain_obstruction_653360[];          // terrain -> obst
 #include "ui/C_vt621200.hpp"   // folded: T627094Unit, TObType
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 
-#ifndef MATCHED_NATIVE
 #define TOBHELPER_FIELDS \
     void* owner_00; \
     int f_04; \
@@ -148,7 +145,6 @@ public:
     void M_494570();
 };
 
-#endif
 
 // NOTE: 0x494680 is already matched as Path_496480_Sys::Clear_494680 in
 // ui/Path_496480.cpp; this 0xD8 helper view is the same object layout, so no
@@ -217,7 +213,6 @@ extern float g_save_version_6611fc;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // Guest-only TU: the bodies use guest pointers and the 0x6645C4 world.
-#ifndef MATCHED_NATIVE
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
@@ -303,7 +298,6 @@ inline float D2N_496480(Node_496480* p, Pt2_496480* g)
 // 2026-12-21 wave 4 (399 -> 379): node->y through an inline accessor in the Line_49BF00 call (accx.py;
 // node->x there 381, both 407; adding the vertex_20 accessor at the goalIdx Find: 373 but flat 414).
 // 2026-12-21 wave 5: took that vertex_20 accessor (379 -> 373).
-#endif // MATCHED_NATIVE
 
 #pragma intrinsic(sqrt)
 
@@ -340,7 +334,6 @@ char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4929C0)
 Obs_496480* Obs_496480::Init_4929C0()
 {
@@ -358,9 +351,7 @@ Obs_496480* Obs_496480::Init_4929C0()
     g_obstacle_count_66e800++;
     return this;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x492A30)
 void Obs_496480::Dtor_492A30()
 {
@@ -378,7 +369,6 @@ void Obs_496480::Dtor_492A30()
         g_obstacle_pts_cap_66e808 = 0;
     }
 }
-#endif
 
 // 0x492AA0 — reset to the axis box lo..hi: four corner points, no boxes.
 MATCH_FUNC(0x492AA0)
@@ -782,7 +772,7 @@ void Obs_496480::Reserve_4937C0(int n)
         }
         pts = np;
         if (vals) {
-            memcpy(nv, vals, count * 4);
+            memcpy(nv, vals, count * sizeof(*nv));
             operator delete(vals);
         }
         vals = nv;
@@ -1178,25 +1168,20 @@ char Obs_496480::InBox_4942C0(Pt2_496480* p)
 
 #pragma intrinsic(memcpy)
 #pragma intrinsic(memset)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x494320)
 TObHelper_494320::TObHelper_494320(void* owner)
 {
     Init_494400();
     owner_00 = owner;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x494390)
 TObHelper_494390::~TObHelper_494390()
 {
     M_494570();
     Init_494400();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x494400)
 void TObHelperData::Init_494400()
 {
@@ -1231,7 +1216,6 @@ void TObHelperData::Init_494400()
     c0 = new TPtListArrC0[4];
     c4 = new TPtListArrC0[4];
 }
-#endif
 
 #pragma function(memset)
 MATCH_FUNC(0x494560)
@@ -1288,7 +1272,6 @@ void TObHelper::M_494570()
 }
 
 #pragma function(memset)
-#ifndef MATCHED_NATIVE
 // 0x494680 — release both searches' nodes to the pool, then delete every
 // pooled node and empty the pool.
 MATCH_FUNC(0x494680)
@@ -1300,9 +1283,7 @@ void Path_496480_Sys::Clear_494680()
         operator delete(pool.data[i]);
     pool.SetCount(0);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x494750 — return search a's nodes to the pool: the open list, then the
 // closed array (appended with one inline memcpy = rep movsd), and empty both.
 #pragma intrinsic(memcpy)
@@ -1324,9 +1305,7 @@ void Path_496480_Sys::Prep_494750(int a)
     }
 }
 #pragma function(memcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x494970 — move open list a onto closed list a, then clear every closed
 // node's obstacle/vertex tags.
 MATCH_FUNC(0x494970)
@@ -1343,9 +1322,7 @@ void Path_496480_Sys::Step_494970(int a)
         closed[a].data[i]->vertex_20 = -1;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(fmod)
 MATCH_FUNC(0x494A80)
 void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
@@ -1374,9 +1351,7 @@ void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
     }
 }
 #pragma function(fmod)
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x494BF0 — append id to the ignore list (grows by 16).
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x494BF0)
@@ -1386,7 +1361,7 @@ void Path_496480_Sys::AddIgnore_494BF0(int id)
         ignore_cap_90 += 16;
         int* nb = (int*)operator new(ignore_cap_90 * 4);
         if (ignore_ids_94) {
-            memcpy(nb, ignore_ids_94, ignore_count_8c * 4);
+            memcpy(nb, ignore_ids_94, ignore_count_8c * sizeof(*nb));
             operator delete(ignore_ids_94);
         }
         ignore_ids_94 = nb;
@@ -1395,9 +1370,7 @@ void Path_496480_Sys::AddIgnore_494BF0(int id)
     ignore_count_8c++;
 }
 #pragma function(memcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x494C80 — grow the obstacle table to at least n (by 16 minimum), zeroed.
 #pragma intrinsic(memset, memcpy)
 MATCH_FUNC(0x494C80)
@@ -1406,11 +1379,11 @@ void Path_496480_Sys::ReserveObs_494C80(int n)
     if (n > capObs) {
         if (n <= capObs + 16)
             n = capObs + 16;
-        Obs_496480** nb = (Obs_496480**)operator new(n * 4);
-        memset(nb, 0, n * 4);
+        Obs_496480** nb = (Obs_496480**)operator new(n * sizeof(void*));
+        memset(nb, 0, n * sizeof(*nb));
         if (obs) {
             if (nObs > 0)
-                memcpy(nb, obs, nObs * 4);
+                memcpy(nb, obs, nObs * sizeof(*nb));
             operator delete(obs);
         }
         obs = nb;
@@ -1418,9 +1391,7 @@ void Path_496480_Sys::ReserveObs_494C80(int n)
     }
 }
 #pragma function(memset, memcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x494D00 — size the hit list for n entries (0 frees it).
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x494D00)
@@ -1435,10 +1406,10 @@ void Path_496480_Sys::Clear_494D00(int n)
         return;
     }
     if (n > maxHits) {
-        Hit_496480** nb = (Hit_496480**)operator new(n * 4);
+        Hit_496480** nb = (Hit_496480**)operator new(n * sizeof(void*));
         if (hits) {
             if (nHits > 0)
-                memcpy(nb, hits, nHits * 4);
+                memcpy(nb, hits, nHits * sizeof(*nb));
             operator delete(hits);
         }
         hits = nb;
@@ -1446,9 +1417,7 @@ void Path_496480_Sys::Clear_494D00(int n)
     }
 }
 #pragma function(memcpy)
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x494DA0 — set the search bounds (+0xC8..+0xD4) to the map rectangle
 // inset by r; returns the map pointer (eax left over).
 MATCH_FUNC(0x494DA0)
@@ -1463,9 +1432,7 @@ PTRINT Path_496480_Sys::Radius_494DA0(float r)
     hi_d4 = v2 - r;
     return (PTRINT)m;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x494DE0 — is (x,y) inside the search bounds (+0xC8..+0xD4)?
 MATCH_FUNC(0x494DE0)
 bool Path_496480_Sys::Check_494DE0(float x, float y)
@@ -1480,9 +1447,7 @@ bool Path_496480_Sys::Check_494DE0(float x, float y)
         return 0;
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x494E40 — build the obstacles inside the search bounds (+0xB0..+0xBC,
 // clamped to the map): each row's runs of blocked tiles become one box
 // (grown by r) whose tiles are then blocked into that obstacle; every free
@@ -1534,9 +1499,7 @@ void Path_496480_Sys::Prep_494E40(int mask, float r, int p10, PTRINT p11, int p1
     }
     Ring_495100(r);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x495100 — block the units on the tiles of the 2-tile ring around the
 // search bounds (class-6 tiles only, see 0x4956A0).
 MATCH_FUNC(0x495100)
@@ -1568,9 +1531,7 @@ void Path_496480_Sys::Ring_495100(float r)
         for (x = b0; x <= b8; x++)
             BlockIf_4956A0(x, y, r);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x495260 — grow the search bounds by 2 tiles (clamped to the map) when the
 // grown area is at most 100 tiles: block the tiles of the new margin, store
 // the new bounds, then block the ring around them (0x495100). The x loop
@@ -1613,9 +1574,7 @@ char Path_496480_Sys::Grow_495260(int unused, int mask, float r, int p10, PTRINT
     Ring_495100(r);
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4954F0 — block tile (x,y) for a unit of half-size r: if the tile's flag
 // row matches `mask` and its key isn't already in the +0x94 list, add the
 // tile rect (grown by r) to obstacle `*idx` (or the one 0x495880 picks), then
@@ -1656,9 +1615,7 @@ void Path_496480_Sys::Block_4954F0(int x, int y, int x0, int y0, int x1, int y1,
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4956A0 — block the units of tile (x,y) when its flag row says class 6
 // ((flags & 0x3F00) == 0x600).
 MATCH_FUNC(0x4956A0)
@@ -1667,9 +1624,7 @@ void Path_496480_Sys::BlockIf_4956A0(int x, int y, float r)
     if ((map->rows[y][x] & 0x3f00) == 0x600)
         BlockTile_495700(&((Tile_4954F0**)g_game_6645c4->world_41C->map_34->rows)[y][x], r, 0, -1, 0, 0);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x495700 — add every solid unit on tile `t` (footprint grown by r) as an
 // obstacle box, unless vcall +0x2E0 rejects it or its id is already blocked
 // (+0x94 list) and not forced via `list`.
@@ -1710,9 +1665,7 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x495880 — the obstacle for the box lo..hi: the first one it overlaps
 // (partly: its outside corners are added; edge-only: all four) grows to
 // cover it and then swallows every other obstacle it now overlaps (they are
@@ -1809,9 +1762,7 @@ int Path_496480_Sys::FindObs_495880(float* plo, float* phi)
     }
     return found;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x495A40)
 Obs_496480* Path_496480_Sys::NewObs_495A40(int* idx)
 {
@@ -1822,9 +1773,7 @@ Obs_496480* Path_496480_Sys::NewObs_495A40(int* idx)
     nObs++;
     return obs[*idx];
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x495AD0 — add a search node at p (parent, goal give g/h costs). With b set
 // it goes into open list `a` (sorted by g+h), else onto closed list `a`.
 // A node at the same point (d) or same obstacle vertex (!d) that is already
@@ -1900,7 +1849,7 @@ Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2
         node = pool.data[pool.count - 1];
         pool.SetCount(pool.count - 1);
     } else
-        node = (Node_496480*)operator new(0x28);
+        node = (Node_496480*)operator new(sizeof(Node_496480));
     if (node == 0)
         return 0;
     node->h_14 = h;
@@ -1931,9 +1880,7 @@ Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2
     closed[a].data[k] = node;
     return node;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x495F80 — unlink n from the open list and push it on closed list a.
 MATCH_FUNC(0x495F80)
 void Path_496480_Sys::Remove_495F80(int a, Node_496480* n)
@@ -1946,9 +1893,7 @@ void Path_496480_Sys::Remove_495F80(int a, Node_496480* n)
     closed[a].SetCount(c + 1);
     closed[a].data[c] = n;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x496040 — nearest crossing of the segment n..g with any obstacle: the hit
 // point goes to *out, the obstacle/edge to *obs/*vert. `out` is cached in a
 // register, so VC6 reuses its dead argument slot for the `edge` local (that
@@ -1976,9 +1921,7 @@ bool Path_496480_Sys::Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496
     }
     return found;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x496100 — try a straight path s..g: clear (or only blocked by the target
 // `id`) appends s, g. Else, if a single box is in the way, try the two
 // detours past its centre (perpendicular, half-size + r, times sqrt 2):
@@ -2051,9 +1994,7 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, PTRINT
     }
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 2026-12-22 wave 7 (359 -> 346): the !Clear arm jumps into the goalIdx block's `node = Add(goal)` (the
 // original's cross-jumped tail, written as a goto). Left: the frame slots (sx/sy copies, the target object,
 // shifted by 4/8) and the out-of-line `goto finish` blocks: the original lays the goalIdx block, then the
@@ -2498,9 +2439,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
     map->Set_49C2F0(0, 0.0f);
     return result;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x497620)
 int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, Obj_496480* t, float r, float range, int p7, int flags, int a, int p10, Path_496480* paths, int* arr, int max, int* cnt, PTRINT p11, int p12, char* ok)
 {
@@ -2650,9 +2589,7 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
         return (inBox != 0) + 4;
     return 2;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x497C80 — smooth the node chain (drop a middle node whenever the line past
 // it is clear) and append the remaining points to the path.
 MATCH_FUNC(0x497C80)
@@ -2674,9 +2611,7 @@ void Path_496480_Sys::Build_497C80(Path_496480* path, Node_496480* n, int p7, in
         path->Append_4A6F50(&q);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x497D40 — clear the four path slots' +0x0C count word (stride 0x34).
 MATCH_FUNC(0x497D40)
 void Path_496480_Sys::Reset_497D40()
@@ -2685,9 +2620,7 @@ void Path_496480_Sys::Reset_497D40()
     for (off = 0; off < 0xd0; off += 0x34)
         *(int*)((char*)c0 + off + 0xc) = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x497D60 — the same clear over the c4 path slots.
 MATCH_FUNC(0x497D60)
 void Path_496480_Sys::Reset_497D60()
@@ -2696,7 +2629,6 @@ void Path_496480_Sys::Reset_497D60()
     for (off = 0; off < 0xd0; off += 0x34)
         *(int*)((char*)c4 + off + 0xc) = 0;
 }
-#endif
 
 #pragma intrinsic(fmod)
 #pragma intrinsic(memcpy)

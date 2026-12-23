@@ -7,6 +7,7 @@
 // sim base RGE_Animated_Object (dtor 0x45D0F0 -> 0x41A150, init 0x41A210, update
 // 0x41A2C0). It tracks which players can see its tile: +0xB8 points at its
 // cell in the visibility bitmask map g_vis_rows_77227c[y][x].
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -77,7 +78,6 @@ struct T6205D0Target {
 
 extern unsigned char g_sound_muted_7407cc;
 
-#ifndef MATCHED_NATIVE
 // 0x45CEA0 — constructor: base 0x419FA0(a1..a5, 0) (dtor 0x41A150), clear the
 // fields, with a6 the 0x45D4B0 init; copy the target's type/owner/group and
 // sprite (a kind-0x50 target's master sprite unless id 0x27), colour, civ.
@@ -91,16 +91,13 @@ class C_vt6205D0_Ctor_45CEA0 : public C_vt6205D0_Base {
 public:
     C_vt6205D0_Ctor_45CEA0(PTRINT a1, PTRINT a2, float a3, float a4, int a5, int a6, T6205D0Target* t);
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x45D110 — load constructor: base load ctor 0x41A160(fd, a2, 0), clear the
 // fields, with a3 the 0x45D520 load; then read the saved target id, the
 // colour bytes, type, owner, and (data 7.06 / 9.09 on) the mask and radius.
 #include "gfx/C_vt6205D0_Ctor_45D110.hpp"
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
-#endif
 
 // 0x45D280 — re-init (slot): clear the fields, base init 0x41A1D0, kind 0x19,
 // then take over target t as the 0x45CEA0 constructor does, binding the
@@ -309,11 +306,9 @@ extern float g_save_version_6611fc;
 
 extern float g_flt_flt_max_61dd2c;
 
-#ifndef MATCHED_NATIVE
 // 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
 // vtable (0x61DA40); a3 != 0 also runs the 0x41A280 load.
 #include "app/T_41A160.hpp"
-#endif
 
 // 0x41A210 — slot +0x2E8 init: base init 0x526E10, object kind 0x14, then
 // create the sprite (slot +0x238) and reset the graphic (slot +0x40) when
@@ -325,17 +320,14 @@ extern float g_flt_flt_max_61dd2c;
 #include "sim/C_vt627094.hpp"   // folded: C_vt61DA40_Init
 #undef V41A210_S8
 
-#ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
 #include "app/C_cluster_41A150.hpp"
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45CEA0)
 C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(PTRINT a1, PTRINT a2, float a3, float a4, int a5, int a6, T6205D0Target* t)
     : C_vt6205D0_Base(a1, a2, a3, a4, a5, 0)
 {
     RGE_Doppelganger_Object* self = (RGE_Doppelganger_Object*)this;
-    *(int*)this = 0x6205d0;
+    SET_VTABLE(this, 6205D0);
     self->target_a8 = 0;
     self->civ_ac = 0;
     self->type_b0 = 0;
@@ -394,9 +386,7 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(PTRINT a1, PTRINT a2, float a3, f
     }
     self->Meet_45D880();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45D0F0)
 RGE_Animated_Object* RGE_Animated_Object::D_45D0F0(int flags)
 {
@@ -405,15 +395,13 @@ RGE_Animated_Object* RGE_Animated_Object::D_45D0F0(int flags)
         free_5F90B0(this);
     return this;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45D110)
 C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, PTRINT a2, int a3)
     : C_vt6205D0_LBase(fd, a2, 0)
 {
     RGE_Doppelganger_Object* self = (RGE_Doppelganger_Object*)this;
-    *(int*)this = 0x6205d0;
+    SET_VTABLE(this, 6205D0);
     self->target_a8 = 0;
     self->civ_ac = 0;
     self->type_b0 = 0;
@@ -442,7 +430,6 @@ C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, PTRINT a2, int a3)
     if (g_save_version_6611fc >= 9.09f)
         sub_4BE980(fd, &self->radius_c6, 1);
 }
-#endif
 
 MATCH_FUNC(0x45D280)
 void RGE_Doppelganger_Object::Reinit_45D280(PTRINT a1, PTRINT a2, float x, float y, int a5, T6205D0Target* t)
@@ -533,7 +520,6 @@ int RGE_Doppelganger_Object::Load_45D520(int a1, PTRINT a2)
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x45D580 — after load: turn the saved target id (+0xA8; negative = player
 // -1 - id) and master index (+0xB0) back into pointers; remove itself when
 // the master is gone.
@@ -566,7 +552,6 @@ void RGE_Doppelganger_Object::Relink_45D580()
     type_b0 = 0;
     Remove_70();
 }
-#endif
 
 // 0x45D630 — slot 9 (update): remove once hidden; when the set of players
 // seeing its surroundings changes, hide or remove it and tell allies.
@@ -620,7 +605,6 @@ char RGE_Doppelganger_Object::Update_45D630()
     return r;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45D7A0)
 void RGE_Doppelganger_Object::Save_45D7A0(int fd)
 {
@@ -643,7 +627,6 @@ void RGE_Doppelganger_Object::Save_45D7A0(int fd)
         sub_4BEBD0(fd, &mask_c0, 4);
     sub_4BEBD0(fd, &radius_c6, 1);
 }
-#endif
 
 // 0x45D880 — meet the other kind-0x19 objects of the same group on our tile:
 // same owner -> remove it; else both learn of each other's owner.

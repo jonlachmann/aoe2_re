@@ -9,7 +9,6 @@
 // compiler emit the 0x5FCEE8 delete[] iterator call seen in 0x494570.
 class TPtListC0 : public TPtList_4A6E60 { public: ~TPtListC0(); };
 
-#ifndef MATCHED_NATIVE
 // 0x494320 / 0x494390 / 0x494400 — the 0xD8-byte path-finder helper
 // (TObHelper, = Path_496480_Sys) constructor, destructor and reset. The
 // members with ctors/dtors are spelled out so VC6 emits the same EH states:
@@ -28,9 +27,7 @@ public:
     int f_04;
     int f_08;
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 class TObVecP7C {                 // inline-constructed 0xC-byte vector at +0x7C
 public:
     void* p_00;
@@ -39,15 +36,12 @@ public:
     TObVecP7C() : p_00(0), f_04(0), f_08(0) {}
     ~TObVecP7C() { if (p_00) free_5F90B0(p_00); }
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 class TPtListArrC0 : public TPtList_4A6E60 {
 public:
     TPtListArrC0(int a1 = -1) : TPtList_4A6E60(a1) {}
     ~TPtListArrC0();
 };
-#endif
 
 // 0x49EAE0 — debug-draw a node's shape: kind 2/3 = box (4 projected corners,
 // one kind-1 quad), kind 5 = circle (an 8-point kind-6 octagon below 0.125

@@ -5,7 +5,6 @@
 // 0x540C10 / 0x540CA0 — ctors (saved game / unit, type, target): base action
 // 0x4095A0 / 0x409600, vptr 0x628528, code 0x6C; +0x40 = one flag byte per
 // player (calloc of the world's player count).
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 #include "engine-late/C_vt62D238.hpp"   // folded: T540C10World, T540E70World
 class T540C10Owner { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
@@ -51,7 +50,6 @@ C_vt628528_540CA0::C_vt628528_540CA0(PTRINT unit, PTRINT type, PTRINT target)
     Hook_409AD0(target);
     seen_40 = (char*)calloc_5F8FF0(unit_08->owner_0c->world_8c->player_count_48, 1);
 }
-#endif
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x540D30 — five-argument constructor wrapper with fields at +0x20..+0x30.
@@ -71,7 +69,6 @@ TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(PTRINT a1, PTRINT a2
 }
 
 // 0x540D90 — vtable +0x14 save: base 0x4098D0, then the per-player flags.
-#ifndef MATCHED_NATIVE
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x540D90)
@@ -80,7 +77,6 @@ void TRIBE_Action_Discovery::Save_540D90(int file)
     Save_4098D0(file);
     sub_4BEBD0(file, seen_40, (*(T540C10Unit **)&actor_08)->owner_0c->world_8c->player_count_48);
 }
-#endif
 
 MATCH_FUNC(0x540DD0)
 void TRIBE_Action_Discovery::Activate_540DD0(unsigned char v)
@@ -100,7 +96,6 @@ void TRIBE_Action_Discovery::SetState_540DF0(unsigned char v)
 // 0x540E70 — tell every other player that has objects within the unit's
 // sight box (once per player, flag in +0x40) about the unit (slot +0x1C of
 // the player's +0x74 -> +0x288 object).
-#ifndef MATCHED_NATIVE
 class T540E70Notify {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -176,4 +171,3 @@ void TRIBE_Action_Discovery::Reveal_540E70()
         }
     }
 }
-#endif

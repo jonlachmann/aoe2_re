@@ -298,7 +298,6 @@ extern void __cdecl sub_54E750(int a1);
 MATCH_FUNC(0x54DE00)
 void __cdecl sub_54DE00(int id, int v)
 {
-#ifndef MATCHED_NATIVE
     if (id < -100 && id > -206) {
         sub_54D2C0(id, sub_54DE00, v);
         return;
@@ -327,7 +326,6 @@ void __cdecl sub_54DE00(int id, int v)
     }
     if (v >= 1 && v <= 0x100)
         g_ai_signal_bits_740E58[g_player_7409ec->player_id][v - 1] &= ~(1 << (id - 1));
-#endif
 }
 
 MATCH_FUNC(0x54DF30)
@@ -341,7 +339,6 @@ void __cdecl sub_54DF30()
 MATCH_FUNC(0x54DF40)
 void __cdecl sub_54DF40(int id)
 {
-#ifndef MATCHED_NATIVE
     int t = id;
     if (g_ai_rule_fired_740af8)
         return;
@@ -360,7 +357,6 @@ void __cdecl sub_54DF40(int id)
     if (r != -1)
         t = ((T7409E4Ai*)g_ai_build_7409E4)->Map_560BE0(r);
     ((T7409E8List*)g_ai_build_list_7409E8)->Add_550870(t, 0);
-#endif
 }
 
 // 0x54E010 — AI rule action (once per tick): as 0x54DF40, but the build-list
@@ -368,7 +364,6 @@ void __cdecl sub_54DF40(int id)
 MATCH_FUNC(0x54E010)
 void __cdecl sub_54E010(int id)
 {
-#ifndef MATCHED_NATIVE
     int t = id;
     if (g_ai_rule_fired_740af8)
         return;
@@ -387,7 +382,6 @@ void __cdecl sub_54E010(int id)
     if (r != -1)
         t = ((T7409E4Ai*)g_ai_build_7409E4)->Map_560BE0(r);
     ((T7409E8List*)g_ai_build_list_7409E8)->Add_550870(t, 1);
-#endif
 }
 
 // 0x54E0E0 — AI rule action: build unit 0x1E7 at a placement the AI picks
@@ -395,7 +389,6 @@ void __cdecl sub_54E010(int id)
 MATCH_FUNC(0x54E0E0)
 void __cdecl sub_54E0E0(int a1)
 {
-#ifndef MATCHED_NATIVE
     int v;
     int x;
     int y;
@@ -412,7 +405,6 @@ void __cdecl sub_54E0E0(int a1)
     if (r == -1)
         return;
     ((T7409ECPlayer*)g_player_7409ec)->Build_158(-1, r, x, y, v + (a1 + 1) * 10000);
-#endif
 }
 
 // 0x54E190 — AI rule action: place building id (0x48/0x75/0x9B or the
@@ -420,7 +412,6 @@ void __cdecl sub_54E0E0(int a1)
 MATCH_FUNC(0x54E190)
 void __cdecl sub_54E190(int a1, int id)
 {
-#ifndef MATCHED_NATIVE
     a1--;
     if (a1 < 0)
         return;
@@ -442,66 +433,53 @@ void __cdecl sub_54E190(int a1, int id)
         id = ((T7409E4Ai*)g_ai_build_7409E4)->Map_560BE0(r);
     ((T7409ECPlayer*)g_player_7409ec)->Place_15C(-1, id, s->x0_18, s->y0_1c, s->x1_20, s->y1_24, -1);
     s->id_04 = id;
-#endif
 }
 
 MATCH_FUNC(0x54E260)
 void __cdecl sub_54E260(int a)
 {
-#ifndef MATCHED_NATIVE
     if (g_player_7409ec->type_count2_974[0x54] >= 1)
         ((T54E260Player*)g_player_7409ec)->Cmd_59F750(a);
-#endif
 }
 
 // 0x54E280 — AI rule action: player slot +0x150 (a, b) for a in 0..3.
 MATCH_FUNC(0x54E280)
 void __cdecl sub_54E280(int a, int b)
 {
-#ifndef MATCHED_NATIVE
     if (a < 0 || a > 3)
         return;
     ((T7409ECPlayer*)g_player_7409ec)->Set_150(a, b);
-#endif
 }
 
 // 0x54E2B0 — AI chat: send language string id through the comm object.
 MATCH_FUNC(0x54E2B0)
 void __cdecl sub_54E2B0(int id)
 {
-#ifndef MATCHED_NATIVE
     g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98, g_ai_rule_engine_7409f0->Item_40E270(id), -1, 0);
-#endif
 }
 
 // 0x54E2E0 — AI chat: send the game object's string id (vslot +0x24).
 MATCH_FUNC(0x54E2E0)
 void __cdecl sub_54E2E0(int id)
 {
-#ifndef MATCHED_NATIVE
     g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98,
         g_game_6645c4->GetString_41C920(id, g_ai_chat_buf_7409F8, 0x100), -1, 0);
-#endif
 }
 
 // 0x54E320 — AI chat: send a random string id in a .. a+b-1.
 MATCH_FUNC(0x54E320)
 void __cdecl sub_54E320(int a, int b)
 {
-#ifndef MATCHED_NATIVE
     int id = rand() % b + a;
     g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98,
         g_game_6645c4->GetString_41C920(id, g_ai_chat_buf_7409F8, 0x100), -1, 0);
-#endif
 }
 
 MATCH_FUNC(0x54E370)
 void __cdecl sub_54E370(int a)
 {
-#ifndef MATCHED_NATIVE
     if ((char*)g_game_6645c4->CurrentPlayer_41F840() == (char*)g_player_7409ec)
         g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98, g_ai_rule_engine_7409f0->Item_40E270(a), -1, 0);
-#endif
 }
 
 #pragma intrinsic(memset)
@@ -509,28 +487,24 @@ void __cdecl sub_54E370(int a)
 MATCH_FUNC(0x54E3C0)
 void __cdecl sub_54E3C0(int id)
 {
-#ifndef MATCHED_NATIVE
     int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
     char to[10];
     memset(to, 'Y', 10);
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
-#endif
 }
 
 // 0x54E420 — AI chat to all players: the game object's string id (+0x24).
 MATCH_FUNC(0x54E420)
 void __cdecl sub_54E420(int id)
 {
-#ifndef MATCHED_NATIVE
     int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
     char to[10];
     memset(to, 'Y', 10);
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_ai_chat_buf_7409F8, 0x100));
-#endif
 }
 
 #pragma function(memset)
@@ -546,7 +520,6 @@ void __cdecl sub_54E490(int a1, int a2)
 MATCH_FUNC(0x54E4B0)
 void __cdecl sub_54E4B0(int id)
 {
-#ifndef MATCHED_NATIVE
     int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
@@ -564,14 +537,12 @@ void __cdecl sub_54E4B0(int id)
         }
     }
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
-#endif
 }
 
 // 0x54E580 — AI chat to allies with the game object's string id (as 0x54E4B0).
 MATCH_FUNC(0x54E580)
 void __cdecl sub_54E580(int id)
 {
-#ifndef MATCHED_NATIVE
     int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
@@ -589,7 +560,6 @@ void __cdecl sub_54E580(int id)
         }
     }
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_ai_chat_buf_7409F8, 0x100));
-#endif
 }
 
 #pragma function(memset)
@@ -604,7 +574,6 @@ void __cdecl sub_54E660(int a1, int a2)
 MATCH_FUNC(0x54E680)
 void __cdecl sub_54E680(int id)
 {
-#ifndef MATCHED_NATIVE
     int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
@@ -622,14 +591,12 @@ void __cdecl sub_54E680(int id)
         }
     }
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
-#endif
 }
 
 // 0x54E750 — AI chat to enemies with the game object's string id (as 0x54E680).
 MATCH_FUNC(0x54E750)
 void __cdecl sub_54E750(int id)
 {
-#ifndef MATCHED_NATIVE
     int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
@@ -647,7 +614,6 @@ void __cdecl sub_54E750(int id)
         }
     }
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_ai_chat_buf_7409F8, 0x100));
-#endif
 }
 
 #pragma function(memset)
@@ -663,7 +629,6 @@ void __cdecl sub_54E830(int a1, int a2)
 MATCH_FUNC(0x54E850)
 void __cdecl sub_54E850(int id, int v)
 {
-#ifndef MATCHED_NATIVE
     if (id < -100 && id > -206) {
         sub_54D2C0(id, sub_54E850, v);
         return;
@@ -699,13 +664,11 @@ void __cdecl sub_54E850(int id, int v)
         if (id > 0 && g_game_6645c4->Get_422210(j) == id)
             to[j] = 'Y';
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(v));
-#endif
 }
 
 MATCH_FUNC(0x54E9D0)
 void __cdecl sub_54E9D0(int id, int v)
 {
-#ifndef MATCHED_NATIVE
     if (id < -100 && id > -206) {
         sub_54D2C0(id, sub_54E9D0, v);
         return;
@@ -741,7 +704,6 @@ void __cdecl sub_54E9D0(int id, int v)
         if (id > 0 && g_game_6645c4->Get_422210(j) == id)
             to[j] = 'Y';
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(v, g_ai_chat_buf_7409F8, 0x100));
-#endif
 }
 
 #pragma function(memset)
@@ -755,17 +717,14 @@ void __cdecl sub_54EB60(int a, int b, int c)
 MATCH_FUNC(0x54EB80)
 void __cdecl sub_54EB80(int v)
 {
-#ifndef MATCHED_NATIVE
     char buf[256];
     sprintf(buf, "Trace %d", v);
     g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98, buf, -1, 0);
-#endif
 }
 
 MATCH_FUNC(0x54EBD0)
 void __cdecl sub_54EBD0(int id, int kind)
 {
-#ifndef MATCHED_NATIVE
     if (id < -100 && id > -206) {
         sub_54D2C0(id, sub_54EBD0, kind);
         return;
@@ -809,13 +768,11 @@ done:
             break;
         }
     }
-#endif
 }
 
 MATCH_FUNC(0x54ED50)
 void __cdecl sub_54ED50(int id)
 {
-#ifndef MATCHED_NATIVE
     T54ED50List* list = ((T7409ECPlayer*)g_player_7409ec)->units_78;
     T54ED50Unit** items = list->items_04;
     int count = list->count_08;
@@ -843,13 +800,11 @@ void __cdecl sub_54ED50(int id)
             return;
         }
     }
-#endif
 }
 
 MATCH_FUNC(0x54EE00)
 void __cdecl sub_54EE00(int id)
 {
-#ifndef MATCHED_NATIVE
     T54ED50List* list = ((T7409ECPlayer*)g_player_7409ec)->units_78;
     T54ED50Unit** items = list->items_04;
     int count = list->count_08;
@@ -895,15 +850,12 @@ void __cdecl sub_54EE00(int id)
             return;
         }
     }
-#endif
 }
 
 MATCH_FUNC(0x54EF20)
 void __cdecl sub_54EF20(int a)
 {
-#ifndef MATCHED_NATIVE
     g_ai_rule_engine_7409f0->Disable_40E620(a);
-#endif
 }
 
 // 0x54EF40 — global-object no-argument forwarder.
@@ -916,26 +868,20 @@ void __cdecl sub_54EF40()
 MATCH_FUNC(0x54EF50)
 void __cdecl sub_54EF50(int a)
 {
-#ifndef MATCHED_NATIVE
     g_ai_timers_741f58->DisableTimer_411AF0(g_player_7409ec->player_id, a);
-#endif
 }
 
 // 0x54EF70 — AI rule action: enable the rule chain a (0x40E680 on the rule engine).
 MATCH_FUNC(0x54EF70)
 void __cdecl sub_54EF70(int a)
 {
-#ifndef MATCHED_NATIVE
     g_ai_rule_engine_7409f0->Enable_40E680(a);
-#endif
 }
 
 MATCH_FUNC(0x54EF90)
 void __cdecl sub_54EF90(int a, int b)
 {
-#ifndef MATCHED_NATIVE
     g_ai_timers_741f58->EnableTimer_411B10(g_player_7409ec->player_id, a, b);
-#endif
 }
 
 // 0x54EFC0 — AI rule action: for (a1-1) in 0..1, call the AI object's 0x562520.
@@ -954,26 +900,20 @@ void __cdecl sub_54EFC0(int a1)
 MATCH_FUNC(0x54EFE0)
 void __cdecl sub_54EFE0(int n)
 {
-#ifndef MATCHED_NATIVE
     char* g = g_ai_build_7409E4;
     *(int*)(g + 0x1a8) = rand() % n + 1;
-#endif
 }
 
 MATCH_FUNC(0x54F000)
 void __cdecl sub_54F000(int id)
 {
-#ifndef MATCHED_NATIVE
     sub_4108A0(g_ai_log_7409DC, "%s", g_ai_rule_engine_7409f0->Item_40E270(id));
-#endif
 }
 
 MATCH_FUNC(0x54F030)
 void __cdecl sub_54F030(int v)
 {
-#ifndef MATCHED_NATIVE
     sub_4108A0(g_ai_log_7409DC, "Trace %d", v);
-#endif
 }
 
 MATCH_FUNC(0x54F050)
@@ -985,40 +925,33 @@ void __cdecl sub_54F050(int a1)
 MATCH_FUNC(0x54F070)
 void __cdecl sub_54F070(int id)
 {
-#ifndef MATCHED_NATIVE
     T54F070Tech* t = **(T54F070Tech***)((char*)g_player_7409ec + 0x102c);
     if (t[id].state_4 == 1 && ((T54F070Player*)g_player_7409ec)->M_59FA60(id, 0, 1, 1)) {
         int b = ((T54F070Ai*)g_ai_build_7409E4)->Find_55F1B0(id);
         if (b != -1)
             ((T54F070Player*)g_player_7409ec)->Research_174(id, b, -1);
     }
-#endif
 }
 
 MATCH_FUNC(0x54F0D0)
 void __cdecl sub_54F0D0()
 {
-#ifndef MATCHED_NATIVE
     int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me != -1)
         ((T54F0D0Player*)g_player_7409ec)->Slot_D8(me, 0);
-#endif
 }
 
 // 0x54F100 — AI rule action: player 0x59F6B0(a) when its +0xA1C count >= 1.
 MATCH_FUNC(0x54F100)
 void __cdecl sub_54F100(int a)
 {
-#ifndef MATCHED_NATIVE
     if (g_player_7409ec->type_count2_974[0x54] >= 1)
         ((T54E260Player*)g_player_7409ec)->Cmd_59F6B0(a);
-#endif
 }
 
 MATCH_FUNC(0x54F120)
 void __cdecl sub_54F120(int kind, int v)
 {
-#ifndef MATCHED_NATIVE
     switch (kind) {
     case 1:
         ((T58E030*)g_player_7409ec->world_8c->sim_68)->SendAISettings_58E030(*(short*)&g_player_7409ec->player_id, 2, v);
@@ -1027,7 +960,6 @@ void __cdecl sub_54F120(int kind, int v)
         ((T58E030*)g_player_7409ec->world_8c->sim_68)->SendAISettings_58E030(*(short*)&g_player_7409ec->player_id, 1, v);
         break;
     }
-#endif
 }
 
 MATCH_FUNC(0x54F160)
@@ -1040,9 +972,7 @@ extern "C" void __cdecl sub_54F160(int v)
 MATCH_FUNC(0x54F180)
 void __cdecl sub_54F180(int a, int b)
 {
-#ifndef MATCHED_NATIVE
     ((T54E260Player*)g_player_7409ec)->SetPct_4AECF0(a, b);
-#endif
 }
 
 // 0x54F1A0 — AI rule action: forward (a1-1, a2) to the AI object's 0x562F00.
@@ -1069,7 +999,6 @@ void Set_54F1E0(int index)
 MATCH_FUNC(0x54F200)
 void __cdecl sub_54F200(int id, int v)
 {
-#ifndef MATCHED_NATIVE
     if (id < -100 && id > -206) {
         sub_54D2C0(id, (void (__cdecl*)(int, int))sub_54F200, v);
         return;
@@ -1099,13 +1028,11 @@ done:
     if (id < (g_world_7409f4)->player_count_48 && id >= 0
         && ((T7409ECPlayer**)(g_world_7409f4)->players_4c)[id])
         ((T54F200Player*)g_player_7409ec)->Set_28(id, v);
-#endif
 }
 
 MATCH_FUNC(0x54F320)
 void __cdecl sub_54F320(int kind, int v)
 {
-#ifndef MATCHED_NATIVE
     switch (kind) {
     default:
         ((TribeTacticalAIModule*)g_ai_tactical_7409E0)->SetSn_579660(kind, v);
@@ -1120,34 +1047,27 @@ void __cdecl sub_54F320(int kind, int v)
         ((T58E030*)g_player_7409ec->world_8c->sim_68)->SendAISettings_58E030(*(short*)&g_player_7409ec->player_id, 5, v);
         break;
     }
-#endif
 }
 
 MATCH_FUNC(0x54F380)
 void __cdecl sub_54F380()
 {
-#ifndef MATCHED_NATIVE
     if (g_player_7409ec->type_count2_974[0x52] >= 1 && ((T54E260Player*)g_player_7409ec)->M_59FA90(1, 1))
         ((T54F380Player*)g_player_7409ec)->Slot_180();
-#endif
 }
 
 MATCH_FUNC(0x54F3B0)
 void __cdecl sub_54F3B0(int v)
 {
-#ifndef MATCHED_NATIVE
     sprintf(g_ai_chat_buf_7409F8, "%d", v);
     g_chat_log_664524->AddLine_422A80(g_str_empty_662BE0, g_ai_chat_buf_7409F8, -1, 0);
-#endif
 }
 
 MATCH_FUNC(0x54F3F0)
 void __cdecl sub_54F3F0(int a, int b)
 {
-#ifndef MATCHED_NATIVE
     sprintf(g_ai_chat_buf_7409F8, "%d", rand() % b + a);
     g_chat_log_664524->AddLine_422A80(g_str_empty_662BE0, g_ai_chat_buf_7409F8, -1, 0);
-#endif
 }
 
 // 0x54F430 — AI rule action: train id (or a resolved -299..-271 class id)
@@ -1155,7 +1075,6 @@ void __cdecl sub_54F3F0(int a, int b)
 MATCH_FUNC(0x54F430)
 void __cdecl sub_54F430(int id)
 {
-#ifndef MATCHED_NATIVE
     if (id < -270 && id > -300) {
         id = ((T7409E4Ai*)g_ai_build_7409E4)->Upgrade_5612F0(id);
         if (id == -1)
@@ -1171,13 +1090,11 @@ void __cdecl sub_54F430(int id)
     if (r != -1)
         id = ((T7409E4Ai*)g_ai_build_7409E4)->Map_560BE0(r);
     ((T7409ECPlayer*)g_player_7409ec)->Train_168(id, b, -1);
-#endif
 }
 
 MATCH_FUNC(0x54F4D0)
 void __cdecl sub_54F4D0(int id, int kind, int amount)
 {
-#ifndef MATCHED_NATIVE
     if (id < -100 && id > -206) {
         sub_54D820(id, sub_54F4D0, kind, amount);
         return;
@@ -1213,7 +1130,6 @@ done:
             ((T54F4D0Player*)g_player_7409ec)->Tribute_14C(id, kind, (float)amount, v);
         }
     }
-#endif
 }
 
 #define LOG_54F640 (*(T54F640Log**)&g_ai_log_7409DC)   // g_ai_log_7409DC is declared char*
@@ -1336,11 +1252,9 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* parser)
 MATCH_FUNC(0x54FCF0)
 void __cdecl sub_54FCF0(char* ai)
 {
-#ifndef MATCHED_NATIVE
     g_player_7409ec = (RGE_Player*)ai;
     g_ai_build_list_7409E8 = *(char**)(ai + 0x1068) + 0x104;
     g_ai_build_7409E4 = *(char**)(ai + 0x1068) + 0x1658;
     g_ai_tactical_7409E0 = *(char**)(ai + 0x1068) + 0x40e4;
     g_ai_rule_fired_740af8 = 0;
-#endif
 }

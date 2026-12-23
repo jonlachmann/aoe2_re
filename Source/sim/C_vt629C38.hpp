@@ -5,7 +5,6 @@
 #include "ptrint.h"
 
 #include "Function.hpp"
-#include "guest_ptr.hpp"
 
 class TribeTacticalAIModule;
 class C_vt629C5C_Owner;
@@ -25,8 +24,8 @@ public:
     char pad_04[0x10 - 0x04];     // +0x04 embedded object (0x4A6E60)
     int f10;                      // +0x10 (embedded +0x0C; 0x5774F0 clears it)
     char pad_14[0x38 - 0x14];
-    GPTR(TacticalAIGroup) next_38;     // +0x38
-    GPTR(TacticalAIGroup) prev_3c;     // +0x3C
+    TacticalAIGroup* next_38;     // +0x38
+    TacticalAIGroup* prev_3c;     // +0x3C
     int id_40;                    // +0x40
     int f44;                      // +0x44
     int type_48;                  // +0x48

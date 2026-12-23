@@ -2109,7 +2109,7 @@ void TCommunications_Handler::M_426110()
     free_5F90B0(names_12c8);
     free_5F90B0(field_12cc);
     int pad0 = 0;
-    GPTR(S42AF60Row)* rp = &rows_1DD8;
+    S42AF60Row** rp = &rows_1DD8;
     for (unsigned int i = 0; i <= 501; i++) {
         
         if ((*rp)[i].field_4)

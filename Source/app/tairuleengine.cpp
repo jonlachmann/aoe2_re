@@ -1,14 +1,13 @@
+#include "matched_mem.h"
 #include "ptrint.h"
 #include "C_cluster_40F0C0.hpp"
 
-#ifndef MATCHED_NATIVE
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 // The original calls the CRT function (0x5FD0A0), not the <ctype.h> macro.
 extern "C" int isdigit(int);
 extern "C" int isalpha(int);
-#endif
 
 // Call a 12-byte action descriptor with its declared number of arguments.
 typedef void (__cdecl* Op2Fn1)(int);
@@ -18,7 +17,6 @@ typedef void (__cdecl* Op2Fn4)(int, int, int, int);
 
 // 0x40ED90 — add a rule context: claim a rule set (0x40E2E0) and give it a
 // 0xD3-bucket name table (0x52C6B0) at +0x3C[index].
-#ifndef MATCHED_NATIVE
 #include "app/C_cluster_40E1C0.hpp"
 class T40ED90Tab {
 public:
@@ -26,11 +24,9 @@ public:
     int field_0;
     int field_4;
 };
-#endif
 
 // 0x40EE00 — reset rule context idx: reset its rule set (0x40E400) and
 // replace its name table with a fresh 0xD3-bucket one.
-#ifndef MATCHED_NATIVE
 class T40EE00Tab {
 public:
     T40EE00Tab(int n);            // 0x52C6B0
@@ -38,7 +34,6 @@ public:
     int field_0;
     int field_4;
 };
-#endif
 
 // 0x410570 — fill the error record behind +0x3FC: file name, line (-1 for
 // codes 1 and 18), message and code (unknown codes become 0x16).
@@ -164,14 +159,12 @@ int TAIRuleEngine::AddCtx_40ED90(short n)
 MATCH_FUNC(0x40EE00)
 int TAIRuleEngine::ResetCtx_40EE00(int idx)
 {
-#ifndef MATCHED_NATIVE
     if (!this->Reset_40E400(idx))
         return 0;
     T40EE00Tab* t = (T40EE00Tab*)symtabs[idx];
     if (t)
         delete t;
     symtabs[idx] = (C_cluster_40F0C0_SymTab*)new T40EE00Tab(0xd3);
-#endif
     return 1;
 }
 
@@ -213,7 +206,7 @@ int TAIRuleEngine::Load_40EF50(const char* name)
     char path[0x108];
     name_3f4 = name;
     fn_F70(path, (char*)name);
-    file = (C_cluster_40F0C0_File*)fopen(path, (const char*)0x64d2b4);
+    file = (C_cluster_40F0C0_File*)fopen(path, (const char*)ADDR(0x64d2b4));
     if (!file) {
         Error_410570(1, 0);
         return 0;
@@ -993,14 +986,12 @@ int TAIRuleEngine::Rule_4101D0()
 MATCH_FUNC(0x410390)
 void TAIRuleEngine::Pop_410390()
 {
-#ifndef MATCHED_NATIVE
     int d = --inc_depth;
     file = inc[d].file;
     name_3f4 = inc[d].name;
     cur = inc[d].cur;
     line_no = inc[d].line_no;
     strcpy(line, inc[d].line);
-#endif
 }
 
 // 0x410410 — #end-if: pop the saved load flag back into field_1E0.
@@ -1016,14 +1007,12 @@ void TAIRuleEngine::PopCond_410410()
 MATCH_FUNC(0x410430)
 void TAIRuleEngine::Push_410430()
 {
-#ifndef MATCHED_NATIVE
     inc[inc_depth].file = file;
     inc[inc_depth].name = name_3f4;
     inc[inc_depth].cur = cur;
     inc[inc_depth].line_no = line_no;
     strcpy(inc[inc_depth].line, line);
     inc_depth++;
-#endif
 }
 
 // 0x410500 — #load-if: push field_1E0.
@@ -1038,7 +1027,6 @@ void TAIRuleEngine::PushCond_410500()
 MATCH_FUNC(0x410530)
 void TAIRuleEngine::Reset_410530()
 {
-#ifndef MATCHED_NATIVE
     int* p1 = ((int*)this->errorOut_3FC);
     *(unsigned char*)p1 = 0;
     int* p2 = ((int*)this->errorOut_3FC);
@@ -1047,14 +1035,12 @@ void TAIRuleEngine::Reset_410530()
     *(unsigned char*)((char*)p3 + 0x108) = 0;
     int* p4 = ((int*)this->errorOut_3FC);
     *(int*)((char*)p4 + 0x188) = 0x19;
-#endif
 }
 
 extern char g_str_empty_662BE0[];
 MATCH_FUNC(0x410570)
 void TAIRuleEngine::Error_410570(int code, const char* msg)
 {
-#ifndef MATCHED_NATIVE
     if (errorOut_3FC == 0)
         return;
     if (name_3f4)
@@ -1080,7 +1066,6 @@ void TAIRuleEngine::Error_410570(int code, const char* msg)
     else
         strcpy(errorOut_3FC->msg, g_str_empty_662BE0);
     errorOut_3FC->code_188 = code;
-#endif
 }
 
 // 0x410680 — default-construct one 24-byte operator descriptor (all zero).

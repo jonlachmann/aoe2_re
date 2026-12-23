@@ -23,7 +23,6 @@ extern char g_vt_61D1D8f;
 // 0x408F90 — slot +0x5C set state: 4/11 queue a 0x44-byte move-to-point
 // action (0x4073F0, radius 0.3) to the stored point on the +0x34 list, giving
 // up with state 2; 2 restarts the actor's slot +0x40 with its master +0x18.
-#ifndef MATCHED_NATIVE
 class N408F90 {
 public:
     N408F90(void* unit, float x, float y, float z, float r, PTRINT a6);   // 0x4073F0
@@ -33,9 +32,7 @@ public:
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "sim/C_vt627094.hpp"   // folded: U408F90
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4090D0 — slot: per-state update. 11/4 poll the +0x34 move list (done ->
 // state 2 / 6), 6 checks the reached point (zone, terrain 1/0x16/0x17 or slot
 // +0x60 with 0x52B840) and notifies the owner 0x206/0x207, 13 notifies 0x1F9.
@@ -61,9 +58,7 @@ public:
     int M_52BF20(int zone, float r);
 };
 #undef V8
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4093F0 — slot: is the target reached? (no-target object done; else any
 // tile in the unit's footprint grown by 2.0 lies in the target zone, or with
 // no zone is terrain 2 or 4).
@@ -80,7 +75,6 @@ public:
     float y_3c;                   // +0x3C
     unsigned char Zone_52BDB0(int x, int y);
 };
-#endif
 
 #undef V8
 
@@ -102,7 +96,6 @@ extern void sub_409630();
 // --- 0x406330: mode write + node/data derived value pair.
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 #include "sim/C_vt627094.hpp"   // folded: T406330Data, U_409BD0
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 // The move-to actor as the load ctor 0x401000 sees it: its master record and 0x529B60.
@@ -132,15 +125,11 @@ extern float g_save_version_6611fc;
     float field_5c;               /* +0x5C */ \
     float field_60;               /* +0x60 */ \
     float field_64;               /* +0x64 */
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4013F0 — vtable +0x14 save: base 0x4098D0, the saved fields, and the ids
 // (+0x72) of the three master-object references (-1 when unset).
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 #include "app/C_vt61C62C.hpp"   // folded: Ta4098D0_4013F0
-#endif
-#ifndef MATCHED_NATIVE
 // 0x61C71C action (type 3): +0x30 parameter, +0x40 flag (1 by default).
 #define T3_FIELDS \
     short type_04;                /* +0x04 */ \
@@ -153,8 +142,6 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
     int field_30;                 /* +0x30 */ \
     char pad_34[0x40 - 0x34]; \
     int field_40;                 /* +0x40 */
-#endif
-#ifndef MATCHED_NATIVE
 // 0x403250 — type-3 action update: drop a vanished/finished/hostile target
 // (state 0xB), then per state: 11 waits for the approach, 4 checks range and
 // completes through 0x403490, 2 counts the +0x2C delay down, 13 notifies.
@@ -168,8 +155,6 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
     virtual void p##n##_4(); virtual void p##n##_5(); virtual void p##n##_6(); virtual void p##n##_7();
 #undef V8
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
-#endif
-#ifndef MATCHED_NATIVE
 // 0x403490 — type-3 action (gather/attack-object) completion step: a
 // villager carrying a stockpile resource drops its rounded load on the owner,
 // a depleted 0x50 target ends the action (message 0xBEB), otherwise the
@@ -180,8 +165,6 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
-#endif
-#ifndef MATCHED_NATIVE
 // 0x403740 — type-3 action target point: the target's position, a free tile
 // next to it (0x1DC search, or the actor's own tile centre on a type-2 map
 // cell) for a living gatherable target, or its +0x130 resource point.
@@ -190,11 +173,9 @@ extern "C" double __cdecl floor(double);
 #include "ui/C_vt6213C0.hpp"   // folded: Map403740
 #include "ui/C_vt621200.hpp"   // folded: M_402110v, M403740
 #include "app/C_vt61CE24.hpp"   // folded: U403740, U_402110
-#endif
 
 // 0x409DE0 (formerly app/free_app.cpp).
 
-#ifndef MATCHED_NATIVE
 #include "app/D401930.hpp"   // D401930
 #include "app/S401930.hpp"   // S401930
 #include "app/rge_action_shared.hpp"   // O401930
@@ -208,15 +189,12 @@ class U401930;
 #define ACT ((U401930*)actor_08)
 #define TGT ((U401930*)target_10)
 
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x402110 — retarget to unit t (a type-80 unit's +0x1C4 holder replaces it
 // when the actor has +0x138 range): accept if already moving to it, else when
 // in work range (0x52BDA0 slot +0xC8) or within the +0x4C range (+0.5 when
 // slot +0x128 <= 0.1): set the target, store its point, state 4.
 #include "ui/C_vt621200.hpp"   // folded: M_402110v, M403740
-#endif
 
 // 0x4095A0 / 0x409600 / 0x409660 — base action (vptr 0x61D2C0) ctor bodies and
 // load, as methods of the base-action model RGE_Action_Attack (formerly view S409600).
@@ -237,9 +215,7 @@ extern float g_save_version_6611fc;
 // 0x409E10 (formerly app/free_app.cpp).
 #include "app/S40SetBulk.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
-#endif
 
 MATCH_FUNC(0x408ED0)
 RGE_Action_Transport* RGE_Action_Transport::Init_408ED0(int a1, PTRINT a2)
@@ -277,7 +253,6 @@ void RGE_Action_Transport::Start_408F40(char a1)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x408F90)
 void RGE_Action_Transport::SetState_408F90(unsigned char st)
 {
@@ -304,9 +279,7 @@ void RGE_Action_Transport::SetState_408F90(unsigned char st)
         return;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4090D0)
 char RGE_Action_Transport::Update_4090D0()
 {
@@ -358,7 +331,6 @@ char RGE_Action_Transport::Update_4090D0()
     }
     return 0;
 }
-#endif
 
 // 0x4092B0 — slot +0x30: new target point, clear +0x1C, state 0xB.
 MATCH_FUNC(0x4092B0)
@@ -400,7 +372,6 @@ int RGE_Action_Transport::MoveTo_4092E0(void* unit, float x, float y, float z)
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4093F0)
 int RGE_Action_Transport::Reached_4093F0()
 {
@@ -439,7 +410,6 @@ int RGE_Action_Transport::Reached_4093F0()
     }
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x409560)
 int RGE_Action::M_409560()

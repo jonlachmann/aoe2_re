@@ -6,7 +6,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class T487970Base {             // 0x4347F0 / 0x434860 (RGE_Combat_Object stream ctor / dtor)
 public:
     T487970Base(int a1, PTRINT a2, int a3);
@@ -21,4 +20,3 @@ public:
     unsigned char f4e;          // +0x4E
     char pad_4f[0x180 - 0x4f];
 };
-#endif

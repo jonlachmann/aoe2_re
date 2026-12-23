@@ -14,7 +14,6 @@
 
 #pragma intrinsic(memset)
 
-#ifndef MATCHED_NATIVE
 // 0x4A83B0 — A* tile search on the 255-wide tile grid from (x0, y0) to
 // (x1, y1) for unit obj (or to the target object's footprint): open list =
 // binary heap at +0x4F61C (1-based, [0] = sentinel), per-tile best cost at
@@ -61,9 +60,7 @@ struct TPathGroup_4A83B0 {
 extern int g_path_search_budget_64d4c8;              // search budget percentage (-1 = unlimited)
 extern unsigned int g_path_skip_dirs_6536b0[9];  // directions to skip per arrival direction
 extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cost
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4A9680 — tile occupancy test: walk the object list of map tile (x,y) and
 // return true at the first object whose master +0x3C value is positive and
 // whose id is not in the ids[0..n) exclusion list.
@@ -79,9 +76,7 @@ struct PathTile_4A9680 {
     PathTileObj_4A9680** list;    // +0x14
     char pad_18[4];
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4A9710 — trace the tile search result back into a point list: start at
 // the goal tile +0x4F624 (x,y bytes), follow the 3-bit direction codes of
 // region_14 (valid while the high 5 bits equal the +0xCE634 generation) until
@@ -119,7 +114,6 @@ public:
     bool Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
 };
 
-#endif
 
 #undef V83
 #pragma function(memset)
@@ -168,9 +162,7 @@ extern int g_path_cost_table_66f64c[];
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
-#endif
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 
@@ -206,7 +198,6 @@ extern PTRINT g_galloc_buf_66db6c;
 // 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
-#ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
 extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
@@ -220,7 +211,6 @@ extern int g_fade_start_73fe5c;                  // start time
 extern float g_fade_duration_sq_73fe54;                // duration squared
 extern int g_fade_percent_73fe50;                  // percent
 
-#endif
 
 // ---- functions defined below that earlier ones call
 int __cdecl sub_4A9630(int a1, int a2, int a3, int a4);
@@ -304,7 +294,6 @@ bool RGE_Path_Finder::Init_4A8320(int a1, int a2, PTRINT a3, PTRINT a4)
     return true;
 }
 
-#ifndef MATCHED_NATIVE
 // Tile (x, y) of the 255-wide search grids.
 static inline int TileIndex_4A83B0(int x, int y) { return x * 255 + y; }
 #define DIR_4A83B0(x, y) (((unsigned char (*)[255])dir_14)[x][y])
@@ -656,7 +645,6 @@ found:
         path->count_0c = 0;
     return 0;
 }
-#endif
 
 #pragma function(memset)
 MATCH_FUNC(0x4A9630)
@@ -712,7 +700,6 @@ int __cdecl sub_4A9630(int a1, int a2, int a3, int a4)
 }
 
 #pragma intrinsic(memset)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A9680)
 bool RGE_Path_Finder::Blocked_4A9680(int x, int y, int* ids, int n)
 {
@@ -733,9 +720,7 @@ bool RGE_Path_Finder::Blocked_4A9680(int x, int y, int* ids, int n)
     }
     return false;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A9710)
 bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E60* path, int a5, int a6)
 {
@@ -814,7 +799,6 @@ bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E
     t.x = p.x; t.y = p.z; t.z = p.y;
     return path->PushFront_4A6F50((TPt12&)t) ? true : false;
 }
-#endif
 
 // 0x4A9A00 — copy the ids collected by 0x4A9710 into `set` (cleared first,
 // duplicates skipped). The original walks list[count]..list[0].

@@ -13,7 +13,6 @@
 #include "C_cluster_411D20.hpp"
 #include "app/C_vt61CE24.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T584300Type, T583FA0Type
 class C_vt629E10_583FA0 : public C_cluster_411D20 {
 public:
@@ -54,9 +53,7 @@ public:
     char pad_a50[0xfb8 - 0xa50];
     short count_fb8;                 // +0xFB8
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x583FA0 — TribePreyUnitAIModule constructor: 28-entry type table, 4 s period,
 // home point = the unit's position; class 0x3B units get +0x169 = 0.
 MATCH_FUNC(0x583FA0)
@@ -102,9 +99,7 @@ C_vt629E10_583FA0::C_vt629E10_583FA0(RGE_Action_Object* unit, int b) : C_cluster
     if (unit->master_08->cls_16 == 0x3b)
         f169 = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5841C0 — slot 53 (notify): 0x1F4 with no count re-arms the timer
 // (0x419700) and returns 4, else records the caller, flags the unit
 // (slot +0x108) and re-runs slot +0xA0, returning 3; 0x20F returns 2; the
@@ -127,9 +122,7 @@ int TribePreyUnitAIModule::Notify_5841C0(S629E10Notify* n, unsigned long t)
     }
     return Notify_417A40(n, t);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x584300)
 int TribePreyUnitAIModule::Update_584300(int a1)
 {
@@ -180,4 +173,3 @@ int TribePreyUnitAIModule::Update_584300(int a1)
     }
     return 5;
 }
-#endif

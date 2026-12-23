@@ -5,7 +5,6 @@
 #include "sim/TResourceCost.hpp"
 
 #include "Function.hpp"
-#include "guest_ptr.hpp"
 #include "ui/C_vt620E50.hpp"
 
 // Shared shapes for the creatable-object-type placement checks
@@ -82,7 +81,7 @@ public:
     unsigned char special_ability_1b0;              // +0x1b0
     char hero_mode_1b1;              // +0x1b1
     char pad1b2[2];
-    GPTR(char) garrison_graphic_1b4;        // +0x1b4 (record with its id short at +0x72)
+    char* garrison_graphic_1b4;        // +0x1b4 (record with its id short at +0x72)
 
     int Copy_597BB0(TRIBE_Master_Combat_Object* src);
     int Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);

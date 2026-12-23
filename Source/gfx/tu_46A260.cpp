@@ -26,7 +26,6 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;                     // data file version
 
-#ifndef MATCHED_NATIVE
 // 0x46A700 — unit group (vtable 0x620A64) constructor: base 0x488160, then
 // the +0x130 path list (0x469570), the +0x174 rank groups (0x46A260), the
 // +0x340 saved formation (0x43F8B0), the +0x34C order record and the +0x370
@@ -41,7 +40,6 @@ extern float g_save_version_6611fc;                     // data file version
 // ui/C_cluster_4A6990.cpp).
 #include "ui/S4A6930.hpp"
 
-#endif
 
 MATCH_FUNC(0x46A260)
 S46A260* S46A260::Init_46A260()
@@ -79,7 +77,7 @@ int S46A260::Add_46A300(int id, PTRINT targetId)
     C_cluster_469D80* g = Find_46A500(rank);
     if (g)
         return g->Add_469CE0(id);
-    C_cluster_469D80* mem = (C_cluster_469D80*)new_5F8F60(0x1b8);
+    C_cluster_469D80* mem = (C_cluster_469D80*)new_5F8F60(sizeof(C_cluster_469D80));
     C_cluster_469D80* n = mem ? mem->Init_469C60() : 0;
     if (!n)
         return 0;
@@ -197,7 +195,7 @@ void S46A260::Load_46A5D0(int fd)
     if (g_save_version_6611fc >= 9.88f) {
         sub_4BE980(fd, this, 4);
         for (int i = 0; i < field_0; i++) {
-            C_cluster_469D80* mem = (C_cluster_469D80*)new_5F8F60(0x1b8);
+            C_cluster_469D80* mem = (C_cluster_469D80*)new_5F8F60(sizeof(C_cluster_469D80));
             if (!mem)
                 return;
             C_cluster_469D80* n = mem->Init_469C60();

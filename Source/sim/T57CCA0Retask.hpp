@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 // Local views for 0x57CCA0: the chosen resource object and the retasker's +0x188 slot.
 class T57CCA0Retask {
 public:
@@ -16,4 +15,3 @@ public:
 #undef S57CCA0
     virtual void Gather_188(int id, int target, int owner, float a, float b);          // +0x188
 };
-#endif

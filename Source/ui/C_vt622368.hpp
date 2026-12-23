@@ -7,7 +7,6 @@
 
 #include "Function.hpp"
 #include "matched_mem.h"
-#include "guest_ptr.hpp"
 
 class T5DDB90;
 class RGE_Static_Object;
@@ -322,7 +321,7 @@ public:
     RGE_Game_World* world_8c;       // +0x8C
     S45DB50* field_90;            // +0x90 owner object (0x45DB50 Update_45DB50)
     class C_global_772278* obj_94; // +0x94 (world 0x5E5CF0 calls its Refresh_437030)
-    GPTR(char) str_98;            // +0x98 name string read by 4AB560
+    char* str_98;            // +0x98 name string read by 4AB560
     int player_id;                // +0x9C
     unsigned char f_a0;  // +0xA0 aka b_a0 (0x5EA1F0 compares it with an int id: unsigned)
     char f_a1;  // +0xA1 aka b_a1

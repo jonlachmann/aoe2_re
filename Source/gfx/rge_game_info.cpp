@@ -100,25 +100,19 @@ extern unsigned char g_str_empty_6642f0;
 // 0x41C330 — base game destructor body: save the options to the registry,
 // close the profile log, delete the owned subsystems, restore the screen-saver
 // settings, close the help window and free the DLL / sound tables.
-#ifndef MATCHED_NATIVE
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "game/C_global_66451C.hpp"
 #include "gfx/C_cluster_45DF20.hpp"   // folded: T41C330Map, TDraw4208F0, TDrawFC0
 #include "game/C_cluster_422A40.hpp"   // folded: T41C330G524, T41EB60Obj
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x41CC10 — build an object from a saved file: name under the game
 // directory (config +0xD44), or (a2) from the profile list's current entry;
 // skip the version dword and let slot +0x38 read the rest.
 extern "C" int __cdecl sub_5FCE14(char* buf, char* fmt, char* a, char* b);   // sprintf
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
-#endif
 
 // Family at 0x41CE50: three forwards on the pointer field at +0x1c. Null gives
 // -1 (M_41CE50) or 0 (M_41CE60); the arg-taking variant just forwards.
@@ -126,7 +120,6 @@ extern "C" int __cdecl sub_5FCE14(char* buf, char* fmt, char* a, char* b);   // 
 // T5BFBF0: see host/matched_pe_aliases.hpp
 // T464D90: see host/matched_pe_aliases.hpp
 
-#ifndef MATCHED_NATIVE
 // 0x41EB60 — shut the game objects down: the 0x664524 object, the panel
 // system, the world's sounds (0x51FDD0(0)), the +0x8C sound table, slot
 // +0x64, the +0x90 sound manager (its 5-entry name list first), the five
@@ -135,9 +128,7 @@ extern "C" int __cdecl sub_5FCE14(char* buf, char* fmt, char* a, char* b);   // 
 #include "types/ui/C_vt621F64.h"
 #include "ui/C_cluster_51FB60.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 
 #include "app/T41ED90Fields.hpp"   // T41ED90Fields
@@ -145,30 +136,23 @@ extern "C" int __cdecl sub_5FCE14(char* buf, char* fmt, char* a, char* b);   // 
 
 #undef F41ED90
 
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x41F630 — select world player a1 (when in range): +0x94, then the map's
 // 0x47C800 refresh.
 #include "ui/C_vt6213C0.hpp"   // folded: T47C800_41F630
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x421320 — format the per-frame timing averages (+0x548.. totals divided
 // by the +0x530 frame count, at least 1) into the +0x430 text.
 typedef int (__cdecl *Sprintf421320)(char*, const char*, unsigned, unsigned,
     unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
 #define U421320(o) (*(unsigned*)((char*)this + (o)))
 #undef U421320
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4213F0 — fetch the 0xB0-byte options record from the +0x1B0 screen
 // (0x42FB70) and apply it (0x421430) when the size matches.
 #include "game/C_global_66451C.hpp"
-#endif
 
 // Family 0x421AD0/0x421AF0: two setters over the byte pair +0x9a9/+0x9aa;
 // the first writes +0x9a9 then stores the (arg == 0) result at +0x9aa, the
@@ -230,11 +214,9 @@ extern int g_664540;
 // vtable slot +0x08.
 typedef int (__stdcall* T41D670Fn)(void* obj, int a1, int a2, int a3, int a4);
 
-#ifndef MATCHED_NATIVE
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #define CFG41D6A0 ((char*)progInfo_24)
 #define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
 
 // 0x41D7F0 (slot +0x84) — draw-system setup after window creation. When config
 // +0x89C (fullscreen) is set, GetDC(0)/GetDeviceCaps(BITSPIXEL)/ReleaseDC
@@ -247,11 +229,9 @@ typedef int (__stdcall* T41D670Fn)(void* obj, int a1, int a2, int a3, int a4);
 // palette chain (0x49FE00, 0x49FB60 -> +0x34), +0x6C = draw +0x0C with
 // Fill_460180(0,0), Present_45EF10(0) and 0x66EA48->M_49FF20; returns 1. The native
 // build keeps the old success contract (the guest draw system is not built).
-#ifndef MATCHED_NATIVE
 #include "gfx/C_cluster_45DF20.hpp"
 class S45EA60 { public: void Present_45EF10(int* a1); void Clear_45EA60(); };
 #include "gfx/TDrawArea.hpp"
-#endif
 
 // 0x41DAA0 — post-window startup chain. WIP success contract.
 // 0x48A410's 0x268 registry/edit object; the real ctor is lifted, so the stub
@@ -268,7 +248,6 @@ extern void __cdecl Hook_422980Init(void* p, PTRINT a1);
 // whether construction succeeded. `new` reproduces the original VC6 EH frame
 // and the operator-new/ctor/free-unwind sequence.
 
-#ifndef MATCHED_NATIVE
 #include "app/basegame_shared2.hpp"   // Rect16_425750, TGuid465
 #include "app/CfgApp.hpp"   // CfgApp
 #include "app/T425750.hpp"   // T425750
@@ -279,7 +258,6 @@ extern void __cdecl Hook_422980Init(void* p, PTRINT a1);
 #include "app/AppView.hpp"   // AppView
 #define APPV ((AppView*)this)
 // ---------------------------------------------------------------------------
-#endif
 
 // 0x41E2D0 (slot +0x60) — music/sound object setup. Gated on config +0x8A4:
 // read the registry volume (0x64D85C); at or below -9900 disable +0x8A4 and
@@ -287,9 +265,7 @@ extern void __cdecl Hook_422980Init(void* p, PTRINT a1);
 // config +0x8AC/+0x8B0/+0x8B4/+0x8B8 (1/2/3/4, default 1), format the path from
 // +0x210 and config +0xF4E, `new` the 0x3FC 0x498700 object, try 0x498DC0(2)
 // then (3) in mode 1, and apply the volume through 0x498E00.
-#ifndef MATCHED_NATIVE
 typedef int (__cdecl *Sprintf4E2D0)(char* buf, const char* fmt, char* a, char* b);
-#endif
 
 // 0x41E4A0 — dialogue/panel bootstrap. WIP success contract.
 // 0x51E7F0's 0x1C entry object: three of them are installed into the array at
@@ -329,9 +305,7 @@ extern void __cdecl Hook_41EA60Ctor(void* p, char* a1);
 // Byte-exact. The SIB operand order of the three table stores ([off+base])
 // depends on the calloc call reading the +0x208 count field rather than a
 // literal 0x24, even though the pushed constants are identical.
-#ifndef MATCHED_NATIVE
 #include "gfx/TDrawArea.hpp"
-#endif
 
 // 0x420D10 — window child/scroll init. WIP success contract.
 // 0x45EDE0's owner object, shared with Source/gfx/free_gfx.cpp: only the two
@@ -352,9 +326,7 @@ extern void __cdecl Hook_422340Ctor(void* p, char* a1, int a2);
 // pick the popup or overlapped style at +0x3C, SetWindowPos, and grow the
 // window by the non-client border until the client rect is w x h. Both paths
 // end in the 0x66EA48 0x49F960 notification.
-#ifndef MATCHED_NATIVE
 typedef TRect RectFC0;    // GetWindowRect/GetClientRect/SetWindowPos declared above
-#endif
 
 // 0x4222C0 — play sound `id` from the +0x8C sound table: 0 without a table
 // or entry, else set its two parameters (0x520C10, 0x520BE0) and return the
@@ -386,7 +358,6 @@ typedef TRect RectFC0;    // GetWindowRect/GetClientRect/SetWindowPos declared a
 // ("DPlay Version found: %d.%d.%d.%d") and accept > 5.x, 5.0 >= .2046,
 // 4.8+, 4.7 > .0.177, 4.6 >= .3.516, or exactly 1.2.3.12. Releases the
 // queried interface and returns the flag.
-#ifndef MATCHED_NATIVE
 extern TGuid465 g_GUID_NULL_642f88;      // GUID_NULL
 extern TGuid465 g_IID_IDirectPlay4A_62e378;      // DirectPlay interface IID probed
 #include "engine-late/rge_game_world_rge_game_info_shared.hpp"   // TDPlay465
@@ -400,7 +371,6 @@ extern "C" unsigned long __stdcall GetFileVersionInfoSizeA(char* file, unsigned 
 extern "C" int __stdcall GetFileVersionInfoA(char* file, unsigned long handle,
                                              unsigned long len, void* data);
 extern "C" int __stdcall VerQueryValueA(void* block, char* sub, void** buf, unsigned int* len);
-#endif
 
 // Support for 0x420450: callees already matched in other TUs (duplicated as
 // minimal declarations so the mangled symbols resolve), the guest tick stamp,
@@ -408,26 +378,20 @@ extern "C" int __stdcall VerQueryValueA(void* block, char* sub, void** buf, unsi
 extern int g_last_tick_664550;                  // last accepted tick stamp (0xFA gate)
 #include "ui/C_pnl_btn.hpp"   // TButtonPanel::M_5C6880
 
-#ifndef MATCHED_NATIVE
 #pragma warning(default: 4035)
-#endif
 
 // 0x4205E0 (slot +0xD4) — mouse-move handler: with +0x2C set, poke the +0x1E8
 // cursor object (0x48B5B0 when 0x48A870 reports it active, else 0x48B000(0))
 // if +0x74 is set and +0x1F8 clear; unpack the message (0x41F780), forward
 // it to slot +0x114 and run slot +0xD0. Always returns 1.
-#ifndef MATCHED_NATIVE
 #include "types/ui/C_cluster_48ACF0.h"
-#endif
 
-#ifndef MATCHED_NATIVE
 extern int g_664304_4206A0;       // 0x664304 key
 extern int g_664300_4206A0;       // 0x664300 repeat count
 extern int g_6642fc_4206A0;       // 0x6642FC Ctrl down
 extern int g_6642f8_4206A0;       // 0x6642F8 Alt down
 extern int g_6642f4_4206A0;       // 0x6642F4 Shift down
 #include "types/game/C_global_669558.h"
-#endif
 
 // 0x4208F0 — WM_PAINT/frame body (returns BOOL, four ignored-ish args; a1 is
 // the hwnd for the final InvalidateRect). State 1 only validates. Otherwise
@@ -455,9 +419,6 @@ extern int g_6642f4_4206A0;       // 0x6642F4 Shift down
 // a free __stdcall handler rather than a thiscall slot. The message payload is
 // spread across four ints: hwnd, msg, wParam, lParam.
 class TRIBE_Game;   // sim/C_vt62C1E0.hpp (derives from RGE_Base_Game)
-#ifdef MATCHED_NATIVE
-class S45EA60 { public: void Clear_45EA60(); };
-#endif
 #include "ui/C_cluster_498F00.hpp"
 
 #ifdef MATCHED_NATIVE
@@ -532,7 +493,6 @@ void RGE_Game_Info::Save_464A30(char* name)
 MATCH_FUNC(0x464AF0)
 void RGE_Game_Info::Scan_464AF0()
 {
-#ifndef MATCHED_NATIVE   // game object path field is an int
     if (tables_10) {
         for (int i = 0; i < count_c; i++) {
             TCampaignProgress* p = (TCampaignProgress*)tables_10[i];
@@ -573,7 +533,6 @@ void RGE_Game_Info::Scan_464AF0()
         tables_10 = 0;
     for (int j = 0; j < count_4; j++)
         ((TPlayerProfile*)items_8[j])->SetCampaigns_464240((PTRINT)tables_10, count_c);
-#endif
 }
 
 // 0x464CA0 — append a fresh record named `name` (next id, current campaign
@@ -581,16 +540,14 @@ void RGE_Game_Info::Scan_464AF0()
 MATCH_FUNC(0x464CA0)
 char RGE_Game_Info::Add_464CA0(char* name)
 {
-#ifndef MATCHED_NATIVE   // record ctor (0x463AC0) is guest-only
     next_id_118++;
     char** nb = (char**)calloc_5F8FF0(count_4 + 1, sizeof(void*));
-    memcpy(nb, items_8, count_4 * 4);
+    memcpy(nb, items_8, count_4 * sizeof(*nb));
     free_5F90B0(items_8);
     items_8 = nb;
     items_8[count_4] = (char*)new TPlayerProfile(name, next_id_118, tables_10, count_c);
     index_0 = count_4;
     count_4++;
-#endif
     return 1;
 }
 
@@ -804,7 +761,7 @@ void RGE_Game_Info::Apply_465140()
 {
     ((Fn4378C0_4)sub_4378C0)(g_comm_handler_664520->log_160c, 5, 0x652afc, index_0);
     if (index_0 == -1) {
-        T463320Slot* s = (T463320Slot*)new_5F8F60(0x84);
+        T463320Slot* s = (T463320Slot*)new_5F8F60(sizeof(T463320Slot));
         s->field_00 = 1;
         s->field_04 = 0xd;
         s->field_08 = 0;

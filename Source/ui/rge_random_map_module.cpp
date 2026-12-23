@@ -1,3 +1,4 @@
+#include "matched_mem.h"
 #include "ptrint.h"
 #include "C_cluster_4BF6B0.hpp"
 #include "crt/crt_callees.hpp"
@@ -190,14 +191,14 @@ char RGE_RANDOM_MAP_MODULE::Run_4BF310()
         n = next;
     }
     children = (GridLink4BF6B0*)sorted;
-    ((Log3_4BF310)sub_4378C0)(g_debug_log_669558, (char*)0x653a30, rand_5FCA45());
+    ((Log3_4BF310)sub_4378C0)(g_debug_log_669558, (char*)ADDR(0x653a30), rand_5FCA45());
     for (T4BF310Link* l = (T4BF310Link*)children; l; l = l->next)
     {
         if (g_comm_handler_664520)
             g_comm_handler_664520->ReceivePump_427120();
         if (!l->obj->slot_04())
             return 0;
-        ((Log3_4BF310)sub_4378C0)(g_debug_log_669558, (char*)0x6539f4, rand_5FCA45());
+        ((Log3_4BF310)sub_4378C0)(g_debug_log_669558, (char*)ADDR(0x6539f4), rand_5FCA45());
     }
     return 1;
 }
@@ -209,7 +210,7 @@ char RGE_RANDOM_MAP_MODULE::AddChild_4BF410(RGE_RANDOM_MAP_MODULE* obj)
 {
     if (!obj)
         return 0;
-    GridLink4BF6B0* l = (GridLink4BF6B0*)calloc_5F8FF0(1, 8);
+    GridLink4BF6B0* l = (GridLink4BF6B0*)calloc_5F8FF0(1, sizeof(GridLink4BF6B0));
     l->next = children;
     l->obj = obj;
     children = l;
@@ -265,7 +266,7 @@ void RGE_RANDOM_MAP_MODULE::InitGrid_4BF4B0()
     int i;
     int j;
     pool_28 = (int*)calloc_5F8FF0(width * height, 1);
-    pool_2c = (unsigned char**)(int*)calloc_5F8FF0(height, 4);
+    pool_2c = (unsigned char**)(int*)calloc_5F8FF0(height, sizeof(void*));
     for (i = 0; i < height; i++)
         pool_2c[i] = (unsigned char*)(PTRINT)((char*)pool_28 + i * width);
     cells_30 = (int*)calloc_5F8FF0(width * height, 0x18);

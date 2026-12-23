@@ -60,13 +60,10 @@ public:
     void Append_405F50(PTRINT a1);     // unresolved callee at 0x405F50
 };
 
-#ifndef MATCHED_NATIVE
 // 0x407D50 — unit load ctor: base 0x48C0B0(fd, a2, 0), then the unit's own
 // saved fields (0x407ED0) when a3 is set.
 #include "app/T_407D50.hpp"
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x407DC0 — unit destructor body: delete the +0x130 action list, then the
 // base 0x48C1F0. Real C++ dtor (EH state 0), named by class suffix.
 class L407DC0 {
@@ -84,7 +81,6 @@ public:
     char pad_04[0x130 - 4];
     L407DC0* list_130;            // +0x130
 };
-#endif
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
@@ -143,7 +139,6 @@ struct T408B90Entry {
     unsigned char byte_0c;        // +0x0C
 };
 
-#ifndef MATCHED_NATIVE
 // Actions queued by 0x408200 (both 0x44 bytes): 0x407460 move to an object,
 // 0x4073F0 move to a point.
 class N61CE24MoveObj {
@@ -156,7 +151,6 @@ public:
     N61CE24MovePt(RGE_Action_Object* unit, float x, float y, float z, int a5, PTRINT a6);
     char pad_00[0x44];
 };
-#endif
 
 #include "app/C_vt61CE24_shared.hpp"   // T408370Task
 class T408370Master;
@@ -174,7 +168,6 @@ struct T4080A0Task {
     float f24;                    // +0x24
 };
 
-#ifndef MATCHED_NATIVE
 // 0x407AA0 — unit constructor: base 0x48BF30(a1..a5, 0), vtable 0x61CE24,
 // and with a6 != 0 the 0x407E80 setup (a1..a5). Real C++ ctor (EH state 0).
 class B407AA0 {
@@ -188,7 +181,6 @@ public:
     T_407AA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     int M_407E80(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
-#endif
 
 // 0x48C330 — vtable +0x300: init (0x492210 reset, base init 0x41A210), then
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
@@ -205,13 +197,11 @@ public:
 // (g_object_manager_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
 
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 
 #include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
 
-#endif
 
 // 0x48E120 — vtable +0x1DC: first tile on the line whose terrain is a4 or a5
 // and (a6 == 1) is standable -> out, 1; else 0.
@@ -219,10 +209,8 @@ public:
 
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
-#endif
 #include "ui/C_cluster_4A6990.hpp"
 // 0x48E5C0 — vtable +0x1FC: copy the current path's point list into a new
 // list; *out gets the last path node's +0x18 value.
@@ -237,12 +225,9 @@ public:
 // once and reuses it: fld z; ... fld st(1); fmul st(2) / fld st(0); fmulp),
 // plus edx/ecx swaps in the second GetAt call and the flag updates. Tried: a
 // float dz local, field = g | field forms, volatile flags.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x48F990 — follow the movement path (+0x108, a chain of C_cluster_4A6990
 // segments over world point lists); reached through the slot +0x2A4 jmp at
 // 0x48F980. Count down the wait time (+0x28), measure the target (+0x24, a
@@ -281,7 +266,6 @@ public:
 #undef P48
 #undef OW48
 #undef CLS48
-#endif
 
 #include "sim/C_vt627844.hpp"
 
@@ -320,7 +304,6 @@ public:
 #include "ui/C_pnl_lst.hpp"
 #include "game/C_global_6645C4.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #define CTL503350(p) ((T503350Ctl*)(p))
 
@@ -337,22 +320,16 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_cluster_498F00.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-#endif
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-#endif
-#ifndef MATCHED_NATIVE
 // 0x448B70 — Config Dialog notify (slot +0xC4): OK applies hotkeys, the
 // check box, game speed, mouse buttons, volumes and the screen size, then
 // returns to the game screen (or the main menu); the sliders apply volume
@@ -368,8 +345,6 @@ public:
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-#endif
-#ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
 // optional rows from the game state (multiplayer / scenario / host flags),
 // centre the 316x326 frame, then one 220x30 button per row from y (0x18,
@@ -383,9 +358,7 @@ public:
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x44C1E0 — menu button handler: save (1, 13 = save and quit; the
 // multiplayer save screen outside 0x4217B0 mode), load (2), quit-and-load
 // (3), back to the game (8), quit (4), options (5, 0x447E00), achievements
@@ -393,7 +366,6 @@ public:
 // screen built with new (EH states 0..7).
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
-#endif
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -411,17 +383,13 @@ public:
 
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_472E50.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #define Hk504110(p) ((T504110Hk*)(p))
-#endif
 
 #define Lst504560(p) ((TListPanel*)(p))
 #define Hk504560(p) ((T504560Hk*)(p))
@@ -441,9 +409,7 @@ public:
 // in-place row/col, declaration order, permute.py; w6: separate v/row/col
 // locals (45 lines). w6 also fixed `#ifndef MATCHED_NATIVE#pragma intrinsic`
 // on one line (the strcpy pragma was swallowed; strcpy is now inline).
-#ifndef MATCHED_NATIVE
 #define Lst5049E0(p) ((TListPanel*)(p))
-#endif
 
 // 0x504BB0 — slot +0x58 (key): Enter starts waiting for a key; while
 // waiting, Esc, an unnamed key, F10 and 0..9 cancel, Ctrl/Alt/Shift pass to
@@ -469,9 +435,7 @@ public:
 // 0x45A670 — setup: panel base setup (0x4A0460), no border, then new the
 // text panel inside a (28, 13) margin (8 px on the right, 13 at the bottom;
 // the full size when too small) with fonts 10/0x11/0x12/0x13.
-#ifndef MATCHED_NATIVE
 #include "gfx/S45SetBulk.hpp"
-#endif
 
 // 0x45A820 — panel_ez-style creator: new a popup (0x19C, ctor 0x45A510) into
 // *out, read string 0x65 (atoi, result unused), take the font record (font,
@@ -509,9 +473,7 @@ public:
 // its frame slot sorts first, which also fixed the 0/1 constant registers),
 // and a `DrawSpot& sp` reference in the DC loop (moves the y-address temp id
 // so ty sorts before sp.y in both text-y sums).
-#ifndef MATCHED_NATIVE
 #include <string.h>
-#endif
 
 // 0x45B520 — forward a1 to the +0x188 panel's 0x4BD7A0 (list-panel view).
 #include "ui/Tc4BD7A0.hpp"
@@ -551,7 +513,6 @@ public:
 // and CRT entries the native link lacks; natively Hook_4BA810 stays the weak
 // stub it was, and nothing native calls DrawRow_4BC750.
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x407AA0)
 T_407AA0::T_407AA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     : B407AA0(a1, a2, a3, a4, a5, 0)
@@ -559,7 +520,6 @@ T_407AA0::T_407AA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     if (a6)
         M_407E80(a1, a2, a3, a4, a5);
 }
-#endif
 
 MATCH_FUNC(0x407B30)
 bool RGE_Action_Object::IsReloaded_407B30()
@@ -738,16 +698,13 @@ RGE_Action_Object* RGE_Action_Object::D_407D30(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x407D50)
 T_407D50::T_407D50(int fd, PTRINT a2, int a3) : B407D50(fd, a2, 0)
 {
     if (a3)
         Load_407ED0(fd, a2);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x407DC0)
 T_407DC0::~T_407DC0()
 {
@@ -756,7 +713,6 @@ T_407DC0::~T_407DC0()
         list_130 = 0;
     }
 }
-#endif
 
 MATCH_FUNC(0x407E30)
 void RGE_Action_Object::Destroy_407E30()
@@ -897,7 +853,6 @@ int RGE_Action_Object::TaskType_4080A0(void* a1, float a2, float a3, float a4, f
 MATCH_FUNC(0x408200)
 char RGE_Action_Object::MoveTo_408200(RGE_Action_Object* target, float x, float y, float z)
 {
-#ifndef MATCHED_NATIVE
     if (target != this) {
         if (actions_130->Find_406110(target, x, y, z))
             return 1;
@@ -918,7 +873,6 @@ char RGE_Action_Object::MoveTo_408200(RGE_Action_Object* target, float x, float 
             SetAction_408850(a);
         orders_134++;
     }
-#endif
     return 0;
 }
 

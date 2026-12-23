@@ -4,14 +4,11 @@
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt629374.hpp"
-#ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
-#endif
 
 // 0x54C6B0 / 0x54C740 — ctors (saved game / unit, a2): base action 0x4095A0 /
 // 0x409600, vptr 0x629374, code 0x86, +0x40 dword. The unit ctor resets two
 // ids (0x2DB, 0x277) on the unit's 0x52BDA0 object when it has one.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 class T54C740Obj {
 public:
@@ -50,7 +47,6 @@ C_vt629374_54C6B0::C_vt629374_54C6B0(int file, PTRINT unit)
     code_04 = 0x86;
     sub_4BE980(file, &new_type_40, 4);
 }
-#endif
 
 // 0x54C720 — scalar deleting destructor (vtable slot 0): the 0x54C7D0 dtor,
 // then free when flags & 1.
@@ -67,7 +63,6 @@ TRIBE_Action_Transform* TRIBE_Action_Transform::D_54C720(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54C740)
 C_vt629374_54C740::C_vt629374_54C740(T54C740Unit* unit, int a2)
     : T54C6B0Action(unit, 1), new_type_40(a2)
@@ -297,4 +292,3 @@ char TRIBE_Action_Transform::Update_54CAB0()
     }
     return 0;
 }
-#endif

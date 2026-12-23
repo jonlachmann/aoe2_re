@@ -7,15 +7,12 @@
 #include "ptrint.h"
 #include "C_vt6286E8.hpp"
 #include "crt/crt_callees.hpp"
-#ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
-#endif
 
 // 0x541250 / 0x5412E0 — ctors (saved game / unit, type, target): base action
 // 0x4095A0 / 0x409600, vptr 0x6286E8, code 0x7A. The unit ctor aims at the
 // target and keeps its object id; type kind 1 tells the unit's sound object
 // 0x2DB/0x277.
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 class T541250Sound {
 public:
@@ -59,7 +56,6 @@ public:
     C_vt6286E8_541250(int file, PTRINT unit);
 };
 
-#endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
 class Td5413b0 {
@@ -67,7 +63,6 @@ public:
     void Other_5413b0();
 };
 
-#ifndef MATCHED_NATIVE
 
 class C_vt6286E8_5412E0 : public T541250Action {
 public:
@@ -241,9 +236,7 @@ public:
 // the original) but its SetCode(0xd) copy then survives and case 4's retry
 // merges into it: net worse (normalized diff 107 -> 135), reverted.
 
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5426A0 — vtable +0x30: a drop site of the unit's player (type 0x6D or
 // the carried resource's site, through a transport's +0x1C4) while carrying
 // (code 8 via slot +0x58); else move to the point (code 0xF). Kind-0 types
@@ -313,7 +306,6 @@ public:
     int Work_542800(U6286E8* o, float x, float y, float z);
 };
 
-#endif
 
 // ---- from Source/sim/C_cluster_542410.cpp
 // C_cluster_542410 — bodies moved out of free_sim.cpp by owner evidence
@@ -360,7 +352,6 @@ static inline T542410Rates* Rates542410() { return ((T542410Rates*)g_game_6645c4
 // 0x542660 — helper test then nested field at +0xc8.
 #include "sim/C_cluster_542410.hpp"
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x541250)
 C_vt6286E8_541250::C_vt6286E8_541250(int file, PTRINT unit)
     : T541250Action(file, unit, 1)
@@ -368,7 +359,6 @@ C_vt6286E8_541250::C_vt6286E8_541250(int file, PTRINT unit)
     code_04 = 0x7a;
     sub_4BE980(file, &target_id_40, 4);
 }
-#endif
 
 MATCH_FUNC(0x5412C0)
 TRIBE_Action_Loot* TRIBE_Action_Loot::D_5412C0(int flags)
@@ -379,7 +369,6 @@ TRIBE_Action_Loot* TRIBE_Action_Loot::D_5412C0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5412E0)
 C_vt6286E8_5412E0::C_vt6286E8_5412E0(PTRINT unit, RGE_Task* type, T541250Target* target)
     : T541250Action(unit, 1)
@@ -398,9 +387,7 @@ C_vt6286E8_5412E0::C_vt6286E8_5412E0(PTRINT unit, RGE_Task* type, T541250Target*
         unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5413B0)
 C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
 {
@@ -410,9 +397,7 @@ C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
         u->Notify_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x541440)
 void TRIBE_Action_Loot::Activate_541440(char a)
 {
@@ -467,9 +452,7 @@ void TRIBE_Action_Loot::Activate_541440(char a)
     }
     SetState_4015F0(3);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5415A0)
 void TRIBE_Action_Loot::SetState_5415A0(unsigned char s)
 {
@@ -584,9 +567,7 @@ void TRIBE_Action_Loot::SetState_5415A0(unsigned char s)
         break;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11: the exits decide everything here (which SetState tails cross-jump and the round-robin
 // phase): each case has its own SetState/return, `!target2_14` comes last in case 8, the carried-resource arm
 // joins `done`, and two exits leave through the switch's `break`.
@@ -879,7 +860,6 @@ char TRIBE_Action_Loot::Update_541A80()
     }
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x542410)
 int C_cluster_542410::Rate_542410()
@@ -938,7 +918,6 @@ int C_cluster_542410::M_542680()
     return ((Cb53F040*)((*(Aa53F020 **)&this->unit_08))->field_08)->field_18;
 }
 
-#ifndef MATCHED_NATIVE
 // WIP: register roles only (as 0x549480): the DropId result should take ecx
 // and the unit ebp; ours swaps them (permuter --types: no gain).
 MATCH_FUNC(0x5426A0)
@@ -972,9 +951,7 @@ int C_vt6286E8_5426A0::MoveTo_5426A0(U6286E8* o, float x, float y, float z)
     SetState_4015F0(0xf);
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x542800 — vtable +0x2C: work on object o: a drop site of the unit's player
 // (as 0x5426A0, code 8); any other object becomes the work target (code 4,
 // releasing the old one through 0x5429A0); no object moves (code 0xF).
@@ -1040,9 +1017,7 @@ int C_vt6286E8_5426A0::Work_542800(U6286E8* o, float x, float y, float z)
     SetState_4015F0(0xf);
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5429A0 — drop the carried resource (unit slot +0x88) unless the unit
 // still works the target's matching resource (kind-0 types only).
 // As 0x54A720: the `i != -1` arm falls through to the final drop (VC6
@@ -1074,4 +1049,3 @@ void TRIBE_Action_Loot::Release_5429A0(int all)
     }
     ((T5429A0Unit*)actor_08)->Set_88(-1, 0);
 }
-#endif

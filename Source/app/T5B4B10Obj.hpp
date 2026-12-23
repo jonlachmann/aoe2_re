@@ -2,6 +2,4 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5B4B10Obj { public: virtual ~T5B4B10Obj(); };                     // *0x75FF3C
-#endif

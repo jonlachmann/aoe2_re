@@ -30,10 +30,8 @@ extern unsigned int g_ai_group_bit_masks_629bb8[32];   // 0x629BB8 single-bit ma
 // (orig after), the strcpy setup before the node's +0x00 store (orig after
 // +0x118), and at the end ours pops edi early and puts +0x1058/+0x1068 before
 // the +0x104C/+0x1050 edx stores (sched: edx stores lack the ebp->pop edge).
-#ifndef MATCHED_NATIVE
 #include <string.h>
 extern char g_str_no_target_659c64[];
-#endif
 
 // 0x571B70 — load constructor of the tactical AI module (vtable 0x629C5C,
 // base AI module 0x4119E0): builds the id lists, the group ring sentinel
@@ -52,11 +50,9 @@ extern char g_str_no_target_659c64[];
 // +0x1094) fix +0xD0C but move `or ecx,-1` above +0xD08 (pos_1078 through an
 // inline Zero() takes three off). The original seems to want +0xD08 chained
 // and +0xD0C not, which no count gives here; the node strcpy setup is unchanged.
-#ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-#endif
 
 // 0x573360 — destructor of the tactical AI module: disband every group
 // (0x57FD30), free the +0xF30 nodes (0x582100); the member lists free
@@ -124,14 +120,12 @@ static inline void Abort_577200(T629C5CGroup* g)
     g->f44 = 0;
 }
 
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: S4153Vec, S417A40Pt, S418930Pt, S62A544Pt, Pos55E710, Pt565B80, Int568DA0, T57C830Pt
 // local view kept: slots +0x1BC/+0x1C0 (RGE_Action_Object::Path_48D820/48D790) are declared with int
 // parameters; these calls pass a float range / a by-value tile point.
 #include "sim/C_vt627094.hpp"   // folded: T57C830Path, T5461F0Unit, U401000
 int __cdecl sub_4A7CC0(RGE_Action_Object* a, RGE_Action_Object* b, Vector3 pa, Vector3 pb, float range,
                        PTRINT c, int d, int e, int f, PTRINT g, PTRINT h);
-#endif
 static inline void SetGroupTarget_5774F0(T629C5CGroup* g, float x, float y, float z)
 {
     g->x_114 = x;
@@ -144,7 +138,6 @@ static inline int Targets_5774F0(T629C5CUnit* o, int id)
     return o->Get_52BDA0()->Target_412C00() == id;
 }
 
-#ifndef MATCHED_NATIVE
 #include "sim/tribetacticalaimodule_tribetacticalaimodule_5795F0_shared.hpp"   // T577890Type, T577D20Obj
 #include "sim/T577890Slot.hpp"   // T577890Slot
 // The diplomacy test as an inline call (direct: eax/ecx rotation for player/info differs).
@@ -154,7 +147,6 @@ static inline int Ally577890(C_vt629C5C_Owner* p, RGE_Action_Object* o)
 }
 static inline float Hp577890(RGE_Action_Object* o) { return o->hp_30; }
 static inline RGE_Master_Static_Object* Type577890(RGE_Action_Object* o) { return o->master_08; }
-#endif
 
 // Local view of a Get_410F20 result for the class tests of 0x577A90/0x577B30.
 #include "types/game/M401930.h"
@@ -265,12 +257,10 @@ typedef void (__cdecl *FnLog579600)(void* self, const char* fmt, int id);
 // Notes: the accessors are macros (inline helpers exhaust VC6's inline budget here
 // and the list AddUnique/Grow stop inlining); case 0x88 written before 0x201 in
 // source (body order puts it after) fixes its register rotation.
-#ifndef MATCHED_NATIVE
 #include "sim/T579AF0Act.hpp"   // T579AF0Act
 #define Own579AF0(o) ((C_vt629C5C_World*)(o)->owner_int_0c)
 #define Type579AF0(o) ((RGE_Master_Static_Object*)(o)->master_08)
 #define Act579AF0(o) (((T629C5CUnit*)(o))->Get_52BDA0())
-#endif
 #undef Own579AF0
 #undef Type579AF0
 #undef Act579AF0
@@ -303,9 +293,7 @@ static inline int Busy_57BF70(T629C5CUnit* o)
 int __cdecl sub_4A8010(RGE_Action_Object* o, float x, float y, float tx, float ty, float range,
                        PTRINT a, int b, int c, char flag);
 
-#ifndef MATCHED_NATIVE
 #include "sim/T57CCA0Retask.hpp"   // T57CCA0Retask
-#endif
 
 struct T57D850Pt { float x; float y; int f8; int fc; };
 
@@ -320,7 +308,6 @@ struct T57D850Pt { float x; float y; int f8; int fc; };
 // whose int parameter gives the spilled fild temp (and the
 // count - want*sn subtraction the original recomputes), and the disbanded id
 // is read into a local.
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
 struct T57DE40List : T629C5CList {
     T57DE40List() { data = 0; count = 0; limit = 0; cap = 0; }
@@ -337,7 +324,6 @@ struct T57DE40List : T629C5CList {
         return 1;
     }
 };
-#endif
 static inline void SetGroupTarget_57E780(T629C5CGroup* g, float x, float y, float z)
 {
     g->x_114 = x;
@@ -481,11 +467,9 @@ static inline int Cnt_582250(T629C5CList* l) { return l->count; }
 // through the world's +0x68 commander (0x58E5E0).
 // Matched by reading each list id into a local before the world lookup
 // (the original evaluates the id first; fixed registers and frame slots too).
-#ifndef MATCHED_NATIVE
 class T583930Obj;
 #include "ui/T49AD80List.hpp"   // folded: AttachList627428, GarList52E420, List537610, S52AE20A, S531B00Node, T53ECA0Group, T583930Units
 #include "sim/T583930Obj.hpp"   // T583930Obj
-#endif
 
 // 0x583DD0 — at most every 3 s: scatter list +0x148 (8 tiles) away from a
 // class-0x2D object id, list +0x118 (4 tiles) from anything else.
@@ -512,7 +496,6 @@ extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
 // 0x580B20 — the dword at +0x3F8 (argument unused).
 #include "game/C_cluster_422A40.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x59BC60 — tribe player load constructor: base player load ctor 0x4A9FD0,
 // then the tribe fields read from fd gated by the data version g_save_version_6611fc,
 // a new tech tree (0x5900E6), resource tracker (0x538660), tech-link object
@@ -528,7 +511,6 @@ extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
 // clears, memset forms.
 #include "sim/C_cluster_591BC0.hpp"
 extern char g_save_marker_75fc58;
-#endif
 
 // 0x59CE70 — TRIBE_Player save: the base player save (0x4AC4E0), then the
 // player fields, tech tree, resource tracker, the nine per-player
@@ -604,9 +586,7 @@ extern char g_save_marker_75fc58;
 #include "sim/C_vt629C38.hpp"
 #include "sim/C_vt629AB0.hpp"
 
-#ifndef MATCHED_NATIVE
 typedef void (__cdecl *FnLog5A0EE0)(void* m, char* s);
-#endif
 
 // 0x5A13A0 — set up the AI of this player (only with a +0x1068 AI view):
 // load the city plan (+0x1030 slot +0x40), reset the +0x1658 build lists,
@@ -633,14 +613,12 @@ extern int g_help_unit_count_75FC54;
 extern int g_class_flags_count_65ca20;              // class flag table size
 extern int g_class_flags_65c930[];            // per-class flag bits
 
-#ifndef MATCHED_NATIVE
 
 #include "app/ProgInfo.hpp"   // folded: T5A2800Opts
 
 extern int g_help_unit_id_75FC50;
 extern int g_help_unit_count_75FC54;
 
-#endif
 
 // 0x5A4840 — diplomacy message from player: when seq matches the slot,
 // fill the slot (sender, ticks, game time, stance changes, text), bump the
@@ -794,19 +772,12 @@ void TribeTacticalAIModule::SetSn_579660(int i, int v)
     }
 }
 
-#ifndef MATCHED_NATIVE
 #define Act579AF0(o) (((T629C5CUnit*)(o))->Get_52BDA0())
-#endif
-#ifndef MATCHED_NATIVE
 #define Own579AF0(o) ((C_vt629C5C_World*)(o)->owner_int_0c)
-#endif
-#ifndef MATCHED_NATIVE
 #define Type579AF0(o) ((RGE_Master_Static_Object*)(o)->master_08)
-#endif
 MATCH_FUNC(0x579AF0)
 void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, PTRINT other, int a5, int a6)
 {
-#ifndef MATCHED_NATIVE
     RGE_Action_Object* o = player_f4->retask_5278->objects_8c->GetObject_5EA420(id);
     if (kind != 0x72 && kind != 0x73 && kind != 0x6d && kind != 0x6e && kind != 0x6c
         && kind != 0x88 && kind != 0x68 && !o)
@@ -1011,7 +982,6 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, PTRINT other
         player_f4->sites_1658.Set_567770(id, 0);
         return;
     }
-#endif
 }
 
 // 0x57A910 — collect the +0x118 candidates (live, not in +0xCC8) whose
@@ -1492,7 +1462,6 @@ done:
 MATCH_FUNC(0x57C4D0)
 int TribeTacticalAIModule::Build_57C4D0(int id, T629C5CNode* node, T629C5CNode* n, unsigned int t)
 {
-#ifndef MATCHED_NATIVE
     if (!node) {
         node = player_f4->build_104.Next_54FED0(0);
         if (!node)
@@ -1535,7 +1504,6 @@ int TribeTacticalAIModule::Build_57C4D0(int id, T629C5CNode* node, T629C5CNode* 
     }
     if (n)
         n->Delete_00(1);
-#endif
     return 0;
 }
 
@@ -1545,7 +1513,6 @@ int TribeTacticalAIModule::Build_57C4D0(int id, T629C5CNode* node, T629C5CNode* 
 MATCH_FUNC(0x57C830)
 int TribeTacticalAIModule::Order_57C830(int id, T629C5CUnit* t)
 {
-#ifndef MATCHED_NATIVE
     T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return 0;
@@ -1576,7 +1543,6 @@ int TribeTacticalAIModule::Order_57C830(int id, T629C5CUnit* t)
     C_vt629C5C_World* w = player_f4->info_f0;
     w->Order_30(w->id_9c, id, 0x2be, t->id_04, w->id_9c, t->world_x_38, t->world_y_alias_3c, t->world_z_40,
                 1.0f, 1, 1, pct);
-#endif
     return 1;
 }
 
@@ -1585,7 +1551,6 @@ int TribeTacticalAIModule::Order_57C830(int id, T629C5CUnit* t)
 MATCH_FUNC(0x57CB10)
 int TribeTacticalAIModule::Order_57CB10(int id, T629C5CUnit* t)
 {
-#ifndef MATCHED_NATIVE
     T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return 0;
@@ -1597,7 +1562,6 @@ int TribeTacticalAIModule::Order_57CB10(int id, T629C5CUnit* t)
     C_vt629C5C_World* w = player_f4->info_f0;
     w->Order_30(w->id_9c, id, 0x2ce, t->id_04, w->id_9c, t->world_x_38, t->world_y_alias_3c, t->world_z_40,
                 1.0f, 1, 0, pct);
-#endif
     return 1;
 }
 
@@ -1610,7 +1574,6 @@ int TribeTacticalAIModule::Order_57CB10(int id, T629C5CUnit* t)
 MATCH_FUNC(0x57CCA0)
 int TribeTacticalAIModule::Assign_57CCA0(int id, int slot, int a3, unsigned long t0, int* tried)
 {
-#ifndef MATCHED_NATIVE
     RGE_Action_Object* u = (RGE_Action_Object*)player_f4->Get_410F20(id);
     if (!u)
         return 0;
@@ -1703,7 +1666,6 @@ int TribeTacticalAIModule::Assign_57CCA0(int id, int slot, int a3, unsigned long
         Send_580E70(id, ((&this->sn_1a8))[204] - 1, target);
     if (o->master_08->id_10 == 0x32)
         ((T629C5CList*)((char*)player_f4 + 0x1748))->AddUnique(o->id_04);
-#endif
     return 1;
 }
 
@@ -1774,7 +1736,6 @@ MATCH_FUNC(0x57D850)
 int TribeTacticalAIModule::Order_57D850(int id, float x, float y, PTRINT target, int owner, PTRINT a, int b,
     int c, int d, int e)
 {
-#ifndef MATCHED_NATIVE
     if (id != -1) {
         T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(id);
         if (o && o->Get_52BDA0()) {
@@ -1804,7 +1765,6 @@ int TribeTacticalAIModule::Order_57D850(int id, float x, float y, PTRINT target,
             return 1;
         }
     }
-#endif
     return 0;
 }
 
@@ -1865,7 +1825,6 @@ int TribeTacticalAIModule::Percent_57DE20(float d)
 MATCH_FUNC(0x57DE40)
 void TribeTacticalAIModule::Regroup_57DE40()
 {
-#ifndef MATCHED_NATIVE
     T57DE40List empty;
     T629C5CGroup* g;
     for (g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
@@ -1951,7 +1910,6 @@ void TribeTacticalAIModule::Regroup_57DE40()
         Disband_57FCD0(g->id_40);
         n64--;
     }
-#endif
 }
 
 // 0x57E250 — refill the gather groups (0x65 first, then 0x64) up to their
@@ -1959,7 +1917,6 @@ void TribeTacticalAIModule::Regroup_57DE40()
 MATCH_FUNC(0x57E250)
 void TribeTacticalAIModule::Assign_57E250()
 {
-#ifndef MATCHED_NATIVE
     Collect_57E4E0();
     T629C5CGroup* g;
     for (g = groups_a1c.next_38; g != &groups_a1c && g; g = g->next_38) {
@@ -2010,7 +1967,6 @@ void TribeTacticalAIModule::Assign_57E250()
             }
         }
     }
-#endif
 }
 
 // 0x57E4E0 — rebuild +0xCB8 from the +0x118 candidates that exist, are not
@@ -2051,7 +2007,6 @@ int TribeTacticalAIModule::Collect_57E4E0()
 MATCH_FUNC(0x57E780)
 void TribeTacticalAIModule::Regroup_57E780()
 {
-#ifndef MATCHED_NATIVE
     T57DE40List empty;
     T629C5CGroup* g;
     for (g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
@@ -2170,7 +2125,6 @@ void TribeTacticalAIModule::Regroup_57E780()
         Disband_57FCD0(gid);
         n67--;
     }
-#endif
 }
 
 // 0x57EDF0 — refill the 0x66..0x68 groups up to their wanted size from the
@@ -2336,7 +2290,6 @@ T629C5CGroup* TribeTacticalAIModule::NewGroup_57FC20(int numbered)
 MATCH_FUNC(0x57FCD0)
 int TribeTacticalAIModule::Disband_57FCD0(int id)
 {
-#ifndef MATCHED_NATIVE
     for (T629C5CGroup* g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
         if (!g)
             break;
@@ -2349,7 +2302,6 @@ int TribeTacticalAIModule::Disband_57FCD0(int id)
             return 1;
         }
     }
-#endif
     return 0;
 }
 
@@ -2357,7 +2309,6 @@ int TribeTacticalAIModule::Disband_57FCD0(int id)
 MATCH_FUNC(0x57FD30)
 int TribeTacticalAIModule::DisbandType_57FD30(int type)
 {
-#ifndef MATCHED_NATIVE
     for (T629C5CGroup* g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
         if (!g)
             break;
@@ -2370,7 +2321,6 @@ int TribeTacticalAIModule::DisbandType_57FD30(int type)
             g = p;
         }
     }
-#endif
     return 1;
 }
 
@@ -2378,7 +2328,6 @@ int TribeTacticalAIModule::DisbandType_57FD30(int type)
 MATCH_FUNC(0x57FDA0)
 T629C5CGroup* TribeTacticalAIModule::Find_57FDA0(int a, int type, int b, int c)
 {
-#ifndef MATCHED_NATIVE
     for (T629C5CGroup* g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
         if (!g)
             break;
@@ -2386,7 +2335,6 @@ T629C5CGroup* TribeTacticalAIModule::Find_57FDA0(int a, int type, int b, int c)
             && (b == -1 || g->sub_f8 == b) && (c == -1 || g->target_id_fc == c))
             return g;
     }
-#endif
     return 0;
 }
 
@@ -2433,7 +2381,6 @@ T629C5CGroup* TribeTacticalAIModule::Nearest_57FF60(int type, int maxd, int* pt)
 {
     T629C5CGroup* best = 0;
     int bestd = -1;
-#ifndef MATCHED_NATIVE
     for (T629C5CGroup* g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
         if (!g)
             break;
@@ -2453,7 +2400,6 @@ T629C5CGroup* TribeTacticalAIModule::Nearest_57FF60(int type, int maxd, int* pt)
             bestd = d;
         }
     }
-#endif
     return best;
 }
 

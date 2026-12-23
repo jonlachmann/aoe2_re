@@ -10,7 +10,6 @@
 
 // 0x403CF0 / 0x403DE0 — the type-5 action ctors (real C++ ctors over the
 // BActApp view of the 0x409600 action base; formerly app/free_app.cpp).
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
@@ -20,8 +19,6 @@ extern float g_save_version_6611fc;
 #include <math.h>
 #include <stdlib.h>
 #include "app/C_vt61C524.hpp"
-#endif
-#ifndef MATCHED_NATIVE
 #include "types/game/M401930.h"
 #include "app/C_vt61CAB4.hpp"
 #include "sim/rge_action_gather_tribe_action_trade_shared.hpp"   // P403DE0, U403DE0, I403FC0, N403FC0, P403FC0
@@ -70,7 +67,6 @@ public:
     T_403DE0(U403DE0* unit, RGE_Task* a2, O403DE0* target);
     void Hook_409AD0(O403DE0* t);
 };
-#endif
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x403EF0 — five-argument constructor wrapper with fields at +0x20..+0x30.
@@ -78,7 +74,6 @@ extern char g_vt_61C8E4f;
 
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
-#ifndef MATCHED_NATIVE
 // Type-5 (gather) action view used by its slots 0x403FC0 / 0x405440.
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 class U403FC0;
@@ -91,13 +86,9 @@ class P403FC0;
 #include "sim/S589AF0.hpp"   // folded: D403FC0 (task record)
 // Movement object at [action+0x34]: slot +0x10 reports the move result.
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x404850 — type-5 (gather) action update (slot +0x28): drop dead targets,
 // then run the state machine (3 search drop site, 4 approach, 6 start work,
 // 7 gather, 8 return, 0xB/0xF/0xF2 move, 0xD done).
@@ -119,7 +110,6 @@ class P403FC0;
 // WIP: 190 instructions differ (was 238; permute: return->break in case 7 (switch ends with return 0), duplicated merged case 3/4/5 body for case 4; formatted case label line). Left: register/scheduling differences.
 // logic-check 2026-12-16: imm 5, calls 83/87 = codegen: 5 is a jump-table byte (tables counted past ret); extra calls are per-site `V_5C(k); return` copies (v+0x5C 23/26, 0x48F970 4/5) the original cross-jumps
 // W13: goto-shared L_f2 f2 tails from case0xb/case6/case8 -> 111; guided baseline no gain.
-#endif
 
 // 0x4053A0 / 0x4053F0 — the work-rate pickers called from the 0x4040D0
 // slot (ecx = this): the target record's alternate value while the unit
@@ -149,7 +139,6 @@ public:
 
 #include "sim/C_cluster_403DC0.hpp"
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x403CF0)
 T_403CF0::T_403CF0(int fd, PTRINT a2) : BActApp(fd, a2, 1)
 {
@@ -165,7 +154,6 @@ T_403CF0::T_403CF0(int fd, PTRINT a2) : BActApp(fd, a2, 1)
         sub_4BE980(fd, &this->field_51, 1);
     }
 }
-#endif
 
 MATCH_FUNC(0x403DC0)
 RGE_Action_Bird* RGE_Action_Bird::D_403DC0(int flags)
@@ -176,7 +164,6 @@ RGE_Action_Bird* RGE_Action_Bird::D_403DC0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x403DE0)
 T_403DE0::T_403DE0(U403DE0* unit, RGE_Task* a2, O403DE0* target)
     : BActApp(unit, 1), field_40(-1)
@@ -209,7 +196,6 @@ T_403DE0::T_403DE0(U403DE0* unit, RGE_Task* a2, O403DE0* target)
         this->field_4c = 0;
     }
 }
-#endif
 
 MATCH_FUNC(0x403EF0)
 RGE_Action_Gather* RGE_Action_Gather::Init_403EF0(PTRINT a1, RGE_Task* a2, float a3, float a4, float a5)
@@ -245,7 +231,6 @@ void RGE_Action_Gather::Clear_403F50(void* a1)
     sub_4BEBD0((PTRINT)a1, &this->field_51, 1);
 }
 
-#ifndef MATCHED_NATIVE
 // 0x403FC0 — (re)start: match the unit's carried type to the data, then
 // return the load to the target's drop site or go idle/search.
 MATCH_FUNC(0x403FC0)
@@ -282,9 +267,7 @@ void RGE_Action_Gather::Restart_403FC0(char a1)
     } else
         SetState_4015F0(3);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4040D0 — type-5 (gather) action state change (slot +0x5C): 3 searches
 // a drop site, 2 stops, 0xB/0xF/0xF2 move to the point, 4 moves next to
 // the target (a random spot around a non-unit target), 6 adopts the
@@ -447,9 +430,7 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
         return;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x404850)
 char RGE_Action_Gather::Update_404850()
 {
@@ -761,7 +742,6 @@ char RGE_Action_Gather::Update_404850()
     }
     return 0;
 }
-#endif
 
 // 0x4053A0 — guard on the +0x30 node id, then float threshold lookup.
 MATCH_FUNC(0x4053A0)
@@ -806,7 +786,6 @@ PTRINT RGE_Action_Gather::M_4053F0()
     return ((T4053F0Inner*)((PTRINT)this->actor_08->master_08))->field_18;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x405440 — new target: a drop site of the carried type takes the load
 // (state 8), anything else moves to the point (state 0xF).
 MATCH_FUNC(0x405440)
@@ -839,9 +818,7 @@ int RGE_Action_Gather::SetTarget_405440(U403FC0* t, float x, float y, float z)
     SetState_4015F0(0xf);
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x405510 — new work target: keep a running gather, refuse an occupied
 // 0x31 source, take a drop site (state 8), else approach it (state 4).
 MATCH_FUNC(0x405510)
@@ -890,4 +867,3 @@ int RGE_Action_Gather::SetWorkTarget_405510(U403FC0* t, float x, float y, float 
     SetState_4015F0(0xf);
     return 1;
 }
-#endif

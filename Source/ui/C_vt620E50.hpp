@@ -20,14 +20,14 @@ struct TMasterAttack {
 // vtable 0x620E50 (was C_vt620E50)
 class RGE_Master_Combat_Object : public RGE_Master_Action_Object {
 public:
-    GPTR(RGE_Sprite) attack_graphic_11c; // +0x11c attack graphic (graphics table; saved as its +0x72 id)
+    RGE_Sprite* attack_graphic_11c; // +0x11c attack graphic (graphics table; saved as its +0x72 id)
     unsigned char base_armor_120;     // +0x120 default armour
     char pad121;
     short armor_count_122;             // +0x122 armour entry count
-    GPTR(TMasterAttack) armors_124; // +0x124 armour entries
+    TMasterAttack* armors_124; // +0x124 armour entries
     short attack_count_128;             // +0x128 attack entry count
     short pad12a;
-    GPTR(TMasterAttack) attacks_12c; // +0x12c attack entries
+    TMasterAttack* attacks_12c; // +0x12c attack entries
     short terrain_defense_130;             // +0x130
     short pad132;
     float max_range_134;             // +0x134

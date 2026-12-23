@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class T5461F0Action {
 public:
     T5461F0Action(int file, PTRINT unit, int a3);
@@ -19,13 +18,10 @@ public:
     char pad_2c[4];
     PTRINT type_30;                  // +0x30
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x546350 — dtor: stop the unit's work sound (unit slot +0x170), then the
 // base action dtor 0x409630.
 class C_vt628A9C_546350 : public T5461F0Action {
 public:
     ~C_vt628A9C_546350();
 };
-#endif

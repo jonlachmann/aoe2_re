@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_diam_map.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_diam_map.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_diam_map.hpp"
 #include "crt/win32_imports.hpp"
@@ -28,7 +29,6 @@ extern PTRINT g_game_sound_id_740680;
 // two edi-using blocks with no common single-exit region keep `push edi` in the
 // prologue, where one shared block got it shrink-wrapped.
 
-#ifndef MATCHED_NATIVE
 extern unsigned char g_minimap_color_65DD04;    // minimap palette bytes
 extern unsigned char g_minimap_color_65DD05;
 extern unsigned char g_minimap_color_65DD06;
@@ -37,11 +37,8 @@ extern unsigned char g_minimap_color_65DD16;
 extern unsigned char g_minimap_color_65DD17;
 extern unsigned char g_minimap_color_65DD18;
 extern unsigned char g_minimap_color_65DD19;
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
-#endif
 
 // 0x5C42D0 — draw one map tile (x, y) into the minimap: pick the terrain colour
 // by elevation shape (or the passed colour), let a kind-4 object on any of the
@@ -85,9 +82,7 @@ MATCH_FUNC(0x5C3170)
 C_diam_map* C_diam_map::Init_5C3170()
 {
     Init_5DE810();
-#ifndef MATCHED_NATIVE
-    *(int*)this = 0x62c634;
-#endif
+    SET_VTABLE(this, 62C634);
     blink_time_178 = 0;
     blink_17c = 0;
     mode_170 = 0;
@@ -130,7 +125,6 @@ void C_diam_map::SetRedraw_5C3210(int v)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C3260)
 void C_diam_map::AddPing_5C3260(DmObj* obj, int notify)
 {
@@ -165,13 +159,11 @@ void C_diam_map::AddPing_5C3260(DmObj* obj, int notify)
         b_18d = 0;
     }
 }
-#endif
 
 // 0x5C3420 — draw the five map pings as shrinking frames (700 ms .. 2.4 s).
 MATCH_FUNC(0x5C3420)
 void C_diam_map::DrawPings_5C3420()
 {
-#ifndef MATCHED_NATIVE
     for (int i = 0; i < 5; i++) {
         if (ping_on_1b0[i] == 0)
             continue;
@@ -208,10 +200,8 @@ void C_diam_map::DrawPings_5C3420()
             area_20->FrameRect_461130(sx - 1, sy - 1, sx + 1, sy + 1, 0x42);
         }
     }
-#endif
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C3660)
 void C_diam_map::JumpPing_5C3660()
 {
@@ -239,12 +229,10 @@ void C_diam_map::JumpPing_5C3660()
             b_18e = (unsigned char)f_1ac;
     }
 }
-#endif
 
 MATCH_FUNC(0x5C3730)
 void C_diam_map::DrawObjects_5C3730()
 {
-#ifndef MATCHED_NATIVE
     unsigned char colorB = 0;
     unsigned char colorA = 0;
     int tblA[8];
@@ -500,7 +488,6 @@ void C_diam_map::DrawObjects_5C3730()
     }
 
     area_20->Unlock_45FE10("diam_map::draw_objects");
-#endif
 }
 
 // 0x5C40B0 — slot 65: object marker. Hidden flare objects (kind 0x50 with
@@ -509,7 +496,6 @@ void C_diam_map::DrawObjects_5C3730()
 MATCH_FUNC(0x5C40B0)
 void C_diam_map::Mark_5C40B0(short x, short y, unsigned char color, short shape, DmObj* obj)
 {
-#ifndef MATCHED_NATIVE
     if (obj->object_state_48 == 0 && obj->master_08->type_04 == 0x50 && obj->f218 == 0.0f) {
         if (!obj->owner_0c->V1C(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c))
             return;
@@ -534,10 +520,8 @@ void C_diam_map::Mark_5C40B0(short x, short y, unsigned char color, short shape,
     if (((TRIBE_World*)world_f8)->field_28a && id == 0x68 && obj->garrison_1f0 > 0)
         sh = 4;
     Mark_4450E0(x, y, color, sh, obj);
-#endif
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C41F0)
 void C_diam_map::DrawX_5C41F0(short sx16, short sy16, int color, short size)
 {
@@ -554,12 +538,10 @@ void C_diam_map::DrawX_5C41F0(short sx16, short sy16, int color, short size)
     area_20->SpanLine_4611D0((short)(sx - size), (short)(sy - size), (short)(sx + size), (short)(sy + size), color);
     area_20->SpanLine_4611D0((short)(sx + size), (short)(sy - size), (short)(sx - size), (short)(sy + size), color);
 }
-#endif
 
 MATCH_FUNC(0x5C42D0)
 void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char color)
 {
-#ifndef MATCHED_NATIVE
     unsigned char c = 0;
     DmRow* row = &rows_130[width_134 - x + y - 1];
     if (!row->used_02)
@@ -661,7 +643,6 @@ void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char col
                     area_20->SetPixel_460F20(px + i, py + l, color_15c);
         }
     }
-#endif
 }
 
 MATCH_FUNC(0x5C47C0)
@@ -716,7 +697,6 @@ void C_diam_map::DrawGatherer_5C47E0(DmObj* obj, unsigned char color, int c2, in
 MATCH_FUNC(0x5C4880)
 void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, int flag)
 {
-#ifndef MATCHED_NATIVE
     int kind = 0;
     if (!obj->tile_1c)
         return;
@@ -793,10 +773,8 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
         ((DmSelfVt*)this)->Plot_104(px, py, color, 2, obj);
         break;
     }
-#endif
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C4B20)
 int C_diam_map::LeftDown_5C4B20(int a1, int a2, int a3, int a4)
 {
@@ -808,9 +786,7 @@ int C_diam_map::LeftDown_5C4B20(int a1, int a2, int a3, int a4)
         return r;
     return Slot40_5DE9E0(a1, a2, a3, a4);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C4B90)
 int C_diam_map::RightDown_5C4B90(int a1, int a2, int a3, int a4)
 {
@@ -822,9 +798,7 @@ int C_diam_map::RightDown_5C4B90(int a1, int a2, int a3, int a4)
         return r;
     return Slot45_5DEB80(a1, a2, a3, a4);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5C4C00 — minimap click by the game's command mode (+0x1DC), map tile from
 // 0x445560: 0 (right button only) and 0x6F send the selection queries' objects
 // to the tile (command 0x78); 0x6D adds a view marker (0x5C53E0 while a4 is set
@@ -949,4 +923,3 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
     g_game_6645c4->slot_004(0, 0);
     return 1;
 }
-#endif

@@ -17,7 +17,6 @@ TRIBE_Action_Heal* TRIBE_Action_Heal::Init_542A50(int a1, PTRINT a2)
 
 // 0x542A80 — ctor (unit, type, target): base action 0x409600(unit, 1), vptr
 // 0x6287CC, code 0x69; aims at the target and takes its position as goal.
-#ifndef MATCHED_NATIVE
 class T542A80Target {
 public:
     char pad_00[0x38];
@@ -51,7 +50,6 @@ C_vt6287CC_542A80::C_vt6287CC_542A80(PTRINT unit, PTRINT type, T542A80Target* ta
     y_24 = target->y_3c;
     z_28 = target->z_40;
 }
-#endif
 
 // 0x542B00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6287CCf;
@@ -87,7 +85,6 @@ void TRIBE_Action_Heal::Activate_542B40(char a)
 // point (0x4073F0) / to the target (0x407460, range from player attribute
 // 0x5A or 0.1) on the +0x34 list (state 0xD when it cannot be built); 6 / 7
 // set the unit's task from the type (+0x34 / +0x38) and 7 pings +0x44.
-#ifndef MATCHED_NATIVE
 class T542B80Res { public: char pad_000[0x168]; float range_168; };
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 #include "ui/C_vt621200.hpp"   // folded: T542B80Master, T48CAE0Unit
@@ -157,7 +154,6 @@ void TRIBE_Action_Heal::SetState_542B80(unsigned char s)
         return;
     }
 }
-#endif
 
 // 0x542E00 — vtable +0x28 update: drop a vanished target (state 3), a
 // vanished +0x1C target, a target not in state 2 or below half (+0x30 < 0.5);
@@ -167,7 +163,6 @@ void TRIBE_Action_Heal::SetState_542B80(unsigned char s)
 // and is close (0.1 or player attribute 0x5A, or 0.5), then works it by
 // world dt * type rate * +0x30 rate * attribute 0x59 (slot +0x94: 1 done ->
 // 3, 2 full -> report, state 2). 13 reports 0x1F9/0x25B, state 2, ret 3.
-#ifndef MATCHED_NATIVE
 class RGE_Action_Object;
 #include "engine-late/C_vt62D238.hpp"   // folded: T542E00World
 class T542E00Res { public: char pad_000[0x164]; float rate_164; float range_168; };
@@ -279,7 +274,6 @@ char TRIBE_Action_Heal::Update_542E00()
     }
     return 0;
 }
-#endif
 
 // 0x543160 — vtable +0x34: follow target t (kept when already moving to it
 // in state 4/6/7): aim at its position, then vtable +0x1C(1).

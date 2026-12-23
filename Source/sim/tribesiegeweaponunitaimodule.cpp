@@ -7,7 +7,6 @@
 #include "app/C_vt61CE24.hpp"
 #include "ui/C_cluster_494560.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T62A7F0Type
 // +0x16 unit class
 class T62A7F0Unit {               // the +0x04 unit
@@ -229,4 +228,3 @@ int TribeSiegeWeaponUnitAIModule::Notify_589310(S62ANote* n, unsigned long t)
     }
     return Notify_417A40((struct S417A40Notify*)n, t);
 }
-#endif

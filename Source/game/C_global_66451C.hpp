@@ -7,12 +7,11 @@
 // 0x428470), C_cluster_42AEE0 (0x42AE50/0x42AF40/0x42AF60), S42D1D0
 // (0x42AE00/0x42D1D0), S432Accessors (0x432060..0x432CB0), S431680 and the
 // +0x15F8/+0x15FC forwarders (0x425650..0x4266B0) views.
-// Guest pointer fields use GPTR() so the native host keeps guest offsets.
+// Guest pointer fields use * so the native host keeps guest offsets.
 #pragma once
 #include "ptrint.h"
 
 #include "Function.hpp"
-#include "guest_ptr.hpp"
 
 class TCommandLog;
 class TCommandQueue;
@@ -125,12 +124,12 @@ struct R3658Row {
 class TCommunications_Handler {
 public:
     char pad_00[0x4];
-    GPTR(char) hostOptions_4;           // +0x04 host options block (0x42FAE0)
+    char* hostOptions_4;           // +0x04 host options block (0x42FAE0)
     int field_8;                  // +0x08 (= 1 after an unlink to level 2/3, 0x42C2A0)
     int field_c;                  // +0x0C
     int field_10;                 // +0x10
     char pad_14[0x18 - 0x14];
-    GPTR(TChatLog) chatLog_18;       // +0x18 0x664524 player table (0x42A630 -> 0x422D70)
+    TChatLog* chatLog_18;       // +0x18 0x664524 player table (0x42A630 -> 0x422D70)
     int isHost_1c;                 // +0x1C (0x42D5B0)
     int field_20;                 // +0x20
     char buf_24[0xfc5 - 0x24];    // +0x24 receive buffer (0xFA0 bytes + NUL, 0x427200)
@@ -167,8 +166,8 @@ public:
     unsigned long field_12bc;     // +0x12BC
     unsigned long bytesTx_12c0;     // +0x12C0 bytes sent (0x42B1C0)
     unsigned long field_12c4;     // +0x12C4
-    GPTR(char) names_12c8;        // +0x12C8 player-name table, 0x80-byte rows (0x42F130)
-    GPTR(char) field_12cc;        // +0x12CC second name table, 0x80-byte rows (0x42F130)
+    char* names_12c8;        // +0x12C8 player-name table, 0x80-byte rows (0x42F130)
+    char* field_12cc;        // +0x12CC second name table, 0x80-byte rows (0x42F130)
     int time_12d0;               // +0x12D0
     int sessionStatus_12d4;               // +0x12D4 session status (0x42D020)
     unsigned short count_12d8;    // +0x12D8 player/slot count
@@ -204,21 +203,21 @@ public:
     int state_157c[20];           // +0x157C per-player route state, 0x42 waiting / 0x45 timed out (0x431CE0)
     int field_15cc;               // +0x15CC (0x431CE0)
     unsigned long caps_15d0[6];   // +0x15D0 player caps (0x42EFD0)
-    GPTR(TCommandQueue) cmdQueue_15e8; // +0x15E8 0x7D0 object (0x437100)
-    GPTR(TCommandQueue) command_queue_15ec; // +0x15EC second record table (0x425490)
-    GPTR(S434530) lobby_15f0; // +0x15F0 game-settings source (0x434530 fills a 0x158 block)
+    TCommandQueue* cmdQueue_15e8; // +0x15E8 0x7D0 object (0x437100)
+    TCommandQueue* command_queue_15ec; // +0x15EC second record table (0x425490)
+    S434530* lobby_15f0; // +0x15F0 game-settings source (0x434530 fills a 0x158 block)
     char pad_15f4[0x15f8 - 0x15f4];
-    GPTR(TCommSpeedControl) turnTiming_15f8;     // +0x15F8 0x1168 object (0x438120)
-    GPTR(TSyncChecker) syncCheck_15fc;    // +0x15FC 0x7F4 object (0x439CB0)
+    TCommSpeedControl* turnTiming_15f8;     // +0x15F8 0x1168 object (0x438120)
+    TSyncChecker* syncCheck_15fc;    // +0x15FC 0x7F4 object (0x439CB0)
     char pad_1600[0x1604 - 0x1600];
-    GPTR(TDPlayErrorReporter) errors_1604;     // +0x1604 0x8 error reporter (0x424BC0)
+    TDPlayErrorReporter* errors_1604;     // +0x1604 0x8 error reporter (0x424BC0)
     char pad_1608[0x160c - 0x1608];
     PTRINT log_160c;               // +0x160C log handle (0x4378C0)
-    GPTR(TCommandLog) cmdLog_1610; // +0x1610 command log / replay recorder (0x423AC0) [mD]
+    TCommandLog* cmdLog_1610; // +0x1610 command log / replay recorder (0x423AC0) [mD]
     unsigned int last_settings_check_1614;      // +0x1614 world time of the last settings check (0x426420)
     unsigned char field_1618;     // +0x1618
     char pad_1619[0x1650 - 0x1619];
-    GPTR(C_dlg_45C880) voteDlg_1650; // +0x1650 dialog (0x4254F0)
+    C_dlg_45C880* voteDlg_1650; // +0x1650 dialog (0x4254F0)
     char pad_1654[0x17e4 - 0x1654];
     int recvFile_17e4;               // +0x17E4 file handle (-1 = closed)
     unsigned int recvSize_17e8;      // +0x17E8 size of the file being received (0x431760)
@@ -266,8 +265,8 @@ public:
     char pad_1dcd[0x1dd0 - 0x1dcd];
     int field_1dd0;               // +0x1DD0
     int pending_rows_1dd4;               // +0x1DD4 pending rows (0x42B300)
-    GPTR(S42AF60Row) rows_1DD8;   // +0x1DD8, 0x38-byte rows
-    GPTR(R42AE50Row18) rows_1DDC; // +0x1DDC, 0x18-byte rows
+    S42AF60Row* rows_1DD8;   // +0x1DD8, 0x38-byte rows
+    R42AE50Row18* rows_1DDC; // +0x1DDC, 0x18-byte rows
     int expectedSerial_1de0[10];               // +0x1DE0
     char pad_1e08[0x1e30 - 0x1e08];
     unsigned char sharedDirty_1e30;     // +0x1E30
@@ -302,7 +301,7 @@ public:
     unsigned int playerTurn_203c[10];  // +0x203C per-player state (0x425570)
     int field_2064;               // +0x2064
     int com_initialised_2068;               // +0x2068 COM initialised (0x426110)
-    GPTR(char) closeDlg_206c;        // +0x206C 0xA50 close-game dialog (0x431DA0)
+    char* closeDlg_206c;        // +0x206C 0xA50 close-game dialog (0x431DA0)
     int field_2070;               // +0x2070
     char pad_2074[0x20bc - 0x2074];
     int field_20bc;               // +0x20BC

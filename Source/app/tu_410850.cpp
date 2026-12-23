@@ -49,5 +49,5 @@ void __cdecl C_vt61D524::Log_4108A0(C_vt61D524* self, char* fmt, ...)
 {
     char* buf = (char*)self + 0xcec;
     vsprintf_5FD11E(buf, fmt, (char*)&fmt + 4);
-    ((Fn4378C0_3)sub_4378C0)(self, (const char*)0x64d2b8, buf);
+    ((Fn4378C0_3)sub_4378C0)(self, (const char*)ADDR(0x64d2b8), buf);
 }

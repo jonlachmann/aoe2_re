@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_cluster_473C10.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -37,7 +38,6 @@ extern float g_save_version_6611fc;
 // Type 30 (moving) = RGE_Master_Moving_Object (ui/C_vt621110.hpp), type 40 (action) =
 // RGE_Master_Action_Object (ui/C_vt620C7C.hpp, with its action list TMasterActList).
 
-#ifndef MATCHED_NATIVE
 #include "ui/rge_master_action_object_shared.hpp"   // TMasterCtorCalls, TMasterCtorCalls4
 #define TMASTER_COPY_BASE(B, FN) \
     class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
@@ -72,10 +72,10 @@ public:
 };
 
 #define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
+    class B { public: B(void* f, PTRINT a2, PTRINT a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
     B::~B() {}
 #define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
+    class B { public: B(int fd, void** tbl, PTRINT a3, PTRINT a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
     B::~B() {}
 TMASTER_READ_BASE(TMasterReadBase10, ReadCtor10)
 TMASTER_READ_BASE(TMasterReadBase20, ReadCtor20)
@@ -88,9 +88,9 @@ TMASTER_TBL_BASE(TMasterTblBase30, TblCtor30)
 TMASTER_TBL_BASE(TMasterTblBase40, TblCtor40)
 TMASTER_TBL_BASE(TMasterTblBase50, TblCtor50)
 #define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
+    class C : public B { public: C(void* f, PTRINT a2, PTRINT a3, int a4, int rd); };
 #define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
+    class C : public B { public: C(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld); };
 TMASTER_READ_CTOR(TMasterRead40_473D40, TMasterReadBase30)
 TMASTER_TBL_CTOR(TMasterTbl40_473DC0, TMasterTblBase30)
 TMASTER_READ_CTOR(TMasterRead20_4748B0, TMasterReadBase10)
@@ -103,13 +103,11 @@ TMASTER_READ_CTOR(TMasterRead60_476C20, TMasterReadBase50)
 TMASTER_TBL_CTOR(TMasterTbl60_476CA0, TMasterTblBase50)
 TMASTER_READ_CTOR(TMasterRead30_477380, TMasterReadBase20)
 TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
-#endif
 
 // 0x474050 — text-read the type-40 (action) record after the type-30 read;
 // the action list comes from the world table, +0xfc = first entry with +4 set.
 #include "sim/S589AF0.hpp"   // the action list's entries (RGE task)
 
-#ifndef MATCHED_NATIVE
 // 0x475980 — type-50 dtor body (vtable 0x620E50): free the two attack arrays,
 // then run the type-40 dtor body 0x474250.
 #include "types/ui/TMasterDtorCalls.h"
@@ -120,7 +118,6 @@ TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
 // the attack/armour entry whose class is the next byte. Other ids go to the
 // type-40 slot 0x474550 (RGE_Master_Action_Object::Add_474550).
 
-#endif
 
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
 // +0x11C object is saved as its +0x72 id (-1 when absent).
@@ -129,12 +126,10 @@ struct TMasterId72 {
     short id_72;                  // +0x72
 };
 
-#ifndef MATCHED_NATIVE
 // 0x4769B0 / 0x476A90 — type-25 master record factory and clone.
 // The returned pool object is a vtable-0x6205D0 unit; slot +0x2EC (index 187)
 // takes the type record, world, x, y, a5 and the target as stack args.
 
-#endif
 
 #include "ui/S4781E0Entry.hpp"
 #include "ui/C_vt621200.hpp"
@@ -192,7 +187,6 @@ typedef int (__cdecl* TMasterScan8s)(void* f, char* fmt, short*, short*, short*,
 // 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
 
 // 0x476F60 — install the vtable at 0x621028 then forward.
-extern char g_vt_621028;
 
 #include "ui/C_vt620C7C_views.hpp"   // forwarder views shared with host/matched_pe_aliases.cpp
 
@@ -239,16 +233,14 @@ extern T47AC40List* g_draw_list_7407b0;
 extern double g_dbl_0_61c690;
 extern double g_dbl_1_61c948;
 
-#ifndef MATCHED_NATIVE
 // 0x476B30 — type-60 copy ctor (vtable 0x621028).
 MATCH_FUNC(0x476B30)
 TMasterCopy60_476B30::TMasterCopy60_476B30(void* src, int copy) : TMasterCopyBase50(src)
 {
-    *(int*)this = 0x621028;
+    SET_VTABLE(this, 621028);
     if (copy)
         ((RGE_Master_Missile_Object*)this)->Copy_476D20((RGE_Master_Missile_Object*)src);
 }
-#endif
 
 MATCH_FUNC(0x476B90)
 RGE_Master_Missile_Object* RGE_Master_Missile_Object::D_476B90(int flags)
@@ -259,41 +251,35 @@ RGE_Master_Missile_Object* RGE_Master_Missile_Object::D_476B90(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x476BB0 — type-60 load ctor (vtable 0x621028).
 MATCH_FUNC(0x476BB0)
 TMasterLoad60_476BB0::TMasterLoad60_476BB0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase50(fd, tbl2, tbl3)
 {
-    *(int*)this = 0x621028;
+    SET_VTABLE(this, 621028);
     if (load)
         ((RGE_Master_Missile_Object*)this)->Load_476D90(fd, tbl2, tbl3);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x476C20 — type-60 text-read ctor (vtable 0x621028).
 MATCH_FUNC(0x476C20)
 TMasterRead60_476C20::TMasterRead60_476C20(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TMasterReadBase50(f, a2, a3, a4)
 {
-    *(int*)this = 0x621028;
+    SET_VTABLE(this, 621028);
     if (rd)
         ((RGE_Master_Missile_Object*)this)->Read_476E20(f, a2, a3, a4);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x476CA0 — type-60 table-load ctor (vtable 0x621028).
 MATCH_FUNC(0x476CA0)
 TMasterTbl60_476CA0::TMasterTbl60_476CA0(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase50(fd, tbl, a3, a4)
 {
-    *(int*)this = 0x621028;
+    SET_VTABLE(this, 621028);
     if (ld)
         ((RGE_Master_Missile_Object*)this)->Load_476EC0(fd, tbl, a3, a4);
 }
-#endif
 
 // 0x476D20 — copy the type-60 record from src after the base copy.
 MATCH_FUNC(0x476D20)
@@ -365,7 +351,7 @@ int RGE_Master_Missile_Object::Load_476EC0(int fd, void** tbl, PTRINT a3, PTRINT
 MATCH_FUNC(0x476F60)
 void RGE_Master_Missile_Object::Dtor_476F60()
 {
-    *(void**)this = &g_vt_621028;
+    SET_VTABLE(this, 621028);
     Dtor_475980();
 }
 

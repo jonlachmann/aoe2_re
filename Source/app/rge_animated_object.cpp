@@ -10,7 +10,6 @@
 
 extern float g_flt_flt_max_61dd2c;
 
-#ifndef MATCHED_NATIVE
 // 0x419FA0 — constructor: base 0x526890(a1..a5, 0), then this class's vtable
 // (0x61DA40); a6 != 0 also runs the 0x41A210 setup with a1..a5. A real C++
 // ctor (EH state 0 after the base); the base dtor is non-virtual so no
@@ -26,13 +25,10 @@ public:
     T_419FA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     void Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
 // vtable (0x61DA40); a3 != 0 also runs the 0x41A280 load.
 #include "app/T_41A160.hpp"
-#endif
 
 // 0x41A210 — slot +0x2E8 init: base init 0x526E10, object kind 0x14, then
 // create the sprite (slot +0x238) and reset the graphic (slot +0x40) when
@@ -44,10 +40,8 @@ public:
 #include "sim/C_vt627094.hpp"   // folded: C_vt61DA40_Init
 #undef V41A210_S8
 
-#ifndef MATCHED_NATIVE
 // 0x41A280 — load: base 0x526FD0(fd, a2), object kind 0x14, then +0xA4.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-#endif
 
 // 0x41A2C0 — slot +0x24 update override: base update 0x529640, then the
 // state 3/4 transitions and the random retarget between owner ids +0x18/+0x1C.
@@ -82,9 +76,7 @@ public:
     virtual void SetState_64(int s);
 };
 
-#ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
 #include "app/C_cluster_41A150.hpp"
-#endif
 
 #undef V41A210_S8
 
@@ -135,11 +127,9 @@ public:
     int HasActionType_4060B0(int a1);
 };
 
-#ifndef MATCHED_NATIVE
 // 0x407D50 — unit load ctor: base 0x48C0B0(fd, a2, 0), then the unit's own
 // saved fields (0x407ED0) when a3 is set.
 #include "app/T_407D50.hpp"
-#endif
 
 extern float g_save_version_6611fc;
 
@@ -205,7 +195,6 @@ extern float g_flt_quarter_pi_620b10;
 // 0x48D550 — after the update: mark this unit in the obstruction map
 // (g_object_manager_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
-#ifndef MATCHED_NATIVE
 
 // 0x48D580 — vtable +0x134: can this unit stand at (x, y)? The tile must be
 // on the map and visible to the owner; then scan the obstruction map with
@@ -231,9 +220,7 @@ extern int g_scan_count_66e3f4;
 // before the owner chain); the rest matches.
 // W8: not retried (scheduler priority, see 0x48D580). Park with 0x48D580.
 extern int g_skip_id_66dfcc;
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 struct T48DC00Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
@@ -249,7 +236,6 @@ extern int g_path_arg7_73e28c;
 extern int g_path_arg8_73e290;
 extern int g_path_arg9_73e294;
 
-#endif
 
 // 0x48E120 — vtable +0x1DC: first tile on the line whose terrain is a4 or a5
 // and (a6 == 1) is standable -> out, 1; else 0.
@@ -258,10 +244,8 @@ struct T48E120Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
-#endif
 #include "ui/C_cluster_4A6990.hpp"
 // 0x48E5C0 — vtable +0x1FC: copy the current path's point list into a new
 // list; *out gets the last path node's +0x18 value.
@@ -278,20 +262,17 @@ struct T48E9F0Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 // once and reuses it: fld z; ... fld st(1); fmul st(2) / fld st(0); fmulp),
 // plus edx/ecx swaps in the second GetAt call and the flag updates. Tried: a
 // float dz local, field = g | field forms, volatile flags.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 #include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
 #include "app/T48EAE0Pts.hpp"   // T48EAE0Pts
 extern unsigned int g_path_category_bit0_6219a8;
 extern unsigned int g_path_category_bit1_6219ac;
-#endif
 // x87 shape: `double dz` keeps d.z on the stack for the first length, an
 // inline Z() accessor called twice gives the second square from the stack,
 // and the GetAt index in a named local fixes the scratch-register rotation.
 static inline float Z_48EAE0(const Vector3& v) { return v.z; }
 
-#ifndef MATCHED_NATIVE
 // 0x48F990 — follow the movement path (+0x108, a chain of C_cluster_4A6990
 // segments over world point lists); reached through the slot +0x2A4 jmp at
 // 0x48F980. Count down the wait time (+0x28), measure the target (+0x24, a
@@ -342,7 +323,6 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 #undef P48
 #undef OW48
 #undef CLS48
-#endif
 
 // Distance from the unit to a point (0x52B510) and the map size behind the
 // owner (+0x0C -> +0x8C world -> +0x34 map).
@@ -401,7 +381,6 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "app/S4116E0_4116E0.hpp"
 
 #pragma function(memset)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x419FA0)
 T_419FA0::T_419FA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     : B419FA0(a1, a2, a3, a4, a5, 0)
@@ -409,7 +388,6 @@ T_419FA0::T_419FA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     if (a6)
         Init_41A210(a1, a2, a3, a4, a5);
 }
-#endif
 
 MATCH_FUNC(0x41A030)
 void RGE_Animated_Object::M_41A030(int a, int b, int c, int d)
@@ -506,7 +484,6 @@ void C_cluster_41A150::M_41A150()
     ((T526980*)this)->Init_526980();
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41A160)
 T_41A160::T_41A160(int fd, PTRINT a2, int a3)
     : B41A160(fd, a2, 0)
@@ -514,9 +491,7 @@ T_41A160::T_41A160(int fd, PTRINT a2, int a3)
     if (a3)
         Load_41A280(fd, a2);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x41A1D0 — copy-ctor style init: base 0x526B00(a1..a5), clear +0xA4, then
 // 0x52C190(0).
 MATCH_FUNC(0x41A1D0)
@@ -526,12 +501,10 @@ void RGE_Animated_Object::Init_41A1D0(PTRINT a1, PTRINT a2, int a3, int a4, int 
     field_a4 = 0;
     SetSleep_52C190(0);
 }
-#endif
 
 MATCH_FUNC(0x41A210)
 int RGE_Animated_Object::Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
-#ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
     Init_526E10(a1, a2, a3, a4, a5);
     field_4e = 0x14;
     field_a4 = 0;
@@ -541,11 +514,9 @@ int RGE_Animated_Object::Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a
         sprite_10 = 0;
         ((RGE_Static_Object*)this)->SetGraphic_52A380(((PTRINT)((RGE_Animated_Object*)master_08)->sprite_list_18));
     }
-#endif
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41A280)
 int RGE_Animated_Object::Load_41A280(int fd, PTRINT a2)
 {
@@ -554,7 +525,6 @@ int RGE_Animated_Object::Load_41A280(int fd, PTRINT a2)
     sub_4BE980(fd, &field_a4, 4);
     return 1;
 }
-#endif
 
 MATCH_FUNC(0x41A2C0)
 unsigned char RGE_Animated_Object::Update_41A2C0()
@@ -610,9 +580,7 @@ void RGE_Animated_Object::SetType_41A3E0(PTRINT a1)
 MATCH_FUNC(0x41A3F0)
 void RGE_Animated_Object::AddWorker_41A3F0(int a, int b, int c)
 {
-#ifndef MATCHED_NATIVE
     AddWorker_52B400(a, b, c);
-#endif
 }
 
 MATCH_FUNC(0x41A410)

@@ -6,6 +6,7 @@
 // C_vt61D384 — "ConAI" module (vtable 0x61D384, id 0x3EA): AI module base
 // 0x411450 plus two build lists whose sentinels are C_vt61D380 nodes
 // (+0xF4 and +0x178).
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -30,12 +31,9 @@ public:
     void Other_40bce0();
 };
 
-#ifndef MATCHED_NATIVE
 int SamePos_40B600(const C_vt61D380* a, const C_vt61D380* b);
 
-#endif
 
-#ifndef MATCHED_NATIVE
 
 // 0x40B7D0 — load ctor (a1, fd): AI module base 0x411450 and the two empty
 // build lists, then read the first-list count, the name, origin/size, and
@@ -93,7 +91,6 @@ extern "C" int __cdecl sub_5FCD56(char* s, char* fmt, ...);           // sscanf
 typedef int (__cdecl* FnScan2_40C240)(char* s, char* fmt, char* a, char* b);
 typedef int (__cdecl* FnScan8_40C240)(char* s, char* fmt, float* a, float* b, float* c,
                                       float* d, float* e, float* f, int* g, char* h);
-#endif
 
 // ---- from Source/app/C_vt61CE24.cpp
 #include "sim/C_vt62983C.hpp"
@@ -136,11 +133,9 @@ extern float g_flt_neg1_61c5a8;
 
 #include "app/C_vt61D704.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x407D50 — unit load ctor: base 0x48C0B0(fd, a2, 0), then the unit's own
 // saved fields (0x407ED0) when a3 is set.
 #include "app/T_407D50.hpp"
-#endif
 
 extern float g_save_version_6611fc;
 
@@ -185,7 +180,6 @@ extern float g_flt_quarter_pi_620b10;
 // 0x48D550 — after the update: mark this unit in the obstruction map
 // (g_object_manager_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
-#ifndef MATCHED_NATIVE
 
 extern int g_skip_id_66dfd4;
 extern int g_scan_count_66e3f4;
@@ -196,9 +190,7 @@ extern int g_scan_count_66e3f4;
 // before the owner chain); the rest matches.
 // W8: not retried (scheduler priority, see 0x48D580). Park with 0x48D580.
 extern int g_skip_id_66dfcc;
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 
@@ -212,7 +204,6 @@ extern int g_path_arg7_73e28c;
 extern int g_path_arg8_73e290;
 extern int g_path_arg9_73e294;
 
-#endif
 
 // 0x48E120 — vtable +0x1DC: first tile on the line whose terrain is a4 or a5
 // and (a6 == 1) is standable -> out, 1; else 0.
@@ -220,10 +211,8 @@ extern int g_path_arg9_73e294;
 
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
-#endif
 #include "ui/C_cluster_4A6990.hpp"
 // 0x48E5C0 — vtable +0x1FC: copy the current path's point list into a new
 // list; *out gets the last path node's +0x18 value.
@@ -238,20 +227,17 @@ extern int g_path_arg9_73e294;
 // once and reuses it: fld z; ... fld st(1); fmul st(2) / fld st(0); fmulp),
 // plus edx/ecx swaps in the second GetAt call and the flag updates. Tried: a
 // float dz local, field = g | field forms, volatile flags.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 #include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
 #include "app/T48EAE0Pts.hpp"   // T48EAE0Pts
 extern unsigned int g_path_category_bit0_6219a8;
 extern unsigned int g_path_category_bit1_6219ac;
-#endif
 // x87 shape: `double dz` keeps d.z on the stack for the first length, an
 // inline Z() accessor called twice gives the second square from the stack,
 // and the GetAt index in a named local fixes the scratch-register rotation.
 static inline float Z_48EAE0(const Vector3& v) { return v.z; }
 
-#ifndef MATCHED_NATIVE
 // 0x48F990 — follow the movement path (+0x108, a chain of C_cluster_4A6990
 // segments over world point lists); reached through the slot +0x2A4 jmp at
 // 0x48F980. Count down the wait time (+0x28), measure the target (+0x24, a
@@ -302,7 +288,6 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 #undef P48
 #undef OW48
 #undef CLS48
-#endif
 
 #include "sim/C_vt627844.hpp"
 
@@ -318,10 +303,9 @@ class TRIBE_Combat_Object;
 // 0x53CBC0 — constructor of the 0x627D4C object: base 0x526890(a1..a5, 0),
 // vtable 0x627D4C; a6 != 0 also runs the base init 0x526E10(a1..a5).
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40B6B0)
 T_40B6B0::T_40B6B0(int a1, int a2)
-    : B40B6B0((char*)0x64d250, 0x3ea, a2, a1), field_f0(0), field_174(0)
+    : B40B6B0((char*)ADDR(0x64d250), 0x3ea, a2, a1), field_f0(0), field_174(0)
 {
     field_2fc = -1.0f;
     field_300 = -1.0f;
@@ -331,12 +315,11 @@ T_40B6B0::T_40B6B0(int a1, int a2)
     field_310 = 0;
     list_178.next_6c = &list_178;
     list_178.prev_70 = &list_178;
-    vtbl_00 = (void*)0x61d384;
+    SET_VTABLE(this, 61D384);
     list_f4.next_6c = &list_f4;
     list_f4.prev_70 = &list_f4;
     strcpy(name_1f8, g_str_empty_662BE0);
 }
-#endif
 
 MATCH_FUNC(0x40B7B0)
 C_vt61D384* C_vt61D384::D_40B7B0(int flags)
@@ -347,10 +330,9 @@ C_vt61D384* C_vt61D384::D_40B7B0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40B7D0)
 T_40B7D0::T_40B7D0(int a1, int fd)
-    : B40B6B0((char*)0x64d250, 0x3ea, a1, 0), field_f0(0), field_174(0)
+    : B40B6B0((char*)ADDR(0x64d250), 0x3ea, a1, 0), field_f0(0), field_174(0)
 {
     int len;
     int i;
@@ -364,7 +346,7 @@ T_40B7D0::T_40B7D0(int a1, int fd)
     field_308 = -1;
     field_30c = -1;
     field_310 = 0;
-    vtbl_00 = (void*)0x61d384;
+    SET_VTABLE(this, 61D384);
     list_178.next_6c = &list_178;
     list_178.prev_70 = &list_178;
     sub_4BE980(fd, &field_f0, 4);
@@ -444,9 +426,7 @@ T_40B7D0::T_40B7D0(int a1, int fd)
         list_178.prev_70 = (N40B6B0*)n;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40BCE0)
 T_40BCE0::~T_40BCE0()
 {
@@ -454,9 +434,7 @@ T_40BCE0::~T_40BCE0()
         Clear_40C9D0();
     Clear_40CA20();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x40BD60 — save: count, name, origin/size, then both build lists node by node.
 MATCH_FUNC(0x40BD60)
 int C_vt61D384::Save_40BD60(int fd)
@@ -544,9 +522,7 @@ int C_vt61D384::Save_40BD60(int fd)
     }
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40C240)
 int C_vt61D384::Load_40C240(char* name, int w, int h, float dx, float dy, float dz)
 {
@@ -555,23 +531,23 @@ int C_vt61D384::Load_40C240(char* name, int w, int h, float dx, float dy, float 
         Clear_40C9D0();
     Clear_40CA20();
     strncpy_5FCB40(name_1f8, name, 0x3f);
-    if (strcmp(name_1f8, (char*)0x64d2e4) != 0 && name_1f8[0] != 0) {
+    if (strcmp(name_1f8, (char*)ADDR(0x64d2e4)) != 0 && name_1f8[0] != 0) {
         char c2, c1;
         float y, x, z;
         int d;
         float a4, a5, a6;
         char nm[64];
         char line[0x100];
-        ((FnLog_40C240)Log_40C240)(this, (char*)0x64d2bc, name);
-        sub_5FCE14(line, (char*)0x64d2b8, name_1f8);
-        void* f = fopen_5FCE01(line, (char*)0x64d2b4);
+        ((FnLog_40C240)Log_40C240)(this, (char*)ADDR(0x64d2bc), name);
+        sub_5FCE14(line, (char*)ADDR(0x64d2b8), name_1f8);
+        void* f = fopen_5FCE01(line, (char*)ADDR(0x64d2b4));
         if (f == 0)
             return 0;
         while (fgets_5FCD8A(line, 0x100, f)) {
-            ((FnScan2_40C240)sub_5FCD56)(line, (char*)0x64d2ac, &c1, &c2);
+            ((FnScan2_40C240)sub_5FCD56)(line, (char*)ADDR(0x64d2ac), &c1, &c2);
             if (c1 == '/' && c2 == '/')
                 continue;
-            ((FnScan8_40C240)sub_5FCD56)(line, (char*)0x64d290, &x, &y, &z, &a4, &a5, &a6, &d, nm);
+            ((FnScan8_40C240)sub_5FCD56)(line, (char*)ADDR(0x64d290), &x, &y, &z, &a4, &a5, &a6, &d, nm);
             x += off_2fc;
             y += off_300;
             z += off_304;
@@ -585,16 +561,15 @@ int C_vt61D384::Load_40C240(char* name, int w, int h, float dx, float dy, float 
             }
         }
         fclose_5FCD00(f);
-        if (strstr_5FCC80(name_1f8, (char*)0x64d288))
+        if (strstr_5FCC80(name_1f8, (char*)ADDR(0x64d288)))
             unlink_5FCC68(name_1f8);
     } else {
         if (name_1f8[0] == 0)
-            strcpy(name_1f8, (char*)0x64d280);
-        ((FnLog2_40C240)Log_40C240)(this, (char*)0x64d258);
+            strcpy(name_1f8, (char*)ADDR(0x64d280));
+        ((FnLog2_40C240)Log_40C240)(this, (char*)ADDR(0x64d258));
     }
     return 1;
 }
-#endif
 
 MATCH_FUNC(0x40C520)
 char* S40GetBulk::Get_40C520()
@@ -638,7 +613,6 @@ void C_vt61D384::Shift_40C530(int w, int h, float dx, float dy, float dz)
     Clear_40C9D0();
 }
 
-#ifndef MATCHED_NATIVE
 // 0x40C720 — slot: set +0x78 of the first-list node at key's position.
 MATCH_FUNC(0x40C720)
 void C_vt61D384::SetAt_40C720(C_vt61D380* key, int v)
@@ -650,9 +624,7 @@ void C_vt61D384::SetAt_40C720(C_vt61D380* key, int v)
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x40C770 / 0x40C7F0 — take the first-list node matching key (or at x,y):
 // clear its +0x74/+0x78, return its +0x0C value after setting it to -1, and
 // count +0x7C down when flag == 1; -1 when none matches.
@@ -672,9 +644,7 @@ int C_vt61D384::Take_40C770(C_vt61D380* key, int flag)
     }
     return -1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40C7F0)
 int C_vt61D384::TakeAt_40C7F0(float x, float y, int flag)
 {
@@ -691,9 +661,7 @@ int C_vt61D384::TakeAt_40C7F0(float x, float y, int flag)
     }
     return -1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x40C880 / 0x40C8B0 — slots: count the 0x40C8E0 node's +0x7C down / up n times.
 MATCH_FUNC(0x40C880)
 void C_vt61D384::Dec_40C880(int a1, int a2, int n)
@@ -703,9 +671,7 @@ void C_vt61D384::Dec_40C880(int a1, int a2, int n)
         for (int i = n; i > 0; i--)
             p->M_40B680();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40C8B0)
 void C_vt61D384::Inc_40C8B0(int a1, int a2, int n)
 {
@@ -714,9 +680,7 @@ void C_vt61D384::Inc_40C8B0(int a1, int a2, int n)
         for (int i = n; i > 0; i--)
             p->Inc_40B670();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x40C8E0 — node at (x, y) (float bits passed as ints) in the first list,
 // else in the second; 0 when none.
 MATCH_FUNC(0x40C8E0)
@@ -731,7 +695,6 @@ C_vt61D380* C_vt61D384::Find_40C8E0(int a1, int a2)
             return n;
     return 0;
 }
-#endif
 
 // 0x40C980 — second-list node at (x, y), else 0.
 MATCH_FUNC(0x40C980)

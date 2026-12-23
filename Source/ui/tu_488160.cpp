@@ -21,7 +21,6 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;                     // data file version
 
-#ifndef MATCHED_NATIVE
 // 0x46A700 — unit group (vtable 0x620A64) constructor: base 0x488160, then
 // the +0x130 path list (0x469570), the +0x174 rank groups (0x46A260), the
 // +0x340 saved formation (0x43F8B0), the +0x34C order record and the +0x370
@@ -43,7 +42,6 @@ S4A6930::S4A6930()
 {
     Init_4A6930();
 }
-#endif
 
 // ---- from Source/ui/free_ui.cpp
 // free_ui — ui-region free functions migrated from Source/simple.
@@ -89,9 +87,7 @@ extern int g_path_cost_table_66f64c[];
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
-#endif
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 
@@ -127,7 +123,6 @@ extern PTRINT g_galloc_buf_66db6c;
 // 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
-#ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
 extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
@@ -141,7 +136,6 @@ extern int g_fade_start_73fe5c;                  // start time
 extern float g_fade_duration_sq_73fe54;                // duration squared
 extern int g_fade_percent_73fe50;                  // percent
 
-#endif
 
 // ---- from Source/ui/C_vt6218FC.cpp
 // C_vt6218FC — vtable class 0x6218FC. Authoritative owner TU for the base
@@ -183,14 +177,11 @@ class TUGOrder;
 #include "gfx/TUGVec.hpp"   // TUGVec
 #include "gfx/TUGRec.hpp"   // TUGRec
 
-#ifndef MATCHED_NATIVE
 static inline int Grp46AB90(RGE_Action_Object* u) { return u->group_id_78; }
-#endif
 
 // 0x46B270 — per-tick group update (slot +0xA8): steer and turn the group,
 // re-lay the formation when members change, run the current order, then
 // drive each member to its formation slot and age the per-unit records.
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49B030.hpp"
 #include "ui/C_cluster_46BF90.hpp"
 #include <math.h>
@@ -212,7 +203,6 @@ static inline float Z46B270(const Vector3& v) { return v.z; }
 // through inline accessors (accgreedy, two sites).
 static inline int* Ids46B270(RGE_Unit_Group* p) { return p->ids_D8; }
 static inline TUGRec* Recs46B270(RGE_Unit_Group* p) { return p->recs_DC; }
-#endif
 
 #include "app/S48F970Get.hpp"   // T48F970: the folded 0x48F970 getter
 
@@ -223,9 +213,7 @@ static inline TUGRec* Recs46B270(RGE_Unit_Group* p) { return p->recs_DC; }
 // The x/z shift goes through an inline helper taking the copy by reference:
 // that keeps pos x/z re-read for the draw call (a plain `p.x += pos_04[0]`
 // CSEs them into stack temps).
-#ifndef MATCHED_NATIVE
 static inline void AddXZ46BC20(Vector3& p, const float* a) { p.x += a[0]; p.z += a[2]; }
-#endif
 
 // 0x46BCE0 — add member id (rank group arg a2): skip unknown / unranked
 // units and existing members, grow the arrays (10 first, then doubling),
@@ -265,11 +253,9 @@ static inline int Far_46C770(float d, PTRINT st)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
 static inline float Z46C980(const Vector3& v) { return v.z; }
 extern Vector3 g_zero_vec_66f630;
 extern unsigned int g_group_flag_bit2_620960;
-#endif
 
 // 0x46CE10 — recompute the group statistics. Members that are gone, have no
 // AI, are dead (hp < 1) or belong to another player leave the group (0x46BE70;
@@ -318,13 +304,11 @@ extern int g_order_pair_ids_66c9b8[2];
 
 #include "gfx/TUGPoint.hpp"   // TUGPoint
 
-#ifndef MATCHED_NATIVE
 #include "gfx/TUGPath46DEF0.hpp"   // TUGPath46DEF0
 #include "ui/C_vt622368.hpp"   // folded: TUGPlayer46DEF0
 static inline float Dist46DEF0(TUGPath46DEF0* p) { return p->dist_18; }
 static inline float Z46DEF0(const Vector3& v) { return v.z; }
 
-#endif
 
 // 0x46E2D0 — attack target (resolved through 0x472420) from (x, z): a world
 // group re-targeting the same object does nothing; otherwise drop the old
@@ -364,7 +348,6 @@ extern int g_sort_ids_66cb48[];
 extern int g_sorted_count_66d9c8;
 extern int g_sorted_ids_66d9cc[];
 
-#ifndef MATCHED_NATIVE
 // 0x46FE80 — order the whole group (order, target t or point (x, z), range
 // flag): record the target / point, path the nearest member (+0xB8) there
 // (the unit-class pathfinder 0x483F00, else the 0x66FA50 tile search) into a
@@ -383,9 +366,7 @@ static inline void Assign46FE80(Vector3& d, const Vector3& s) { d = s; }
 static inline TUGOrd46FE80* Ord46FE80(RGE_Unit_Group* g) { return (TUGOrd46FE80*)&g->target_34C; }
 static inline RGE_Static_Object* NB46FE80(RGE_Unit_Group* g) { return (RGE_Static_Object*)g->nearest_B8; }
 static inline float Hyp46FE80(float a, float b) { return (float)sqrt(a * a + b * b); }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4701F0 — steer member id (record i) to its formation slot s: settle it
 // when it is on the point, drop units that can't join (0x46C4B0 == 0), path
 // it there (0x4A7720 to the point, then up to 4 steps further along the
@@ -397,7 +378,6 @@ extern int g_saved_ids_66d654[];
 extern char g_path_finder_66FA50;
 extern float g_flt_3_6209e8;   // 3.0f (a literal divisor becomes a multiply)
 extern float g_flt_5_6209ec;   // 5.0f (the literal compare schedules differently)
-#endif
 
 #include "ui/C_cluster_4A6990.hpp"   // folded: T48E5C0Node, TUGA8
 #include "game/T5E2CF0Obj1E4.hpp"   // world +0x1E4 formation planner
@@ -465,7 +445,6 @@ extern int g_pick_count_66d4bc;
 // scaled by the frame time, then copy the 0x30-byte +0x34 block onto +0x04.
 struct TUG30 { int v[12]; };
 
-#ifndef MATCHED_NATIVE
 // 0x488930 — per-tick path following of the +0xA8 order list (Tick_488850):
 // count down the order's wait timer; then (at most 20 passes) take the order's
 // path (+0x10, else by id), advance its step and update the state: 4/5 at the
@@ -547,7 +526,6 @@ static inline TFlags20 PathFlags488930(TUGPath_488930* p) { return p->flags_20; 
 // return 0;`) instead of goto reset_ret1 / fail_ret0.
 #undef ORD
 #undef POS
-#endif
 
 #undef ORD
 #undef POS
@@ -588,7 +566,6 @@ public:
     char pad_08[0x34 - 0x08];
 };
 
-#ifndef MATCHED_NATIVE
 // 0x488160 — base constructor of the vtable-0x6218FC group object: clear the
 // two position vectors and six 3-int subobjects, set the radius/period floats
 // to FLT_MAX, allocate the +0xA8 order list (0x34 bytes), install vtable
@@ -610,7 +587,7 @@ B46A700_488160::B46A700_488160()
     q_88.Clear();
     r_98.Reset();
     f_b0 = 0; f_b4 = 0; f_b8 = 0;
-    *(int*)this = 0x6218fc;
+    SET_VTABLE(this, 6218FC);
     S4A6930* p = new S4A6930;
     r_98.list_a8 = p;
     Vector3 a;
@@ -620,7 +597,6 @@ B46A700_488160::B46A700_488160()
     M_488380(a, b, 1);
     { unsigned int* p = (unsigned int*)&r_98.flags_ac; *p |= g_order_category_bit1_621880; }
 }
-#endif
 
 MATCH_FUNC(0x488310)
 S488310* S488310::Init_488310(int a, int b, int c)
@@ -840,13 +816,8 @@ void RGE_Unit_Group::M_488900()
         Set_98(1, 0);
 }
 
-#ifndef MATCHED_NATIVE
 #define ORD ((TUGOrder*)orders_A8)
-#endif
-#ifndef MATCHED_NATIVE
 #define POS (*(Vector3*)pos_04)
-#endif
-#ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11 (173 -> 126): fp1 dropped (the original reloads ORD->kind_0c), `orders_A8 = no` before `path = np`,
 // one function-level `res`/`tr`. With [esp+X] masked only 28 of ~1300 instructions differ now, the rest of blk is the
 // frame (ours 0x1b0, original 0x1bc: one Vector3 temp shares a slot). Left: (1) the d3 compare copies d2.z into its own
@@ -1286,7 +1257,6 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
     slot_31();
     return 1;
 }
-#endif
 
 // 0x489C60 — p advanced along dir by (+0x6C + +0x78 * dt) * dt.
 // The separate `s *= dt` statement puts the fmul right after the call.

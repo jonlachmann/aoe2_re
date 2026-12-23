@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class T5B5D00Player {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -28,4 +27,3 @@ public:
     unsigned char b154;           // +0x154
     char M_4AD440(int id);
 };
-#endif

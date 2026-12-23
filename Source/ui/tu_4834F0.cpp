@@ -37,7 +37,7 @@ C_cluster_483790* C_cluster_483790::Ctor_4834F0(RGE_Game_World* w, float* costs,
     terrainCount = n;
     if (n > 0) {
         terrainCost = new float[n];
-        memcpy(terrainCost, costs, terrainCount * 4);
+        memcpy(terrainCost, costs, terrainCount * sizeof(*terrainCost));
     } else {
         terrainCost = 0;
     }
@@ -786,7 +786,7 @@ Node483790* C_cluster_483790::NewNode_484DE0(int x, int y, int level, float trav
         n = 0;
     }
     if (!n)
-        n = (Node483790*)operator new(0x2c);
+        n = (Node483790*)operator new(sizeof(Node483790));
     n->travelled = travelled;
     n->x = x;
     n->parent = parent;
@@ -1164,12 +1164,12 @@ MATCH_FUNC(0x485620)
 C_cluster_483790_Res* C_cluster_483790::Analyze_485620(int r1, int r2, char flag)
 {
     int i;
-    mark = (unsigned char**)operator new(width * 4);
+    mark = (unsigned char**)operator new(width * sizeof(void*));
     for (i = 0; i < width; i++) {
         mark[i] = (unsigned char*)operator new(height);
         memset(mark[i], 0, height);
     }
-    block = (unsigned char**)operator new(width * 4);
+    block = (unsigned char**)operator new(width * sizeof(void*));
     for (i = 0; i < width; i++) {
         block[i] = (unsigned char*)operator new(height);
         memset(block[i], 0, height);
@@ -1263,7 +1263,7 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
                         dirs = 8;
                     else if (y > 0 && x < maxX && block[x + 1][y - 1] == bit && occ == (levels[0][x + 1][y - 1].a != 0))
                         dirs = 5;
-                    C_cluster_483790_Run* r = (C_cluster_483790_Run*)operator new(0x1c);
+                    C_cluster_483790_Run* r = (C_cluster_483790_Run*)operator new(sizeof(C_cluster_483790_Run));
                     r->x = x;
                     r->y = y;
                     r->count = 0;

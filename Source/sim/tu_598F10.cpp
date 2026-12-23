@@ -36,7 +36,6 @@ public:
 
 // Scalar deleting destructor wrappers.
 
-#ifndef MATCHED_NATIVE
 // 0x599030 — text-read ctor of vtable 0x62B224: type-10 read ctor 477E20
 // (f, a2, a3, a4, 0) as the EH base, the literal vtable store, then when rd
 // is set the type-10 read 4788C0 and +4=0xF.
@@ -82,7 +81,6 @@ public:
     char pad_00[0xc4];
     TCopy62B224(void* src, int copy);
 };
-#endif
 
 
 MATCH_FUNC(0x598F10)
@@ -122,44 +120,36 @@ TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, RGE_Sprite** tbl2, RGE_Sound** tb
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599030)
 TRead62B224_599030::TRead62B224_599030(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TBase62B224Read(f, a2, a3, a4)
 {
-    *(int*)this = 0x62b224;
+    SET_VTABLE(this, 62B224);
     if (rd) {
         ((RGE_Master_Static_Object*)this)->Read_4788C0(f, a2, a3, a4);
         *((char*)this + 4) = 0xf;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5990B0)
 TTbl62B224_5990B0::TTbl62B224_5990B0(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TBase62B224Tbl(fd, tbl, a3, a4)
 {
-    *(int*)this = 0x62b224;
+    SET_VTABLE(this, 62B224);
     if (ld) {
         ((RGE_Master_Static_Object*)this)->Load_478DD0(fd, tbl, a3, a4);
         *((char*)this + 4) = 0xf;
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599130)
 void* C_vt62B224::Vt_599130(PTRINT a1, int a2, int a3, int a4)
 {
     return new TNew599130(this, a1, a2, a3, a4, 1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5991B0)
 C_vt62B224* C_vt62B224::Clone_5991B0()
 {
     return (C_vt62B224*)new TCopy62B224(this, 1);
 }
-#endif

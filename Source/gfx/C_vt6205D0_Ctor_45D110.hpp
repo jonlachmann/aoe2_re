@@ -5,7 +5,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class C_vt6205D0_LBase {
 public:
     C_vt6205D0_LBase(int fd, PTRINT a2, int a3);   // 0x41A160
@@ -17,4 +16,3 @@ public:
     C_vt6205D0_Ctor_45D110(int fd, PTRINT a2, int a3);
     char pad_04[0xcc - 4];
 };
-#endif

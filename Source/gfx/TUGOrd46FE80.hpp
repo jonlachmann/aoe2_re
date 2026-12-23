@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 // The +0x34C order record (S46A650 layout) with its inline reset.
 struct TUGOrd46FE80 {
     int target_00;                // +0x34C
@@ -19,4 +18,3 @@ struct TUGOrd46FE80 {
         radius_18 = 0;
     }
 };
-#endif

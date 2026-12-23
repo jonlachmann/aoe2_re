@@ -797,8 +797,8 @@ void TSavedGameList::Scan_439030()
     if (count == 0)
         return;
 
-    R438F10* tmp = (R438F10*)calloc_5F8FF0(count_E58, 0x20);
-    records_E54 = (R438F10*)calloc_5F8FF0(count, 0x20);
+    R438F10* tmp = (R438F10*)calloc_5F8FF0(count_E58, sizeof(R438F10));
+    records_E54 = (R438F10*)calloc_5F8FF0(count, sizeof(R438F10));
     h = FindFirstFileA(path, &fd);
     if (h != (void*)-1)
     {

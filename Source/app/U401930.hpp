@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class U401930 {
 public:
     virtual void u_0(); virtual void u_4(); virtual void u_8(); virtual void u_c(); virtual void u_10(); virtual void u_14();
@@ -67,4 +66,3 @@ public:
     float Dist_52B510(float x, float y, float z);
     void ResetReload_435830();
 };
-#endif

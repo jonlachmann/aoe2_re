@@ -13,7 +13,6 @@ public:
 };
 // 0x54CC60 / 0x54CD30 — ctors (saved game / unit): base action 0x4095A0 /
 // 0x409600, vptr 0x629458, code 0x78; +0x40 range (default by difficulty).
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -46,13 +45,11 @@ public:
     unsigned char warned_1000_44;            // +0x44
     unsigned char warned_500_45;            // +0x45
 };
-#endif
 
 // 0x54CFB0 — set state (vtable +0x5C): state 7 (monument held) hides
 // the unit from, then re-reveals it to, every other player, arms the 0x422260
 // countdown unless the world's +0x200 flag is set and announces 0x6D; state
 // 6 reveals it to the others and announces 0x6C (both with the +0x40 time).
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
 #include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 #include "ui/C_vt622368.hpp"   // folded: P54D120
@@ -89,10 +86,8 @@ public:
 // 2026-12-21 wave 4: the world through an inline accessor (scripted lever 2: all four sites, or only the
 // field_200 one) gives the original's Clear/SetBound picks (blk 8 -> MATCH).
 static inline RGE_Game_World* World_54CDE0() { return g_game_6645c4->world_41C; }
-#endif
 
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54CC60)
 C_vt629458_54CC60::C_vt629458_54CC60(int file, PTRINT unit)
     : T54CC60Action(file, unit, 1)
@@ -107,7 +102,6 @@ C_vt629458_54CC60::C_vt629458_54CC60(int file, PTRINT unit)
     if (state_0c == 7)
         g_game_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f2c);
 }
-#endif
 
 MATCH_FUNC(0x54CD10)
 TRIBE_Action_Gen_Wonder_Victory* TRIBE_Action_Gen_Wonder_Victory::D_54CD10(int flags)
@@ -118,7 +112,6 @@ TRIBE_Action_Gen_Wonder_Victory* TRIBE_Action_Gen_Wonder_Victory::D_54CD10(int f
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54CD30)
 C_vt629458_54CD30::C_vt629458_54CD30(PTRINT unit)
     : T54CC60Action(unit, 1)
@@ -145,9 +138,7 @@ C_vt629458_54CD30::C_vt629458_54CD30(PTRINT unit)
     }
     f2c = countdown_40;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54CDE0)
 C_vt629458_54CDE0::~C_vt629458_54CDE0()
 {
@@ -186,7 +177,6 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
                             ((RGE_Action_Object*)unit_08)->id_04, 0);
     }
 }
-#endif
 
 MATCH_FUNC(0x54CF90)
 void TRIBE_Action_Gen_Wonder_Victory::Activate_54CF90(unsigned char v)
@@ -195,7 +185,6 @@ void TRIBE_Action_Gen_Wonder_Victory::Activate_54CF90(unsigned char v)
         SetState_4015F0(2);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54CFB0)
 void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
 {
@@ -228,9 +217,7 @@ void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
     }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x54D120 — update: state 2 waits for the unit (+0x21D clear, then state 6),
 // state 6 for its owner to hold it (unit state 2, then state 7); state 7
 // counts the +0x2C timer down at twice the world rate, mirrors it into the
@@ -281,4 +268,3 @@ char TRIBE_Action_Gen_Wonder_Victory::Update_54D120()
     }
     return 0;
 }
-#endif

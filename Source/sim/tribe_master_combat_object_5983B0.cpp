@@ -7,30 +7,24 @@
 #include "C_vt62B198.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 
-#ifndef MATCHED_NATIVE
 #include "sim/tribe_master_combat_object_tribe_master_combat_object_5983B0_shared.hpp"   // T474D10Calls, TMasterCopyBase50s
 #include "sim/tribe_master_combat_object_tribe_master_combat_object_5983B0_shared2.hpp"   // TMasterCopy70_5979C0
-#endif
 
 // 0x598AA0 — clone this type object: allocate a guest 0x1B8-byte copy and run
 // the type-70 copy ctor 5979C0 with the copy flag set.
 
 // 0x598A20 — slot +0x1C factory: allocate a guest 0x1AC TRIBE_Combat_Object object and
 // run ctor 532CD0 with (this, a1, a2, a3, a4, 1).
-#ifndef MATCHED_NATIVE
 class TNew598A20 {
 public:
     char pad_00[0x1ac];           // TRIBE_Combat_Object object size 0x1AC
     TNew598A20(void* owner, PTRINT a1, int a2, int a3, int a4, int flag);
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x597A40 — type-70 load ctor (vtable 0x62B198): type-50 load ctor 0x474D90
 // (a1, a2, a3, 0) as the EH base, the literal vtable store, then the type-70
 // load 0x597CE0 when the flag is set.
 #include "types/sim/TMasterLoad50_474D90.h"
-#endif
 
 // 0x5981A0 — table-load: base load 0x475720, then copy the combat block from
 // the template tbl[+0x12] when present, then read the entries, +0x17E, +0x194
@@ -290,21 +284,17 @@ void TRIBE_Master_Combat_Object::Save_5988C0(int fd)
     sub_4BEBD0(fd, &displayed_pierce_armor_184, 2);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x598A20)
 void* TRIBE_Master_Combat_Object::Make_598A20(PTRINT a1, int a2, int a3, int a4)
 {
     return new TNew598A20(this, a1, a2, a3, a4, 1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x598AA0)
 TRIBE_Master_Combat_Object* TRIBE_Master_Combat_Object::Clone_598AA0()
 {
     return (TRIBE_Master_Combat_Object*)new TMasterCopy70_5979C0(this, 1);
 }
-#endif
 
 // 0x598B10 — creatable-type placement check at (x, y): run the base check
 // 0x47A080, then (when a10) scan the map tiles within 8 of the point for an

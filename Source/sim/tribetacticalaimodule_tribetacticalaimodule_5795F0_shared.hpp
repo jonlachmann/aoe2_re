@@ -3,11 +3,9 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 // Local views for 0x577890: the target's unit type (+0x08) and RGE_Action_Object slot +0xFC
 // (declared void GetVisibility_407B50 in the owner header; here it returns the stance byte).
 #include "ui/C_vt621200.hpp"   // folded: T577890Type
-#endif
 
 class T577D20Obj {
 public:

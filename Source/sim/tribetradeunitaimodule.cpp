@@ -6,7 +6,6 @@
 #include "S62AExpert.hpp"
 #include <math.h>
 
-#ifndef MATCHED_NATIVE
 
 class C_vt62A298_586A00 : public C_cluster_411D20 {
 public:
@@ -44,9 +43,7 @@ C_vt62A298_586A00::C_vt62A298_586A00(PTRINT a, int b) : C_cluster_411D20(a, b)
     }
     f169 = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 
 // 0x586B30 — slot 53 (notify). 0x20F: 2 when the player's stance beats a
 // percent roll, else handled like 0x1F4. 0x202: retry a class-dependent
@@ -139,4 +136,3 @@ int TribeTradeUnitAIModule::Update_586EF0(int a1)
     }
     return 5;
 }
-#endif

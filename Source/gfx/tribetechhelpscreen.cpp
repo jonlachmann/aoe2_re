@@ -2306,7 +2306,7 @@ int TribeTechHelpScreen::M_453FC0()
         colCount_7f8++;
     if (colCount_7f8 <= 0)
         return 0;
-    cols_7fc = (TTechCol*)calloc_5F8FF0(colCount_7f8, 0x2e8);
+    cols_7fc = (TTechCol*)calloc_5F8FF0(colCount_7f8, sizeof(TTechCol));
     if (cols_7fc == 0)
         return 0;
     for (a = headA_81c; a && i < colCount_7f8; i++, a = a->next) {
@@ -2404,7 +2404,7 @@ int TribeTechHelpScreen::M_453FC0()
         rowCount_800++;
     if (rowCount_800 <= 0)
         return 0;
-    rows_804 = (TTechRow*)calloc_5F8FF0(rowCount_800, 0x405c);
+    rows_804 = (TTechRow*)calloc_5F8FF0(rowCount_800, sizeof(TTechRow));
     if (rows_804 == 0)
         return 0;
     for (r = 0, b = headB_824; b && r < rowCount_800; r++, b = b->next) {
@@ -3101,7 +3101,7 @@ TTechNodeA* TribeTechHelpScreen::BuildBoxes_456470(int a1, int* a2, TTechNodeA* 
 MATCH_FUNC(0x456540)
 TTechNodeA* TribeTechHelpScreen::NewNodeA_456540(int a1, int a2, S5953D0Rec* rec, int kind, PTRINT a5)
 {
-    TTechNodeA* n = (TTechNodeA*)calloc_5F8FF0(1, 0x60);
+    TTechNodeA* n = (TTechNodeA*)calloc_5F8FF0(1, sizeof(TTechNodeA));
     n->f0 = a2;
     n->record_id_4 = rec->field_0;
     n->f18 = rec->f8;
@@ -3147,7 +3147,7 @@ TTechNodeA* TribeTechHelpScreen::NewNodeA_456540(int a1, int a2, S5953D0Rec* rec
 MATCH_FUNC(0x456650)
 TTechNodeB* TribeTechHelpScreen::NewNodeB_456650(int a1, S5953D0Rec* rec, TTechNodeA* parent, int a4)
 {
-    TTechNodeB* n = (TTechNodeB*)calloc_5F8FF0(1, 0x538);
+    TTechNodeB* n = (TTechNodeB*)calloc_5F8FF0(1, sizeof(TTechNodeB));
     n->f0 = a1;
     n->f4 = parent->f0;
     n->fc = rec->field_0;

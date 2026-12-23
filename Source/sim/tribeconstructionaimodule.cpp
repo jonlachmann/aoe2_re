@@ -5,34 +5,29 @@
 // 0x550900 — constructor: base 0x40B6B0(a1, a2) (T_40B6B0,
 // app/C_vt61D384.hpp), clear +0x314, vtable (stored explicitly: the base is
 // not polymorphic).
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61D384.hpp"
 class C_vt6296A0_550900 : public T_40B6B0 {
 public:
     int f314;                     // +0x314
     C_vt6296A0_550900(int a1, int a2);
 };
-#endif
 
 // Scalar deleting destructor wrappers.
 
 // 0x550950 — load constructor: base 0x40B7D0(a1, fd) (T_40B7D0,
 // app/C_vt61D384.hpp), clear +0x314, vtable (the base is not polymorphic, so
 // the vptr is stored explicitly).
-#ifndef MATCHED_NATIVE
 class C_vt6296A0_550950 : public T_40B7D0 {
 public:
     int f314;                     // +0x314
     C_vt6296A0_550950(int a1, int fd);
 };
-#endif
 
 #include "sim/C_cluster_5502B0.hpp"
 
 // 0x5509A0 — 1 unless the area (+0x2FC/+0x300 inside +0x308/+0x30C) is valid
 // and some pending node matches the unit's type (or its tile, for type -1).
 // The original builds an unused local node (0x40B4F0 / 0x40B5E0, EH state 0).
-#ifndef MATCHED_NATIVE
 extern int g_664558;
 class T5509A0Tmp {
 public:
@@ -43,7 +38,6 @@ public:
     T5509A0Tmp* prev_70;          // +0x70
     char pad_74[0x80 - 0x74];
 };
-#endif
 #include "sim/S55SetBulk.hpp"
 #include "vtable.h"
 
@@ -70,7 +64,6 @@ public:
 // spill at [esp+0x24], obj at [esp+0x30]). Tried: permute.py (6x60, no gain),
 // decl order/scope of obj/zone/n/tmp/x/y/count/best, operand order of x1/y1,
 // extra uses of u/this in the loop (no flip).
-#ifndef MATCHED_NATIVE
 class T550C70Item {
 public:
     T550C70Item();                       // 0x40B4F0
@@ -108,18 +101,15 @@ public:
     T5502B0Node* Place_561340(T5502B0Node* u, int a2, int a3, float rad, PTRINT a5, int a6, int a7,
                               int a8, int a9, PTRINT a10, int a11);
 };
-#endif
 static inline int W_550C70(T6296A0List* p) { return p->f308; }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x550900)
 C_vt6296A0_550900::C_vt6296A0_550900(int a1, int a2)
     : T_40B6B0(a1, a2)
 {
     f314 = 0;
-    vtbl_00 = (void*)0x6296a0;
+    SET_VTABLE(this, 6296A0);
 }
-#endif
 
 MATCH_FUNC(0x550930)
 TribeConstructionAIModule* TribeConstructionAIModule::D_550930(int flags)
@@ -130,15 +120,13 @@ TribeConstructionAIModule* TribeConstructionAIModule::D_550930(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x550950)
 C_vt6296A0_550950::C_vt6296A0_550950(int a1, int fd)
     : T_40B7D0(a1, fd)
 {
     f314 = 0;
-    vtbl_00 = (void*)0x6296a0;
+    SET_VTABLE(this, 6296A0);
 }
-#endif
 
 MATCH_FUNC(0x550980)
 void TribeConstructionAIModule::Init_550980()
@@ -156,7 +144,6 @@ void S55SetBulk::SetInt_550990(PTRINT v)
 MATCH_FUNC(0x5509A0)
 int T6296A0List::M_5509A0(T5502B0Node* u)
 {
-#ifndef MATCHED_NATIVE
     if (f2fc > 0.0 && f300 > 0.0 && f308 > f2fc && f30c > f300) {
         if (u->Type_48F970() == 0x2d)
             return 1;
@@ -176,14 +163,12 @@ int T6296A0List::M_5509A0(T5502B0Node* u)
         }
         return 0;
     }
-#endif
     return 1;
 }
 
 MATCH_FUNC(0x550B60)
 void T6296A0List::Line_550B60(T550B60Obj* o, int x0, int y0, int x1, int y1, int* out)
 {
-#ifndef MATCHED_NATIVE
     int dx, dy;
     if (x0 == x1)
         dx = 0;
@@ -210,7 +195,6 @@ void T6296A0List::Line_550B60(T550B60Obj* o, int x0, int y0, int x1, int y1, int
         x += dx;
         y += dy;
     }
-#endif
 }
 
 // 2026-12-21 wave 6 (66 -> 4): the inner bounds test reads f308 through an inline accessor (B5's accx5
@@ -329,7 +313,6 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, PTRINT a3, int a4, in
 MATCH_FUNC(0x551330)
 T551330Node* T6296A0List::AddNode_551330(PTRINT a)
 {
-#ifndef MATCHED_NATIVE
     T551330Node* n = ((T5502B0Info*)ai_314->info_1658)->Dock_55F200(a, f2fc, f300, 1, 2);
     if (n) {
         n->next_6c = &sentinel_178;
@@ -342,7 +325,6 @@ T551330Node* T6296A0List::AddNode_551330(PTRINT a)
         return n;
     }
     f310 = 5;
-#endif
     return 0;
 }
 
@@ -351,7 +333,6 @@ T551330Node* T6296A0List::AddNode_551330(PTRINT a)
 MATCH_FUNC(0x5513B0)
 void T6296A0List::UnitPlaced_5513B0(T5502B0Unit* u, int a)
 {
-#ifndef MATCHED_NATIVE
     for (T5502B0Node* n = sentinel_f4.next_6c; n != &sentinel_f4 && n; n = n->next_6c) {
         if (n->Type_48F970() == u->type_8->id_10 && n->X_40A0E0() == u->x_38 && n->Y_40A0F0() == u->y_3c) {
             n->SetInt_40B660(a);
@@ -359,7 +340,6 @@ void T6296A0List::UnitPlaced_5513B0(T5502B0Unit* u, int a)
         }
     }
     ((T5502B0Info*)ai_314->info_1658)->M_565100(u->type_8->id_10, (int)u->x_38, (int)u->y_3c, 1);
-#endif
 }
 
 // 0x551450 — the node with the lower 0x40B640 value (b on a tie).

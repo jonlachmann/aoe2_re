@@ -3,7 +3,6 @@
 #pragma once
 #include "ptrint.h"
 
-#ifndef MATCHED_NATIVE
 class T5BB930Comm {
 public:
     char pad_00[0x15f0];
@@ -17,4 +16,3 @@ public:
     int IsHost_42D490();
     void UpdateAllPlayers_42F0E0();
 };
-#endif

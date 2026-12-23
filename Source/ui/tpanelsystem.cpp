@@ -293,7 +293,7 @@ int TPanelSystem::AddPanel_49F650(T49F650Key* key, int a2, int a3)
     const char* name = (const char*)key->Get_4A2060();
     if (FindNode_49FA50(name) == 0)
     {
-        S49FA50Node* n = (S49FA50Node*)calloc_5F8FF0(1, 0xC);
+        S49FA50Node* n = (S49FA50Node*)calloc_5F8FF0(1, sizeof(S49FA50Node));
         if (n == 0)
             return 0;
         n->panel_0 = key;
@@ -479,7 +479,7 @@ int TPanelSystem::HasPanel_49F9C0(T49F650Key* key)
 MATCH_FUNC(0x49F9F0)
 int TPanelSystem::AllocList_49F9F0()
 {
-    head_14 = (S49FA50Node*)calloc_5F8FF0(1, 0xc);
+    head_14 = (S49FA50Node*)calloc_5F8FF0(1, sizeof(S49FA50Node));
     if (!head_14)
         return 0;
     head_14->panel_0 = 0;
