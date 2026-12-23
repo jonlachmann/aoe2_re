@@ -384,6 +384,14 @@ void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
 // and case 11's Notify into case 7's attach-fail copy. Full 2^9 break <-> `return 0` product over the
 // nine case-level breaks (no default): 1 at best (16 combos); gotos into case 11's AI test / case 7's
 // Notify+SetState (with and without `default: return 0`): 17..59.
+// 2026-12-23 wave 10 (1, diagnosis with gta2_re's ildump C2, built privately): the join is placed by dupB, not
+// by the RPO layout. After the 2nd FlowOpts our layout ends [case 7's SetState(8) head][`mov ecx,esi; call`
+// tail kept from the n=2 SetState merges][xor al,al = the final return 0][epilog], so the return-0 block
+// is fallen into and dupB's first loop moves that whole chain up behind case 7's `jmp` (L461). For the
+// original's place dupB must find nothing falling into the return-0 block, so its first loop moves it
+// behind the first `jmp` to it, case 4's SetState(6) break: i.e. the original's SetState tails were not
+// merged into a copy in front of the final return. Case-7 test spellings (else-if, nested, && break/return),
+// empty cases / default: break, return cases first or mid: 1 or worse.
 WIP_FUNC(0x53ECA0)
 char C_vt628280_53ECA0::Update_53ECA0()
 {

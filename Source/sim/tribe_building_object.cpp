@@ -2763,6 +2763,11 @@ float TRIBE_Building_Object::TravelFactor_531400(TRIBE_Building_Object* a1)
 // `? :` condition, explicit returns: 17 (or 21); if/else arms with three calls: 16 (other layout).
 // 2026-12-22 wave 7: `else if (e || v != 0x80) store; return; else change`, `goto change` with the
 // call after the store, if/else arms with the store in the else: all 17 (C1 normalises them).
+// 2026-12-23 wave 10 (17 -> 16): layout is reverse postorder with jump targets first, so a `goto change` from
+// the top test visits the change block before the store and lays the store out first. With its own
+// M_531550 copy in the top arm, the 0x80 test has the original's sense (`jne store`, change falls through,
+// store falls into the exit); left: the top copy (ecx) should cross-jump into the 0x80 arm's copy (eax; the
+// original's kept copy uses edx), it stays at the end. all_visible arm as `goto change`: 19 (17 with the top copy).
 WIP_FUNC(0x531470)
 void TRIBE_Building_Object::M_531470(char terrain)
 {
@@ -2776,8 +2781,10 @@ void TRIBE_Building_Object::M_531470(char terrain)
     RGE_Map* m;
     unsigned char e;
     if (p == owner_0c || terrain == 1 || terrain == 0x1c || terrain == 0xe
-        || (v = ((VisGrid*)p->visible_88)->Get_5DDB50((int)world_x_38, (int)world_y_3c)) == 0xf)
-        goto change;
+        || (v = ((VisGrid*)p->visible_88)->Get_5DDB50((int)world_x_38, (int)world_y_3c)) == 0xf) {
+        M_531550(terrain);
+        return;
+    }
     m = p->world_8c->map_34;
     e = m->no_fog_8ece;
     if (m->all_visible_8ecd) {
@@ -2786,7 +2793,6 @@ void TRIBE_Building_Object::M_531470(char terrain)
             return;
         }
     } else if (!e && v == 0x80) {
-    change:
         M_531550(terrain);
         return;
     }
