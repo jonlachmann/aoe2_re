@@ -468,10 +468,8 @@ static inline void Set568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32)
 // literal all give add -900000.
 #ifndef MATCHED_NATIVE
 static inline int AcG568DA0_1(TacticalAIGroup* p) { return p->count_f0; }
-static inline C_vt629C38_Flags AcG568DA0_2(TacticalAIGroup* p) { return p->flags_1a0; }
 static inline int AcG568DA0_7(Unit568DA0* p) { return p->id_4; }
 static inline int AcG568DA0_29(C_cluster_55FA40::Track55FA40* p) { return p->f10; }
-static inline Player55FA40* AcG568DA0_30(C_cluster_55FA40* p) { return p->player_100; }
 #endif
 #ifndef MATCHED_NATIVE
 #pragma function(memset)
@@ -1031,6 +1029,9 @@ int C_global_751A28::Grow_568CF0(int n)
 // the y-loop in `if (x in map)` (B8 cwgreedy, 150 -> 68), and the j-loop as `if (g->f138 > 0) for (int j =
 // g->f138 - 1; ..)` (the original's `lea ebp,[eax-1]; test ebp,ebp; jl` re-test, 68 -> 63).
 // 2026-12-23 wave 10 (63 -> 61): the candidate record read as recs_2bc[i] at each use, no `r` pointer local (E unnameg).
+// 2026-12-23 wave 11 (61 -> 59): the mask test reads g->flags_1a0 directly (exact now) and the Center_569C80 failure has
+// its own Clr568DA0 + return 0 copy; the two accessors those needed are gone. The other three accessors still pay (70..161).
+// Left: frame slots and argument order at the Center_569C80 call. An own copy for either other `goto fail`: 139.
 WIP_FUNC(0x568DA0)   // 3599 vs 3611 B, logic complete; from +0x600 (track ring, candidate loop) only frame offsets and `add eax,-900000` (orig `sub eax,900000`; every spelling tried gives add); before that register roles: orig keeps g in esi only up to the static init (reloaded after), the 0x400 counter and j in ebp and no zero/one constant registers, and `this` in ebx across the shore x-loop (hit byte in memory); ours g in ebp, zero const in esi, hit in bl (tried: static as real C++ statics, j/x/y/o scopes, hit types, loop forms, permute 6x40)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigned int start, int* found,
                                          int otherZone, int boat, int* ok)
@@ -1053,7 +1054,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
         ((S569C00*)&g_find_cands_751a28)->Reset_569C00();
         atexit_5FD62D(M_569C70);
     }
-    if (!((AcG568DA0_2(g).bits & g_ai_bit_masks_6298cc[6]) > 0)) {
+    if (!((g->flags_1a0.bits & g_ai_bit_masks_6298cc[6]) > 0)) {
         int zone = -1;
         int first = -1;
         int water = 1;
@@ -1063,7 +1064,10 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
         sum.y = 0;
         sum.z = 0;
         if (!Center_569C80(g->units_50, g->count_f0, &water, &zone, (Vec569C80*)&sum, &all12, &first))
-            goto fail;
+        {
+            Clr568DA0(&g->flags_1a0, 6);
+            return 0;
+        }
         Unit568DA0* u12 = (Unit568DA0*)W568DA0()->GetObject_5EA420(first);
         if (g->f138 > 0) {
             for (int j = g->f138 - 1; j >= 0; j--) {
@@ -1098,7 +1102,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
                 continue;
             if (o->info_c->b_a2 == 2)
                 continue;
-            if (((RGE_Player*)AcG568DA0_30(this)->ctx_5278)->IsSelf_4AAEE0(o->info_c->player_id) == 1)
+            if (((RGE_Player*)player_100->ctx_5278)->IsSelf_4AAEE0(o->info_c->player_id) == 1)
                 continue;
             if (o->f48 > 2)
                 continue;
