@@ -1923,18 +1923,9 @@ void RGE_Object_Manager::AddLine_49F150(int x0, int y0, int x1, int y1, int colo
     }
 }
 
-// WIP: only the second call's y1 load is scheduled before `push 0` (original: after);
-// tried param-home outputs, an inline map getter, a map local, permute.py.
-// W4-03: split/joined sx/sy declarations, int s[4], `false` a5: no change.
-// W5-05: sched.sh: our `mov edx,y1` waits 2 cycles on the first call (memory dep);
-// the original issues it at call+1. Inline Proj helper, int p[2] arrays, TObLine
-// local, param-home outputs, a manager local, reversed decls: no change.
-// 2026-12-23 wave 11 (2): the original issues the second call's y1 load right after the first call; sched.sh gives ours a
-// 2-cycle edge from the call there. ~90 forms (empty if/switch/loop, float casts, struct params, return and param types,
-// inline helpers, references): 2 or worse.
-// 2026-12-23 wave 11 (2): point/segment structs and inline helpers for the two projections, 784 bodies: nothing below 2.
-WIP_FUNC(0x49F1C0)
-void __stdcall DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list)
+// 2026-12-23 wave 12: MATCH as the member it is for its callers (ecx = manager, unused); __stdcall cost the last 2.
+MATCH_FUNC(0x49F1C0)
+void RGE_Object_Manager::DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list)
 {
     int sx0, sy0, sx1, sy1;
     g_object_manager_66db74->world_4->map_34->Project_47D410(x0, y0, &sx0, &sy0, 0);
