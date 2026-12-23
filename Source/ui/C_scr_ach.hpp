@@ -64,9 +64,6 @@ public:
     TPanel* panel_c94;        // +0xC94
     int music_started_c98;                // +0xC98 end music started
 
-    void Sub_4A2280();
-    int Sub_4A1160();
-    int Sub_4A22A0();
     int M_4A3370(char a1, int a2, int a3, int a4, int a5);
     int M_4A6360(void* a1, int a2, int a3, int a4);
     void ShowPage_4D0D60(int page);

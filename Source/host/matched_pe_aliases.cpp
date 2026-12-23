@@ -261,7 +261,7 @@ int T567BC0::Get_567BC0(int a1)
 { return this->Get_567BC0(a1); }
 
 int T49F650Key::Get_4A2060()
-{ return this->Get_4A2060(); }
+{ return ((TPanel*)this)->Get_4A2060(); }
 
 int TPnlInpParent49F620::GetY_49F620()
 { return this->GetY_49F620(); }

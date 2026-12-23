@@ -6,6 +6,7 @@
 // Panel system 0x66EA48 (vtable 0x621F64): constructor, list-head allocator,
 // palette cache. Class: ui/C_cluster_49F630.hpp.
 #include "C_cluster_49F630.hpp"
+#include "ui/C_vt621F6C.hpp"   // TPanel
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
@@ -67,12 +68,10 @@ public:
     void Set_5BE8D0(T49FPanel* p);
     T49FPanel* Get_47D9F0();
     void SetInt_5BFB20(T49FPanel* p);
-    const char* Get_4A2060();
 };
 struct T49FHelp {
     char pad_00[0x3c];
     int f3c;                      // +0x3C
-    void SetCurrChild_4A1DD0(T49FPanel* p);
 };
 
 // 0x49F770 — lookup through 0x49FA50, drop the +0x04 registration, clear the
@@ -365,7 +364,7 @@ int TPanelSystem::ReturnFromPanel_49F7C0(int a1)
             } else {
                 if (p->GetId_48F970() == cur)
                     p->Set_5BE8D0(0);
-                DestroyPanel_49F960(cur->Get_4A2060());
+                DestroyPanel_49F960((const char*)((TPanel*)cur)->Get_4A2060());
             }
             current_10 = (int)p;
             p->Vt_52(1);
@@ -390,9 +389,9 @@ void TPanelSystem::SetFocusPanel_49F850(int panel)
     if (old == 0) {
         T49FPanel* t = (T49FPanel*)field_1c;
         if (t && t->help_40)
-            t->help_40->SetCurrChild_4A1DD0(t);
+            ((TPanel*)t->help_40)->SetCurrChild_4A1DD0((TPanel*)t);
     } else if (old->f74 == 0 && old->help_40) {
-        old->help_40->SetCurrChild_4A1DD0((T49FPanel*)field_1c);
+        ((TPanel*)old->help_40)->SetCurrChild_4A1DD0((TPanel*)field_1c);
     }
     field_1c = 0;
     focusPanel_0c = (int)p;
@@ -400,7 +399,7 @@ void TPanelSystem::SetFocusPanel_49F850(int panel)
         T49FHelp* h = p->help_40;
         if (h) {
             field_1c = h->f3c;
-            h->SetCurrChild_4A1DD0(p);
+            ((TPanel*)h)->SetCurrChild_4A1DD0((TPanel*)p);
             return;
         }
         field_1c = 0;

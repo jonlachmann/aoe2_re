@@ -1329,7 +1329,7 @@ int TRIBE_Screen_Achievements::Idle_4D3070()
         g_game_6645c4->Hook_421EC0();
     if (!music_started_c98 && have_focus_78 && end_mode_7e4)
         PlayMusic_4D3970();
-    return Sub_4A1160();
+    return TPanel::Idle_4A1160();
 }
 
 // The screen's own virtual slot +0x20 (redraw), reached through a view.
@@ -1337,14 +1337,10 @@ int TRIBE_Screen_Achievements::Idle_4D3070()
 
 // 0x4D30C0 — forward four args to the shared screen input dispatcher 0x4A0CD0
 // on the same `this` (ecx passes through; the callee pops the 0x10 args).
-class S4A0CD0Fwd {
-public:
-    int M_4A0CD0(int a1, int a2, int a3, int a4);
-};
 MATCH_FUNC(0x4D30C0)
 int TRIBE_Screen_Achievements::M_4D30C0(int a1, int a2, int a3, int a4)
 {
-    return ((S4A0CD0Fwd*)this)->M_4A0CD0(a1, a2, a3, a4);
+    return TPanel::HandleMessage_4A0CD0(a1, a2, a3, a4);
 }
 
 // 0x4D30E0 — reset the seven page tab labels to white, highlight the chosen
@@ -1690,7 +1686,7 @@ void TRIBE_Screen_Achievements::M_4D3C10()
 {
     if (sound_C7C != 0)
         sound_C7C = 0;
-    Sub_4A2280();
+    TPanel::M_4A2280();
 }
 
 MATCH_FUNC(0x4D3C30)
@@ -1698,5 +1694,5 @@ int TRIBE_Screen_Achievements::M_4D3C30()
 {
     if (sound_id_c80 != -1)
         sound_C7C = (C_cluster_520720*)g_game_6645c4->Sound_41F6E0(sound_id_c80);
-    return Sub_4A22A0();
+    return TPanel::AllOk_4A22A0();
 }

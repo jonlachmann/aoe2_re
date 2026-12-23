@@ -16,7 +16,6 @@ public:
     virtual void Delete_00();
     SdBase4CC540();                // 0x4A0270
     ~SdBase4CC540();               // 0x4A03B0
-    int Setup_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     char pad_04[0x20 - 4];
     TDrawArea* render_area_20;  // +0x20
     char pad_24[0xdc - 0x24];
@@ -73,7 +72,7 @@ C_vt623C5C_4CC540::C_vt623C5C_4CC540(TDrawArea* area, TPanel* parent, int x, int
     obj_118 = 0;
     obj_11c = 0;
     dialog_120 = 0;
-    if (!Setup_4A0460((int)area, (int)parent, x, y, w, h, 0))
+    if (!((TPanel*)this)->Setup_4A0460((int)area, (int)parent, x, y, w, h, 0))
         error_dc = 1;
     if (!view_fc) {
         error_dc = 1;
