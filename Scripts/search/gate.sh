@@ -1,7 +1,7 @@
 #!/bin/bash
 # gate.sh MIRROR FILE.cpp... : all pre-commit checks on the checkout's current state, run in a mirror (made or
 # re-synced by mkmirror.sh; keep it separate from a mirror you search in). Prints GATE_OK, logs in MIRROR/build/gate/.
-# Independent parts run side by side: VC6 (each FILE, full match.py, check_calls) | native clang | build_matched.
+# Independent parts run side by side: VC6 (each FILE, full match.py, check_calls, check_args) | native clang | build_matched.
 # About a minute. For structure moves use Scripts/tu_gate.sh, which also checks that no WIP got worse.
 set -euo pipefail
 [ $# -ge 2 ] || { echo "usage: gate.sh MIRROR Source/x.cpp..."; exit 2; }
@@ -23,6 +23,8 @@ vc6() {
   $PY Scripts/check_calls.py > $L/cc.log 2>&1 || fail "check_calls: $(tail -2 $L/cc.log)"
   grep -q " 0 MATCH mismatches" $L/cc.log || fail "check_calls: $(tail -2 $L/cc.log)"
   tail -1 $L/cc.log
+  $PY Scripts/check_args.py > $L/ca.log 2>&1 || fail "check_args: $(tail -3 $L/ca.log)"
+  tail -1 $L/ca.log
 }
 native() {
   for f in "$@"; do
