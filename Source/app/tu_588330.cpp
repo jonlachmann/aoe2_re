@@ -129,48 +129,12 @@ C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
 #endif
 
 #ifndef MATCHED_NATIVE
-// 0x588560 — slot 53 (notify): 0x1FC keeps the order while the target
-// stands on terrain 0xF, 0x1F9-0x1FB while the order still matches; 0x258
-// records the caller; the listed ignorable types return 2 at once; every
-// other type drops the order (0x416D20, slot +0x54, slot +0x1C). Always 2.
-// WIP: case logic and jump table right; VC6 merges our two identical reset
-// blocks (after 0x1FB and default) into one, the original keeps both (with
-// rotated registers) and its own 0x1FB tail; tried break/goto/inline shapes.
-// W7: original layout (jump table decoded): bodies 0x1FC, 0x1FA, 0x1F9, 0x1FB
-// + reset (own epilogue), 0x258, default reset copy falling into one shared
-// `return 2` that the 0x1FC/0x1F9/0x1FA/0x1FB no-reset exits also jump to; the
-// two reset copies differ only in the vptr registers (edx/eax vs eax/edx). A
-// break-to-shared-return rewrite still merges default into reset (280 lines).
-// W11: explicit reset copies in every case (168 -> 145): the 0x1FC copy now
-// gets the original's edx/eax vptr order, but the 0x1FA/0x1F9/0x1FB copies get
-// eax/edx and merge into default. ralog -l: the shared X block (f30 == p1)
-// picks edx where the original picks ecx, i.e. one rr pick short between the
-// f30+100 test and X. Tried: breaks to the shared return (150), swapped
-// disjuncts, p1 == f30 order: no change.
-// WIP: 134 instructions differ, blk 29 (was 92 instr/blk 40; blk-near: ternary split of repeated match condition). Left: register/scheduling differences.
-// blk-near 2026-12-18: 6 tries + guided_search baseline 40 -> 40, kept own improvement to blk 29, no drop.
-// Tried default reset outside switch + ignored cases return2 (40), scoped self alias default reset (40),
-// explicit base cast V_1C err, default reset break into trailing return2 (42), ignored cases return2 + drop trailing return2 (40),
-// scoped nn alias default V_1C (40), ternary split of repeated match condition (40 -> 29 blk, 134 instr);
-// guided_search baseline 40 -> 40; guided_search improved base 29 -> 29.
-// logic-check 2026-12-16: imms 0/2 = codegen: +0x50505/+0x5050505 are our switch byte-index table disassembled past the body end (original catalog size excludes its tables); case mapping unchanged
-// WIP 2026-12-17 (Scripts/guided_search.py) blk 61 -> 40: the y coordinate converted inline in the Get_5DDB50 call (no `y` local).
-// 2026-12-20: the original's condition blocks read as `(f28 != -1 && f30 + 100 == f28) || (f28 == -1
-// && f30 == p1)` (A: f28==-1 -> D; B: f30+100==f28 -> reset; C: re-test -1; D: f30 == p1), the
-// three cases cross-jumped (1FA's tail into 1F9's, 1FB's B inverted falling into the one reset
-// copy). A `goto reset` form (reset label after 1FB's `if (!C) break;`, default keeps its own copy)
-// reproduces those blocks exactly but merges default into reset (both pick eax/edx; the original's
-// reset needs the rr cursor one pick earlier, edx/eax) and swaps o/n (edi/ebx): 63. Explicit copies
-// with this spelling: 48; `(f28 == -1 && ..) || (f28 != -1 && ..)`: 28; 48 inversion combos same.
-// 2026-12-21: jump table decoded: index = ascending case value (0 = ignored list, 1 = 1F9, 2 = 1FA,
-// 3 = 1FB, 4 = 1FC, 5 = 258, 6 = default); body order 1FC, 1FA, 1F9 (+B/C/D), 1FB, reset, 258,
-// default copy, ret 2. Scripted 32 forms (cond || vs ternary, break/return 2 in the cases, the
-// ignored list and 1FC's 0xF exit, default break/return): the `||` spelling with explicit per-case
-// resets and breaks reproduces the condition blocks but the case copies pick eax/edx (1FC's copy
-// edx/eax), so they don't merge; pickwhatif on that form: no shift matches (best 90 flat).
-// 2026-12-21 wave 4: one shared reset after the switch (cases break into it, default break / own copy / none,
-// both condition spellings): 58-88 (flat 108 best vs 134).
-WIP_FUNC(0x588560)
+// 0x588560: slot 53 (notify): 0x1FC keeps the order while the target stands on terrain 0xF, 0x1F9-0x1FB unless the
+// order matches, 0x258 records the caller, the listed types are ignored, every other type drops the order. Always 2.
+// 2026-12-23 wave 11: MATCH (29 -> 0). The 0x1F9-0x1FB test is two ifs, each with its own reset copy (`if (f28 != -1
+// && f30 + 100 == f28) {reset} if (f28 == -1 && f30 == p1) {reset}`); the six copies cross-jump into one, and their
+// gone vptr picks give the condition blocks' registers. The first copy breaks, the second returns.
+MATCH_FUNC(0x588560)
 int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
 {
     switch (n->type_8) {
@@ -187,7 +151,13 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         return 2;
     }
     case 0x1fa:
-        if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
+        if (field_28 != -1 && field_30 + 100 == field_28) {
+            ((UnitAIModule*)this)->ClearTarget_416D20();
+            vslot_54(1);
+            V_1C(n);
+            break;
+        }
+        if (field_28 == -1 && field_30 == n->p1_c) {
             ((UnitAIModule*)this)->ClearTarget_416D20();
             vslot_54(1);
             V_1C(n);
@@ -195,7 +165,13 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         }
         return 2;
     case 0x1f9:
-        if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
+        if (field_28 != -1 && field_30 + 100 == field_28) {
+            ((UnitAIModule*)this)->ClearTarget_416D20();
+            vslot_54(1);
+            V_1C(n);
+            break;
+        }
+        if (field_28 == -1 && field_30 == n->p1_c) {
             ((UnitAIModule*)this)->ClearTarget_416D20();
             vslot_54(1);
             V_1C(n);
@@ -203,7 +179,13 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         }
         return 2;
     case 0x1fb:
-        if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
+        if (field_28 != -1 && field_30 + 100 == field_28) {
+            ((UnitAIModule*)this)->ClearTarget_416D20();
+            vslot_54(1);
+            V_1C(n);
+            break;
+        }
+        if (field_28 == -1 && field_30 == n->p1_c) {
             ((UnitAIModule*)this)->ClearTarget_416D20();
             vslot_54(1);
             V_1C(n);
