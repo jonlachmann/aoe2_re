@@ -128,8 +128,8 @@ public:
     void EndDraw_4A0C60();
     int GetHelpString_4A21A0();
     void Present_4A0C90();              // slot +0x44: present + ValidateRect the +0x24 rect
-    int GetWidth_5C07A0();                // tiny COMDAT getter: returns [this+0x14]
     int GetX_47DA00();                // tiny COMDAT getter: returns [this+0x0C] (x)
+    int GetWidth_5C07A0();                // tiny COMDAT getter: returns [this+0x14]
     PTRINT GetY_49F620();                // tiny COMDAT getter: returns [this+0x10] (y)
     int GetHeight_5C05A0();                // tiny COMDAT getter: returns [this+0x18] (height)
     void* GetRenderArea_460650();              // tiny COMDAT getter: returns [this+0x20] (draw area)
