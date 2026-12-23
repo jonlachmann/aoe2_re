@@ -60,11 +60,11 @@ public:
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual int V50(int id, int a); // +0x50 (0x4364F0)
+    virtual int V50(PTRINT id, int a); // +0x50 (0x4364F0)
 
-    char pad_4[0x48];
+    char pad_4[PAD(0x48, 80)];
     int f_4c;  // +0x4C
-    char pad_50[0x3C];
+    char pad_50[PAD(0x3C, 52)];
     RGE_Game_World *world_8c;  // +0x8C aka objects_8c
     char pad_90[PAD(0x60, 104)];
     C_vt61D5A8_World* world_f0;   // +0xf0

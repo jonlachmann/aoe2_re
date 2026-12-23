@@ -126,6 +126,9 @@ for va, body in out:
     print("    }")
     print("}")
 print("}")
+if THIS_COD:                                     # the C bodies the native build uses instead
+    print("#else")
+    print('#include "crt/this_cod_native.hpp"')
 print("#endif")
 for p in problems:
     print(p, file=sys.stderr)

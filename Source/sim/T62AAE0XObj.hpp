@@ -36,7 +36,7 @@ public:
     VD10(n2)
     virtual void V358();                             // +0x358
     virtual void x0(); virtual void x1(); virtual void x2(); virtual void x3();
-    virtual void V36C(short* a, short* b, short* c, int d, int e);   // +0x36C
+    virtual void V36C(short* a, short* b, short* c, PTRINT d, int e);   // +0x36C
     int id_4;                     // +0x04
     T62AAE0XType* type_8;         // +0x08
     T62AAE0XPlayer* owner_c;      // +0x0C

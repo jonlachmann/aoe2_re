@@ -48,7 +48,7 @@ public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
     virtual void s08();
-    virtual unsigned char Path_24(T5502B0Diplo* d, float x, float y, int a, int b, char c, int e, int f, int g, int h, int i, int j);
+    virtual unsigned char Path_24(T5502B0Diplo* d, float x, float y, PTRINT a, int b, char c, int e, int f, int g, int h, PTRINT i, int j);
     char pad_04[0x6c - 4];
     char f6c;                     // +0x6C
 };

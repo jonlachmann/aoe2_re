@@ -13,7 +13,7 @@ public:
     PTRINT field_18;
 };
 
-struct T435AD0Type;
+class TRIBE_Master_Combat_Object;
 // vtable 0x61E328 (was C_vt61E328)
 class RGE_Combat_Object {
 public:
@@ -40,7 +40,7 @@ public:
     virtual void SetHp_050();
     virtual void AddHp_054();
     virtual void MulHp_058();
-    virtual void SetType_05C(int a);     // +0x5C
+    virtual void SetType_05C(PTRINT a);     // +0x5C
     virtual void Retype_060();
     virtual void SetState_64();
     virtual void NotifyVis_068();
@@ -113,7 +113,7 @@ public:
     virtual void MoveTo_174();
     virtual void UseUnit_178();
     virtual void AttackPoint_17C();
-    virtual void Attack_180(int a, float f, int b);
+    virtual void Attack_180(PTRINT a, float f, int b);
     virtual void OrderAttack_184();
     virtual void slot_098();
     virtual void OrderHunt_18C();
@@ -221,10 +221,10 @@ public:
     virtual void NotifyAI_324();
     virtual void Init_328();
     virtual void Make_32C();
-    virtual void Area_330(float a1, float a2, float a3, int a4, int a5, RGE_Combat_Object* a6); // +0x330
+    virtual void Area_330(float a1, float a2, float a3, PTRINT a4, PTRINT a5, RGE_Combat_Object* a6); // +0x330
 
     int id_04;                 // +0x04, object id
-    T435AD0Type* master_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
+    TRIBE_Master_Combat_Object* master_08;               // +0x08, generic pointer to a subobject (TRIBE_Master_Combat_Object)
     class RGE_Player* owner_0c; // +0x0C
     PTRINT sprite_10;                 // +0x10
     char pad_14[PAD(0x1c - 0x14, 16)];
@@ -266,7 +266,7 @@ public:
     RGE_Combat_Object* inner_1C4;        // +0x1C4
 
     void Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5, int a6); // 0x4355E0 (slot +0x78)
-    float Armor_4356F0(int n, struct S436B50Ent* atk, float mult, int a4, int a5);    // 0x4356F0
+    float Armor_4356F0(int n, struct TMasterAttack* atk, float mult, PTRINT a4, PTRINT a5);    // 0x4356F0
     void OrderAttack_436220(int a, int b);
     int Init_407E80(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     int Init_434970(PTRINT a1, PTRINT a2, int a3, int a4, int a5);

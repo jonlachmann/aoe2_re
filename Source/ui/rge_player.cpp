@@ -2716,7 +2716,7 @@ void RGE_Player::Removed_4AE880(void* obj, int a, int b, PTRINT c)
 }
 
 MATCH_FUNC(0x4AE900)
-void RGE_Player::Notify_4AE900(int a, int b, int c, int d, int e, int f)
+void RGE_Player::Notify_4AE900(PTRINT a, int b, int c, PTRINT d, int e, int f)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
 }

@@ -97,7 +97,7 @@ public:
     virtual void t10(); virtual void t14(); virtual void t18(); virtual void t1c();
     virtual void t20();
     virtual char Blocked_24(Vt55FA40* player, float x, float y, int* hit, int a5, int a6, int a7,
-                            int a8, int a9, int a10, int a11, int a12);
+                            int a8, int a9, int a10, PTRINT a11, int a12);
 };
 // local view kept: T5E5CF0Map's tile struct is TU-private and lacks 0x481740.
 struct MapTile55FA40 { char pad_00[6]; unsigned char f6; char pad_07[PAD(0x1c - 7, 33)]; };

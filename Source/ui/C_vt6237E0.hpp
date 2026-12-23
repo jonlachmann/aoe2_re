@@ -179,6 +179,9 @@ public:
     int elev_count_50e0;
     S6237E0Pt pts_50e4[99];       // +0x50E4 (0x4C2360)
     int pts_count_5714;           // +0x5714
+#ifdef MATCHED_NATIVE
+    int pad_5718;                 // the constructor has count and list as one 8-aligned struct
+#endif
     int map_count_5718;
     S6237E0Map* maps_571c;
 

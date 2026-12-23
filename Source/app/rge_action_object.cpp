@@ -101,7 +101,7 @@ public:
 class T408770List {
 public:
     virtual void s00(); virtual void s04();
-    virtual void* Add_08(T408770Type* t, int a, float b, float c, float d); // +0x08
+    virtual void* Add_08(T408770Type* t, PTRINT a, float b, float c, float d); // +0x08
     int Find_4060B0(int a1);
 };
 

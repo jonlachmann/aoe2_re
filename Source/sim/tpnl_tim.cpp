@@ -136,7 +136,7 @@ void TRIBE_Panel_Time::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
         free_5F90B0((void*)old);
         draw_area_138 = 0;
     }
-    p = new S5AC4Area208((char*)0x65D2B0, 0);
+    p = new S5AC4Area208("time message panel", 0);
     draw_area_138 = (TDrawArea*)p;
     ((TDrawArea*)p)->Attach_45FB60(((PTRINT)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
     edge_x_170 = width_14;

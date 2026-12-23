@@ -24,7 +24,7 @@ class RGE_Action_Object;   // sim/S62AExpert.hpp
 // vtable 0x62AA3C (was C_vt62AA3C)
 class RGE_Task_List {
 public:
-    virtual RGE_Task* Make_00(int kind, short i);   // +0x00 (0x58A350, body MakeTask_58A350)
+    virtual RGE_Task* Make_00(short kind, short i);   // +0x00 (0x58A350, body MakeTask_58A350)
     virtual void Find_04();                           // +0x04 (0x58A3C0, called direct)
     virtual void Check_08();      // +0x08 (0x58A5C0)
     virtual int Accepts_58A5E0(RGE_Task* r, RGE_Action_Object* who, RGE_Action_Object* obj);   // +0x0C

@@ -39,9 +39,46 @@ inline void WritePtrs(Write write, PTRINT fd, P* p, int n)
         write(fd, (char*)&v, 4);
     }
 }
+// Structs that hold pointers, in files that are the 32-bit memory image. `f` is the layout: s short, i int, p pointer,
+// a number before a letter repeats it, | starts a member struct with a pointer in it (8-aligned natively).
+template <class Op>
+inline void EachRec(Op op, PTRINT fd, void* recs, int n, const char* f, bool load)
+{
+    char* q = (char*)recs;
+    for (; n > 0; n--) {
+        for (const char* c = f; *c; c++) {
+            int k = 0;
+            while (*c >= '0' && *c <= '9')
+                k = k * 10 + *c++ - '0';
+            if (*c == '|' || *c == 'p')
+                q = (char*)(((PTRINT)q + 7) & ~(PTRINT)7);
+            if (*c == '|')
+                continue;
+            for (k = k ? k : 1; k > 0; k--) {
+                int v = 0, size = *c == 's' ? 2 : 4;
+                if (*c != 'p') {
+                    op(fd, q, size);
+                    q += size;
+                    continue;
+                }
+                if (!load)
+                    v = *(void**)q != 0;
+                op(fd, (char*)&v, 4);
+                if (load)
+                    *(void**)q = 0;                  // the code sets it itself
+                q += 8;
+            }
+        }
+        q = (char*)(((PTRINT)q + 7) & ~(PTRINT)7);
+    }
+}
+#define READ_RECS(fn, fd, p, n, size, f) EachRec(fn, fd, p, n, f, true)
+#define WRITE_RECS(fn, fd, p, n, size, f) EachRec(fn, fd, p, n, f, false)
 #define READ_PTRS(fn, fd, p, n) ReadPtrs(fn, fd, p, n)
 #define WRITE_PTRS(fn, fd, p, n) WritePtrs(fn, fd, p, n)
 #else
+#define READ_RECS(fn, fd, p, n, size, f) fn(fd, p, (n) * (size))
+#define WRITE_RECS(fn, fd, p, n, size, f) fn(fd, p, (n) * (size))
 #define READ_PTRS(fn, fd, p, n) fn(fd, p, (n) * 4)
 #define WRITE_PTRS(fn, fd, p, n) fn(fd, p, (n) * 4)
 #endif

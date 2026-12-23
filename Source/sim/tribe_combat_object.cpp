@@ -261,8 +261,8 @@ class Master5350A0 {
 public:
     VP5350A0(0) VP5350A0(1) VP5350A0(2) VP5350A0(3) VP5350A0(4) VP5350A0(5) VP5350A0(6)
     VP5350A0(7) VP5350A0(8)
-    virtual char V24(Owner531120* o, float x, float y, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10, int a11, int a12);   // +0x24
+    virtual char V24(Owner531120* o, float x, float y, PTRINT a4, int a5, int a6, int a7,
+                     int a8, int a9, int a10, PTRINT a11, int a12);   // +0x24
 };
 
 // 0x531BF0 / 0x531D80 — two-ended (gate/wall-pair) open/close logic: the two
@@ -1069,7 +1069,7 @@ public:
     virtual void v2e8(); virtual void v2ec(); virtual void v2f0(); virtual void v2f4(); virtual void v2f8(); virtual void v2fc();
     virtual void v300(); virtual void v304(); virtual void v308(); virtual void v30c(); virtual void v310(); virtual void v314();
     virtual void v318(); virtual void v31c(); virtual void v320(); virtual void v324(); virtual void v328(); virtual void v32c();
-    virtual void V330(float x, float y, float z, TRIBE_Combat_Object* o, int a, int b);  // +0x330
+    virtual void V330(float x, float y, float z, TRIBE_Combat_Object* o, PTRINT a, PTRINT b);  // +0x330
 };
 
 #include "sim/C_vt627094.hpp"

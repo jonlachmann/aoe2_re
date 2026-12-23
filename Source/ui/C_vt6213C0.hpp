@@ -195,7 +195,7 @@ public:
     // map TRIBE_Map overrides +0x00..+0x10, +0x18..+0x20, +0x28, +0x2C, +0x38 and adds +0x3C..+0x44)
     virtual RGE_Map* Delete_000(int flags);                          // +0x00 0x47B820
     virtual void Load_004(int fd);                                      // +0x04 0x47C120
-    virtual void Make_008(int a1, int a2, int a3, int a4);              // +0x08 0x47C180
+    virtual void Make_008(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4);              // +0x08 0x47C180
     virtual bool Brush_00c(int x, int y, int w, int v);                 // +0x0C 0x47EAC0
     virtual bool Line_010(int x0, int y0, int x1, int y1, int w, int v); // +0x10 0x47EB50
     virtual bool Elev_014(int x, int y, int w, unsigned char v);        // +0x14 0x47ECA0

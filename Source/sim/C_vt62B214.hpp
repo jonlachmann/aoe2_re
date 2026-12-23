@@ -89,7 +89,7 @@ public:
     virtual void vpad0cd(); virtual void vpad0ce(); virtual void vpad0cf(); virtual void vpad0d0(); virtual void vpad0d1(); virtual void vpad0d2();
     virtual void vpad0d3(); virtual void vpad0d4(); virtual void vpad0d5(); virtual void vpad0d6(); virtual void vpad0d7(); virtual void vpad0d8();
     virtual void vpad0d9(); virtual void vpad0da();
-    virtual void v36c(void* a, void* b, void* c, int d, int e);
+    virtual void v36c(void* a, void* b, void* c, PTRINT d, int e);
 };
 
 class C_vt62B214 {

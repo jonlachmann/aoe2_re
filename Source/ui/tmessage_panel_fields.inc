@@ -25,8 +25,8 @@
     int areaWidth_368;                // +0x368 draw-area width (-1 none)
     int areaHeight_36c;                // +0x36C draw-area height (-1 none)
     int field_370;                // +0x370
-    int field_374;                // +0x374
-    int field_378;                // +0x378
+    PTRINT field_374;                // +0x374
+    PTRINT field_378;                // +0x378
     int field_37c;                // +0x37C
     int field_380;                // +0x380
     int soundId_384;                // +0x384 sound id (-1 = none)

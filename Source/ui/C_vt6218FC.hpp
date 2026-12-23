@@ -4,13 +4,14 @@
 // their offsets; the rest of the layout and the base class are not modelled yet.
 #pragma once
 
+#include "ptrint.h"
 #include "Function.hpp"
 #include "app/C_vt61CE24.hpp"     // Vector3
 
 class TUGOrder;   // authoritative view in ui/TUGOrder.hpp
 class C_vt6218FC {
 public:
-    char pad_00[0x10];            // +0x00 vptr + pad
+    char pad_00[PAD(0x10, 20)];            // +0x00 vptr + pad
     Vector3 vec_10;               // +0x10
     Vector3 vec_1c;               // +0x1C
     Vector3 vec_28;               // +0x28

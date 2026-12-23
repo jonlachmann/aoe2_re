@@ -462,7 +462,7 @@ public:
 class T543ED0Group {
 public:
     T543ED0_P16(a)
-    virtual int Pick_40(int a1, int a2, int a3, int a4);      // +0x40
+    virtual int Pick_40(int a1, int a2, int a3, PTRINT a4);      // +0x40
     T543ED0_P16(b) T543ED0_P4(d0) T543ED0_P4(d1) T543ED0_P4(d2) virtual void dx0(); virtual void dx1();
     virtual int Slot_BC(int v);                               // +0xBC
     int TargetType_412C10();
@@ -549,7 +549,7 @@ public:
     T543ED0_P4(v0) T543ED0_P4(v1) T543ED0_P4(v2) virtual void v30();
     virtual void Move_34(T543ED0Unit* o, float x, float y, float z); // +0x34
     virtual void v38(); virtual void v3c(); T543ED0_P4(v4) virtual void v50();
-    virtual void SetTarget_54(int v);                    // +0x54
+    virtual void SetTarget_54(PTRINT v);                    // +0x54
     virtual void SetTarget2_58(T543ED0Unit* target);      // +0x58
     virtual void SetState_5C(int v);                  // +0x5C set state
     int pad_04;

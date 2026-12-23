@@ -269,7 +269,7 @@ public:
     virtual void v_360();
     virtual void v_364();
     virtual void v_368();
-    virtual void v_36c(short* a, short* b, short* c, int d, int e);
+    virtual void v_36c(short* a, short* b, short* c, PTRINT d, int e);
     int id_04; // 0x4
     TRIBE_Master_Building_Object* master_08; // 0x8
     O5AADPlr* owner_0c; // 0xc
@@ -373,7 +373,7 @@ public:
     virtual void v_0b8();
     virtual void v_0bc();
     virtual void v_0c0();
-    virtual void v_0c4(TRIBE_Panel_Object* p, int a, int b, int c);
+    virtual void v_0c4(TRIBE_Panel_Object* p, PTRINT a, int b, PTRINT c);
     char pad_4[PAD(0x12d4, 5740)];
     int f12d8; // 0x12d8
     int f12dc; // 0x12dc

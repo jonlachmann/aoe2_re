@@ -2386,7 +2386,7 @@ void RGE_Map::Save_480180(int fd)
             }
         }
     } else {
-        sub_4BEBD0(fd, tiles_04, height * width * 0x1c);
+        WRITE_RECS(sub_4BEBD0, fd, tiles_04, height * width, 0x1c, "8s3p");
     }
     Save_47D220(fd);
     sub_8ef0->Save_5DE760(fd);

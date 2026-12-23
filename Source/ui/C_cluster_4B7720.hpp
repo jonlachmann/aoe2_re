@@ -58,7 +58,7 @@ public:
     int field_37c;                 // +0x37C
     int field_380;                 // +0x380
     int soundId_384;                 // +0x384 pending id, -1 = none
-    unsigned long lastPoll_388;       // +0x388 last 1 s poll time
+    unsigned int lastPoll_388;        // +0x388 last 1 s poll time
     T4B77B0Msg* queue_38c;         // +0x38C queued messages
     C_cluster_4B7720* sibling1_390;   // +0x390 sibling message panel
     C_cluster_4B7720* sibling2_394;   // +0x394 sibling message panel

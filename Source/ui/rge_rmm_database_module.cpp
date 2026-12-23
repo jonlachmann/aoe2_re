@@ -239,36 +239,36 @@ C_vt6237E0_4C0F90::C_vt6237E0_4C0F90(int fd) : B4C0F90(0, 0, 0)
     f_38 = 0;
     f_3c = -1;
     f_40 = 0;
-    sub_4BE980(fd, &list_5718, 8);
+    READ_RECS(sub_4BE980, fd, &list_5718, 1, 8, "ip");
     if (list_5718.n > 0)
     {
         list_5718.p = (S4C0F90Rec*)calloc_5F8FF0(list_5718.n, sizeof(S4C0F90Rec));
-        sub_4BE980(fd, list_5718.p, list_5718.n * 0x48);
+        READ_RECS(sub_4BE980, fd, list_5718.p, list_5718.n, 0x48, "i|10ip|ip|ip|ip");
         for (int i = 0; i < list_5718.n; i++)
         {
             S4C0F90Hdr* h = &list_5718.p[i].hdr_04;
             S4C0F90Blk18* b1 = &list_5718.p[i].b_30;
             S4C0F90Blk2c* b2 = &list_5718.p[i].b_38;
             S4C0F90Blk18* b3 = &list_5718.p[i].b_40;
-            sub_4BE980(fd, h, 0x2c);
+            READ_RECS(sub_4BE980, fd, h, 1, 0x2c, "10ip");
             if (h->n_24 > 0)
             {
                 h->p_28 = (S4C0F90Sub2c*)calloc_5F8FF0(h->n_24, sizeof(S4C0F90Sub2c));
                 sub_4BE980(fd, h->p_28, h->n_24 * 0x2c);
             }
-            sub_4BE980(fd, b1, 8);
+            READ_RECS(sub_4BE980, fd, b1, 1, 8, "ip");
             if (b1->n > 0)
             {
                 b1->p = (S4C0F90Sub18*)calloc_5F8FF0(b1->n, sizeof(S4C0F90Sub18));
                 sub_4BE980(fd, b1->p, b1->n * 0x18);
             }
-            sub_4BE980(fd, b2, 8);
+            READ_RECS(sub_4BE980, fd, b2, 1, 8, "ip");
             if (b2->n > 0)
             {
                 b2->p = (S4C0F90Sub2c*)calloc_5F8FF0(b2->n, sizeof(S4C0F90Sub2c));
                 sub_4BE980(fd, b2->p, b2->n * 0x2c);
             }
-            sub_4BE980(fd, b3, 8);
+            READ_RECS(sub_4BE980, fd, b3, 1, 8, "ip");
             if (b3->n > 0)
             {
                 b3->p = (S4C0F90Sub18*)calloc_5F8FF0(b3->n, sizeof(S4C0F90Sub18));
@@ -334,26 +334,26 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x4C1240)
 char RGE_RMM_Database_Module::Save_4C1240(int fd)
 {
-    sub_4BEBD0(fd, &map_count_5718, 8);
+    WRITE_RECS(sub_4BEBD0, fd, &map_count_5718, 1, 8, "ip");
     if (map_count_5718 > 0)
     {
-        sub_4BEBD0(fd, maps_571c, map_count_5718 * 0x48);
+        WRITE_RECS(sub_4BEBD0, fd, maps_571c, map_count_5718, 0x48, "i|10ip|ip|ip|ip");
         for (int i = 0; i < map_count_5718; i++)
         {
             S4C0F90Hdr* h = (S4C0F90Hdr*)((char*)&maps_571c[i] + sizeof(void*));
             S4C0F90Blk18* b1 = (S4C0F90Blk18*)&maps_571c[i].n_30;
             S4C0F90Blk2c* b2 = (S4C0F90Blk2c*)&maps_571c[i].n_38;
             S4C0F90Blk18* b3 = (S4C0F90Blk18*)&maps_571c[i].n_40;
-            sub_4BEBD0(fd, h, 0x2c);
+            WRITE_RECS(sub_4BEBD0, fd, h, 1, 0x2c, "10ip");
             if (h->n_24 > 0)
                 sub_4BEBD0(fd, h->p_28, h->n_24 * 0x2c);
-            sub_4BEBD0(fd, b1, 8);
+            WRITE_RECS(sub_4BEBD0, fd, b1, 1, 8, "ip");
             if (b1->n > 0)
                 sub_4BEBD0(fd, b1->p, b1->n * 0x18);
-            sub_4BEBD0(fd, b2, 8);
+            WRITE_RECS(sub_4BEBD0, fd, b2, 1, 8, "ip");
             if (b2->n > 0)
                 sub_4BEBD0(fd, b2->p, b2->n * 0x2c);
-            sub_4BEBD0(fd, b3, 8);
+            WRITE_RECS(sub_4BEBD0, fd, b3, 1, 8, "ip");
             if (b3->n > 0)
                 sub_4BEBD0(fd, b3->p, b3->n * 0x18);
         }

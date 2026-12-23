@@ -130,7 +130,7 @@ public:
     char pad_110[PAD(0x8b0 - 0x110, 3112)];
     E5DF_Panel* child_8b0;             // +0x8B0
     char pad_8b4[PAD(0x8c4 - 0x8b4, 20)];
-    unsigned long last_8c4;       // +0x8C4
+    unsigned int last_8c4;        // +0x8C4
     int scrolling_8c8;            // +0x8C8
     int KeyScroll_5DF370();
 };

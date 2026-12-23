@@ -37,7 +37,7 @@ class B5AD430 {
 public:
     virtual void vslot_00(int a1);
     ~B5AD430();                    // 0x4A03B0
-    char pad_04[PAD(0xf8 - 4, 308)];
+    char pad_04[PAD(0xf8 - 4, 312)];
 };
 class C_vt62C064_5AD430 : public B5AD430 {
 public:

@@ -222,7 +222,7 @@ public:
     VD100(a) VD100(b) VD10(c0)
     virtual void v220(); virtual void v221(); virtual void v222(); virtual void v223();
     virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228();
-    virtual void Order_36C(short* a, short* b, short* c, int d, int e);   // +0x36C
+    virtual void Order_36C(short* a, short* b, short* c, PTRINT d, int e);   // +0x36C
     char pad_04[8 - 4];
     RGE_Master_Static_Object* type_8;          // +0x08
     T58AEC0Owner* owner_c;        // +0x0C
@@ -392,7 +392,7 @@ class T62AAE0XBTech {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
     virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20();
-    virtual char Can_24(T62AAE0XBPlayer* p, float x, float y, int a, int b, char c, int d, int e, int f, int g, int h, int i);
+    virtual char Can_24(T62AAE0XBPlayer* p, float x, float y, PTRINT a, int b, char c, int d, int e, int f, int g, PTRINT h, int i);
     virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38();
     virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60();
@@ -774,7 +774,7 @@ public:
     VD10(a) VD10(b) VD10(c)
     virtual void Notify_78(short id, float v, int flag);   // +0x78
     VD10(d) VD10(e) VD10(f) VD10(g)
-    virtual void Tribute_11C(int from, int to, int msg, int res, int amount, int a);   // +0x11C
+    virtual void Tribute_11C(PTRINT from, int to, int msg, PTRINT res, int amount, int a);   // +0x11C
     char pad_04[PAD(0xa8 - 4, 208)];
     float* attr_a8;               // +0xA8
 };
@@ -1447,7 +1447,7 @@ class T62AAE0XGTech {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
     virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20();
-    virtual char Can_24(T62AAE0XPlayer* p, float x, float y, int a, int b, char c, int d, int e, int f, int g, int h, int i);
+    virtual char Can_24(T62AAE0XPlayer* p, float x, float y, PTRINT a, int b, char c, int d, int e, int f, int g, PTRINT h, int i);
     char pad_04[PAD(0x34 - 4, 76)];
     float f34;                    // +0x34
     float f38;                    // +0x38

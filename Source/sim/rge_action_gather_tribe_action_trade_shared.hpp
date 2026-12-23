@@ -13,7 +13,7 @@ public:
     virtual void i4(); virtual void i5(); virtual void i6(); virtual void i7();
     virtual void i8(); virtual void i9(); virtual void i10(); virtual void i11();
     virtual void i12(); virtual void i13(); virtual void i14(); virtual void i15();
-    virtual int Find_40(int type, int target, int a3, int a4);   // +0x40
+    virtual int Find_40(int type, int target, int a3, PTRINT a4);   // +0x40
     virtual void i17(); virtual void i18(); virtual void i19();
     virtual void i20(); virtual void i21(); virtual void i22(); virtual void i23();
     virtual void i24(); virtual void i25(); virtual void i26(); virtual void i27();

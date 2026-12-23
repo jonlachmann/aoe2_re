@@ -14,7 +14,7 @@ public:
     virtual void va8(); virtual void vac();
     V4_5B5D00(q) V4_5B5D00(r) V4_5B5D00(s) V4_5B5D00(t) V4_5B5D00(u) V4_5B5D00(v)
     virtual void v110(); virtual void v114(); virtual void v118();
-    virtual void Notify_11C(int a, int b, int msg, int c, int d, int e);  // +0x11C
+    virtual void Notify_11C(PTRINT a, int b, int msg, PTRINT c, int d, int e);  // +0x11C
     char pad_04[0x78 - 4];
     T5B5D00List* list_78;         // +0x78
     T5B5D00List* list_7c;         // +0x7C
