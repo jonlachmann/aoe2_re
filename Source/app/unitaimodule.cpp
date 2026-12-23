@@ -2850,40 +2850,13 @@ out:
     return r == 1;
 }
 
-// 2026-12-22 wave 8 (213, first notes): the whole body is ebx/edi swapped: the original has the -1 constant in
-// ebx and #0 / then n in edi; ralog: n (param, prio 18) finds edi taken by act/id/p pieces coloured earlier
-// (original: act and id in ebp), the #-1 web is prio -84. `int tmp1 = n->caller_0;` before V_1BC is permuter
-// debris: the original loads n->caller_0 as the argument after the V_128 call; without it 234 (frame 0x2c vs
-// the original's 0x30: one slot short). Layout: the original keeps the 0x1F9 arm's ClearTarget/V_54(1)/V_1C
-// copy inline and jumps the default (and 0x1FB) into it; ours keeps the default's copy before the final
-// return 2 (default position, split `||` arms, `goto` from default: register diff unchanged at 213).
-// Sweeps (unname7, swap2, sinkinc, initx, tails, unname, argloc, posret, guardmerge, copysub, scopex,
-// accgreedy 209, declmoveg 165 = load moved before AddUnique/a test, not the binary's order; contwrap,
-// ifswap, xshape): nothing faithful.
-// 2026-12-23 wave 11 (213): joint search, 400 variants over 19 spots (default arm position, ternaries, flags as if,
-// id/act locals, tmp1 inline): nothing below 213.
-// 2026-12-23 wave 12 (213): a blind rewrite gives 262 at best, so this body stays. Left: the
-// frame is 0x2c for 0x30, and `n` ranks below short temps while AddUnique stays inlined; getters use up the inline
-// budget and send AddUnique out of line. Register priorities alone do not help (batch what-if: no gain).
-// 2026-12-23 wave 12 (213 -> 223, bug fix): the 7 arguments after the position go to 0x413810 (it pops 0x28 bytes), not to slot
-// +0x23C, which takes none. The machine code was right by accident (same pushes), the C++ passed 0x413810 only a point.
-// 2026-12-23 wave 12 round 3 (223): the frame is 0x30 now. `n` loses edi in C2's joint split: id (prio 34), act (25) and the
-// inlined AddUnique's p are coloured before it and take edi; the original has them in ebp and n in edi from entry on, never spilled
-// (its home slot holds obj). Forcing n's priority alone gives 253 at best. Default arm at 10 places, both `||` arms split, with
-// small edits (280 bodies): 223; 91 instructions differ with registers masked. The original keeps the 0x1F9 copy of
-// ClearTarget / V_54(1) / V_1C between the two halves of its `||` test, and the default and 0x1FB jump there.
-// 2026-12-23 wave 12 (223 -> 195, agent HH): blind rewrite. All arms return on their own; case 0x1F9 writes its two copies of
-// ClearTarget / V_54(1) / V_1C apart (the original has the code inside that test), the V_8C arms test one reason at a time, and the
-// default arm goes to case 0x1FB's copy. One decision is left: C2 ranks `n` at 22 (colour priority), so it gets ebx. Forced to 49 or
-// more (above the vtable temp of the V_1BC call, 48) it gets edi, and all but 60 lines agree: the frame is one dword short (0x2c for
-// 0x30; a slot at +0x24 that nothing touches) and in case 0x2BB the count and the capacity swap ecx/edx, so Remove does not reload
-// the capacity. Every extra copy of the V_1C(n) tail adds 6 to `n` (own copies everywhere: 40, not enough).
-WIP_FUNC(0x417A40)
-
+// Each case that ends the order has its own copy of ClearTarget / V_54(1) / V_1C(n) for every reason; VC6 merges the copies late, but
+// their uses of `n` decide its colour priority (50; below 49 it loses edi and everything shifts). The array at +0x9C is an object
+// with its own methods. ids has two entries: 8 bytes in the frame, only the first is used.
+MATCH_FUNC(0x417A40)
 int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
 {
     S417A40AI* self = (S417A40AI*)this;
-    int id;
     int inGroup = 0;
     S417A40Grp* grp = 0;
     if (self->unit_04->field_78 != -1) {
@@ -2896,14 +2869,17 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
         tgt = (S417A40Obj*)self->unit_04->owner_0c->world_8c->GetObject_5EA420(self->target_34);
     switch (n->type_8) {
     default:
-            goto tail;
+        self->ClearTarget_416D20();
+        self->V_54(1);
+        self->V_1C(n);
+        break;
     case 500:
     case 527: {
-        int known = self->Contains(n->caller_0);
+        int known = self->attackers_9c.Contains(n->caller_0);
         self->V_1C(n);
         self->F_413580(n);
         self->unit_04->owner_0c->Notify_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x201, n->caller_0, 0, 0);
-        self->AddUnique(n->caller_0);
+        self->attackers_9c.AddUnique(n->caller_0);
         self->unit_04->V_108(1);
         if (n->p2_10 <= 0) {
             self->unit_04->owner_0c->Notify_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x209, n->caller_0, 0, 0);
@@ -2925,12 +2901,13 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
             return 2;
         if (self->unit_04->owner_0c->Get_48F970() == 1 && self->order_28 == 0x2c1 && obj->owner_0c->player_id != 0)
             return 2;
-        id = n->caller_0;
+        int ids[2];
+        ids[0] = n->caller_0;
         if (self->field_18c == -1) {
             if (tgt)
-                self->field_18c = PickTarget_413810(((RGE_Action_Object*)tgt)->Position_407CB0(), 0, 0, 0, &id, 1, 1, 0);
+                self->field_18c = PickTarget_413810(((RGE_Action_Object*)tgt)->Position_407CB0(), 0, 0, 0, ids, 1, 1, 0);
             else
-                self->field_18c = PickTarget_413810(unit_04->Position_407CB0(), 0, 0, 0, &id, 1, 1, 0);
+                self->field_18c = PickTarget_413810(unit_04->Position_407CB0(), 0, 0, 0, ids, 1, 1, 0);
         }
         if (self->field_18c == -1 && self->target_34 == -1 && self->order_28 == -1 && self->field_30 == -1) {
             if (self->unit_04->V_118() < 0.0000001f)
@@ -3120,13 +3097,17 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
             }
             return 2;
         }
-        if ((self->order_28 != -1 && self->field_30 + 100 == self->order_28) ||
-            (self->order_28 == -1 && self->field_30 == n->p1_c)) {
-tail:
+        if (self->order_28 != -1 && self->field_30 + 100 == self->order_28) {
             self->ClearTarget_416D20();
             self->V_54(1);
             self->V_1C(n);
-            break;
+            return 2;
+        }
+        if (self->order_28 == -1 && self->field_30 == n->p1_c) {
+            self->ClearTarget_416D20();
+            self->V_54(1);
+            self->V_1C(n);
+            return 2;
         }
         if (self->order_28 == 0x2d4 && n->p1_c == 0x262) {
             self->ClearTarget_416D20();
@@ -3170,6 +3151,10 @@ tail:
                 self->hx_16c = self->unit_04->x_38;
                 self->hy_170 = self->unit_04->y_3c;
             }
+            self->ClearTarget_416D20();
+            self->V_54(1);
+            self->V_1C(n);
+            return 2;
         } else if (act == 0x261) {
             int type = self->field_38;
             if (type == -1)
@@ -3179,14 +3164,20 @@ tail:
                 id = self->V_40(id, n->p3_14, -1, 0);
             else
                 id = self->V_3C(type, -1, -1, -1, -1, 0);
-            if (id != -1 && self->V_64(id, 1) == 1)
-                return 3;
-        } else {
-            return 2;
+            if (id != -1) {
+                if (self->V_64(id, 1) == 1)
+                    return 3;
+                self->ClearTarget_416D20();
+                self->V_54(1);
+                self->V_1C(n);
+                return 2;
+            } else {
+                self->ClearTarget_416D20();
+                self->V_54(1);
+                self->V_1C(n);
+                return 2;
+            }
         }
-        self->ClearTarget_416D20();
-        self->V_54(1);
-        self->V_1C(n);
         return 2;
     }
     case 523:
@@ -3202,12 +3193,12 @@ tail:
         self->V_54(1);
         return 2;
     case 600:
-        self->AddUnique(n->caller_0);
+        self->attackers_9c.AddUnique(n->caller_0);
         self->unit_04->V_108(1);
         return 2;
     case 699:
-        if (self->Contains(n->caller_0))
-            self->Remove(n->caller_0);
+        if (self->attackers_9c.Contains(n->caller_0))
+            self->attackers_9c.Remove(n->caller_0);
         return 2;
     case 502: case 503: case 504: case 508: case 509: case 511: case 512: case 515:
     case 601: case 602: case 603: case 604: case 605: case 606: case 607: case 608: case 609: case 610:
