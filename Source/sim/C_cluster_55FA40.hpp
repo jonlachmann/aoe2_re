@@ -53,7 +53,8 @@ struct List55FA40 {
         int* p = (int*)new_5F8F60(nc * 4);
         if (!p) return;
         for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
-        free_5F90B0(data);
+        int* old = data;   // the original: delete [] data
+        free_5F90B0(old);
         data = p;
         cap = nc;
     }

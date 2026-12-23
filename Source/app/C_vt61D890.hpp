@@ -252,7 +252,8 @@ public:
             if (p != 0) {
                 for (int j = 0; j < max_a8 && j < size; j++)
                     p[j] = arr_9c[j];
-                free_5F90B0(arr_9c);
+                int* old = arr_9c;   // the original: delete [] arr_9c
+                free_5F90B0(old);
                 arr_9c = p;
                 max_a8 = size;
             }
@@ -269,7 +270,8 @@ public:
             if (p != 0) {
                 for (int i = 0; i < max_a8 && i < size; i++)
                     p[i] = arr_9c[i];
-                free_5F90B0(arr_9c);
+                int* old = arr_9c;   // the original: delete [] arr_9c
+                free_5F90B0(old);
                 arr_9c = p;
                 max_a8 = size;
             }

@@ -18,12 +18,12 @@ struct S4199Rec {
         next_30 = this; prev_2c = this;
     }
     S4199Rec() {
-        // pos_c through the sub-object (0x412530: the body's y/z stores use the
-        // member-init `lea ebx,[rec+0xc]` base; pos_20's are direct)
+        // both vectors cleared through Zero() (0x411D20: the ring links then depend on the pos_20
+        // stores in the scheduler; 0x412530: the y/z stores use a member-init base)
         f_0 = -1; f_4 = -1; time_8 = 0;
         pos_c.Zero();
         target_18 = -1; class_1c = -1;
-        pos_20.x = 0; pos_20.y = 0; pos_20.z = 0;
+        pos_20.Zero();
         next_30 = this; prev_2c = this;
     }
 };
