@@ -273,18 +273,10 @@ int TribeMonkUnitAIModule::Handles_586300(RGE_Static_Object* o)
 #endif
 
 #ifndef MATCHED_NATIVE
-// WIP: register choice only -- the original keeps the row count byte n in dl
-// and the index i in ebx (ebp = switch temp, then the row pointer); ours puts
-// n in bl, i in ebp. Tried n as int / function-scope / via a row pointer,
-// row pointer for the call, int/short switch local.
-// W8: ralog: n's byte range interferes with the eax/ecx/edx temps, so it can only take ebx
-// ("only ebx" term), which pushes i to ebp. A row pointer for n/id (before or after n): worse.
-// W9-5: in the original n sits in dl, so n must be coloured before the &row temp (ours
-// prio 124 -> edx, original ebp); ours n prio 68. Needs n's weight above that temp. Park.
-// 2026-12-21 (wave 6, parked 35 -> 24): the CanReach id as an `int id` local right before the call
-// (argloc.py; id named at the loop top for all three reads: 58..62). Left: n now spilled ([esp+0x2c],
-// frame 0x20 vs 0x1c) in bl with the row pointer in edx; the original n dl, row ebp, i ebx.
-WIP_FUNC(0x586330)
+// 0x586330: pick the garrison/occupancy row's best repair target in the rings (lowest hp ratio), or -1.
+// 2026-12-23 wave 11: MATCH (24 -> 0): no named temps. Both the count byte and the CanReach id are read through
+// g_occ_rows_772264[lvl - 1][i] at every use; dropping only one of the two locals scores 17 or 35.
+MATCH_FUNC(0x586330)
 int TribeMonkUnitAIModule::Repair_586330(int a, float* r)
 {
     if (!r)
@@ -311,15 +303,13 @@ int TribeMonkUnitAIModule::Repair_586330(int a, float* r)
                 continue;
             if (o->state_48 >= 3)
                 continue;
-            unsigned char n = g_occ_rows_772264[lvl - 1][i].n;
-            if ((float)n > *r)
+            if ((float)g_occ_rows_772264[lvl - 1][i].n > *r)
                 continue;
-            if (!a && n > 5)
+            if (!a && g_occ_rows_772264[lvl - 1][i].n > 5)
                 continue;
-            if (!unit_04->info_c->player_id && n > 2)
+            if (!unit_04->info_c->player_id && g_occ_rows_772264[lvl - 1][i].n > 2)
                 continue;
-            int id = g_occ_rows_772264[lvl - 1][i].id;
-            if (!unit_04->CanReach_1bc(id, 0, 0, -1, -1, 0))
+            if (!unit_04->CanReach_1bc(g_occ_rows_772264[lvl - 1][i].id, 0, 0, -1, -1, 0))
                 continue;
             float v = (float)o->type_8->hit_points_2a - o->hp_30 / (float)g_occ_rows_772264[lvl - 1][i].n;
             if (best == -1 || v < bestv) {
