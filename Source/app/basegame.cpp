@@ -1856,7 +1856,7 @@ RGE_Base_Game* RGE_Base_Game::D_41BC60(int flags)
 // every `return 0` (2096 bytes); in this full TU it shares one epilogue as
 // the original does, so always measure this function in the real file.
 // The `avail` local (PageFile + Phys) is what gives `add eax,edx`.
-enum SymPad_41BC80 { kSymPad41BC80_0, kSymPad41BC80_1, kSymPad41BC80_2, kSymPad41BC80_3, kSymPad41BC80_4, kSymPad41BC80_5, kSymPad41BC80_6, kSymPad41BC80_7, kSymPad41BC80_8, kSymPad41BC80_9 };   // keeps 0x41BC80 at its best C1 symbol numbering (structure pass 4: the TU040 merge and the folds move it; 1..40 enumerators all match, 0 swaps the avail loads at +0x2A4)
+enum SymPad_41BC80 { kSymPad41BC80_0, kSymPad41BC80_1, kSymPad41BC80_2, kSymPad41BC80_3, kSymPad41BC80_4, kSymPad41BC80_5, kSymPad41BC80_6, kSymPad41BC80_7, kSymPad41BC80_8, kSymPad41BC80_9, kSymPad41BC80_10 };   // keeps 0x41BC80 at its best C1 symbol numbering (structure pass 4: the TU040 merge and the folds move it; 1..40 enumerators all match, 0 swaps the avail loads at +0x2A4)
 MATCH_FUNC(0x41BC80)
 int RGE_Base_Game::Setup_41BC80()
 {
@@ -3393,11 +3393,6 @@ int RGE_Base_Game::CreateFontEx_41EFE0(PTRINT a1, char* a2, int a3, int a4, int 
 MATCH_FUNC(0x41F0C0)
 int RGE_Base_Game::CheckCD_41F0C0(int a1)
 {
-#ifdef MATCHED_NATIVE
-    // the local installation stands for the disc, as in the lifted build (host/overrides.c)
-    (void)a1;
-    return 1;
-#else
     unsigned long serial;
     unsigned long flags;
     unsigned long maxLen;
@@ -3428,7 +3423,6 @@ int RGE_Base_Game::CheckCD_41F0C0(int a1)
                                fsName, 0x100))
         return 0;
     return strcmpi_5FF460(volName, (this->progInfo_24->volume_2fd)) == 0;
-#endif
 }
 
 // 0x41F200 / 0x41F3A0 / 0x41F0C0 / 0x465270 — startup gates. The native build

@@ -4,7 +4,7 @@
 
 class S4A9F20 {
 public:
-    char pad_00[20];
+    char pad_00[PAD(20, 36)];
     int width_14;                 // +20
 
     int RoundWidth_4A9F20();

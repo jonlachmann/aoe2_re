@@ -29,7 +29,7 @@ public:
     virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
     virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
     virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-    virtual int Notify_C4(C_vt62C7CC* who, int code, int id1, int id2);   // +0xC4 (parent panel)
+    virtual int Notify_C4(C_vt62C7CC* who, PTRINT code, int id1, PTRINT id2);   // +0xC4 (parent panel)
     virtual void v50();
     virtual int Slot51(int x, int y);                            // +0xCC
     virtual void v52();
@@ -45,30 +45,30 @@ public:
     virtual void v73(); virtual void v74(); virtual void v75();
     virtual RGE_Action_Object* Find_130(int x, int y, int* out, int a4, int a5, void* type, void* sel,
                                  int a8);                                   // +0x130
-    char pad_4[0x1c];
+    char pad_4[PAD(0x1c, 40)];
     TDrawArea* area_20;                // +0x20
     char pad_24[0x40 - 0x24];
     C_vt62C7CC* parent_40;        // +0x40 parent panel
-    char pad_44[0x78 - 0x44];
+    char pad_44[PAD(0x78 - 0x44, 88)];
     int active_78;                // +0x78 has focus
-    char pad_7c[0x90 - 0x7c];
+    char pad_7c[PAD(0x90 - 0x7c, 28)];
     int left_90;                  // +0x90
     int top_94;                   // +0x94
     int right_98;                 // +0x98
     int bottom_9c;                // +0x9C
     char pad_a0[0xf0 - 0xa0];
     unsigned char mode_f0;        // +0xF0 1/2 = commands allowed
-    char pad_f1[0x108 - 0xf1];
+    char pad_f1[PAD(0x108 - 0xf1, 31)];
     RGE_Game_World* map_108;            // +0x108
     G62C7CCWorld* world_10c;      // +0x10C
     G62C7CCMap* map_110;          // +0x110
     char pad_114[0x4];
     short tile_w_118;             // +0x118
     short tile_h_11a;             // +0x11A
-    char pad_11c[0x1ec];
+    char pad_11c[PAD(0x1ec, 564)];
     int f308;                     // +0x308 last drag tile x
     int f30c;                     // +0x30C last drag tile y
-    char pad_310[0x8b0 - 0x310];
+    char pad_310[PAD(0x8b0 - 0x310, 2524)];
     C_vt62C7CC* child_8b0;        // +0x8B0 redrawn with the view
     char pad_8b4[0x8c4 - 0x8b4];
     unsigned long last_8c4;       // +0x8C4 last scroll time

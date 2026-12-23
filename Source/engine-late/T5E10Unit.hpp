@@ -20,10 +20,10 @@ public:
     RGE_Sprite* attr_10;          // +0x10
     char pad_14[4];
     T5E10Attr18* attr_18;         // +0x18
-    char pad_1c[0x38 - 0x1c];
+    char pad_1c[PAD(0x38 - 0x1c, 40)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    char pad_40[0x1c4 - 0x40];
+    char pad_40[PAD(0x1c4 - 0x40, 512)];
     T5E10Unit* ref_1c4;           // +0x1C4
     char pad_1c8[0x21c - 0x1c8];
     unsigned char b21c;           // +0x21C

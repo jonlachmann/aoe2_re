@@ -98,9 +98,9 @@ public:
 // Fields of the type-0x19 derived object read by 0x5276E0 (past the static
 // object's 0xA4 bytes; kept as a view so the base keeps its real size).
 struct T5276E0Ext {
-    char pad_00[0xa8];
+    char pad_00[PAD(0xa8, 240)];
     T627094Hit* field_a8;         // +0xa8
-    char pad_ac[0xc0 - 0xac];
+    char pad_ac[PAD(0xc0 - 0xac, 36)];
     unsigned int field_c0;        // +0xc0
 };
 

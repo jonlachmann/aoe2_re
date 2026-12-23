@@ -5,10 +5,10 @@
 // Span/clip object (T522E90).
 class V5D_Clip {
 public:
-    char pad_00[0x3c];
+    char pad_00[PAD(0x3c, 72)];
     PTRINT f3c;                      // +0x3c
     PTRINT f40;                      // +0x40
-    char pad_44[0x14];
+    char pad_44[PAD(0x14, 32)];
     int f58;                      // +0x58
     int f5c;                      // +0x5c
     int f60;                      // +0x60

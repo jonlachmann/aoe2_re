@@ -159,7 +159,7 @@ extern "C" __declspec(dllimport) int __stdcall SelectObject(PTRINT dc, PTRINT ob
 class T503FE0Txt {
 public:
     virtual void Delete_00(int flags);
-    char pad_04[0x100 - 4];
+    char pad_04[PAD(0x100 - 4, 324)];
     short topLine_100;              // +0x100
     short pad_102;
     short curLine_104;              // +0x104

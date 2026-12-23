@@ -173,7 +173,7 @@ struct SGSelObj {
     VS4(t10) virtual void t11(); virtual void t12(); virtual void t13();
     virtual int V_2D8();          // +0x2D8
     VS4(u00) VS4(u01) VS4(u02) VS4(u03) VS4(u04) VS4(u05) VS4(u06) VS4(u07) VS4(u08)
-    virtual void V_36C(short* a, short* b, short* c, int d, int e);  // +0x36C
+    virtual void V_36C(short* a, short* b, short* c, PTRINT d, int e);  // +0x36C
     SGOrder* M_52BDA0();          // 0x52BDA0
     int HasGroup_52C040();               // 0x52C040
     int f4;                       // +0x04
@@ -333,7 +333,7 @@ class TRIBE_Screen_Game : public TEasy_Panel {   // panel_ez: the +0x00..+0x483 
 public:
     void SetCurrChild_4A1DD0(SGPnl* p);
     void ShowGroup_4DA590(int v);
-    void Overlap_4DA4B0(SGOvPanel_4DA4B0* p, int unused, int arg);
+    void Overlap_4DA4B0(SGOvPanel_4DA4B0* p, PTRINT unused, int arg);
     void M_4E4080();
     void FillScores_4E0110();
     void CenterOnSelected_4E40D0();

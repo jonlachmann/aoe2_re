@@ -36,6 +36,6 @@ public:
     unsigned char fA1;     // +A1 busy flag
     char pad_a2[PAD(0xa8 - 0xa2, 10)];
     Res531120* res_a8;     // +A8
-    char pad_ac[PAD(0x1674 - 0xac, 5784)];
+    char pad_ac[PAD(0x1674 - 0xac, 5780)];
     class S538660* f1674;  // +0x1674 AI site tracker (0x52F8A0)
 };

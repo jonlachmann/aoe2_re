@@ -881,7 +881,7 @@ public:
 // the unit list.
 class T509F70Player {
 public:
-    char pad_00[PAD(0x168, 424)];
+    char pad_00[PAD(0x168, 432)];
     float x_168;                  // +0x168
     float y_16c;                  // +0x16C
     short a_170;                  // +0x170

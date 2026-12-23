@@ -43,7 +43,7 @@ extern PTRINT g_game_sound_id_740680;
 class G4D70Pnl {                  // panels / buttons built by the game screen
 public:
     virtual void Delete_00();
-    virtual int Setup_04(int area, G4D70Pnl* parent, int a3, int a4, int a5, int a6, int a7);
+    virtual int Setup_04(PTRINT area, G4D70Pnl* parent, int a3, int a4, int a5, int a6, int a7);
     virtual void s08(); virtual void s0c(); virtual void SetColor_10();
     virtual void Show_14(int on);
 
@@ -93,14 +93,14 @@ public:
 class G4D70View : public G4D70Pnl {                                            // 0x5C5330
 public:
     G4D70View();
-    char pad_e0[PAD(0x364 - 0xe0, 768)];
+    char pad_e0[PAD(0x364 - 0xe0, 792)];
     G4D70Msg* f_364;              // +0x364
     char pad_368[PAD(0x978 - 0x368, 2 * (0x978 - 0x368))];
 };
 class G4D70Map : public G4D70Pnl {                                             // 0x5C3170
 public:
     G4D70Map();
-    char pad_e0[PAD(0x154 - 0xe0, 140)];
+    char pad_e0[PAD(0x154 - 0xe0, 136)];
     G4D70View* f_154;             // +0x154
     char pad_158[PAD(0x228 - 0x158, 2 * (0x228 - 0x158))];
 };
@@ -145,7 +145,7 @@ public:
     char pad_e0[PAD(0x100 - 0xe0, 40)];
     G4D70Pnl* f_100;              // +0x100 its list
 };
-class G4D70Snd { public: PTRINT AddId_524690(int id, int a2, int a3, int a4, int a5, int a6, int a7); };
+class G4D70Snd { public: PTRINT AddId_524690(int id, float x, float y, int a4, int a5, int a6, int a7); };
 #include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
 
 #include "sim/C_vt62C1E0.hpp"   // folded: A4D70
@@ -370,7 +370,7 @@ public:
     virtual void sb0(); virtual void sb4(); virtual void sb8();
     virtual int KeyDown_BC(int key, int count, int alt, int ctrl, int shift);   // +0xBC
     virtual void sc0();
-    virtual int Action_C4(SGPnl* who, int code, int a, PTRINT b);   // +0xC4
+    virtual int Action_C4(SGPnl* who, PTRINT code, int a, PTRINT b);   // +0xC4
     char pad_04[PAD(0x6c - 4, 164)];
     int active_6c;                // +0x6C
 };
@@ -721,7 +721,7 @@ class T4E6160Player {
 public:
     VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
     virtual void xb0();
-    virtual void V_B4(int a1, float x, float y);   // +0xB4
+    virtual void V_B4(PTRINT a1, float x, float y);   // +0xB4
     virtual void xb8(); virtual void xbc();
     VS4(s12) VS4(s13)
     virtual void V_E0(char mode); // +0xE0
@@ -1856,7 +1856,7 @@ void TRIBE_Screen_Game::Hook_4DA4A0(int a1)
 }
 
 MATCH_FUNC(0x4DA4B0)
-void TRIBE_Screen_Game::Overlap_4DA4B0(SGOvPanel_4DA4B0* p, int unused, int arg)
+void TRIBE_Screen_Game::Overlap_4DA4B0(SGOvPanel_4DA4B0* p, PTRINT unused, int arg)
 {
     SGOvPanel_4DA4B0* cur = (SGOvPanel_4DA4B0*)g_panel_system_66ea48.GetFocusPanel_47DA00();
     (void)unused;

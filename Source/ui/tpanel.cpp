@@ -2122,7 +2122,7 @@ void TPanel::Get_4A22F0(int* out)
 // 0x4A2320 — slot +0xF0: point query default: outside (slot +0xCC) gives 0;
 // inside clears *a3/*a4, sets *a6 = -1, empties a7 and returns 1.
 MATCH_FUNC(0x4A2320)
-int TPanel::QueryPoint_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6,
+int TPanel::QueryPoint_4A2320(int x, int y, int* a3, int* a4, int* a5, int* a6,
                          char* a7, int a8)
 {
     if (!Contains_CC(x, y))

@@ -343,6 +343,8 @@ extern "C" int GetWindowThreadProcessId(int h, int* pid)
 }
 extern "C" int BringWindowToTop(int) { return 1; }
 extern "C" int SetForegroundWindow(int) { return 1; }
+// the game window while the program has the keyboard
+extern "C" void* GetForegroundWindow() { return (void*)(long)(SDL_GetKeyboardFocus() ? g_main : 0); }
 extern "C" int GetLastActivePopup(int h) { return h; }
 extern "C" unsigned long SetClassLongA(int, int, long) { return 0; }
 
@@ -522,6 +524,12 @@ static void Text(const char* s)
 extern "C" unsigned MapVirtualKeyA(unsigned code, unsigned) { return code; }
 extern "C" int GetKeyNameTextA(long, char*, int) { return 0; }
 extern "C" short GetKeyState(int vk) { return g_keys[vk & 0xff]; }
+extern "C" int GetKeyboardState(unsigned char* keys)
+{
+    for (int i = 0; i < 256; i++)
+        keys[i] = (unsigned char)((g_keys[i] & 0x8000) >> 8 | (g_keys[i] & 1));
+    return 1;
+}
 
 // ---- the queue
 static void Take(SDL_Event& e)

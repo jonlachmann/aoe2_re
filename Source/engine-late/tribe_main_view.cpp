@@ -38,7 +38,7 @@ class E5E2Player;
 class E5E2Mgr {
 public:
     void Remove_5246F0(E5E2Obj* o);
-    E5E2Obj* Make_524690(int id, int a2, int a3, int a4, int a5, char flags, int a7);
+    E5E2Obj* Make_524690(int id, float x, float y, int a4, int a5, char flags, int a7);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: E5E2Table, T5E10World
 struct E5E2Entry {                // 0x14 bytes
@@ -54,7 +54,7 @@ struct E5E2Pick {                 // 0x14 bytes (0x5E1A50)
     short sx;                     // +0x08
     short sy;                     // +0x0A
     E5E2Obj* obj;                 // +0x0C
-    int f10;                      // +0x10
+    PTRINT f10;                      // +0x10
 };
 #include "engine-late/E5E2Player.hpp"   // E5E2Player
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
@@ -89,7 +89,6 @@ public:
 
 // 0x5DEFD0 — main game view destructor: vtable 0x62D080, drop the marker
 // objects (0x5E2850), then the RGE_View base destructor 0x5D2230.
-#ifndef MATCHED_NATIVE
 class V5DEFD0_Base {
 public:
     virtual void v0();
@@ -101,7 +100,6 @@ public:
     ~S5DEF00_5DEFD0();
     void ClearMarks_5E2850();
 };
-#endif
 
 // 0x5DF370 — main game view slot 77 (+0x134): arrow-key scrolling. In game
 // modes 4..7 with our window foreground and the +0x78 flag set: on screen 0x12
@@ -109,7 +107,6 @@ public:
 // cfg+0x8DC; otherwise the arrows scroll the world (0x4ACA30) by an elapsed-
 // time step clamped to cfg+0x8D8 (double for vertical), as 0x5DF040 does for
 // the mouse. Redraws this view and +0x8B0 when anything moved.
-#ifndef MATCHED_NATIVE
 class E5DF_KObj {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -117,27 +114,26 @@ public:
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13();
     virtual float Move(float x, float y, float a3);                // +0x38
-    char pad_04[0x38 - 4];
+    char pad_04[PAD(0x38 - 4, 88)];
     float x;                      // +0x38
     float y;                      // +0x3C
 };
 #include "types/ui/C_cluster_4AD860.h"   // folded: E5DF_KWorld
 class E5DF_KView : public E5DF_Panel {
 public:
-    char pad_04[0x20 - 4];
+    char pad_04[PAD(0x20 - 4, 40)];
     E5DF_Area* area;              // +0x20
-    char pad_24[0x78 - 0x24];
+    char pad_24[PAD(0x78 - 0x24, 128)];
     int f78;                      // +0x78
-    char pad_7c[0x10c - 0x7c];
+    char pad_7c[PAD(0x10c - 0x7c, 164)];
     C_cluster_4AD860* world;           // +0x10C
-    char pad_110[0x8b0 - 0x110];
+    char pad_110[PAD(0x8b0 - 0x110, 3112)];
     E5DF_Panel* child_8b0;             // +0x8B0
-    char pad_8b4[0x8c4 - 0x8b4];
+    char pad_8b4[PAD(0x8c4 - 0x8b4, 20)];
     unsigned long last_8c4;       // +0x8C4
     int scrolling_8c8;            // +0x8C8
     int KeyScroll_5DF370();
 };
-#endif
 
 // Main game view (0x62D080) input/mouse slot overrides. One local view: slots
 // 8 (+0x20 set redraw), 63 (+0xFC 0x5E0F30), 64 (+0x100 0x5E0F80), 65 (+0x104).
@@ -156,10 +152,9 @@ public:
 // garrison pick: record the unit (+0x178) and its four +0x1C8 riders (+0x17C)
 // at the lowest level, select them (game slot 4 (8, 1)) and code 9; others
 // capture the mouse.
-#ifndef MATCHED_NATIVE
-struct T5DF7Owner { char pad_00[0x9c]; short w9c; };
+struct T5DF7Owner { char pad_00[PAD(0x9c, 200)]; short w9c; };
 struct T5DF7Sel {
-    char pad_00[0x424];
+    char pad_00[PAD(0x424, 1188)];
     short a_424;
     short b_426;
     unsigned char c_428;
@@ -172,7 +167,7 @@ public:
     void Box_52AD70(short* x0, short* y0, short* x1, short* y1);
 };
 #include "engine-late/T5DF7Ctl.hpp"   // T5DF7Ctl
-struct tagPOINT_5DF7 { long x, y; };
+struct tagPOINT_5DF7 { int x, y; };
 static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 {
     if (u->attr_18)
@@ -182,7 +177,6 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
     return 0x14;
 }
 #define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
 
 // 0x5DFF50 — slot 40 (left button down) base: in game modes 4..7. With
 // +0x16C set: cancel (slot +0x104; on screen 0x15 re-run the +0x148 box), then
@@ -230,14 +224,13 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // and random frame, records the selection; redraws (2 when the unit's level
 // is 0). Result 9 on screen 8: the new unit (+0xA4) targets the clicked unit
 // (+0x1C4 of a 0x50-class one) and returns 9.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T5E10Type
 #include "engine-late/T5E10Attr18.hpp"   // T5E10Attr18
 #include "engine-late/T5E10Unit.hpp"   // T5E10Unit
 #include "engine-late/T5E10Ctl.hpp"   // T5E10Ctl
 #include "engine-late/T5E10Game.hpp"   // T5E10Game
 struct T5E10Sel {
-    char pad_00[0x424];
+    char pad_00[PAD(0x424, 1188)];
     short a_424;
     short b_426;
     unsigned char c_428;
@@ -254,16 +247,13 @@ static inline unsigned char Level_5E1070(T5E10Unit* u)
     return 0x14;
 }
 #define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
-#endif
 
 #include "engine-late/E5E1Unit.hpp"   // E5E1Unit
-#ifndef MATCHED_NATIVE
 extern "C" int __cdecl abs(int v);
 extern int g_last_clicked_id_65e578;              // last clicked object id
 extern int g_last_click_x_772240;              // last click x
 extern int g_last_click_y_772244;              // last click y
 extern unsigned long g_last_click_time_77223c;    // last click time
-#endif
 
 // 0x5E1F30 — base of slot +0x130: the object under (x, y) that the actor (or
 // the selection's masters, or `kind`) can act on with action `act` (-1 = any).
@@ -281,12 +271,10 @@ struct E5E1Hit20 { int d[5]; };
 // 0x5E2370 — player command +0xB4 at the picked map point (mode 0x2A),
 // unless the pick hit the 0x32 class; a successful command drops marker
 // 0xB91 there. Then game slot 4. (Only with 0x6542C0 and a mouse position.)
-#ifndef MATCHED_NATIVE
 
 // 0x5E25F0 — tooltip: an object picked in mode 0x29 (class 0x34) gives its
 // kind's name string (copied to *text) and value; otherwise the base 0x4A21D0.
 extern "C" char* __cdecl strcpy(char*, const char*);
-#endif
 
 #undef CTLS_5DF7F0
 #undef GAME_5E1070
@@ -310,10 +298,8 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 // last cursor -9999.0f, rect -1 via 0x5D40F0), 8-entry +0x36C table
 // (calloc 8 x 0x14), clear the hit/level tables. Written as a real ctor whose
 // clears sit in an inline Mid ctor (so the EH state store lands late).
-#ifndef MATCHED_NATIVE
 extern int g_scroll_x_77221c;
 extern int g_scroll_y_772220;
-#endif
 
 // 0x5D2230 — RGE_View destructor (vtable 0x62CC3C): release the water shape,
 // 0x5D3CC0, the +0x160 pen, unpublish the remap tables and free the loaded
@@ -321,11 +307,9 @@ extern int g_scroll_y_772220;
 // pools and the +0x36C table; reset the mouse pointer clip, 0x5DB200, and the
 // panel-base cleanup 0x4A03B0 (called explicitly, then again as the automatic
 // base dtor). Shadow classes give the automatic vptr store + EH frame.
-#ifndef MATCHED_NATIVE
 extern int g_remap_dirty_772238;
 extern unsigned char** g_icm_tables_771600;
 
-#endif
 
 // 0x5D25C0 — load DATA\TILEEDGE.DAT (+0x198: 17 tables of 47 {rows, f4}
 // span pairs) and DATA\BLKEDGE.DAT (+0x19C: 17 x 47 dwords), turning their
@@ -419,7 +403,6 @@ extern int g_scroll_y_772220;
 // and the first pass counter in ebp; ours puts fx-2 in ebp. Its frame is 4
 // bytes smaller (one footprint short packed at +0x12), so every later slot is
 // shifted; the two +0x38 calls share one call in the original.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621110.hpp"
 // WIP: 251 instructions differ (was 264; permute: if/else nesting for pass==1, comm swaps cnt3!=0 and 4==o->f35, swapped fy+=2/pass=0 and x1/y1 stores, ternaries f2 and standing_graphic fields, paren remove f10>>7, temp tmp1=pk.x; cleaned formatting/ternary forms; kept tmp1 for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 15/17 = bug fixed: the permuter's `int tmp1 = pk.x` truncated the float x passed to Footprint_47AAE0 (extra _ftol + fild); pk.x goes straight in (251 -> 253). Left calls 15/16 = codegen: the original tail-merges the two Outline_38 (+0x38) calls; imm -2 = codegen (add eax,-2 vs lea ebp,[eax-2])
@@ -429,7 +412,6 @@ extern int g_scroll_y_772220;
 // logic check removed for pk.x).
 // 2026-12-21 (wave 5, 253 -> 250): the terrain mode argument through an inline accessor (greedy accessor search).
 static inline unsigned char TMode_5D5210(RGE_Master_Moving_Object* p) { return p->terrain_mode_6C; }
-#endif
 
 // 0x5D5C70 — box select (x0, y0)-(x1, y1): collect candidates through view
 // slot +0x118 into the 0x771F08 hit list and add each live object (buildings
@@ -487,10 +469,8 @@ extern int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px,
 // stores with the world load), goto labels move the block after case 8.
 // (2) drag_x (+0x170) read at entry stays in edx until the default edge test
 // in the original; ours spills it (frame 0x28 vs 0x24).
-#ifndef MATCHED_NATIVE
 #include "app/C_vt61DDB0.hpp"
 #include "sim/C_cluster_525610.hpp"
-#endif
 
 // 0x5DAE90 — finish the pending mouse action (+0x16C): 2 = rubber-band
 // select of the drag rect (0x5D5C70 level 4), 1/6/7/8 = warp the cursor back
@@ -537,13 +517,12 @@ TRIBE_Main_View* TRIBE_Main_View::Delete_5DEFB0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5DEFD0)
 S5DEF00_5DEFD0::~S5DEF00_5DEFD0()
 {
+    DTOR_VTABLE(this, 62D080);
     ClearMarks_5E2850();
 }
-#endif
 
 // 0x5DF020 — main game view slot 19 (update): edge scroll, slot 77, then the
 // panel-base update 0x4A1160. Placed after 0x5DF040 on purpose: 0x5DF040 only
@@ -556,7 +535,6 @@ int TRIBE_Main_View::Update_5DF020()
     return Base_4A1160();
 }
 
-#ifndef MATCHED_NATIVE
 // `moved` lives inside the guard (its priority decides the receivers' registers); `starting` holds `elapsed` above the test.
 MATCH_FUNC(0x5DF370)
 int E5DF_KView::KeyScroll_5DF370()
@@ -645,21 +623,16 @@ int E5DF_KView::KeyScroll_5DF370()
     this->scrolling_8c8 = 0;
     return 0;
 }
-#endif
 
 // 0x5DF750 — slot 30 (mouse up): the panel-base 0x4A19E0, timed into the app
 // stat slot 13 (0x41C800).
 MATCH_FUNC(0x5DF750)
 int TRIBE_Main_View::Slot30_5DF750(int a, int b, int c, int d, int e)
 {
-#ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();
     int r = MouseUp_4A19E0(a, b, c, d, e);
     g_game_6645c4->Add_41C800(0xd, timeGetTime() - t0);
     return r;
-#else
-    return 0;
-#endif
 }
 
 // 0x5DF7A0 — slot 36: in game modes 4..7, redraw on screens 1 and 7..8.
@@ -675,10 +648,7 @@ int TRIBE_Main_View::Slot36_5DF7A0(int a, int b, int c, int d)
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 #define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
-#ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11: MATCH. case 21 (`Slot63(3, ..); return 1;`) is its own body after case 24, cross-jumped into
 // case 2/3/17's identical tail: its five gone picks move case 15's Pick argument registers. The rider scan indexes
 // `pv->sub_1c8[k]` / `f17c[k]` off a local pointer (`mov eax,[f178]; lea ebp,[eax+0x1C8]`).
@@ -818,7 +788,6 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
     }
     return 0;
 }
-#endif
 
 // 0x5DFE40 — slot 39 (button down): in game modes 4..7; while 0x41F660 holds,
 // cancel (+0x16C set: slot 65, else release capture); with +0x16C set forward
@@ -858,7 +827,6 @@ int TRIBE_Main_View::Slot39_5DFE40(int a, int b, int c, int d)
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 8 -> 2: Redraw_20(1) in both selection arms, the
 // `b95 < 2` exit breaks to the final return 1.
 // 2026-12-21 (wave 2): MATCH. The select arm is nested, `if (b36 & 1 && !(b36 & 8)) { if (nsel > 1)
@@ -896,7 +864,7 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
                 }
                 g_game_6645c4->slot_004(0xf, 0);
                 if (f8cc) {
-                    g_game_6645c4->SelectPlayer_014(f8cc->w9c);
+                    g_game_6645c4->SelectPlayer_014(((T5DF7Owner*)f8cc)->w9c);
                     f8cc = 0;
                     return 1;
                 }
@@ -972,7 +940,7 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
             }
             g_game_6645c4->slot_004(0xf, 0);
             if (f8cc) {
-                g_game_6645c4->SelectPlayer_014(f8cc->w9c);
+                g_game_6645c4->SelectPlayer_014(((T5DF7Owner*)f8cc)->w9c);
                 f8cc = 0;
                 return 1;
             }
@@ -1167,7 +1135,7 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
                 Select_120(x, y, 1, -1, 0);
                 return 1;
             }
-            short m0[2];
+            short m0[PAD(2, 4)];   // the list's address
             short m1;
             if (player_10c->Mouse_a8(&m0[0], &m1, -1, -1, -1, -1, 0, 0) && g_commands_enabled_6542c0) {
                 Clamp_5E2690(&pick.x);
@@ -1183,7 +1151,6 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
     }
     return 1;
 }
-#endif
 
 // 0x5E0B60 — slot 42: unless 0x41F660 holds, in game modes 4..7: on screen
 // 0x13 clear the world selection (0x4AD800, redraw), reset the app screen
@@ -1235,7 +1202,6 @@ int TRIBE_Main_View::Slot44_5E0C10(int a, int b, int c, int d)
 MATCH_FUNC(0x5E0C90)
 int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
 {
-#ifndef MATCHED_NATIVE
     E5E2Pick pick;
     {
         int mode = g_game_6645c4->gameMode_1D8;
@@ -1268,7 +1234,7 @@ int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
                 Select_120(x, y, 1, -1, alt);
                 return 1;
             }
-            short m0[2];
+            short m0[PAD(2, 4)];   // the list's address
             short m1;
             if (player_10c->Mouse_a8(&m0[0], &m1, -1, -1, -1, -1, 0, 0) && g_commands_enabled_6542c0 &&
                 Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
@@ -1295,9 +1261,6 @@ int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
     player_10c->Unsel_4AD800();
     Redraw_20(1);
     return 1;
-#else
-    return 0;
-#endif
 }
 
 // 0x5E0F30 — slot 63: the RGE_View 0x5DA620; on success redraw the +0x8B0 child.
@@ -1330,7 +1293,6 @@ int TRIBE_Main_View::Slot64_5E0F80(int a, int b)
 MATCH_FUNC(0x5E0FC0)
 void TRIBE_Main_View::Draw_5E0FC0()
 {
-#ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();
     int s0 = g_game_6645c4->M_41C8C0(11);
     if (this->table_108 && this->player_10c)
@@ -1344,13 +1306,9 @@ void TRIBE_Main_View::Draw_5E0FC0()
     g_game_6645c4->Add_41C800(6, timeGetTime() - d - t0);
     g_game_6645c4->Inc_41C850();
     g_game_6645c4->Add_41C800(12, d);
-#endif
 }
 
-#ifndef MATCHED_NATIVE
 #define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5E1070)
 unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
 {
@@ -1451,9 +1409,7 @@ unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
     }
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // MATCH 2026-12-23 (wave 11): the two refusals leave the unit loop with a status (err 1 = too close, 2 = can't
 // attack) that is tested after it; C2 threads the known values, which lays the 0xBFB arm between the big block and 0xBFC.
 MATCH_FUNC(0x5E1470)
@@ -1589,7 +1545,6 @@ move:
         return r;
     }
 }
-#endif
 
 // 0x5E1A50 — object pick at screen (x, y) for modes 0x29/0x2A. 0x29: collect
 // candidates through view slot 0x114 into the 0x771F08 hit list (0x5D9B00), map buildings to
@@ -1609,7 +1564,7 @@ char RGE_View::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y
     int k;
     short bx;
     short by;
-    ViewHitOut list[64];
+    ViewHitOut list[PAD(64, 65)];   // the copies below take 20 bytes an entry
     int scores[64];
     ViewObject* obj;
 
@@ -1643,10 +1598,10 @@ char RGE_View::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y
         if (g_view_hits_771f08[i].id >= 0 &&
             (obj = this->table_108->objs[g_view_hits_771f08[j].id]) != 0 &&
             obj->f8->cls_16 == 0xf) {
-            memcpy(&list[j], &g_view_hits_771f08[i], sizeof(ViewPick));
+            memcpy(&list[j], &g_view_hits_771f08[i], 20);
             j++;
         } else {
-            memcpy(&list[k], &g_view_hits_771f08[i], sizeof(ViewPick));
+            memcpy(&list[k], &g_view_hits_771f08[i], 20);
             k--;
         }
     }
@@ -1738,7 +1693,7 @@ E5E2Obj* TRIBE_Main_View::Find_5E1F30(int x, int y, int* out, short act, int sco
     int count;
     int scores[64];
     int flags[64];
-    ViewHitOut recs[64];
+    ViewHitOut recs[PAD(64, 65)];
     if (out)
         *out = 0;
     int n = Hits_114(x, y, 10, 0x1e, 0xf, 4, 1);
@@ -1826,13 +1781,12 @@ E5E2Obj* TRIBE_Main_View::Find_5E1F30(int x, int y, int* out, short act, int sco
     return found;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5E2370)
 int TRIBE_Main_View::Cmd_5E2370(int x, int y)
 {
     ClearMarks_5E2850();
     short mx[2];
-    short my[2];
+    short my[PAD(2, 4)];   // the list's address
     E5E2Pick pick;
     if (g_commands_enabled_6542c0 && player_10c->Mouse_a8(&my[0], &mx[1], -1, -1, -1, -1, 0, 0)) {
         int r = 0;
@@ -1847,9 +1801,7 @@ int TRIBE_Main_View::Cmd_5E2370(int x, int y)
     }
     return 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x5E2450 — player command +0xB8 on the object under the point (view slot
 // +0x130; flashes it, or its +0x1C4 owner for kind 0x50), else at the picked
 // map point when the pick hits class 0x33 (marker 0xB91, view redraw). Then
@@ -1859,7 +1811,7 @@ int TRIBE_Main_View::Cmd_5E2450(int x, int y, int a3)
 {
     ClearMarks_5E2850();
     short mx[2];
-    short my[2];
+    short my[PAD(2, 4)];   // the list's address
     int out;
     E5E2Pick pick;
     if (g_commands_enabled_6542c0 && player_10c->Mouse_a8(&my[0], &mx[1], -1, -1, -1, -1, 0, 0)) {
@@ -1888,7 +1840,6 @@ int TRIBE_Main_View::Cmd_5E2450(int x, int y, int a3)
     }
     return 0;
 }
-#endif
 
 // 0x5E25D0 — slot 75: reset the 0x5D40F0 selection box and redraw.
 MATCH_FUNC(0x5E25D0)
@@ -1899,7 +1850,6 @@ int TRIBE_Main_View::Slot75_5E25D0(int a, int b, int c, int d, int e)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5E25F0)
 char TRIBE_Main_View::Tip_5E25F0(char** text, int* value, int x, int y)
@@ -1912,7 +1862,6 @@ char TRIBE_Main_View::Tip_5E25F0(char** text, int* value, int x, int y)
     }
     return Tip_4A21D0(text, value, x, y);
 }
-#endif
 
 // 0x5E2690 — clamp a map point into [0, size - 1].
 MATCH_FUNC(0x5E2690)
@@ -1944,7 +1893,7 @@ void TRIBE_Main_View::Sub_5E2710(int v)
 // marker first, else drop the old one in the reused slot. Returns the new
 // marker (eax stays live to the ret, which puts the final inc in ecx).
 MATCH_FUNC(0x5E2760)
-E5E2Obj* TRIBE_Main_View::Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clear)
+E5E2Obj* TRIBE_Main_View::Mark_5E2760(int id, float x, float y, char flags, int a5, int clear)
 {
     if (clear)
         ClearMarks_5E2850();
@@ -1964,7 +1913,7 @@ E5E2Obj* TRIBE_Main_View::Mark_5E2760(int id, int a2, int a3, char flags, int a5
         f = 0x23;
     if (flags)
         f |= flags;
-    E5E2Obj* r = ((E5E2Mgr*)table_108->obj_70)->Make_524690(id, a2, a3, 0, 0, f, a5);
+    E5E2Obj* r = ((E5E2Mgr*)table_108->obj_70)->Make_524690(id, x, y, 0, 0, f, a5);
     marks_8d0[mark_next_920] = r;
     mark_ids_8f8[mark_next_920] = id;
     mark_next_920++;

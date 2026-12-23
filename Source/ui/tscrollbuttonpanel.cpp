@@ -33,7 +33,7 @@ public:
 // panel at its right edge. Otherwise the base mouse-move 0x4A1830.
 class C_pnl_btn_4B2C50Owner {
 public:
-    char pad_00[0x100];
+    char pad_00[PAD(0x100, 328)];
     TPanel* field_100;        // +0x100
     TPanel* field_104;        // +0x104
 };

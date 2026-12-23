@@ -12,5 +12,5 @@ public:
     E5E2V(9) E5E2V(10) E5E2V(11)
 #undef E5E2V
     virtual void oc0();
-    virtual void Notify_c4(void* from, int code, E5E2Obj* o, PTRINT a4);  // +0xC4
+    virtual void Notify_c4(void* from, PTRINT code, E5E2Obj* o, PTRINT a4);  // +0xC4
 };

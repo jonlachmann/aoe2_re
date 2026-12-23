@@ -162,7 +162,7 @@ public:
     int AllOk_4A22A0();           // slot +0xE4
     void M_4A22D0();
     void Get_4A22F0(int* out);
-    int QueryPoint_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8); // slot +0xF0
+    int QueryPoint_4A2320(int x, int y, int* a3, int* a4, int* a5, int* a6, char* a7, int a8); // slot +0xF0
     TPanel* D_4A0250(int flags);   // 0x4A0250 scalar deleting dtor
     PTRINT Get_4A2060();   // moved from S4A2060 (rename.py)
 };
@@ -220,7 +220,7 @@ public:
 // S4A2100 - per-function view of the panel base (body in ui/C_vt621F6C.cpp).
 class S4A2100 {
 public:
-    char pad_00[0xe8];
+    char pad_00[PAD(0xe8, 304)];
     int help_string_e8;
     int help_page_ec;
     char pad_f0[0xf8 - 0xf0];

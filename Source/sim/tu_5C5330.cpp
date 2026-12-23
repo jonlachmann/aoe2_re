@@ -95,7 +95,7 @@ public:
     char Wall_59EE50(short id, int x0, int y0, int x1, int y1);
     void SetView_4ACA30(float x, float y, int a3);
 };
-struct G62C7CCPick { float x; float y; short sx; short sy; void* obj; int f10; };
+struct G62C7CCPick { float x; float y; short sx; short sy; void* obj; PTRINT f10; };
 
 // 0x5C53A0 — tail-call forwarder to 0x5DEFD0.
 
@@ -178,12 +178,12 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual unsigned char Slot9(void* player, float x, float y, int a3, int a4,
-                                unsigned char a5, int a6, int a7, int a8, int a9, int a10,
+    virtual unsigned char Slot9(void* player, float x, float y, PTRINT a3, int a4,
+                                unsigned char a5, int a6, int a7, int a8, int a9, PTRINT a10,
                                 int a11);                                   // +0x24
     virtual void Slot10(float* x, float* y, void* map, int a4);            // +0x28
     virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void Slot14(void* area, int x, int y, int a4, int a5, int a6, int a7,
+    virtual void Slot14(void* area, int x, int y, PTRINT a4, int a5, int a6, int a7,
                         int a8);                                            // +0x38
     unsigned char f4;             // +0x04 master type (0x50 building)
     char pad5[PAD(0x18 - 5, 31)];
@@ -226,7 +226,7 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual char Slot9(void* player, float x, float y, int a3, int a4, unsigned char a5,
+    virtual char Slot9(void* player, float x, float y, PTRINT a3, int a4, unsigned char a5,
                        int a6, int a7, int a8, int a9, PTRINT a10, int a11);  // +0x24
     virtual void Slot10(float* x, float* y, void* map, int a4);        // +0x28
     char pad4[PAD(0x10 - 4, 20)];
@@ -1238,7 +1238,7 @@ void C_vt62C7CC::Wall_5C6BF0()
     G68A0Type* t = ((G68A0Player*)world_10c)->types_74[sel];
     if (!t)
         return;
-    area_20->SetClipRect_460660((int*)((char*)this + OFF(C_vt62C7CC, 0x24, 48)));
+    area_20->SetClipRect_460660((int*)((char*)this + OFF(C_vt62C7CC, 0x24, 56)));
     int x1, x0, y1, y0;
     TMousePt41F780 pt;
     if (!GetRect_5D4190(&x0, &y0, &x1, &y1, 0)) {

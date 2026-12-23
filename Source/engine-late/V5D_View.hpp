@@ -29,13 +29,13 @@ public:
     virtual void h5(); virtual void h6(); virtual void h7();
     virtual V5D_Hit* Hit_130(int x, int y, int* a3, int a4, int a5, int a6, int a7, int a8);  // +0x130
 
-    char pad_04[0x1c];
+    char pad_04[PAD(0x1c, 40)];
     V5D_DrawArea* render_area_20;            // +0x20
-    char pad_24[0x34];
+    char pad_24[PAD(0x34, 80)];
     V5D_ObjNode* f58;             // +0x58
-    char pad_5c[0x1c];
+    char pad_5c[PAD(0x1c, 40)];
     int f78;                      // +0x78
-    char pad_7c[0x14];
+    char pad_7c[PAD(0x14, 28)];
     int left;                     // +0x90
     int top;                      // +0x94
     int right;                    // +0x98
@@ -67,17 +67,17 @@ public:
     unsigned char b144;           // +0x144
     char pad_145;
     unsigned char b146;           // +0x146
-    char pad_147[0x25];
+    char pad_147[PAD(0x25, 53)];
     unsigned char b16c;           // +0x16c
     char pad_16d[3];
     int f170;                     // +0x170
     int f174;                     // +0x174
-    char pad_178[0x14];
+    char pad_178[PAD(0x14, 44)];
     V5D_Clip* f18c;               // +0x18c
     V5D_Clip* f190;               // +0x190
     V5D_Clip* cur_clip_spans_194;               // +0x194
     V5D_Pair** f198;              // +0x198
-    int** f19c;                   // +0x19c
+    PTRINT** f19c;                   // +0x19c
     char pad_1a0[0x114];
     int f2b4;                     // +0x2b4
     int f2b8;                     // +0x2b8
@@ -89,11 +89,11 @@ public:
     int f2d0;                     // +0x2d0
     int f2d4;                     // +0x2d4
     int f2d8;                     // +0x2d8
-    char pad_2dc[0x10];
+    char pad_2dc[PAD(0x10, 24)];
     int f2ec;                     // +0x2ec
-    char pad_2f0[0x48];
+    char pad_2f0[PAD(0x48, 104)];
     V5D_Surface* f338;            // +0x338
-    int f33c;                     // +0x33c
+    PTRINT f33c;                     // +0x33c
     PTRINT rows_340;                     // +0x340 row pointer table
     int row_count_344;                     // +0x344 its row count
     V5D_List* f348;               // +0x348
@@ -102,15 +102,11 @@ public:
     int last_clicked_id_354;                     // +0x354
     char pad_358[8];
     int pick_360;                     // +0x360
-    char pad_364[4];
+    char pad_364[PAD(4, 12)];
     V5D_AnimNode* f368;           // +0x368
-    char pad_36c[4];
+    char pad_36c[PAD(4, 8)];
     int f370;                     // +0x370
-    char pad_374[0x4b0 - 0x374];
-    int elev_shapes_4b0[4];                  // +0x4b0 elevation shape tables by kind
-    char pad_4c0[0x5d4 - 0x4c0];
-    unsigned char b5d4[4][164];   // +0x5d4 blend-type x blend-mask flags
-    char pad_864[0x8a8 - 0x864];
+    char pad_374[PAD(0x8a8 - 0x374, 2340)];
     unsigned char (*f8a8)[4];     // +0x8a8 neighbour bits -> blend masks (0xff end)
     struct V5D_Pic* scratch_tile_8ac;         // +0x8ac scratch tile image
 
