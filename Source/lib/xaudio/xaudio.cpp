@@ -2350,21 +2350,11 @@ int __cdecl XaReadFrame_5F34E0(XaBits* b, XaHeader* h)
 
 // 0x5F3740 — gather a frame's main data (main_data_begin bytes back in the
 // reservoir ring + this frame's part) into the linear bit buffer.
-// WIP: buf_c cached in edi in the original (ours ecx; tried a cached base local,
-// split index temp, k/compare spellings). close-0: the swap loop stores dst[3..0]
-// then advances dst (19 -> 17; the inc/add order now matches).
-// blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 17 (baseline), no drop.
-// Tried using base local in swap loop and second memcpy (62), moving base declaration before nbits==0 check (18).
-// 2026-12-21 (wave 4, 17): k as base - src + 0x1000 / 0x1000 - (src - base) and three more orders: all
-// CSE base + 0x1000 the same way (17).
-// 2026-12-21 wave 6 (17): unsigned-int sums, base re-read from b->buf_c in the compare or k, a named end,
-// (src + n - base) <= 0x1000: 17..38; several of them break the MATCH 0x5F6D60 later in this TU.
-// 2026-12-22 wave 9 (17): the remaining diff is register choice only (orig: base in edi, f20 in ecx, the
-// base + 0x1000 lea after the cdq and src + n in ecx); every base read as `(char*)b->buf_c` (no local), an
-// `end` local, an `int sw = b->f20` local: 17 and each breaks a later MATCH; k as base - src + 0x1000: 17.
-WIP_FUNC(0x5F3740)
+// `n` declared first (operand order of src + n), the tail length in its own local.
+MATCH_FUNC(0x5F3740)
 int __cdecl XaMainData_5F3740(XaBits* b, int begin, int nbits)
 {
+    int n;
     char* dst = (char*)b->buf_4;
     b->rd_8 = b->buf_4;
     b->bits_1c = 32;
@@ -2384,10 +2374,11 @@ int __cdecl XaMainData_5F3740(XaBits* b, int begin, int nbits)
         src += 0x1000;
     if (b->f20) {
         int off = src - base;
-        if (nbits & 31)
-            nbits += 32 - (nbits & 31);
-        int n = nbits / 32;
-        while (n--) {
+        int rem = nbits & 31;
+        if (rem)
+            nbits += 32 - rem;
+        int n1 = nbits / 32;
+        while (n1--) {
             dst[3] = ((char*)b->buf_c)[off++ & 0xfff];
             dst[2] = ((char*)b->buf_c)[off++ & 0xfff];
             dst[1] = ((char*)b->buf_c)[off++ & 0xfff];
@@ -2396,16 +2387,16 @@ int __cdecl XaMainData_5F3740(XaBits* b, int begin, int nbits)
         }
         return 1;
     }
-    int n = (nbits + 7) / 8;
-    if ((unsigned)(src + n) <= (unsigned)(base + 0x1000)) {
+    n = (nbits + 7) / 8;
+    if (src + n <= base + 0x1000) {
         memcpy(dst, src, n);
         return 1;
     }
     int k = base + 0x1000 - src;
-    n -= k;
+    int left = n - k;
     if (k)
         memcpy(dst, src, k);
-    memcpy(dst + k, b->buf_c, n);
+    memcpy(dst + k, b->buf_c, left);
     return 1;
 }
 
