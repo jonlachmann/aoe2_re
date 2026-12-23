@@ -586,15 +586,10 @@ void TRIBE_Action_Loot::SetState_5415A0(unsigned char s)
 #endif
 
 #ifndef MATCHED_NATIVE
-// W11: `SetState_5C(3); break;` for the state-11 1/2/5 copy: the retry copy still
-// merges into it (232). Recommend park.
-// WIP: 24 instructions differ (was 43; permute: kept parens around t->f44 for gain; removed neutral pads, restored timer expand, kind comm, and amt if formatting). Left: register/scheduling differences.
-// 2026-12-21 wave 3: `cap = (t->f44);` (permuter parens) is the fld/fstp copy; the original copies with
-// mov ecx,[edi+0x44] = plain `cap = t->f44;`, but that costs 26 -> 45: the movsx after `cap -= q`'s ftol
-// then takes ecx (orig eax), pickwhatif @85-1 -> 20. q spellings (no q, int q, cap = cap - ...) all equal.
-// 2026-12-21 wave 4 (blk 26 -> 21): greedy break/return-0 flips over the 37 exits (scripted): case 6's
-// !target_10 SetState(3) and case 7's gatherType 1 SetState(2) exits as `break`.
-WIP_FUNC(0x541A80)
+// 2026-12-23 wave 11: the exits decide everything here (which SetState tails cross-jump and the round-robin
+// phase): each case has its own SetState/return, `!target2_14` comes last in case 8, the carried-resource arm
+// joins `done`, and two exits leave through the switch's `break`.
+MATCH_FUNC(0x541A80)
 char TRIBE_Action_Loot::Update_541A80()
 {
     if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18))
@@ -630,7 +625,12 @@ char TRIBE_Action_Loot::Update_541A80()
             SetState_4015F0(0xf);
             return 0;
         case 3:
-            goto retry;
+            if (actor_08->owner_0c->Get_48F970() == 1) {
+                SetState_4015F0(0xd);
+                return 0;
+            }
+            SetState_4015F0(3);
+            return 0;
         case 1:
         case 2:
         case 5:
@@ -730,12 +730,12 @@ char TRIBE_Action_Loot::Update_541A80()
                             res[r] -= amt;
                             ((T5429A0Unit*)actor_08)->Set_88(r, amt);
                             SetState_4015F0(8);
-                            return 0;
+                            break;
                         }
                     }
                 }
                 SetState_4015F0(2);
-                break;
+                return 0;
             }
             break;
         }
@@ -786,8 +786,7 @@ char TRIBE_Action_Loot::Update_541A80()
                         actor_08->SetAttr_52B350(cap, 1, 0);
                     else
                         ((T5429A0Unit*)actor_08)->Set_88(t->GroupIdInv_537090(g), cap);
-                    SetState_4015F0(8);
-                    return 0;
+                    goto done;
                 }
             }
             if (u->f44 > 0.0f) {
@@ -796,7 +795,7 @@ char TRIBE_Action_Loot::Update_541A80()
                 cap -= q;
             }
             if (cap > t->f44)
-                cap = (t->f44);
+                cap = t->f44;
             if (cap <= 0.0f)
                 goto done;
             t->Add_8C(-cap, 1, 0);
@@ -815,7 +814,7 @@ char TRIBE_Action_Loot::Update_541A80()
             if (timer_2C > 0.0) {
                 timer_2C = 0;
                 SetState_4015F0(8);
-                return 0;
+                break;
             }
             break;
         }
@@ -830,39 +829,39 @@ char TRIBE_Action_Loot::Update_541A80()
         }
         case 1:
         case 2:
-            if (!target2_14) {
-                SetState_4015F0(8);
+            if (target2_14) {
+                if (((T5429A0Unit*)actor_08)->Dist_52B460((T5429A0Unit*)target2_14) > 1.0) {
+                    timer_2C = -3.0f;
+                    actor_08->Set_48CBB0();
+                    return 0;
+                }
+                if (task_30->depositSnd_48)
+                    task_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
+                actor_08->attribute_amount_held_44 = (float)(int)(actor_08->attribute_amount_held_44 + 0.5f);
+                ((T5429A0Unit*)actor_08)->owner_0c->Add_78(actor_08->attribute_type_held_4c, actor_08->attribute_amount_held_44, 1);
+                ((T5429A0Unit*)actor_08)->owner_0c->Credit_58(actor_08->id_04, actor_08->attribute_type_held_4c, (int)actor_08->attribute_amount_held_44);
+                ((T5429A0Unit*)actor_08)->Set_88(-1, 0);
+                if (task_30->gatherType_30 == 1) {
+                    SetState_4015F0(1);
+                    return 0;
+                }
+                if (target_10) {
+                    SetTarget2_409B50(0);
+                    SetState_4015F0(4);
+                    return 0;
+                }
+                if (targetX_20 != -1.0f && targetY_24 != -1.0f && task_30->autoSearch_28) {
+                    SetState_4015F0(0xb);
+                    return 0;
+                }
+                if (actor_08->owner_0c->Get_48F970() == 1) {
+                    SetState_4015F0(1);
+                    return 0;
+                }
+                SetState_4015F0(2);
                 return 0;
             }
-            if (((T5429A0Unit*)actor_08)->Dist_52B460((T5429A0Unit*)target2_14) > 1.0) {
-                timer_2C = -3.0f;
-                actor_08->Set_48CBB0();
-                return 0;
-            }
-            if (task_30->depositSnd_48)
-                task_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
-            actor_08->attribute_amount_held_44 = (float)(int)(actor_08->attribute_amount_held_44 + 0.5f);
-            ((T5429A0Unit*)actor_08)->owner_0c->Add_78(actor_08->attribute_type_held_4c, actor_08->attribute_amount_held_44, 1);
-            ((T5429A0Unit*)actor_08)->owner_0c->Credit_58(actor_08->id_04, actor_08->attribute_type_held_4c, (int)actor_08->attribute_amount_held_44);
-            ((T5429A0Unit*)actor_08)->Set_88(-1, 0);
-            if (task_30->gatherType_30 == 1) {
-                SetState_4015F0(1);
-                return 0;
-            }
-            if (target_10) {
-                SetTarget2_409B50(0);
-                SetState_4015F0(4);
-                return 0;
-            }
-            if (targetX_20 != -1.0f && targetY_24 != -1.0f && task_30->autoSearch_28) {
-                SetState_4015F0(0xb);
-                return 0;
-            }
-            if (actor_08->owner_0c->Get_48F970() == 1) {
-                SetState_4015F0(1);
-                return 0;
-            }
-            SetState_4015F0(2);
+            SetState_4015F0(8);
             return 0;
         }
         break;
