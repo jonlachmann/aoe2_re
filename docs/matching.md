@@ -3972,3 +3972,15 @@ force over which variable each loop uses or the order of independent increments.
   over 34 WIPs (hits above plus unnameg's 0x568DA0 63 -> 61: the candidate record read as
   `recs_2bc[i].f` at each use, no `r` pointer local); `> -1` / `>= 0`, continue/wrap and loop-top-exit forms of 0x5C42D0's tx/ty loops
   (C2 gives identical code for each family); loop-end and while(1) shapes of 0x5A2800 (while(1) 21 where for(;;) is 2).
+
+## Lessons from wave 11 (2026-12-23)
+- (agent A: tribe_main_view, Com_hand, ...) **A block the original lays out where no arm order, label or goto puts
+  it: leave the arms with a status and test it after them; C2 threads the test away (parked 0x5E1470, 1 -> MATCH;
+  0x42BAF0, 7 -> MATCH; both on the first compile).** 0x5E1470's unit loop had `goto close` / `goto bad` exits; with
+  `int err = 0; .. err = 1; break; .. err = 2; break; .. if (err == 1) A; else if (err == 2) B;` every value is known
+  on its edge, so C2 redirects the edges and deletes `err`, but only AFTER the block order is fixed: A lands between
+  the loop's big block and B, as in the original. In 0x42BAF0 the variable was there already: `if (live) {hr = Send ..}
+  else hr = 0;` in both arms, then `if (live) { tag join }` where the old source had `else goto none;`. Signs in a
+  WIP: the diff is one moved block (or a join that sits behind a block it is not the textual successor of) and the
+  source has a `goto` around a join. Replace the goto by the condition the original programmer would have tested
+  again (a flag, a count, a pointer). `switch (err)` does not thread (361).
