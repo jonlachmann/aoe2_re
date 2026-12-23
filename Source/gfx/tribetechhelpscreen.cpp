@@ -3917,9 +3917,9 @@ static inline TTechCell& AnchorCell_458120(TribeTechHelpScreen* t, int j)
 {
     return t->rows_804[j].cell[t->rows_804[j].f1c][t->rows_804[j].f20];
 }
-static inline void DrawBar_458120(TribeTechHelpScreen* t, int x0, int x1, int y)
+static inline void DrawBar_458120(TribeTechHelpScreen* t, int x0, int x1, int y0, int y1)
 {
-    t->render_area_20->FillRect_461490(x0, y, x1, y + 1, (unsigned char)t->color_1d64[11]);
+    t->render_area_20->FillRect_461490(x0, y0, x1, y1, (unsigned char)t->color_1d64[11]);
 }
 static inline void DrawStub_458120(TribeTechHelpScreen* t, int x, int y0, int y1)
 {
@@ -3931,13 +3931,9 @@ static inline void DrawStub_458120(TribeTechHelpScreen* t, int x, int y0, int y1
 // vertical stub; per run of columns with the same id_4, a stub down from the
 // anchor column a, a bar across the run's rows and a stub down to each row;
 // per marked column, the links to its prerequisite columns.
-// 2026-12-23 wave 12 (162 -> 156; with registers and slots masked 116 -> 80): rewritten with inline
-// helpers for the bar, the stub and the anchor cell. `y++` as the bar's argument gives the original's saved
-// y + 4 with y + 5 in ebp; the xs/xe/c locals of wave 6 are gone.
-// Left: rows_804 / cell index are edi / ecx in the first block (original ecx / edi; colour priority 1008 against
-// 1040), curId and the saved y share [esp+0x1c] in the original, cols / found are ebp / edi in the last loop (edi / ebp).
-// Operand order, cell pointers and helpers in the first block: no effect or worse (~9000 bodies).
-WIP_FUNC(0x458120)
+// y and yb are the top and bottom of the piece being drawn, set anew for the stub and then for the bar; the
+// stubs down to the rows start at the bar's bottom.
+MATCH_FUNC(0x458120)
 void TribeTechHelpScreen::DrawLines_458120()
 {
     int a = 0;
@@ -3949,12 +3945,11 @@ void TribeTechHelpScreen::DrawLines_458120()
         for (int r = 0; r < 5; r++) {
             for (int k = 0; k < 5; k++) {
                 if (rows_804[i].cell[r][k].f24c == 1 && rows_804[i].cell[r][k].f258 >= 0) {
-                    TTechRow* row = &rows_804[i];
-                    int pc = rows_804[i].cell[r][k].f250;
                     int pr = rows_804[i].cell[r][k].f254;
-                    int x = row->cell[pr][pc].f280 + fe54 / 2 + fee4 + fdc0;
+                    int pc = rows_804[i].cell[r][k].f250;
+                    int x = rows_804[i].cell[pr][pc].f280 + fe54 / 2 + fee4 + fdc0;
                     DrawStub_458120(this, x, rows_804[i].cell[pr][pc].f284 + fe50 + fdc4 + fee8 + 1,
-                        row->cell[r][k].f284 + fdc4 + fee8 - 1);
+                        rows_804[i].cell[r][k].f284 + fdc4 + fee8 - 1);
                 }
             }
         }
@@ -3963,6 +3958,7 @@ void TribeTechHelpScreen::DrawLines_458120()
     int end = 0;
     int start = 0;
     int y;
+    int yb;
     for (i = 0; i < colCount_7f8; i++) {
         end = i;
         if (cols_7fc[i].f2a0 == 1) {
@@ -3980,13 +3976,15 @@ void TribeTechHelpScreen::DrawLines_458120()
                     end = i - 1;
                 int x = cols_7fc[a].f290 + fe54 / 2 + fee4 + fdc0;
                 y = cols_7fc[a].f294 + fe50 + fee8 + fdc4;
-                DrawStub_458120(this, x, y + 1, y + 4);
-                y += 4;
+                yb = y + 4;
+                y++;
+                DrawStub_458120(this, x, y, yb);
+                y = yb++;
                 DrawBar_458120(this, AnchorCell_458120(this, start).f280 + fdc0 + fee4 + fe54 / 2,
-                    AnchorCell_458120(this, end).f280 + fdc0 + fee4 + fe54 / 2 + 1, y++);
+                    AnchorCell_458120(this, end).f280 + fdc0 + fee4 + fe54 / 2 + 1, y, yb);
                 for (int j = start; j <= end; j++) {
                     int x2 = AnchorCell_458120(this, j).f280 + fee4 + fdc0 + 0x20;
-                    DrawStub_458120(this, x2, y, AnchorCell_458120(this, j).f284 + fee8 + fdc4 - 1);
+                    DrawStub_458120(this, x2, yb, AnchorCell_458120(this, j).f284 + fee8 + fdc4 - 1);
                 }
             }
             if (a != b)
@@ -3999,13 +3997,15 @@ void TribeTechHelpScreen::DrawLines_458120()
     if (cols_7fc[a].f210 == 5) {
         int x = cols_7fc[a].f290 + fe54 / 2 + fee4 + fdc0;
         y = cols_7fc[a].f294 + fe50 + fee8 + fdc4;
-        DrawStub_458120(this, x, y + 1, y + 4);
-        y += 4;
+        yb = y + 4;
+        y++;
+        DrawStub_458120(this, x, y, yb);
+        y = yb++;
         DrawBar_458120(this, AnchorCell_458120(this, start).f280 + fdc0 + fee4 + fe54 / 2,
-            AnchorCell_458120(this, end).f280 + fdc0 + fee4 + fe54 / 2 + 1, y++);
+            AnchorCell_458120(this, end).f280 + fdc0 + fee4 + fe54 / 2 + 1, y, yb);
         for (int j = start; j <= end; j++) {
             int x2 = AnchorCell_458120(this, j).f280 + fee4 + fdc0 + 0x20;
-            DrawStub_458120(this, x2, y, AnchorCell_458120(this, j).f284 + fee8 + fdc4 - 1);
+            DrawStub_458120(this, x2, yb, AnchorCell_458120(this, j).f284 + fee8 + fdc4 - 1);
         }
     }
     for (i = 0; i < colCount_7f8; i++) {
@@ -4026,12 +4026,14 @@ void TribeTechHelpScreen::DrawLines_458120()
                     if (found >= 0) {
                         int x = cols_7fc[i].f290 + fe54 / 2 + fee4 + fdc0;
                         y = cols_7fc[i].f294 + fe50 + fee8 + fdc4;
-                        DrawStub_458120(this, x, y + 1, y + 4);
-                        y += 4;
+                        yb = y + 4;
+                        y++;
+                        DrawStub_458120(this, x, y, yb);
+                        y = yb++;
                         DrawBar_458120(this, cols_7fc[i].f290 + fdc0 + fee4 + fe54 / 2,
-                            cols_7fc[found].f290 + fdc0 + fee4 + fe54 / 2 + 1, y++);
+                            cols_7fc[found].f290 + fdc0 + fee4 + fe54 / 2 + 1, y, yb);
                         int x3 = cols_7fc[found].f290 + fe54 / 2 + fee4 + fdc0;
-                        DrawStub_458120(this, x3, y, cols_7fc[found].f294 + fee8 + fdc4 - 1);
+                        DrawStub_458120(this, x3, yb, cols_7fc[found].f294 + fee8 + fdc4 - 1);
                     }
                 }
             }
