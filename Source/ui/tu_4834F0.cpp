@@ -949,16 +949,20 @@ char C_cluster_483790::Line_484E70(Node483790* n, int* px, int* py, int qx, int 
 // `x0 = x1 = y0 = y1 = 0`): 191..193 against this form's 175.
 // 2026-12-23 wave 11 (175 -> 102, joint grid): switch on dir, `*px += half`, no best_s1/i_s1 copies. Left: the zero of
 // x0..y1 sits in eax in the original and py keeps ebx for the whole body; ours homes the zero in ebx.
+// 2026-12-23 wave 11 round 3 (102 -> 73): the arms are an if chain, as in the original (the switch compiled to a jump
+// table); each scan loads the start into its own local. Everything before the scans now matches. Left, all in the
+// scans: the original reads *px / *py again in the hit block and keeps py in ebx (ours spills py, dir takes bl).
 WIP_FUNC(0x4851C0)
 char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
 {
     if (!n->parent)
         return 0;
-    int lvl;
-    int y, x;
-    char dir;
-    dir = n->dir;
-    int x0 = 0, x1 = 0, y0 = 0, y1 = 0;
+    int lvl, x, y;
+    char dir = n->dir;
+    int x0 = 0;
+    int x1 = 0;
+    int y0 = 0;
+    int y1 = 0;
     if (n->level <= n->parent->level) {
         x = n->x;
         y = n->y;
@@ -968,57 +972,59 @@ char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
         y = n->parent->y;
         lvl = n->parent->level;
     }
-    switch (dir) {
-    case 1:
+    if (dir == 1) {
         *px = x << lvl;
         if (lvl > 0) {
-            x0 = x << lvl;
-            x1 = *px + (1 << lvl) - 1;
+            x0 = *px;
+            x1 = x0 + (1 << lvl) - 1;
             *px += 1 << (lvl - 1);
         }
         *py = n->y << n->level;
-        break;
-    case 8:
+    }
+    else if (dir == 8) {
         *px = x << lvl;
         if (lvl > 0) {
-            x0 = x << lvl;
-            x1 = *px + (1 << lvl) - 1;
+            x0 = *px;
+            x1 = x0 + (1 << lvl) - 1;
             *px += 1 << (lvl - 1);
         }
         *py = ((n->y + 1) << n->level) - 1;
-        break;
-    case 2:
+    }
+    else if (dir == 2) {
         *py = y << lvl;
         if (lvl > 0) {
-            y0 = y << lvl;
-            y1 = *py + (1 << lvl) - 1;
+            y0 = *py;
+            y1 = y0 + (1 << lvl) - 1;
             *py += 1 << (lvl - 1);
         }
         *px = n->x << n->level;
-        break;
-    case 4:
+    }
+    else if (dir == 4) {
         *py = y << lvl;
         if (lvl > 0) {
-            y0 = y << lvl;
-            y1 = *py + (1 << lvl) - 1;
+            y0 = *py;
+            y1 = y0 + (1 << lvl) - 1;
             *py += 1 << (lvl - 1);
         }
         *px = ((n->x + 1) << n->level) - 1;
-        break;
     }
     if (lvl > 0) {
         if (dir == 1 || dir == 8) {
-            int dist = 99999;
-            int best = *px;
+            int dist;
+            int best;
+            int start;
             int i;
+            dist = 99999;
+            best = *px;
+            start = best;
             for (i = *px; i <= x1; i++) {
                 if (dir & levels[0][i][*py].a) {
-                    best = i;
                     dist = i - *px;
+                    best = i;
                     break;
                 }
             }
-            for (i = *px; i >= x0 && dist > 0; i--, dist--) {
+            for (i = start; i >= x0 && dist > 0; i--, dist--) {
                 if (dir & levels[0][i][*py].a) {
                     best = i;
                     break;
@@ -1026,17 +1032,21 @@ char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
             }
             *px = best;
         } else {
-            int dist = 99999;
-            int best = *py;
+            int dist;
+            int best;
+            int start;
             int i;
+            dist = 99999;
+            best = *py;
+            start = best;
             for (i = *py; i <= y1; i++) {
                 if (dir & levels[0][*px][i].a) {
+                    dist = i - start;
                     best = i;
-                    dist = i - *py;
                     break;
                 }
             }
-            for (i = *py; i >= y0 && dist > 0; i--, dist--) {
+            for (i = start; i >= y0 && dist > 0; i--, dist--) {
                 if (dir & levels[0][*py][i].a) {
                     best = i;
                     break;
