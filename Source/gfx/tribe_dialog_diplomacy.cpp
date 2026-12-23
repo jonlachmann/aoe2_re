@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/gfx/C_vt61F084.cpp, Source/gfx/C_vt61F268.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/gfx/C_vt61F084.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt61F084.hpp"
 #include "crt/crt_callees.hpp"
@@ -19,7 +20,6 @@ extern "C" void __cdecl sub_619860(int a1);
 
 #include "ui/C_vt6225E0.hpp"
 #include "game/C_global_66451C.hpp"
-#ifndef MATCHED_NATIVE
 // 0x449290 — constructor ("Diplomacy Dialog", dialog "dlg_dip"/0xC35E): clear
 // the child tables, load "tradicon.shp" / "dlg_plbn.shp", build the labels,
 // one row per other player (name, civ, stance text, the ally / neutral /
@@ -44,16 +44,16 @@ public:
     virtual void Tribute_14C(int player, int attr, float amount, float fee);   // +0x14C (0x44A440)
     char pad_04[0x78 - 4];
     T449290Obj78* obj_78;         // +0x78
-    char pad_7c[0x98 - 0x7c];
+    char pad_7c[PAD(0x98 - 0x7c, 56)];
     char* name_98;                // +0x98
     int id_9c;                    // +0x9C
     char pad_a0[0xa2 - 0xa0];
     unsigned char type_a2;        // +0xA2
     char pad_a3[0xa8 - 0xa3];
     float* attrs_a8;              // +0xA8
-    char pad_ac[0x155 - 0xac];
+    char pad_ac[PAD(0x155 - 0xac, 173)];
     unsigned char civ_155;        // +0x155
-    char pad_156[0x102c - 0x156];
+    char pad_156[PAD(0x102c - 0x156, 3978)];
     T59C600Tech* tree_102c;       // +0x102C
     unsigned char M_4AD430();
 };
@@ -61,7 +61,10 @@ class B449290_4B0F30 {
 public:
     B449290_4B0F30(char* name);   // 0x4B0F30
     ~B449290_4B0F30();            // 0x4B11A0
-    char pad_00[0x800];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61F084_449290 : public B449290_4B0F30 {
 public:
@@ -84,14 +87,12 @@ static inline int Human449290(int i)
         return 1;
     return 0;
 }
-#endif
 
 class Td44a260 {
 public:
     void Other_44a260();
 };
 
-#ifndef MATCHED_NATIVE
 // 0x44A260 — destructor body: delete every child panel (virtual dtor,
 // slot 0) in the original order, the two shapes (dtor 0x51EAE0), then the
 // screen base dtor 0x4B11A0.
@@ -108,7 +109,9 @@ class B44A260_4B11A0 {
 public:
     virtual void vslot_00();
     ~B44A260_4B11A0();            // 0x4B11A0
-    char pad_04[0x800 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61F084_44A260 : public B44A260_4B11A0 {
 public:
@@ -138,9 +141,7 @@ public:
     virtual void vslot_00();
     ~C_vt61F084_44A260();
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x44A440 — slot +0xC4 child notify (code 1 = pressed). Ok: send the cheat
 // toggle and every changed stance, then the queued tributes (amount and
 // fee), close the dialog. Cancel: close. Clear (+0x9A0): busy. Reset
@@ -148,7 +149,6 @@ public:
 // 100 (or what is left after the fee) to that player's queue.
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_cluster_49F630.hpp"
-#endif
 
 // ---- from Source/gfx/C_vt61F268.cpp
 #include "C_vt61F268.hpp"
@@ -160,16 +160,8 @@ public:
     void Other_44b470();
 };
 
-#ifndef MATCHED_NATIVE
 
-#include "gfx/T44B470Child.hpp"   // T44B470Child
-#include "gfx/tribe_dialog_diplomacy_tribe_dialog_help_shared.hpp"   // B44B470_4B11A0
-#include "gfx/C_vt61F268_44B470.hpp"   // C_vt61F268_44B470
-#ifndef MATCHED_NATIVE
-C_vt61F268_44B470::~C_vt61F268_44B470();   // moved to Source/gfx/tribe_dialog_help.cpp
-#endif
 
-#endif
 
 // 0x44B500 — setup: copy the return-screen name, keep the topic, build the
 // 340-wide frame (0x4B0FA0 via slot +0x160), the message text (slot +0x128,
@@ -180,7 +172,6 @@ C_vt61F268_44B470::~C_vt61F268_44B470();   // moved to Source/gfx/tribe_dialog_h
 #include <stdlib.h>
 #include <string.h>
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x449290)
 C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
 : B449290_4B0F30("Diplomacy Dialog")
@@ -201,7 +192,7 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
     char buf[100];
     TPanel* tab[35];
 
-    *(int*)this = 0x61f084;
+    SET_VTABLE(this, 61F084);
     for (i = 0; i < 11; i++)
         s->text_800[i] = 0;
     n = 0;
@@ -454,7 +445,6 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
     s->TPanel::SetTabRing_4A1FF0(tab, n);
     s->SetInt_4A38F0(0);
 }
-#endif
 
 MATCH_FUNC(0x44A240)
 TRIBE_Dialog_Diplomacy* TRIBE_Dialog_Diplomacy::D_44A240(int flags)
@@ -465,7 +455,6 @@ TRIBE_Dialog_Diplomacy* TRIBE_Dialog_Diplomacy::D_44A240(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x44A260)
 C_vt61F084_44A260::~C_vt61F084_44A260()
 {
@@ -497,9 +486,7 @@ C_vt61F084_44A260::~C_vt61F084_44A260()
     delete shape_9a4;
     delete shape_9a8;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // WIP: 64 instructions differ (was 94; permute: split reassigned fee into fee_s1 in loop and expanded time += fee). Left: ebx/ebp roles swapped and remaining scheduling differences.
 // W13: alias who local w (64), nested ifs (64), condition reorder (70); guided baseline no gain.
 // 2026-12-22 wave 9 (64): same #0-register pattern (ours ebp = 0 from entry, the original none); dead-init sweep
@@ -731,7 +718,6 @@ int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id
     }
     return Forward_4A1BE0(who, code, id1, id2);
 }
-#endif
 
 // 0x44B0F0 / 0x44B180 / 0x44B210 — 0x44B2A0's twins for the other three
 // button rows (attributes 3, 1, 0 against +0x9B4, +0x9B0, +0x9AC).

@@ -11,7 +11,6 @@
 // 0x4B9B30, background "scr2"/0xC384; title, prompt, scenario list with its
 // scroll bar, load/cancel/delete buttons (Esc / Del hotkeys), fill the list,
 // disable load/delete when nothing is selected, then the tab ring.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class B51BB40 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
@@ -30,9 +29,8 @@ public:
                  int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(void* child);
     void M_4A1FF0(void** list, short n);
-    char pad_04[0xdc - 4];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x7e4 - 0xe0];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt626614_51BB40 : public B51BB40 {
 public:
@@ -104,7 +102,6 @@ C_vt626614_51BB40::C_vt626614_51BB40()
     tab[3] = cancel_btn_7f8;
     M_4A1FF0(tab, 4);
 }
-#endif
 
 class Td51be40 {
 public:
@@ -128,7 +125,8 @@ public:
     virtual void vslot_00(int a1);
     ~B51BE40();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt626614_51BE40 : public B51BE40 {
 public:
@@ -142,7 +140,6 @@ public:
     void* cancel_btn_7f8;                  // +0x7F8
     void* delete_btn_7fc;                  // +0x7FC
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51BE40)
 C_vt626614_51BE40::~C_vt626614_51BE40()
 {
@@ -153,19 +150,17 @@ C_vt626614_51BE40::~C_vt626614_51BE40()
     Destroy_4A2120(&cancel_btn_7f8);
     Destroy_4A2120(&delete_btn_7fc);
 }
-#endif
 
 // 0x51BEE0 — fill the list with the scenario names ("<dir>*.scn" without the
 // extension).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include <string.h>
 typedef int (__cdecl *Sprintf2_51BEE0)(char* dst, const char* fmt, char* a);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 struct T51BEE0Find {
     unsigned attrib;
-    long time_create, time_access, time_write;
-    unsigned long size;
+    int time_create, time_access, time_write;
+    unsigned size;
     char name[260];
 };
 MATCH_FUNC(0x51BEE0)
@@ -189,13 +184,11 @@ void TRIBE_Screen_Edit_Scenario::Fill_51BEE0()
         } while (findnext_5FEBDF(h, &fd) != -1);
     }
 }
-#endif
 
 // 0x51BFB0 — slot +0xC4 (child notify): the "Cancel Dialog" answer deletes
 // the selected scenario file (code 0); delete asks first; the list double
 // click = load; load opens "<dir><name>.scn" when it exists (else a message
 // box); cancel returns to the scenario editor or the main menu.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621F6C_views.hpp"   // S4A2060 (+0x1C name)
 #include "ui/C_cluster_49F630.hpp"   // g_panel_system_66ea48
 typedef int (__cdecl *Sprintf3_51BFB0)(char* dst, const char* fmt, char* a, char* b);
@@ -264,4 +257,3 @@ int TRIBE_Screen_Edit_Scenario::Notify_51BFB0(TPanel* who, int code, int a3, int
     }
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
-#endif

@@ -25,7 +25,6 @@
 // the 8x8 value table; then open page 1. Written over an address-suffixed
 // view so the real screen-base ctor/dtor give the EH frame.
 // A local for g_game_6645c4->field_90 gives the original's eax for the +0xC84 store.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C064.hpp"
 #include "ui/C_pnl_btn.hpp"
 #include "globals.hpp"
@@ -49,11 +48,8 @@ public:
                             int w, int h, int style, int font, int id);
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
-    char pad_04[0xdc - 4];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x328 - 0xe0];
-    unsigned char bevel_328[6];   // +0x328 bevel colours
-    char pad_32e[0x7e4 - 0x32e];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class T4CFC10Graph {              // local view kept: this caller passes the colours int-widened (owner TRIBE_Panel_Timeline declares 0x5ADE20 with byte params)
 public:
@@ -61,9 +57,9 @@ public:
     void SetMarkerShapeX_5AE260(char* name, int id);    // 0x5AE260 marker shape
     void SetBackgroundShape_5ADF80(char* name, int id);    // 0x5ADF80 background shape
 };
-struct TAchColor { int f0; int index_4; };
-struct TAchPl { char pad_00[0x98]; char* name_98; char pad_9c[0x158 - 0x9c]; TAchColor* color_158; };
-struct TAchWorld { char pad_00[0x10]; unsigned time_10; char pad_14[0x48 - 0x14]; short count_48;
+struct TAchColor { PTRINT f0; int index_4; };
+struct TAchPl { char pad_00[PAD(0x98, 192)]; char* name_98; char pad_9c[PAD(0x158 - 0x9c, 200)]; TAchColor* color_158; };
+struct TAchWorld { char pad_00[PAD(0x10, 24)]; unsigned time_10; char pad_14[PAD(0x48 - 0x14, 76)]; short count_48;
                    char pad_4a[2]; TAchPl** players_4c; };
 extern int g_close_requested_74067C;
 typedef int (__cdecl *AchCtorSprintf)(char* dst, const char* fmt, int a, int b, int c);
@@ -79,7 +75,7 @@ public:
     int exit_kind_7ec;                // +0x7EC
     int columns_7f0;                // +0x7F0
     int tab_hover_7f4;                // +0x7F4
-    int hover_tab_7f8;                // +0x7F8
+    PTRINT hover_tab_7f8;                // +0x7F8
     int w_7fc;                    // +0x7FC shape frame sizes
     int h_800;                    // +0x800
     int w_804;                    // +0x804
@@ -280,8 +276,8 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         error_dc = 1;
         return;
     }
-    ((T4CFC10Graph*)panel_c90)->Set_5ADE20(3, bevel_328[0], bevel_328[1], bevel_328[2],
-                                         bevel_328[3], bevel_328[4], bevel_328[5]);
+    ((T4CFC10Graph*)panel_c90)->Set_5ADE20(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+                                         bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     ((T4CFC10Graph*)panel_c90)->SetMarkerShapeX_5AE260("AchDecal.slp", 0xc64e);
     ((T4CFC10Graph*)panel_c90)->SetBackgroundShape_5ADF80("tml_bck.slp", 0xc64b);
     panel_c90->SetActive_14(0);
@@ -461,7 +457,6 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     SetCurrChild_4A1DD0(field_ac8);
     ShowPage_4D0D60(1);
 }
-#endif
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
@@ -487,9 +482,9 @@ public:
     virtual void vslot_00(int a1);
     ~B4D0AF0();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC
-    char pad_e0[0x824 - 0xe0];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+    char pad_7e4[PAD(0x824 - 0x7e4, 72)];
 };
 class C_scr_ach_4D0AF0 : public B4D0AF0 {
 public:
@@ -519,11 +514,10 @@ public:
     TShape* tab_shape_c70;      // +0xC70
     TShape* team_shape_c74;      // +0xC74
     TShape* shape_c78;      // +0xC78
-    char pad_c7c[0xc90 - 0xc7c];
+    char pad_c7c[PAD(0xc90 - 0xc7c, 32)];
     void* panel_c90;              // +0xC90
     void* panel_c94;              // +0xC94
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D0AF0)
 C_scr_ach_4D0AF0::~C_scr_ach_4D0AF0()
 {
@@ -588,9 +582,8 @@ C_scr_ach_4D0AF0::~C_scr_ach_4D0AF0()
     Destroy_4A2120(&panel_c34);
     for (i = 0; i < 8; i++)
         Destroy_4A2120(&col_labels_c38[i]);
-    field_dc = -1;
+    error_dc = -1;
 }
-#endif
 
 // 0x4D0D60 — open achievements page `page` (1..6 tables, 7 = leave): show or
 // hide the page frame, refresh team numbers/scores per player, fill the page's

@@ -42,7 +42,7 @@ public:
     int saved_90c[9];             // +0x90C vote state before PROBLEM (0x45C100)
     char pad_930[0x938 - 0x930];
     int humans_938;               // +0x938 player count when opened
-    int log_93c;                  // +0x93C debug log sink (the comm handler's +0x160C)
+    PTRINT log_93c;               // +0x93C debug log sink (the comm handler's +0x160C)
     int player_940;               // +0x940 this player (read as a byte by 45BF80)
     char name_944[0xa48 - 0x944]; // +0x944 text/name buffer (0x104 bytes)
     int status_a48;                // +0xA48 status value returned through out

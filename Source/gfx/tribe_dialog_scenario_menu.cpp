@@ -1,12 +1,12 @@
 // TRIBE_Dialog_Scenario_Menu — vtable class 0x61FB64: a panel_ez game screen (base dtor
 // 0x4B11A0) that owns the "Open Dialog" / "New Dialog" popups.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "gfx/C_vt61FB64.hpp"
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 
-#ifndef MATCHED_NATIVE
 // 0x44D1B0 — constructor ("Scenario Menu Dialog"): 460x400 frame, then a
 // column of seven 400x40 buttons (Esc on the last).
 // local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
@@ -16,7 +16,10 @@ class B44D1B0_4B0F30 {
 public:
     B44D1B0_4B0F30(char* name);   // 0x4B0F30
     ~B44D1B0_4B0F30();            // 0x4B11A0
-    char pad_00[0x800];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61FB64_44D1B0 : public B44D1B0_4B0F30 {
 public:
@@ -34,7 +37,7 @@ C_vt61FB64_44D1B0::C_vt61FB64_44D1B0(TPanel* parent)
 {
     parent_800 = parent;
     field_804 = 0;
-    *(int*)this = 0x61fb64;
+    SET_VTABLE(this, 61FB64);
     for (int i = 0; i < 7; i++)
         buttons_808[i] = 0;
     if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x1cc, 0x190,
@@ -60,7 +63,6 @@ C_vt61FB64_44D1B0::C_vt61FB64_44D1B0(TPanel* parent)
     esc->hotkeyCtrl_2b0 = 0;
     esc->hotkeyAlt_2b4 = 0;
 }
-#endif
 
 class Td44d3c0 {
 public:
@@ -75,7 +77,6 @@ TRIBE_Dialog_Scenario_Menu* TRIBE_Dialog_Scenario_Menu::D_44D3A0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x44D3C0 — destructor body: destroy the two popups by name, drop the
 // +0x804 and seven +0x808 children (0x4A2120), clear +0x800, then the
 // screen base dtor 0x4B11A0.
@@ -85,11 +86,13 @@ public:
     virtual void vslot_00();
     ~B44D3C0_4B11A0();            // 0x4B11A0
     void Destroy_4A2120(void* slot);
-    char pad_04[0x800 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61FB64_44D3C0 : public B44D3C0_4B11A0 {
 public:
-    int editor_800;
+    PTRINT editor_800;
     P44D3C0* field_804;
     P44D3C0* items_808[7];
     virtual void vslot_00();
@@ -105,9 +108,7 @@ C_vt61FB64_44D3C0::~C_vt61FB64_44D3C0()
         Destroy_4A2120(&items_808[i]);
     editor_800 = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x44D460 — child notify: each menu button returns to the editor screen
 // and runs its action (quit, save-as, save, open, new, test the scenario,
 // back); the "New Dialog" / "Open Dialog" popups report 0 (save first) / 1
@@ -207,4 +208,3 @@ int TRIBE_Dialog_Scenario_Menu::Notify_44D460(TPanel* who, int code, int a3, int
     }
     return 0;
 }
-#endif

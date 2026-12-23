@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt61FD48.hpp"
 #include "crt/crt_callees.hpp"
@@ -8,7 +9,6 @@
 extern "C" void __cdecl sub_619860(int a1);
 #include "globals.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x44D7E0 — constructor ("Send Message Dialog", parent screen): the two
 // row shapes, a 595x548 (595x629 with more than four players, centred) frame,
 // the title, the four recipient radio buttons (+0x884), one name/civ row per
@@ -30,11 +30,10 @@ class B44D7E0_4B0F30 {
 public:
     B44D7E0_4B0F30(char* name);   // 0x4B0F30
     ~B44D7E0_4B0F30();            // 0x4B11A0
-    char pad_00[0x14];
-    int width_14;                 // +0x14
-    char pad_18[0x328 - 0x18];
-    unsigned char colors_328[6];  // +0x328 list colours
-    char pad_32e[0x800 - 0x32e];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61FD48_44D7E0 : public B44D7E0_4B0F30 {
 public:
@@ -91,7 +90,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     struct _finddata_t fd;
     char line[260];
     int i;
-    *(int*)this = 0x61fd48;
+    SET_VTABLE(this, 61FD48);
     title_800 = 0;
     for (i = 0; i < 8; i++) {
         col_804[i] = 0;
@@ -228,8 +227,8 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     if (!Scroll_4A55F0(&field_894, chat_8ac, 0x14))
         return;
     y += chat_h_8f8 + 4;
-    chat_8ac->SetBevel_10C(3, colors_328[0], colors_328[1], colors_328[2], colors_328[3],
-                      colors_328[4], colors_328[5]);
+    chat_8ac->SetBevel_10C(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2], bevel_colors_328[3],
+                      bevel_colors_328[4], bevel_colors_328[5]);
     chat_8ac->Clear_4BD5E0();
     if (!Label_4A4570(this, &label_8a8, 0x2668, 0x1c, y, 0x63, 0x1e, 4, 1, 1, 0))
         return;
@@ -298,7 +297,6 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     SetCurrChild_4A1DD0(edit_8a4);
     SetInt_4A38F0(0);
 }
-#endif
 
 class Td44e2f0 {
 public:
@@ -313,7 +311,6 @@ TRIBE_Dialog_Send_Message* TRIBE_Dialog_Send_Message::D_44E2D0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x44E2F0 — destructor body: drop the child panels (four 8-row columns,
 // the optional +0x884 row, the buttons), delete the two civ icon shapes
 // (0x51EAE0), restore the 0x66BDA4 flag from +0x89C, then the screen base
@@ -326,7 +323,10 @@ public:
     virtual void vslot_00();
     ~B44E2F0_4B11A0();            // 0x4B11A0
     void Destroy_4A2120(void* slot);
-    char pad_04[0x804 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
+    char pad_800[0x804 - 0x800];
 };
 class C_vt61FD48_44E2F0 : public B44E2F0_4B11A0 {
 public:
@@ -335,7 +335,7 @@ public:
     void* col_844[8];
     void* col_864[8];
     void* opt_884[4];
-    char pad_894[0x89c - 0x894];
+    char pad_894[PAD(0x89c - 0x894, 16)];
     unsigned char flag_89c;
     char pad_89d[0x8a4 - 0x89d];
     void* edit_8a4;
@@ -378,9 +378,7 @@ C_vt61FD48_44E2F0::~C_vt61FD48_44E2F0()
     delete shape_8cc;
     g_66BDA4 = flag_89c;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x44E450 — slot +0xC4 (child notify): the toggle button flips the player
 // rows; a taunt picked in the list (code 3, or 2) goes into the edit line, and
 // code 3 then sends it like Enter; Enter (code 0) on the edit line sends the
@@ -532,7 +530,6 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
     }
     return Forward_4A1BE0(who, code, a3, a4);
 }
-#endif
 
 // 0x44EA30 — toggle: with +0x89C clear show the four row columns and put
 // the chat below them (caption 0x266F), else hide them and let the chat use

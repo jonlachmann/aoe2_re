@@ -31,7 +31,7 @@ public:
     int h_818;  // +0x818
     int cell_char_w_81c;                // +0x81C table cell width per char
     int cell_chars_820;                // +0x820 table cell width in chars
-    char pad_824[0x828 - 0x824];
+    TTextPanel* text_824;     // +0x824
     TTextPanel* title_828;         // +0x828 page title
     TPanel* panel_82c;        // +0x82C
     struct Cell { int hi; int f4; } cells_830[8][8];   // +0x830 best-value highlight per [player][column]

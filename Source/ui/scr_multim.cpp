@@ -12,7 +12,6 @@
 // pick the sequence resource id (0xCB20.. per campaign, + 2 per scenario, +1
 // for the end), load the sequence and build the shape and the three 800x600
 // draw areas. +0xDC = 1 on failure.
-#ifndef MATCHED_NATIVE
 #include "gfx/TDrawArea.hpp"
 #include "ui/T51E7F0Entry.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -30,13 +29,9 @@ public:
     int M_4A3760(char* name, int a2);
     int M_4A3430(char* name, int a2);
     void SetF8_4A3410(int a, int b);
-    char pad_04[0x20 - 4];
-    TDrawArea* render_area_20;          // +0x20
-    char pad_24[0xdc - 0x24];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x208 - 0xe0];
-    TShape* field_208;      // +0x208 background picture
-    char pad_20c[0x7e8 - 0x20c];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+    char pad_7e4[0x7e8 - 0x7e4];
 };
 class C_vt625DA4_500940 : public B500940 {   // local view kept: one EH ctor view per ctor (0x501120 is the other)
 public:
@@ -52,7 +47,7 @@ public:
     int seq_res_id_b10;                // +0xB10
     char pad_b14[0xb28 - 0xb14];
     TShape* shape_b28;      // +0xB28
-    char pad_b2c[0xb70 - 0xb2c];
+    char pad_b2c[PAD(0xb70 - 0xb2c, 80)];
     int fade_mode_b70;                // +0xB70
     int draw_mode_b74;                // +0xB74
     TDrawArea* back_area_b78;         // +0xB78
@@ -66,7 +61,6 @@ typedef int (__cdecl *SpSS_500940)(char*, const char*, char*, char*);
 typedef int (__cdecl *SpSI_500940)(char*, const char*, char*, int);
 typedef int (__cdecl *SpI_500940)(char*, const char*, int);
 typedef int (__cdecl *Open_500940)(const char*, int, int);
-#endif
 
 class Td501790 {
 public:
@@ -77,7 +71,6 @@ public:
 // sequence (<name>.mm / <name>.slp, background <name>.slp, blend table
 // <name>.bln, each tried under the install media dir, then the CD); a null
 // name leaves the screen unset.
-#ifndef MATCHED_NATIVE
 class C_vt625DA4_501120 : public B500940 {   // local view kept: one EH ctor view per ctor
 public:
     virtual void Delete_00(int a1);
@@ -92,7 +85,7 @@ public:
     int seq_res_id_b10;                // +0xB10
     char pad_b14[0xb28 - 0xb14];
     TShape* shape_b28;      // +0xB28
-    char pad_b2c[0xb70 - 0xb2c];
+    char pad_b2c[PAD(0xb70 - 0xb2c, 80)];
     int fade_mode_b70;                // +0xB70
     int draw_mode_b74;                // +0xB74
     TDrawArea* back_area_b78;         // +0xB78
@@ -100,7 +93,6 @@ public:
     TDrawArea* blend_area_b80;         // +0xB80
 };
 typedef int (__cdecl *SpS_501120)(char*, const char*, char*);
-#endif
 
 // sub_501AF0 (VA 0x501AF0, 0x15 bytes) - member: field_af4 <- global function
 // pointer 0x61C3C8's result.
@@ -121,7 +113,9 @@ class B501790 {
 public:
     virtual void vslot_00(int a1);
     ~B501790();                   // 0x4B9B50
-    char pad_04[0xb28 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+    char pad_7e4[0xb28 - 0x7e4];
 };
 class C_vt625DA4_501790 : public B501790 {
 public:
@@ -129,7 +123,7 @@ public:
     ~C_vt625DA4_501790();
     void FreeList_502BA0();
     TShape* shape_b28;      // +0xB28
-    int seq_list_b2c;                // +0xB2C
+    PTRINT seq_list_b2c;                // +0xB2C
     int field_b30;                // +0xB30
     TShape* shape_b34;      // +0xB34
     int field_b38[10];            // +0xB38
@@ -228,7 +222,6 @@ public:
 // +0xB10 extracted to a temp file) and parse it (0x502E00).
 #include "ui/tu_4BE0F0.hpp"
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x500940)
 C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
     : B500940("Multimedia Screen")
@@ -345,8 +338,8 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
         if (!back_area_b78)
             return;
         back_area_b78->Attach_45FB60(*(int*)render_area_20, 0x320, 0x258, 0, 0);
-        if (field_208 && back_area_b78->Lock_45FD90(0, 1)) {
-            field_208->Draw_51EFF0(back_area_b78, 0, 0, 0, 0);
+        if (bg_pic_208 && back_area_b78->Lock_45FD90(0, 1)) {
+            bg_pic_208->Draw_51EFF0(back_area_b78, 0, 0, 0, 0);
             back_area_b78->Unlock_45FE10(0);
         }
         pic_area_b7c = new TDrawArea("scr_mm-pic", 1);
@@ -365,7 +358,6 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
 fail:
     error_dc = 1;
 }
-#endif
 
 MATCH_FUNC(0x501100)
 TRIBE_Screen_Multimedia* TRIBE_Screen_Multimedia::D_501100(int flags)
@@ -376,11 +368,10 @@ TRIBE_Screen_Multimedia* TRIBE_Screen_Multimedia::D_501100(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // C1 symbol-counter pad (docs/matching.md "0x556D50 and the C1 symbol
 // counter"): 26 enumerators (1-3, 11 and 22-30 match) keep the cd/name spill reloads after the CD strcpy swap.
 // Retune after a change to the shared game-object headers.
-enum SymPad_501120 { kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3, kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7, kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11 };
+enum SymPad_501120 { kSymPad501120_0, kSymPad501120_1, kSymPad501120_2 };
 MATCH_FUNC(0x501120)
 C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     : B500940("Custom Multimedia Screen")
@@ -472,8 +463,8 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
         if (!back_area_b78)
             return;
         back_area_b78->Attach_45FB60(*(int*)render_area_20, 0x320, 0x258, 0, 0);
-        if (field_208 && back_area_b78->Lock_45FD90(0, 1)) {
-            field_208->Draw_51EFF0(back_area_b78, 0, 0, 0, 0);
+        if (bg_pic_208 && back_area_b78->Lock_45FD90(0, 1)) {
+            bg_pic_208->Draw_51EFF0(back_area_b78, 0, 0, 0, 0);
             back_area_b78->Unlock_45FE10(0);
         }
         pic_area_b7c = new TDrawArea("scr_mm-pb", 1);
@@ -489,9 +480,7 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     first_tick_b0c = 1;
     done_afc = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501790)
 C_vt625DA4_501790::~C_vt625DA4_501790()
 {
@@ -527,7 +516,6 @@ C_vt625DA4_501790::~C_vt625DA4_501790()
     }
     FreeList_502BA0();
 }
-#endif
 
 // 0x5018A0 — reset the multimedia state (+0xB04 = 1, +0xB08 = 5000 ms,
 // +0xB60[4] = -1).
@@ -643,7 +631,6 @@ void TRIBE_Screen_Multimedia::M_501AF0()
     this->start_time_af4 = g_iat_timeGetTime_61C3C8();
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501B10)
 void TRIBE_Screen_Multimedia::Step_501B10()
 {
@@ -755,9 +742,7 @@ void TRIBE_Screen_Multimedia::Step_501B10()
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501EB0)
 void TRIBE_Screen_Multimedia::BuildCustom_501EB0()
 {
@@ -779,9 +764,7 @@ void TRIBE_Screen_Multimedia::BuildCustom_501EB0()
         }
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // wave 6 2026-12-21 (blk 86 -> 85): the first SelectObject's DC as a named argument local (D5 argloc.py).
 // 2026-12-23 wave 11: MATCH (blk 85 -> 0): `level` set in both arms of the last loop's >= 100 test (the copy after the
 // compare), and the wave 6 DC local dropped again.
@@ -963,7 +946,6 @@ void TRIBE_Screen_Multimedia::DrawSequence_501F70()
                                                 blend_area_b80, level);
     }
 }
-#endif
 
 #pragma intrinsic(memset)
 // Matched 2026-12-17 (Scripts/guided_search.py, blk 28 -> 0): the append branch's
@@ -1147,9 +1129,7 @@ int TRIBE_Screen_Multimedia::Load_502CB0()
         memset(data, 0, size);
         int got = fread_5FFD23(data, 1, size, f);
         if (got != size) {
-#ifndef MATCHED_NATIVE
-            __asm nop
-#endif
+            NOP
             size = got;
         }
     }

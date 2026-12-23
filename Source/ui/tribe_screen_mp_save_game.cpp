@@ -36,9 +36,9 @@ public:
                  int h, int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(TPanel* p);
     void M_4A1FF0(TPanel** list, short n);
-    char pad_00[0xdc];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x7e4 - 0xe0];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt625C48_4FFE70 : public TScr4FFE70 {
 public:
@@ -58,7 +58,6 @@ public:
 // differ. The original keeps &field_7e8 in ebp and &field_7f8 in ebx for the
 // whole body (&7e4/&7ec/&7f0/&7fc pass through edi as each is used); ours
 // caches &7f8/&7fc and reloads the rest. permute.py --climb 5: no gain.
-#ifndef MATCHED_NATIVE
 // WIP: blk 68 -> 61 via pointer locals p7e8/p7f8 and guided swap *p7e8=0 before field_7e4=0 (61 instr differ, was 68; guided on 61 no gain). Permute: moved field_7f8 = 0 after name setup, inlined drawArea_6C read, swapped field_7f8/7fc stores; cleaned blank. Left: remaining register/scheduling differences.
 // wave 3 2026-12-21: MATCH with the matched sibling ctor shape (0x4F25D0): field-order zero stores,
 // `int dd` for the draw area, one `TButtonPanel* b` reused for both hotkey blocks.
@@ -133,7 +132,6 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     if (owned)
         free_5F90B0(name);
 }
-#endif
 
 
 class Td500210 {
@@ -159,7 +157,8 @@ public:
     virtual void vslot_00(int a1);
     ~B500210();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt625C48_500210 : public B500210 {
 public:
@@ -167,7 +166,6 @@ public:
     ~C_vt625C48_500210();
     void* title_7e4[7];           // +0x7E4..+0x7FC child panels
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x500210)
 C_vt625C48_500210::~C_vt625C48_500210()
 {
@@ -180,7 +178,6 @@ C_vt625C48_500210::~C_vt625C48_500210()
     Destroy_4A2120(&title_7e4[5]);
     Destroy_4A2120(&title_7e4[6]);
 }
-#endif
 
 // 0x5002D0 — fill the +0x7EC list with the saved games ("<dir>*.mgs" whose
 // header loads and is valid), names without the extension.
@@ -188,7 +185,6 @@ C_vt625C48_500210::~C_vt625C48_500210()
 #include "ui/C_pnl_lst.hpp"
 #include "game/C_cluster_438F10.hpp"
 #include "ui/C_vt622060.hpp"
-#ifndef MATCHED_NATIVE
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 typedef int (__cdecl *Sprintf3_5002D0)(char* dst, const char* fmt, char* a, char* b);
 struct T5002D0Find {
@@ -227,7 +223,6 @@ void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
         } while (findnext_5FEBDF(h, &fd) != -1);
     }
 }
-#endif
 
 // 0x500410 — notify handler (slot +0xC4): the delete confirmation ("Cancel
 // Dialog", code 0 deletes the selected .mgs), delete button, list click,
@@ -235,7 +230,6 @@ void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
 // before overwriting an existing file, else issue the multiplayer save
 // 0x432A60 and return to the game), cancel, the OK/yes-no message boxes;
 // else the panel_ez handler.
-#ifndef MATCHED_NATIVE
 class T500410Who { public: char* Get_4A2060(); };
 class T500410Edit { public: void GetTrimmed_4B4400(char* buf, int len); void Set_4B3160(char* t); };
 class T500410Log { public: void M_4378C0(); };   // 0x4378C0 (empty) on g_comm_handler_664520
@@ -344,4 +338,3 @@ int TRIBE_Screen_MP_Save_Game::Notify_500410(TPanel* who, int code, int a3, int 
 }
 #undef WHO500410
 #undef EDIT500410
-#endif

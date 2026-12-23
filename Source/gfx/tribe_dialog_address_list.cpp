@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt61ECBC.hpp"
 #include "crt/crt_callees.hpp"
@@ -10,7 +11,6 @@ extern int g_str_address_list_dialog_652304;
 
 // Scalar deleting destructor wrappers.
 
-#ifndef MATCHED_NATIVE
 // 0x4477D0 — constructor of the "Address List Dialog": screen base 0x4B0F30,
 // the 0x195x0x117 frame on `parent`, three captions, OK/cancel (Esc), the
 // list with its scroll bar and the address edit box; 2x10 255-byte buffers,
@@ -45,7 +45,10 @@ public:
                           int h, int font, int a11, int a12, int a13);
     void SetTabRing_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
-    char pad_00[0x800];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61ECBC_4477D0 : public B4477D0_4B0F30 {
 public:
@@ -68,7 +71,7 @@ MATCH_FUNC(0x4477D0)
 C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(TPanel* parent)
     : B4477D0_4B0F30((char*)&g_str_address_list_dialog_652304)
 {
-    *(int*)this = 0x61ecbc;
+    SET_VTABLE(this, 61ECBC);
     f_808 = 0;
     f_80c = 0;
     f_810 = 0;
@@ -134,7 +137,6 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(TPanel* parent)
     SetTabRing_4A1FF0(ring, 3);
     SetCurrChild_4A1DD0(edit_804);
 }
-#endif
 
 class Td447c10 {
 public:
@@ -155,7 +157,6 @@ void TRIBE_Dialog_Address_List::M_447C00()
     g_panel_system_66ea48.DestroyPanel_49F960((const char*)&g_str_address_list_dialog_652304);
 }
 
-#ifndef MATCHED_NATIVE
 // 0x447C10 — destructor body: free the 2x10 text buffers, drop the eight
 // child panels (0x4A2120), clear +0x820, then the screen base dtor 0x4B11A0.
 // local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
@@ -164,7 +165,9 @@ public:
     virtual void vslot_00();
     ~B447C10_4B11A0();            // 0x4B11A0
     void Destroy_4A2120(void* slot);
-    char pad_04[0x800 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61ECBC_447C10 : public B447C10_4B11A0 {
 public:
@@ -255,4 +258,3 @@ void TRIBE_Dialog_Address_List::Accept_447DD0()
         ((S447DD0Target*)target_820)->JoinNamed_4F1280(edit_804->GetText_4B32E0());
     M_447C00();
 }
-#endif

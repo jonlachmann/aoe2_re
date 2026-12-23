@@ -16,7 +16,6 @@
 // The member clears are body statements after `count = 0` (not a mem-init
 // list), in the order 7E4, 7F0, 7E8, 7EC, 800, 804: that puts the count store
 // right after the EH state and +0x800 after the vptr (W7-6).
-#ifndef MATCHED_NATIVE
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_pnl_btn.hpp"
 #include <string.h>
@@ -34,11 +33,8 @@ public:
     int M_4A3D40(void* parent, void* out, int text, int text2, PTRINT x, int y, int w, int h,
                  int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(void* child);
-    char pad_04[0xdc - 4];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x328 - 0xe0];
-    unsigned char bevel_328[6];   // +0x328 bevel colours
-    char pad_32e[0x7e4 - 0x32e];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class T51E060Scn {
 public:
@@ -56,8 +52,8 @@ public:
     TButtonPanel* ok_btn_7f0;         // +0x7F0
     TButtonPanel* page_btns_7f4[3];      // +0x7F4
     unsigned char in_game_800;      // +0x800
-    char pad_801[3];
-    int picture_804;                // +0x804
+    char pad_801[PAD(3, 7)];
+    PTRINT picture_804;                // +0x804
 };
 static inline RGE_Game_World* W51E060() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x51E060)
@@ -92,8 +88,8 @@ C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
     M_4A4830(this, &panel_7e4, title, 3, 0xc, 0x31a, 0x28, 1, 1, 1, 0);
     M_4A4830(this, &text_7e8, text, 0x8e, 0x195, 0x229, 0x7a, 0xb, 0, 0, 1);
     ((TEasy_Panel*)this)->M_4A55F0(&panel_7ec, text_7e8, 0x14);
-    text_7e8->SetBevel_10C(0, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3],
-                       bevel_328[4], bevel_328[5]);
+    text_7e8->SetBevel_10C(0, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2], bevel_colors_328[3],
+                       bevel_colors_328[4], bevel_colors_328[5]);
     text_7e8->SetTextColors_4BBA80(0, 0xc8c8c8);
     M_4A3D40(this, &ok_btn_7f0, 0xfa1, 0, 0x25d, 0x230, 0xbe, 0x25, 0, 0, 0);
     M_4A3D40(this, &page_btns_7f4[0], 0x2a31, 0, 5, 0x230, 0xbe, 0x25, 0, -1, 0);
@@ -137,7 +133,6 @@ C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
     picture_804 = pic;
 }
 #pragma function(strcpy, strlen)
-#endif
 
 class Td51e520 {
 public:
@@ -163,7 +158,8 @@ class B51E520 {
 public:
     virtual void vslot_00(int a1);
     ~B51E520();                   // 0x4B9B50
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_scr_vc_51E520 : public B51E520 {
 public:
@@ -175,7 +171,6 @@ public:
     T51E520Obj* ok_btn_7f0;        // +0x7F0
     T51E520Obj* page_btns_7f4[3];     // +0x7F4
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51E520)
 C_scr_vc_51E520::~C_scr_vc_51E520()
 {
@@ -186,7 +181,6 @@ C_scr_vc_51E520::~C_scr_vc_51E520()
     for (int i = 0; i < 3; i++)
         delete page_btns_7f4[i];
 }
-#endif
 
 // 0x51E5D0 — slot +0x30 (draw): base draw; with the picture: full redraw
 // fill, then draw the picture clipped to (x+0x90, y+0x61)..(x+0x2B3, y+0x180).
@@ -231,7 +225,6 @@ public:
     virtual void slot_62();
     virtual void slot_63(char* text, int a2);   // +0xFC set text (0x4BA5C0, ret 8)
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51E690)
 int TRIBE_Dialog_Mission::Notify_51E690(TPanel* who, int code, int a3, int a4)
 {
@@ -261,4 +254,3 @@ int TRIBE_Dialog_Mission::Notify_51E690(TPanel* who, int code, int a3, int a4)
     }
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
-#endif
