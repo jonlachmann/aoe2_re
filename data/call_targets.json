@@ -951,6 +951,7 @@
 "TTribePlayer::TTribePlayer/10": "0x59C600",
 "TTribePlayer::TTribePlayer/3": "0x59BC60",
 "TTribeSim::TTribeSim/2": "0x58AA50",
+"TUGOrder::TUGOrder/0": "0x4A6930",
 "TUGOrder::~TUGOrder/0": "0x4A6990",
 "TWave51F::TWave51F/3": "0x520720",
 "TWorld298Load::TWorld298Load/2": "0x5BFD10",
