@@ -4,10 +4,7 @@
 
 class C_vt61F268_44B470 : public B44B470_4B11A0 {
 public:
-    T44B470Child* child_904;
-    T44B470Child* text_908;
-    T44B470Child* ok_90c;
-    T44B470Child* help_910;
+#include "ui/dialog_help_fields.inc"
     virtual void vslot_00();
     ~C_vt61F268_44B470();
 };

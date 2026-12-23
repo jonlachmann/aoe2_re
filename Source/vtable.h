@@ -23,3 +23,10 @@
 #define VDTOR(X) virtual ~X()
 #define VDEL(p) delete (p)
 #endif
+// DTOR_VTABLE(this, 62C1E0): first statement of a destructor whose class has its virtual functions
+// declared: VC6 emits the store of the vtable itself, the native build needs the exe's table here.
+#ifdef MATCHED_NATIVE
+#define DTOR_VTABLE(p, va) SET_VTABLE(p, va)
+#else
+#define DTOR_VTABLE(p, va)
+#endif

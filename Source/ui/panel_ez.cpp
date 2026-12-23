@@ -66,19 +66,12 @@ public:
 // The vtable store must be compiler-emitted (before the EH state = 0 store),
 // so under VC6 the dtor uses a local vptr-carrying base (B4A2C00, dtor =
 // 0x4A03B0) with the guest layout; natively the raw-store form is kept.
-#ifndef MATCHED_NATIVE
 #include "ui/panel_ez_shared.hpp"   // B4A2C00
 class C_vt622060_4A2C00 : public B4A2C00 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt622060_4A2C00();
 };
-#else
-class C_vt622060_4A2C00 : public C_vt621F6C_4A00E0 {
-public:
-    ~C_vt622060_4A2C00();
-};
-#endif
 class T4A2C00Node {
 public:
     virtual void vslot_00(int a1);

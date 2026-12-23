@@ -1,5 +1,6 @@
 // TRIBE_Screen_Load_Saved_Game — panel_ez screen with vtable 0x625008 (87 slots). Deleting dtor
 // 0x4EAE50 (slot 0) runs the dtor body 0x4EAE70.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -11,11 +12,9 @@
 // scroll bar, the load / delete / cancel buttons, then fill the list, select
 // the current game name and link the tab ring. Written as the ctor of an
 // address-suffixed view over a local screen base, like 0x4E8620.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_pnl_btn.hpp"
-extern char g_vt_625008;
 class TScr4EAB30 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
     TScr4EAB30(char* name);
@@ -32,27 +31,21 @@ public:
                  int a10, int a11);
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
-    char pad_00[0xdc];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x7e4 - 0xe0];
+    PTRINT field_00;               // vtable, stored by the constructor
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt625008_4EAB30 : public TScr4EAB30 {
 public:
     C_vt625008_4EAB30();
     void Fill_4EAF20();
-    TPanel* title_7e4;            // +0x7E4 title
-    TPanel* caption_7e8;            // +0x7E8 caption
-    TListPanel* list_7ec;             // +0x7EC game list
-    TPanel* scroll_7f0;            // +0x7F0 scroll bar
-    TButtonPanel* load_btn_7f4;             // +0x7F4 load
-    TButtonPanel* cancel_btn_7f8;             // +0x7F8 cancel
-    TButtonPanel* delete_btn_7fc;             // +0x7FC delete
+#include "ui/load_saved_game_fields.inc"
 };
 MATCH_FUNC(0x4EAB30)
 C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
 {
     TPanel* list[4];
-    *(void**)this = &g_vt_625008;
+    SET_VTABLE(this, 625008);
     title_7e4 = 0;
     caption_7e8 = 0;
     list_7ec = 0;
@@ -113,7 +106,6 @@ C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
     list[3] = cancel_btn_7f8;
     M_4A1FF0(list, 4);
 }
-#endif
 
 class Td4eae70 {
 public:
@@ -137,24 +129,19 @@ public:
     virtual void vslot_00(int a1);
     ~B4EAE70();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt625008_4EAE70 : public B4EAE70 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt625008_4EAE70();
-    void* title_7e4;                  // +0x7E4
-    void* caption_7e8;                  // +0x7E8
-    void* list_7ec;                  // +0x7EC
-    void* scroll_7f0;                  // +0x7F0
-    void* load_btn_7f4;                  // +0x7F4
-    void* cancel_btn_7f8;                  // +0x7F8
-    void* delete_btn_7fc;                  // +0x7FC
+#include "ui/load_saved_game_fields.inc"
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EAE70)
 C_vt625008_4EAE70::~C_vt625008_4EAE70()
 {
+    DTOR_VTABLE(this, 625008);
     Destroy_4A2120(&title_7e4);
     Destroy_4A2120(&caption_7e8);
     Destroy_4A2120(&list_7ec);
@@ -163,7 +150,6 @@ C_vt625008_4EAE70::~C_vt625008_4EAE70()
     Destroy_4A2120(&cancel_btn_7f8);
     Destroy_4A2120(&delete_btn_7fc);
 }
-#endif
 
 // 0x4EAF20 — fill the +0x7EC list with the saved games ("<dir>*.gam", type 0)
 // and the recorded games ("<dir>*.mgl", type 1), names without extension.
@@ -225,14 +211,14 @@ int TRIBE_Screen_Load_Saved_Game::Msg_4EB080(unsigned a4, int a5)
 // double-click and load start the game (recorded games through mode 3,
 // a failed saved-game load shows 0x2501); cancel returns to the game screen
 // (resuming it) or the main menu.
-#ifndef MATCHED_NATIVE
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_vt621F6C_views.hpp"
+#include "ui/C_vt6251E4.hpp"
 class T4EB0B0Menu {               // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
 public:
     T4EB0B0Menu();
-    char pad_00[0xd2c];
+    char pad_00[sizeof(TRIBE_Screen_Main_Menu)];
 };
 #pragma intrinsic(strcpy, strcmp)
 MATCH_FUNC(0x4EB0B0)
@@ -325,4 +311,3 @@ base:
     return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
 }
 #pragma function(strcpy, strcmp)
-#endif

@@ -29,11 +29,15 @@ public:
     int Switch_5A67D0(int a1);
 };
 
+#include "gfx/C_vt61F900.hpp"
+#include "gfx/C_vt61ECBC.hpp"
+#include "ui/C_vt624E2C.hpp"
+#include "ui/C_vt624CD0.hpp"
 // Dialog constructed when the game has no player profile (0x828 bytes).
 class T44CBD0_44CBD0 {
 public:
     virtual void slot_000();
-    char pad_04[0x828 - 0x04];
+    char pad_04[sizeof(TRIBE_Dialog_Player_Name) - sizeof(void*)];
     T44CBD0_44CBD0(void* parent, char* text, int a3, int mode);
 };
 
@@ -41,7 +45,7 @@ public:
 class T4477D0_4477D0 {
 public:
     virtual void slot_000();
-    char pad_04[0x880 - 0x04];
+    char pad_04[sizeof(TRIBE_Dialog_Address_List) - sizeof(void*)];
     T4477D0_4477D0(void* parent);
 };
 
@@ -49,7 +53,7 @@ public:
 class T4EA260_4EA260 {
 public:
     virtual void Delete_00();
-    char pad_04[0x810 - 0x04];
+    char pad_04[sizeof(TRIBE_Screen_History) - sizeof(void*)];
     T4EA260_4EA260();
 };
 
@@ -57,7 +61,7 @@ public:
 class T4E91A0_4E91A0 {
 public:
     virtual void Delete_00();
-    char pad_04[0x978 - 0x04];
+    char pad_04[sizeof(TRIBE_Dialog_Game_Mission) - sizeof(void*)];
     T4E91A0_4E91A0(void* a1, int a2, int a3, int a4);
 };
 

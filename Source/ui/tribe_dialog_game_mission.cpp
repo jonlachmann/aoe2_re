@@ -1,5 +1,6 @@
 // TRIBE_Dialog_Game_Mission — panel_ez screen with vtable 0x624CD0 (87 slots). Deleting dtor
 // 0x4E95B0 (slot 0) runs the dtor body 0x4E95D0.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -13,14 +14,12 @@
 // campaign, the hidden +0x868 control, then the mission buttons (0x4E9C20)
 // and the tab ring. Written as the ctor of an address-suffixed view over a
 // local screen base, like 0x4E8620.
-#ifndef MATCHED_NATIVE
 #include <stdio.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_vt6258F8.hpp"
 #include "globals.hpp"
-extern char g_vt_624CD0;
 extern int g_movie_8_1_played_75ff40;
 class TScr4E91A0 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
@@ -36,9 +35,9 @@ public:
     int M_4A4ED0(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
-    char pad_00[0xdc];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x7e4 - 0xe0];
+    PTRINT field_00;               // vtable, stored by the constructor
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt624CD0_4E91A0 : public TScr4E91A0 {
 public:
@@ -46,17 +45,7 @@ public:
     void Init_4E9BD0();
     void BuildButtons_4E9C20();
     void ReadButtonTable_4E9F80();
-    char pad_7e4[0x80c - 0x7e4];
-    int f_80c;                    // +0x80C
-    TTextPanel* panel_810;             // +0x810 title
-    TTextPanel* text_814;             // +0x814
-    char pad_818[0x824 - 0x818];
-    TButtonPanel* cancel_btn_824;             // +0x824 start button
-    char pad_828[0x868 - 0x828];
-    TPanel* quit_btn_868;            // +0x868
-    TPanel* f_86c;            // +0x86C difficulty caption
-    TDropDownPanel* difficulty_870;            // +0x870 difficulty drop-down
-    TTextPanel* f_874;             // +0x874
+#include "ui/game_mission_fields.inc"
 };
 MATCH_FUNC(0x4E91A0)
 C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
@@ -64,7 +53,7 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
 {
     TPanel* list[12];
     char name[0x100];
-    *(void**)this = &g_vt_624CD0;
+    SET_VTABLE(this, 624CD0);
     Init_4E9BD0();
     ReadButtonTable_4E9F80();
     int camp = g_game_6645c4->Get_5B4560();
@@ -141,7 +130,6 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     g_movie_8_1_played_75ff40 = 0;
     g_game_6645c4->SetByte_5BC9F0(3);
 }
-#endif
 
 class Td4e95d0 {
 public:
@@ -165,28 +153,19 @@ public:
     virtual void vslot_00(int a1);
     ~B4E95D0();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt624CD0_4E95D0 : public B4E95D0 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt624CD0_4E95D0();
-    char pad_7e4[0x810 - 0x7e4];
-    void* panel_810;                  // +0x810
-    char pad_814[0x820 - 0x814];
-    void* start_btn_820;                  // +0x820
-    void* cancel_btn_824;                  // +0x824
-    void* panel_button_828[8];               // +0x828
-    void* text_848[8];               // +0x848
-    void* quit_btn_868;                  // +0x868
-    char pad_86c[0x870 - 0x86c];
-    void* difficulty_870;                  // +0x870
-    void* f_874;                  // +0x874
+#include "ui/game_mission_fields.inc"
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E95D0)
 C_vt624CD0_4E95D0::~C_vt624CD0_4E95D0()
 {
+    DTOR_VTABLE(this, 624CD0);
     Destroy_4A2120(&panel_810);
     Destroy_4A2120(&start_btn_820);
     Destroy_4A2120(&cancel_btn_824);
@@ -199,7 +178,6 @@ C_vt624CD0_4E95D0::~C_vt624CD0_4E95D0()
         Destroy_4A2120(&text_848[i]);
     }
 }
-#endif
 
 // 0x4E96A0 — slot +0xC4 child notify: cancel returns to the main menu (last
 // campaign scenario, +0x80C clear) or to the campaign screen, start runs the
@@ -207,17 +185,18 @@ C_vt624CD0_4E95D0::~C_vt624CD0_4E95D0()
 // (id 0x65..0x6C) selects that scenario and starts it.
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
+#include "ui/C_vt6251E4.hpp"
+#include "ui/C_vt624AF4.hpp"
 class T4E96A0Menu {              // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
 public:
     T4E96A0Menu();
-    char pad_00[0xd2c];
+    char pad_00[sizeof(TRIBE_Screen_Main_Menu)];
 };
 class T4E96A0Camp {              // local view kept: real ctor (0x4E8620) for the new-expression EH state
 public:
     T4E96A0Camp();
-    char pad_00[0x98c];
+    char pad_00[sizeof(TRIBE_Screen_Campaign_Game)];
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E96A0)
 int TRIBE_Dialog_Game_Mission::Notify_4E96A0(TPanel* who, int code, int id1, int id2)
 {
@@ -254,14 +233,12 @@ int TRIBE_Dialog_Game_Mission::Notify_4E96A0(TPanel* who, int code, int id1, int
     }
     return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
 }
-#endif
 
 // 0x4E98A0 — start the selected campaign scenario: pick the scenario,
 // reset the game options for a campaign game, load the scenario's player
 // table (message 0x9CA when it fails), seat the active players (the first
 // human one in slot 0), set the comm slots and start the game (0x961 when
 // that fails).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "gfx/T464FD0.hpp"
 #include "game/C_global_66451C.hpp"
@@ -357,7 +334,6 @@ void TRIBE_Dialog_Game_Mission::StartScenario_4E98A0()
     if (!g_game_6645c4->StartGame_5B7BC0(0))
         MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
 }
-#endif
 
 // 0x4E9BD0 — reset the child panel pointers and the two button tables.
 MATCH_FUNC(0x4E9BD0)
@@ -394,7 +370,6 @@ void TRIBE_Dialog_Game_Mission::Init_4E9BD0()
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 42 (baseline), no drop.
 // Tried declare camp,n,count first then assign (42), move count=n init after f_808 store (42),
 // declare count before camp and assign count=n after Missions (42); guided_search 42 -> 42.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "gfx/T464FD0.hpp"
 #include "sim/C_tpnl_btn.hpp"
@@ -499,13 +474,11 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
         free_5F90B0(names[i]);
     free_5F90B0(names);
 }
-#endif
 
 // 0x4E9F80 — read the mission button table: extract resource 'bina'
 // 0xC4A8 + campaign number to a temp file, split it into up to eight lines
 // and parse each line's numbers into the per-button tables (missing values
 // default to -1, -1, 100, 100, 0, 0, 50, 50), then delete the temp file.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "gfx/T464FD0.hpp"
 #include "ui/tu_4BE0F0.hpp"
@@ -543,7 +516,7 @@ void TRIBE_Dialog_Game_Mission::ReadButtonTable_4E9F80()
         buf = (char*)malloc_5F8F80(size);
         if (fread_5FFD23(buf, 1, size, fp) != size)
         {
-            __asm nop
+            NOP
         }
     }
     lines[0] = strtok_5FE735(buf, nl);
@@ -603,4 +576,3 @@ void TRIBE_Dialog_Game_Mission::ReadButtonTable_4E9F80()
     if (buf)
         free_5F90B0(buf);
 }
-#endif

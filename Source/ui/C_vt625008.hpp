@@ -13,13 +13,7 @@ class TButtonPanel;
 // vtable 0x625008 (was C_vt625008)
 class TRIBE_Screen_Load_Saved_Game : public TEasy_Panel {
 public:
-    TPanel* title_7e4;            // +0x7E4 title
-    TPanel* caption_7e8;            // +0x7E8 caption
-    TListPanel* list_7ec;          // +0x7EC saved/recorded game list
-    TPanel* scroll_7f0;            // +0x7F0 scroll bar
-    TButtonPanel* load_btn_7f4;             // +0x7F4 load
-    TButtonPanel* cancel_btn_7f8;             // +0x7F8 cancel
-    TButtonPanel* delete_btn_7fc;             // +0x7FC delete
+#include "ui/load_saved_game_fields.inc"
     int Msg_4EB080(unsigned a4, int a5);   // slot +0x64 (WM_USER)
     int Notify_4EB0B0(TPanel* who, int code, int id1, int id2);   // slot +0xC4
     void Fill_4EAF20();

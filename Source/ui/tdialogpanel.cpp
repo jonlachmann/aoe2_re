@@ -19,13 +19,7 @@
 // 0x6225E0 vtable word. The class name carries the address for the ctor symbol.
 class C_vt6225E0_4B0F30 : public C_vt622060_4A2370 {
 public:
-    int field_7e4;                // +0x7E4
-    TPanel* prev_focus_7e8;                // +0x7E8
-    TPanel* owner_7ec;                // +0x7EC
-    int field_7f0;                // +0x7F0
-    int field_7f4;                // +0x7F4
-    int field_7f8;                // +0x7F8
-    int field_7fc;                // +0x7FC
+#include "ui/tdialog_panel_fields.inc"
     C_vt6225E0_4B0F30(char* a1);
 };
 
@@ -51,14 +45,12 @@ class B4B11A0 {
 public:
     virtual void vslot_00(int a1);
     ~B4B11A0();                   // 0x4A2C00
-    char pad_04[0x40 - 4];
-    TPanel* field_40;         // +0x40 parent panel
-    char pad_44[0x7e4 - 0x44];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt6225E0_4B11A0 : public B4B11A0 {
 public:
-    int field_7e4;                // +0x7E4
-    TPanel* prev_focus_7e8;        // +0x7E8 panel to refocus on close
+#include "ui/tdialog_panel_fields.inc"
     virtual void vslot_00(int a1);
     ~C_vt6225E0_4B11A0();
 };
@@ -151,10 +143,10 @@ C_vt6225E0_4B11A0::~C_vt6225E0_4B11A0()
 {
     if (!g_panel_system_66ea48.FocusChild_49F910())
         g_panel_system_66ea48.SetFocusPanel_49F850(0);
-    if (field_40)
+    if (parent_40)
     {
-        field_40->SetRedraw_20(2);
-        field_40->SetCurrChild_4A1DD0(prev_focus_7e8);
+        parent_40->SetRedraw_20(2);
+        parent_40->SetCurrChild_4A1DD0(prev_focus_7e8);
     }
 }
 

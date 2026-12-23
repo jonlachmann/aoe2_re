@@ -19,12 +19,7 @@ public:
     virtual void slot_87();
     virtual int SetupFrame_160(void* area, TPanel* parent, int w, int h, char* pic,
                         int pal, int a7);   // +0x160 dialog frame (0x4B0FA0)
-    int topic_800;                // +0x800 help topic (string id)
-    char back_804[0x100];         // +0x804 screen to reactivate on close
-    TPanel* child_904;        // +0x904
-    TTextPanel* text_908;          // +0x908 message text
-    TButtonPanel* ok_90c;            // +0x90C ok button
-    TButtonPanel* help_910;         // +0x910 more-help button (WinHelp)
+#include "ui/dialog_help_fields.inc"
 
     void Setup_44B500(TPanel* parent, char* back, PTRINT text, int topic, int x, int y);
     int Notify_44B860(void* who, int code, int a3, int a4);

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_TRIBE_Screen_Options.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "crt/crt_callees.hpp"
@@ -28,7 +29,6 @@ public:
     void Other_448960();
 };
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #define CTL503350(p) ((T503350Ctl*)(p))
 
@@ -45,13 +45,9 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-#endif
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_pnl_scbr.hpp"
@@ -74,42 +70,15 @@ class B447E00_4B0F30 {
 public:
     B447E00_4B0F30(char* name);   // 0x4B0F30
     ~B447E00_4B0F30();            // 0x4B11A0
-    char pad_00[0x20];
-    TDrawArea* field_20;        // +0x20 draw area
-    char pad_24[0x800 - 0x24];
+    PTRINT field_00;               // vtable, stored by the constructor
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 class C_vt61EEA0_447E00 : public B447E00_4B0F30 {
 public:
-    int field_800;                // +0x800
-    void* title_804;              // +0x804
-    void* text_808[4];            // +0x808 game speed label + 3 captions
-    TButtonPanel* speed_818[3];      // +0x818
-    void* text_824[4];            // +0x824 mouse label + 3 captions
-    TButtonPanel* mouse_834[3];      // +0x834
-    void* text_840[3];            // +0x840 sound label, low/high
-    TScrollBarPanel* sound_84c;        // +0x84C
-    void* text_850[3];            // +0x850 music label, low/high
-    TScrollBarPanel* music_85c;        // +0x85C
-    void* text_860[3];            // +0x860 scroll label, low/high
-    TScrollBarPanel* scroll_86c;       // +0x86C
-    void* text_870[5];            // +0x870 screen size label + 3 captions
-    TButtonPanel* size_884[4];       // +0x884
-    void* text_894[3];            // +0x894 hotkey label + 2 captions
-    TButtonPanel* hotkey_8a0[2];     // +0x8A0
-    void* text_8a8;               // +0x8A8
-    TButtonPanel* check_8ac;         // +0x8AC
-    void* a_8b0[4];           // +0x8B0
-    void* a_8c0[3];           // +0x8C0
-    TButtonPanel* ok_8cc;            // +0x8CC
-    TButtonPanel* cancel_8d0;        // +0x8D0
-    TButtonPanel* help_8d4;          // +0x8D4
-    int sound_8d8;                // +0x8D8
-    int music_8dc;                // +0x8DC
-    float speed_8e0;              // +0x8E0
-    int scroll_8e4;               // +0x8E4
-    int sound_8e8;                // +0x8E8
-    int music_8ec;                // +0x8EC
+#include "ui/dialog_config_fields.inc"
     C_vt61EEA0_447E00(int a1, TPanel* parent);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void M_4A0890(int x, int y, int w, int h);
@@ -125,12 +94,8 @@ public:
     void Link_4A1FF0(TButtonPanel** list, short n);
     void SetInt_4A38F0(int v);
 };
-#endif
-#ifndef MATCHED_NATIVE
 #include "game/rge_combat_object_shared2.hpp"   // B448960_4B11A0
 #include "game/rge_combat_object_shared6.hpp"   // C_vt61EEA0_448960
-#endif
-#ifndef MATCHED_NATIVE
 // 0x448B70 — Config Dialog notify (slot +0xC4): OK applies hotkeys, the
 // check box, game speed, mouse buttons, volumes and the screen size, then
 // returns to the game screen (or the main menu); the sliders apply volume
@@ -146,8 +111,6 @@ public:
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-#endif
-#ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
 // optional rows from the game state (multiplayer / scenario / host flags),
 // centre the 316x326 frame, then one 220x30 button per row from y (0x18,
@@ -161,9 +124,7 @@ public:
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x44C1E0 — menu button handler: save (1, 13 = save and quit; the
 // multiplayer save screen outside 0x4217B0 mode), load (2), quit-and-load
 // (3), back to the game (8), quit (4), options (5, 0x447E00), achievements
@@ -171,7 +132,6 @@ public:
 // screen built with new (EH states 0..7).
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
-#endif
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -189,26 +149,18 @@ public:
 
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_472E50.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #define Hk504110(p) ((T504110Hk*)(p))
-#endif
 
 #define Lst504560(p) ((TListPanel*)(p))
 #define Hk504560(p) ((T504560Hk*)(p))
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_504970
-#else
-#define TRACE_NOP_504970 __asm nop
-#endif
+#define TRACE_NOP_504970 NOP
 
 // 0x5049E0 — bind the key to the selected hotkey line: clear the hotkey
 // that already uses it (and blank its line), store it, rewrite the selected
@@ -219,25 +171,22 @@ public:
 // in-place row/col, declaration order, permute.py; w6: separate v/row/col
 // locals (45 lines). w6 also fixed `#ifndef MATCHED_NATIVE#pragma intrinsic`
 // on one line (the strcpy pragma was swallowed; strcpy is now inline).
-#ifndef MATCHED_NATIVE
 #define Lst5049E0(p) ((TListPanel*)(p))
-#endif
 
 // 0x504BB0 — slot +0x58 (key): Enter starts waiting for a key; while
 // waiting, Esc, an unnamed key, F10 and 0..9 cancel, Ctrl/Alt/Shift pass to
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
 
-#ifndef MATCHED_NATIVE
 // 2026-12-23 wave 12, agent V: MATCH (2 -> 0). The mouse rows count from the header row, `y + (i + 1) * 0x23` with y = 0x50 in
 // a local (the other two columns' rows are also header + (i + 1) * 35: 0x50, 0xdc). The constant that C2 folds later makes
 // y a derived counter of a derived counter, created after the button pointer: `lea ebx` before `mov edi,0x73`.
 MATCH_FUNC(0x447E00)
 C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
-    : B447E00_4B0F30("Config Dialog"), field_800(a1)
+    : B447E00_4B0F30("Config Dialog"), from_main_menu_800(a1)
 {
     int i;
-    *(int*)this = 0x61eea0;
+    SET_VTABLE(this, 61EEA0);
     title_804 = 0;
     for (i = 0; i < 4; i++)
         text_808[i] = 0;
@@ -413,11 +362,11 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
         size_884[2]->SelectRadio_4AF870();
         break;
     }
-    if (!((TDrawSystem*)field_20->DrawSystem_0)->HasMode_45E2C0(0x320, 0, 8))
+    if (!((TDrawSystem*)render_area_20->DrawSystem_0)->HasMode_45E2C0(0x320, 0, 8))
         size_884[0]->SetDisabled_4AF980(1);
-    if (!((TDrawSystem*)field_20->DrawSystem_0)->HasMode_45E2C0(0x400, 0, 8))
+    if (!((TDrawSystem*)render_area_20->DrawSystem_0)->HasMode_45E2C0(0x400, 0, 8))
         size_884[1]->SetDisabled_4AF980(1);
-    if (!((TDrawSystem*)field_20->DrawSystem_0)->HasMode_45E2C0(0x500, 0, 8))
+    if (!((TDrawSystem*)render_area_20->DrawSystem_0)->HasMode_45E2C0(0x500, 0, 8))
         size_884[2]->SetDisabled_4AF980(1);
     if (!Label_4A4570(this, &text_894[0], 0x24ea, 0xdc, 0xdc, 0xd2, 0x1e, 0xb, 0, 1, 0))
         return;
@@ -464,7 +413,6 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     Link_4A1FF0(list, 3);
     SetInt_4A38F0(0);
 }
-#endif
 
 MATCH_FUNC(0x448940)
 TRIBE_Dialog_Config* TRIBE_Dialog_Config::D_448940(int flags)
@@ -475,37 +423,37 @@ TRIBE_Dialog_Config* TRIBE_Dialog_Config::D_448940(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x448960)
 C_vt61EEA0_448960::~C_vt61EEA0_448960()
 {
+    DTOR_VTABLE(this, 61EEA0);
     int i;
     Destroy_4A2120(&title_804);
     for (i = 0; i < 4; i++)
-        Destroy_4A2120(&a_808[i]);
+        Destroy_4A2120(&text_808[i]);
     for (i = 0; i < 3; i++)
-        Destroy_4A2120(&a_818[i]);
+        Destroy_4A2120(&speed_818[i]);
     for (i = 0; i < 4; i++)
-        Destroy_4A2120(&a_824[i]);
+        Destroy_4A2120(&text_824[i]);
     for (i = 0; i < 3; i++)
-        Destroy_4A2120(&a_834[i]);
+        Destroy_4A2120(&mouse_834[i]);
     for (i = 0; i < 3; i++)
-        Destroy_4A2120(&a_840[i]);
+        Destroy_4A2120(&text_840[i]);
     Destroy_4A2120(&sound_84c);
     for (i = 0; i < 3; i++)
-        Destroy_4A2120(&a_850[i]);
+        Destroy_4A2120(&text_850[i]);
     Destroy_4A2120(&music_85c);
     for (i = 0; i < 3; i++)
-        Destroy_4A2120(&a_860[i]);
+        Destroy_4A2120(&text_860[i]);
     Destroy_4A2120(&scroll_86c);
     for (i = 0; i < 5; i++)
-        Destroy_4A2120(&a_870[i]);
+        Destroy_4A2120(&text_870[i]);
     for (i = 0; i < 4; i++)
-        Destroy_4A2120(&a_884[i]);
+        Destroy_4A2120(&size_884[i]);
     for (i = 0; i < 3; i++)
-        Destroy_4A2120(&a_894[i]);
+        Destroy_4A2120(&text_894[i]);
     for (i = 0; i < 2; i++)
-        Destroy_4A2120(&a_8a0[i]);
+        Destroy_4A2120(&hotkey_8a0[i]);
     Destroy_4A2120(&text_8a8);
     Destroy_4A2120(&check_8ac);
     for (i = 0; i < 4; i++)
@@ -516,9 +464,7 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960()
     Destroy_4A2120(&cancel_8d0);
     Destroy_4A2120(&help_8d4);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x448B70)
 int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
 {
@@ -678,4 +624,3 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
     }
     return Forward_4A1BE0(who, code, a3, a4);
 }
-#endif

@@ -22,23 +22,21 @@ public:
     SdBase4D6930();
     ~SdBase4D6930();
     virtual void Vt_00();
+#include "ui/tpanel_fields.inc"
+#include "ui/ttext_panel_fields.inc"
 };
 class C_scr_cred_4D6930 : public SdBase4D6930 {
 public:
-    char pad_04[0x138 - 4];
-    int field_138;                // +0x138 text colour
-    int field_13c;                // +0x13C shadow colour
-    char pad_140[0x1a8 - 0x140];
     int timerGate_1a8;                // +0x1A8 finished
     int lastTick_1ac;                // +0x1AC scroll offset
     int tickInterval_1b0;                // +0x1B0 last tick
     int field_1b4;                // +0x1B4 tick delay
     int field_1b8;                // +0x1B8 scroll step
     int drawHighlight_1bc;                // +0x1BC end timer armed
-    C_scr_cred_4D6930(PTRINT parent, int area, int x, int y, int w, int h, int delay, int step,
+    C_scr_cred_4D6930(TPanel* parent, TDrawArea* area, int x, int y, int w, int h, int delay, int step,
                       int f0, int f4, int f8, char* text);
     virtual void Vt_00();
-    int M_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    int M_4BA310(TDrawArea* a1, TPanel* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  PTRINT a10, int a11, int a12, int a13, int a14, int a15, PTRINT a16);
     void SetAlign_4BB9E0(int a1, int a2);
     void M_4BBA20(int a1);
@@ -49,7 +47,6 @@ public:
 #include "ui/C_scr_cred.hpp"
 
 // 0x4D6A40 — install the vtable at 0x624770 then forward.
-extern char g_vt_624770;
 class TD6A40 {
 public:
     void Other_4BA100();
@@ -133,9 +130,7 @@ public:
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
-#endif
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 
@@ -166,7 +161,6 @@ public:
 // 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
-#ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target,
                                  int percent, int a5, int a6);
@@ -182,10 +176,9 @@ extern int g_fade_start_73fe5c;                  // start time
 extern float g_fade_duration_sq_73fe54;                // duration squared
 extern int g_fade_percent_73fe50;                  // percent
 
-#endif
 
 MATCH_FUNC(0x4D6930)
-C_scr_cred_4D6930::C_scr_cred_4D6930(PTRINT parent, int area, int x, int y, int w, int h, int delay,
+C_scr_cred_4D6930::C_scr_cred_4D6930(TPanel* parent, TDrawArea* area, int x, int y, int w, int h, int delay,
                                      int step, int f0, int f4, int f8, char* text)
     : field_1b4(delay), field_1b8(step)
 {
@@ -197,7 +190,7 @@ C_scr_cred_4D6930::C_scr_cred_4D6930(PTRINT parent, int area, int x, int y, int 
         SetAlign_4BB9E0(3, 0);
         M_4BBA20(1);
         SetTextResetTimer_4D6A50(text);
-        SetTextColors_4BBA80(field_138, field_13c);
+        SetTextColors_4BBA80(textColor_138, shadowColor_13c);
     }
 }
 
@@ -213,7 +206,7 @@ TRIBE_Panel_Credits* TRIBE_Panel_Credits::D_4D6A20(int flags)
 MATCH_FUNC(0x4D6A40)
 void TRIBE_Panel_Credits::Dtor_4D6A40()
 {
-    *(void**)this = &g_vt_624770;
+    SET_VTABLE(this, 624770);
     ((TD6A40*)this)->Other_4BA100();
 }
 
@@ -321,7 +314,6 @@ void TRIBE_Panel_Credits::DrawLine_4D6C00(PTRINT dc, short line, short row, int 
 
 #pragma function(memcpy)
 #pragma function(strlen)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D6D40)
 void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float duration, char fade_in,
                               PaletteEntry* src, int a5, int a6)
@@ -363,9 +355,7 @@ void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float duration, cha
     g_fade_duration_sq_73fe54 = g_fade_duration_73fe58 * g_fade_duration_73fe58;
     g_fade_percent_73fe50 = g_fade_in_740660 == 1 ? 0 : 100;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D6E50)
 int __cdecl FadeStep_4D6E50()
 {
@@ -396,7 +386,6 @@ int __cdecl FadeStep_4D6E50()
     g_fade_area_740668->SetPalette_461CA0(g_fade_palette_73fe60);
     return done;
 }
-#endif
 
 // 0x4D6FC0 — the text / shadow colour pair of colour selector `v` (white
 // otherwise).
