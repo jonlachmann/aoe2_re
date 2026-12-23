@@ -847,29 +847,10 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
 // 0x4BA6E0 — slice the a2 style-run list (T4BAFB0Run) to the n-character line
 // at offset: copy the last run at or before offset and every later run that
 // starts before offset + n - 1, rebased to the line. Returns the new list.
-// WIP (20 diff lines): the two identical "p->pos > offset / else" prev==0
-// guards after the scan are merged by VC6 (orig keeps both, else-block inline
-// before the copy), and the append loop writes through the new node in eax
-// instead of the tail in edi. Tried while/for/do scans, goto/if forms,
-// nn/tail->next variants; batch 12: swapped if/else arms, a `start` local
-// (ternary or if/else), explicit `goto copy`, else-inline free+return, and
-// `if (nn == 0)` / pos-before-tail store orders -- all 23+ diff lines.
-// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W3-H: jumps.sh shows no cross-jump merge; ours places the else-arm guard
-// after the returns (`jle 0xc7`, `test; jne copy`). The `if (p && pos >
-// offset) {..} if (!prev) goto fail;` forms, `offset < pos`, `<=` with arms
-// swapped, a `copy:` label and per-arm free+return (38) all compile the same
-// or worse; `tail = tail->next` / `if (nn == 0)` keep the eax stores (or
-// switch to a &tail->next IV, 29).
-// W5-06: the orig is plain if/else layout (`jle else; test; je fail; jmp copy;
-// else: test; je fail; copy:`); ours moves the else arm next to fail. Not fixed.
-// W8-6: an inline SetRun(tail, q, off) helper for the loop stores: same 20.
-// 2026-12-22 wave 7 (7): `<=`/`!`/`offset <`/`>=` arm conditions 8..11, else-if spellings 7.
-// 2026-12-23 wave 11 (7 -> 4): the guard arms set `ok`, tested after them (threaded after layout): guards exact.
-// Left: the append loop stores through nn (eax) where the original uses tail (edi). 40 spellings of the nn / tail / tail->next
-// copy (while, link pointer, else arms, int/void* nn, old-tail swap): 4..24; a second tail->next read makes a &tail->next IV (8).
-// 2026-12-23 wave 11 (4): joint grid (370 compiles): nothing below 4. Left: ours stores through eax = nn, the original through edi = tail.
-WIP_FUNC(0x4BA6E0)
+// The guard arms set `ok`, tested after them (threaded after layout).
+// 2026-12-23 wave 11: MATCH (4 -> 0). `tail = head` after the three head stores, and the loop steps with
+// `tail->next = New(); if (tail->next == 0) return 0; tail = tail->next;` (no nn local).
+MATCH_FUNC(0x4BA6E0)
 int TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int offset)
 {
     T4BAFB0Run* src = (T4BAFB0Run*)a2;
@@ -907,17 +888,16 @@ int TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int o
             copy:
                 if (ok)
                 {
-                    T4BAFB0Run* tail = head;
                     head->pos = prev->pos - offset;
                     head->style = prev->style;
                     head->next = 0;
+                    T4BAFB0Run* tail = head;
                     for (T4BAFB0Run* q = prev->next; q != 0 && q->pos < end; q = q->next)
                     {
-                        T4BAFB0Run* nn = (T4BAFB0Run*)New_5F8F60_inp(0xc);
-                        tail->next = nn;
+                        tail->next = (T4BAFB0Run*)New_5F8F60_inp(0xc);
                         if (tail->next == 0)
                             return 0;
-                        tail = nn;
+                        tail = tail->next;
                         tail->pos = q->pos - offset;
                         tail->style = q->style;
                         tail->next = 0;
