@@ -197,9 +197,9 @@ C_tpnl_obj_5A7420::C_tpnl_obj_5A7420(PTRINT a1, PTRINT a2, int a3, int a4, int a
     field_100 = a5;
     health_shp_104 = 0;
     itemicon_shp_108 = 0;
-    field_10c = a7;
-    field_110 = a8;
-    shape_114 = a6;
+    field_10c = (TShape*)a7;
+    field_110 = (TShape**)a8;
+    shape_114 = (TShape*)a6;
     sundial_shp_118 = 0;
     unithalo_shp_11c = 0;
     player_850 = 0;
@@ -316,15 +316,11 @@ C_tpnl_obj_5A77A0::~C_tpnl_obj_5A77A0()
 MATCH_FUNC(0x5A7870)
 void TRIBE_Panel_Object::M_5A7870(O5AADPlr* p)
 {
-#ifdef MATCHED_NATIVE
-    (void)p;
-#else
     player_850 = p;
     if (p)
         SetObj_5A78A0(p->f1a4);
     else
         SetObj_5A78A0(0);
-#endif
 }
 
 // WIP: only the final vptr reload register differs — original `mov eax,[esi]`
@@ -344,9 +340,6 @@ void TRIBE_Panel_Object::M_5A7870(O5AADPlr* p)
 MATCH_FUNC(0x5A78A0)
 void TRIBE_Panel_Object::SetObj_5A78A0(O5AADObj* o)
 {
-#ifdef MATCHED_NATIVE
-    (void)o;
-#else
     obj_854 = o;
     if (o)
         id_858 = o->id_04;
@@ -362,7 +355,6 @@ void TRIBE_Panel_Object::SetObj_5A78A0(O5AADObj* o)
     Refresh_5AB490();
     SetRedraw_20(1);
     return;
-#endif
 }
 
 // 0x5A7920 — store the mode byte +0x864, refresh the object panel, then ask
@@ -463,16 +455,16 @@ void TRIBE_Panel_Object::Draw_5A7950()
         short frame = o->master_08->icon_id_54;
         if (frame != -1) {
             int off = 0;
-            PTRINT shape;
+            TShape* shape;
             if (o->master_08->interface_kind_97 == 2 || o->master_08->interface_kind_97 == 0xa) {
-                shape = ((int*)field_110)[o->b250];
+                shape = field_110[o->b250];
                 off++;
                 frame += o->master_08->graphics_angle_1c2;
             } else
                 shape = field_10c;
             if (o->owner_0c->f158)
                 sub_619860(o->owner_0c->f158->f_0C);
-            DrawCell_5AC070((TShape*)shape, frame, x_0c + off + 0x11, y_10 + off + 0x17, 0x24, 0x24, 1);
+            DrawCell_5AC070(shape, frame, x_0c + off + 0x11, y_10 + off + 0x17, 0x24, 0x24, 1);
         } else
             DrawCell_5AC070(0, -1, x_0c + 0x12, y_10 + 0x18, 0x24, 0x24, 1);
         if (unithalo_shp_11c)
@@ -1421,9 +1413,6 @@ void TRIBE_Panel_Object::DrawGroup_5AA4C0()
 MATCH_FUNC(0x5AA870)
 int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     PTRINT n = obj_854->AttachedCount_52C6A0();
     float step = 41.0f;
     int cols = width_14 < 0x136 ? 4 : 6;
@@ -1560,7 +1549,6 @@ int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
     render_area_20->SetClipRect_460660(clip_rect_24);
     render_area_20->Unlock_45FE10("tpnl_obj::draw_garrison");
     return 1;
-#endif
 }
 
 // MATCH (2026-12-23): obj_854 is re-read at each test (no slot pointer) and the screen's two Contains arguments
@@ -1570,9 +1558,6 @@ static inline int F12dc_5AAD10(O5AADScr* p) { return p->f12dc; }
 MATCH_FUNC(0x5AAD10)
 int TRIBE_Panel_Object::HandleIdle_5AAD10()
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     Idle_4A1160();
     if (!active_6c)
         return 0;
@@ -1755,7 +1740,6 @@ tail:
     }
     return 0;
     }
-#endif
 }
 
 // 0x5AB490 — snapshot the shown object's state (owner, type, hp, attack,
@@ -1967,16 +1951,16 @@ void TRIBE_Panel_Object::AddCell_5ABB40(int idx, int x, int y, int w, int h, TSh
     rec[idx].f18 = v18;
     rec[idx].f1c = v1c;
     render_area_20->SetClipBounds_460740(x_0c + x, y_10 + y, x_0c + x + w - 1, y_10 + y + h - 1);
-    ((TShape*)shape_114)->Draw_51EFF0(render_area_20, x_0c + x + w - 0x36, y_10 + y + h - 0x36,
+    shape_114->Draw_51EFF0(render_area_20, x_0c + x + w - 0x36, y_10 + y + h - 0x36,
                                             (pressed_82c == idx && hover_found_830 ? 1 : 0) + 0x24, 0);
     render_area_20->SetClipBounds_460740(x_0c + x, y_10 + y, x_0c + x + w - 3, y_10 + y + h - 3);
-    ((TShape*)shape_114)->Draw_51EFF0(render_area_20, x_0c + x, y_10 + y,
+    shape_114->Draw_51EFF0(render_area_20, x_0c + x, y_10 + y,
                                             (pressed_82c == idx && hover_found_830 ? 1 : 0) + 0x24, 0);
     if (player && player->f158)
         sub_619860(player->f158->f_0C);
     int p = idx == pressed_82c && hover_found_830 ? 1 : 0;
     int d = 1;
-    if ((PTRINT)shape == field_10c)
+    if (shape == field_10c)
         d = 2;
     render_area_20->SetClipBounds_460740(x_0c + p + x + 2, y_10 + p + y + 2, x_0c + x + w - 3,
                                    y_10 + y + h - 3);

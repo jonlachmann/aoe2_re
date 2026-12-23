@@ -457,8 +457,8 @@ extern PTRINT g_game_sound_id_740680;
 // 0x4DFA70 — button label: the object's name (string `id`) followed by its
 // cost "(food: n  wood: n  stone: n)" from the three type/amount pairs of the
 // cost record (type -1 or > 3 = unused). Returns `out`.
-struct SGCost3 {                  // three resource cost slots at +0x8
-    char pad_00[8];
+struct SGCost3 {                  // three resource cost slots at +0x8 of an SRec1224
+    char pad_00[PAD(8, 12)];
     struct { short type; float amount; } c[3];
 };
 
@@ -5744,7 +5744,7 @@ void TRIBE_Screen_Game::M_4E4CE0()
                 short v12, v10, v2c, v2e, v1a, v22;
                 player->GetCost_59E300(p->id_10, 0, &v12, &v10, &v2c, &v2e, &v1a, &v22, 1.0f);
                 rec.idx_4 = p->id_10;
-                rec.f0 = 0;
+                rec.name_0 = 0;
                 rec.f6 = -1;
                 rec.f8 = v12;
                 rec.fc = v10;
@@ -6457,13 +6457,13 @@ void TRIBE_Screen_Game::M_4E6C30()
                         player->tech_102c->M_5903AB(t) != 1) {
                         if (records_121c)
                             free_5F90B0(records_121c);
-                        records_121c = (SRec1224*)calloc_5F8FF0(1, 0x28);
+                        records_121c = (SRec1224*)calloc_5F8FF0(1, sizeof(SRec1224));
                         if (records_121c) {
                             short k0, a0, k1, a1, k2, a2;
                             count_1230 = 1;
                             player->tech_102c->Costs_59088F(t, &k0, &a0, &k1, &a1, &k2, &a2);
                             records_121c->idx_4 = t;
-                            records_121c->f0 = game_1200->tech_1f4->recs[t].f0;
+                            records_121c->name_0 = game_1200->tech_1f4->recs[t].name_0;
                             records_121c->f6 = game_1200->tech_1f4->recs[t].w2c;
                             records_121c->f8 = k0;
                             records_121c->fc = a0;

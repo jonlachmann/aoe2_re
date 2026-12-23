@@ -434,7 +434,7 @@ class Player55F170 { public: char pad_00[PAD(0xf0, 256)]; Types55F170* f0f0; Rec
 
 // 0x55F1B0 — the build record (0x56C0A0) for entry id's +0x30 key of the
 // civ table (+0xF0 -> +0x8C -> +0x1F4); its +4 value or -1.
-struct Item55F1B0 { char pad_00[0x30]; short f30; char pad_32[0x44 - 0x32]; };
+struct Item55F1B0 { char pad_00[PAD(0x30, 52)]; short f30; char pad_32[0x44 - 0x32]; };
 struct Tab55F1B0 { Item55F1B0* items; };
 struct Civ55F1B0 { char pad_00[PAD(0x1f4, 680)]; Tab55F1B0* f1f4; };
 class Types55F1B0 { public: char pad_00[PAD(0x8c, 168)]; Civ55F1B0* f8c; };
