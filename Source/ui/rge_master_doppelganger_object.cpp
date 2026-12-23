@@ -480,7 +480,7 @@ TMasterLoad25_476770::TMasterLoad25_476770(int fd, RGE_Sprite** tbl2, RGE_Sound*
 #ifndef MATCHED_NATIVE
 // 0x4767E0 — type-25 text-read ctor (vtable 0x620F40).
 MATCH_FUNC(0x4767E0)
-TMasterRead25_4767E0::TMasterRead25_4767E0(void* f, int a2, int a3, int a4, int rd)
+TMasterRead25_4767E0::TMasterRead25_4767E0(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TMasterReadBase20(f, a2, a3, a4)
 {
     *(int*)this = 0x620f40;
@@ -522,7 +522,7 @@ int RGE_Master_Doppelganger_Object::Load_476900(int fd, RGE_Sprite** tbl2, RGE_S
 
 // 0x476930 — text-read the type-25 record (type-20 read, +0xb0 set).
 MATCH_FUNC(0x476930)
-int RGE_Master_Doppelganger_Object::Read_476930(void* f, int a2, int a3, int a4)
+int RGE_Master_Doppelganger_Object::Read_476930(void* f, PTRINT a2, PTRINT a3, int a4)
 {
     Read_474A20(f, a2, a3, a4);
     type = 25;
@@ -578,7 +578,7 @@ void* RGE_Master_Doppelganger_Object::Clone_476A90()
 #endif
 
 MATCH_FUNC(0x476B00)
-void RGE_Master_Doppelganger_Object::Update_476B00(int a1)
+void RGE_Master_Doppelganger_Object::Update_476B00(PTRINT a1)
 {
     ((T474C00*)this)->Update_474C00(a1);
 }

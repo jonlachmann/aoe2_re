@@ -46,7 +46,7 @@ public:
 // is 0 are rebuilt (new 0x40A220 node + setters) and linked at the tail.
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 class N40A5E0 {
 public:
     N40A5E0(int kind, int type, int id, int a4, int a5, int a6, char* name, float w, float h,
@@ -577,7 +577,7 @@ void BuildAIModule::Clear_40B440()
 #ifndef MATCHED_NATIVE
 // 0x40B480 — the node whose 0x47DA00 id equals `id`, else 0.
 MATCH_FUNC(0x40B480)
-N40B3B0* BuildAIModule::Find_40B480(int id)
+N40B3B0* BuildAIModule::Find_40B480(PTRINT id)
 {
     for (N40B3B0* n = list_f0.field_6c; n != (N40B3B0*)&list_f0 && n; n = n->next_6c)
         if (n->Id_47DA00() == id)

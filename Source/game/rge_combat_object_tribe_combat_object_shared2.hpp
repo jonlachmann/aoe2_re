@@ -36,7 +36,7 @@ public:
     VS531120(c9) VS531120(ca) VS531120(cb)
     virtual void V330(int a1, int a2, int a3, int a4, TRIBE_Building_Object* a5, int a6); // +0x330
     VS531120(cd) VS531120(ce)
-    virtual void V_33C(void* target, int a2, float x, float y, float z, float f); // +0x33C
+    virtual void V_33C(void* target, PTRINT a2, float x, float y, float z, float f); // +0x33C
     VS531120(d0) VS531120(d1) VS531120(d2) VS531120(d3)
     virtual int Vt_350(void* a1, int* out);                        // +0x350
     VS531120(d5) VS531120(d6)

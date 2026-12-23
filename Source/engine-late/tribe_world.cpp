@@ -17,14 +17,14 @@
 class TTribeMap {                                                                                   // 0x599220
 public:
     TTribeMap(int fd, RGE_Sound** sounds, int a3);
-    TTribeMap(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);  // 0x599570
+    TTribeMap(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8);  // 0x599570
     void LoadTerrainObjects_480AD0(PTRINT a);
     char pad_00[0xb980];
 };
 class TTribeSim { public: TTribeSim(TRIBE_World* w, PTRINT a2); char pad_00[0x25c4]; };              // 0x58AA50
 class TTribe6C {                                                                                    // 0x5C0AA0
 public:
-    TTribe6C(int fd);
+    TTribe6C(PTRINT fd);
     TTribe6C(int a1, int a2);     // 0x5C0BB0
     char pad_00[0x61f8];
 };
@@ -48,9 +48,9 @@ public:
 class TTribePlayer {                                                                                // 0x59C600
 public:
     TTribePlayer(TRIBE_World* w, TWorldEntry* e, int id, char* name, char civ,
-                 int computer, int a7, int a8, int a9, int a10);
+                 int computer, int a7, PTRINT a8, PTRINT a9, PTRINT a10);
     TTribePlayer(TRIBE_World* w, TWorldEntry* e, short id, char* name, char civ,
-                 int computer, int a7, int a8, int a9, int a10);
+                 int computer, int a7, PTRINT a8, PTRINT a9, PTRINT a10);
     TTribePlayer(int fd, TRIBE_World* w, short id);  // 0x59BC60
     char pad_00[0x1c34];
 };
@@ -131,7 +131,7 @@ public:
 // 0x5C8B30 — new the 0x2C-byte +0x29C object (ctor 0x592110(a1)).
 class T5C8B30Obj { public: T5C8B30Obj(PTRINT a1); char pad[0x2c]; };
 
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern PTRINT g_64d4c0;
 #include "game/C_global_66451C.hpp"
 struct TTribeSimView { char pad_00[0x25c0]; TCommunications_Handler* obj_25c0; };  // sim_68 +0x25C0
@@ -1145,7 +1145,7 @@ void TRIBE_World::LoadEntry_5C8A00(short id, short flag, void* src)
 
 // 0x5C8A90 — slot +0x28: the map (0x599570), then its 0x480AD0.
 MATCH_FUNC(0x5C8A90)
-void TRIBE_World::LoadMap_5C8A90(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+void TRIBE_World::LoadMap_5C8A90(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8, PTRINT a9)
 {
 #ifndef MATCHED_NATIVE
     map_34 = (RGE_Map*)new TTribeMap(a1, a2, a3, a4, a5, a6, a7, a8);
@@ -1234,7 +1234,7 @@ void TRIBE_World::LoadMap_5C8E00(int fd, int a2)
 
 // 0x5C8E70 — slot +0x58: the 0x25C4-byte sim object (0x58AA50).
 MATCH_FUNC(0x5C8E70)
-void TRIBE_World::LoadSim_5C8E70(int fd, int a2)
+void TRIBE_World::LoadSim_5C8E70(int fd, PTRINT a2)
 {
 #ifndef MATCHED_NATIVE
     sim_68 = (C_cluster_43D450*)new TTribeSim(this, a2);
@@ -1274,7 +1274,7 @@ void TRIBE_World::Load58_5C8F90(int fd)
 // dead, VC6 builds its pointer as lea eax,[esi+0x28B] and the three stores
 // sink into the epilogue (memset kept an alias edge to the later stores).
 MATCH_FUNC(0x5C8FF0)
-void TRIBE_World::Load_5C8FF0(int fd, int a2, int a3)
+void TRIBE_World::Load_5C8FF0(int fd, int a2, PTRINT a3)
 {
 #ifndef MATCHED_NATIVE
     RGE_Game_World::Load_05c(fd, a2, a3);
@@ -1854,7 +1854,7 @@ char TRIBE_World::LoadGame_5CA230(int fd, int full)
 // 2026-12-23 wave 10 (28 -> MATCH): the .per scan loop's `if (n >= 100) break;` guard as `if (n < 100) {..}
 // else break;` (B9's elsewrap, variant B, first run on this file).
 MATCH_FUNC(0x5CA7E0)
-char TRIBE_World::NewGame_5CA7E0(int a1, int a2)
+char TRIBE_World::NewGame_5CA7E0(PTRINT a1, int a2)
 {
     char line[0x100];
     char item[0x100];
@@ -2408,7 +2408,7 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
 #endif
 
 MATCH_FUNC(0x5CC840)
-char TRIBE_World::Start_5CC840(int a1, int a2)
+char TRIBE_World::Start_5CC840(PTRINT a1, int a2)
 {
 #ifndef MATCHED_NATIVE
     char r = RGE_Game_World::Start_5E5A00(a1, a2);

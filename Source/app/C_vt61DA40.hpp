@@ -89,9 +89,9 @@ public:
     void Save_41A3B0(PTRINT a1);
     void Reinit_526B00(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     void SetSleep_52C190(int v);
-    void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);
+    void Init_41A1D0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     void Load_526FD0(int fd, PTRINT a2);
-    int Load_41A280(int fd, int a2);
+    int Load_41A280(int fd, PTRINT a2);
     int Init_526E10(PTRINT a1, PTRINT a2, int a3, int a4, int a5);   // base init (slot +0x2E8)
     int Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a5);   // 0x41A210 slot +0x2E8
     unsigned char Update_529640();                                // base update (slot +0x24)

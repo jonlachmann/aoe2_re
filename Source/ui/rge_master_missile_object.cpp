@@ -18,7 +18,7 @@
 // 0x4781E0 (S4781E0, below). Callers: load ctors 0x474D10 / 0x476D20 /
 // 0x597CE0.
 
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
 typedef int (__cdecl* TMasterScanF1)(void* f, char* fmt, float* a);
@@ -274,7 +274,7 @@ TMasterLoad60_476BB0::TMasterLoad60_476BB0(int fd, RGE_Sprite** tbl2, RGE_Sound*
 #ifndef MATCHED_NATIVE
 // 0x476C20 — type-60 text-read ctor (vtable 0x621028).
 MATCH_FUNC(0x476C20)
-TMasterRead60_476C20::TMasterRead60_476C20(void* f, int a2, int a3, int a4, int rd)
+TMasterRead60_476C20::TMasterRead60_476C20(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TMasterReadBase50(f, a2, a3, a4)
 {
     *(int*)this = 0x621028;
@@ -327,7 +327,7 @@ int RGE_Master_Missile_Object::Load_476D90(int fd, RGE_Sprite** tbl2, RGE_Sound*
 
 // 0x476E20 — text-read the type-60 record after the base read.
 MATCH_FUNC(0x476E20)
-int RGE_Master_Missile_Object::Read_476E20(void* f, int a2, int a3, int a4)
+int RGE_Master_Missile_Object::Read_476E20(void* f, PTRINT a2, PTRINT a3, int a4)
 {
     short c16c, c16d, c16e, c16f, c170;
     Read_475450(f, a2, a3, a4);

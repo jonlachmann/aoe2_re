@@ -106,7 +106,7 @@ public:
     void ResyncLines_4B5690();
     void DrawHighlightBar_4B6560();
     void MeasureRow_4BCBC0(PTRINT dc, short line, short row, int* rect, PTRINT a5, int a6);
-    int Notify_4B6090(int a1, int a2, int a3, int a4);
+    int Notify_4B6090(PTRINT a1, int a2, int a3, int a4);
     int Notify_4BC0B0(PTRINT a1, int a2, int a3, int a4);
     void Scroll_4BBF20(int a1, short a2, int a3);
     int Key_4BBFE0(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0x58
@@ -115,16 +115,16 @@ public:
     void SetBackgroundShape_4BBAE0(PTRINT a1, int a2);
     void SetFrame_4BBBD0(int a1, unsigned char a2);
     int Setup16_4BA190(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int* a7,
-                 PTRINT a8, PTRINT a9, int a10, int a11, int a12, int a13, int a14,
-                 int a15, int a16);
+                 PTRINT a8, PTRINT a9, PTRINT a10, int a11, int a12, int a13, int a14,
+                 int a15, PTRINT a16);
     int Setup17_4BA250(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int* a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
+                     int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                      int a14, int a15, PTRINT a16, int a17);
     void SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
-                  int a8, int a9, int a10, int a11, int a12, int a13,
-                  int a14, int a15, int a16);
+                  int a8, int a9, PTRINT a10, int a11, int a12, int a13,
+                  int a14, int a15, PTRINT a16);
     void SetupColor17_4BA390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
-                  int a8, int a9, int a10, int a11, int a12, int a13,
+                  int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                   int a14, int a15, PTRINT a16, int a17);
     int Tick_4B5AB0();
     void SetBevel_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6, int a7);

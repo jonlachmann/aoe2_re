@@ -117,7 +117,7 @@ int TAIRuleEngine::AddConst_40ECA0(const char* name, short id)
 }
 
 MATCH_FUNC(0x40ECE0)
-int TAIRuleEngine::AddOp_40ECE0(const char* name, int kind, int argc, int fn)
+int TAIRuleEngine::AddOp_40ECE0(const char* name, int kind, int argc, PTRINT fn)
 {
 #ifndef MATCHED_NATIVE
     int r = AddOp_40E060(kind, argc, fn);

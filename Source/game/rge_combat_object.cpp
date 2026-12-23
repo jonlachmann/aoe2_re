@@ -178,7 +178,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
 // 0x4349F0 — load (base 0x407ED0): clear the sprite slots and visibility,
 // then read the +0x16D.. state by save version.
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 extern float g_save_version_6611fc;                                       // save-file version
 
 // 0x434CB0 — vtable +0x330: area damage around (x, y) with the type's blast
@@ -227,7 +227,7 @@ public:
 };
 class T435170Obj : public RGE_Combat_Object {
 public:
-    bool Fire_435170(float x, float y, float z, int a4);
+    bool Fire_435170(float x, float y, float z, PTRINT a4);
 };
 #endif
 
@@ -944,7 +944,7 @@ RGE_Combat_Object* RGE_Combat_Object::D_4347D0(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4347F0)
-C_vt61E328_4347F0::C_vt61E328_4347F0(int a1, int a2, int a3)
+C_vt61E328_4347F0::C_vt61E328_4347F0(int a1, PTRINT a2, int a3)
     : T4347F0Base(a1, a2, 0)
 {
     if (a3)
@@ -965,7 +965,7 @@ C_vt61E328_434860::~C_vt61E328_434860()
 // 0x434900 — init variant (base 0x407E50): clear the sprite slots and the
 // visibility state.
 MATCH_FUNC(0x434900)
-void RGE_Combat_Object::Init_434900(int a1, int a2, int a3, int a4, int a5)
+void RGE_Combat_Object::Init_434900(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < 9; i++)
@@ -1003,7 +1003,7 @@ int RGE_Combat_Object::Init_434970(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 }
 
 MATCH_FUNC(0x4349F0)
-int RGE_Combat_Object::Load_4349F0(int fd, int a2)
+int RGE_Combat_Object::Load_4349F0(int fd, PTRINT a2)
 {
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < 9; i++)
@@ -1071,7 +1071,7 @@ float RGE_Combat_Object::TravelFactor_434BE0(int unused)
 }
 
 MATCH_FUNC(0x434BF0)
-void RGE_Combat_Object::SetType_434BF0(int a)
+void RGE_Combat_Object::SetType_434BF0(PTRINT a)
 {
 #ifndef MATCHED_NATIVE
     if (id_04 >= 0)
@@ -1166,7 +1166,7 @@ bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, int a4, RGE_Comba
 // +0x170; when the master's +0x134 is positive and the target's player check
 // passes, report damage at 0x20F.
 MATCH_FUNC(0x434FB0)
-bool TRIBE_Building_Object::LaunchProjectile_434FB0(RGE_Static_Object* target, int a2)
+bool TRIBE_Building_Object::LaunchProjectile_434FB0(RGE_Static_Object* target, PTRINT a2)
 {
     if (!target)
         return false;
@@ -1213,7 +1213,7 @@ bool TRIBE_Building_Object::LaunchProjectile_434FB0(RGE_Static_Object* target, i
 // W10: matched with parentheses on the first square, `(w * w) + h * h` (the no-op
 // node delays the faddp past the pz push, as in 0x46DEF0).
 MATCH_FUNC(0x435170)
-bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
+bool T435170Obj::Fire_435170(float x, float y, float z, PTRINT a4)
 {
     T435170Type* t = (T435170Type*)master_08;
     short k = t->w_144;
@@ -1652,7 +1652,7 @@ void RGE_Combat_Object::OrderAttack_436220(int a, int b)
 }
 
 MATCH_FUNC(0x436240)
-int RGE_Combat_Object::Attack_436240(int id, int a2, int a3)
+int RGE_Combat_Object::Attack_436240(PTRINT id, int a2, int a3)
 {
 #ifndef MATCHED_NATIVE
     RGE_Combat_Object* target = ((RGE_Combat_Object*)owner_0c->world_8c->GetObject_5EA420(id));
@@ -1883,7 +1883,7 @@ void RGE_Combat_Object::M_436BA0(RGE_Combat_Object* target)
 }
 
 MATCH_FUNC(0x436BE0)
-int RGE_Combat_Object::InRange_436BE0(int a, int* out)
+int RGE_Combat_Object::InRange_436BE0(PTRINT a, int* out)
 {
 #ifndef MATCHED_NATIVE
     float d = Dist_52B460(a);

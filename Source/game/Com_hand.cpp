@@ -208,7 +208,7 @@ public:
     void TimeoutNoRoute_431CE0();
     void TxMessage_42BAF0(int a, int b, void* p, int n, int c);
     int AllReachedTurn_42AAF0();
-    int IsHumanPlayer_42D610(unsigned int i);
+    int IsHumanPlayer_42D610(UPTRINT i);
     void Kick_42F940(unsigned int i);
     void PingIdlePlayers_427410(int a);
     int GetMe_42D470();
@@ -3030,7 +3030,7 @@ void TCommunications_Handler::PostNotify_428460(int a1)
 // 0x428470 — post a 0x400 (WM_USER) message to the +0x130C window with the
 // two arguments, then log the same pair through 0x4378C0.
 MATCH_FUNC(0x428470)
-void TCommunications_Handler::PostToWindow_428470(int a1, int a2)
+void TCommunications_Handler::PostToWindow_428470(int a1, PTRINT a2)
 {
     PTRINT hwnd = hwnd_130c;
     g_iat_PostMessageA_61C32C((void*)hwnd, 0x400, a1, a2);
@@ -3502,7 +3502,7 @@ void TCommunications_Handler::SelfDropped_429700()
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x429770)
-void TCommunications_Handler::DropPlayer_429770(int slot, int id)
+void TCommunications_Handler::DropPlayer_429770(PTRINT slot, int id)
 {
     array_3630[slot] = 1;
     flags_1fdc[slot] = 0;
@@ -5358,7 +5358,7 @@ int TCommunications_Handler::PlayerState_42D580(unsigned int player)
 // then reconfigure through 0x42F130(a1, 1), post 0x17AE through 0x428460, and,
 // when +0x1C is non-zero and +0x1E38 is 3, mark +0x1E30 and run 0x428C20(0, 1).
 MATCH_FUNC(0x42D5B0)
-void TCommunications_Handler::SetPlayerState_42D5B0(unsigned int a1, int a2)
+void TCommunications_Handler::SetPlayerState_42D5B0(UPTRINT a1, int a2)
 {
     if (a1 < 1)
         return;
@@ -5378,7 +5378,7 @@ void TCommunications_Handler::SetPlayerState_42D5B0(unsigned int a1, int a2)
 // 0x42D610 / 0x42D650 — player slot i (1..+0x12D8) is in state 2 or 5 /
 // state 4.
 MATCH_FUNC(0x42D610)
-int TCommunications_Handler::IsHumanPlayer_42D610(unsigned int i)
+int TCommunications_Handler::IsHumanPlayer_42D610(UPTRINT i)
 {
     if (i >= 1 && i <= count_12d8)
     {
@@ -5472,9 +5472,9 @@ char* TCommunications_Handler::DebugLine_42D6C0(unsigned char line)
 // 0x42DB70 — record of player index (0x80-byte rows at +0x12C8; the +0x10E0
 // index maps to the +0x10F8 record); 0 past the +0x12D8 count.
 MATCH_FUNC(0x42DB70)
-char* TCommunications_Handler::PlayerName_42DB70(int player)
+char* TCommunications_Handler::PlayerName_42DB70(PTRINT player)
 {
-    unsigned index = (unsigned)player;
+    UPTRINT index = (UPTRINT)player;
     if (index > this->count_12d8)
         return 0;
     if (index == this->me_10e0)
@@ -5574,7 +5574,7 @@ void TCommunications_Handler::InitPlayerList_42DE50()
 // the +0x15E8 object's matched FlushPlayer_437490(a1) and log through the empty 0x4378C0
 // variadic helper with the 0x64F860 format.
 MATCH_FUNC(0x42DEC0)
-void TCommunications_Handler::InitPlayer_42DEC0(unsigned int a1, int a2, PTRINT a3, PTRINT a4)
+void TCommunications_Handler::InitPlayer_42DEC0(UPTRINT a1, int a2, PTRINT a3, PTRINT a4)
 {
     if (a1 < 1)
         return;
@@ -5601,8 +5601,8 @@ void TCommunications_Handler::InitPlayer_42DEC0(unsigned int a1, int a2, PTRINT 
     this->caps_15d0[3] = 0;
     this->caps_15d0[4] = 0;
     this->caps_15d0[5] = 0;
-    cmdQueue_15e8->FlushPlayer_437490((int)a1);
-    sub_4378C0(g_debug_log_669558, 0x64f860, (int)a1, a2, a3, a4);
+    cmdQueue_15e8->FlushPlayer_437490((PTRINT)a1);
+    sub_4378C0(g_debug_log_669558, 0x64f860, (PTRINT)a1, a2, a3, a4);
 }
 
 MATCH_FUNC(0x42DFB0)
@@ -6109,7 +6109,7 @@ void TCommunications_Handler::UpdateAllPlayers_42F0E0()
 #define DP_42F130 ((IDP42F130*)g_direct_play_665340)
 #endif
 MATCH_FUNC(0x42F130)
-void TCommunications_Handler::UpdatePlayer_42F130(int a1, int a2)
+void TCommunications_Handler::UpdatePlayer_42F130(PTRINT a1, int a2)
 {
 #ifndef MATCHED_NATIVE
     int state = playerState_1fb4[a1];

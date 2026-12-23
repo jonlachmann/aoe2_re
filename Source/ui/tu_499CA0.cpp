@@ -1,6 +1,7 @@
 // C_vt621EC8 — a doubly linked list of owned polymorphic objects (vtable
 // 0x621EC8): head +0x04, short count +0x08, iteration cursor +0x0C; nodes
 // {data, next, prev} from calloc.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt621EC8.hpp"
@@ -153,7 +154,7 @@ TListItem* C_vt621EC8::Find_499E40(int key)
 #include "game/C_vt61E328_4347F0.hpp"       // type 50
 #endif
 MATCH_FUNC(0x499E70)
-void C_vt621EC8::Create_499E70(unsigned char kind, int fd, int a3)
+void C_vt621EC8::Create_499E70(unsigned char kind, int fd, PTRINT a3)
 {
 #ifndef MATCHED_NATIVE
     switch (kind) {

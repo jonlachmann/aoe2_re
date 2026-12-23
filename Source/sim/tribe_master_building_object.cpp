@@ -4,7 +4,7 @@
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_vt62B198.hpp"
 
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // 0x596C30 — thiscall forwarder to 0x598700 with two stacked arguments.
@@ -61,20 +61,20 @@ public:
 // literal vtable store, then the type-80 read 0x596720 / load 0x5968C0.
 class T80CtorCalls {
 public:
-    void ReadCtor70(void* f, int a2, int a3, int a4, int rd);
+    void ReadCtor70(void* f, PTRINT a2, PTRINT a3, int a4, int rd);
     void TblCtor70(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
     int Read_596720(void* f, PTRINT a2, PTRINT a3, int a4);
     int Load_5968C0(int fd, void** tbl, PTRINT a3, PTRINT a4);
 };
 class TMasterReadBase70 {
 public:
-    TMasterReadBase70(void* f, int a2, int a3, int a4) { ((T80CtorCalls*)this)->ReadCtor70(f, a2, a3, a4, 0); }
+    TMasterReadBase70(void* f, PTRINT a2, PTRINT a3, int a4) { ((T80CtorCalls*)this)->ReadCtor70(f, a2, a3, a4, 0); }
     ~TMasterReadBase70();
 };
 TMasterReadBase70::~TMasterReadBase70() {}
 class TMasterRead80_596220 : public TMasterReadBase70 {
 public:
-    TMasterRead80_596220(void* f, int a2, int a3, int a4, int rd);
+    TMasterRead80_596220(void* f, PTRINT a2, PTRINT a3, int a4, int rd);
 };
 class TMasterTblBase70 {
 public:
@@ -109,7 +109,7 @@ public:
 class TNew596E50 {
 public:
     char pad_00[0x258];           // guest object size 0x258
-    TNew596E50(void* owner, int a1, int a2, int a3, int a4, int a5, int flag);
+    TNew596E50(void* owner, PTRINT a1, int a2, int a3, int a4, int a5, int flag);
 };
 
 // 0x596ED0 — slot factory: allocate a guest 0x258-byte object and run ctor
@@ -117,7 +117,7 @@ public:
 class TNew596ED0 {
 public:
     char pad_00[0x258];           // guest object size 0x258
-    TNew596ED0(void* owner, int a1, int a2, int a3, int a4, int flag);
+    TNew596ED0(void* owner, PTRINT a1, int a2, int a3, int a4, int flag);
 };
 #endif
 
@@ -186,7 +186,7 @@ TMasterLoad80_5961B0::TMasterLoad80_5961B0(int a1, RGE_Sprite** tbl2, RGE_Sound*
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x596220)
-TMasterRead80_596220::TMasterRead80_596220(void* f, int a2, int a3, int a4, int rd)
+TMasterRead80_596220::TMasterRead80_596220(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TMasterReadBase70(f, a2, a3, a4)
 {
     *(int*)this = 0x62b0a8;
@@ -489,7 +489,7 @@ void TRIBE_Master_Building_Object::Save_596C80(int fd)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x596E50)
-void* TRIBE_Master_Building_Object::Make_596E50(int a1, int a2, int a3, int a4, int a5)
+void* TRIBE_Master_Building_Object::Make_596E50(PTRINT a1, int a2, int a3, int a4, int a5)
 {
     return new TNew596E50(this, a1, a2, a3, a4, a5, 1);
 }
@@ -497,7 +497,7 @@ void* TRIBE_Master_Building_Object::Make_596E50(int a1, int a2, int a3, int a4, 
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x596ED0)
-void* TRIBE_Master_Building_Object::Make_596ED0(int a1, int a2, int a3, int a4)
+void* TRIBE_Master_Building_Object::Make_596ED0(PTRINT a1, int a2, int a3, int a4)
 {
     return new TNew596ED0(this, a1, a2, a3, a4, 1);
 }
@@ -563,7 +563,7 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
 }
 
 MATCH_FUNC(0x597210)
-int TRIBE_Master_Building_Object::Snap_597210(int a1, int a2, int a3, int a4)
+int TRIBE_Master_Building_Object::Snap_597210(PTRINT a1, PTRINT a2, PTRINT a3, int a4)
 {
     (void)a4;
     return ((S47A930Fwd*)this)->Snap_47A930(a1, a2, a3, 1);

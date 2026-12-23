@@ -3,6 +3,7 @@
 // Unit action (code 0x7B) on the action base (sim/TActionView.hpp). The unit
 // pointer at +8 is read through raw per-body chains.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/TActionView.hpp"
@@ -25,7 +26,7 @@ public:
     int field_40;                 // +0x40
 
     TRIBE_Action_Housing* D_544D60(int flags);   // 0x544D60 scalar deleting dtor
-    TRIBE_Action_Housing* Init_544D80(int a1, int a2);
+    TRIBE_Action_Housing* Init_544D80(PTRINT a1, int a2);
     void Activate_544E20(char a);                       // slot +0x1C
     void SetState_544E70(unsigned char v);              // slot +0x5C
     char Update_544EA0();                        // slot +0x28

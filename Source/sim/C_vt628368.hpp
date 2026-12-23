@@ -40,5 +40,5 @@ public:
     int Engage_540700();
     void Release_540730();
     TRIBE_Action_Convert* D_53F450(int flags);   // 0x53F450 scalar deleting dtor
-    TRIBE_Action_Convert* Init_53F520(int a1, PTRINT a2, int a3, int a4, int a5);
+    TRIBE_Action_Convert* Init_53F520(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };

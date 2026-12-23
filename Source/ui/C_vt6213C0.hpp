@@ -286,7 +286,7 @@ public:
     void SaveBlock_4802A0(int fd);
     void SaveTiles_47D7E0(int fd);
     void LoadTiles_47D8B0(int fd, int unused);
-    void RandomMap_47FC30(int w, int h, int a3, int a4);
+    void RandomMap_47FC30(int w, int h, PTRINT a3, int a4);
     void RandomMap_47FD50(void* world, int w, int h, int a4, int a5);
     bool ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, unsigned char v);  // slot +0x18
     char Paste_47F030(int x, int y, int* minx, int* miny, int* maxx, int* maxy);  // slot +0x24

@@ -3,7 +3,7 @@
 #include "crt/crt_callees.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // 0x497DA0 — text construction: vtable, then from the open file: name
@@ -37,13 +37,13 @@ public:
 };
 
 // Objects built by Make2_498350, each with the original 5-argument ctor.
-class T498350A : public TObj498060 { public: T498350A(PTRINT, int, int, int, int); char p_[0xc4 - 4]; };
-class T498350B : public TObj498060 { public: T498350B(PTRINT, int, int, int, int); char p_[0xc8 - 4]; };
-class T498350C : public TObj498060 { public: T498350C(PTRINT, int, int, int, int); char p_[0xf8 - 4]; };
-class T498350D : public TObj498060 { public: T498350D(PTRINT, int, int, int, int); char p_[0x11c - 4]; };
-class T498350E : public TObj498060 { public: T498350E(PTRINT, int, int, int, int); char p_[0x16c - 4]; };
-class T498350F : public TObj498060 { public: T498350F(PTRINT, int, int, int, int); char p_[0xc8 - 4]; };
-class T498350G : public TObj498060 { public: T498350G(PTRINT, int, int, int, int); char p_[0x178 - 4]; };
+class T498350A : public TObj498060 { public: T498350A(PTRINT, PTRINT, PTRINT, int, int); char p_[0xc4 - 4]; };
+class T498350B : public TObj498060 { public: T498350B(PTRINT, PTRINT, PTRINT, int, int); char p_[0xc8 - 4]; };
+class T498350C : public TObj498060 { public: T498350C(PTRINT, PTRINT, PTRINT, int, int); char p_[0xf8 - 4]; };
+class T498350D : public TObj498060 { public: T498350D(PTRINT, PTRINT, PTRINT, int, int); char p_[0x11c - 4]; };
+class T498350E : public TObj498060 { public: T498350E(PTRINT, PTRINT, PTRINT, int, int); char p_[0x16c - 4]; };
+class T498350F : public TObj498060 { public: T498350F(PTRINT, PTRINT, PTRINT, int, int); char p_[0xc8 - 4]; };
+class T498350G : public TObj498060 { public: T498350G(PTRINT, PTRINT, PTRINT, int, int); char p_[0x178 - 4]; };
 
 // Vtable view for the +0x08 factory dispatch.
 class S621E20VT {
@@ -166,7 +166,7 @@ void RGE_Master_Player::Load_497FC0(int fd, int a2, int a3)
 }
 
 MATCH_FUNC(0x498060)
-void RGE_Master_Player::Make_498060(int a1, unsigned char type, int a3, int a4, short idx)
+void RGE_Master_Player::Make_498060(int a1, unsigned char type, PTRINT a3, PTRINT a4, short idx)
 {
 #ifndef MATCHED_NATIVE
     switch (type) {
@@ -208,7 +208,7 @@ void RGE_Master_Player::SetCount_498320(short n)
 // 0x498350 — vtable +0x10: the second object factory; same shape as 498060
 // but builds the five-argument-ctor object classes.
 MATCH_FUNC(0x498350)
-void RGE_Master_Player::Make2_498350(int a1, unsigned char type, int a3, int a4, int idx)
+void RGE_Master_Player::Make2_498350(PTRINT a1, unsigned char type, PTRINT a3, PTRINT a4, int idx)
 {
 #ifndef MATCHED_NATIVE
     switch (type) {

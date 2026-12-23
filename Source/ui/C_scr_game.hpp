@@ -142,7 +142,7 @@ public:
     void Select_58E080(void* obj);
     void SetSpeed_58DF50(float speed);
     void Poll_43A720();
-    void M_58E590(void* obj, int id, short n);
+    void M_58E590(void* obj, PTRINT id, short n);
     void M_58E990(PTRINT obj);
 };
 class SGCmdMap {
@@ -402,12 +402,12 @@ public:
     void SetMessage_4DCB30(char* text, PTRINT a2, int secs, int idx);
     void ClearMessage_4DCBD0(int idx);
     int KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift);  // key_down_action
-    int Action_4DD780(SGPnl* who, int code, int a, int b);  // slot +0xC4
-    void Command_4DE050(int cmd, int a, int b);
+    int Action_4DD780(SGPnl* who, int code, int a, PTRINT b);  // slot +0xC4
+    void Command_4DE050(int cmd, PTRINT a, int b);
     void M_4378C0();              // 0x4378C0 (empty, folded)
     void M_408650(PTRINT a);         // 0x408650 (empty, folded)
     void YesNoBoxId_4A5E50(int str, const char* name, int a, int b);
-    int M_4A6360(SGPnl* who, PTRINT code, int a, int b);  // 0x4A6360 panel_ez action
+    int M_4A6360(SGPnl* who, PTRINT code, int a, PTRINT b);  // 0x4A6360 panel_ez action
     void M_4E36B0();
     void TogglePause_4E3850();
     void TerrainMusic_4E1E10();
@@ -417,7 +417,7 @@ public:
     char* GetString_4A2180(int id);
     int TypeName_4DFCC0(int id, int type, char* out);
     int SetButton_4DFDB0(TRIBE_Panel_Button* btn, int a2, int type, int a4, char* text, int id);
-    short Button_4DFF50(int a1, short idx, int frame, int type, int id, int a6, int a7,
+    short Button_4DFF50(PTRINT a1, short idx, int frame, int type, int id, int a6, int a7,
                         int a8, int color, char* text, char* text2, int a12);
     void AllOk_4E45B0();
     void ShowScores_4E03B0();
@@ -447,7 +447,7 @@ public:
     void ToggleAllVisible_4E4140();
     void Layout_4E45C0(int show, int width, int height);
     void M_4E29E0();
-    void M_4E2A50(int id);
+    void M_4E2A50(PTRINT id);
     void M_4E2CD0();
     void M_4E2D80();
     void M_4E2E60();
@@ -472,9 +472,9 @@ public:
     void M_4E3760();
     void M_4E37F0();
     void M_4E3960(int a);
-    void M_4E39D0(int id);
+    void M_4E39D0(PTRINT id);
     void M_4E3AB0(int idx);
-    void M_4E3D00(int id, short n);
+    void M_4E3D00(PTRINT id, short n);
     void M_4E4030();
     void M_4E41A0();
     void M_4E4230();
@@ -483,7 +483,7 @@ public:
     void M_4E4330();
     void M_4E43A0();
     void M_4E4490();
-    void M_4E5E40(int cmd, int arg);
+    void M_4E5E40(int cmd, PTRINT arg);
     void M_4E5F60(int a);
     void M_4E6280();
     void M_4E6340();
@@ -496,7 +496,7 @@ public:
     void M_4E6BA0();
     void M_4E6C30();
     void ResetButtons_4E6C10();
-    short SetupButton_4DFF50(int a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, PTRINT a10, PTRINT a11, int a12);
+    short SetupButton_4DFF50(PTRINT a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, PTRINT a10, PTRINT a11, int a12);
     void M_4E8570();
 
     int f_7e4;  // +0x7E4
@@ -677,7 +677,7 @@ public:
     void Hook_4DA4A0(int a1);
     int Resize_4A11F0(int w, int h);
     int M_4DA600(int w, int h);  // slot +0x50 resize
-    void M_4DC7B0(int a1, int a2);
+    void M_4DC7B0(PTRINT a1, int a2);
     PTRINT Get_4E8530();
     PTRINT Get_4E8540();
     int Get_4E8550();

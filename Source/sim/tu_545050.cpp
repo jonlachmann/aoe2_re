@@ -38,31 +38,31 @@ void C_vt6289FC::M_545090()
 // (each class's load ctor (file, unit)); unknown types go to the base
 // loader 0x4058E0. Case order = body order = EH state order.
 #ifndef MATCHED_NATIVE
-class L53D850 : public TObj545850 { public: L53D850(int file, int unit); char pad_[0x44 - 4]; };
-class L546770 : public TObj545850 { public: L546770(int file, int unit); char pad_[0x50 - 4]; };
-class L54AB40 : public TObj545850 { public: L54AB40(int file, int unit); char pad_[0x48 - 4]; };
-class L53F310 : public TObj545850 { public: L53F310(int file, int unit); char pad_[0x60 - 4]; };
-class L542A50 : public TObj545850 { public: L542A50(int file, int unit); char pad_[0x40 - 4]; };
-class L544CF0 : public TObj545850 { public: L544CF0(int file, int unit); char pad_[0x44 - 4]; };
-class L53CC60 : public TObj545850 { public: L53CC60(int file, int unit); char pad_[0x40 - 4]; };
-class L54CC60 : public TObj545850 { public: L54CC60(int file, int unit); char pad_[0x48 - 4]; };
-class L540C10 : public TObj545850 { public: L540C10(int file, int unit); char pad_[0x44 - 4]; };
-class L541020 : public TObj545850 { public: L541020(int file, int unit); char pad_[0x40 - 4]; };
-class L541250 : public TObj545850 { public: L541250(int file, int unit); char pad_[0x44 - 4]; };
-class L5431C0 : public TObj545850 { public: L5431C0(int file, int unit); char pad_[0x58 - 4]; };
-class L5485A0 : public TObj545850 { public: L5485A0(int file, int unit, int a3); char pad_[0x48 - 4]; };
-class L54AFE0 : public TObj545850 { public: L54AFE0(int file, int unit); char pad_[0x54 - 4]; };
-class L408ED0 : public TObj545850 { public: L408ED0(int file, int unit); char pad_[0x40 - 4]; };
-class L402D50 : public TObj545850 { public: L402D50(int file, int unit); char pad_[0x44 - 4]; };
-class L547830 : public TObj545850 { public: L547830(int file, int unit); char pad_[0x48 - 4]; };
-class L547190 : public TObj545850 { public: L547190(int file, int unit); char pad_[0x40 - 4]; };
-class L540750 : public TObj545850 { public: L540750(int file, int unit); char pad_[0x40 - 4]; };
-class L548120 : public TObj545850 { public: L548120(int file, int unit); char pad_[0x48 - 4]; };
-class L54BF70 : public TObj545850 { public: L54BF70(int file, int unit); char pad_[0x4c - 4]; };
-class L54C6B0 : public TObj545850 { public: L54C6B0(int file, int unit); char pad_[0x44 - 4]; };
-class L53E820 : public TObj545850 { public: L53E820(int file, int unit); char pad_[0x40 - 4]; };
-class L5492A0 : public TObj545850 { public: L5492A0(int file, int unit); char pad_[0x40 - 4]; };
-class L5461F0 : public TObj545850 { public: L5461F0(int file, int unit); char pad_[0x40 - 4]; };
+class L53D850 : public TObj545850 { public: L53D850(int file, PTRINT unit); char pad_[0x44 - 4]; };
+class L546770 : public TObj545850 { public: L546770(int file, PTRINT unit); char pad_[0x50 - 4]; };
+class L54AB40 : public TObj545850 { public: L54AB40(int file, PTRINT unit); char pad_[0x48 - 4]; };
+class L53F310 : public TObj545850 { public: L53F310(int file, PTRINT unit); char pad_[0x60 - 4]; };
+class L542A50 : public TObj545850 { public: L542A50(int file, PTRINT unit); char pad_[0x40 - 4]; };
+class L544CF0 : public TObj545850 { public: L544CF0(int file, PTRINT unit); char pad_[0x44 - 4]; };
+class L53CC60 : public TObj545850 { public: L53CC60(int file, PTRINT unit); char pad_[0x40 - 4]; };
+class L54CC60 : public TObj545850 { public: L54CC60(int file, PTRINT unit); char pad_[0x48 - 4]; };
+class L540C10 : public TObj545850 { public: L540C10(int file, PTRINT unit); char pad_[0x44 - 4]; };
+class L541020 : public TObj545850 { public: L541020(int file, PTRINT unit); char pad_[0x40 - 4]; };
+class L541250 : public TObj545850 { public: L541250(int file, PTRINT unit); char pad_[0x44 - 4]; };
+class L5431C0 : public TObj545850 { public: L5431C0(int file, PTRINT unit); char pad_[0x58 - 4]; };
+class L5485A0 : public TObj545850 { public: L5485A0(int file, PTRINT unit, int a3); char pad_[0x48 - 4]; };
+class L54AFE0 : public TObj545850 { public: L54AFE0(int file, PTRINT unit); char pad_[0x54 - 4]; };
+class L408ED0 : public TObj545850 { public: L408ED0(int file, PTRINT unit); char pad_[0x40 - 4]; };
+class L402D50 : public TObj545850 { public: L402D50(int file, PTRINT unit); char pad_[0x44 - 4]; };
+class L547830 : public TObj545850 { public: L547830(int file, PTRINT unit); char pad_[0x48 - 4]; };
+class L547190 : public TObj545850 { public: L547190(int file, PTRINT unit); char pad_[0x40 - 4]; };
+class L540750 : public TObj545850 { public: L540750(int file, PTRINT unit); char pad_[0x40 - 4]; };
+class L548120 : public TObj545850 { public: L548120(int file, PTRINT unit); char pad_[0x48 - 4]; };
+class L54BF70 : public TObj545850 { public: L54BF70(int file, PTRINT unit); char pad_[0x4c - 4]; };
+class L54C6B0 : public TObj545850 { public: L54C6B0(int file, PTRINT unit); char pad_[0x44 - 4]; };
+class L53E820 : public TObj545850 { public: L53E820(int file, PTRINT unit); char pad_[0x40 - 4]; };
+class L5492A0 : public TObj545850 { public: L5492A0(int file, PTRINT unit); char pad_[0x40 - 4]; };
+class L5461F0 : public TObj545850 { public: L5461F0(int file, PTRINT unit); char pad_[0x40 - 4]; };
 #include "app/C_vt61CAB4.hpp"   // folded: L4090D0, B4058E0
 MATCH_FUNC(0x5450A0)
 TObj545850* C_vt6289FC::Load_5450A0(int file, short type)
@@ -126,7 +126,7 @@ TObj545850* C_vt6289FC::Load_5450A0(int file, short type)
 
 
 MATCH_FUNC(0x545850)
-TObj545850 *C_vt6289FC::Make_545850(TKey545850 *a1, int a2, int a3, int a4, int a5)
+TObj545850 *C_vt6289FC::Make_545850(TKey545850 *a1, PTRINT a2, int a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE
     switch (a1->type_6) {

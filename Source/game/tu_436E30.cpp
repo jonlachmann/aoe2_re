@@ -23,7 +23,7 @@ C_cluster_436E30* C_cluster_436E30::Init_436E30(PTRINT a1)
 }
 
 // 0x436E60 — free __cdecl call growing a null list with a zero count.
-extern int __stdcall sub_436E70(int a1);
+extern int __stdcall sub_436E70(PTRINT a1);
 MATCH_FUNC(0x436E60)
 int __cdecl sub_436E60()
 {
@@ -35,7 +35,7 @@ int __cdecl sub_436E60()
 // arrays, then store the new capacity/pointers.
 // count_8 is re-read for the second copy (the first memcpy may alias it).
 MATCH_FUNC(0x436E70)
-void C_cluster_436E30::Grow_436E70(int n)
+void C_cluster_436E30::Grow_436E70(PTRINT n)
 {
     void* ents = 0;
     void* block = 0;

@@ -209,7 +209,7 @@ int C_cluster_437410::M_437420(unsigned int a1, unsigned int a2)
 // Indexed records[i] in every use (no row-pointer local) and one && test:
 // a local row pointer makes VC6 hoist the key into a register.
 MATCH_FUNC(0x437490)
-void TCommandQueue::FlushPlayer_437490(int key)
+void TCommandQueue::FlushPlayer_437490(PTRINT key)
 {
     Hook_4378C0_V(g_debug_log_669558, 0x650EAC, key);
     for (unsigned int i = 0; i <= last_index_4; i++)

@@ -118,7 +118,7 @@ struct T550600Ai { char pad_00[0x1030]; T550600List list_1030; };
 // 2026-12-23 wave 11 (50 -> 0): case -1 and default set `build = 0` again. The stores fold away (edi is still 0) but
 // their references lift build above key for edi. mark lands in the dead a7 slot by itself.
 MATCH_FUNC(0x550600)
-int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, int id, int a7)
+int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, PTRINT id, int a7)
 {
 #ifndef MATCHED_NATIVE
     if (a7 != -1)

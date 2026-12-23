@@ -51,7 +51,7 @@ public:
 // blocks, the +0x13DC flags; finally re-resolve the string ids (ver >= 1.16).
 // local view kept: constructor (match.py needs the address in the class name).
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 class T4CD5C0Sub {
 public:
     T4CD5C0Sub(int fd, PTRINT owner);    // 0x595C20
@@ -255,7 +255,7 @@ extern float g_flt_1_2_623e70;
 // 0x4CFB70 — write the list to the file named at +0x00: the count, then per
 // record its id, its 0x104-byte name and the object's own save (slot 2).
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);   // open
-extern void __cdecl sub_4BE950(PTRINT fd, void* data, int size);     // write
+extern void __cdecl sub_4BE950(int fd, void* data, int size);     // write
 extern void __cdecl sub_4BE860(int fd);                           // close
 
 #pragma intrinsic(strcpy)

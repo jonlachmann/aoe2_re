@@ -11,7 +11,7 @@
 // 0x403CF0 / 0x403DE0 — the type-5 action ctors (real C++ ctors over the
 // BActApp view of the 0x409600 action base; formerly app/free_app.cpp).
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
@@ -59,7 +59,7 @@ struct O403DE0 {                  // target object
 class T_403CF0 : public BActApp {
 public:
     T5_FIELDS
-    T_403CF0(int fd, int a2);
+    T_403CF0(int fd, PTRINT a2);
 };
 // 0x403DE0 — type-5 action ctor: data a2, target (its point and master
 // +0x16 id); master id 0x31 with data starts in state 4 with the computed
@@ -152,7 +152,7 @@ public:
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x403CF0)
-T_403CF0::T_403CF0(int fd, int a2) : BActApp(fd, a2, 1)
+T_403CF0::T_403CF0(int fd, PTRINT a2) : BActApp(fd, a2, 1)
 {
     this->type_04 = 5;
     sub_4BE980(fd, &this->field_40, 4);

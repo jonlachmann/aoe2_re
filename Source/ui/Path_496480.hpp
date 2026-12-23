@@ -160,7 +160,7 @@ public:
     PTRINT Radius_494DA0(float r);
     bool Check_494DE0(float x, float y);
     void Clear_494D00(int n);
-    bool Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id, float r, Path_496480* path, int p10, PTRINT p11, int p12);
+    bool Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, PTRINT id, float r, Path_496480* path, int p10, PTRINT p11, int p12);
     void Clear_494680();
     void Prep_494750(int a);
     void Step_494970(int a);
@@ -197,6 +197,6 @@ public:
                 return i;
         return -1;
     }
-    int Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
+    int Find_496480(float sx, float sy, float radius, float gx, float gy, PTRINT targetId, float range, int p7,
                     Path_496480* path, char keepBounds, int p10, PTRINT p11, int p12, int mode);
 };

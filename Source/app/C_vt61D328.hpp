@@ -2,6 +2,7 @@
 // C_vt61D328_61D328.h holds all slots and lifted methods).
 // This TU carries the 2 byte-verified getters.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -49,7 +50,7 @@ public:
     void Remove_40B3B0(N40B3B0* n);
     int Count_40B3E0(int a, int b);
     void Clear_40B440();
-    N40B3B0* Find_40B480(int id);
+    N40B3B0* Find_40B480(PTRINT id);
 };
 
 #ifndef MATCHED_NATIVE

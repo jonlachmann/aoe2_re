@@ -1,6 +1,7 @@
 // T62AAE0XPlayer.hpp: TU-local records the files sim/tribe_command.cpp, sim/tu_58A780.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 class T62AAE0XPlayer {
 public:
@@ -26,7 +27,7 @@ public:
     void Sell_5A4B70(char a);
     void Buy_5A4C50(char a);
     void M_5A5840(int a, T62AAE0XObj* o);
-    void AddCosts_5A3780(int a, int b);
+    void AddCosts_5A3780(PTRINT a, int b);
     void TownBell_5A38C0(int id);
     void AllClear_5A3C10(int id);
     void Unload_5A3E70(T62AAE0XObj* o);

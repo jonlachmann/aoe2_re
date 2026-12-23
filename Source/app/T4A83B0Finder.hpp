@@ -6,7 +6,7 @@
 #ifndef MATCHED_NATIVE
 class T4A83B0Finder {
 public:
-    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, RGE_Action_Object* u, int a6, int a7,
+    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, RGE_Action_Object* u, int a6, PTRINT a7,
                               PTRINT a8, int a9, int a10, void* pts, int a12);
     void CopyIds_4A9A00(void* out);
 };

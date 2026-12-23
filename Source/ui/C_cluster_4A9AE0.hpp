@@ -21,10 +21,10 @@ public:
     short field_1e;
     int field_20;                 // +0x20
 
-    C_cluster_4A9AE0* Init_4A9AE0(PTRINT a1, int a2, int a3, int a4, int a5);
+    C_cluster_4A9AE0* Init_4A9AE0(PTRINT a1, int a2, int a3, PTRINT a4, int a5);
     C_cluster_4A9AE0* Init_4A9B30(int a1, int a2);   // load from fd a1
     void Destroy_4A9CA0();                                  // release
     void Save_4A9D00(int fd);
-    void Load_4A9D80(PTRINT a1, int a2, int a3, int a4, int a5);
+    void Load_4A9D80(PTRINT a1, int a2, int a3, PTRINT a4, int a5);
     void Draw_4A9F30(TDrawArea* dst, int x, int y, int a4, int a5);
 };

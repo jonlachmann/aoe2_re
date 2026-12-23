@@ -17,7 +17,7 @@
 
 // 0x41AD20 — load ctor: vtable, kind 1, the graphic by saved id from the
 // table (-1 = none), then the draw offset, frame and owner-only flag.
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 // 0x41ADD0 — save: kind byte, the graphic's id (+0x72, -1 without one), the
 // draw offset, frame and owner-only flag.

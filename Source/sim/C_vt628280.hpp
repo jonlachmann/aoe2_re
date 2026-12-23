@@ -3,6 +3,7 @@
 // tail-jump into 0x409630 (method 0x53E8D0). Base: the unit action (0x61D2C0
 // layout, sim/TActionView.hpp); code 0x87 (gold cart / relic pickup).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/T409630.hpp"
@@ -12,7 +13,7 @@ class RGE_Action_Object;   // the unit / drop site (TActUnit + carried resource)
 // vtable 0x628280 (was C_vt628280)
 class TRIBE_Action_Kidnap : public RGE_Action {
 public:
-    TRIBE_Action_Kidnap* Init_53E820(int a1, int a2);
+    TRIBE_Action_Kidnap* Init_53E820(int a1, PTRINT a2);
     TRIBE_Action_Kidnap* D_53E850(int flags);   // 0x53E850 scalar deleting dtor
     void Init_53E8D0();
     void Activate_53E8E0(char ok);                      // slot +0x1C

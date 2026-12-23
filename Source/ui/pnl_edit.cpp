@@ -77,7 +77,7 @@ extern int (__stdcall *g_61C2F4_e)(void* hwnd, int msg, int* w, int* l);
 // Guest-only: the USER32/GDI32 imports are not in the native link.
 #ifndef MATCHED_NATIVE
 extern char s_edit_6536F8[];                                 // "edit"
-extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long l);
+extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, UPTRINT w, long l);
 
 // 0x4B4400 — copy the window text (0x4B3220) into out (n bytes, cleared)
 // without leading and trailing (multi-byte) spaces; returns out.
@@ -404,7 +404,7 @@ int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4B3120)
-void* __stdcall sub_4B3120(PTRINT a1, int a2, int a3, int a4)
+void* __stdcall sub_4B3120(PTRINT a1, int a2, PTRINT a3, int a4)
 {
     void* p = g_iat_GetWindowLongA_61C370(a1, -0x15);
     if (p)
@@ -687,7 +687,7 @@ void TEditPanel::M_4B3830(int a, int b, int c)
 //            triple and return +0x10C;
 // default -> M_4A0CD0(a1, a2, a3, a4).
 MATCH_FUNC(0x4B3860)
-PTRINT TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
+PTRINT TEditPanel::HandleInput_4B3860(PTRINT a1, int a2, unsigned int a3, int a4)
 {
     if (hwnd_f8 != 0 && active_6c != 0 && visible_70 != 0 && field_108 == 0)
     {

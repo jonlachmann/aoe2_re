@@ -98,7 +98,7 @@ public:
 // fields, with a3 the 0x45D520 load; then read the saved target id, the
 // colour bytes, type, owner, and (data 7.06 / 9.09 on) the mask and radius.
 #include "gfx/C_vt6205D0_Ctor_45D110.hpp"
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 #endif
 
@@ -409,7 +409,7 @@ RGE_Animated_Object* RGE_Animated_Object::D_45D0F0(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45D110)
-C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
+C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, PTRINT a2, int a3)
     : C_vt6205D0_LBase(fd, a2, 0)
 {
     RGE_Doppelganger_Object* self = (RGE_Doppelganger_Object*)this;
@@ -445,7 +445,7 @@ C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
 #endif
 
 MATCH_FUNC(0x45D280)
-void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0Target* t)
+void RGE_Doppelganger_Object::Reinit_45D280(PTRINT a1, PTRINT a2, float x, float y, int a5, T6205D0Target* t)
 {
     target_a8 = 0;
     civ_ac = 0;
@@ -523,7 +523,7 @@ int RGE_Doppelganger_Object::Init_45D4B0(PTRINT a1, PTRINT a2, float x, float y,
 
 // 0x45D520 — load: base load 0x41A280, kind 0x19, bind the visibility cell.
 MATCH_FUNC(0x45D520)
-int RGE_Doppelganger_Object::Load_45D520(int a1, int a2)
+int RGE_Doppelganger_Object::Load_45D520(int a1, PTRINT a2)
 {
     Load_41A280(a1, a2);
     kind_4e = 0x19;

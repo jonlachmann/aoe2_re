@@ -41,7 +41,7 @@ public:
     S437030Ent* ents_c;           // +0x0C, entries (0x10 bytes each)
     unsigned char* block_10;      // +0x10 per entry: use the 2x2 block
     C_cluster_436E30* Init_436E30(PTRINT a1);
-    void Grow_436E70(int n);
+    void Grow_436E70(PTRINT n);
     void Add_436F10(RGE_Combat_Object* o);
     void Remove_436FC0(RGE_Combat_Object* o);
     void Refresh_437030();

@@ -147,7 +147,7 @@ public:
     virtual void vs_61(); virtual void vs_62(); virtual void vs_63();
     virtual void SetF8_4A3410(int a, int b);
     virtual int M_4A3D40(void* parent, void* out, int id, int a4, PTRINT x, int y, int w, int h, int a9, int a10, int a11);
-    virtual int M_4A3DE0(void* parent, void* out, char* text, int id, PTRINT x, int y, int w, int h, int font, int a10, int a11);
+    virtual int M_4A3DE0(void* parent, void* out, char* text, PTRINT id, PTRINT x, int y, int w, int h, int font, int a10, int a11);
     virtual int M_4A4010(void* parent, void* out, int x, int y, int w, int h, int a7, int a8);
     virtual void vs_68(); virtual void vs_69(); virtual void vs_70(); virtual void vs_71();
     virtual int M_4A4570(void* parent, void* out, PTRINT id, int x, int y, int w, int h, int font, int a9, int a10, int a11);

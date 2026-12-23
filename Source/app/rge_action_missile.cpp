@@ -20,12 +20,12 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 extern void __stdcall sub_4098D0(void* a1);
 // 0x407300 — clear six 4-byte sub-fields through sub_4BEBD0.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 class BActCC40 {
 public:
-    BActCC40(int fd, int a2, int a3);     // 0x4095A0
+    BActCC40(int fd, PTRINT a2, int a3);     // 0x4095A0
     BActCC40(void* unit, int a2);         // 0x409600
     ~BActCC40();
     virtual void V0();
@@ -55,10 +55,10 @@ struct UCC40 { char pad_00[8]; MCC40* master_08; };             // actor unit
 class T_406460 : public BActCC40 {
 public:
     CC40_FIELDS
-    T_406460(int fd, int a2);
+    T_406460(int fd, PTRINT a2);
 };
 MATCH_FUNC(0x406460)
-T_406460::T_406460(int fd, int a2) : BActCC40(fd, a2, 1)
+T_406460::T_406460(int fd, PTRINT a2) : BActCC40(fd, a2, 1)
 {
     this->type_04 = 8;
     sub_4BE980(fd, &this->field_40, 4);

@@ -18,7 +18,7 @@
 // 0x4781E0 (S4781E0, below). Callers: load ctors 0x474D10 / 0x476D20 /
 // 0x597CE0.
 
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
 typedef int (__cdecl* TMasterScanF1)(void* f, char* fmt, float* a);
@@ -473,7 +473,7 @@ RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477DF0(int fd, RGE_Spri
 
 // 0x477E20 — type-10 text-read ctor (vtable 0x621200; no EH frame).
 MATCH_FUNC(0x477E20)
-RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477E20(void* f, int a2, int a3, int a4, int rd)
+RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477E20(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
 {
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621200;

@@ -66,7 +66,7 @@ public:
     void SetFont_4BB990(int* a1, PTRINT a2, PTRINT a3);
     void SetAlign_4BB9E0(int a1, int a2);
     int M_4BA310(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
-                 int a10, int a11, int a12, int a13, int a14, int a15, int a16);
+                 PTRINT a10, int a11, int a12, int a13, int a14, int a15, PTRINT a16);
     void M_4A1E50(int a1, short a2);
     void SetMultiState_4AF490(short v);
     void Refresh_5AC630();
@@ -569,7 +569,7 @@ public:
     virtual void sb0(); virtual void sb4(); virtual void sb8();
     virtual int KeyDown_BC(int key, int count, int alt, int ctrl, int shift);   // +0xBC
     virtual void sc0();
-    virtual int Action_C4(SGPnl* who, int code, int a, int b);   // +0xC4
+    virtual int Action_C4(SGPnl* who, int code, int a, PTRINT b);   // +0xC4
     char pad_04[0x6c - 4];
     int active_6c;                // +0x6C
 };
@@ -908,7 +908,7 @@ struct SGTechInfo_4E2A50 { char pad[0x5e]; short n_5e; char pad_60[0x70 - 0x60];
 struct SGTech_4E2A50 { char pad[0x16]; short type_16; SGTechInfo_4E2A50* info_18; };
 class SGPly_4E2A50 {
 public:
-    char CanAfford_59F7F0(int id, short* need, float f, int a, int b, int c);
+    char CanAfford_59F7F0(PTRINT id, short* need, float f, int a, int b, int c);
     char pad_00[0x74];
     SGTech_4E2A50** tech_74;      // +0x74
 };
@@ -1009,8 +1009,8 @@ public:
 // queue it (0x59EF10); otherwise post the 0x67 "cannot afford" text.
 class SGPly_4E39D0 {
 public:
-    char M_59FA60(int id, short* need, int a, int b);
-    void Cmd_59EF10(int id);
+    char M_59FA60(PTRINT id, short* need, int a, int b);
+    void Cmd_59EF10(PTRINT id);
 };
 
 // 0x4E3AB0 — go to the next of the player's objects of type idx (15 unit
@@ -1053,7 +1053,7 @@ public:
 struct SGObj_4E3D00 { char pad[8]; RGE_Master_Static_Object* master_8; char pad_0c[0x1e4 - 0xc]; short queue_1e4; };
 class SGPly_4E3D00 {
 public:
-    char CanAfford_59F7F0(int id, short* need, float f, int a, int b, int c);
+    char CanAfford_59F7F0(PTRINT id, short* need, float f, int a, int b, int c);
 };
 
 // 0x4E4280 — player 0x59EF90(a).
@@ -1138,7 +1138,7 @@ public:
 };
 class SGMgr_4E5E40 {
 public:
-    void SendUnload_58E5E0(PTRINT obj, int id, float x, float y, int a, int b);
+    void SendUnload_58E5E0(PTRINT obj, int id, float x, float y, int a, PTRINT b);
     void SendUnitOrder_58E4A0(PTRINT obj, int id, int a, int b, PTRINT c, float x, float y, int d);
 };
 
@@ -2816,7 +2816,7 @@ int TRIBE_Screen_Game::MouseWheel_4DC440(unsigned msg, unsigned wp, int lp)
 #endif
 
 MATCH_FUNC(0x4DC7B0)
-void TRIBE_Screen_Game::M_4DC7B0(int a1, int a2)
+void TRIBE_Screen_Game::M_4DC7B0(PTRINT a1, int a2)
 {
     ((T4364F0*)this)->Other_4364F0(a1, a2);
 }
@@ -3148,7 +3148,7 @@ static inline int LogMode_4DD780(TCommandLog* log)
     return log->mode_540;
 }
 MATCH_FUNC(0x4DD780)
-int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
+int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, PTRINT b)
 {
 #ifndef MATCHED_NATIVE
     if (!who)
@@ -3355,7 +3355,7 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
 // break in both switches, each return through one exit): 7 at best, none merges the second case 24 into the first.
 // Left: what makes the first case 24's jump total large enough (docs/c2_tools.md, cost rule: over 20 bytes).
 WIP_FUNC(0x4DE050)
-void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
+void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
 {
 #ifndef MATCHED_NATIVE
     if (g_commands_enabled_6542c0) {
@@ -3993,7 +3993,7 @@ int TRIBE_Screen_Game::SetButton_4DFDB0(TRIBE_Panel_Button* btn, int a2, int typ
 // +0x3F8/+0x2C8 value, and when type / id / frame changed rebuild it (shape
 // set by type range, SetButton_4DFDB0 text, frames, colour, help, redraw).
 MATCH_FUNC(0x4DFF50)
-short TRIBE_Screen_Game::Button_4DFF50(int a1, short idx, int frame, int type, int id, int a6, int a7,
+short TRIBE_Screen_Game::Button_4DFF50(PTRINT a1, short idx, int frame, int type, int id, int a6, int a7,
                                 int a8, int color, char* text, char* text2, int a12)
 {
     TRIBE_Panel_Button* b = btn_1074[idx];
@@ -4973,7 +4973,7 @@ void TRIBE_Screen_Game::M_4E2A30()
 }
 
 MATCH_FUNC(0x4E2A50)
-void TRIBE_Screen_Game::M_4E2A50(int id)
+void TRIBE_Screen_Game::M_4E2A50(PTRINT id)
 {
 #ifndef MATCHED_NATIVE
     short need;
@@ -5434,7 +5434,7 @@ void TRIBE_Screen_Game::M_4E3960(int a)
 }
 
 MATCH_FUNC(0x4E39D0)
-void TRIBE_Screen_Game::M_4E39D0(int id)
+void TRIBE_Screen_Game::M_4E39D0(PTRINT id)
 {
 #ifndef MATCHED_NATIVE
     short need;
@@ -5514,7 +5514,7 @@ void TRIBE_Screen_Game::M_4E3CD0()
 // `need` block-scoped inside `if (n > 0)`: its slot then starts at the first
 // call, so the first (float)n temp packs on top of it like the original.
 MATCH_FUNC(0x4E3D00)
-void TRIBE_Screen_Game::M_4E3D00(int id, short n)
+void TRIBE_Screen_Game::M_4E3D00(PTRINT id, short n)
 {
 #ifndef MATCHED_NATIVE
     char buf[0x200];
@@ -6338,7 +6338,7 @@ void TRIBE_Screen_Game::M_4E4CE0()
 // 0x4E5E40 — commands 0x4D/0x4E on a selected type-0x50 object with
 // slot +0x218 > 0: pick a target and hand it to the object manager 0x58E5E0.
 MATCH_FUNC(0x4E5E40)
-void TRIBE_Screen_Game::M_4E5E40(int cmd, int arg)
+void TRIBE_Screen_Game::M_4E5E40(int cmd, PTRINT arg)
 {
     int obj;
     int id;

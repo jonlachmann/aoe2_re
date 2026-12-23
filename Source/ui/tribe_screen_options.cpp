@@ -40,7 +40,7 @@ public:
                  int font, int a9, int a10, int a11);
     int M_4A3D40(void* parent, TPanel** out, int id, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
-    int M_4A3DE0(void* parent, TPanel** out, char* text, int a4, PTRINT x, int y, int w,
+    int M_4A3DE0(void* parent, TPanel** out, char* text, PTRINT a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
     int M_4A4830(void* parent, TPanel** out, char* text, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);

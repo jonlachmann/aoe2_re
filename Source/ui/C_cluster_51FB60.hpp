@@ -33,7 +33,7 @@ public:
     short id_0c;               // +0x0C
 
     RGE_Sound* InitText_51FA70(void* f, short id);
-    RGE_Sound* Init_51FB60(int fd, int a2);
+    RGE_Sound* Init_51FB60(int fd, PTRINT a2);
     void Free_51FCB0();
     void Save_51FD20(int fd);
     void Reload_51FDD0(PTRINT a2);

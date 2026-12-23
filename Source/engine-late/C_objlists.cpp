@@ -82,7 +82,7 @@ C_objlists* C_objlists::Init_5DD260(V5DD_Player* player, int n)
 // 0x5DD310 — load ctor: the class count (5 before save version 7.11), each
 // class's capacity and count, then the live entries.
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 MATCH_FUNC(0x5DD310)
 C_objlists* C_objlists::Load_5DD310(int fd, V5DD_Player* player)
 {

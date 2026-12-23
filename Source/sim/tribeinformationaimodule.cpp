@@ -33,7 +33,7 @@
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern char g_str_learn_default_uh_659370[];
 extern char g_ai_load_buf_741fa0[];
 #include "sim/C_vt62C1E0.hpp"
@@ -151,7 +151,7 @@ public:
 // unknown ids -1, random first refresh times). One-function ctor view.
 class T_55AE40 : public B_55B520 {
 public:
-    T_55AE40(int a, int player);
+    T_55AE40(PTRINT a, int player);
     L_55B520 list_f0;           // +F0
     int f100;                   // +100
     int f104;                   // +104
@@ -423,7 +423,7 @@ struct Own55E710 { char pad_00[0x88]; VisGrid* zones_88; World55FA40* world_8c; 
 struct Player55E710 { char pad_00[0xf0]; Own55E710* own_f0; };
 class V55E710 : public C_cluster_55FA40 {
 public:
-    int Spot_55E710(int id, float x, float y, float* outX, float* outY);
+    int Spot_55E710(PTRINT id, float x, float y, float* outX, float* outY);
 };
 
 // 0x55EB60 — pick the best class-k record (+0x114C) for unit o to go for:
@@ -1200,7 +1200,7 @@ int __cdecl sub_55A680(short type, short cls);   // defined in Source/sim/C_clus
 MATCH_FUNC(0x55AE40)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
-T_55AE40::T_55AE40(int a, int player)
+T_55AE40::T_55AE40(PTRINT a, int player)
     : B_55B520(a, player), f100(0), f104(-1), f1a8(-1), f2ac(-1), f2b0(-1), f2b4(0),
       count_2b8(500), grid_300(0xff, 0xff, 0xff), count_f14(200), count_f78(25), f80(0),
       f11dc(0), f1320(0), f1324(0), f1328(0), f132c(0), f1330(0)
@@ -2158,7 +2158,7 @@ void C_cluster_55FA40::Mark_55E640(int x0, int y0, int x1, int y1)
 // (slot +0x1C0) takes 7 arguments, not 8 (same as Test_1C0 at 0x565B80): the `push ecx` after `push -1`
 // is the float slot (fstp [esp+0xc]), not a type_8 argument.
 MATCH_FUNC(0x55E710)
-int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
+int V55E710::Spot_55E710(PTRINT id, float x, float y, float* outX, float* outY)
 {
 #ifndef MATCHED_NATIVE
     Own55E710* own = ((Player55E710*)player_100)->own_f0;
@@ -2860,7 +2860,7 @@ int C_cluster_55FA40::NoteObject_55FF90(Obj55FA40* o, int flag)
 }
 
 MATCH_FUNC(0x5603C0)
-int C_cluster_55FA40::M_5603C0(int id)
+int C_cluster_55FA40::M_5603C0(PTRINT id)
 {
     Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(id);
     return NoteObject_55FF90(o, 0);
@@ -4947,7 +4947,7 @@ void C_cluster_55FA40::SetInt_565B70(int v)
 }
 
 MATCH_FUNC(0x565B80)
-int C_cluster_55FA40::Target_565B80(int id, int* out)
+int C_cluster_55FA40::Target_565B80(PTRINT id, int* out)
 {
 #ifndef MATCHED_NATIVE
     Unit565B80* u = (Unit565B80*)((C_vt61D5A8*)player_100)->Get_410F20(id);
@@ -5647,7 +5647,7 @@ void C_cluster_55FA40::Set_567790(int index, unsigned char value)
 }
 
 MATCH_FUNC(0x5677B0)
-void C_cluster_55FA40::Hit_5677B0(int id, int other)
+void C_cluster_55FA40::Hit_5677B0(int id, PTRINT other)
 {
 #ifndef MATCHED_NATIVE
     if (id < 0)
@@ -5863,7 +5863,7 @@ void C_cluster_55FA40::Check_567C90()
 // The world getter returns a view with a typed map_34 and the body spells
 // `W_567EB0()->map_34->Width()` (a map getter put the chain in other regs).
 MATCH_FUNC(0x567EB0)
-void C_cluster_55FA40::MarkZone_567EB0(int id)
+void C_cluster_55FA40::MarkZone_567EB0(PTRINT id)
 {
 #ifndef MATCHED_NATIVE
     Obj55FA40* o = player_100->f0f0->world_8c->Find_5EA420(id);

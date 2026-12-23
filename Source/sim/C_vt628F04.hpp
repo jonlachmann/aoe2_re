@@ -20,9 +20,9 @@ public:
     int counted_user_44;                      // +0x44 1: counted in the resource's users
 
     TRIBE_Action_Repair* D_548620(int flags);   // 0x548620 scalar deleting dtor
-    TRIBE_Action_Repair* Init_5486D0(int a1, PTRINT a2, float x, float y, float z);
-    int Load_548790(int file, int unit);
-    void Save_548810(int a1);
+    TRIBE_Action_Repair* Init_5486D0(PTRINT a1, PTRINT a2, float x, float y, float z);
+    int Load_548790(int file, PTRINT unit);
+    void Save_548810(PTRINT a1);
     void Activate_548840(unsigned char v);
     void SetState_548870(unsigned char s);       // slot +0x5C
     char Update_548BC0();                        // slot +0x28

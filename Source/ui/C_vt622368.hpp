@@ -222,11 +222,11 @@ public:
     virtual void Slot_028(int a1, int a2);                                           // +0x028 408050 M_408050 (TInputPanel::M_408050); TRIBE 5A1370 SetStance_5A1370
     virtual void InitAI_4AAFC0(char* ai, char* plan, char* rules, int d, int e);                     // +0x02C (TRIBE 5A13A0 InitAI_5A13A0)
     virtual int Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12); // +0x030
-    virtual void Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, int a10, int a11, int a12); // +0x034
+    virtual void Forward_4AB020(int a1, PTRINT a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, int a10, int a11, int a12); // +0x034
     virtual void Slot_038(int unused);                                               // +0x038 407C50 M_407C50 (shared stub)
     virtual int Slot_03C(int a);                                                     // +0x03C 407C60 M_407C60 (shared stub); TRIBE 5A0EB0 GetSN_5A0EB0
-    virtual void CmdOrder_4AB0B0(int a1, int a2, int a3, int a4);                    // +0x040
-    virtual void Cmd0C_4AB0E0(int a1, int a2, int a3);                               // +0x044
+    virtual void CmdOrder_4AB0B0(int a1, PTRINT a2, int a3, int a4);                    // +0x040
+    virtual void Cmd0C_4AB0E0(int a1, PTRINT a2, int a3);                               // +0x044
     virtual void AddWaypoints_4AB110(int id, unsigned char* p, int n);                          // +0x048
     virtual int Slot_04C(int a1, int a2, int a3, int a4, int a5);                    // +0x04C 407C40 Nop_407C40 (TribePopUpHelp::Nop_407C40); TRIBE 5A0F30 Notify_5A0F30
     virtual void Slot_050(int a1, int a2);                                           // +0x050 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A5C20 M_5A5C20
@@ -254,10 +254,10 @@ public:
     virtual bool GetSelected_4ADD70(PTRINT* outArr, short* outCount, short a3, short a4, short a5, short a6, char a7, char a8); // +0x0A8
     virtual void Slot_0AC();                                                         // +0x0AC 4378C0 M_4378C0 (shared stub); TRIBE 5A2640 Flags_5A2640
     virtual int Slot_0B0(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help); // +0x0B0 4ADF90 M_4ADF90 (static __stdcall M_4ADF90 below: same stack frame, ignores ecx); TRIBE 5A2800 GetHelp_5A2800
-    virtual bool CmdMove_4ADFB0(int a1, int a2, int a3);                             // +0x0B4
+    virtual bool CmdMove_4ADFB0(PTRINT a1, int a2, int a3);                             // +0x0B4
     virtual bool CmdWork_4AE030(PTRINT a1, int a2, int a3);                             // +0x0B8
     virtual bool CmdOrder_4AE130(PTRINT a1, int a2, int a3);                            // +0x0BC (TRIBE 59EC80 Build_59EC80)
-    virtual bool CmdOrder_4AE1C0(int a1, int a2, int a3, int a4);                    // +0x0C0
+    virtual bool CmdOrder_4AE1C0(int a1, PTRINT a2, int a3, int a4);                    // +0x0C0
     virtual bool CmdStop_4AE200();                                                   // +0x0C4
     virtual bool CmdCreate_4AE260(int a1, int a2, int a3, int a4);                   // +0x0C8
     virtual bool CmdAddAttr_4AE2B0(int id, float v);                                 // +0x0CC
@@ -266,9 +266,9 @@ public:
     virtual bool CmdResign_4AE350(int a, int b);                                     // +0x0D8
     virtual bool Cmd10_4AE390(float a1, float a2, int a3);                           // +0x0DC
     virtual bool CmdStance_4AE410(int a1);                                           // +0x0E0
-    virtual bool CmdGuard_4AE480(int a1);                                            // +0x0E4
-    virtual bool CmdFollow_4AE4F0(int a1);                                           // +0x0E8
-    virtual bool CmdPatrol_4AE560(int a1, int a2, int a3);                           // +0x0EC
+    virtual bool CmdGuard_4AE480(PTRINT a1);                                            // +0x0E4
+    virtual bool CmdFollow_4AE4F0(PTRINT a1);                                           // +0x0E8
+    virtual bool CmdPatrol_4AE560(int a1, PTRINT a2, PTRINT a3);                           // +0x0EC
     virtual bool Cmd16_4AE5E0(int a1, int a2);                                       // +0x0F0
     virtual bool CmdFormation_4AE650(int a1);                                        // +0x0F4
     virtual bool Cmd18_4AE6C0(int a1);                                               // +0x0F8

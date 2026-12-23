@@ -71,7 +71,7 @@ public:
     RGE_Active_Sprite_List* Init_41A420(PTRINT v);   // 0x41A420 ctor
     void Dtor_41A460();
     void Load_41A480(int fd, PTRINT a2);
-    char Load_41A4E0(int fd, unsigned char flag, int a2);   // slot +0x30
+    char Load_41A4E0(int fd, unsigned char flag, PTRINT a2);   // slot +0x30
     void Save_41A630(PTRINT fd);
     void Clear_41A690();
     N41AAC0* Rebuild_41A6F0();

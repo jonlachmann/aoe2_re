@@ -48,7 +48,7 @@ struct TCfg405B70 {
 class TView405B70 {
 public:
     void SetAction_412BF0(int a1);
-    void M_416D50(int a1, int a2, int a3, int a4);
+    void M_416D50(PTRINT a1, int a2, int a3, int a4);
 };
 
 class TGame405B70 {

@@ -35,11 +35,11 @@ public:
 // 25 0x476860, 30 0x477420, 40 0x473DC0, 50 0x474E80, 60 0x476CA0.
 class TMasterCtorCalls4 {
 public:
-    void ReadCtor10(void* f, int a2, int a3, int a4, int rd);
-    void ReadCtor20(void* f, int a2, int a3, int a4, int rd);
-    void ReadCtor30(void* f, int a2, int a3, int a4, int rd);
-    void ReadCtor40(void* f, int a2, int a3, int a4, int rd);
-    void ReadCtor50(void* f, int a2, int a3, int a4, int rd);
+    void ReadCtor10(void* f, PTRINT a2, PTRINT a3, int a4, int rd);
+    void ReadCtor20(void* f, PTRINT a2, PTRINT a3, int a4, int rd);
+    void ReadCtor30(void* f, PTRINT a2, PTRINT a3, int a4, int rd);
+    void ReadCtor40(void* f, PTRINT a2, PTRINT a3, int a4, int rd);
+    void ReadCtor50(void* f, PTRINT a2, PTRINT a3, int a4, int rd);
     void TblCtor10(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
     void TblCtor20(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
     void TblCtor30(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);

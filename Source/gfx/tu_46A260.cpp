@@ -23,7 +23,7 @@ extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;                     // data file version
 
 #ifndef MATCHED_NATIVE
@@ -68,7 +68,7 @@ S46A260_46A280::~S46A260_46A280()
 // 0x46A300 — add unit id to the group for its rank against targetId,
 // creating and appending a new group when none exists yet.
 MATCH_FUNC(0x46A300)
-int S46A260::Add_46A300(int id, int targetId)
+int S46A260::Add_46A300(int id, PTRINT targetId)
 {
     RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)

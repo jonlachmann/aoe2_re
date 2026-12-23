@@ -57,7 +57,7 @@ struct L61D4E0 {
 // 0x40DA00 — load ctor: the string table, both entry arrays (empty), the
 // groups with their items and the link tables (unused tail slots -1).
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 class R40DA00 {
 public:
     R40DA00();                    // 0x411900
@@ -325,7 +325,7 @@ int C_vt61D4E0::AddString_40DFE0(char* s)
 }
 
 MATCH_FUNC(0x40E060)
-int C_vt61D4E0::AddEntry_40E060(int a1, int a2, int a3)
+int C_vt61D4E0::AddEntry_40E060(int a1, int a2, PTRINT a3)
 {
     if (this->count_0e >= this->cap_0c)
         return -1;

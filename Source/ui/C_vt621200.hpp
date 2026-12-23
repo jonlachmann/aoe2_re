@@ -104,7 +104,7 @@ public:
     int Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
     RGE_Master_Static_Object* Ctor_477DA0(RGE_Master_Static_Object* src, int copy);  // copy ctor (vtable 0x621200)
     RGE_Master_Static_Object* Ctor_477DF0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);  // load ctor (vtable 0x621200)
-    RGE_Master_Static_Object* Ctor_477E20(void* f, int a2, int a3, int a4, int rd);     // text-read ctor
+    RGE_Master_Static_Object* Ctor_477E20(void* f, PTRINT a2, PTRINT a3, int a4, int rd);     // text-read ctor
     RGE_Master_Static_Object* Ctor_477E60(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);  // table-load ctor
     int Read_4788C0(void* f, PTRINT a2, PTRINT a3, int a4);
     int Load_478DD0(int fd, void** tbl, PTRINT a3, PTRINT a4);

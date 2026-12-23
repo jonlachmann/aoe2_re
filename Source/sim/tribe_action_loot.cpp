@@ -16,7 +16,7 @@
 // target and keeps its object id; type kind 1 tells the unit's sound object
 // 0x2DB/0x277.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class T541250Sound {
 public:
     void SetOrder_412BE0(int id);
@@ -39,7 +39,7 @@ public:
 #include "app/C_vt61CAB4.hpp"
 class T541250Action {
 public:
-    T541250Action(int file, int unit, int a3);
+    T541250Action(int file, PTRINT unit, int a3);
     T541250Action(PTRINT unit, int a2);
     ~T541250Action();
     virtual void V0();
@@ -56,7 +56,7 @@ public:
 };
 class C_vt6286E8_541250 : public T541250Action {
 public:
-    C_vt6286E8_541250(int file, int unit);
+    C_vt6286E8_541250(int file, PTRINT unit);
 };
 
 #endif
@@ -71,7 +71,7 @@ public:
 
 class C_vt6286E8_5412E0 : public T541250Action {
 public:
-    C_vt6286E8_5412E0(int unit, RGE_Task* type, T541250Target* target);
+    C_vt6286E8_5412E0(PTRINT unit, RGE_Task* type, T541250Target* target);
 };
 
 class T5429A0Unit {
@@ -362,7 +362,7 @@ static inline T542410Rates* Rates542410() { return ((T542410Rates*)g_game_6645c4
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x541250)
-C_vt6286E8_541250::C_vt6286E8_541250(int file, int unit)
+C_vt6286E8_541250::C_vt6286E8_541250(int file, PTRINT unit)
     : T541250Action(file, unit, 1)
 {
     code_04 = 0x7a;
@@ -381,7 +381,7 @@ TRIBE_Action_Loot* TRIBE_Action_Loot::D_5412C0(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5412E0)
-C_vt6286E8_5412E0::C_vt6286E8_5412E0(int unit, RGE_Task* type, T541250Target* target)
+C_vt6286E8_5412E0::C_vt6286E8_5412E0(PTRINT unit, RGE_Task* type, T541250Target* target)
     : T541250Action(unit, 1)
 {
     type_30 = type;

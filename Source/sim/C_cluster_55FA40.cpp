@@ -27,7 +27,7 @@
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern char g_str_learn_default_uh_659370[];
 extern char g_ai_load_buf_741fa0[];
 #include "sim/C_vt62C1E0.hpp"

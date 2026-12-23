@@ -17,7 +17,7 @@ extern char g_vt_61CAB4f;
 
 // 0x4057F0 — load: clear, then append one object per saved nonzero type
 // word, each made by slot +0x04 (fd, type).
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 class V4057F0 {
 public:

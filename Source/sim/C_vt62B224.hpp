@@ -3,6 +3,7 @@
 // thiscall target at 0x4791D0. The target is a placeholder until its class TU
 // carries the body.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -11,7 +12,7 @@
 class C_vt62B224 {
 public:
     void M_598FA0();
-    void* Vt_599130(int a1, int a2, int a3, int a4);
+    void* Vt_599130(PTRINT a1, int a2, int a3, int a4);
     C_vt62B224* Clone_5991B0();
     C_vt62B224* D_598F80(int flags);   // 0x598F80 scalar deleting dtor
 };

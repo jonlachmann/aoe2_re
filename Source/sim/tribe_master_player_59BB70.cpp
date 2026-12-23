@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_vt62B450.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt62B450.cpp
+#include "ptrint.h"
 #include "C_vt62B4E8.hpp"
 #include "C_vt62B450.hpp"
 
@@ -20,8 +21,8 @@ public:
 // object (ctor 532DE0), 0x50 a 0x258 object (ctor 52CD90), anything else goes
 // to the base 0x49A3A0.
 #ifndef MATCHED_NATIVE
-class TMk532DE0 { public: TMk532DE0(int, int, int); char p_[0x1ac]; };
-class TMk52CD90 { public: TMk52CD90(int, int, int); char p_[0x258]; };
+class TMk532DE0 { public: TMk532DE0(int, PTRINT, int); char p_[0x1ac]; };
+class TMk52CD90 { public: TMk52CD90(int, PTRINT, int); char p_[0x258]; };
 #endif
 
 MATCH_FUNC(0x59BB70)
@@ -34,7 +35,7 @@ TRIBE_Master_Player* TRIBE_Master_Player::Init_59BB70(int a1, int a2)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x59BB90)
-void C_vt62B4E8::Make_59BB90(unsigned char type, int a2, int a3)
+void C_vt62B4E8::Make_59BB90(unsigned char type, int a2, PTRINT a3)
 {
     switch (type) {
     case 0x46:

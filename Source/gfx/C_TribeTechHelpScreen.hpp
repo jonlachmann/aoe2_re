@@ -384,7 +384,7 @@ public:
                     int font, int a9, int a10, int a11);         // panel_ez 0x4A4570 (slot +0x128 result)
     PTRINT M_4A2140(PTRINT id, char* buf, int len);       // string lookup
     int User_45B540(unsigned msg, int a2);            // 0x45B540 slot +0x64
-    int Input_45B5A0(int a1, unsigned msg, unsigned a3, int a4);   // 0x45B5A0 slot +0x48
+    int Input_45B5A0(PTRINT a1, unsigned msg, unsigned a3, int a4);   // 0x45B5A0 slot +0x48
     int M_4364F0(PTRINT a, PTRINT b);   // screen base WM_USER handler (returns 0)
     int Idle_451A60();            // 0x451A60
     int Scroll_451BA0();          // 0x451BA0 arrow-key scrolling

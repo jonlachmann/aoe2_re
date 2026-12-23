@@ -50,7 +50,7 @@ public:
     void M_437410();              // 0x437410
     int Resize_437210(unsigned n);
     int MarkRecord_437740(unsigned index);
-    void FlushPlayer_437490(int key);
+    void FlushPlayer_437490(PTRINT key);
     int Add_437520(int a1, PTRINT a2, int a3, int a4, unsigned char a5, int a6, int a7); // 0x437520
     PTRINT NextPending_437760(int* a1);        // 0x437760
     PTRINT NextForTurn_4377C0(unsigned int t, int* a2); // 0x4377C0

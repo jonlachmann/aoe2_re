@@ -106,6 +106,6 @@ public:
     void M_53D4A0(PTRINT a1);
 
     // +0x00 vtable
-    TRIBE_Action_Auto_Convert* Init_53CC60(int a1, int a2);
-    TRIBE_Action_Auto_Convert* Init_53CD00(int a1, RGE_Task* a2, float x, float y, float z);
+    TRIBE_Action_Auto_Convert* Init_53CC60(int a1, PTRINT a2);
+    TRIBE_Action_Auto_Convert* Init_53CD00(PTRINT a1, RGE_Task* a2, float x, float y, float z);
 };

@@ -10,7 +10,7 @@ extern char g_vt_61C800f;
 
 
 MATCH_FUNC(0x4039B0)
-RGE_Action_Explore* RGE_Action_Explore::Init_4039B0(int a1, int a2)
+RGE_Action_Explore* RGE_Action_Explore::Init_4039B0(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C800f;

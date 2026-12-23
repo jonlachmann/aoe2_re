@@ -227,7 +227,7 @@ public:
 };
 
 MATCH_FUNC(0x53E820)
-TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::Init_53E820(int a1, int a2)
+TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::Init_53E820(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
     SET_VTABLE(this, 628280);

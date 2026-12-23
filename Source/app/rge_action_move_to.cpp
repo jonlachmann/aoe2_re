@@ -31,10 +31,10 @@ extern char g_vt_61CD2Cf;
 #ifndef MATCHED_NATIVE
 // 0x407360 — move-to-point action (type 1) load ctor: base 0x4095A0(fd, a2, 1)
 // and the +0x40 range.
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 class B407360 {
 public:
-    B407360(int fd, int a2, int a3);  // 0x4095A0
+    B407360(int fd, PTRINT a2, int a3);  // 0x4095A0
     ~B407360();
     virtual void V0();
 };
@@ -43,7 +43,7 @@ public:
     short type_04;                // +0x04
     char pad_06[0x40 - 6];
     int field_40;                 // +0x40
-    T_407360(int fd, int a2);
+    T_407360(int fd, PTRINT a2);
 };
 #endif
 
@@ -143,7 +143,7 @@ extern void sub_4114F0();
 #include "app/T_407D50.hpp"
 #endif
 
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the
@@ -202,7 +202,7 @@ extern int g_skip_id_66dfcc;
 
 // 0x48D790 — vtable +0x1C0: path from the unit's position (+0xE4) to the tile
 // point (a1, 0, a2) through the cdecl pathfinder 0x4A7900 (a3 unused).
-extern int __cdecl Path_4A7900(RGE_Action_Object* u, int a5, Vector3 from, Vector3 to,
+extern int __cdecl Path_4A7900(RGE_Action_Object* u, PTRINT a5, Vector3 from, Vector3 to,
                                float a4, PTRINT a6, int a7, int a8, int one, int a9, char flag);
 
 #ifndef MATCHED_NATIVE
@@ -314,7 +314,7 @@ void Smooth_48BD90(RGE_Action_Object* obj, T48EAE0Pts* path);
 void Scan_48BAF0(RGE_Action_Object* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
                  char draw, float scale);
 int __cdecl sub_4A7720(const Vector3& from, const Vector3& to, float radius, float range,
-                       int targetId, int* ids, int nids, int* blk, int nblk, T48EAE0Pts* path,
+                       PTRINT targetId, int* ids, int nids, int* blk, int nblk, T48EAE0Pts* path,
                        int* weights, char keepBounds, int a12);
 PTRINT __cdecl sub_48BF10(PTRINT a1);
 #define P48 ((C_cluster_4A6990*)path_108)
@@ -357,7 +357,7 @@ class TRIBE_Combat_Object;
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x407360)
-T_407360::T_407360(int fd, int a2) : B407360(fd, a2, 1)
+T_407360::T_407360(int fd, PTRINT a2) : B407360(fd, a2, 1)
 {
     this->type_04 = 1;
     sub_4BE980(fd, &this->field_40, 4);

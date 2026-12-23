@@ -444,7 +444,7 @@ int TListPanel::Char_4B5F60(int ch, int count)
 
 // 0x4B6090 — four-argument forwarder to the row/scroll dispatcher 4BC0B0.
 MATCH_FUNC(0x4B6090)
-int TListPanel::Notify_4B6090(int a1, int a2, int a3, int a4)
+int TListPanel::Notify_4B6090(PTRINT a1, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     return Notify_4BC0B0(a1, a2, a3, a4);

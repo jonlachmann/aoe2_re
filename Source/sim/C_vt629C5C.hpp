@@ -25,7 +25,7 @@ public:
 class T629C5CCmd {
 public:
     void Order_58E4A0(RGE_Action_Object** objs, int n, int kind, int a, RGE_Action_Object* target, float x, float y, int b);
-    void Order_58E5E0(RGE_Action_Object** objs, int n, float x, float y, int kind, int target);
+    void Order_58E5E0(RGE_Action_Object** objs, int n, float x, float y, int kind, PTRINT target);
     void SendDelete_58E080(RGE_Action_Object* o);
     // Base command object (game/C_vt61E8A0) senders, as 0x570BF0 calls them.
     void Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, float x, float y);
@@ -63,7 +63,7 @@ public:
     virtual int Rel_1c(int player);  // +0x1C diplomacy relation (1 = ally)
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     // +0x30: queue an order (id, group, kind, target, obj, x, y, z, range, flag, 0, arg)
-    virtual void Order_30(int id, int a, int kind, int target, int obj, float x, float y,
+    virtual void Order_30(int id, PTRINT a, int kind, int target, int obj, float x, float y,
                           float z, float range, int b, int c, int d);
     virtual void v34(); virtual void v38(); virtual void v3c();
     virtual void Notify_40(RGE_Action_Object* o, RGE_Static_Object* s, float x, float y);  // +0x40
@@ -143,7 +143,7 @@ public:
     void Clear_55EB20(int x, int y);
     int Width_55F910();
     int Height_55F940();
-    int Place_565B80(int id, int* xy);
+    int Place_565B80(PTRINT id, int* xy);
     RGE_Static_Object* Site_566C80(RGE_Action_Object* o);
     int M_5605B0(RGE_Action_Object* o);
     int Clamp_564E20(int* pt);
@@ -162,7 +162,7 @@ public:
                        unsigned char kind, short fc, unsigned char fe, unsigned int time, int f14);
     void Set_567770(int index, unsigned char value);
     void Set_567790(int index, unsigned char value);
-    void Hit_5677B0(int a, int b);
+    void Hit_5677B0(int a, PTRINT b);
     int Add_5654B0(unsigned char b4, unsigned char x0, unsigned char y0, unsigned char x1,
                    unsigned char y1, unsigned char player, unsigned char kind, short fc,
                    unsigned char fe, unsigned int time, int f14);
@@ -202,7 +202,7 @@ struct T629C5CList {
             Resize_440A20(i + 1);
         return data[i];
     }
-    int Contains(int v)
+    int Contains(PTRINT v)
     {
         for (int k = 0; k < count && k < cap; k++)
             if (data[k] == v) return 1;
@@ -225,7 +225,7 @@ struct T629C5CList {
 #endif
     }
     // Remove the first v (search bounded by cap); count floors at 0.
-    void RemoveValue(int v)
+    void RemoveValue(PTRINT v)
     {
         int k;
         for (k = 0; k < cap; k++)
@@ -245,7 +245,7 @@ struct T629C5CList {
         data[count] = v;
         count++;
     }
-    void AddUnique(int v)
+    void AddUnique(PTRINT v)
     {
         if (Contains(v)) return;
         if (count > cap - 1) Grow(count + 1);
@@ -422,8 +422,8 @@ public:
     void __cdecl Log_4378C0(int group, const char* fmt, ...);  // same hook, group debug log
     int Update_573760(int unused);
     int Save_573F60(int fd);
-    void Notify_579AF0(int id, int a2, int kind, int other, int a5, int a6);
-    void M_5815E0(int a, int b);
+    void Notify_579AF0(int id, int a2, int kind, PTRINT other, int a5, int a6);
+    void M_5815E0(int a, PTRINT b);
     int Update_574CA0();          // body: S574CA0 view in sim/C_vt629C5C.cpp
     void Refresh_573CC0();
     void Plan_575F30();
@@ -446,16 +446,16 @@ public:
     void Scan_577D20();
     void Scan_577E20();
     void Recall_578260(T629C5CGroup* g, int unused);
-    int Order_57BE80(int id, int target);
-    void Detask_579600(int id);
+    int Order_57BE80(PTRINT id, int target);
+    void Detask_579600(PTRINT id);
     int HasAction_57BA60(int id, int kind);
     int Order_57BF20(int id, int target, float x, float y, float z, float range, int arg);
     int PickNear_57B420(int mode, int* pt, int flag);
     int Build_57C4D0(int id, T629C5CNode* node, T629C5CNode* n, unsigned int t);
     int Nearest_57B7B0(int* pt);
     int Mark_57D2A0(int id, int flag);
-    void Mark_57D3D0(int id, float x, float y);
-    int Send_57D520(int id, float x, float y, int flag);
+    void Mark_57D3D0(PTRINT id, float x, float y);
+    int Send_57D520(PTRINT id, float x, float y, int flag);
     int Collect_57A910(int v, int cmp, int reset, int chk);
     int Collect_57ABE0(int v, int cmp, int chk);
     int Pick_57B190(int mode);
@@ -471,7 +471,7 @@ public:
     void Add_575660(T629C5CUnit* u);
     void Drop_575C20(int id);
     void Prune_579070();
-    void Forget_57DD40(int id);
+    void Forget_57DD40(PTRINT id);
     void Regroup_57DE40();
     void Regroup_57E780();
     int Percent_57DE20(float d);
@@ -488,7 +488,7 @@ public:
     int DisbandType_57FD30(int type);
     const char* StepName_573680();
     int RemoveUnit_580060(int unit);
-    T629C5CGroup* FindGroup_5800B0(int unit);
+    T629C5CGroup* FindGroup_5800B0(PTRINT unit);
     int CountGroups_5800F0(int type, int sub);
     int SumGroupUnits_580140(int type);
     T629C5CGroup* Find_57FDA0(int a, int type, int b, int c);
@@ -498,7 +498,7 @@ public:
     int Gather_580240(T629C5CGroup* g);
     void Paint_580290(class C_vt620BF8* map);
     void EndAttackDelay_580680(int id);
-    T629C5CRec* FindRec_580920(int id);
+    T629C5CRec* FindRec_580920(PTRINT id);
     T629C5CRec* AddRec_580950(int id);
     void Assign_57E250();
     int Collect_57E4E0();
@@ -509,8 +509,8 @@ public:
     int Collect_57F560();
     int Collect_57F7A0();
     int Collect_57F9E0();
-    int Locate_5806B0(int id, int* xy); // xy[0], xy[1] tile position
-    int RemoveRec_580A20(int id);
+    int Locate_5806B0(PTRINT id, int* xy); // xy[0], xy[1] tile position
+    int RemoveRec_580A20(PTRINT id);
     int ExplorationDone_580BA0();
     bool M_581510(int id);
     int IsTracked_580AF0(int id);         // 0x580AF0 id among recs_564
@@ -521,7 +521,7 @@ public:
     void Rebalance_581070();
     void Rally_581F10();
     int Order_57BED0(int id, float x, float y, float range, int flag);
-    int Order_57D850(int id, float x, float y, int target, int owner, PTRINT a, int b, int c, int d, int e);
+    int Order_57D850(int id, float x, float y, PTRINT target, int owner, PTRINT a, int b, int c, int d, int e);
     int CountTraders_583510(int* out);
     void Garrison_583930();
     void Mark_580640(int id, char x, char y);
@@ -541,8 +541,8 @@ public:
     int CountOn_5833D0(int target);
     void Garrison_5836B0(RGE_Action_Object* b, RGE_Action_Object* threat);
     void Scatter_583C40(RGE_Action_Object* src, T629C5CList* list, float range, float dist);
-    void Scatter_583DD0(int id);
-    void ScatterFrom_583E60(int id);
+    void Scatter_583DD0(PTRINT id);
+    void ScatterFrom_583E60(PTRINT id);
     TribeTacticalAIModule* D_571B50(int flags);   // 0x571B50 scalar deleting dtor (slot 0)
     int Get_579580();
     int Get_579590();

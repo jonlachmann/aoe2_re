@@ -17,7 +17,7 @@ public:
 
     char LoadPlayer_472B20(int a1, PTRINT a2);   // load player HKI data into +0x14
     void Clear_472B00();
-    C_cluster_472AA0* Init_472AA0(int a1, int a2);
+    C_cluster_472AA0* Init_472AA0(int a1, PTRINT a2);
     char Load_472C10(int fd);
     char Save_472CC0(int unused, char* prefix);
     char Save_472D40(int fd);

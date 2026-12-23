@@ -148,8 +148,8 @@ public:
     int LeftDown_4BCE20(int a, int b, int c, int d);
     PTRINT SetCapacity_4B36D0(int a2);
     int InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5);   // slot +0x118: insert row
-    int Setup_4B46C0(PTRINT a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13, int a14,
+    int Setup_4B46C0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
+                     int a8, int a9, PTRINT a10, int a11, int a12, int a13, int a14,
                      unsigned char a15, short maxlen, C_cluster_520720* sound,
                      int a18, int mode);
     int InsertChar_4B5210(char ch);
@@ -160,8 +160,8 @@ public:
     void LineFromCaret_4B5810();
     void ResyncLines_4B5690();
     int SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
-                 int a8, int a9, int a10, int a11, int a12, int a13,
-                 int a14, int a15, int a16);
+                 int a8, int a9, PTRINT a10, int a11, int a12, int a13,
+                 int a14, int a15, PTRINT a16);
     void SetAlign_4BB9E0(int a1, int a2);
     void M_4BBA20(int a1);
     void Scroll_4BBF20(int a1, short a2, int a3);

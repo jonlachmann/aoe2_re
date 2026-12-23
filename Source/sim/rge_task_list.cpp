@@ -10,7 +10,7 @@
 // read the short count, then per entry a short kind, build the record
 // through slot 0 (0x58A350) and let it load itself (0x589B70).
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 

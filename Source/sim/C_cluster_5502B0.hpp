@@ -126,8 +126,8 @@ public:
     int UnitCreated_5502B0(T5502B0Unit* u, int flag);
     int BindUnit_550380(T5502B0Unit* u, int key);
     int RemoveNode_550560(int key);
-    T5502B0Node* Find_40B480(int id);
-    int M_550600(int kind, int key, int a3, float x, float y, int id, int a7);
+    T5502B0Node* Find_40B480(PTRINT id);
+    int M_550600(int kind, int key, int a3, float x, float y, PTRINT id, int a7);
     int Add_550870(int type, int arg);
     int Add_40B1A0(T5502B0Diplo* p, int type, int a, int b, int c, int arg);
     int Get_5508F0(int index);    // counts_5c4[index]

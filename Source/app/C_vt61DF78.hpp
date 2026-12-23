@@ -70,9 +70,9 @@ public:
     virtual void SelectPlayer_014(short id);        // +0x14 (0x5DFF50 passes a unit word)
     virtual void GetError_018();
     virtual void GetMessage_01C(int type, int id, char* buf, int len);  // +0x1C string by type/id
-    virtual char* GetStringStatic_020(int id);    // +0x20 string by id (alias GetStringStatic_41C900)
+    virtual char* GetStringStatic_020(PTRINT id);    // +0x20 string by id (alias GetStringStatic_41C900)
     virtual char* GetString_41C920(PTRINT id, char* buf, int len);  // +0x24
-    virtual char* GetMessageText_028(int a, int b, int e, PTRINT c, int d);   // +0x28 string by type/id into buffer c
+    virtual char* GetMessageText_028(int a, int b, PTRINT e, PTRINT c, int d);   // +0x28 string by type/id into buffer c
     virtual void* slot_011();               // +0x2C sound player object
     virtual void* slot_012();               // +0x30 (0x5EA9D0: object, slot +0x20 refresh)
     virtual void* slot_013(PTRINT a1);         // +0x34 object factory (0x41CCC0)
@@ -446,7 +446,7 @@ public:
 
     bool OnCommand_4208B0(int a, int b, int c, int d);
     char* GetStringStatic_41C900(PTRINT id);
-    void GetMessage_41C950(int a, int b, int c, int d);
+    void GetMessage_41C950(int a, int b, PTRINT c, int d);
     void SetGameMode_41BC00(int v);
     void M_41BC10(int a, int b, int c, int d, int e);
     int M_41BC20();
@@ -490,7 +490,7 @@ public:
     void* M_41CC10(char* name, int a2);
     void Save_41CCC0(int fd);
     T4CD320* Make_41CD20(int a1);
-    T4CD260* Make_41CD80(int a1);
+    T4CD260* Make_41CD80(PTRINT a1);
     T4CD5C0* Make_41CDE0(int a1);
     T5E28B0* Make_41F590();
     void SelectPlayer_41F630(short p);

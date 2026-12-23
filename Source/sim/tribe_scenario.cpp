@@ -82,7 +82,7 @@ public:
 };
 class C_vt62C47C_5C0AA0 : public T4CD4D0Base {
 public:
-    C_vt62C47C_5C0AA0(int a1);
+    C_vt62C47C_5C0AA0(PTRINT a1);
     int kind_18f0[16];            // +0x18F0
     int flag_1930[16];            // +0x1930
     int id_1970[16];              // +0x1970
@@ -141,7 +141,7 @@ public:
 
 // 0x5C0BB0 — load ctor: base 0x4CD5C0(fd, a2), vptr 0x62C47C, table resets,
 // then the per-version scenario fields from fd (0x4BE980). 0x5C0D80 is its tail.
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 #endif
 
 // ---- from Source/ui/C_cluster_4CED80.cpp
@@ -186,7 +186,7 @@ extern int __stdcall sub_58A5C0(TlTask62B214* t);   // base task lookup delegate
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C0AA0)
-C_vt62C47C_5C0AA0::C_vt62C47C_5C0AA0(int a1) : T4CD4D0Base(a1)
+C_vt62C47C_5C0AA0::C_vt62C47C_5C0AA0(PTRINT a1) : T4CD4D0Base(a1)
 {
     ((TRIBE_Scenario*)this)->Init_5C1270();
     ((TRIBE_Scenario*)this)->Reset_5C1440();

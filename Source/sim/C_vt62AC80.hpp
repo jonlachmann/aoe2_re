@@ -2,6 +2,7 @@
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt6225E0.hpp"   // TDialogPanel
@@ -10,7 +11,7 @@
 class TRIBE_Dialog_Objective : public TDialogPanel {
 public:
     TRIBE_Dialog_Objective* D_58EE40(int flags);   // 0x58EE40 scalar deleting dtor (slot 0)
-    int Input_58F200(int a1, unsigned a2, unsigned a3, int a4);   // slot +0x48
+    int Input_58F200(PTRINT a1, unsigned a2, unsigned a3, int a4);   // slot +0x48
     int Action_58F080(TPanel* p, int a2, int a3, int a4);    // slot: panel action
     void M_58EF30(int mode);
     TPanel* p_800;            // +0x800 title text

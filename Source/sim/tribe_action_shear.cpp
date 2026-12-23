@@ -33,7 +33,7 @@ public:
 class T5492A0Action {
 public:
     T5492A0Action(T5492A0Unit* unit, int a2);
-    T5492A0Action(int file, int unit, int a3);
+    T5492A0Action(int file, PTRINT unit, int a3);
     ~T5492A0Action();
     virtual void V0();
     void SetTarget_409AD0(T5492A0Obj* obj);
@@ -49,7 +49,7 @@ public:
 };
 class C_vt628FE4_5492A0 : public T5492A0Action {
 public:
-    C_vt628FE4_5492A0(int file, int unit);
+    C_vt628FE4_5492A0(int file, PTRINT unit);
 };
 
 #endif
@@ -136,7 +136,7 @@ static inline T54A3E0Tbl* W54A3E0() { return ((T54A3E0Tbl *)g_game_6645c4->world
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5492A0)
-C_vt628FE4_5492A0::C_vt628FE4_5492A0(int file, int unit)
+C_vt628FE4_5492A0::C_vt628FE4_5492A0(int file, PTRINT unit)
     : T5492A0Action(file, unit, 1)
 {
     code_04 = 0x95;

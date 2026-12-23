@@ -80,7 +80,7 @@ void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target,
 // 0x423260 — ctor from a world file (TWorldColor, read by 0x5E3FD0): read
 // the nine dwords +0x04, +0x0C..+0x28; type 10 loads the 256-entry +0x08 map
 // from data\\shadow.col ("%d" per entry). Clears +0x2C..+0x37.
-extern void __cdecl rge_read_4BE980(PTRINT fd, void* buf, int size);
+extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
 extern int __cdecl sub_5FE1FC(void* f, const char* fmt, ...);          // fscanf
 typedef int (__cdecl *Fscanf3Fn_423260)(void* f, const char* fmt, int* v);
 // 0x423380 — ctor from a text line: type into +0x04, then the eight dwords

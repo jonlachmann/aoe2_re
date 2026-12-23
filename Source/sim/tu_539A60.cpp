@@ -19,12 +19,12 @@
 S472AA0Base::~S472AA0Base()
 {
 }
-S472AA0Base::S472AA0Base(int a1, int a2)
+S472AA0Base::S472AA0Base(int a1, PTRINT a2)
 {
     ((C_cluster_472AA0*)this)->Init_472AA0(a1, a2);
 }
 MATCH_FUNC(0x539A60)
-C_539A60::C_539A60(int a1, int a2) : S472AA0Base(a1, a2)
+C_539A60::C_539A60(int a1, PTRINT a2) : S472AA0Base(a1, a2)
 {
     SET_VTABLE(this, 627D48);
     PTRINT v = ((PTRINT)g_game_6645c4->world_41C);

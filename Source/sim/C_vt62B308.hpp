@@ -36,7 +36,7 @@ public:
     void InitOffsets_5995C0();
     void Init_5995B0();
     void Vt_599820(int a1);
-    void Vt_599880(int p1, int p2, int p3, int p4);
+    void Vt_599880(PTRINT p1, PTRINT p2, PTRINT p3, PTRINT p4);
     bool Line_5999F0(int a1, int a2, int a3, int a4, int a5, int a6);
     bool M_5998F0(int a1, int a2, int a3, int a4);
     bool ElevLine_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a6);

@@ -19,7 +19,7 @@ extern char g_vt_6291ACf;
 // base action 0x4095A0 / 0x409600, vptr 0x6291AC, code 0x6F. +0x40/+0x44
 // (saves >= 10.07) and +0x48..+0x50 (saves >= 10.04) default to -1.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T54AFE0Obj {
 public:
@@ -36,7 +36,7 @@ class T54AFE0Unit { public: char pad_00[0x0c]; int owner_0c; };
 class T54AFE0Action {
 public:
     T54AFE0Action(T54AFE0Unit* unit, int a2);
-    T54AFE0Action(int file, int unit, int a3);
+    T54AFE0Action(int file, PTRINT unit, int a3);
     ~T54AFE0Action();
     virtual void V0();
     void SetTarget_409AD0(T54AFE0Obj* obj);
@@ -60,7 +60,7 @@ public:
 };
 class C_vt6291AC_54AFE0 : public T54AFE0Action {
 public:
-    C_vt6291AC_54AFE0(int file, int unit);
+    C_vt6291AC_54AFE0(int file, PTRINT unit);
 };
 #endif
 #ifndef MATCHED_NATIVE
@@ -284,7 +284,7 @@ static inline int Active_404850(RGE_Action_Object* p) { return p->owner_0c->Get_
 // Matches only in this TU: compiled alone the >= 10.07 read branch shares
 // one exit instead of getting its own EH epilogue (per-TU VC6 state).
 MATCH_FUNC(0x54AFE0)
-C_vt6291AC_54AFE0::C_vt6291AC_54AFE0(int file, int unit)
+C_vt6291AC_54AFE0::C_vt6291AC_54AFE0(int file, PTRINT unit)
     : T54AFE0Action(file, unit, 1)
 {
     code_04 = 0x6f;
@@ -342,7 +342,7 @@ C_vt6291AC_54B0F0::C_vt6291AC_54B0F0(T54AFE0Unit* unit, PTRINT target, T54AFE0Ob
 #endif
 
 MATCH_FUNC(0x54B1A0)
-TRIBE_Action_Trade* TRIBE_Action_Trade::Init_54B1A0(int a1, PTRINT a2, float a3, float a4, float a5)
+TRIBE_Action_Trade* TRIBE_Action_Trade::Init_54B1A0(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;

@@ -114,7 +114,7 @@ void S4B9D70::M_4B9D70()
 // +0x104 pair from the middle arguments and return 1, otherwise return 0.
 MATCH_FUNC(0x4B9D80)
 int TPicturePanel::Setup14_4B9D80(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
-                        int a7, int a8, int a9, int a10, int a11, int a12,
+                        PTRINT a7, PTRINT a8, int a9, int a10, int a11, int a12,
                         int a13, int a14)
 {
     field_1c8 = a13;
@@ -157,8 +157,8 @@ void C_vt6231A4::Dtor_4B9E60()
 }
 
 MATCH_FUNC(0x4B9E70)
-int T4A57B0Scroll::Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h,
-                                int a7, int a8, int a9, int a10, int a11,
+int T4A57B0Scroll::Setup_4B9E70(void* a1, PTRINT a2, int x, int y, int w, int h,
+                                PTRINT a7, PTRINT a8, int a9, int a10, int a11,
                                 int a12, int a13, int a14)
 {
     field_1c8 = a13;

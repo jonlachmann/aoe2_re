@@ -81,7 +81,7 @@ void C_cluster_4872D0::Add_4873F0(S4873F0Unit* u)
 }
 
 MATCH_FUNC(0x487420)
-void C_cluster_4872D0::Add_487420(int a, int b)
+void C_cluster_4872D0::Add_487420(PTRINT a, int b)
 {
     if (Find_4873A0(a, b))
         return;

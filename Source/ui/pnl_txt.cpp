@@ -638,8 +638,8 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
 // zero arguments for 0x4BB9E0, and 0x4BBAE0(a10,-1).
 MATCH_FUNC(0x4BA190)
 int TListPanel::Setup16_4BA190(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int* a7,
-                        PTRINT a8, PTRINT a9, int a10, int a11, int a12, int a13,
-                        int a14, int a15, int a16)
+                        PTRINT a8, PTRINT a9, PTRINT a10, int a11, int a12, int a13,
+                        int a14, int a15, PTRINT a16)
 {
     Setup_4A0460(a1, a2, a3, a4, a5, a6, 0);
     bgMode_164 = a11;
@@ -661,7 +661,7 @@ int TListPanel::Setup16_4BA190(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int
 // 0x4BBAE0(a10,-1); returns 1 (the caller 0x4BA390 ignores it).
 MATCH_FUNC(0x4BA250)
 int TListPanel::Setup17_4BA250(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
-                          int* a7, int a8, int a9, int a10, int a11, int a12,
+                          int* a7, int a8, int a9, PTRINT a10, int a11, int a12,
                           int a13, int a14, int a15, PTRINT a16, int a17)
 {
     Setup_4A0460(a1, a2, a3, a4, a5, a6, 0);
@@ -683,8 +683,8 @@ int TListPanel::Setup17_4BA250(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int
 // with a7 and forward to 0x4BA190.
 MATCH_FUNC(0x4BA310)
 void TListPanel::SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
-                         int a8, int a9, int a10, int a11, int a12, int a13,
-                         int a14, int a15, int a16)
+                         int a8, int a9, PTRINT a10, int a11, int a12, int a13,
+                         int a14, int a15, PTRINT a16)
 {
     int tmp[4];
     for (int i = 0; i < 4; i++)
@@ -698,7 +698,7 @@ void TListPanel::SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a
 // 0x4BA250 with the temporary in place of a7 and a8..a17 unchanged.
 MATCH_FUNC(0x4BA390)
 void TListPanel::SetupColor17_4BA390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
-                         int a8, int a9, int a10, int a11, int a12, int a13,
+                         int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                          int a14, int a15, PTRINT a16, int a17)
 {
     int tmp[4];

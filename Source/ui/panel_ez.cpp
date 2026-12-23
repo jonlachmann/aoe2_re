@@ -564,8 +564,8 @@ public:
                               int a6, int a7);                // +0x10C
     T4A4600Txt();
     int Setup_4BA190(void* a1, PTRINT a2, int x, int y, int w, int h, int* fonts,
-                     PTRINT a8, PTRINT a9, int a10, int a11, int a12, int a13,
-                     int a14, int a15, int a16);
+                     PTRINT a8, PTRINT a9, PTRINT a10, int a11, int a12, int a13,
+                     int a14, int a15, PTRINT a16);
     void SetAlign_4BB9E0(int a1, int a2);
     void M_4BBA20(int a1);
     void SetTextColors_4BBA80(int a1, int a2);
@@ -582,7 +582,7 @@ class T4A5230Lst : public T4A4600Txt {
 public:
     T4A5230Lst();
     int Setup_4BA390(void* a1, PTRINT a2, int x, int y, int w, int h, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
+                     int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                      int a14, int a15, char** a16, int a17);
     short MoveSelection_4B60B0(int a1, short a2, int a3);
     char pad_1a8[0x1cc - 0x1a8];
@@ -592,8 +592,8 @@ public:
 class T4A4B20Txt : public T4A4600Txt {
 public:
     T4A4B20Txt();
-    int Setup_4B46C0(void* a1, int a2, int x, int y, int w, int h, int f0,
-                     int f1, int f2, int a10, int a11, int a12, int a13,
+    int Setup_4B46C0(void* a1, PTRINT a2, int x, int y, int w, int h, int f0,
+                     int f1, int f2, PTRINT a10, int a11, int a12, int a13,
                      int a14, int a15, int a16, PTRINT a17, int a18, int a19);
     char pad_1a8[0x1d8 - 0x1a8];
 };
@@ -654,8 +654,8 @@ public:
 class T4A5640Scroll : public T4A5480Scroll {
 public:
     T4A5640Scroll();
-    int Setup_4B9D80(void* a1, PTRINT a2, int x, int y, int w, int h, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
+    int Setup_4B9D80(void* a1, PTRINT a2, int x, int y, int w, int h, PTRINT a7,
+                     PTRINT a8, int a9, int a10, int a11, int a12, int a13,
                      int a14);
     char pad_1c8[0x1d0 - 0x1c8];
 };
@@ -1624,7 +1624,7 @@ void TEasy_Panel::CreateButtonFromIds_4A3D40(PTRINT a1, PTRINT a2, int a3, int a
 // Color_41F6A0 call sites are cross-jumped (push a9 / push 10).
 MATCH_FUNC(0x4A3DE0)
 int TEasy_Panel::CreateButton_4A3DE0(PTRINT parent, T4A3DE0Button** out,
-                                                PTRINT text, int text2, PTRINT x,
+                                                PTRINT text, PTRINT text2, PTRINT x,
                                                 int y, int w, int h, int style,
                                                 int font, int id)
 {
@@ -1801,7 +1801,7 @@ void TEasy_Panel::M_4A4570(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5,
 // a9/a10, set a11, then the text (slot +0xFC with id a3, or +0x108 with
 // a12/a13), and the +0x348/+0x350/+0x338 colours.
 MATCH_FUNC(0x4A4600)
-int TEasy_Panel::CreateText_4A4600(int a1, T4A4600Txt** out, int a3, int x,
+int TEasy_Panel::CreateText_4A4600(PTRINT a1, T4A4600Txt** out, int a3, int x,
                                      int y, int w, int h, int* a8, int a9,
                                      int a10, int a11, int a12, int a13)
 {
@@ -1882,7 +1882,7 @@ void TEasy_Panel::M_4A4830(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5,
 // 0x4BBF20(6, 0, 1), the a10/a11 alignment and the +0x348/+0x350/+0x338
 // colours.
 MATCH_FUNC(0x4A4890)
-int TEasy_Panel::M_4A4890(int a1, T4A4600Txt** out, int a3, int a4, int x,
+int TEasy_Panel::M_4A4890(PTRINT a1, T4A4600Txt** out, int a3, int a4, int x,
                          int y, int w, int h, int* a9, int a10, int a11,
                          int a12, int a13)
 {
@@ -1959,7 +1959,7 @@ int TEasy_Panel::M_4A4AC0(int a1, void* out, int a3, int a4, int x, int y,
 // the font (10 when negative) triple, set it up through 0x4B46C0 with
 // a3/a4/a5, then the +0x328 bevel colours and +0x330..+0x33C pairs.
 MATCH_FUNC(0x4A4B20)
-int TEasy_Panel::CreateInput_4A4B20(int a1, T4A4B20Txt** out, int a3, int a4, int a5,
+int TEasy_Panel::CreateInput_4A4B20(PTRINT a1, T4A4B20Txt** out, int a3, int a4, int a5,
                          int x, int y, int w, int h, int font)
 {
     int sx = width_14 * x / design_w_F8;
@@ -2170,7 +2170,7 @@ int TEasy_Panel::CreateList_4A5230(PTRINT a1, T4A5230Lst** out, int x, int y,
 // owner panel a3, attach it to the owner, then apply the +0x45C shape and the
 // +0x328 bevel colours. No +0xDC on failure.
 MATCH_FUNC(0x4A5480)
-int TEasy_Panel::CreateScrollbar_4A5480(int a1, T4A5480Scroll** out,
+int TEasy_Panel::CreateScrollbar_4A5480(PTRINT a1, T4A5480Scroll** out,
                                      T4A5480Owner* owner, int a4, int x,
                                      int y, int w, int h)
 {
@@ -2231,7 +2231,7 @@ int TEasy_Panel::CreateScrollbar_4A5640(PTRINT a1, T4A5640Scroll** out, int a3,
 
 // 0x4A57B0 — slot +0x148: 0x4A5640 for the 0x4B9E20 scroll panel.
 MATCH_FUNC(0x4A57B0)
-int TEasy_Panel::CreateScrollbar_4A57B0(int a1, T4A57B0Scroll** out, int a3, int a4,
+int TEasy_Panel::CreateScrollbar_4A57B0(PTRINT a1, T4A57B0Scroll** out, int a3, int a4,
                          int a5, int x, int y, int w, int h)
 {
     int sx = width_14 * x / design_w_F8;
@@ -2281,7 +2281,7 @@ int TEasy_Panel::M_4A5920(PTRINT a1, T4A5920Ctl** out, PTRINT a3, int a4, int x,
 // 0x4A5A60 — slot +0x14C: 0x4A5920 with setup (0, -1) and the a3 value
 // set through 0x4B8160(a3, -1).
 MATCH_FUNC(0x4A5A60)
-int TEasy_Panel::M_4A5A60(int a1, T4A5920Ctl** out, int a3, int x, int y,
+int TEasy_Panel::M_4A5A60(PTRINT a1, T4A5920Ctl** out, PTRINT a3, int x, int y,
                          int w, int h, int a8, int a9, int a10, int a11,
                          int a12)
 {
@@ -2491,7 +2491,7 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
 // "YesNoDialog" closes that dialog for action 0/1, "YesNoCancelDialog" for
 // 0/1/2, and the event is consumed. Anything else goes to the 0x4A1BE0 base.
 MATCH_FUNC(0x4A6360)
-int TEasy_Panel::M_4A6360(T4A6360Panel* a1, PTRINT a2, int a3, int a4)
+int TEasy_Panel::M_4A6360(T4A6360Panel* a1, PTRINT a2, int a3, PTRINT a4)
 {
     if (a1) {
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "OKDialog")) {

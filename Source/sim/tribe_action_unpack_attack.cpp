@@ -31,7 +31,7 @@ TRIBE_Action_Unpack_Attack* TRIBE_Action_Unpack_Attack::D_54C040(int flags)
 // gets its own EH epilogue in the >= 10.27 read branch (any emitted function
 // before it gives the original's shared exit).
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 #include "types/game/M401930.h"
 class T54C060Type { public: char pad_000[0x134]; float f134; };   // +0x134 work range (float)
@@ -40,7 +40,7 @@ class T54C060Type { public: char pad_000[0x134]; float f134; };   // +0x134 work
 class T54BF70Action {
 public:
     T54BF70Action(RGE_Action_Object* unit, int a2);
-    T54BF70Action(int file, int unit, int a3);
+    T54BF70Action(int file, PTRINT unit, int a3);
     ~T54BF70Action();
     virtual void V0();
     void SetTarget_409AD0(void* obj);
@@ -56,7 +56,7 @@ public:
 };
 class C_vt629294_54BF70 : public T54BF70Action {
 public:
-    C_vt629294_54BF70(int file, int unit);
+    C_vt629294_54BF70(int file, PTRINT unit);
     int f40;                      // +0x40
     unsigned char b44;            // +0x44
     char pad_45[3];
@@ -71,7 +71,7 @@ public:
     float f48;                    // +0x48 range (float: 0x54C3D0 fcomp)
 };
 MATCH_FUNC(0x54BF70)
-C_vt629294_54BF70::C_vt629294_54BF70(int file, int unit)
+C_vt629294_54BF70::C_vt629294_54BF70(int file, PTRINT unit)
     : T54BF70Action(file, unit, 1)
 {
     code_04 = 0x7d;

@@ -46,7 +46,7 @@ public:
     void ImmGetDefaultIMEWnd_5ED9FA();
     void SetActive_4B32F0(int a1);
     void Focus_4B3330(int on);   // 0x4B3330 slot +0xD0 override (focus)
-    PTRINT HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4);
+    PTRINT HandleInput_4B3860(PTRINT a1, int a2, unsigned int a3, int a4);
     PTRINT WndProc_4B3950(void* hwnd, unsigned int msg, PTRINT wparam, unsigned int lparam);   // edit subclass proc
     int Split_4A1C10(int wparam, unsigned int lparam, int* pt, int* a4, int* a5);
     void ReadWindowText_4B3220();

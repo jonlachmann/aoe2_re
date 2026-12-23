@@ -211,7 +211,7 @@ public:
     unsigned int PalColor_5AED70(int player, int which, int a3);
     void DrawTimeline_5AFE40();
     void DrawSpecialEvent_5B0220();
-    int MakeText_5B0A90(int a1, TTextPanel** out, int a3, int x, int y, int w, int h,
+    int MakeText_5B0A90(PTRINT a1, TTextPanel** out, int a3, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);   // slot +0xF4 create text
     void PlaceNames_5B0C30();
     void Colors_5B0DB0(int index, int* fill, int* edge);   // thiscall (0x5AED70 passes this)

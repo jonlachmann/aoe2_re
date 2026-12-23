@@ -116,7 +116,7 @@ class T548220;
 // lists are rebuilt (slot +0x32C) and load themselves (0x4057F0), the carried
 // pairs are reallocated; v10.64 has an extra block that is read and dropped.
 extern float g_save_version_6611fc;                                         // save version
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);      // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 
 // 0x530A20 — start researching: queue a 0x48 research action (ctor
 // 0x54ABE0) as the only entry of the +0x1BC list; 0 when it cannot be built.
@@ -290,7 +290,7 @@ extern int g_scan_ids_7408fc[];
 // the AI (slot +0x374) and loads it.
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;                                         // save version
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);      // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 class T533170Master70 {           // local view kept: real load ctor (0x597A40) for the new-expression EH state
 public:
     T533170Master70(int fd, void* t44, void* t3c, int load);
@@ -619,7 +619,7 @@ public:
     int f198;                  // +0x198
     unsigned char f19c, f19d; char p19e[2];
     int f1a0;                  // +0x1A0
-    U_532CD0(PTRINT a1, int a2, int a3, int a4, int a5, int a6);
+    U_532CD0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     int Init_532FB0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
 #endif
@@ -629,7 +629,7 @@ public:
 #ifndef MATCHED_NATIVE
 class B532DE0 {
 public:
-    B532DE0(int a1, int a2, int a3);   // 0x4347F0
+    B532DE0(int a1, PTRINT a2, int a3);   // 0x4347F0
     ~B532DE0();                        // 0x434860
     virtual void V00();
     char pad_04[0x170 - 4];
@@ -646,8 +646,8 @@ public:
     int f198;                  // +0x198
     unsigned char f19c, f19d; char p19e[2];
     int f1a0;                  // +0x1A0
-    U_532DE0(int a1, int a2, int a3);
-    int Load_533170(int fd, int a2);
+    U_532DE0(int a1, PTRINT a2, int a3);
+    int Load_533170(int fd, PTRINT a2);
 };
 #endif
 
@@ -1122,7 +1122,7 @@ public:
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x532CD0)
-U_532CD0::U_532CD0(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
+U_532CD0::U_532CD0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     : B532CD0(a1, a2, a3, a4, a5, 0), f17c(0), f180(0), f184(0), f188(-1), f18c(-1.0f), f190(-1.0f),
       f194(0), f195(0), f198(0), f19c(0), f19d(0), f1a0(0)
 {
@@ -1145,7 +1145,7 @@ TRIBE_Combat_Object* TRIBE_Combat_Object::D_532DC0(int flags)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x532DE0)
-U_532DE0::U_532DE0(int a1, int a2, int a3)
+U_532DE0::U_532DE0(int a1, PTRINT a2, int a3)
     : B532DE0(a1, a2, 0), f17c(0), f180(0), f184(0), f188(-1), f18c(-1.0f), f190(-1.0f),
       f194(0), f195(0), f198(0), f19c(0), f19d(0), f1a0(0)
 {
@@ -1229,7 +1229,7 @@ int TRIBE_Building_Object::Setup_532FB0(PTRINT a1, PTRINT a2, int a3, int a4, in
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x533170)
-int TRIBE_Building_Object::Load_533170(int fd, int a2)
+int TRIBE_Building_Object::Load_533170(int fd, PTRINT a2)
 {
     ai_int_6c = 0;
     deleted_1A4 = 0;
@@ -1439,7 +1439,7 @@ void TRIBE_Building_Object::MulHp_533A30(float a1, char a2)
 }
 
 MATCH_FUNC(0x533A60)
-void TRIBE_Building_Object::SetType_533A60(int a1)
+void TRIBE_Building_Object::SetType_533A60(PTRINT a1)
 {
     this->RestoreMaster_537C90();
     ((RGE_Combat_Object*)this)->SetType_434BF0(a1);
@@ -1721,7 +1721,7 @@ float TRIBE_Building_Object::TravelFactor_534700(TRIBE_Building_Object* a1)
 // count lives in one variable with the random k (no k local), and the
 // "no random step" block sits between the two tests (class 0xD jumps into it).
 MATCH_FUNC(0x534770)
-char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
+char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, PTRINT a4)
 {
     char first = 0;
     TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
@@ -1773,7 +1773,7 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
 // max_total_projectiles / field_19C bytes are read in place. The spawn loop counts an index up to n; with
 // n-- the target ranks above the loop's master reads and takes edi.
 MATCH_FUNC(0x534940)
-bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, int a2)
+bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, PTRINT a2)
 {
     int n = 0;
     bool changed = false;
@@ -1850,7 +1850,7 @@ fail:
 }
 
 MATCH_FUNC(0x534C10)
-bool TRIBE_Building_Object::sub_534C10(float x, float y, float z, int a4, float fa, float fb, float dz, RGE_Static_Object* target)
+bool TRIBE_Building_Object::sub_534C10(float x, float y, float z, PTRINT a4, float fa, float fb, float dz, RGE_Static_Object* target)
 {
     float c = cos(angle_B8);
     float s = sin(angle_B8);
@@ -2449,7 +2449,7 @@ int TRIBE_Building_Object::LineOfSight_536450(TRIBE_Building_Object* from)
 }
 
 MATCH_FUNC(0x536730)
-char TRIBE_Building_Object::Splash_536730(float x, float y, float z, int a4, TRIBE_Building_Object* skip,
+char TRIBE_Building_Object::Splash_536730(float x, float y, float z, PTRINT a4, TRIBE_Building_Object* skip,
                                TRIBE_Building_Object* target)
 {
     Map531550* map = ((Map531550*)((RGE_Game_World*)owner_0C->map_8c)->map_34);
@@ -2951,7 +2951,7 @@ void TRIBE_Building_Object::M_537690()
 }
 
 MATCH_FUNC(0x537710)
-void TRIBE_Building_Object::SetGraphic_537710(int a1)
+void TRIBE_Building_Object::SetGraphic_537710(PTRINT a1)
 {
 #ifndef MATCHED_NATIVE
     if (((PTRINT)this->sprite_10) == a1)
@@ -3075,7 +3075,7 @@ AFTER:
 
 // 0x537B30 — vtable +0xA8: reset +0x184 then base update with four args.
 MATCH_FUNC(0x537B30)
-void TRIBE_Building_Object::MoveTo_537B30(int a1, int a2, int a3, int a4)
+void TRIBE_Building_Object::MoveTo_537B30(PTRINT a1, int a2, int a3, int a4)
 {
     field_184 = 0;
     ((T408200Call*)this)->MoveTo_408200(a1, a2, a3, a4);

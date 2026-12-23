@@ -45,7 +45,7 @@ public:
                  int c9, int c10, int a11, int a12);
     int Button_4A3D40(void* parent, void* out, int text, int text2, PTRINT x, int y, int w,
                       int h, int a9, int a10, int a11);
-    int CreateButton_4A3DE0(void* parent, void* out, char* text, int text2, PTRINT x, int y,
+    int CreateButton_4A3DE0(void* parent, void* out, char* text, PTRINT text2, PTRINT x, int y,
                             int w, int h, int style, int font, int id);
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
@@ -1339,7 +1339,7 @@ int TRIBE_Screen_Achievements::Idle_4D3070()
 // 0x4D30C0 — forward four args to the shared screen input dispatcher 0x4A0CD0
 // on the same `this` (ecx passes through; the callee pops the 0x10 args).
 MATCH_FUNC(0x4D30C0)
-int TRIBE_Screen_Achievements::M_4D30C0(int a1, int a2, int a3, int a4)
+int TRIBE_Screen_Achievements::M_4D30C0(PTRINT a1, int a2, int a3, int a4)
 {
     return TPanel::HandleMessage_4A0CD0(a1, a2, a3, a4);
 }

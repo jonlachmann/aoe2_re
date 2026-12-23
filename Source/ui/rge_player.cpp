@@ -21,7 +21,7 @@ extern double g_dbl_1_08_6224b8;           // +0x4AB2C0/4AB660 stance gate
 extern double g_dbl_1_06_6224d8;           // +0x4AB660 attribute gate
 extern double g_dbl_1_09_6224c8;           // +0x4AB660 tail gate
 extern float g_flt_1_13_6224d0;           // +0x4AB660 tab gate
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 // 0x4ACB60 owner node view (shared authoritative header; body in ui/C_cluster_4ACA10.cpp).
 #include "ui/S4ACB60.hpp"
@@ -794,7 +794,7 @@ int RGE_Player::Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6,
 }
 
 MATCH_FUNC(0x4AB020)
-void RGE_Player::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6,
+void RGE_Player::Forward_4AB020(int a1, PTRINT a2, int a3, int a4, int a5, float a6,
                                 float a7, float a8, float a9, int a10, int a11, int a12)
 {
     RGE_Static_Object* o = world_8c->GetObject_5EA420(a2);
@@ -805,7 +805,7 @@ void RGE_Player::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6
 // 0x4AB0B0 — rewrite the first argument into its stack home and relay
 // (1, &a1, a2, a3, a4) to the world sub-object's 0x43D500.
 MATCH_FUNC(0x4AB0B0)
-void RGE_Player::CmdOrder_4AB0B0(int a1, int a2, int a3, int a4)
+void RGE_Player::CmdOrder_4AB0B0(int a1, PTRINT a2, int a3, int a4)
 {
     int t = a1;
     ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
@@ -813,7 +813,7 @@ void RGE_Player::CmdOrder_4AB0B0(int a1, int a2, int a3, int a4)
 
 // 0x4AB0E0 — relay (player, a1, a2, a3) to the world sub-object's 0x43DC80.
 MATCH_FUNC(0x4AB0E0)
-void RGE_Player::Cmd0C_4AB0E0(int a1, int a2, int a3)
+void RGE_Player::Cmd0C_4AB0E0(int a1, PTRINT a2, int a3)
 {
     ((S622368WorldSub*)world_8c->sim_68)->Send0C_43DC80(player_id, a1, a2, a3);
 }
@@ -2390,7 +2390,7 @@ int __stdcall RGE_Player::GetHelp_4ADF90(int a1, int a2, int a3, int a4, int a5,
 // 0x4ADFB0 — out query (-1,-1,-1,-1,0,0), then slot +0xBC on the returned object
 // and relay (out0, out1, a1, a2, a3) to the world sub's 0x43D830.
 MATCH_FUNC(0x4ADFB0)
-bool RGE_Player::CmdMove_4ADFB0(int a1, int a2, int a3)
+bool RGE_Player::CmdMove_4ADFB0(PTRINT a1, int a2, int a3)
 {
     void* l0;
     int l1;
@@ -2450,7 +2450,7 @@ bool RGE_Player::CmdOrder_4AE130(PTRINT a1, int a2, int a3)
 
 // 0x4AE1C0 — same 0x43D500 relay as 0x4AB0B0, but always reports success.
 MATCH_FUNC(0x4AE1C0)
-bool RGE_Player::CmdOrder_4AE1C0(int a1, int a2, int a3, int a4)
+bool RGE_Player::CmdOrder_4AE1C0(int a1, PTRINT a2, int a3, int a4)
 {
     int t = a1;
     ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
@@ -2558,7 +2558,7 @@ bool RGE_Player::CmdStance_4AE410(int a1)
 // 0x4AE480 — own-slot +0xA8 out query with (4,-1,-1,-1,0,2), then slot +0xB8
 // on the returned object and relay (out0, out1, a1) to the world sub's 0x43DF60.
 MATCH_FUNC(0x4AE480)
-bool RGE_Player::CmdGuard_4AE480(int a1)
+bool RGE_Player::CmdGuard_4AE480(PTRINT a1)
 {
     void* l0;
     int l1;
@@ -2572,7 +2572,7 @@ bool RGE_Player::CmdGuard_4AE480(int a1)
 
 // 0x4AE4F0 — same out query as 0x4AE480, relayed to the world sub's 0x43E010.
 MATCH_FUNC(0x4AE4F0)
-bool RGE_Player::CmdFollow_4AE4F0(int a1)
+bool RGE_Player::CmdFollow_4AE4F0(PTRINT a1)
 {
     void* l0;
     int l1;
@@ -2587,7 +2587,7 @@ bool RGE_Player::CmdFollow_4AE4F0(int a1)
 // 0x4AE560 — own-slot +0xA8 out query with (4,-1,-1,-1,0,0), then slot +0xB8
 // on the returned object and relay (out0, out1, a1, a2, a3) to world sub's 0x43E0C0.
 MATCH_FUNC(0x4AE560)
-bool RGE_Player::CmdPatrol_4AE560(int a1, int a2, int a3)
+bool RGE_Player::CmdPatrol_4AE560(int a1, PTRINT a2, PTRINT a3)
 {
     void* l0;
     int l1;

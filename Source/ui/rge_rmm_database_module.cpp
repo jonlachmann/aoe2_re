@@ -192,7 +192,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::D_4C0F70(int flags)
 // 0x12b {14ac0}`: the base is a load through CSE temp 0xEB (&list_5718.p,
 // hash (0xEB&3)<<14 = 0xC000), so it wins; it needs a temp id = 0/1 mod 4.
 // An allocation local for the record list leaves the temp ids unchanged.
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 class B4C0F90 {
 public:

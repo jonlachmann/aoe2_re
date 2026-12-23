@@ -418,7 +418,7 @@ void __cdecl sub_4BE920(int fd, void* buf, int n)
 // 0x4BE950 — plain _write of n bytes; a nonpositive result sets the
 // 0x73FE40 error flag.
 MATCH_FUNC(0x4BE950)
-void __cdecl sub_4BE950(PTRINT fd, void* buf, int n)
+void __cdecl sub_4BE950(int fd, void* buf, int n)
 {
     if (fd < 0)
         return;
@@ -434,7 +434,7 @@ void __cdecl sub_4BE950(PTRINT fd, void* buf, int n)
 // block (0x5ED91B); then copy from the 0x73FE34 output window, inflating the
 // next block each time the 0x10000-byte window is exhausted.
 MATCH_FUNC(0x4BE980)
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n)
+void __cdecl sub_4BE980(int fd, void* buf, int n)
 {
     char* dst = (char*)buf;
     if (g_io_check_off_6539ac == 0)

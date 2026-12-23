@@ -253,7 +253,7 @@ public:
 #ifndef MATCHED_NATIVE
 class T5AB8B0Cmd {
 public:
-    void Order_58E5E0(O5AADObj** objs, int n, float x, float y, char kind, int target);
+    void Order_58E5E0(O5AADObj** objs, int n, float x, float y, char kind, PTRINT target);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T5AB8B0World
 #include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App

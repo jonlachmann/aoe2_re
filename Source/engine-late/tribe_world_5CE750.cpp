@@ -31,7 +31,7 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 // the 3 takes edx and is hoisted next to the 6); the 9-byte flag fill is a
 // plain loop (folded [esi+0x28B] stores).
 
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern PTRINT g_64d4c0;
 #include "game/C_global_66451C.hpp"
 
@@ -358,7 +358,7 @@ char* __cdecl AiPath_5CEC20(char* out, char* name)
 // Map size index for the game object (0x5BAD80) from the map width.
 // 0x5CED00 — slot +0x80: base 0x5E7710, then the map size index.
 MATCH_FUNC(0x5CED00)
-char TRIBE_World::Load_5CED00(int a1, int a2)
+char TRIBE_World::Load_5CED00(PTRINT a1, PTRINT a2)
 {
     char r = RGE_Game_World::Load_5E7710(a1, a2);
     switch (map_34->width) {
@@ -376,7 +376,7 @@ char TRIBE_World::Load_5CED00(int a1, int a2)
 
 // 0x5CEE60 — slot +0x7C: base 0x5E7A00, then the map size index.
 MATCH_FUNC(0x5CEE60)
-char TRIBE_World::Load_5CEE60(int a1)
+char TRIBE_World::Load_5CEE60(PTRINT a1)
 {
     char r = RGE_Game_World::Load_5E7A00(a1);
     switch (map_34->width) {
@@ -393,7 +393,7 @@ char TRIBE_World::Load_5CEE60(int a1)
 }
 
 MATCH_FUNC(0x5CEFB0)
-void TRIBE_World::Load_5CEFB0(int fd, int a2, int ver)
+void TRIBE_World::Load_5CEFB0(int fd, PTRINT a2, int ver)
 {
 #ifndef MATCHED_NATIVE
     int has;

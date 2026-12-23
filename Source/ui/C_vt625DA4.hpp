@@ -67,7 +67,7 @@ public:
 
     int Set_501980(int a2, int a3, int a4, int a5, int a6);
     int Set_503310(int a, int b, int c, int d, int e);
-    int Action_501960(int a1, int a2, int a3, int a4);  // 0x501960 forwards to 4A6360
+    int Action_501960(PTRINT a1, int a2, int a3, int a4);  // 0x501960 forwards to 4A6360
     void Reset_5018A0();
     int Tick_5019A0();            // slot +0x4C
     void Draw_501AC0();           // slot +0x30

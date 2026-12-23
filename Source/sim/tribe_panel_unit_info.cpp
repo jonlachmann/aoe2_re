@@ -15,7 +15,7 @@
 // +0x968 unit and +0x96C byte copy.
 MATCH_FUNC(0x523A40)
 TRIBE_Panel_Unit_Info* TRIBE_Panel_Unit_Info::Ctor_523A40(PTRINT a1, PTRINT a2, int a3, int a4, int a5, PTRINT a6,
-                              PTRINT a7, int a8)
+                              PTRINT a7, PTRINT a8)
 {
     Base_5A7420(a1, a2, a3, a4, a5, 0, a6, a7, a8);
     SET_VTABLE(this, 626E04);

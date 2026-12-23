@@ -318,7 +318,7 @@ public:
     int ComputeLength_4A70C0();
     void SetIndex_4A7270(int* ids, int n);
 };
-extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, int a3, int a4, int target,
+extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, int a3, int a4, PTRINT target,
                               int* ids, int nids, PTRINT a8, int a9, TWorldPath* path, PTRINT a11,
                               int a12, int a13);
 extern int g_order_pair_ids_66c9b8[2];
@@ -432,7 +432,7 @@ struct TUGNodeNew_46FC10 {
 #include "ui/C_cluster_489C60.hpp"
 #include "host/matched_pe_aliases.hpp"
 extern int g_group_order_stamp_669554;
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 // 0x46E8B0 — vtable slot +0xA0: save the group (the 0x46ECF0 layout at the
 // newest version). The responder list is guarded by the +0xE8 count, as in
 // the original.
@@ -643,7 +643,7 @@ extern float g_flt_5_6209ec;   // 5.0f (the literal compare schedules differentl
 class TUGFind_4701F0 {
 public:
     unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Action_Object* u, float r,
-                              int target, float* len, int a9, int a10,
+                              PTRINT target, float* len, int a9, int a10,
                               TWorldPath* path, char a12);
 };
 class TUGList_4701F0 {
@@ -770,7 +770,7 @@ extern int g_exclude_count_66e3fc;              // exclusion list count (0x48BD2
 extern int g_exclude_ids_66dfe4[128];         // exclusion list
 extern double g_dbl_1em7_61c590;           // |d| epsilon (1e-7f)
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
-extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, float r, float range, int target,
+extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, float r, float range, PTRINT target,
                               int* ids, int nids, PTRINT a8, int a9, TPtList_4A6E60* path, int* a11,
                               int a12, int a13);
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
@@ -1442,7 +1442,7 @@ void RGE_Unit_Group::DebugDraw_46BC20()
 #endif
 
 MATCH_FUNC(0x46BCE0)
-int RGE_Unit_Group::Add_46BCE0(int id, int a2)
+int RGE_Unit_Group::Add_46BCE0(int id, PTRINT a2)
 {
     RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
@@ -1698,9 +1698,9 @@ Vector3 RGE_Unit_Group::RecPos_46C6C0(int id)
 // 0x46C730 / 0x46C750 — clear / bump the +0x1C counter of the per-unit
 // 0x30-byte record `i` (+0xDC); -1 is ignored.
 MATCH_FUNC(0x46C730)
-int RGE_Unit_Group::Clear_46C730(int i)
+PTRINT RGE_Unit_Group::Clear_46C730(PTRINT i)
 {
-    int result = i;
+    PTRINT result = i;
     if (i != -1) {
         result = 48 * i;
         *(int*)((char*)this->recs_DC + 48 * i + 28) = 0;
@@ -1725,7 +1725,7 @@ int* RGE_Unit_Group::Count_46C750(PTRINT i)
 // 2026-12-23 wave 11: MATCH (40 -> 0, two joint grids). Early `return 0` guards, d from its own if/else with a second
 // `if (t)` for the tests, the slot array in a local (sl[k].pos), and the no-target tests written out with d in its home.
 MATCH_FUNC(0x46C770)
-int RGE_Unit_Group::InRange_46C770(int id, int targetId)
+int RGE_Unit_Group::InRange_46C770(int id, PTRINT targetId)
 {
     RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
@@ -2941,7 +2941,7 @@ void RGE_Unit_Group::PickResponders_46F7B0(RGE_Action_Object* target)
 // target: path (+0x1BC) at its own range, then stop (+0x290) and attack (+0xA0).
 // 2026-12-23 wave 11: MATCH (11 -> 0): the Path result in its own local (gives the vptr copy for GetMaxRange), plain InRange args.
 MATCH_FUNC(0x46FA60)
-void RGE_Unit_Group::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
+void RGE_Unit_Group::Attack_46FA60(int a1, int busy, PTRINT targetId, int a4, int a5)
 {
     if (!pending_F4 || busy || !IsIdle_46E810(0))
         return;
@@ -3137,7 +3137,7 @@ int RGE_Unit_Group::M_46FE80(int order, RGE_Action_Object* t, float x, float z, 
 // The second distance test squares v.z with `fld; fld st(0); fmulp` ahead of
 // x*x: Z(v)*Z(v) in parentheses (as in 0x46DEF0).
 MATCH_FUNC(0x4701F0)
-void RGE_Unit_Group::M_4701F0(int id, int i, TFormSlot* s)
+void RGE_Unit_Group::M_4701F0(int id, PTRINT i, TFormSlot* s)
 {
     RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
@@ -3758,7 +3758,7 @@ void RGE_Unit_Group::Path_471CB0()
 // 0x471E30 — order n units at the target object; optionally drop them from
 // the group (0x46BE70) and set their AI timer to 2000 ms per speed unit.
 MATCH_FUNC(0x471E30)
-void RGE_Unit_Group::Order_471E30(int* ids, int n, int targetId, int remove)
+void RGE_Unit_Group::Order_471E30(int* ids, int n, PTRINT targetId, int remove)
 {
     RGE_Action_Object* t = World()->GetObject_5EA420(targetId);
     if (targetId != -1 && t != 0 && n > 0) {
@@ -3826,7 +3826,7 @@ void RGE_Unit_Group::Order_471F60(TFormSaved* L, int* ids, int n)
 // 0x472170 — move the units of layout f to their slots (mode 1) or at the
 // target (mode 9); slots of type 3 only take the mode-9 target order.
 MATCH_FUNC(0x472170)
-void RGE_Unit_Group::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId, int* ids, int n)
+void RGE_Unit_Group::MoveToSlots_472170(C_cluster_465B10* f, int mode, PTRINT targetId, int* ids, int n)
 {
     if (f == 0)
         return;
@@ -4074,7 +4074,7 @@ void C_cluster_46BF90::SaveValues_472930()
 
 #pragma function(memcpy)
 MATCH_FUNC(0x472970)
-void RGE_Unit_Group::M_472970(int a)
+void RGE_Unit_Group::M_472970(PTRINT a)
 {
     int i;
     g_pick_count_66d4bc = 0;

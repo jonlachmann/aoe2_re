@@ -10,8 +10,8 @@ public:
     void UnlinkToLevel_42D020(int);
     int Get_42D470();
     int PlayerState_42D580(int);
-    void SetPlayerState_42D5B0(int, int);  // aka SetState_42D5B0
-    char * PlayerName_42DB70(int);
+    void SetPlayerState_42D5B0(PTRINT, int);  // aka SetState_42D5B0
+    char * PlayerName_42DB70(PTRINT);
     void SetSessionName_42E1E0(char *, PTRINT);
     void SetMyName_42E2F0(char *);
     void SetName_42E360(int, char *);

@@ -173,7 +173,7 @@ public:
     virtual void V_80(); virtual void V_84(); virtual void V_88(); virtual void V_8C();
     virtual void V_90();
     virtual int Reset_94(int a);
-    void Add_46BCE0(int id, int a2);
+    void Add_46BCE0(int id, PTRINT a2);
     void Refresh_46CE10(int a);
     void GoNearest_46D390();
     void Order_46DCE0(void* target, int a2, int a3);
@@ -264,7 +264,7 @@ struct TCmd02 {                   // kind 2 command: header + unit ids
 };
 
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);    // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);    // read
 extern float g_save_version_6611fc;                                       // save-file version
 
 // 0x43A580 — selection memory for unit commands: when the selection repeats

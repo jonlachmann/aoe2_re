@@ -57,7 +57,7 @@ public:
 };
 class C_tpnl_inv_5A68A0 : public C_tpnl_inv_Base {
 public:
-    C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player);
+    C_tpnl_inv_5A68A0(PTRINT a1, PTRINT a2, int font, void* player);
     virtual void Delete_00();
     void SetPlayer_5A70E0(void* p);
     TShape* field_f8;       // +0xF8 "resico.shp"
@@ -113,7 +113,7 @@ struct VT5A6AA0 {
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5A68A0)
-C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player)
+C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(PTRINT a1, PTRINT a2, int font, void* player)
 {
     g_inventory_panel_75fc5c = this;
     field_f8 = 0;

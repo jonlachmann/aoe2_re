@@ -19,7 +19,7 @@ public:
     C_cluster_483790* GetQuadtree_487370(S4873F0Unit* u);
     C_cluster_483790* Find_4873A0(PTRINT a, int b);
     void Add_4873F0(S4873F0Unit* u);
-    void Add_487420(int a, int b);
+    void Add_487420(PTRINT a, int b);
     void Update_487510(int a, int b, int c, int d);
     static void Notify_487550(C_cluster_4872D0* self, int a, int b, int c, int d);
     C_cluster_4872D0* Init_4872D0(PTRINT v);

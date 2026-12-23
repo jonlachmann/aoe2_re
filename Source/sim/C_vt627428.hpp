@@ -99,8 +99,8 @@ public:
     void Ungarrison_535480();
     void Base_434BC0();
     void Base_435A50(TRIBE_Building_Object* o, int a2);
-    void DrawFrame_527A10(int a1, int a2, int a3);
-    void DrawFrame2_527A90(int a1, int a2, int a3);
+    void DrawFrame_527A10(PTRINT a1, int a2, int a3);
+    void DrawFrame2_527A90(PTRINT a1, int a2, int a3);
     int ConverterCount_52CB50();
     int IsLocked_52CB60();
     int Diff_531B00();
@@ -123,7 +123,7 @@ public:
     void DrainCarried_531050();
     void Reset_52D170();
     void SetState_52DD40(unsigned char st);
-    int Load_52D630(int fd, int a2);
+    int Load_52D630(int fd, PTRINT a2);
     int Init_52D2E0(struct Master52D2E0* m, class Owner531120* o, float x, float y, float z);
     void Corpse_530770();
     void Cancel_52F320();
@@ -131,21 +131,21 @@ public:
     void StatusCheck_531120();
     void M_532C60(unsigned char v);
     char AddBuildProgress_52F5D0(float amt);
-    bool LaunchProjectile_534940(RGE_Static_Object* target, int a2);
-    bool LaunchProjectile_434FB0(RGE_Static_Object* target, int a2);
-    bool sub_534C10(float x, float y, float f3, int a2, float fa, float fb, float dz, RGE_Static_Object* target);
+    bool LaunchProjectile_534940(RGE_Static_Object* target, PTRINT a2);
+    bool LaunchProjectile_434FB0(RGE_Static_Object* target, PTRINT a2);
+    bool sub_534C10(float x, float y, float f3, PTRINT a2, float fa, float fb, float dz, RGE_Static_Object* target);
     void Unfound_52F510();
     int ActionProgress_52F700(short* a, short* b, short* c, char* d, int e);
     int IsVisiblePlayer_531B50(int a1);
     void AddWorker_531F30(int a1, int a2, int a3);
     int M_531380(short* b, short* c);
     int ActionProgress_537B60(short* a, short* b, short* c, int d, int e);
-    void MoveTo_537B30(int a1, int a2, int a3, int a4);
-    void SetType_533A60(int a1);
+    void MoveTo_537B30(PTRINT a1, int a2, int a3, int a4);
+    void SetType_533A60(PTRINT a1);
     bool M_537770();
     void RestoreMaster_537C90();
     void Transform_537CD0(int a1);
-    void SetGraphic_537710(int a1);
+    void SetGraphic_537710(PTRINT a1);
     void UpdatePileFacet_537150();
     int M_531740();
     void SetLocked_531BC0(int a1);
@@ -186,15 +186,15 @@ public:
     void Unreveal_52EA90(void* p, char area, int a3, int a4);
     void M_531550(char terrain);
     void M_531720();
-    void Draw_5317D0(int a1, int a2, int a3, int a4);
-    void Draw_531860(int a1, int a2, int a3, int a4);
-    void Draw_5318E0(int a1, int a2, int a3);
+    void Draw_5317D0(PTRINT a1, int a2, int a3, PTRINT a4);
+    void Draw_531860(PTRINT a1, int a2, int a3, int a4);
+    void Draw_5318E0(PTRINT a1, int a2, int a3);
     bool HasAction_531B20();
     void M_531960();
     int Setup_532FB0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     int Init_434970(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
-    int Load_533170(int fd, int a2);  // TRIBE_Combat_Object load (0x532DE0)
-    int Load_4349F0(int fd, int a2);  // 0x4349F0 RGE_Combat_Object load
+    int Load_533170(int fd, PTRINT a2);  // TRIBE_Combat_Object load (0x532DE0)
+    int Load_4349F0(int fd, PTRINT a2);  // 0x4349F0 RGE_Combat_Object load
     class T545050* Make_533510();
     void Save_533570(int fd);
     void Save_434B20(int fd);     // 0x434B20 RGE_Combat_Object save
@@ -224,20 +224,20 @@ public:
     int LineOfSight_536450(TRIBE_Building_Object* from);
     void M_5350A0();
     void MakeAI_535EE0();
-    char Splash_536730(float x, float y, float z, int a4, TRIBE_Building_Object* skip, TRIBE_Building_Object* target);
+    char Splash_536730(float x, float y, float z, PTRINT a4, TRIBE_Building_Object* skip, TRIBE_Building_Object* target);
     void SetState_533B00(unsigned char state);
     void Damage_533FF0(int a1, int a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // TRIBE_Combat_Object slot +0x78
     int OrderAttack_538470(int a1, int a2);
-    char Spawn_534770(float x, float y, float z, int a4);
-    char Fire_435170(float x, float y, float z, int a4);
+    char Spawn_534770(float x, float y, float z, PTRINT a4);
+    char Fire_435170(float x, float y, float z, PTRINT a4);
     void SetOwner_534580(class Owner531120* p);
     void SetOwner_52EDA0(class Owner531120* p);
     void Save_52EAF0(int fd);
     int AttackPoint_538560(float a1, float a2, float a3, float a4, int a5, int a6);
     void NotifyAI_537F70(int kind, RGE_Action_Object* target, float x, float y, float z);
     TRIBE_Building_Object* D_52CB70(int flags);   // 0x52CB70 scalar deleting dtor
-    void SetType_52F020(int a1);
+    void SetType_52F020(PTRINT a1);
     char FindSpot_532030(class T532C10Proto* p, float* ox, float* oy);
     void Damage_52F8A0(int a1, int a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // slot +0x78
-    void SetGraphic_532CC0(int a1);
+    void SetGraphic_532CC0(PTRINT a1);
 };

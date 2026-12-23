@@ -34,7 +34,7 @@ public:
 // 0x472C10 — read the hotkey table from an open rge file: a version dword
 // (ignored), the row count, then per row its cell count and 12-byte cells.
 // `count` lands in the dead fd home (edi holds fd).
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
 
@@ -54,7 +54,7 @@ extern void sub_472DE0();
 #include "vtable.h"
 
 MATCH_FUNC(0x472AA0)
-C_cluster_472AA0* C_cluster_472AA0::Init_472AA0(int a1, int a2)
+C_cluster_472AA0* C_cluster_472AA0::Init_472AA0(int a1, PTRINT a2)
 {
     SET_VTABLE(this, 620B74);
     Clear_472B00();

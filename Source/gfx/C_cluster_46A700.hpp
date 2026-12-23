@@ -12,7 +12,7 @@ public:
     C_cluster_469D80 sub_4;       // +0x04 (self_0/+4, self_4/+8)
 
     S46A260* Init_46A260();
-    int Add_46A300(int id, int targetId);
+    int Add_46A300(int id, PTRINT targetId);
     int Remove_46A3D0(PTRINT a1, int id);
     void Prune_46A460();
     C_cluster_469D80* GroupOf_46A4B0(int id);

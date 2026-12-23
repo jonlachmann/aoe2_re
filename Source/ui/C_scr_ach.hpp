@@ -65,7 +65,7 @@ public:
     int music_started_c98;                // +0xC98 end music started
 
     int M_4A3370(char a1, int a2, int a3, int a4, int a5);
-    int M_4A6360(void* a1, PTRINT a2, int a3, int a4);
+    int M_4A6360(void* a1, PTRINT a2, int a3, PTRINT a4);
     void ShowPage_4D0D60(int page);
 
     void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)
@@ -80,7 +80,7 @@ public:
     int M_4D3C30();
 
     void SelectPage_4D30E0(int page);
-    int M_4D30C0(int a1, int a2, int a3, int a4);  // 0x4D30C0 forwards to 4A0CD0
+    int M_4D30C0(PTRINT a1, int a2, int a3, int a4);  // 0x4D30C0 forwards to 4A0CD0
     void PlayMusic_4D3970();
     void GetColors_4D3B00(int index, int* color, int* shadow);
     void M_4D3C10();

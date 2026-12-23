@@ -46,18 +46,18 @@ public:
 // literal vtable store, then the type-70 read 0x597FC0 / load 0x5981A0.
 class T70CtorCalls {
 public:
-    void ReadCtor50(void* f, int a2, int a3, int a4, int rd);
+    void ReadCtor50(void* f, PTRINT a2, PTRINT a3, int a4, int rd);
     void TblCtor50(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
 };
 class TMasterReadBase50s {
 public:
-    TMasterReadBase50s(void* f, int a2, int a3, int a4) { ((T70CtorCalls*)this)->ReadCtor50(f, a2, a3, a4, 0); }
+    TMasterReadBase50s(void* f, PTRINT a2, PTRINT a3, int a4) { ((T70CtorCalls*)this)->ReadCtor50(f, a2, a3, a4, 0); }
     ~TMasterReadBase50s();
 };
 TMasterReadBase50s::~TMasterReadBase50s() {}
 class TMasterRead70_597AB0 : public TMasterReadBase50s {
 public:
-    TMasterRead70_597AB0(void* f, int a2, int a3, int a4, int rd);
+    TMasterRead70_597AB0(void* f, PTRINT a2, PTRINT a3, int a4, int rd);
 };
 class TMasterTblBase50s {
 public:
@@ -80,7 +80,7 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 // the template tbl[+0x12] when present, then read the entries, +0x17E, +0x194
 // and (version >= 11.49) the byte +0x198.
 extern float g_save_version_6611fc;
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 // 0x598700 — slot +0x10, the scaled counterpart of 5985E0: multiply the
 // selected combat entry by v, add the 0.5 rounding constant g_flt_0_5_61C588 and
@@ -134,7 +134,7 @@ TMasterLoad70_597A40::TMasterLoad70_597A40(int a1, PTRINT a2, PTRINT a3, int loa
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x597AB0)
-TMasterRead70_597AB0::TMasterRead70_597AB0(void* f, int a2, int a3, int a4, int rd)
+TMasterRead70_597AB0::TMasterRead70_597AB0(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TMasterReadBase50s(f, a2, a3, a4)
 {
     *(int*)this = 0x62b198;

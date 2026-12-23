@@ -49,12 +49,12 @@ public:
     void Set_596BD0(float v, int id);
     void Add_596C00(float v, int id);
     void Save_596C80(int fd);
-    void* Make_596E50(int a1, int a2, int a3, int a4, int a5);
-    void* Make_596ED0(int a1, int a2, int a3, int a4);
+    void* Make_596E50(PTRINT a1, int a2, int a3, int a4, int a5);
+    void* Make_596ED0(PTRINT a1, int a2, int a3, int a4);
     TRIBE_Master_Building_Object* Clone_596F50();
     void Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6, int outline,
                      unsigned char color);   // slot +0x38
-    int Snap_597210(int a1, int a2, int a3, int a4);  // 0x597210 forwards to 47A930
+    int Snap_597210(PTRINT a1, PTRINT a2, PTRINT a3, int a4);  // 0x597210 forwards to 47A930
     char Check_597230(RGE_Player* player, float x, float y, int* out, int a5, int a6, int a7,
                       char a8, char a9, char a10, RGE_Action_Object* skip, char mode);
     char Clear_597680(RGE_Player* player, float x, float y, RGE_Action_Object* self, RGE_Action_Object* skip);

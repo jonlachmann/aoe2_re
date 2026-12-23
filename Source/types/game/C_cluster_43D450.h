@@ -27,7 +27,7 @@ public:
     void Flush_43DAD0();
     void Target_43E480(int, int, float, float);
     void SendTrain_58D8D0(int, int, int, int);
-    void SendResearch_58D950(TB5Obj *, int);
+    void SendResearch_58D950(TB5Obj *, PTRINT);
     void SendResearch_58D9D0(int, int, int, int);
     void SendBuild_58DA50(TB5Obj **, short, short, float, float, int);
     void SendBuild_58DB40(int, void *, int, int, int, int, int);
@@ -43,7 +43,7 @@ public:
     void SendRepair_58E330(TB5Obj **, short, TB5Obj *);
     void SendWork_58E3E0(TB5Obj **, short, TB5Obj *, char);
     void SendUnitOrder_58E4A0(TB5Obj **, short, int, int, PTRINT, float, float, int);
-    void SendUnload_58E5E0(TB5Obj **, short, int, int, int, int);
+    void SendUnload_58E5E0(TB5Obj **, short, int, int, int, PTRINT);
     void SendSell_58E910(char, unsigned char, int);
     void SendBuy_58E950(char, unsigned char, int);
     void SendTownBell_58E9D0(TB5Obj *, char);

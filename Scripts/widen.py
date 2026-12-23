@@ -45,9 +45,11 @@ os.environ["WIDEN_STAMP"] = STAMP
 # fields that never hold a pointer, whatever a doubtful pairing of views says
 PLAIN = re.compile(r"^(dw|bi)?([xywh][01]?|width|height|left|right|top|bottom|\w+_[xywh]|num_rows|row_count|count|\w*(width|height|_w|_h|[xy][01]?))(_?[0-9a-fA-F]{1,4})?$", re.I)
 # places that hold coordinates or file offsets as well as pointers: left to hand-written native code
-STOP = re.compile(r" blk_19c$|@E5E2Pick x$| 4A1C10/|^P0 4BEBD0/|^G g_7740| hInstance_410$")
+STOP = re.compile(r" blk_19c$|@E5E2Pick x$| 4A1C10/|^P0 4BEBD0/|^P3 5A1D30/|^P0 4BE950/|^P0 4BE980/|^G g_7740| hInstance_410$")
 # native support code, written with its widths on purpose (matched_mem.h cuts guest addresses to 32 bits)
 OURS = re.compile(r"Source/(matched_mem\.h|guest_ptr\.hpp|ptrint\.h|vtable\.h|host/|platform/|crt/this_cod_native\.hpp)")
+# reasons that make a parameter a pointer for certain, so that what callers hand on to it is one too
+SURE = re.compile(r"another declaration takes|it is cast to|a pointer is cast to|back from")
 FOLDED = {a for a in ("47D9F0", "47DA00", "5C07A0", "48F970")}
 
 
@@ -210,6 +212,12 @@ class Unit:
                 self.seeds.setdefault(dst, "a pointer is cast to int at %s:%d" % (where[0], where[2]))
             elif s:
                 self.edges.add((s, dst))
+        # a parameter handed on as it is: what the callee takes for a pointer was one before the call
+        x = self.strip(e)
+        d = x.referenced if x.kind == K.DECL_REF_EXPR else None
+        if d is not None and d.kind == K.PARM_DECL and dst[0] == "P" and d.type.get_canonical().kind in (T.INT, T.LONG):
+            if not PLAIN.search(d.spelling) and not re.match(r"_?(fd|file|handle|hwnd|id)\w*$", d.spelling):
+                self.edges.add(("<" + dst, self.key(d)))
 
     def record(self, t):
         t = t.get_canonical()
@@ -397,12 +405,16 @@ def main():
     for d in (seeds, local):
         for k in [k for k in d if STOP.search(k)]:
             del d[k]
-    wide, todo = dict(seeds), list(seeds)
+    wide, todo, back = dict(seeds), list(seeds), set()
     while todo:
         k = todo.pop()
-        for n in edges.get(k, ()):
+        for n in edges.get(k, ()) if not SURE.match(wide[k]) else edges.get(k, set()) | edges.get("<" + k, set()):
+            if (k in back or n in edges.get("<" + k, ()) and n not in edges.get(k, ())) and (n[0] in "FG" or "*" in n.split()[0]):
+                continue      # what is only inferred backwards stays with parameters and locals
             if n not in wide and not STOP.search(n) and not (n[0] == "F" and PLAIN.search(n.split()[-1])):
-                wide[n] = "from " + k
+                if k in back or n in edges.get("<" + k, ()) and n not in edges.get(k, ()):
+                    back.add(n)
+                wide[n] = ("back from " if n in edges.get("<" + k, ()) and n not in edges.get(k, ()) else "from ") + k
                 todo.append(n)
     for k, v in local.items():
         wide.setdefault(k, v)
@@ -438,9 +450,13 @@ def main():
     todo = list(wide)
     while todo:
         k = todo.pop()
-        for n in edges.get(k, ()):
+        for n in edges.get(k, ()) if not SURE.match(wide[k]) else edges.get(k, set()) | edges.get("<" + k, set()):
+            if (k in back or n in edges.get("<" + k, ()) and n not in edges.get(k, ())) and (n[0] in "FG" or "*" in n.split()[0]):
+                continue      # what is only inferred backwards stays with parameters and locals
             if n not in wide and not STOP.search(n) and not (n[0] == "F" and PLAIN.search(n.split()[-1])):
-                wide[n] = "from " + k
+                if k in back or n in edges.get("<" + k, ()) and n not in edges.get(k, ()):
+                    back.add(n)
+                wide[n] = ("back from " if n in edges.get("<" + k, ()) and n not in edges.get(k, ()) else "from ") + k
                 todo.append(n)
     for k in [k for k in wide if re.match(r"(R|P\d+)\** c:@F@(abs|labs|atoi|rand|srand|str\w+|mem\w+|\w*printf)$", k)]:
         del wide[k]                      # the C library keeps its types
@@ -450,7 +466,7 @@ def main():
                 n = k
                 while n:
                     print("  " + n, "<-", wide[n])
-                    n = wide[n][5:] if wide[n].startswith("from ") else None
+                    n = wide[n].partition("from ")[2] if re.match("(back )?from ", wide[n]) else None
                 print()
         return
     for k in wide:

@@ -1984,7 +1984,7 @@ bool Path_496480_Sys::Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496
 // detours past its centre (perpendicular, half-size + r, times sqrt 2):
 // s..via and via..g both clear appends s, via, g. Returns 1 on success.
 MATCH_FUNC(0x496100)
-bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id, float r, Path_496480* path, int p10, PTRINT p11, int p12)
+bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, PTRINT id, float r, Path_496480* path, int p10, PTRINT p11, int p12)
 {
     map->Line_49BF00(s->x, s->y, g->x, g->y, p7);
     map->Scan_49CF60(s->x, s->y, g->x, g->y, 0x40, &nHits, hits, maxHits, p10, p11, p12);
@@ -2068,7 +2068,7 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id
 // Left: radius should hold ebp over the outer loop (p12 does, same priority, better tie), which moves the frame slots;
 // the target exit's place; the tail finishes each squared distance before the next (statement inlines, locals: no change).
 WIP_FUNC(0x496480)
-int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
+int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, PTRINT targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, PTRINT p11, int p12, int mode)
 {
     int unused;

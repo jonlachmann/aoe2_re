@@ -6,7 +6,7 @@
 #ifndef MATCHED_NATIVE
 class T5461F0Action {
 public:
-    T5461F0Action(int file, int unit, int a3);
+    T5461F0Action(int file, PTRINT unit, int a3);
     T5461F0Action(PTRINT unit, int a2);
     ~T5461F0Action();
     virtual void V0();

@@ -88,7 +88,7 @@ public:
 };
 #endif
 
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // 0x408770 — vtable +0x30C: look up object type id in the unit's owner list
@@ -743,7 +743,7 @@ RGE_Action_Object* RGE_Action_Object::D_407D30(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x407D50)
-T_407D50::T_407D50(int fd, int a2, int a3) : B407D50(fd, a2, 0)
+T_407D50::T_407D50(int fd, PTRINT a2, int a3) : B407D50(fd, a2, 0)
 {
     if (a3)
         Load_407ED0(fd, a2);
@@ -770,7 +770,7 @@ void RGE_Action_Object::Destroy_407E30()
 }
 
 MATCH_FUNC(0x407E50)
-void RGE_Action_Object::Reinit_407E50(int a1, int a2, int a3, int a4, int a5)
+void RGE_Action_Object::Reinit_407E50(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
     this->Init_48C240(a1, a2, a3, a4, a5);
     this->byte_12c = 0;
@@ -790,7 +790,7 @@ int RGE_Action_Object::Init_407E80(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 // 0x407ED0 — vtable +0x22C: load from a saved game: base 0x48C430, the +0x12C
 // byte, the +0x134 byte (data version >= 6.5), then a fresh action list.
 MATCH_FUNC(0x407ED0)
-int RGE_Action_Object::Load_407ED0(int fd, int a2)
+int RGE_Action_Object::Load_407ED0(int fd, PTRINT a2)
 {
     Load_48C430(fd, a2);
     byte_4e = 0x28;
@@ -1056,7 +1056,7 @@ void RGE_Action_Object::AttachById_4087D0(int a1)
 }
 
 MATCH_FUNC(0x408830)
-void RGE_Action_Object::PrependAction_408830(int a1)
+void RGE_Action_Object::PrependAction_408830(PTRINT a1)
 {
     if (a1 != 0)
         ((T405F00*)this->actions_130)->Prepend_405F00(a1);
@@ -1072,7 +1072,7 @@ void RGE_Action_Object::SetAction_408850(void* a1)
 }
 
 MATCH_FUNC(0x408880)
-void RGE_Action_Object::AppendAction_408880(int a1)
+void RGE_Action_Object::AppendAction_408880(PTRINT a1)
 {
     if (a1 != 0)
         ((T405F50*)this->actions_130)->Append_405F50(a1);

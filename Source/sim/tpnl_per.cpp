@@ -16,7 +16,7 @@ public:
 };
 class C_tpnl_per_5AC0F0 : public B5AC0F0 {
 public:
-    C_tpnl_per_5AC0F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    C_tpnl_per_5AC0F0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7);
     PTRINT vptr_00;                   // +0x00 (written as a literal)
     char pad_04[0xdc - 4];
     int field_dc;                  // +0xDC
@@ -25,7 +25,7 @@ public:
     int full_width_fc;                  // +0xFC
 };
 MATCH_FUNC(0x5AC0F0)
-C_tpnl_per_5AC0F0::C_tpnl_per_5AC0F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+C_tpnl_per_5AC0F0::C_tpnl_per_5AC0F0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7)
 {
     vptr_00 = 0x62BD70;
     full_width_fc = a5;

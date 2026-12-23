@@ -129,7 +129,7 @@ extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 #include "app/T_407D50.hpp"
 #endif
 
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the
@@ -215,7 +215,7 @@ extern int g_skip_id_66dfcc;
 
 // 0x48D790 — vtable +0x1C0: path from the unit's position (+0xE4) to the tile
 // point (a1, 0, a2) through the cdecl pathfinder 0x4A7900 (a3 unused).
-extern int __cdecl Path_4A7900(RGE_Action_Object* u, int a5, Vector3 from, Vector3 to,
+extern int __cdecl Path_4A7900(RGE_Action_Object* u, PTRINT a5, Vector3 from, Vector3 to,
                                float a4, PTRINT a6, int a7, int a8, int one, int a9, char flag);
 
 #ifndef MATCHED_NATIVE
@@ -407,7 +407,7 @@ void Smooth_48BD90(RGE_Action_Object* obj, T48EAE0Pts* path);
 void Scan_48BAF0(RGE_Action_Object* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
                  char draw, float scale);
 int __cdecl sub_4A7720(const Vector3& from, const Vector3& to, float radius, float range,
-                       int targetId, int* ids, int nids, int* blk, int nblk, T48EAE0Pts* path,
+                       PTRINT targetId, int* ids, int nids, int* blk, int nblk, T48EAE0Pts* path,
                        int* weights, char keepBounds, int a12);
 PTRINT __cdecl sub_48BF10(PTRINT a1);
 #define P48 ((C_cluster_4A6990*)path_108)
@@ -645,7 +645,7 @@ RGE_Moving_Object* RGE_Moving_Object::D_48C090(int flags)
 // clears as 0x48BF30, vtable, reset via 0x492210 and with a3 != 0 the
 // 0x48C430 load (a1, a2).
 MATCH_FUNC(0x48C0B0)
-C_vt621A28_Ctor_48C0B0::C_vt621A28_Ctor_48C0B0(int a1, int a2, int a3)
+C_vt621A28_Ctor_48C0B0::C_vt621A28_Ctor_48C0B0(int a1, PTRINT a2, int a3)
     : C_vt621A28_Mid(a1, a2)
 {
     f_128 = 0;
@@ -680,7 +680,7 @@ C_vt621A28_Dtor_48C1F0::~C_vt621A28_Dtor_48C1F0()
 // 2026-12-21 wave 4 (2 -> MATCH): one Sync after a plain if / else-if wrap; VC6 tail-duplicates
 // the Sync+return into each arm itself (the three hand-written copies were one rr pick off).
 MATCH_FUNC(0x48C240)
-void RGE_Moving_Object::Init_48C240(int a1, int a2, int a3, int a4, int a5)
+void RGE_Moving_Object::Init_48C240(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
     Reset_492210();
     Init_41A1D0(a1, a2, a3, a4, a5);
@@ -717,7 +717,7 @@ int RGE_Action_Object::Init_48C330(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 }
 
 MATCH_FUNC(0x48C430)
-int RGE_Action_Object::Load_48C430(int fd, int a2)
+int RGE_Action_Object::Load_48C430(int fd, PTRINT a2)
 {
     Reset_492340(fd);
     Load_41A280(fd, a2);
@@ -1286,7 +1286,7 @@ int RGE_Action_Object::Path_48D790(Point3i pos, float a4, int a5, PTRINT a6, int
 // 0x48D820 — vtable +0x1BC: path from the unit's position to object id's
 // position through the cdecl pathfinder 0x4A7900.
 MATCH_FUNC(0x48D820)
-int RGE_Action_Object::Path_48D820(int id, float a2, int a3, int a4, int a5, char a6)
+int RGE_Action_Object::Path_48D820(PTRINT id, float a2, PTRINT a3, int a4, int a5, char a6)
 {
     if (id == -1)
         return 0;
@@ -1330,7 +1330,7 @@ int RGE_Action_Object::Path_48D8D0(int id, float a2, float* out)
 // in the same land zone (or the zones connect, 0x5EC0B0).
 // Matched (W8): `int f = w->f5e;` as a named local (see 0x48E790).
 MATCH_FUNC(0x48DA30)
-int RGE_Action_Object::Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6)
+int RGE_Action_Object::Path_48DA30(int id, int a2, PTRINT a3, int a4, int a5, void* a6)
 {
     int p0[2];
     int p1[2];
@@ -1370,7 +1370,7 @@ int RGE_Action_Object::Path_48DA30(int id, int a2, int a3, int a4, int a5, void*
 // 0x48DC00 — vtable +0x1CC: pathfind (0x66FA50) to tile (a1, a2) into the
 // point list a12, with the three 0x73E28C search globals set for the call.
 MATCH_FUNC(0x48DC00)
-int RGE_Action_Object::Path_48DC00(Point3i pos, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, void* a12)
+int RGE_Action_Object::Path_48DC00(Point3i pos, int a4, PTRINT a5, PTRINT a6, int a7, int a8, int a9, int a10, int a11, void* a12)
 {
     if (pos.x < 0 || pos.y < 0)
         return 0;
@@ -1719,7 +1719,7 @@ float RGE_Action_Object::PathDist_48E710(Vector3 pos)
 // round-robin cursor lands like the original) and pt[0]/pt[1] in locals for
 // Check_5EC0B0 (argument load order).
 MATCH_FUNC(0x48E790)
-void* RGE_Action_Object::PathTo_48E790(int* pt, int a2, int a3)
+void* RGE_Action_Object::PathTo_48E790(int* pt, int a2, PTRINT a3)
 {
 #ifndef MATCHED_NATIVE
     int* zid = (&this->sound_id_70);

@@ -126,7 +126,7 @@ public:
     short top_down_1c;            // +0x1C 1 = rows top-down
     short pad_1e;
     int pad_20;
-    DiamMapBmp(char* name, int id, int a3, int a4, int a5);
+    DiamMapBmp(char* name, int id, int a3, PTRINT a4, int a5);
     ~DiamMapBmp();
     int Pitch_4A9F20();
 };

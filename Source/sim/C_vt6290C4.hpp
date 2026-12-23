@@ -64,6 +64,6 @@ public:
     char Update_54ADE0();
     int Cancel_54AF10();
     TRIBE_Action_Make_Tech* D_54ABC0(int flags);   // 0x54ABC0 scalar deleting dtor
-    void Save_54AD00(int a1);
+    void Save_54AD00(PTRINT a1);
     TRIBE_Action_Make_Tech* Init_54ABE0(PTRINT a1, int a2, int a3);
 };

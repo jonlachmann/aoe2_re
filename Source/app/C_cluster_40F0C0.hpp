@@ -198,13 +198,13 @@ public:
     int AddConst_40EC20(int a, const char* name, short value);
     int AddFlag_40EC60(const char* name);
     int AddConst_40ECA0(const char* name, short id);
-    int AddOp_40ECE0(const char* name, int kind, int argc, int fn);
+    int AddOp_40ECE0(const char* name, int kind, int argc, PTRINT fn);
     int AddAction_40ED40(const char* name, unsigned char a, int b);
     int AddCtx_40ED90(short n);   // 0x40ED90 new rule context
     int ResetCtx_40EE00(int idx); // 0x40EE00 reset a rule context
     int Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out, char* name), PTRINT a4);
     int Load_40EF50(const char* name);
-    int AddOp_40E060(int kind, int argc, int fn);
+    int AddOp_40E060(int kind, int argc, PTRINT fn);
     int AddAction_40E0B0(unsigned char a, int b);
     void Reset_410530();
     int Next_40F1F0();

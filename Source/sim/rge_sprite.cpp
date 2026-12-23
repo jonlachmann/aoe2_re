@@ -5,7 +5,7 @@
 #include "game/C_vt61E15C.hpp"
 #include "crt/win32_imports.hpp"
 
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read n bytes from fd
+void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
 extern float g_save_version_6611fc;                                // data file version
 
 // 0x525010 — default constructor: empty record with sprite id `id`.

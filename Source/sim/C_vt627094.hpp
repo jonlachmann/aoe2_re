@@ -112,14 +112,14 @@ class T627094Notify;
 class RGE_Static_Object {
 public:
     virtual void Del(int flags);                                               // +0x000 0x526900 (unit 0x407D30)
-    virtual void Reinit_407E50(int a1, int a2, int a3, int a4, int a5);             // +0x004 0x526B00 (unit 0x407E50)
+    virtual void Reinit_407E50(PTRINT a1, PTRINT a2, int a3, int a4, int a5);             // +0x004 0x526B00 (unit 0x407E50)
     virtual void Destroy_526CA0();                                             // +0x008 0x526CA0 (unit 0x407E30)
     virtual void Draw_0C(int, short, short, int);                                // +0x00C 627094 5276E0 627428 5317D0
     virtual void DrawShadow_10(int, short, short, int);                          // +0x010 627094 5278A0 627428 531860
     virtual void DrawObj_14(int, short, short);                                  // +0x014 627094 527940 627428 5318E0
     virtual void DrawPost_18(PTRINT a1, short x, short y);                        // +0x018 0x527A10
     virtual void DrawPre_1C(PTRINT a1, short x, short y);                         // +0x01C 0x527A90
-    virtual void DrawBox_20(int, short, short);                                  // +0x020 627094 5294D0
+    virtual void DrawBox_20(PTRINT, short, short);                                  // +0x020 627094 5294D0
     virtual unsigned char Update_4088C0();                                     // +0x024 0x529640 (unit 0x4088C0)
     virtual void UpdateDamage_28();                                                        // +0x028 0x529870
     virtual void Relink_407FB0();                                                   // +0x02C 0x529AF0 (unit 0x407FB0)
@@ -129,7 +129,7 @@ public:
     virtual float SetZ_52A340(float z);                                        // +0x03C 0x52A340 (unit 0x48D400)
     virtual void SetGraphic_52A380(PTRINT g);                                     // +0x040 0x52A380 (unit 0x48CAE0)
     virtual void SpriteGraphic_44(int, int);                                     // +0x044 627094 52A410
-    virtual void RemoveSprite_52A440(int v);                                              // +0x048 0x52A440
+    virtual void RemoveSprite_52A440(PTRINT v);                                              // +0x048 0x52A440
     virtual void ChangeOwner_408960(RGE_Player* a1);                                             // +0x04C 0x52A460 (unit 0x408960)
     virtual void SetHp_50(float, unsigned char);                                 // +0x050 627094 52A5A0 627844 5339E0 627428 52EFF0
     virtual void AddHp_54(float, unsigned char);                                 // +0x054 627094 52A680 627844 533A00
@@ -147,7 +147,7 @@ public:
     virtual bool IsReloaded_407B30();                                                   // +0x084 0x407B30
     virtual void SetHeldAttribute_52B330(unsigned short a, float b);                          // +0x088 0x52B330
     virtual void SetAttr_52B350(float v, char add, char clamp);                // +0x08C 0x52B350
-    virtual int OrderHeal_090(int, int);                                              // +0x090 627844 5357F0 (Task_5357F0: name clashes with a non-virtual body)
+    virtual int OrderHeal_090(PTRINT, int);                                              // +0x090 627844 5357F0 (Task_5357F0: name clashes with a non-virtual body)
     virtual char Heal_94(float);                                                 // +0x094 627094 52B3A0 627844 536B20 627428 52DBA0
     virtual int CanAffordRepair_407B40();                                                    // +0x098 0x407B40
     virtual void LeaveBuilding_09C(int, int);                                             // +0x09C 627094 408050 627844 5370E0 627428 5306F0 (LeaveBuilding_5370E0: name clashes with a non-virtual body)
@@ -205,28 +205,28 @@ public:
     virtual void __cdecl Log_16C(char* text);                                  // +0x16C 0x4378C0 (empty `ret`: cdecl, the caller pops)
     virtual void Notify_407BF0(int a, int b, int c, int d, int e, int f);           // +0x170 0x407BF0
     virtual int MoveTo_4360A0(float, float, float, int);                         // +0x174 61E328 4360A0
-    virtual int UseUnit_178(int, int);                                              // +0x178 61E328 435EB0 627844 5382B0 (UseUnit_5382B0: name clashes with a non-virtual body)
+    virtual int UseUnit_178(PTRINT, int);                                              // +0x178 61E328 435EB0 627844 5382B0 (UseUnit_5382B0: name clashes with a non-virtual body)
     virtual int AttackPoint_407C30(float a, float b, float c, float d, int e, int f);            // +0x17C 0x407C30
-    virtual int Attack_436240(int, int, int);                                    // +0x180 61E328 436240
-    virtual int OrderAttack_184(int a1, int a2);                                         // +0x184 (base 0x407C00: return 0) 61E328 436220 627844 538470
+    virtual int Attack_436240(PTRINT, int, int);                                    // +0x180 61E328 436240
+    virtual int OrderAttack_184(PTRINT a1, int a2);                                         // +0x184 (base 0x407C00: return 0) 61E328 436220 627844 538470
     virtual void Slot_188();                                                   // +0x188 0x407C00
-    virtual int OrderHunt_18C(int, int);                                              // +0x18C 627844 5354D0 (Task_5354D0: name clashes with a non-virtual body)
-    virtual int OrderGather_190(int, int);                                              // +0x190 61E328 436500
-    virtual int OrderConvert_194(int, int);                                              // +0x194 627844 535660 (Task_535660: name clashes with a non-virtual body)
-    virtual int OrderRepair_198(int, int);                                              // +0x198 627844 535980 (Task_535980: name clashes with a non-virtual body)
-    virtual int OrderBuild_19C(int, int);                                              // +0x19C 627844 535B50 (Task_535B50: name clashes with a non-virtual body)
-    virtual int OrderTrade_1A0(int, int);                                              // +0x1A0 627844 535CE0 (Task_535CE0: name clashes with a non-virtual body)
+    virtual int OrderHunt_18C(PTRINT, int);                                              // +0x18C 627844 5354D0 (Task_5354D0: name clashes with a non-virtual body)
+    virtual int OrderGather_190(PTRINT, int);                                              // +0x190 61E328 436500
+    virtual int OrderConvert_194(PTRINT, int);                                              // +0x194 627844 535660 (Task_535660: name clashes with a non-virtual body)
+    virtual int OrderRepair_198(PTRINT, int);                                              // +0x198 627844 535980 (Task_535980: name clashes with a non-virtual body)
+    virtual int OrderBuild_19C(PTRINT, int);                                              // +0x19C 627844 535B50 (Task_535B50: name clashes with a non-virtual body)
+    virtual int OrderTrade_1A0(PTRINT, int);                                              // +0x1A0 627844 535CE0 (Task_535CE0: name clashes with a non-virtual body)
     virtual int OrderExplore_1A4(int, int, int);                                         // +0x1A4 61E328 436690
     virtual int OrderEnter_1A8(int, int);                                              // +0x1A8 61E328 4367C0
     virtual int OrderTransportTo_1AC(int, float, float, float);                              // +0x1AC 61E328 4369F0
     virtual int OrderUnloadAt_1B0(float, float, float, int);                              // +0x1B0 61E328 436900
     virtual int ClearOrders_1B4();                                                      // +0x1B4 61E328 436AF0
     virtual int SetIdleGraphic_1B8();                                                      // +0x1B8 61E328 436B20
-    virtual int Path_48D820(int id, float a2, int a3, int a4, int a5, char a6);   // +0x1BC 0x407C30 (unit 0x48D820)
+    virtual int Path_48D820(PTRINT id, float a2, PTRINT a3, int a4, int a5, char a6);   // +0x1BC 0x407C30 (unit 0x48D820)
     virtual int Path_48D790(Point3i pos, float a4, int a5, PTRINT a6, int a7, int a8, int a9); // +0x1C0 0x41A070 (unit 0x48D790)
     virtual int Path_48D8D0(int id, float a2, float* out);                       // +0x1C4 0x407C20 (unit 0x48D8D0)
-    virtual int Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6); // +0x1C8 0x407C30 (unit 0x48DA30)
-    virtual int Path_48DC00(Point3i pos, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, void* a12); // +0x1CC 0x41A080 (unit 0x48DC00)
+    virtual int Path_48DA30(int id, int a2, PTRINT a3, int a4, int a5, void* a6); // +0x1C8 0x407C30 (unit 0x48DA30)
+    virtual int Path_48DC00(Point3i pos, int a4, PTRINT a5, PTRINT a6, int a7, int a8, int a9, int a10, int a11, void* a12); // +0x1CC 0x41A080 (unit 0x48DC00)
     virtual int Line_48DCD0(int a1, float* x, float* y, void* pts);            // +0x1D0 0x407C10 (unit 0x48DCD0)
     virtual void slot_117();                                                   // +0x1D4 0x407C30
     virtual void slot_118();                                                   // +0x1D8 0x407C40
@@ -241,7 +241,7 @@ public:
     virtual void* CopyPath_48E5C0(int* out);                                   // +0x1FC 0x407B80 (unit 0x48E5C0)
     virtual float PathDist_48E710(Vector3 pos);                  // +0x200 0x41A090 (unit 0x48E710)
     virtual float PathDist_48E6A0();                                           // +0x204 0x474810 (unit 0x48E6A0)
-    virtual void* PathTo_48E790(int* pt, int a2, int a3);                      // +0x208 0x407C20 (unit 0x48E790)
+    virtual void* PathTo_48E790(int* pt, int a2, PTRINT a3);                      // +0x208 0x407C20 (unit 0x48E790)
     virtual int ActionKey_408BD0();                                                    // +0x20C 0x409A10 (unit 0x408BD0)
     virtual int PathTime_48E9F0();                                             // +0x210 0x409A10 (unit 0x48E9F0)
     virtual void M_407C50(int unused);                                         // +0x214 0x407C50
@@ -250,7 +250,7 @@ public:
     virtual int RemoveConverter_220();                                                      // +0x220 627844 537D70 (Pop_537D70: name clashes with a non-virtual body)
     virtual int ConverterCount_224();                                                      // +0x224 627844 52CB50
     virtual float Get_41A0A0(float a, float b, float c, float d);                      // +0x228 0x41A0A0
-    virtual int Load_407ED0(int fd, int a2);                                   // +0x22C 0x526FD0 (unit 0x407ED0)
+    virtual int Load_407ED0(int fd, PTRINT a2);                                   // +0x22C 0x526FD0 (unit 0x407ED0)
     virtual int Init_230(int, int, int, int, int);                               // +0x230 627094 526E10
     virtual void* Make_5274A0();                                               // +0x234 0x5274A0
     virtual T627094Sprite* NewSprite_238();                                    // +0x238 0x527500
@@ -438,7 +438,7 @@ public:
     char SoundPos_52C240(int* x, int* y);      // 0x52C240 hit-sound position
     void Save_529B90(PTRINT fd);           // 0x529B90 save
     void Relink_529AF0();                    // vtable +0x2c post-load relink
-    void SpriteGraphic_52A410(int g, int a);        // vtable +0x44 sprite 0x41A760
+    void SpriteGraphic_52A410(PTRINT g, int a);        // vtable +0x44 sprite 0x41A760
     void ZeroHp_52A9E0();                    // vtable +0x74
     void Attach_52AF50(RGE_Static_Object* o);  // vtable +0xe8
     void* Spans_52AFB0();               // vtable +0xf8

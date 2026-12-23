@@ -20,7 +20,7 @@ extern char g_vt_61C62Cf;
 #include "sim/C_cluster_403DC0.hpp"
 
 MATCH_FUNC(0x402990)
-RGE_Action_Bird* RGE_Action_Bird::Init_402990(int a1, int a2)
+RGE_Action_Bird* RGE_Action_Bird::Init_402990(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C62C;

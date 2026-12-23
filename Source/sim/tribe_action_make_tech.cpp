@@ -11,10 +11,10 @@
 // 0x54AB40 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x6290C4, code 0x67; reads the tech id (+0x40) and +0x44.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class T54AB40Action {
 public:
-    T54AB40Action(int file, int unit, int a3);
+    T54AB40Action(int file, PTRINT unit, int a3);
     ~T54AB40Action();
     virtual void V0();
     short code_04;                // +0x04
@@ -25,7 +25,7 @@ public:
 };
 class C_vt6290C4_54AB40 : public T54AB40Action {
 public:
-    C_vt6290C4_54AB40(int file, int unit);
+    C_vt6290C4_54AB40(int file, PTRINT unit);
 };
 #endif
 
@@ -59,7 +59,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54AB40)
-C_vt6290C4_54AB40::C_vt6290C4_54AB40(int file, int unit)
+C_vt6290C4_54AB40::C_vt6290C4_54AB40(int file, PTRINT unit)
     : T54AB40Action(file, unit, 1)
 {
     code_04 = 0x67;
@@ -107,7 +107,7 @@ C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
 
 // 0x54AD00 — helper then appends at +0x40 (size 2) and +0x44 (size 4).
 MATCH_FUNC(0x54AD00)
-void TRIBE_Action_Make_Tech::Save_54AD00(int a1)
+void TRIBE_Action_Make_Tech::Save_54AD00(PTRINT a1)
 {
     Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 2);

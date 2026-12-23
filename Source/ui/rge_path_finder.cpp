@@ -275,7 +275,7 @@ int __cdecl sub_4A9630(int a1, int a2, int a3, int a4);
 // to the edi pointer compare and spills the counter to the dead a3 slot); a
 // cached `int* dst` local put the counter in a register instead.
 MATCH_FUNC(0x4A8240)
-RGE_Path_Finder* RGE_Path_Finder::Hook_4A8240(int a1, int a2, int a3, int a4, int a5)
+RGE_Path_Finder* RGE_Path_Finder::Hook_4A8240(int a1, int a2, int a3, PTRINT a4, PTRINT a5)
 {
     field_ce848 = a3;
     SET_VTABLE(this, 6222D4);
@@ -356,7 +356,7 @@ bool RGE_Path_Finder::Init_4A8320(int a1, int a2, PTRINT a3, PTRINT a4)
 // does neither). Left: the frame is 4 bytes short (139 with stack offsets masked at 328), and the original pushes nx/ny
 // (ebx, eax) for the first estimate of an iteration where cx/cy (ebp, edi) are pushed here.
 WIP_FUNC(0x4A83B0)
-unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r, int target,
+unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r, PTRINT target,
                                            float* len, int a9, int a10, TPtList_4A6E60* path, char a12)
 {
     if (!u) {

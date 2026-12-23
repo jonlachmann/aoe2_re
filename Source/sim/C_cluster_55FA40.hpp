@@ -426,7 +426,7 @@ public:
                    unsigned char z, char player, short hp, int a9, char a10, float a11,
                    float a12, float a13, void* obj);
     int NoteObject_55FF90(Obj55FA40* o, int flag);
-    int M_5603C0(int id);
+    int M_5603C0(PTRINT id);
     int IsType_5603F0(int type);
     int IsType_560430(int type);
     int IsType_560520(int type);
@@ -471,7 +471,7 @@ public:
     int Add_5654B0(unsigned char b4, unsigned char x0, unsigned char y0, unsigned char x1,
                    unsigned char y1, unsigned char player, unsigned char kind, short fc,
                    unsigned char fe, unsigned int time, int f14);
-    int Target_565B80(int id, int* out);
+    int Target_565B80(PTRINT id, int* out);
     int CountNear_565D70(int player, int x, int y, int r);
     int Paint_5662B0(int player, int x0, int y0);
     int Paint_5663C0(int kind, int x0, int y0);
@@ -482,7 +482,7 @@ public:
     Rec55FA40* Pick_5671F0(int id);
     int Pick_5673D0();
     int Group_5675E0(Obj55FA40* o);
-    void MarkZone_567EB0(int id);
+    void MarkZone_567EB0(PTRINT id);
     void Append_566470(int k, int v);
     float Nearest_566A50(Obj55FA40* o, int walls, int* id);
     void Bounds_5676C0(Obj55FA40* o, int a2, int a3, int* lo, int* hi);
@@ -494,7 +494,7 @@ public:
     float Explored_567BF0();
     void sub_567C80();
     void Check_567C90();
-    void Track_569DD0(int id, int targetId);
+    void Track_569DD0(int id, PTRINT targetId);
     void Refresh_56A3B0();
     void FilterCandidate_56A470(Obj55FA40* o);
     int Get_562EE0(int index);
@@ -510,7 +510,7 @@ public:
                      unsigned int start, unsigned int budget, int* st);
     int M_562550(int i);
     void Scan_567440();
-    void Hit_5677B0(int id, int other);
+    void Hit_5677B0(int id, PTRINT other);
     int Center_569C80(int* ids, int n, int* water, int* zone, struct Vec569C80* sum, int* all12, int* first);
     int Nearest_569F40(float x, float y);
     int Pick_56A0A0(class Obj56A0A0* self);

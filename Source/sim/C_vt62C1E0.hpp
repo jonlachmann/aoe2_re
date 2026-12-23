@@ -202,9 +202,9 @@ public:
     int CommNotify_5BBD40(int id, int arg); // 0x5BBD40 slot +0x11C: comm notification ids
     int M_5BC350(int a1);
     char* Title_5BC350();         // 0x5BC350 (takes no argument)
-    char* Title_5B5C70(int i);    // 0x5B5C70
-    char* Name_5B5CB0(int i);     // 0x5B5CB0
-    void Notify_5B5D00(int msg, int player, int a3, int a4, int a5); // 0x5B5D00 slot +0x40
+    char* Title_5B5C70(PTRINT i);    // 0x5B5C70
+    char* Name_5B5CB0(PTRINT i);     // 0x5B5CB0
+    void Notify_5B5D00(int msg, int player, PTRINT a3, PTRINT a4, int a5); // 0x5B5D00 slot +0x40
     void GameOver_5B5360();
     void Restart_5B55A0();              // 0x5B55A0
     void EndVideo_5BC7C0();
@@ -247,11 +247,11 @@ public:
     PTRINT Get_5BC9B0();
     // Batch 30 (h2): slot overrides 0x5B42F0.. and their callees.
     void* New_5B42F0(int a1);     // slot +0x38: new 0x1C object (0x5C09E0)
-    void* New_5B4350(int a1);     // slot +0x34: new 0x1C object (0x5C0950)
+    void* New_5B4350(PTRINT a1);     // slot +0x34: new 0x1C object (0x5C0950)
     void* New_5B43B0(int a1);     // slot +0x3C: new 0x61F8 object (0x5C0BB0)
     void M_5B7B60(int a1, int player); // slot +0x44
     int OnQueryNewPalette_420E40(PTRINT a1, int a2, int a3, int a4); // base slot +0x104 body
-    int Repaint_5BB840(int a1, int a2, int a3, int a4); // slot +0x104
+    int Repaint_5BB840(PTRINT a1, int a2, int a3, int a4); // slot +0x104
     int HandleKey_5BC2E0(int key, int a2, int a3, int a4, int a5); // slot +0x118
     int M_5BC320();               // slot +0x13C
     long VideoWndProc_5BC480(void* hwnd, unsigned msg, unsigned wp, long lp); // video WndProc

@@ -20,7 +20,7 @@ public:
 class T409600Action {
 public:
     T409600Action(void* unit, int a2);
-    T409600Action(int file, int unit, int a3);
+    T409600Action(int file, PTRINT unit, int a3);
     ~T409600Action();
     virtual void V0();
     short code_04;                // +0x04
@@ -52,7 +52,7 @@ public:
 // folded (ICF) into the shared action-dtor jmp (cf. 0x540780 / ??_G 0x403DC0,
 // vtable slot 0), so it has no address of its own.
 extern float g_save_version_6611fc;
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class C_vt6288B8_Dtor : public T409600Action {
 public:
     ~C_vt6288B8_Dtor();
@@ -62,10 +62,10 @@ C_vt6288B8_Dtor::~C_vt6288B8_Dtor()
 }
 class C_vt6288B8_5431C0 : public T409600Action {
 public:
-    C_vt6288B8_5431C0(int file, int unit);
+    C_vt6288B8_5431C0(int file, PTRINT unit);
 };
 MATCH_FUNC(0x5431C0)
-C_vt6288B8_5431C0::C_vt6288B8_5431C0(int file, int unit)
+C_vt6288B8_5431C0::C_vt6288B8_5431C0(int file, PTRINT unit)
     : T409600Action(file, unit, 1)
 {
     code_04 = 0x6e;
@@ -118,7 +118,7 @@ C_vt6288B8_543310::C_vt6288B8_543310(void* unit, void* type, T543310Target* targ
 // 0x5433C0 — five-argument constructor wrapper with constant defaults +0x40..+0x54.
 extern char g_vt_6288B8f;
 MATCH_FUNC(0x5433C0)
-TRIBE_Action_Hunt* TRIBE_Action_Hunt::Init_5433C0(int a1, RGE_Task* a2, float a3, float a4, float a5)
+TRIBE_Action_Hunt* TRIBE_Action_Hunt::Init_5433C0(PTRINT a1, RGE_Task* a2, float a3, float a4, float a5)
 {
     // Store order found by hill-climbing over all 12 stores (VC6's scheduler
     // reorders `this` stores freely; source order only steers it).

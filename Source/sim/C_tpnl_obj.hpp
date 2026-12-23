@@ -508,7 +508,7 @@ public:
     TRIBE_Panel_Unit_Info* Base_5A7420(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
                             PTRINT a7, PTRINT a8, PTRINT a9);   // the TRIBE_Panel_Object ctor
     TRIBE_Panel_Unit_Info* Ctor_523A40(PTRINT a1, PTRINT a2, int a3, int a4, int a5, PTRINT a6,
-                            PTRINT a7, int a8);
+                            PTRINT a7, PTRINT a8);
     TRIBE_Panel_Unit_Info* D_523AA0(int flags);   // 0x523AA0 scalar deleting dtor
     void Dtor_523AC0();                   // 0x523AC0 dtor
     void Set_523AD0(PTRINT unit, PTRINT player);

@@ -24,8 +24,8 @@ public:
 class T4A57B0Scroll : public T4A5480Scroll {
 public:
     T4A57B0Scroll();
-    int Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
+    int Setup_4B9E70(void* a1, PTRINT a2, int x, int y, int w, int h, PTRINT a7,
+                     PTRINT a8, int a9, int a10, int a11, int a12, int a13,
                      int a14);
     int field_1c8;                // +0x1C8
     int field_1cc;                // +0x1CC

@@ -135,7 +135,7 @@ public:
     void M_45B520(int a1);        // 0x45B520 text panel 0x4BD7A0
     int M_4A1440();
     int Setup_45A670(PTRINT a1, PTRINT a2, int a3, int a4, int w, int h, PTRINT a7, PTRINT a8, PTRINT a9,
-                     int a10, int a11, int a12, int a13, int a14);   // 0x45A670
+                     int a10, int a11, int a12, int a13, PTRINT a14);   // 0x45A670
     void DrawBorder_45B330();     // 0x45B330 border by style +0x18C
     TribePopUpHelp* D_45A5C0(int flags);   // 0x45A5C0 scalar deleting dtor (slot 0)
 };

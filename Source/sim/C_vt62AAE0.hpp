@@ -11,7 +11,7 @@
 #include "guest_ptr.hpp"
 
 // The tribe player as seen from the commands (TRIBE_Player).
-class T62AAE0Player { public: void AddCosts_5A3780(int id, int tech); };
+class T62AAE0Player { public: void AddCosts_5A3780(PTRINT id, int tech); };
 #include "sim/C_vt627428.hpp"   // folded: Unit584F20, T62AAE0Obj, Vt533FF0, T62AAE0XGObj
 // +0x220 order pending
 class T62AAE0World {
@@ -116,7 +116,7 @@ public:
     void Do117_58C420(unsigned char* c);
     void DoTownBell_58D850(unsigned char* c);
     void DoBackToWork_58D8B0(unsigned char* c);
-    void SendResearch_58D950(T62AAE0XObj* o, int a);
+    void SendResearch_58D950(T62AAE0XObj* o, PTRINT a);
     void SendResearch_58D9D0(int player, int id, int a, int b);
     void SendBuild_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d);
     void SendWall_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e);
@@ -137,7 +137,7 @@ public:
     void SendWork_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c);
     void SendUnitOrder_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e);
     void M_58E590(T62AAE0XObj* o, short a, short b);
-    void SendUnload_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d);
+    void SendUnload_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, PTRINT d);
     void SendToggleGate_58E6A0(int id);
     void SendFlare_58E700(unsigned char player, unsigned char snd, int id, float x, float y);
     void SendGatherPoint_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b);

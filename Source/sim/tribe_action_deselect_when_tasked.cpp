@@ -5,7 +5,7 @@
 // 0x541020 — three-argument constructor wrapper with type word 0x79.
 extern char g_vt_628608;
 MATCH_FUNC(0x541020)
-TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_541020(int a1, int a2)
+TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_541020(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628608;
@@ -16,7 +16,7 @@ TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_54102
 // 0x541050 — two-argument constructor wrapper, field +0x30.
 extern char g_vt_628608f;
 MATCH_FUNC(0x541050)
-TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_541050(int a1, PTRINT a2)
+TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_541050(PTRINT a1, PTRINT a2)
 {
     Init_409600(a1, 1);
     *(void**)this = &g_vt_628608f;

@@ -5,6 +5,7 @@
 // ---- from Source/sim/C_cluster_580060.cpp
 // C_cluster_580060 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
@@ -165,7 +166,7 @@ public:
 class T583930Obj;
 #include "ui/T49AD80List.hpp"   // folded: AttachList627428, GarList52E420, List537610, S52AE20A, S531B00Node, T53ECA0Group, T583930Units
 #include "sim/T583930Obj.hpp"   // T583930Obj
-class T583930Cmd { public: void Order_58E5E0(T583930Obj** objs, int n, float x, float y, int kind, int target); };
+class T583930Cmd { public: void Order_58E5E0(T583930Obj** objs, int n, float x, float y, int kind, PTRINT target); };
 struct T583930InfoW { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
 #endif
 
@@ -684,11 +685,11 @@ bool TribeTacticalAIModule::M_581510(int id)
 }
 
 MATCH_FUNC(0x5815E0)
-void TribeTacticalAIModule::M_5815E0(int id, int target)
+void TribeTacticalAIModule::M_5815E0(int id, PTRINT target)
 {
 #ifndef MATCHED_NATIVE
     int ids[50];
-    int foes[50];
+    PTRINT foes[50];
     T5E2CF0Obj1E4* est = g_game_6645c4->world_41C->obj_1e4;
     if (!est)
         return;
@@ -1434,7 +1435,7 @@ void TribeTacticalAIModule::Scatter_583C40(RGE_Action_Object* src, T629C5CList* 
 }
 
 MATCH_FUNC(0x583DD0)
-void TribeTacticalAIModule::Scatter_583DD0(int id)
+void TribeTacticalAIModule::Scatter_583DD0(PTRINT id)
 {
     unsigned int now = player_f4->info_f0->clock_8c->time_10;
     if (now - time_109c < 3000)
@@ -1452,7 +1453,7 @@ void TribeTacticalAIModule::Scatter_583DD0(int id)
 // object id's tile, stop it there (commander +0x68) and scatter lists +0x118
 // and +0xF8 5 tiles away from it.
 MATCH_FUNC(0x583E60)
-void TribeTacticalAIModule::ScatterFrom_583E60(int id)
+void TribeTacticalAIModule::ScatterFrom_583E60(PTRINT id)
 {
     unsigned int now = player_f4->info_f0->clock_8c->time_10;
     if (now - time_1098 < 3000)

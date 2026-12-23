@@ -106,7 +106,7 @@ public:
     void SetShape_4AF4D0(short index, TShape* shape, short frame);   // 0x4AF4D0 state shape
     void ReleaseSound_4B0EE0();
     int RightDblClick_5C6880(PTRINT a, int b, int c, PTRINT d);
-    int HandleInput_4B0AE0(int a1, int a2, int a3, int a4);
+    int HandleInput_4B0AE0(PTRINT a1, int a2, int a3, int a4);
     int HitTest_4B0BA0(int x, int y);   // 0x4B0BA0 hit test (body named TInputPanel::HitTest_4B0BA0)
     TButtonPanel* D_4AF250(int flags);   // 0x4AF250 scalar deleting dtor
     TButtonPanel* D_4B2C20(int flags);   // 0x4B2C20 scalar deleting dtor

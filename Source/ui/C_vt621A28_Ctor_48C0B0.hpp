@@ -13,12 +13,12 @@ class C_vt621A28_Calls {
 public:
     void Reset_492210();
     void Setup_48C330(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
-    void Load_48C430(int a1, int a2);
+    void Load_48C430(int a1, PTRINT a2);
 };
 class C_vt621A28_Base {
 public:
     C_vt621A28_Base(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);   // 0x419FA0
-    C_vt621A28_Base(int a1, int a2, int a3);                           // 0x41A160 (load)
+    C_vt621A28_Base(int a1, PTRINT a2, int a3);                           // 0x41A160 (load)
     ~C_vt621A28_Base();                                                // 0x526980
     virtual void vslot_00();
 };
@@ -62,7 +62,7 @@ public:
         f_124 = 0;
     }
     // 0x48C0B0's load path: base 0x41A160(a1, a2, 0), same clears.
-    C_vt621A28_Mid(int a1, int a2) : C_vt621A28_Base(a1, a2, 0)
+    C_vt621A28_Mid(int a1, PTRINT a2) : C_vt621A28_Base(a1, a2, 0)
     {
         f_a8 = 0;
         f_ac = 0;
@@ -116,6 +116,6 @@ public:
 };
 class C_vt621A28_Ctor_48C0B0 : public C_vt621A28_Mid {
 public:
-    C_vt621A28_Ctor_48C0B0(int a1, int a2, int a3);
+    C_vt621A28_Ctor_48C0B0(int a1, PTRINT a2, int a3);
 };
 #endif

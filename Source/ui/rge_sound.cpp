@@ -5,7 +5,7 @@
 #include "crt/win32_imports.hpp"
 
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read n bytes from fd
+void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
 
 // new(0x20) wave object; its constructor is 0x520720 (C_cluster_520720::M_520720).
 class TWave51F {
@@ -51,7 +51,7 @@ RGE_Sound* RGE_Sound::InitText_51FA70(void* f, short id)
 
 // 0x51FB60 — load from the data file (constructor body).
 MATCH_FUNC(0x51FB60)
-RGE_Sound* RGE_Sound::Init_51FB60(int fd, int a2)
+RGE_Sound* RGE_Sound::Init_51FB60(int fd, PTRINT a2)
 {
 #ifndef MATCHED_NATIVE
     sub_4BE980(fd, &id_0c, 2);

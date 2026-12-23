@@ -15,7 +15,7 @@ public:
 #else
     S47C4Screen* Init_425750(PTRINT hwnd, unsigned char nplayers, int obj664524, R16 rect);
     void ClearReceivingFile_430A70();
-    void InitPlayer_42DEC0(unsigned int a1, int a2, char* a3, char* a4);
+    void InitPlayer_42DEC0(UPTRINT a1, int a2, char* a3, char* a4);
     void ClearSerials_42AE00();
     void M_42AE50();
     void ResetSend_42FD60();

@@ -31,7 +31,7 @@ public:
 
 class T53D9A0 : public TObj545850 {
 public:
-    T53D9A0(int, TKey545850 *, int, int, int);
+    T53D9A0(PTRINT, TKey545850 *, int, int, int);
     char pad_[0x44 - 4];
 };
 
@@ -43,7 +43,7 @@ public:
 
 class T53F520 : public TObj545850 {
 public:
-    T53F520(int, TKey545850 *, int, int, int);
+    T53F520(PTRINT, TKey545850 *, int, int, int);
     char pad_[0x60 - 4];
 };
 
@@ -55,55 +55,55 @@ public:
 
 class T542B00 : public TObj545850 {
 public:
-    T542B00(int, TKey545850 *, int, int, int);
+    T542B00(PTRINT, TKey545850 *, int, int, int);
     char pad_[0x40 - 4];
 };
 
 class T544D80 : public TObj545850 {
 public:
-    T544D80(int, int);
+    T544D80(PTRINT, int);
     char pad_[0x44 - 4];
 };
 
 class T53CC90 : public TObj545850 {
 public:
-    T53CC90(int, TKey545850 *, int);
+    T53CC90(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x40 - 4];
 };
 
 class T53CD00 : public TObj545850 {
 public:
-    T53CD00(int, TKey545850 *, int, int, int);
+    T53CD00(PTRINT, TKey545850 *, int, int, int);
     char pad_[0x40 - 4];
 };
 
 class T54CD30 : public TObj545850 {
 public:
-    T54CD30(int);
+    T54CD30(PTRINT);
     char pad_[0x48 - 4];
 };
 
 class T540CA0 : public TObj545850 {
 public:
-    T540CA0(int, TKey545850 *, int);
+    T540CA0(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x44 - 4];
 };
 
 class T540D30 : public TObj545850 {
 public:
-    T540D30(int, TKey545850 *, int, int, int);
+    T540D30(PTRINT, TKey545850 *, int, int, int);
     char pad_[0x44 - 4];
 };
 
 class T541050 : public TObj545850 {
 public:
-    T541050(int, TKey545850 *);
+    T541050(PTRINT, TKey545850 *);
     char pad_[0x40 - 4];
 };
 
 class T5412E0 : public TObj545850 {
 public:
-    T5412E0(int, TKey545850 *, PTRINT);
+    T5412E0(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x44 - 4];
 };
 
@@ -121,7 +121,7 @@ public:
 
 class T5433C0 : public TObj545850 {
 public:
-    T5433C0(int, TKey545850 *, int, int, int);
+    T5433C0(PTRINT, TKey545850 *, int, int, int);
     char pad_[0x58 - 4];
 };
 
@@ -133,7 +133,7 @@ public:
 
 class T5486D0 : public TObj545850 {
 public:
-    T5486D0(int, TKey545850 *, int, int, int);
+    T5486D0(PTRINT, TKey545850 *, int, int, int);
     char pad_[0x48 - 4];
 };
 
@@ -145,7 +145,7 @@ public:
 
 class T54B1A0 : public TObj545850 {
 public:
-    T54B1A0(int, TKey545850 *, int, int, int);
+    T54B1A0(PTRINT, TKey545850 *, int, int, int);
     char pad_[0x54 - 4];
 };
 
@@ -163,13 +163,13 @@ public:
 
 class T5478B0 : public TObj545850 {
 public:
-    T5478B0(int, TKey545850 *, int, int, int);
+    T5478B0(PTRINT, TKey545850 *, int, int, int);
     char pad_[0x48 - 4];
 };
 
 class T547240 : public TObj545850 {
 public:
-    T547240(PTRINT, TKey545850 *, int);
+    T547240(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x40 - 4];
 };
 
@@ -188,7 +188,7 @@ public:
 
 class T5462A0 : public TObj545850 {
 public:
-    T5462A0(int, TKey545850 *, int);
+    T5462A0(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x40 - 4];
 };
 
@@ -222,6 +222,6 @@ public:
     void M_545090();
     TObj545850* Load_5450A0(int file, short type);
     int Purge_546180();
-    TObj545850 *Make_545850(TKey545850 *a1, int a2, int a3, int a4, int a5);
+    TObj545850 *Make_545850(TKey545850 *a1, PTRINT a2, int a3, int a4, int a5);
     C_vt6289FC* D_545070(int flags);   // 0x545070 scalar deleting dtor
 };

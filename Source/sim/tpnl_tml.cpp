@@ -2027,7 +2027,7 @@ int S5B0910::Add_5B09E0(S5B0800* src)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B0A90)   // W9-5: the early `if (!*out || error_dc) { error_dc = 1; return 0; }` exit gives `this` an entry piece in esi (zero register then shares ebp with m8)
-int TRIBE_Panel_Timeline::MakeText_5B0A90(int a1, TTextPanel** out, int a3, int x, int y, int w, int h,
+int TRIBE_Panel_Timeline::MakeText_5B0A90(PTRINT a1, TTextPanel** out, int a3, int x, int y, int w, int h,
                          int font, int a9, int a10, int a11)
 {
     int m4 = 0;

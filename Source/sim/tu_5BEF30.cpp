@@ -36,7 +36,7 @@ S5BEF30* S5BEF30::Init_5BEF30(PTRINT v)
 // (load ctor 0x5BDDF0, 0x74 each) and their order (1.3+, else identity),
 // then the conditions (load ctor 0x5BD550, 0x4C each) and their order.
 #include "sim/S5BFCC0.hpp"
-extern void __cdecl rge_read_4BE980(PTRINT fd, void* p, int n);
+extern void __cdecl rge_read_4BE980(int fd, void* p, int n);
 // local view kept: the item load ctors as real C++ ctors (EH frame around `new`).
 class T5BDDF0Eff { public: T5BDDF0Eff(int fd, unsigned char** table, int index); char pad_00[0x74]; };
 class T5BD550Cond { public: T5BD550Cond(int fd, unsigned char** table, int index); char pad_00[0x4c]; };

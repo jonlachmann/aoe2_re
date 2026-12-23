@@ -153,7 +153,7 @@ extern OccGrid* g_occ_grid_772278;
 struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y_18, z_1c, r_20; };
 class RGE_Action_Object;
-class S413Grp { public: int F_46E810(int a); int F_46C770(int id, int b); void F_46FA60(int id, int a, int caller, int b, int c); char pad_00[0xf4]; int field_f4; };
+class S413Grp { public: int F_46E810(int a); int F_46C770(int id, PTRINT b); void F_46FA60(int id, int a, PTRINT caller, int b, int c); char pad_00[0xf4]; int field_f4; };
 struct S413MapDim { char pad_00[8]; int w_8; int h_c; };
 // Memory record (0x34 bytes) of the unit AI's +0x60 ring (sentinel + count).
 #include "sim/S4199Rec.hpp"
@@ -220,7 +220,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int len);
 // (new 0x4A6E60, then 0x4A7440) when present, the +0x60 memory ring (rebuilt
 // through 0x419EB0), and the later fields with their defaults.
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 extern float g_save_version_6611fc;
 extern float g_flt_10_85_61d98c, g_flt_10_48_61d988, g_flt_10_5_61d984, g_flt_11_04_61d980, g_flt_11_05_61d97c, g_flt_11_14_61d978, g_flt_11_44_61d974;
 #include "app/S4116E0_4116E0.hpp"
@@ -382,7 +382,7 @@ public:
     virtual Point3i Pos_23C();   // +0x23C
 };
 #include "app/S418930Obj.hpp"   // S418930Obj
-class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, int b); char pad_00[0xf4]; int field_f4; };
+class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, PTRINT b); char pad_00[0xf4]; int field_f4; };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class S418930Map { public: float F_4A71D0(Point3i p); };
 
@@ -1885,7 +1885,7 @@ int UnitAIModule::F_415760_415760(int a)
 // +0x4C(o) answers 0; else unit V_178(a1,a2)==1 arms 0x258 and targets a1 at
 // the found object's +0x38/+0x3C/+0x40, returning 1; 0 otherwise.
 MATCH_FUNC(0x4157E0)
-int UnitAIModule::UseUnit_4157E0(int a1, int a2)
+int UnitAIModule::UseUnit_4157E0(PTRINT a1, int a2)
 {
     if (a2 != 0 || action_30 == -1) {
         RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
@@ -1906,7 +1906,7 @@ int UnitAIModule::UseUnit_4157E0(int a1, int a2)
 // Then V_178(a1,1)==1 arms 0x258 and targets a1 at the object's +0x38/+0x3C/
 // +0x40, returning 1; 0 otherwise.
 MATCH_FUNC(0x415870)
-int UnitAIModule::F_415870(int a1)
+int UnitAIModule::F_415870(PTRINT a1)
 {
     if (target_34 != a1) {
         RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
@@ -1928,7 +1928,7 @@ int UnitAIModule::F_415870(int a1)
 // world object's +0x38/+0x3C/+0x40 with its master type when the lookup hits,
 // else a1 with -1/no position. Returns 1; 0 on a failed gate.
 MATCH_FUNC(0x415920)
-int UnitAIModule::Hunt_415920(int a1, int a2)
+int UnitAIModule::Hunt_415920(PTRINT a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x265) {
         V_54(1);
@@ -1953,7 +1953,7 @@ int UnitAIModule::Hunt_415920(int a1, int a2)
 // The success block is an inline helper (Target_4159D0): that boundary gives
 // the original's late `push edi` (saved only on the success path).
 MATCH_FUNC(0x4159D0)
-inline int UnitAIModule::Target_4159D0(int a1, int order)
+inline int UnitAIModule::Target_4159D0(PTRINT a1, int order)
 {
     RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
     SetAction_412BF0(order);
@@ -1964,7 +1964,7 @@ inline int UnitAIModule::Target_4159D0(int a1, int order)
     SetTarget_416DA0(a1, o->master_08->cls_16, o->world_x_38, o->world_y_3c, o->world_z_40);
     return 1;
 }
-int UnitAIModule::F_4159D0(int a1, int a2)
+int UnitAIModule::F_4159D0(PTRINT a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x25c) {
         if (unit_04->OrderConvert_194(a1, a2) == 1)
@@ -1978,7 +1978,7 @@ int UnitAIModule::F_4159D0(int a1, int a2)
 // failed gate. Same shape as the 4159D0 family.
 // Matched with the same inline Target_4159D0 helper as 0x4159D0.
 MATCH_FUNC(0x415A70)
-int UnitAIModule::Heal_415A70(int a1, int a2)
+int UnitAIModule::Heal_415A70(PTRINT a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x25b) {
         if (unit_04->OrderHeal_090(a1, a2) == 1)
@@ -1991,7 +1991,7 @@ int UnitAIModule::Heal_415A70(int a1, int a2)
 // arm 0x261, then target a1 with the world object's type/x/y/z, or (-1,0,0,0)
 // when the lookup misses. Returns 1; 0 on a failed gate.
 MATCH_FUNC(0x415B10)
-int UnitAIModule::Gather_415B10(int a1, int a2)
+int UnitAIModule::Gather_415B10(PTRINT a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x261) {
         if (unit_04->OrderGather_190(a1, a2) == 1) {
@@ -2009,7 +2009,7 @@ int UnitAIModule::Gather_415B10(int a1, int a2)
 
 // 0x415BB0 — same wrapper for order 0x26a and unit slot +0x198.
 MATCH_FUNC(0x415BB0)
-int UnitAIModule::Repair_415BB0(int a1, int a2)
+int UnitAIModule::Repair_415BB0(PTRINT a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x26a) {
         if (unit_04->OrderRepair_198(a1, a2) == 1) {
@@ -2027,7 +2027,7 @@ int UnitAIModule::Repair_415BB0(int a1, int a2)
 
 // 0x415C50 — same wrapper for order 0x25a and unit slot +0x19C.
 MATCH_FUNC(0x415C50)
-int UnitAIModule::Build_415C50(int a1, int a2)
+int UnitAIModule::Build_415C50(PTRINT a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x25a) {
         if (unit_04->OrderBuild_19C(a1, a2) == 1) {
@@ -2045,7 +2045,7 @@ int UnitAIModule::Build_415C50(int a1, int a2)
 
 // 0x415CF0 — same wrapper for order 0x267 and unit slot +0x1A0.
 MATCH_FUNC(0x415CF0)
-int UnitAIModule::Trade_415CF0(int a1, int a2)
+int UnitAIModule::Trade_415CF0(PTRINT a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x267) {
         if (unit_04->OrderTrade_1A0(a1, a2) == 1) {
@@ -2131,7 +2131,7 @@ int UnitAIModule::TransportTo_415ED0(int a1, float a2, float a3)
 // target a1 either at origin (when the world lookup misses) or at the found
 // object's +0x38/+0x3C/+0x40; else 0.
 MATCH_FUNC(0x415F70)
-int UnitAIModule::Attack_415F70(int a1, int a2)
+int UnitAIModule::Attack_415F70(PTRINT a1, int a2)
 {
     if (a2 != 0 || action_30 == -1) {
         if (unit_04->OrderAttack_184(a1, a2) == 1) {
@@ -2151,7 +2151,7 @@ int UnitAIModule::Attack_415F70(int a1, int a2)
 // 0x262, then target a1 either at origin (world lookup miss) or at the found
 // object's +0x38/+0x3C/+0x40. Returns 1; 0 on a failed gate.
 MATCH_FUNC(0x416000)
-int UnitAIModule::AttackTarget_416000(int a1, int a2, int a3)
+int UnitAIModule::AttackTarget_416000(PTRINT a1, int a2, int a3)
 {
     if (a3 != 0 || action_30 == -1) {
         if (unit_04->Attack_436240(a1, a2, a3) == 1) {
@@ -2376,7 +2376,7 @@ int UnitAIModule::Flee_416610(int a, int id)
 // The range is re-read into a local after the distance call (the original
 // reloads +0x48 into the dead a3 slot for the compare and the call).
 MATCH_FUNC(0x416AC0)
-int UnitAIModule::F_416AC0(int a1, float a2, int a3)
+int UnitAIModule::F_416AC0(PTRINT a1, float a2, int a3)
 {
     if (a3 == 0 && action_30 != -1)
         return 0;
@@ -2397,7 +2397,7 @@ int UnitAIModule::F_416AC0(int a1, float a2, int a3)
 // a1 misses. Arm 0x259, target a1 at the object's +0x38/+0x3C/+0x40, store a1
 // into +0x4c and a2 into +0x48 range, return 1; 0 on a failed gate.
 MATCH_FUNC(0x416B60)
-int UnitAIModule::MoveToObject_416B60(int a1, float a2, int a3)
+int UnitAIModule::MoveToObject_416B60(PTRINT a1, float a2, int a3)
 {
     if (a3 == 0 && action_30 != -1)
         return 0;
@@ -2476,7 +2476,7 @@ void UnitAIModule::ClearTarget_416D20()
 // Snapshot the current target, then aim at object `id` at (x, y, z); the
 // +0x38 slot takes the object's master type word when it exists.
 MATCH_FUNC(0x416D50)
-void UnitAIModule::SetTargetPos_416D50(int id, float x, float y, float z)
+void UnitAIModule::SetTargetPos_416D50(PTRINT id, float x, float y, float z)
 {
     prevTarget_58 = target_34;
     prevTargetType_5C = targetType_38;
@@ -2494,7 +2494,7 @@ void UnitAIModule::SetTargetPos_416D50(int id, float x, float y, float z)
 // the five arguments into +0x34/+0x38/+0x3C/+0x40/+0x44. Real owner is this
 // class: 415920/4159D0 call it as a this-call.
 MATCH_FUNC(0x416DA0)
-void UnitAIModule::SetTarget_416DA0(int a1, int a2, float a3, float a4, float a5)
+void UnitAIModule::SetTarget_416DA0(PTRINT a1, int a2, float a3, float a4, float a5)
 {
     int old34 = target_34;
     int old38 = targetType_38;
@@ -3737,7 +3737,7 @@ void UnitAIModule::FreePath_419980()
 // Remember an event about object `target` (max 8; when full the oldest record
 // from 0x419EE0 is recycled).
 MATCH_FUNC(0x4199C0)
-bool UnitAIModule::F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2)
+bool UnitAIModule::F_4199C0_4199C0(int a1, int a2, S4199Vec pos, PTRINT target, S4199Vec pos2)
 {
     if (target < 0)
         return false;

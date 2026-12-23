@@ -16,7 +16,7 @@
 // slot blocks. version is compared (as a dword) against the "1.02"/"1.03"/
 // "1.04" tags at 0x652A64/0x652A5C/0x652A54; older data gets defaults.
 // sub_4BE980 = read(fd, buf, size), cdecl.
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int size);
+extern void __cdecl sub_4BE980(int fd, void* buf, int size);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern PTRINT g_debug_log_669558;
 extern int g_ver_1_04_652a54;   // "1.04"

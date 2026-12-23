@@ -165,7 +165,7 @@ public:
     int Last_5D1F00(char a2);
     int Best_5D1F20(unsigned char tag);
     PTRINT Get_4A2060();             // +0x1C total (ui/C_vt621F6C.cpp)
-    RGE_Victory_Conditions* Init_5C3090(PTRINT a1, int a2, int a3, int a4);
+    RGE_Victory_Conditions* Init_5C3090(PTRINT a1, int a2, PTRINT a3, int a4);
     RGE_Victory_Conditions* Init_5C30C0(PTRINT a1);
 };
 

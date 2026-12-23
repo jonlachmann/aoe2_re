@@ -1,6 +1,7 @@
 // C_vt61D4E0 — vtable class 0x61D4E0; layout promoted from the TU-local view C_vt61D4E0
 // (app/C_vt61D4E0.cpp) by the S6 structure pass.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -32,7 +33,7 @@ public:
 
     C_vt61D4E0* Init_40D830(short a1, short a2, short a3, short a4);
     int AddString_40DFE0(char* s);
-    int AddEntry_40E060(int a1, int a2, int a3);
+    int AddEntry_40E060(int a1, int a2, PTRINT a3);
     int AddEntry_40E0B0(unsigned char a1, int a2);
     int AddItem_40E100(int g, int link, I61D4E0* src);
     C_vt61D4E0* Load_40DA00(int fd);

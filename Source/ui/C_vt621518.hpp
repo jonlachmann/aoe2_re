@@ -66,8 +66,8 @@ public:
     void M_487A30();
     int Init_434970(PTRINT a1, PTRINT a2, int a3, int a4, int a5);   // base init (RGE_Combat_Object)
     int Init_487A50(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
-    int Load_4349F0(int fd, int a2);
-    int Load_487AA0(int fd, int a2);
+    int Load_4349F0(int fd, PTRINT a2);
+    int Load_487AA0(int fd, PTRINT a2);
     void Save_434B20(int fd);
     void Save_487BE0(int fd);
 };

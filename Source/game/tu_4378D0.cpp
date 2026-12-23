@@ -417,7 +417,7 @@ int TSessionList::Inc_437D60()
 }
 
 MATCH_FUNC(0x437D90)
-int TSessionList::Add_437D90(G437B50 inst, G437B50 app, int max, int cur,
+int TSessionList::Add_437D90(G437B50 inst, G437B50 app, int max, PTRINT cur,
                                  char* name, char* password,
                                  int u1, int u2, int u3, int u4)
 {

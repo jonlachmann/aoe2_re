@@ -223,7 +223,7 @@ public:
 class C_vt62B5A0_59C600 : public B59C600 {
 public:
     C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3, PTRINT a4, int a5,
-                      char computer, char full, int a8, int a9, int a10);
+                      char computer, char full, PTRINT a8, PTRINT a9, PTRINT a10);
     ~C_vt62B5A0_59C600();         // 0x59CBE0 (defined there on its own view)
     void New84_5A23B0();
     void SetStance_5A47A0(int p, int v);
@@ -795,7 +795,7 @@ public:
     int IsActive_48F970();
     char Stance_4AD440(int player);
     int Has_4AB180(int id);
-    char Can_59F7F0(int id, PTRINT a, float f, int b, int c, int d);
+    char Can_59F7F0(PTRINT id, PTRINT a, float f, int b, int c, int d);
     int Count_5A4E00(int id, int a);
     float Get50_4AECC0(int id);
     int Can_5A4D40(int id, int a, int b);
@@ -1090,7 +1090,7 @@ class EJ_Ctx55A110;
 // 0x55A1D0 — load constructor: read the rule-engine globals and fact tables
 // (gated on the save version and the stored engine version 0x741F98).
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BE980(int fd, void* p, int n);
 #define EJ_VER (*(float*)&g_ej_741f98)
 
 // 0x55A440 — free the 0x411A40 object. Its dtor (`count = 0`) is COMDAT-folded
@@ -1134,7 +1134,7 @@ class B5A4350 {
 public:
     char pad_00[0x1C34];
     B5A4350(PTRINT a1, PTRINT a2, int a3, PTRINT a4, int a5, int a6,
-            int a7, int a8, int a9, int a10);
+            int a7, PTRINT a8, PTRINT a9, PTRINT a10);
     ~B5A4350();                   // gives the ctor its EH unwind frame
 };
 struct R5A4350 {
@@ -1749,7 +1749,7 @@ TRIBE_Player* TRIBE_Player::D_59C5E0(int flags)
 #pragma intrinsic(memset)
 MATCH_FUNC(0x59C600)
 C_vt62B5A0_59C600::C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3, PTRINT a4,
-                                     int a5, char computer, char full, int a8, int a9, int a10)
+                                     int a5, char computer, char full, PTRINT a8, PTRINT a9, PTRINT a10)
     : B59C600(w, info, a3, a4, a5, 0), view_1068(0)
 {
     int i;
@@ -2145,7 +2145,7 @@ void TRIBE_Player::Save_59D800(int fd)
 }
 
 MATCH_FUNC(0x59D890)
-void TRIBE_Player::Load_59D890(int fd, int a2, float ver)
+void TRIBE_Player::Load_59D890(int fd, PTRINT a2, float ver)
 {
 #ifndef MATCHED_NATIVE
     Load_4AB2C0(fd, a2, ver);
@@ -2179,7 +2179,7 @@ void TRIBE_Player::Load_59D890(int fd, int a2, float ver)
 
 // relation (+0xD4) onto the +0x16C6 stance bytes (0 -> 4, 1 -> 3, 3 -> 2).
 MATCH_FUNC(0x59DAC0)
-void TRIBE_Player::LoadGated_59DAC0(int a1, int a2, int a3)
+void TRIBE_Player::LoadGated_59DAC0(int a1, PTRINT a2, int a3)
 {
     LoadGated_4AB660(a1, a2, a3);
     for (int i = 1; i < world_8c->player_count_48; i++) {
@@ -2631,7 +2631,7 @@ char TRIBE_Player::Cmd_59EE50(short id, int a2, int a3, int a4, int a5)
 
 // 0x59EF10 — command 0x65 for the +0x1A4 object when it is a building.
 MATCH_FUNC(0x59EF10)
-char TRIBE_Player::Cmd_59EF10(int a)
+char TRIBE_Player::Cmd_59EF10(PTRINT a)
 {
     TB5Obj* o = ((TB5Obj*)ADDR(selected_1a4));
     if (o && o->proto_08->type_04 == 0x50) {
@@ -3023,7 +3023,7 @@ void TRIBE_Player::AddCost_59FA00(short id)
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x59FA60)
-char TRIBE_Player::Can_59FA60(int id, PTRINT a, int b, int c)
+char TRIBE_Player::Can_59FA60(PTRINT id, PTRINT a, int b, int c)
 {
 #ifndef MATCHED_NATIVE
     return ((EJ_Player552*)this)->list_102c->CanAfford_590AFF(id, a, b, c);   // TRIBE_Player +0x102C
@@ -3441,7 +3441,7 @@ PTRINT TRIBE_Player::AddObject_5A0F60(void* obj, int a2, int a3)
 // 0x5A1020 — counterpart of 0x5A0F60: unregister from the view, base remove
 // (0x4AE880), then drop from the +0x1BD8 / +0x1C00 sets.
 MATCH_FUNC(0x5A1020)
-void TRIBE_Player::Remove_5A1020(TB5Obj* o, int a2, int a3, int a4)
+void TRIBE_Player::Remove_5A1020(TB5Obj* o, int a2, int a3, PTRINT a4)
 {
     if (view_1068 && o->proto_08->class_16 != 11 && o->id_04 >= 0)
         view_1068->Remove_44(o->id_04);
@@ -3485,7 +3485,7 @@ void TRIBE_Player::BuildWall_5A1150(int a1, int a2, int a3, int a4, int a5, int 
 }
 
 MATCH_FUNC(0x5A11B0)
-void TRIBE_Player::M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+void TRIBE_Player::M_5A11B0(int a1, int a2, int a3, int a4, int a5, PTRINT a6, int a7)
 {
     if (view_1068) {
         view_1068->list_104.M_550600(a1, a2, a3, a4, a5, a6, a7);
@@ -3495,7 +3495,7 @@ void TRIBE_Player::M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int 
 }
 
 MATCH_FUNC(0x5A1210)
-void TRIBE_Player::M_5A1210(int a1, int a2)
+void TRIBE_Player::M_5A1210(PTRINT a1, int a2)
 {
     if (view_1068)
         view_1068->list_104.BindUnit_550380(a1, a2);
@@ -3662,7 +3662,7 @@ int TRIBE_Player::Load_5A19A0()
 }
 
 MATCH_FUNC(0x5A19C0)
-void TRIBE_Player::Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6)
+void TRIBE_Player::Notify_5A19C0(PTRINT a1, int a2, int code, PTRINT a4, int a5, int a6)
 {
     switch (code) {
     case 0x201:
@@ -3753,7 +3753,7 @@ int TRIBE_Player::M_5A1CD0(int a)
 // 0x5A1CF0 — when the +0x1068 view exists, call the embedded +0x1658 object's
 // setup with a2 and then its two-argument update with (a1, a2).
 MATCH_FUNC(0x5A1CF0)
-void TRIBE_Player::Track_5A1CF0(int a1, int a2)
+void TRIBE_Player::Track_5A1CF0(int a1, PTRINT a2)
 {
     if (view_1068) {
         view_1068->obj_1658.M_5603C0(a2);
@@ -3767,7 +3767,7 @@ void TRIBE_Player::Track_5A1CF0(int a1, int a2)
 // V_40 forward, 0x1F9 disband, 0x202 spot/detask (inner switch on a4), 0x207
 // scatter, 0x209/0x20A adds, 0x20D the +0x1658 setup. Cases in body order.
 MATCH_FUNC(0x5A1D30)
-void TRIBE_Player::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
+void TRIBE_Player::M_5A1D30(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
 {
     TB5Obj* o = ((TB5Obj*)world_8c->GetObject_5EA420(a1));
     if (!(a3 == 0x20a || a3 == 0x72 || a3 == 0x73 || a3 == 0x74 || a3 == 0x75 ||
@@ -3884,7 +3884,7 @@ void TRIBE_Player::AddSN_5A2310(int a1, int a2, int a3)
 
 // 0x5A2340 — replace the +0x84 object (0x5C3090 ctor).
 MATCH_FUNC(0x5A2340)
-void TRIBE_Player::New84_5A2340(int a1, int a2, int a3)
+void TRIBE_Player::New84_5A2340(int a1, PTRINT a2, int a3)
 {
     score_84 = (new TB5Obj84(this, a1, a2, a3));
 }
@@ -4034,7 +4034,7 @@ void TRIBE_Player::Flags_5A2640()
 // 2026-12-23 wave 12, agent K (2): 6300 bodies. Ablation: removing almost any one live range (`kind = 7;` for one) flips the
 // reload order to the original's, so it is a count, not a place; neutral rewrites all give one and the same code.
 WIP_FUNC(0x5A2800)
-int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help)
+int TRIBE_Player::GetHelp_5A2800(int a1, PTRINT a2, int a3, int a4, int a5, int* cursor, int* help)
 {
 #ifndef MATCHED_NATIVE
     T5A2800Self* self = (T5A2800Self*)this;
@@ -4994,7 +4994,7 @@ void TRIBE_Gaia::Added_5A46E0(S622368Ent* e, int a2, int a3)
 // 0x5A4750 — object removed: drop a type-0x7E object from the +0x1C5C list,
 // then the base handler (0x5A1020).
 MATCH_FUNC(0x5A4750)
-void TRIBE_Gaia::Removed_5A4750(S622368Ent* e, int a2, int a3, int a4)
+void TRIBE_Gaia::Removed_5A4750(S622368Ent* e, int a2, int a3, PTRINT a4)
 {
     if (e->rec_8->id_10 == 0x7e)
         list_1C5C->Remove_499DD0(e, 0);

@@ -11,7 +11,7 @@
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 extern float g_save_version_6611fc;                                      // save-file version
 
@@ -172,7 +172,7 @@ void C_vt621ECC::Remove_49A310(TArrItem* p, TArrItem** slot)
 }
 
 MATCH_FUNC(0x49A3A0)
-void C_vt621ECC::LoadItem_49A3A0(unsigned char kind, int fd, int a3)
+void C_vt621ECC::LoadItem_49A3A0(unsigned char kind, int fd, PTRINT a3)
 {
 #ifndef MATCHED_NATIVE
     switch (kind) {

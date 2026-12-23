@@ -207,7 +207,7 @@ C_vt61ECBC_447C10::~C_vt61ECBC_447C10()
 // close; picking a list line (1) copies its text into the edit box, double
 // click (3) or OK accepts. Unknown sources go to the panel base 0x4A1BE0.
 // local view kept: 0x4A1BE0 lives on the panel base header shared by most TUs.
-class S447D10Base { public: int Forward_4A1BE0(PTRINT src, PTRINT code, int a3, int a4); };
+class S447D10Base { public: int Forward_4A1BE0(PTRINT src, PTRINT code, int a3, PTRINT a4); };
 MATCH_FUNC(0x447D10)
 int TRIBE_Dialog_Address_List::Handle_447D10(int src, int code, int a3, int a4)
 {

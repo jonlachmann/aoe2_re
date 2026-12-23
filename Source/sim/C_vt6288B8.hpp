@@ -75,7 +75,7 @@ public:
     float world_x_50;                    // +0x50
     float world_y_54;                    // +0x54
 
-    TRIBE_Action_Hunt* Init_5433C0(int a1, RGE_Task* a2, float x, float y, float z);
+    TRIBE_Action_Hunt* Init_5433C0(PTRINT a1, RGE_Task* a2, float x, float y, float z);
     void Save_543420(int file);                  // slot +0x14
     int Stop_544990();                              // slot +0x2C
     int Work_5449D0(class RGE_Action_Object* o, float x, float y, float z);   // slot +0x30

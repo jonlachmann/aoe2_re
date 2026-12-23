@@ -150,7 +150,7 @@ public:
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 class B_571B70 {                     // AI module base: ctor 0x4119E0, dtor 0x411A30
 public:
     B_571B70(int a4, int player);
@@ -568,12 +568,12 @@ public:
 
     int Pick_57B190(int);
     int PickNear_57B420(int, S576120Pt*, int);
-    void Drop_57BE80(int, int);
+    void Drop_57BE80(PTRINT, int);
     void Step_57BAC0();
     void Hit_57BF70(int, int);
     int Try_57C0D0(int, int);
     PTRINT Add_580950(int);
-    void Add_580A20(int);
+    void Add_580A20(PTRINT);
     int Update_576120(unsigned long t0, unsigned long limit);
 };
 

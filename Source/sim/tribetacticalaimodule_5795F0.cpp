@@ -55,7 +55,7 @@ extern char g_str_no_target_659c64[];
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 #endif
 
 // 0x573360 — destructor of the tactical AI module: disband every group
@@ -389,7 +389,7 @@ static inline void SetGroupTarget(T629C5CGroup* g, float x, float y, float z)
 typedef void (__cdecl *Log0Fn_629C5C)(void*, const char*);
 
 // 0x580180 — nonzero test on the helper result.
-extern PTRINT __stdcall sub_5800B0(int a1);
+extern PTRINT __stdcall sub_5800B0(PTRINT a1);
 
 // The influence grid (C_vt620BF8) painted by 0x580290.
 class T580290Map {
@@ -676,7 +676,7 @@ int TribeTacticalAIModule::Get_5795F0()
 }
 
 MATCH_FUNC(0x579600)
-void TribeTacticalAIModule::Detask_579600(int id)
+void TribeTacticalAIModule::Detask_579600(PTRINT id)
 {
     if (id == -1) {
         ((FnLog579600)sub_411630)(this, "ERROR DETASKING Unit #%d!", id);
@@ -805,7 +805,7 @@ void TribeTacticalAIModule::SetSn_579660(int i, int v)
 #define Type579AF0(o) ((RGE_Master_Static_Object*)(o)->master_08)
 #endif
 MATCH_FUNC(0x579AF0)
-void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, int other, int a5, int a6)
+void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, PTRINT other, int a5, int a6)
 {
 #ifndef MATCHED_NATIVE
     RGE_Action_Object* o = player_f4->retask_5278->objects_8c->GetObject_5EA420(id);
@@ -1339,7 +1339,7 @@ void S57BAC0::Step_57BAC0()
 
 // 0x57BE80 — queue order 0x2C2 for one unit.
 MATCH_FUNC(0x57BE80)
-int TribeTacticalAIModule::Order_57BE80(int id, int target)
+int TribeTacticalAIModule::Order_57BE80(PTRINT id, int target)
 {
     C_vt629C5C_World* w = player_f4->info_f0;
     w->Order_30(w->id_9c, id, 0x2c2, -1, -1, -1.0f, -1.0f, -1.0f, -1.0f, 1, 0, target);
@@ -1722,7 +1722,7 @@ int TribeTacticalAIModule::Mark_57D2A0(int id, int flag)
 
 // 0x57D3D0 — as 0x57D2A0 with a fallback point; flag = unit already in +0xF8.
 MATCH_FUNC(0x57D3D0)
-void TribeTacticalAIModule::Mark_57D3D0(int id, float x, float y)
+void TribeTacticalAIModule::Mark_57D3D0(PTRINT id, float x, float y)
 {
     list_cc8.AddUnique(id);
     int found = 0;
@@ -1742,7 +1742,7 @@ void TribeTacticalAIModule::Mark_57D3D0(int id, float x, float y)
 // 0x57D520 — remember the unit (and, with flag 1, list it in +0x108 and drop
 // its tracked record), then queue order 0x2C1 to (x, y).
 MATCH_FUNC(0x57D520)
-int TribeTacticalAIModule::Send_57D520(int id, float x, float y, int flag)
+int TribeTacticalAIModule::Send_57D520(PTRINT id, float x, float y, int flag)
 {
     list_cc8.AddUnique(id);
     if (flag == 1) {
@@ -1772,7 +1772,7 @@ int TribeTacticalAIModule::Assign_57D730(int id, int b, float x, float y)
 // 2026-12-23 wave 11: MATCH (3 -> 0): waypoints read as p[i] (not a walked pointer) and the percentage in a `pct` local, as in
 // 0x57DBE0; plain list_cc8.AddUnique like the siblings (the old AddU/Grow helpers were not needed).
 MATCH_FUNC(0x57D850)
-int TribeTacticalAIModule::Order_57D850(int id, float x, float y, int target, int owner, PTRINT a, int b,
+int TribeTacticalAIModule::Order_57D850(int id, float x, float y, PTRINT target, int owner, PTRINT a, int b,
     int c, int d, int e)
 {
 #ifndef MATCHED_NATIVE
@@ -1840,7 +1840,7 @@ int TribeTacticalAIModule::Order_57DBE0(int id, float x, float y)
 // 0x57DD40 — forget a unit: drop it from +0x108 and its tracked record; a
 // unit busy with action 0x261/0x265 also leaves its kind count (+0xCE8).
 MATCH_FUNC(0x57DD40)
-void TribeTacticalAIModule::Forget_57DD40(int id)
+void TribeTacticalAIModule::Forget_57DD40(PTRINT id)
 {
     list_108.RemoveValue(id);
     RemoveRec_580A20(id);
@@ -2472,7 +2472,7 @@ int TribeTacticalAIModule::RemoveUnit_580060(int unit)
 }
 
 MATCH_FUNC(0x5800B0)
-T629C5CGroup* TribeTacticalAIModule::FindGroup_5800B0(int unit)
+T629C5CGroup* TribeTacticalAIModule::FindGroup_5800B0(PTRINT unit)
 {
     T629C5CGroup* g;
     for (g = groups_a1c.next_38; g != &groups_a1c && g; g = g->next_38) {
@@ -2609,7 +2609,7 @@ void TribeTacticalAIModule::EndAttackDelay_580680(int id)
 // 10..25 step 5 register, but its use in case 5 is a multiply temp (`lea ecx,[eax+ebp]`). The distance is
 // measured from u, not from the 0x6D object (the slots had hidden that).
 MATCH_FUNC(0x5806B0)
-int TribeTacticalAIModule::Locate_5806B0(int id, int* xy)
+int TribeTacticalAIModule::Locate_5806B0(PTRINT id, int* xy)
 {
     RGE_Static_Object* u = (RGE_Static_Object*)player_f4->Get_410F20(id);
     if (!u)
@@ -2679,7 +2679,7 @@ int TribeTacticalAIModule::Locate_5806B0(int id, int* xy)
 // 0x580920 — scan the +0x564 table of 0x18-byte strategic-number records for
 // the id at +0x00; 0x32 entries; return the record pointer or null.
 MATCH_FUNC(0x580920)
-TB5Rec40E4* TB5View40E4::FindSN_580920(int id)
+TB5Rec40E4* TB5View40E4::FindSN_580920(PTRINT id)
 {
     for (int i = 0; i < 0x32; ++i) {
         if (rec_564[i].id_00 == id)
@@ -2716,7 +2716,7 @@ T629C5CRec* TribeTacticalAIModule::AddRec_580950(int id)
 }
 
 MATCH_FUNC(0x580A20)
-int TribeTacticalAIModule::RemoveRec_580A20(int id)
+int TribeTacticalAIModule::RemoveRec_580A20(PTRINT id)
 {
     if (id == -1) {
         ((Log0Fn_629C5C)sub_411630)(this, "ERROR removing gatherer id -1.");

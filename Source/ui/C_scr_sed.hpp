@@ -336,8 +336,8 @@ public:
     // Control factories (0x506290..0x507100, 0x513970/0x513A00): create one
     // control on `parent` into *out through the panel_ez creators; 0 on failure.
     int MakeButton_506290(TPanel* parent, void* out, int text, int a4);  // button
-    int M_5062E0(TPanel* parent, void* out, const char* text, int a4, int a5, int a6);
-    int MakeLabel_5063B0(TPanel* parent, void* out, int text);          // label
+    int M_5062E0(TPanel* parent, void* out, const char* text, PTRINT a4, PTRINT a5, PTRINT a6);
+    int MakeLabel_5063B0(TPanel* parent, void* out, PTRINT text);          // label
     int MakeText_506400(TPanel* parent, void* out, const char* text);  // text
     int M_506450(TPanel* parent, void* out, const char* text, int max,
                  int a5, int a6, int a7);                             // edit box

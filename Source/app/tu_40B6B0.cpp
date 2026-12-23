@@ -42,7 +42,7 @@ int SamePos_40B600(const C_vt61D380* a, const C_vt61D380* b);
 // each list's nodes (name + 13 fields; new 0x40B540 node + setters, linked
 // at the tail); the second list's count comes after the first list.
 // The per-loop locals are block-scoped: each loop gets its own slot layout.
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 class N40B7D0 {
 public:
     N40B7D0(float x, float y, float z, float a4, float a5, float a6, int a7, char* name);   // 0x40B540

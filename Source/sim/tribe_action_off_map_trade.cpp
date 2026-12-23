@@ -10,10 +10,10 @@
 // 0x547830 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x628D40, code 0x83; reads +0x40 and +0x44.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class T547830Action {
 public:
-    T547830Action(int file, int unit, int a3);
+    T547830Action(int file, PTRINT unit, int a3);
     ~T547830Action();
     virtual void V0();
     short code_04;                // +0x04
@@ -23,7 +23,7 @@ public:
 };
 class C_vt628D40_547830 : public T547830Action {
 public:
-    C_vt628D40_547830(int file, int unit);
+    C_vt628D40_547830(int file, PTRINT unit);
 };
 #endif
 
@@ -125,7 +125,7 @@ public:
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547830)
-C_vt628D40_547830::C_vt628D40_547830(int file, int unit)
+C_vt628D40_547830::C_vt628D40_547830(int file, PTRINT unit)
     : T547830Action(file, unit, 1)
 {
     code_04 = 0x83;
@@ -135,7 +135,7 @@ C_vt628D40_547830::C_vt628D40_547830(int file, int unit)
 #endif
 
 MATCH_FUNC(0x5478B0)
-TRIBE_Action_Off_Map_Trade* TRIBE_Action_Off_Map_Trade::Init_5478B0(int a1, RGE_Task* a2, float a3, float a4, float a5)
+TRIBE_Action_Off_Map_Trade* TRIBE_Action_Off_Map_Trade::Init_5478B0(PTRINT a1, RGE_Task* a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = a2;
@@ -150,7 +150,7 @@ TRIBE_Action_Off_Map_Trade* TRIBE_Action_Off_Map_Trade::Init_5478B0(int a1, RGE_
 
 // 0x547900 — helper then two subobject appends at +0x40 and +0x44.
 MATCH_FUNC(0x547900)
-void TRIBE_Action_Off_Map_Trade::Save_547900(int a1)
+void TRIBE_Action_Off_Map_Trade::Save_547900(PTRINT a1)
 {
     Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 4);

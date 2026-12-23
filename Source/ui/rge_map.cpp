@@ -16,7 +16,7 @@
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x47B730 — load constructor: read the 0x9158-byte map block from fd, then
@@ -2392,7 +2392,7 @@ char RGE_Map::Flip_47F9F0(char horiz)
 // rand) logged and kept in +0x50, blank w x h map, then generate; the world
 // state byte +0x29 reads 3 meanwhile.
 MATCH_FUNC(0x47FC30)
-void RGE_Map::RandomMap_47FC30(int w, int h, int a3, int a4)
+void RGE_Map::RandomMap_47FC30(int w, int h, PTRINT a3, int a4)
 {
     RGE_Game_World* wd = world_8ee8;
     char old = wd->game_state_29;

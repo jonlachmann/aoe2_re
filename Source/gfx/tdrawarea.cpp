@@ -176,7 +176,7 @@ extern void __cdecl sub_4BE860(int fd);                            // rge close
 
 // 0x462110 — load the translucency tables from `name` (remembered at +0x104).
 extern int __cdecl sub_4BE760(char* name, int flags);              // rge open (read)
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);          // rge read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);          // rge read
 typedef int(__cdecl* Sprintf3s_462110)(char*, char*, char*);
 
 

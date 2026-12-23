@@ -46,7 +46,7 @@ public:
 
 #ifndef MATCHED_NATIVE
 // 0x41A280 — load: base 0x526FD0(fd, a2), object kind 0x14, then +0xA4.
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 #endif
 
 // 0x41A2C0 — slot +0x24 update override: base update 0x529640, then the
@@ -508,7 +508,7 @@ void C_cluster_41A150::M_41A150()
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41A160)
-T_41A160::T_41A160(int fd, int a2, int a3)
+T_41A160::T_41A160(int fd, PTRINT a2, int a3)
     : B41A160(fd, a2, 0)
 {
     if (a3)
@@ -520,7 +520,7 @@ T_41A160::T_41A160(int fd, int a2, int a3)
 // 0x41A1D0 — copy-ctor style init: base 0x526B00(a1..a5), clear +0xA4, then
 // 0x52C190(0).
 MATCH_FUNC(0x41A1D0)
-void RGE_Animated_Object::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
+void RGE_Animated_Object::Init_41A1D0(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
     Reinit_526B00(a1, a2, a3, a4, a5);
     field_a4 = 0;
@@ -547,7 +547,7 @@ int RGE_Animated_Object::Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41A280)
-int RGE_Animated_Object::Load_41A280(int fd, int a2)
+int RGE_Animated_Object::Load_41A280(int fd, PTRINT a2)
 {
     Load_526FD0(fd, a2);
     field_4e = 0x14;

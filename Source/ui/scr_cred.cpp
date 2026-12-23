@@ -39,7 +39,7 @@ public:
                       int f0, int f4, int f8, char* text);
     virtual void Vt_00();
     int M_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
-                 int a10, int a11, int a12, int a13, int a14, int a15, int a16);
+                 PTRINT a10, int a11, int a12, int a13, int a14, int a15, PTRINT a16);
     void SetAlign_4BB9E0(int a1, int a2);
     void M_4BBA20(int a1);
     int SetTextResetTimer_4D6A50(char* text);

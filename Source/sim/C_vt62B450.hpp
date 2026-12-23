@@ -26,10 +26,10 @@ public:
     void* f_24;                   // +0x24 (deref)
     char pad_28[0x30 - 0x28];     // sizeof 0x30: new(0x30) before the ctors 0x59B830/0x59B870 in 0x5C8A00/0x5C8D40
     void Init_59B890();
-    TRIBE_Master_Player* Init_59B830(int a1);
+    TRIBE_Master_Player* Init_59B830(PTRINT a1);
     TRIBE_Master_Player* Init_59B870(int a1);
-    void Make_59B8A0(int a1, unsigned char type, int a3, int a4, short idx);
-    void Read_59BA00(int a1, unsigned char type, int a3, int a4, short idx);
+    void Make_59B8A0(int a1, unsigned char type, PTRINT a3, PTRINT a4, short idx);
+    void Read_59BA00(PTRINT a1, unsigned char type, PTRINT a3, PTRINT a4, short idx);
     TRIBE_Master_Player* D_59B850(int flags);   // 0x59B850 scalar deleting dtor
     TRIBE_Master_Player* Init_59BB70(int a1, int a2);
 };

@@ -18,7 +18,7 @@
 // 0x4781E0 (S4781E0, below). Callers: load ctors 0x474D10 / 0x476D20 /
 // 0x597CE0.
 
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
 typedef int (__cdecl* TMasterScanF1)(void* f, char* fmt, float* a);
 typedef int (__cdecl* TMasterScan8)(void* f, char* fmt, short*, short*, float*, short*, short*, short*, float*, short*);
@@ -315,7 +315,7 @@ TMasterLoad30_4772F0::TMasterLoad30_4772F0(int fd, RGE_Sprite** tbl2, RGE_Sound*
 #ifndef MATCHED_NATIVE
 // 0x477380 — type-30 text-read ctor (vtable 0x621110): range defaults, then read.
 MATCH_FUNC(0x477380)
-TMasterRead30_477380::TMasterRead30_477380(void* f, int a2, int a3, int a4, int rd)
+TMasterRead30_477380::TMasterRead30_477380(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TMasterReadBase20(f, a2, a3, a4)
 {
     RGE_Master_Moving_Object* self = (RGE_Master_Moving_Object*)this;

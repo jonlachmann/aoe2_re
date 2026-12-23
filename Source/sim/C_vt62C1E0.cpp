@@ -232,7 +232,7 @@ extern int g_65d3e4;
 extern char g_key_name_75fc60[];
 #endif // !MATCHED_NATIVE
 
-int __stdcall sub_5BB240(TRIBE_Game* a1, int a2, unsigned int a3, int a4, int a5);   // moved to Source/sim/tribe_game.cpp
+int __stdcall sub_5BB240(TRIBE_Game* a1, PTRINT a2, unsigned int a3, int a4, PTRINT a5);   // moved to Source/sim/tribe_game.cpp
 
 #ifdef MATCHED_NATIVE
 extern "C" int g_cvt_ctor41_hits = 0;   // proof counters for the native boot
@@ -288,7 +288,7 @@ static int vt62_slot28(void* obj, int a1, int a2, int a3, char* a4, int a5)
     (void)obj; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     return 0;
 }
-static int vt62_slot50(void* obj, int a1, int a2, int a3, int a4, int a5)
+static int vt62_slot50(void* obj, PTRINT a1, int a2, int a3, int a4, int a5)
 {
     return sub_5BB240((TRIBE_Game*)obj, a1, (unsigned int)a2, a3, a4 + a5);
 }

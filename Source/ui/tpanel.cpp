@@ -1769,7 +1769,7 @@ int TPanel::DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift)
 #pragma function(strlen)
 // 0x4A1BE0 — forward four arguments to the +0x40 parent's slot +0xC4.
 MATCH_FUNC(0x4A1BE0)
-int TPanel::Forward_4A1BE0(TPanel* who, PTRINT code, int id1, int id2)
+int TPanel::Forward_4A1BE0(TPanel* who, PTRINT code, int id1, PTRINT id2)
 {
     if (parent_40)
         return parent_40->Notify_C4(who, code, id1, id2);

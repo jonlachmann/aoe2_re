@@ -176,7 +176,7 @@ public:
     void SendResearch_58D9D0(int id, int a2, int a1, int a3);
     void SendStance_58DE90(short id, short a1, short a2);
     void SendWall_58DD40(int id, void* obj, int n, int a2, int a3, int a4, int a5, int a6, int a7);
-    void SendResearch_58D950(TB5Obj* o, int a);
+    void SendResearch_58D950(TB5Obj* o, PTRINT a);
     void SendDelete_58E080(TB5Obj* o);
     void SendAttackGround_58E0E0(TB5Obj** objs, short n, int a, int b);
     void Send109_58E230(TB5Obj** objs, short n, int a);
@@ -186,7 +186,7 @@ public:
     void SendBuild_58DA50(TB5Obj** objs, short n, short id, float x, float y, int a);
     void SendWall_58DBF0(TB5Obj** objs, short n, short id, int a2, int a3, int a4, int a5);
     void SendUnitOrder_58E4A0(TB5Obj** objs, short n, int a, int b, PTRINT c, float x, float y, int d);
-    void SendUnload_58E5E0(TB5Obj** objs, short n, int a, int b, int c, int d);
+    void SendUnload_58E5E0(TB5Obj** objs, short n, int a, int b, int c, PTRINT d);
     void SendSell_58E910(char player, unsigned char a, int obj);
     void SendBuy_58E950(char player, unsigned char a, int obj);
     void SendTownBell_58E9D0(TB5Obj* o, char c);
@@ -236,18 +236,18 @@ public:
 // AI resource-site tracker created at 0x59BE33 and stored at player +0x1674.
 #include "sim/S538660.hpp"
 
-class TB5List104 { public: void BindUnit_550380(PTRINT a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
+class TB5List104 { public: void BindUnit_550380(PTRINT a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, PTRINT a6, int a7); };
 class TB5Obj1658 {
 public:
     char pad_000[0x104];
     int doctrine_104;             // +0x104 (0x5A0640)
     int Get_562EE0(int index);    // goal value (0x5A0640)
     void Clear_55EB20(int a1, int a2);
-    void M_5603C0(int a1);
-    void Track_569DD0(int a1, int a2);
+    void M_5603C0(PTRINT a1);
+    void Track_569DD0(int a1, PTRINT a2);
     void M_408650(PTRINT a1);
     // 0x55E710 — append a cmd; the two trailing pointers are out/param refs.
-    int Spot_55E710(int a1, float a2, float a3, int* p4, int* p5);
+    int Spot_55E710(PTRINT a1, float a2, float a3, int* p4, int* p5);
     void M_55F910();
     void M_55F940();
     void Learn_565670(char* file);
@@ -268,12 +268,12 @@ public:
     V40(0) V40(1) V40(2) V40(3) V40(4) V40(5) V40(6) V40(7)
     V40(8) V40(9) V40(a) V40(b) V40(c) V40(d) V40(e) V40(f)
 #undef V40
-    virtual void V_40(int a1, int a2, int a3, int a4, int a5, int a6); // +0x40
-    void* FindGroup_5800B0(int a1);
+    virtual void V_40(PTRINT a1, int a2, int a3, PTRINT a4, int a5, int a6); // +0x40
+    void* FindGroup_5800B0(PTRINT a1);
     void Disband_57FCD0(int v);
-    void Mark_57D3D0(int a1, int a2, int a3);
-    void Detask_579600(int a1);
-    void ScatterFrom_583E60(int a1);
+    void Mark_57D3D0(PTRINT a1, int a2, PTRINT a3);
+    void Detask_579600(PTRINT a1);
+    void ScatterFrom_583E60(PTRINT a1);
     int Get_579640(int index);
     int Get_579580();             // total civilians (0x5A0640)
     int Get_579590(); int GetRecCount_5795A0(); int Get_5795B0(); int Get_5795C0(); int Get_5795D0();   // counts (0x5A1FC0)
@@ -285,7 +285,7 @@ public:
     TacticalAIGroup* group_f0;         // +0xF0 selected AI group
     char pad_f4[0x564 - 0xf4];
     TB5Rec40E4 rec_564[0x32];   // +0x564
-    TB5Rec40E4* FindSN_580920(int id);
+    TB5Rec40E4* FindSN_580920(PTRINT id);
 };
 // The AI player's modules (embedded at the offsets TB5View names them).
 class TB5Plan1030 {               // +0x1030 build / city plan module
@@ -340,7 +340,7 @@ public:
     int lastMs_5004;              // +0x5004 last update ms
     int aveMs_5008;               // +0x5008 average update ms
     void M_56BC40(int arg);      // entry wrapper for the +0x40E4 sub-object
-    int Add_56BDF0(int a1, int a2, int a3);
+    int Add_56BDF0(PTRINT a1, PTRINT a2, int a3);
     int Notify_56BE30(int a1, int a2, int a3, int a4, int a5);
 };
 // Formation group returned by the world's 0x5EB0F0 (0x5A0640).
@@ -354,7 +354,7 @@ public:
 class TB5Obj84 {
 public:
     TB5Obj84(void* owner);        // 0x5C30C0
-    TB5Obj84(void* owner, int a1, int a2, int a3);   // 0x5C3090
+    TB5Obj84(void* owner, int a1, PTRINT a2, int a3);   // 0x5C3090
     int Sum_5D1ED0(int i); int Last_5D1F00(int i); int Best_5D1F20(int i); PTRINT M_4A2060();   // scores (0x5A1FC0)
     char pad[0x28];
 };
@@ -404,8 +404,8 @@ public:
     virtual void M_5A10E0(int a1);                                                   // +0x154
     virtual void Build_5A10F0(int a1, int a2, int a3, int a4, int a5);                   // +0x158
     virtual void BuildWall_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7);   // +0x15C
-    virtual void M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);   // +0x160
-    virtual void M_5A1210(int a1, int a2);                                           // +0x164
+    virtual void M_5A11B0(int a1, int a2, int a3, int a4, int a5, PTRINT a6, int a7);   // +0x160
+    virtual void M_5A1210(PTRINT a1, int a2);                                           // +0x164
     virtual void Train_5A1240(int a1, int a2, int a3);                                   // +0x168
     virtual void Slot_16C(int a, int b, int c, int d);                               // +0x16C 5A12C0 M_5A12C0 (shared stub)
     virtual void M_5A1270(int a1, int a2, int a3, int a4);                           // +0x170
@@ -415,7 +415,7 @@ public:
     virtual void BuySpies_5A12F0();                                                         // +0x180
     virtual void Slot_184(int a1, int a2, int a3, int a4, int a5);                   // +0x184 5A1310 M_5A1310 (shared stub)
     virtual void Slot_188(int a1, int a2, int a3, int a4, int a5);                   // +0x188 5A1310 M_5A1310 (shared stub)
-    virtual void M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6);           // +0x18C
+    virtual void M_5A1D30(PTRINT a1, int a2, int a3, int a4, int a5, int a6);           // +0x18C
     virtual int Slot_190(int unused);                                                // +0x190 5A4790 M_5A4790 (UnitAIModule::M_5A4790)
 
     TB5Tech* tech_102c;           // +0x102C
@@ -494,9 +494,9 @@ public:
     void LoadGated_4AB660(int a1, PTRINT a2, int a3);
     void Save_59D800(int fd);
     void Save_59CE70(int fd);
-    void LoadGated_59DAC0(int a1, int a2, int a3);
+    void LoadGated_59DAC0(int a1, PTRINT a2, int a3);
     int TotalCost_5A0270(short id);
-    void New84_5A2340(int a1, int a2, int a3);
+    void New84_5A2340(int a1, PTRINT a2, int a3);
     int M_5A5270(int id);
     char M_5A52C0(TB5Obj* o);
     char M_5A5310(TB5Obj* o);
@@ -524,7 +524,7 @@ public:
     char Cmd_59ED30(short id, float x, float y, int a4);
     char Cmd_59EE50(short id, int a2, int a3, int a4, int a5);
     char CmdOrder_4AE130(TB5Obj* o, int a2, int a3);
-    char Cmd_59EF10(int a);
+    char Cmd_59EF10(PTRINT a);
     char Cmd_59EF50(TB5Obj* o);
     char Cmd_59EF90(int a);
     char Cmd_59F000(int a, int b);
@@ -543,7 +543,7 @@ public:
     void Start_59FD70();
     void AddCost_5A01F0(short id, int a2, class T5A01F0Out* out, int a4);
     void InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5);
-    void Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6);
+    void Notify_5A19C0(PTRINT a1, int a2, int code, PTRINT a4, int a5, int a6);
     void SetA_5A4800(short index, unsigned char v);   // b_16cf[index] = v
     void SetB_5A4820(short index, unsigned char v);   // b_16d8[index] = v
     int M_5A4A60(short idx, char b, char code, short a4, void* a5);   // stub: returns 1
@@ -562,17 +562,17 @@ public:
     int GetSN_5A0EB0(int a);
     int Notify_5A0F30(int a1, int a2, int a3, int a4, int a5);
     PTRINT AddObject_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
-    void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
+    void Remove_5A1020(TB5Obj* o, int a2, int a3, PTRINT a4);
     void M_5A1310(int a1, int a2, int a3, int a4, int a5);
     void SetStance_5A1370(int a1, int a2);
     int M_5A1CD0(int a);
-    void Track_5A1CF0(int a1, int a2);
+    void Track_5A1CF0(int a1, PTRINT a2);
     void M_5A12C0(int a, int b, int c, int d);
     void New84_5A23B0();
     void AddSN_5A2310(int a1, int a2, int a3);
     void SetAttr_5A2410(short attr, float v);
     void AddAttr_5A2480(short attr, float v, char flag);
-    int GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help);
+    int GetHelp_5A2800(int a1, PTRINT a2, int a3, int a4, int a5, int* cursor, int* help);
     void Notify_5A3400(int a1, int a2, int a3, int a4);
     void Notify_5A3480(int a1, int a2, int a3, int a4);
     void Notify_5A3500(int a1, int a2, int a3, int a4);
@@ -597,13 +597,13 @@ public:
     void Flags_5A2640();          // 0x5A2640 selection class flags
     void SetState_59E1F0(char st);
     void Load_4AB2C0(int fd, PTRINT a2, float ver);
-    void Load_59D890(int fd, int a2, float ver);
+    void Load_59D890(int fd, PTRINT a2, float ver);
     void LoadObjs_59DB40(int fd);
     void LoadMaster_59DF30(int fd, short i, char kind, PTRINT a, PTRINT b);
     TB5Obj* Create_59CD30(float x, float y, float z, short id, unsigned char state, float hp);
     void SetStance_5A47A0(short p, char v);   // moved from RGE_Player (rename.py)
     char Can_59F980(int id, float f, int b);   // moved from RGE_Player (rename.py)
-    char Can_59FA60(int id, PTRINT a, int b, int c);   // moved from RGE_Player (rename.py)
+    char Can_59FA60(PTRINT id, PTRINT a, int b, int c);   // moved from RGE_Player (rename.py)
     int ViewX_5A5B10();   // moved from RGE_Player (rename.py)
     int ViewY_5A5B50();   // moved from RGE_Player (rename.py)
 };

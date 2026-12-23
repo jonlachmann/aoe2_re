@@ -7,7 +7,7 @@
 // 0x4095A0 / 0x409600, vptr 0x628E24, code 0x7C; tell the unit's sound
 // object 0x2DB/0x277. Saves before 10.27 lack the +0x2C progress.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T548120Sound {
 public:
@@ -21,7 +21,7 @@ public:
 class T548120Action {
 public:
     T548120Action(T548120Unit* unit, int a2);
-    T548120Action(int file, int unit, int a3);
+    T548120Action(int file, PTRINT unit, int a3);
     ~T548120Action();
     virtual void V0();
     short code_04;                // +0x04
@@ -35,10 +35,10 @@ public:
 };
 class C_vt628E24_548120 : public T548120Action {
 public:
-    C_vt628E24_548120(int file, int unit);
+    C_vt628E24_548120(int file, PTRINT unit);
 };
 MATCH_FUNC(0x548120)
-C_vt628E24_548120::C_vt628E24_548120(int file, int unit)
+C_vt628E24_548120::C_vt628E24_548120(int file, PTRINT unit)
     : T548120Action(file, unit, 1)
 {
     code_04 = 0x7c;

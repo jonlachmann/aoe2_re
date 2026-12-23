@@ -182,7 +182,7 @@ public:
     void DebugDraw_46BC20();
     void Refresh_46CE10(char force);   // 0x46CE10 recompute the group statistics
     void M_46D7B0(float k);
-    void M_4701F0(int id, int i, struct TFormSlot* s);
+    void M_4701F0(int id, PTRINT i, struct TFormSlot* s);
     int AttackStep_4712D0(int* done);   // 0x4712D0 per-tick attack step
     void Sort_46FCC0(int* ids, int n);   // 0x46FCC0 ids by distance to +0x04 -> 0x66D9C8 count, 0x66D9CC ids
     int M_46BB90();
@@ -197,9 +197,9 @@ public:
     int RecId_46C530(int id);
     int RecField8_46C690(int id);
     Vector3 RecPos_46C6C0(int id);
-    int Clear_46C730(int i);
+    PTRINT Clear_46C730(PTRINT i);
     int* Count_46C750(PTRINT i);
-    int InRange_46C770(int id, int targetId);
+    int InRange_46C770(int id, PTRINT targetId);
     void AdoptStance_46C910(int stance);
     void ClearStance_46C950();
     void M_46C980(int stance);
@@ -211,7 +211,7 @@ public:
     int Reset_46E290();
     int Index_472440(int id);
     void M_46AED0(int a1, int stance);
-    void M_472970(int a);
+    void M_472970(PTRINT a);
     void FillInf_472A70();
     void HaltMembers_470D00();
     void Disband_46BF90();
@@ -225,9 +225,9 @@ public:
     void Reset_471BE0();
     void StopDropped_471C30();
     void Path_471CB0();
-    void Order_471E30(int* ids, int n, int targetId, int remove);
+    void Order_471E30(int* ids, int n, PTRINT targetId, int remove);
     void Order_471F60(TFormSaved* L, int* ids, int n);
-    void MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId, int* ids, int n);
+    void MoveToSlots_472170(C_cluster_465B10* f, int mode, PTRINT targetId, int* ids, int n);
     void HandOver_472380(RGE_Action_Object* target);
     void PickResponders_46F7B0(RGE_Action_Object* target);
     int Grow_472470(int n);
@@ -243,14 +243,14 @@ public:
     int M_46E890();
     int IsResponder_46F770(int id);
     void Load_46F530(int fd);
-    void Attack_46FA60(int a1, int busy, int targetId, int a4, int a5);
+    void Attack_46FA60(int a1, int busy, PTRINT targetId, int a4, int a5);
     void FireEvents_46FB80();
     int AddEvent_46FC10(int type, int a2, int a3, Vector3* pos, unsigned time);
     void SetFormation_46FDE0(TFormSaved* L);
     void Rotate_48A010(int a);
     void RandTimer_472820();
     void Nearest_472840();
-    int Add_46BCE0(int id, int a);
+    int Add_46BCE0(int id, PTRINT a);
     int SetRadii_4885E0(float a, float b);
     void SetPeriod_488640(float v);
     void ResetOrder_488710();

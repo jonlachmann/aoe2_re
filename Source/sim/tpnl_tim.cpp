@@ -47,7 +47,7 @@ public:
 };
 class C_tpnl_tim_5AC2E0 : public C_tpnl_tim_Base {
 public:
-    C_tpnl_tim_5AC2E0(int a1, int a2);
+    C_tpnl_tim_5AC2E0(PTRINT a1, PTRINT a2);
     virtual void Delete_00();
     int font_f8;                 // +0xF8 font
     int color_fc;                 // +0xFC color
@@ -74,7 +74,7 @@ public:
 };
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5AC2E0)
-C_tpnl_tim_5AC2E0::C_tpnl_tim_5AC2E0(int a1, int a2)
+C_tpnl_tim_5AC2E0::C_tpnl_tim_5AC2E0(PTRINT a1, PTRINT a2)
 {
     field_80 = 0;
     font_f8 = *(int*)g_game_6645c4->Font_41F6A0(0xb);

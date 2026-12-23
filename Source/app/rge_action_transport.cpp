@@ -103,7 +103,7 @@ extern void sub_409630();
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 #include "sim/C_vt627094.hpp"   // folded: T406330Data, U_409BD0
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 // The move-to actor as the load ctor 0x401000 sees it: its master record and 0x529B60.
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
@@ -222,7 +222,7 @@ class U401930;
 // load, as methods of the base-action model RGE_Action_Attack (formerly view S409600).
 // 0x409600 — base constructor: default fields, vtable, optional hook.
 extern char g_vt_61D2C0f;
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_flt_9_92_61c718;
 extern float g_save_version_6611fc;
 #include "sim/C_vt627094.hpp"   // folded: W409600
@@ -242,7 +242,7 @@ extern float g_save_version_6611fc;
 #endif
 
 MATCH_FUNC(0x408ED0)
-RGE_Action_Transport* RGE_Action_Transport::Init_408ED0(int a1, int a2)
+RGE_Action_Transport* RGE_Action_Transport::Init_408ED0(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61D1D8;

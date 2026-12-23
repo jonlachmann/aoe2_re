@@ -62,12 +62,12 @@ class RGE_Game_World;
 class RGE_Path_Finder {
 public:
     unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r,
-                              int target, float* len, int a9, int a10,
+                              PTRINT target, float* len, int a9, int a10,
                               TPtList_4A6E60* path, char a12);   // A* tile search
     bool Trace_4A9710(RGE_Static_Object* u, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
     void SetVt_4A8310();
     bool Init_4A8320(int a1, int a2, PTRINT a3, PTRINT a4);
-    RGE_Path_Finder* Hook_4A8240(int a1, int a2, int a3, int a4, int a5);
+    RGE_Path_Finder* Hook_4A8240(int a1, int a2, int a3, PTRINT a4, PTRINT a5);
     bool Blocked_4A9680(int x, int y, int* ids, int n);
     void CopyIds_4A9A00(TIdSet_4A9A00* set);
 

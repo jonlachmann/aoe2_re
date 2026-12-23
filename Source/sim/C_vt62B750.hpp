@@ -2,6 +2,7 @@
 // Partial reconstructed layout: the clear loop covers the dword tail beginning
 // at 0x1C40. The rest of this large class remains in the evidence skeleton.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "C_vt62B5A0.hpp"
@@ -49,6 +50,6 @@ public:
     int* ClearTail_5A46C0();
     void Update_5A46A0();                                  // 0x5A46A0
     void Added_5A46E0(S622368Ent* e, int a2, int a3);      // 0x5A46E0
-    void Removed_5A4750(S622368Ent* e, int a2, int a3, int a4); // 0x5A4750
+    void Removed_5A4750(S622368Ent* e, int a2, int a3, PTRINT a4); // 0x5A4750
     TRIBE_Gaia* D_5A4330(int flags);   // 0x5A4330 scalar deleting dtor
 };

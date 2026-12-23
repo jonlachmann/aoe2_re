@@ -8,11 +8,11 @@
 class S472AA0Base {
 public:
     char pad_00[0x1c];
-    S472AA0Base(int a1, int a2);
+    S472AA0Base(int a1, PTRINT a2);
     ~S472AA0Base();
 };
 class C_539A60 : public S472AA0Base {
 public:
-    C_539A60(int a1, int a2);
+    C_539A60(int a1, PTRINT a2);
     void InitHotkeys_539B00(PTRINT a1);
 };

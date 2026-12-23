@@ -79,7 +79,7 @@ public:
     int Save_56FF90(int fd);
     int Remove_5707E0(int id);
     void Update_570150(TribeTacticalAIModule* ai);
-    int Has_570A70(int id);
+    int Has_570A70(PTRINT id);
     int NthUnit_570AA0(int n);
     int Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player, int task, int force);
     int Check_571540(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player);

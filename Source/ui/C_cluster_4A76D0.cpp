@@ -52,7 +52,7 @@ static inline RGE_Game_World* World_4A7720() { return g_game_6645c4->world_41C; 
 struct PList_4A7720 { char pad[0xc]; int count; char pad10[0xc]; int field_1c; };
 
 MATCH_FUNC(0x4A7720)
-int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, int targetId,
+int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, PTRINT targetId,
                        int* ids, int nids, PTRINT a7, int a8, PList_4A7720* path, float* weights,
                        char keepBounds, int a12)
 {
@@ -126,13 +126,13 @@ struct PQuad_4A7900 {
 struct PQuads_4A7900 { PQuad_4A7900* GetQuadtree_487370(RGE_Master_Static_Object* p); };
 class PFinder_4A7900 {
 public:
-    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, RGE_Static_Object* u, float r, int a7,
+    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, RGE_Static_Object* u, float r, PTRINT a7,
                               float* a8, int a9, int a10, PTRINT a11, int a12);
 };
 extern int g_path_pair_ids_66F640[2];
 extern "C" double __cdecl sqrt(double);
 MATCH_FUNC(0x4A7900)
-int __cdecl sub_4A7900(RGE_Static_Object* u, int id, Vector3 from, Vector3 to, float range,
+int __cdecl sub_4A7900(RGE_Static_Object* u, PTRINT id, Vector3 from, Vector3 to, float range,
                        float* len, int a7, int a8, char quick, int a9, char keepBounds)
 {
     RGE_Map* map = World_4A7720()->map_34;
@@ -235,7 +235,7 @@ struct PQuad_4A7CC0 {
 struct PQuads_4A7CC0 { PQuad_4A7CC0* GetQuadtree_487370(RGE_Master_Static_Object* p); };
 class PFinder_4A7CC0 {
 public:
-    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, PUnit_4A7CC0* u, float r, int a7,
+    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, PUnit_4A7CC0* u, float r, PTRINT a7,
                               float* a8, int a9, int a10, PTRINT a11, int a12);
 };
 // The length goes through a pointer getter: VC6 copies it with fld/fstp like
@@ -326,7 +326,7 @@ struct PQuad_4A8010 {
 struct PQuads_4A8010 { PQuad_4A8010* GetQuadtree_487370(RGE_Master_Static_Object* p); };
 class PFinder_4A8010 {
 public:
-    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, PUnit_4A8010* u, float r, int a7,
+    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, PUnit_4A8010* u, float r, PTRINT a7,
                               float* a8, int a9, int a10, PTRINT a11, int a12);
 };
 

@@ -23,7 +23,7 @@ public:
     RGE_Master_Missile_Object* D_476B90(int flags);
     int Copy_476D20(RGE_Master_Missile_Object* src);
     int Load_476D90(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
-    int Read_476E20(void* f, int a2, int a3, int a4);
+    int Read_476E20(void* f, PTRINT a2, PTRINT a3, int a4);
     int Load_476EC0(int fd, void** tbl, PTRINT a3, PTRINT a4);
     void Dtor_476F60();
     void* Make_476F70(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make

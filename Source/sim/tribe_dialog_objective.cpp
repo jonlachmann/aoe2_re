@@ -338,7 +338,7 @@ int TRIBE_Dialog_Objective::Action_58F080(TPanel* p, int a2, int a3, int a4)
 // yes/no box (string 0xC1D, 450x100) once; everything else goes to the
 // panel base dispatcher 0x4A0CD0.
 MATCH_FUNC(0x58F200)
-int TRIBE_Dialog_Objective::Input_58F200(int a1, unsigned a2, unsigned a3, int a4)
+int TRIBE_Dialog_Objective::Input_58F200(PTRINT a1, unsigned a2, unsigned a3, int a4)
 {
     if (a2 == 0x10 && f81c != 1) {
         f81c = 1;

@@ -79,7 +79,7 @@ void TEditPanel::ImmGetDefaultIMEWnd_5ED9FA()
 // Guest-only: the USER32/GDI32 imports are not in the native link.
 #ifndef MATCHED_NATIVE
 extern char s_edit_6536F8[];                                 // "edit"
-extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long l);
+extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, UPTRINT w, long l);
 
 // 0x4B4400 — copy the window text (0x4B3220) into out (n bytes, cleared)
 // without leading and trailing (multi-byte) spaces; returns out.

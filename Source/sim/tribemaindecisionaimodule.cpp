@@ -141,7 +141,7 @@ TribeMainDecisionAIModule* TribeMainDecisionAIModule::D_56AC10(int flags)
 #include <string.h>
 extern float g_save_version_6611fc;
 extern int g_664554;
-extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BE980(int fd, void* p, int n);
 class A56AC30 {
 public:
     void SetName_411540(int id, char* name);   // 0x411540
@@ -288,10 +288,10 @@ C_vt6299CC_56AFA0::~C_vt6299CC_56AFA0()
 
 // 0x56B080 — vtable slot +0x08: forward to each member subsystem's slot +0x08,
 // then the base (0x408650, empty).
-class Sub56B080 { public: virtual void v00(); virtual void v04(); virtual void V08(int a); };
+class Sub56B080 { public: virtual void v00(); virtual void v04(); virtual void V08(PTRINT a); };
 class T408650 { public: void Nop_408650(PTRINT a); };
 MATCH_FUNC(0x56B080)
-void TribeMainDecisionAIModule::Slot08_56B080(int a)
+void TribeMainDecisionAIModule::Slot08_56B080(PTRINT a)
 {
 #ifndef MATCHED_NATIVE
     ((Sub56B080*)((char*)this + 0x104))->V08(a);
@@ -694,7 +694,7 @@ public:
 // 0x56BB10 — register an object with the +0x40E4 and +0x1658 subsystems and
 // the base list (0x410CC0).
 MATCH_FUNC(0x56BB10)
-int TribeMainDecisionAIModule::Add_56BB10(int obj)
+int TribeMainDecisionAIModule::Add_56BB10(PTRINT obj)
 {
     if (obj == 0)
         return 0;
@@ -752,7 +752,7 @@ int TribeMainDecisionAIModule::IsGroup_56BC00(int id, int a)
 
 class T579600 {
 public:
-    int Detask_579600(int index);
+    int Detask_579600(PTRINT index);
 };
 // 0x56BC40 — forward to the +0x40E4 settings object (0x579600).
 MATCH_FUNC(0x56BC40)
@@ -798,7 +798,7 @@ void TribeMainDecisionAIModule::Refresh_56BCD0()
 // 0x56BDF0 — add v to cell [a][b] of the two 8x4 counter tables at +0x17F4 / +0x1874.
 struct Tbl56BDF0 { char pad_00[0x17f4]; int a[8][4]; int b[8][4]; };
 MATCH_FUNC(0x56BDF0)
-void TribeMainDecisionAIModule::Add_56BDF0(int a, int b, int v)
+void TribeMainDecisionAIModule::Add_56BDF0(PTRINT a, PTRINT b, int v)
 {
     ((Tbl56BDF0*)this)->a[a][b] += v;
     ((Tbl56BDF0*)this)->b[a][b] += v;

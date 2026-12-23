@@ -67,8 +67,8 @@ public:
 
     TPicturePanel* Init_4B7F20();
     void Tick_4B8510();
-    int Setup14_4B9D80(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
-                 int a8, int a9, int a10, int a11, int a12, int a13,
+    int Setup14_4B9D80(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, PTRINT a7,
+                 PTRINT a8, int a9, int a10, int a11, int a12, int a13,
                  int a14);
     int Setup_4B88B0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, PTRINT a7,
                  PTRINT a8, PTRINT a9, PTRINT a10, int a11, int a12, PTRINT a13,

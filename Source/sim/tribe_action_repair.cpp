@@ -65,7 +65,7 @@ public:
 class T5485A0Action {
 public:
     T5485A0Action(PTRINT unit, int a2);
-    T5485A0Action(int file, int unit, int a3);
+    T5485A0Action(int file, PTRINT unit, int a3);
     ~T5485A0Action();
     virtual void V0();
     short code_04;                // +0x04
@@ -86,7 +86,7 @@ public:
 };
 class C_vt628F04_5485A0 : public T5485A0Action {
 public:
-    C_vt628F04_5485A0(int file, int unit, int load);
+    C_vt628F04_5485A0(int file, PTRINT unit, int load);
 };
 #endif
 #ifndef MATCHED_NATIVE
@@ -107,7 +107,7 @@ public:
 // version >= 6.5) and the +0x44 claim (>= 10.47); older files clear them.
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;                // data file version
-extern void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+extern void __cdecl sub_4BE980(int file, void* buf, int len);
 class T548790Base { public: int Load_409660(int file, PTRINT unit); };
 #endif
 
@@ -213,7 +213,7 @@ public:
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5485A0)
-C_vt628F04_5485A0::C_vt628F04_5485A0(int file, int unit, int load)
+C_vt628F04_5485A0::C_vt628F04_5485A0(int file, PTRINT unit, int load)
     : T5485A0Action(file, unit, 0)
 {
     f44 = 0;
@@ -252,7 +252,7 @@ C_vt628F04_548640::C_vt628F04_548640(PTRINT unit, PTRINT target, T5485A0Obj* obj
 #endif
 
 MATCH_FUNC(0x5486D0)
-TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(int a1, PTRINT a2, float a3, float a4, float a5)
+TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -281,7 +281,7 @@ C_vt628F04_548720::~C_vt628F04_548720()
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548790)
-int TRIBE_Action_Repair::Load_548790(int file, int unit)
+int TRIBE_Action_Repair::Load_548790(int file, PTRINT unit)
 {
     int r = ((T548790Base*)this)->Load_409660(file, unit);
     if (g_save_version_6611fc >= 6.5f)
@@ -297,7 +297,7 @@ int TRIBE_Action_Repair::Load_548790(int file, int unit)
 #endif
 
 MATCH_FUNC(0x548810)
-void TRIBE_Action_Repair::Save_548810(int a1)
+void TRIBE_Action_Repair::Save_548810(PTRINT a1)
 {
     Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 1);

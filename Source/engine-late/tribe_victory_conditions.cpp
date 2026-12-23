@@ -35,7 +35,7 @@ public:
 #include <stdio.h>
 
 MATCH_FUNC(0x5C3090)
-RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C3090(PTRINT a1, int a2, int a3, int a4)
+RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C3090(PTRINT a1, int a2, PTRINT a3, int a4)
 {
     ((Tc5CFFB0*)this)->Load_5CFFB0(a1, a2, a3, a4);
     *(void**)this = &g_vt_62C5A4;

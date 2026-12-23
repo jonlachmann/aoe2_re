@@ -18,7 +18,7 @@ class T4B81C0Bitmap {
 public:
     PTRINT buffer_00;
     char pad_04[0x24 - 0x04];
-    T4B81C0Bitmap(char* name, int a2, int a3, int a4, int a5);
+    T4B81C0Bitmap(char* name, int a2, int a3, PTRINT a4, int a5);
     ~T4B81C0Bitmap();
 };
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);

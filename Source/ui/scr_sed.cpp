@@ -435,7 +435,7 @@ public:
 class T523A40Panel : public TPanel {
 public:
     T523A40Panel(TDrawArea* area, TPanel* parent, int c0, int c1, int c2,
-                 TShape* shape, TShape** icons, int a8);
+                 TShape* shape, TShape** icons, PTRINT a8);
     void Set_523AD0(T516Unit* unit, TSedPlayer* p);
     char pad_f8[0x970 - 0xf8];
 };
@@ -455,7 +455,7 @@ public:
     int CreateList_4A5230(TPanel* parent, void* out, int x, int y, int w, int h,
                  int font);
     int CreateButton_4A3DE0(TPanel* parent, void* out, const char* text,
-                            int text2, PTRINT x, int y, int w, int h, int style,
+                            PTRINT text2, PTRINT x, int y, int w, int h, int style,
                             int font, int id);
 };
 class T506290Ctl : public TPanel {
@@ -1887,7 +1887,7 @@ int TRIBE_Screen_Sed::MakeButton_506290(TPanel* parent, void* out, int text, int
 
 MATCH_FUNC(0x5062E0)
 int TRIBE_Screen_Sed::M_5062E0(TPanel* parent, void* out, const char* text,
-                         int a4, int a5, int a6)
+                         PTRINT a4, PTRINT a5, PTRINT a6)
 {
     T506290Ctl** o = (T506290Ctl**)out;
     if (!((T506290Ez*)this)->CreateButton_4A3DE0(parent, out, text, a4, 0, 0, 0, 0, 0xa, 1, 0))
@@ -1905,7 +1905,7 @@ int TRIBE_Screen_Sed::M_5062E0(TPanel* parent, void* out, const char* text,
 }
 
 MATCH_FUNC(0x5063B0)
-int TRIBE_Screen_Sed::MakeLabel_5063B0(TPanel* parent, void* out, int text)
+int TRIBE_Screen_Sed::MakeLabel_5063B0(TPanel* parent, void* out, PTRINT text)
 {
     T506290Ctl** o = (T506290Ctl**)out;
     if (!((T506290Ez*)this)->M_4A4570(parent, out, text, 0, 0, 0, 0, 0xa, 0, 0, 0))

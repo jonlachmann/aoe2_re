@@ -38,7 +38,7 @@ public:
     void Load_497FC0(int fd, int a2, int a3);
     void SetCount_498320(short n);
     void Load_498630(int fd);
-    void Make2_498350(int a1, unsigned char type, int a3, int a4, int idx);
-    void Make_498060(int a1, unsigned char type, int a3, int a4, short idx);
+    void Make2_498350(PTRINT a1, unsigned char type, PTRINT a3, PTRINT a4, int idx);
+    void Make_498060(int a1, unsigned char type, PTRINT a3, PTRINT a4, short idx);
     RGE_Master_Player* D_497E70(int flags);   // 0x497E70 scalar deleting dtor
 };

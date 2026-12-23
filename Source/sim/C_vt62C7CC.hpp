@@ -113,7 +113,7 @@ public:
     int Slot37_5C5520(int a, int b, int c, int d);
     int Slot40_5C55D0(int a, int b, int c, int d);
     int Slot45_5C5640(int a, int b, int c, int d);
-    PTRINT Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, int h);
+    PTRINT Thunk_5C7A80(int a, int b, PTRINT c, int d, int e, PTRINT f, PTRINT g, int h);
     int Slot61_5C7C90(RGE_Action_Object* o);
     int Slot62_5C7CE0(RGE_Action_Object* o, int m);
     int Thunk_5C7E30(int a, int b, int c, int d, int e);

@@ -15,7 +15,7 @@ public:
 
     char* seen_40;                // +0x40 per-player flags (calloc'd)
 
-    TRIBE_Action_Discovery* Init_540D30(int a1, PTRINT a2, float x, float y, float z);
+    TRIBE_Action_Discovery* Init_540D30(PTRINT a1, PTRINT a2, float x, float y, float z);
     void Activate_540DD0(unsigned char v);
     void SetState_540DF0(unsigned char v);
     char Update_540E10();

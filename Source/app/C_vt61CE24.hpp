@@ -126,8 +126,8 @@ class T61CE24AI {
 public:
     void SetA_412BE0(int v);
     void SetB_412BF0(int v);
-    void Set_416DA0(int id, int type, float x, float y, float z);
-    void Notify_4199C0(int a, int b, Vector3 pos, int target, Vector3 pos2);
+    void Set_416DA0(PTRINT id, int type, float x, float y, float z);
+    void Notify_4199C0(int a, int b, Vector3 pos, PTRINT target, Vector3 pos2);
     void Flush_416ED0();
     void SetStance_4174A0(unsigned char v);   // 0x4174A0 (+0x169 stance)
 
@@ -267,12 +267,12 @@ public:
     // 0x61CE24 levels, which are folded into this class). Overrides whose body
     // is called directly (D_407D30, Destroy_407E30, SetZ_48D400, SetGraphic_48CAE0,
     // Corpse_48CB20, Less_52AE20) are non-virtual below; the slot keeps the base name.
-    virtual void Reinit_407E50(int a1, int a2, int a3, int a4, int a5); // +0x004 0x407E50
+    virtual void Reinit_407E50(PTRINT a1, PTRINT a2, int a3, int a4, int a5); // +0x004 0x407E50
     virtual unsigned char Update_4088C0();                       // +0x024 0x4088C0
     virtual void Relink_407FB0();                                     // +0x02C 0x407FB0
     virtual void Save_407FD0(void* a1);                             // +0x030 0x407FD0
     virtual float SetLocation_48CF00(float x, float y, float z); // +0x038 0x48CF00
-    virtual void RemoveSprite_52A440(int v);                                // +0x048 0x52A440
+    virtual void RemoveSprite_52A440(PTRINT v);                                // +0x048 0x52A440
     virtual void ChangeOwner_408960(RGE_Player* a1);                                // +0x04C 0x408960
     virtual void SetType_408010(RGE_Master_Static_Object* a1);                               // +0x05C 0x408010
     virtual void Retype_408990(PTRINT a1);                                // +0x060 0x408990
@@ -320,11 +320,11 @@ public:
     virtual bool IsIdle_408A00();                                // +0x164 0x408A00
     virtual void Notify_407BF0(int a, int b, int c, int d, int e, int f); // +0x170 0x407BF0
     virtual int AttackPoint_407C30(float a, float b, float c, float d, int e, int f); // +0x17C 0x407C30
-    virtual int Path_48D820(int id, float a2, int a3, int a4, int a5, char a6); // +0x1BC 0x48D820
+    virtual int Path_48D820(PTRINT id, float a2, PTRINT a3, int a4, int a5, char a6); // +0x1BC 0x48D820
     virtual int Path_48D790(Point3i pos, float a4, int a5, PTRINT a6, int a7, int a8, int a9); // +0x1C0 0x48D790
     virtual int Path_48D8D0(int id, float a2, float* out);        // +0x1C4 0x48D8D0
-    virtual int Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6); // +0x1C8 0x48DA30
-    virtual int Path_48DC00(Point3i pos, int a4, int a5, int a6, int a7, int a8,
+    virtual int Path_48DA30(int id, int a2, PTRINT a3, int a4, int a5, void* a6); // +0x1C8 0x48DA30
+    virtual int Path_48DC00(Point3i pos, int a4, PTRINT a5, PTRINT a6, int a7, int a8,
                             int a9, int a10, int a11, void* a12); // +0x1CC 0x48DC00
     virtual int Line_48DCD0(int a1, float* x, float* y, void* pts); // +0x1D0 0x48DCD0
     virtual int Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6); // +0x1DC 0x48E120
@@ -338,13 +338,13 @@ public:
     virtual void* CopyPath_48E5C0(int* out);                                     // +0x1FC 0x48E5C0
     virtual float PathDist_48E710(Vector3 pos);                                     // +0x200 0x48E710
     virtual float PathDist_48E6A0();                                     // +0x204 0x48E6A0
-    virtual void* PathTo_48E790(int* pt, int a2, int a3);                                     // +0x208 0x48E790
+    virtual void* PathTo_48E790(int* pt, int a2, PTRINT a3);                                     // +0x208 0x48E790
     virtual int ActionKey_408BD0();                                // +0x20C 0x408BD0
     virtual int PathTime_48E9F0();                                     // +0x210 0x48E9F0
     virtual void M_407C50(int unused);                           // +0x214 0x407C50
     virtual PTRINT AttachedCount_52C6A0();                                    // +0x218 0x52C6A0
     virtual float Get_41A0A0(float a, float b, float c, float d);        // +0x228 0x41A0A0
-    virtual int Load_407ED0(int fd, int a2);                     // +0x22C 0x407ED0
+    virtual int Load_407ED0(int fd, PTRINT a2);                     // +0x22C 0x407ED0
     virtual void* Make_5274A0();                                     // +0x234 0x5274A0
     virtual Vector3 Position_407CB0();                         // +0x23C 0x407CB0
     virtual PTRINT GetPath_407CE0();                                    // +0x240 0x407CE0
@@ -395,9 +395,9 @@ public:
     virtual void Order_408370(void* a1, float a2, float a3, float a4, int a5, int a6); // +0x308 0x408370
     virtual void Attach_408770(short id);                        // +0x30C 0x408770
     virtual void AttachById_4087D0(int a1);                                // +0x310 0x4087D0
-    virtual void PrependAction_408830(int a1);                               // +0x314 0x408830
+    virtual void PrependAction_408830(PTRINT a1);                               // +0x314 0x408830
     virtual void SetAction_408850(void* a1);                             // +0x318 0x408850
-    virtual void AppendAction_408880(int a1);                               // +0x31C 0x408880
+    virtual void AppendAction_408880(PTRINT a1);                               // +0x31C 0x408880
     virtual void* MakeTask_408AB0(void* a1, float a2, float a3, float a4, int a5); // +0x320 0x408AB0
     virtual void NotifyAI_408C40(int kind, RGE_Action_Object* target, float x, float y, float z); // +0x324 0x408C40
     virtual int Init_407E80(PTRINT a1, PTRINT a2, int a3, int a4, int a5); // +0x328 0x407E80
@@ -450,17 +450,17 @@ public:
     };
     char orders_134;                // +0x134
 
-    void Init_48C240(int a1, int a2, int a3, int a4, int a5);  // unresolved callee at 0x48C240
+    void Init_48C240(PTRINT a1, PTRINT a2, int a3, int a4, int a5);  // unresolved callee at 0x48C240
     int Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a5);  // base init 0x41A210 (RGE_Animated_Object)
     void Reset_492210();          // 0x492210
     void Set_52C120();            // 0x52C120 (RGE_Static_Object)
 
     void Change_48E8F0(PTRINT a1);        // 0x48E8F0
     int GrowWaypoints_48E4F0(int n);       // 0x48E4F0 grow the +0xD8 record array
-    int Load_48C430(int fd, int a2);  // 0x48C430 base load
+    int Load_48C430(int fd, PTRINT a2);  // 0x48C430 base load
     void Save_48C860(void* fd);   // 0x48C860 base save
     void Base_41A3B0(void* fd);   // 0x41A3B0 RGE_Animated_Object save
-    void Load_41A280(int fd, int a2);  // 0x41A280 RGE_Animated_Object load
+    void Load_41A280(int fd, PTRINT a2);  // 0x41A280 RGE_Animated_Object load
     void Reset_492340(int fd);    // 0x492340
     void Dtor_407DC0();         // destructor body (0x407DC0), called by D_407D30
     unsigned char Update_48D490();  // base update (0x48D490)

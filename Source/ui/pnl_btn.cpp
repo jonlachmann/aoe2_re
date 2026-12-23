@@ -109,7 +109,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
 // set, then clear all three.
 #include "ui/C_cluster_4A9AE0.hpp"   // the 0x24-byte bitmap object at +0x210
-extern void __cdecl sub_4BE980(PTRINT a1, void* dst, int n);
+extern void __cdecl sub_4BE980(int a1, void* dst, int n);
 extern void __cdecl sub_446090(void* a1, void* a2, void* a3);
 #include "ui/S4A9F20.hpp"
 extern void __cdecl FreeGlobal_446E70(void* p);
@@ -1191,7 +1191,7 @@ int TButtonPanel::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
 // comparison and forward that to 0x4B0C30, returning 1. Otherwise forward all
 // four arguments to 0x4A0CD0 and return its result.
 MATCH_FUNC(0x4B0AE0)
-int TButtonPanel::HandleInput_4B0AE0(int a1, int a2, int a3, int a4)
+int TButtonPanel::HandleInput_4B0AE0(PTRINT a1, int a2, int a3, int a4)
 {
     if (a2 == 0x101 || a2 == 0x105)
     {

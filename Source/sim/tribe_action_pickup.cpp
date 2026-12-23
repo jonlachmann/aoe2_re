@@ -27,7 +27,7 @@ public:
 class T547190Action {
 public:
     T547190Action(T547190Unit* unit, int a2);
-    T547190Action(int file, int unit, int a3);
+    T547190Action(int file, PTRINT unit, int a3);
     ~T547190Action();
     virtual void V0();
     void SetTarget_409AD0(PTRINT obj);
@@ -43,7 +43,7 @@ public:
 };
 class C_vt628C60_547190 : public T547190Action {
 public:
-    C_vt628C60_547190(int file, int unit);
+    C_vt628C60_547190(int file, PTRINT unit);
 };
 
 #endif
@@ -58,7 +58,7 @@ public:
 
 class C_vt628C60_547240 : public T547190Action {
 public:
-    C_vt628C60_547240(T547190Unit* unit, PTRINT target, int obj);
+    C_vt628C60_547240(T547190Unit* unit, PTRINT target, PTRINT obj);
 };
 
 // 0x5472F0 — dtor: stop the unit's work sound (unit slot +0x170), then the
@@ -183,7 +183,7 @@ C_vt628A9C_546350::~C_vt628A9C_546350();   // moved to Source/sim/tribe_action_d
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547190)
-C_vt628C60_547190::C_vt628C60_547190(int file, int unit)
+C_vt628C60_547190::C_vt628C60_547190(int file, PTRINT unit)
     : T547190Action(file, unit, 1)
 {
     code_04 = 0x84;
@@ -205,7 +205,7 @@ TRIBE_Action_Pickup* TRIBE_Action_Pickup::D_547220(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547240)
-C_vt628C60_547240::C_vt628C60_547240(T547190Unit* unit, PTRINT target, int obj)
+C_vt628C60_547240::C_vt628C60_547240(T547190Unit* unit, PTRINT target, PTRINT obj)
     : T547190Action(unit, 1)
 {
     code_04 = 0x84;

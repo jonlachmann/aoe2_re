@@ -20,7 +20,7 @@ public:
 class T546850Action {
 public:
     T546850Action(T546850Unit* unit, int a2);
-    T546850Action(int file, int unit, int a3);
+    T546850Action(int file, PTRINT unit, int a3);
     ~T546850Action();
     virtual void V0();
     short code_04;                // +0x04
@@ -41,13 +41,13 @@ public:
 };
 // 0x546770 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x628B7C, code 0x66; reads type/progress/+0x48, then the sound ids.
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class C_vt628B7C_546770 : public T546850Action {
 public:
-    C_vt628B7C_546770(int file, int unit);
+    C_vt628B7C_546770(int file, PTRINT unit);
 };
 MATCH_FUNC(0x546770)
-C_vt628B7C_546770::C_vt628B7C_546770(int file, int unit)
+C_vt628B7C_546770::C_vt628B7C_546770(int file, PTRINT unit)
     : T546850Action(file, unit, 1)
 {
     f4c = 0;

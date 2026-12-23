@@ -10,8 +10,8 @@
 // vtable 0x628608 (was C_vt628608)
 class TRIBE_Action_Deselect_When_Tasked : public RGE_Action {
 public:
-    TRIBE_Action_Deselect_When_Tasked* Init_541020(int a1, int a2);
-    TRIBE_Action_Deselect_When_Tasked* Init_541050(int a1, PTRINT a2);
+    TRIBE_Action_Deselect_When_Tasked* Init_541020(int a1, PTRINT a2);
+    TRIBE_Action_Deselect_When_Tasked* Init_541050(PTRINT a1, PTRINT a2);
     void Activate_541080(char a);                       // slot +0x1C
     void SetState_5410B0(unsigned char v);              // slot +0x5C
     char Update_5410E0();                        // slot +0x28

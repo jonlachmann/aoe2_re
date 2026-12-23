@@ -16,10 +16,10 @@ public:
     void* Make_4769B0(void* world, float x, float y, int a5, void* t);
     int Copy_4768E0(RGE_Master_Doppelganger_Object* src);
     int Load_476900(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
-    int Read_476930(void* f, int a2, int a3, int a4);
+    int Read_476930(void* f, PTRINT a2, PTRINT a3, int a4);
     int Load_476970(int fd, void** tbl, PTRINT a3, PTRINT a4);
     void Dtor_4769A0();
-    void Update_476B00(int a1);
+    void Update_476B00(PTRINT a1);
     void Save_476B10(int a1);
     void SaveAll_476B20(int a1);
     RGE_Master_Doppelganger_Object* D_476750(int flags);

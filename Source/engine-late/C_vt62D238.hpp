@@ -120,7 +120,7 @@ public:
     void Init6C_5E4250(RGE_Game_World* w);         // 0x5E4250 (slot +0x10C)
     void LoadMap_5E42B0(int fd, int a2); // 0x5E42B0 (slot +0x4C)
     void Load58_5E4320(int fd);          // 0x5E4320 (slot +0x50)
-    void LoadSim_5E4390(int fd, int a2); // 0x5E4390 (slot +0x58)
+    void LoadSim_5E4390(int fd, PTRINT a2); // 0x5E4390 (slot +0x58)
     void Load_5E43F0(int fd, PTRINT a2, PTRINT a3); // 0x5E43F0 (slot +0x5C)
     char Load_5E4520(char* dir, PTRINT a, PTRINT b); // 0x5E4520 (slot +0xC4)
     void Shutdown_5E4660();            // 0x5E4660 (slot +0xCC)

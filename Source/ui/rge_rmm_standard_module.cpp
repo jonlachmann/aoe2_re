@@ -30,7 +30,7 @@ public:
 
 // 0x4C9FA0 — constructor: base ctor 0x4C0AE0, then vtable 0x623AE4.
 MATCH_FUNC(0x4C9FA0)
-RGE_RMM_Standard_Module* RGE_RMM_Standard_Module::Ctor_4C9FA0(int a1, int a2, int a3, int a4)
+RGE_RMM_Standard_Module* RGE_RMM_Standard_Module::Ctor_4C9FA0(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4)
 {
     Ctor_4C0AE0(a1, a2, a3, a4);
     *(void**)this = &g_vt_623AE4;
@@ -60,7 +60,7 @@ RGE_RMM_Standard_Module* RGE_RMM_Standard_Module::Init_4CA000(int a1)
 // 0x4CA020 — slot: run the base generator 0x4C14B0 with the 5th flag replaced
 // by "game object +0x1230 byte is clear".
 MATCH_FUNC(0x4CA020)
-char RGE_RMM_Standard_Module::Generate_4CA020(int a1, int a2, int a3, int a4, char a5)
+char RGE_RMM_Standard_Module::Generate_4CA020(PTRINT a1, int a2, int a3, int a4, char a5)
 {
     a5 = g_game_6645c4->Get_5BB0F0() == 0;
     Generate_4C14B0(a1, a2, a3, a4, a5);

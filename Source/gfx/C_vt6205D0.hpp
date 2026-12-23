@@ -54,13 +54,13 @@ public:
 
     int Init_41A210(PTRINT a1, PTRINT a2, float x, float y, int a5);
     char Update_41A2C0();
-    void Init_41A1D0(int a1, int a2, float x, float y, int a5);   // 0x41A1D0 base init
-    void Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0Target* t);   // 0x45D280
+    void Init_41A1D0(PTRINT a1, PTRINT a2, float x, float y, int a5);   // 0x41A1D0 base init
+    void Reinit_45D280(PTRINT a1, PTRINT a2, float x, float y, int a5, T6205D0Target* t);   // 0x45D280
     int Init_45D4B0(PTRINT a1, PTRINT a2, float x, float y, int a5);
-    int Load_45D520(int a1, int a2);
+    int Load_45D520(int a1, PTRINT a2);
     void Relink_45D580();
     char Update_45D630();
-    int Load_41A280(int a1, int a2);
+    int Load_41A280(int a1, PTRINT a2);
     void Relink_529AF0();
     T6205D0Target* Find_529B40(PTRINT id);
     void Meet_45D880();

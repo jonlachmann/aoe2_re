@@ -416,8 +416,8 @@ public:
     void M_433500(int player, int v); // 0x433500
     void Nop_408650(PTRINT v);       // 0x408650 COMDAT-folded empty `ret 4`
     void PostNotify_428460(int a1);        // 0x428460
-    void DropPlayer_429770(int slot, int id); // 0x429770 drop a player
-    void PostToWindow_428470(int a1, int a2);// 0x428470
+    void DropPlayer_429770(PTRINT slot, int id); // 0x429770 drop a player
+    void PostToWindow_428470(int a1, PTRINT a2);// 0x428470
     long M_42FBD0(PTRINT dp, int a2); // 0x42FBD0
     long GetCaps_42F7A0();              // 0x42F7A0 query DirectPlay caps
     void M_426110();              // 0x426110 teardown
@@ -458,7 +458,7 @@ public:
     int SetHostOptions_42FAE0(char* buf, unsigned int len); // 0x42FAE0 host options block
     void FreeHostOptions_42FB90();              // 0x42FB90
     int GetLoadPercent_431CD0(int player);     // 0x431CD0 load percentage (-1 = none)
-    char* PlayerName_42DB70(int player);   // 0x42DB70
+    char* PlayerName_42DB70(PTRINT player);   // 0x42DB70
     int IsLobbyLaunched_42DBB0();               // 0x42DBB0
     int CheckLobbyLaunch_42DBC0();               // 0x42DBC0 start from a lobby launch
     void SetMyName_42E2F0(char* name);    // 0x42E2F0 own name
@@ -467,8 +467,8 @@ public:
     void ResetSaveChecksum_4266D0();              // 0x4266D0
     int AllReady_42F680();               // 0x42F680 [mD]
     void M_433320();              // 0x433320
-    void SetPlayerState_42D5B0(unsigned int a1, int a2); // 0x42D5B0
-    int IsHumanPlayer_42D610(unsigned int i); // 0x42D610
+    void SetPlayerState_42D5B0(UPTRINT a1, int a2); // 0x42D5B0
+    int IsHumanPlayer_42D610(UPTRINT i); // 0x42D610
     int RxGtdAck_42B280(int id, int player);   // 0x42B280 drop GTD rows of id
     unsigned char CommandsPerTurn_42BA80(int seq);    // 0x42BA80 commands per turn
     void KickAll_42D220();              // 0x42D220
@@ -502,8 +502,8 @@ public:
     void M_432970(PTRINT a1, int* out); // 0x432970
     int IsComputerPlayer_42D650(unsigned int i); // 0x42D650
     void ClearReceivingFile_430A70();              // 0x430A70
-    void InitPlayer_42DEC0(unsigned int a1, int a2, PTRINT a3, PTRINT a4); // 0x42DEC0
-    void UpdatePlayer_42F130(int a1, int a2);// 0x42F130
+    void InitPlayer_42DEC0(UPTRINT a1, int a2, PTRINT a3, PTRINT a4); // 0x42DEC0
+    void UpdatePlayer_42F130(PTRINT a1, int a2);// 0x42F130
     int SetMyReadiness_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10); // 0x42F3E0 set my readiness
     int GetHostPlayer_42FBC0();
     void ResetRecv_42FD20();

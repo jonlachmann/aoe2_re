@@ -67,7 +67,7 @@ struct T487AA0MasterView { char pad_00[0x134]; int f134; };
 // 0x487970 — stream ctor: base (0x4347F0, no load) then the 0x621518 vptr;
 // a3 != 0 loads the rest (0x487AA0); +0x4E = 60.
 MATCH_FUNC(0x487970)
-C_vt621518_487970::C_vt621518_487970(int a1, int a2, int a3)
+C_vt621518_487970::C_vt621518_487970(int a1, PTRINT a2, int a3)
     : T487970Base(a1, a2, 0)
 {
     if (a3)
@@ -115,9 +115,9 @@ int RGE_Missile_Object::Init_487A50(PTRINT a1, PTRINT a2, int a3, int a4, int a5
 
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x487AA0)
-int RGE_Missile_Object::Load_487AA0(int fd, int a2)
+int RGE_Missile_Object::Load_487AA0(int fd, PTRINT a2)
 {
     field_174 = 1;
     Load_4349F0(fd, a2);

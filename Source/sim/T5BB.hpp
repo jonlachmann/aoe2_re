@@ -18,7 +18,7 @@ class T5BB_Menu {
 public:
     int M_42F640();
     int Get_42D470();
-    int IsHumanPlayer_42D610(int index);
+    int IsHumanPlayer_42D610(PTRINT index);
     char* PlayerLabel_425530(int index);
 };
 class T5BB_Player {

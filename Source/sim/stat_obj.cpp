@@ -80,7 +80,7 @@ public:
 // dropped pre-10.85 fields, the pushed values, the linked object id, then the
 // sprite object and the owner's object lists.
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BE980(int fd, void* p, int n);
 class T526FD0Proto {              // local view kept: the world's +0x8C object is non-polymorphic in T627094Proto
 public:
 #define V526FD0_4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
@@ -1560,7 +1560,7 @@ void RGE_Static_Object::Draw_527940(PTRINT a1, short x, short y)
 }
 
 MATCH_FUNC(0x527A10)
-void TRIBE_Building_Object::DrawFrame_527A10(int a1, int a2, int a3)
+void TRIBE_Building_Object::DrawFrame_527A10(PTRINT a1, int a2, int a3)
 {
     if (g_game_6645c4->game_state_1DC == 1) {
         ((T527A10Base*)this)->DrawFrame3D_528BB0(a1, a2, a3);
@@ -1584,7 +1584,7 @@ void TRIBE_Building_Object::DrawFrame_527A10(int a1, int a2, int a3)
 // forwards to 0x5287F0; modes 2/3 forward to 0x5283B0; else ignore.
 // Same switch shape as 0x527A10 (the two 0x5287F0 calls are tail-merged).
 MATCH_FUNC(0x527A90)
-void TRIBE_Building_Object::DrawFrame2_527A90(int a1, int a2, int a3)
+void TRIBE_Building_Object::DrawFrame2_527A90(PTRINT a1, int a2, int a3)
 {
     if (g_game_6645c4->game_state_1DC == 1) {
         ((T527A10Base*)this)->DrawFrame3DBack_5287F0(a1, a2, a3);
@@ -2539,14 +2539,14 @@ void RGE_Static_Object::SetGraphic_52A380(PTRINT g)
 // 0x52A410 — vtable +0x44: hand graphic g / a to the sprite at the current
 // facing.
 MATCH_FUNC(0x52A410)
-void RGE_Static_Object::SpriteGraphic_52A410(int g, int a)
+void RGE_Static_Object::SpriteGraphic_52A410(PTRINT g, int a)
 {
     if (sprite_list_18)
         sprite_list_18->Add_41A760(g, a, 0, 0, facet_35);
 }
 
 MATCH_FUNC(0x52A440)
-void RGE_Action_Object::RemoveSprite_52A440(int v)
+void RGE_Action_Object::RemoveSprite_52A440(PTRINT v)
 {
     if (sprite_list_18 != 0)
         sprite_list_18->Remove_41A820(v);

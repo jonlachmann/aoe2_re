@@ -27,7 +27,7 @@ S5BFCC0* S5BFCC0::Init_5BFCC0(T5BFCC0Owner* owner)
 // 0x5BFD10 — load ctor: version (+0x04 flag from 1.5), the triggers (new
 // 0x40 each, load ctor 0x5BEF80) and their display order (from 1.4, else
 // identity).
-extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);    // read
+extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 // Trig_5BEF80 (load ctor 0x5BEF80) is declared in sim/T5BF470.hpp.
 // WIP: 352 vs 342: VC6 registers the constant 0 in ebx for the whole body
 // (the original zeroes with eax and keeps &flag_04 in ebx); the rest follows.

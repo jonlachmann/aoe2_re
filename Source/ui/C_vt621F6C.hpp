@@ -89,7 +89,7 @@ public:
     virtual int RightDblClick_B8(int x, int y, int ctrl, int shift);          // +0xB8 right double click
     virtual int OwnKey_BC(unsigned a4, int a5, int alt, int ctrl, int shift); // +0xBC own key handler
     virtual int OwnChar_C0(unsigned a4, short a5);                      // +0xC0 own char handler
-    virtual int Notify_C4(TPanel* who, PTRINT code, int id1, int id2); // +0xC4 child notify
+    virtual int Notify_C4(TPanel* who, PTRINT code, int id1, PTRINT id2); // +0xC4 child notify
     virtual void GetRect_C8();
     virtual int Contains_CC(int x, int y);                               // +0xCC point-in-panel test
     virtual void SetFocus_D0(int on);                                    // +0xD0 focus
@@ -139,7 +139,7 @@ public:
     int MouseMove_4A1830(int x, int y, int ctrl, int shift);
     int MouseUp_4A19E0(int button, int x, int y, int ctrl, int shift);
     int DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift); // slot +0x7C
-    int Forward_4A1BE0(TPanel* who, PTRINT code, int id1, int id2);
+    int Forward_4A1BE0(TPanel* who, PTRINT code, int id1, PTRINT id2);
     int CaptureMouse_4A1C70();
     void Hook_4A1CD0();           // release capture
     void Focus_4A1E20(int on);    // slot +0xD0 base body (focus)

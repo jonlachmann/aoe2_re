@@ -4812,7 +4812,7 @@ C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
 MATCH_FUNC(0x45A670)
 int TribePopUpHelp::Setup_45A670(PTRINT a1, PTRINT a2, int a3, int a4, int w, int h, PTRINT a7,
                                     PTRINT a8, PTRINT a9, int a10, int a11, int a12, int a13,
-                                    int a14)
+                                    PTRINT a14)
 {
     int fonts[4];
     this->Setup_4A0460(a1, a2, a3, a4, w, h, 0);
@@ -5300,7 +5300,7 @@ int TribeTechHelpScreen::User_45B540(unsigned msg, int a2)
 // 0x45B5A0 — slot +0x48 input: WM_CLOSE (0x10) during a game opens the
 // "CloseProgramDialog" quit box once; else the panel base dispatcher.
 MATCH_FUNC(0x45B5A0)
-int TribeTechHelpScreen::Input_45B5A0(int a1, unsigned msg, unsigned a3, int a4)
+int TribeTechHelpScreen::Input_45B5A0(PTRINT a1, unsigned msg, unsigned a3, int a4)
 {
     if (msg == 0x10 && player_814 && close_dialog_up_de0 != 1) {
         close_dialog_up_de0 = 1;

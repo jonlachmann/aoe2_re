@@ -6,6 +6,7 @@
 // Accessors 0x437CA0/0x437CC0/0x437CE0 (free_game.cpp S437CA0) read
 // records' +0x200/+0x204/+0x228 fields.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -47,7 +48,7 @@ public:
     char* Text_437CE0(int i);
     G437B50* GetInst_437D00(int i);
     int Inc_437D60();
-    int Add_437D90(G437B50 inst, G437B50 app, int max, int cur, char* name,
+    int Add_437D90(G437B50 inst, G437B50 app, int max, PTRINT cur, char* name,
                    char* password, int u1, int u2, int u3, int u4);
     void Enum_437FD0(int all, int fast);
 };

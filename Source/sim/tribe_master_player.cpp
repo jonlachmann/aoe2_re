@@ -11,11 +11,11 @@
 // to the base 0x498350.
 class TRead59BA00Base {
 public:
-    void Read_498350(int a1, unsigned char type, int a3, int a4, short idx);
+    void Read_498350(PTRINT a1, unsigned char type, PTRINT a3, PTRINT a4, short idx);
 };
-class TR597AB0 : public TObj59B8A0 { public: TR597AB0(PTRINT, int, int, short, int); char p_[0x1b8 - 4]; };
-class TR596220 : public TObj59B8A0 { public: TR596220(PTRINT, int, int, short, int); char p_[0x214 - 4]; };
-class TR599030 : public TObj59B8A0 { public: TR599030(PTRINT, int, int, short, int); char p_[0xc4 - 4]; };
+class TR597AB0 : public TObj59B8A0 { public: TR597AB0(PTRINT, PTRINT, PTRINT, short, int); char p_[0x1b8 - 4]; };
+class TR596220 : public TObj59B8A0 { public: TR596220(PTRINT, PTRINT, PTRINT, short, int); char p_[0x214 - 4]; };
+class TR599030 : public TObj59B8A0 { public: TR599030(PTRINT, PTRINT, PTRINT, short, int); char p_[0xc4 - 4]; };
 
 // 0x59BB70 is the constructor of the next class in .rdata (vtable 0x62B4E8,
 // right after 0x62B450): kept with this TU (formerly sim/free_sim.cpp).
@@ -31,7 +31,7 @@ extern char g_vt_62B4E8;
 // 0x59B830 — the other 1-arg vtable-0x62B450 constructor: base init 497DA0,
 // literal vtable store, then +0x29 = 1; returns this.
 MATCH_FUNC(0x59B830)
-TRIBE_Master_Player* TRIBE_Master_Player::Init_59B830(int a1)
+TRIBE_Master_Player* TRIBE_Master_Player::Init_59B830(PTRINT a1)
 {
     ((C_cluster_497DA0*)this)->Init_497DA0(a1);
     SET_VTABLE(this, 62B450);
@@ -70,7 +70,7 @@ void TRIBE_Master_Player::Init_59B890()
 // class stored at objs_1c[idx]; anything else goes to the base 0x498060.
 // Case order 0x46 before 0x50 gives the original EH state numbers.
 MATCH_FUNC(0x59B8A0)
-void TRIBE_Master_Player::Make_59B8A0(int a1, unsigned char type, int a3, int a4, short idx)
+void TRIBE_Master_Player::Make_59B8A0(int a1, unsigned char type, PTRINT a3, PTRINT a4, short idx)
 {
 #ifndef MATCHED_NATIVE
     switch (type) {
@@ -91,7 +91,7 @@ void TRIBE_Master_Player::Make_59B8A0(int a1, unsigned char type, int a3, int a4
 }
 
 MATCH_FUNC(0x59BA00)
-void TRIBE_Master_Player::Read_59BA00(int a1, unsigned char type, int a3, int a4, short idx)
+void TRIBE_Master_Player::Read_59BA00(PTRINT a1, unsigned char type, PTRINT a3, PTRINT a4, short idx)
 {
 #ifndef MATCHED_NATIVE
     switch (type) {

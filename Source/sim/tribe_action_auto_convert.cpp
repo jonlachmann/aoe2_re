@@ -29,7 +29,7 @@ public:
 };
 class C_vt6280B4_53CC90 : public T53CC90Action {
 public:
-    C_vt6280B4_53CC90(int unit, PTRINT type, int target);
+    C_vt6280B4_53CC90(PTRINT unit, PTRINT type, PTRINT target);
 };
 #endif
 
@@ -166,7 +166,7 @@ public:
 #endif
 
 MATCH_FUNC(0x53CC60)
-TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CC60(int a1, int a2)
+TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CC60(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_6280B4;
@@ -176,7 +176,7 @@ TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CC60(int a1, int a2
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x53CC90)
-C_vt6280B4_53CC90::C_vt6280B4_53CC90(int unit, PTRINT type, int target)
+C_vt6280B4_53CC90::C_vt6280B4_53CC90(PTRINT unit, PTRINT type, PTRINT target)
     : T53CC90Action(unit, 1)
 {
     type_30 = type;
@@ -186,7 +186,7 @@ C_vt6280B4_53CC90::C_vt6280B4_53CC90(int unit, PTRINT type, int target)
 #endif
 
 MATCH_FUNC(0x53CD00)
-TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CD00(int a1, RGE_Task* a2, float a3, float a4, float a5)
+TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CD00(PTRINT a1, RGE_Task* a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (a2);
@@ -199,7 +199,7 @@ TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CD00(int a1, RGE_Ta
 }
 
 MATCH_FUNC(0x53CD40)
-void C_vt628448::Save_53CD40(int a1)
+void C_vt628448::Save_53CD40(PTRINT a1)
 {
     Save_4098D0(a1);
 }

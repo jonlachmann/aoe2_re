@@ -38,7 +38,7 @@ public:
     int M_403C90(float unused, float a1, float a2, float a3);  // slot +0x34   // slot body (the slot is the base's)
 
 
-    RGE_Action_Explore* Init_4039B0(int a1, int a2);   // 0x4039B0 load-ctor body (type 4)
+    RGE_Action_Explore* Init_4039B0(int a1, PTRINT a2);   // 0x4039B0 load-ctor body (type 4)
     RGE_Action_Explore* Init_4039E0(PTRINT a1, PTRINT a2, float a3, float a4, float a5);   // 0x4039E0 ctor body
     void M_403A20(int unused);
     void SetState_403A40(unsigned char s);

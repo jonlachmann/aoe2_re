@@ -19,8 +19,8 @@ public:
     int f40;                      // +0x40 target record id (-1: none)
     int site_id_44;                      // +0x44 site id (0x5A5400)
 
-    TRIBE_Action_Off_Map_Trade* Init_5478B0(int a1, RGE_Task* a2, float x, float y, float z);
-    void Save_547900(int a1);
+    TRIBE_Action_Off_Map_Trade* Init_5478B0(PTRINT a1, RGE_Task* a2, float x, float y, float z);
+    void Save_547900(PTRINT a1);
     void Activate_547930(char a);                       // slot +0x1C
     void SetState_547980(unsigned char s);       // slot +0x5C
     PTRINT Value_547EF0();

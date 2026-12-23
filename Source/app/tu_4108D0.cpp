@@ -21,7 +21,7 @@ public:
 // so the EH states (0 = base, 1 = list) and the compiler vptr stores come out.
 // The inlined Add() gives the id its own register (ebp) like the original.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
+void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 class B410970 {
 public:
     B410970(char* name, int id, int player, int a4);   // 0x411450

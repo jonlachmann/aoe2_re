@@ -94,7 +94,7 @@ C_vt629C38_56FAF0::~C_vt629C38_56FAF0()
 #include <string.h>
 extern float g_save_version_6611fc;
 extern int g_group_load_buf_75faf0[60];
-extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BE980(int fd, void* p, int n);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x56FB00)
@@ -489,7 +489,7 @@ int TacticalAIGroup::Split_5708B0(TribeTacticalAIModule* ai)
 
 // 0x570A70 — is the unit id in the group?
 MATCH_FUNC(0x570A70)
-int TacticalAIGroup::Has_570A70(int id)
+int TacticalAIGroup::Has_570A70(PTRINT id)
 {
     for (int i = 0; i < count_f0; i++) {
         if (units_50[i] == id)

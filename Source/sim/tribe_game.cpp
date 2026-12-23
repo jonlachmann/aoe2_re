@@ -136,7 +136,7 @@ public:
     char SelectCampaign_464DB0(int scenario);
     int ScenarioNames_464F00(char*** names, int* cur);
 };
-class T5B5360Comm { public: int M_42DBB0(); void SetPlayerState_42D5B0(int slot, int type); };
+class T5B5360Comm { public: int M_42DBB0(); void SetPlayerState_42D5B0(PTRINT slot, int type); };
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 #endif
@@ -664,7 +664,7 @@ public:
     int Get_4CEDC0(int index);      // slot active
 };
 #include "game/C_cluster_423AC0.hpp"
-class T5B8260Comm { public: void SetPlayerState_42D5B0(int slot, int type); };
+class T5B8260Comm { public: void SetPlayerState_42D5B0(PTRINT slot, int type); };
 typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 
 // 0x5B84F0 — load a saved game: end a running game, blank screen, progress
@@ -2036,7 +2036,7 @@ void* TRIBE_Game::New_5B42F0(int a1)
 }
 
 MATCH_FUNC(0x5B4350)
-void* TRIBE_Game::New_5B4350(int a1)
+void* TRIBE_Game::New_5B4350(PTRINT a1)
 {
 #ifndef MATCHED_NATIVE
     return new C_New5C0950(a1);
@@ -2739,7 +2739,7 @@ void TRIBE_Game::Wrap_5B5C50()
 }
 
 MATCH_FUNC(0x5B5C70)
-char* TRIBE_Game::Title_5B5C70(int i)
+char* TRIBE_Game::Title_5B5C70(PTRINT i)
 {
     if (world_41C != 0 && ((TRIBE_World*)world_41C)->obj_1f4 != 0)
         return GetStringStatic_020(((C_cluster_58F260*)((TRIBE_World*)world_41C)->obj_1f4)->M_58FF79((short)i));
@@ -2747,7 +2747,7 @@ char* TRIBE_Game::Title_5B5C70(int i)
 }
 
 MATCH_FUNC(0x5B5CB0)
-char* TRIBE_Game::Name_5B5CB0(int i)
+char* TRIBE_Game::Name_5B5CB0(PTRINT i)
 {
     if (world_41C != 0 && world_41C->curr_player_94 != 0) {
         RGE_Player* p = world_41C->players_4c[world_41C->curr_player_94];
@@ -2771,7 +2771,7 @@ char* TRIBE_Game::Name_5B5CB0(int i)
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B5D00)
-void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
+void TRIBE_Game::Notify_5B5D00(int msg, int player, PTRINT a3, PTRINT a4, int a5)
 {
     char fmt[0x100];
     char buf[0x100];
@@ -5059,7 +5059,7 @@ unsigned char* TRIBE_Game::Clear_5BB230()
 // prints code 0 through 0x61C284 when the state is 1; every other path falls
 // through to 0x41FAC0 with the same five arguments and returns its result.
 MATCH_FUNC(0x5BB240)
-int __stdcall sub_5BB240(TRIBE_Game* a1, int a2, unsigned int a3, int a4, int a5)
+int __stdcall sub_5BB240(TRIBE_Game* a1, PTRINT a2, unsigned int a3, int a4, PTRINT a5)
 {
     switch (a3)
     {
@@ -5237,7 +5237,7 @@ done:
 }
 
 MATCH_FUNC(0x5BB840)
-int TRIBE_Game::Repaint_5BB840(int a1, int a2, int a3, int a4)
+int TRIBE_Game::Repaint_5BB840(PTRINT a1, int a2, int a3, int a4)
 {
     int r = 1;
     if (gameMode_1D8 == 1) {

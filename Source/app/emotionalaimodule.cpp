@@ -36,7 +36,7 @@ EmotionalAIModule* EmotionalAIModule::D_40D4B0(int flags)
 #ifndef MATCHED_NATIVE
 // 0x40D4D0 — load ctor: AI module base (name, 0x3EC, player), the six levels
 // from the save file, the default names.
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 class B40D4D0 {
 public:
     B40D4D0(char* name, int id, int player, int a4);   // 0x411450

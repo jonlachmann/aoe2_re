@@ -103,8 +103,8 @@ public:
     TTextPanel* D_4BA0E0(int flags);   // 0x4BA0E0 scalar deleting dtor
     void M_4BBAA0(int a1, int a2);
     int Setup16_4BA190(void* area, PTRINT a2, int x, int y, int w, int h, int* fonts,
-                 PTRINT m4, PTRINT m8, int a10, int a11, int a12, int a13, int a14,
-                 int a15, int a16);   // 0x4BA190 setup (body in ui/C_pnl_lst.cpp)
+                 PTRINT m4, PTRINT m8, PTRINT a10, int a11, int a12, int a13, int a14,
+                 int a15, PTRINT a16);   // 0x4BA190 setup (body in ui/C_pnl_lst.cpp)
     void M_4BBA20(int v);         // 0x4BBA20 (body in ui/C_pnl_txt.cpp, S4BBA00)
     // bodies in ui/C_pnl_inp.cpp:
     void SetScrollbar_4BA530(class S5C07A0* src, int a2);   // 0x4BA530 bind the +0x148 value source

@@ -125,7 +125,7 @@ public:
                  int font, int a9, int a10, int a11);
     int M_4A3D40(void* parent, T6251Panel** out, int id, int a4, PTRINT a5, int a6, int a7,
                  int a8, int a9, int a10, int a11);
-    int M_4A3DE0(void* parent, T6251Panel** out, char* text, int id, PTRINT x, int y, int w,
+    int M_4A3DE0(void* parent, T6251Panel** out, char* text, PTRINT id, PTRINT x, int y, int w,
                  int h, int font, int a10, int a11);
     int M_4A4CE0(void* parent, T6251Panel** out, char* text, int len, int a5, int x, int y,
                  int w, int h, int font, int a11, int a12, int a13);
@@ -327,7 +327,7 @@ public:
 class C_vt6251E4_4EE340 : public C_vt6251E4_4EB4B0 {
 public:
     int Action_4EE340(T6251Panel* from, PTRINT code, int p1, int p2);
-    int M_4A6360(T6251Panel* from, PTRINT code, int p1, int p2);
+    int M_4A6360(T6251Panel* from, PTRINT code, int p1, PTRINT p2);
     void SetCurrChild_4A1DD0(T6251Panel* p);
     void LeaveSession_4ECE90();
     void M_4EE2D0();

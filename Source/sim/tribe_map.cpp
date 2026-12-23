@@ -42,7 +42,7 @@ public:
 #ifndef MATCHED_NATIVE
 class C_vt62B308_599570 : public C_vt62B308_Base {
 public:
-    C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+    C_vt62B308_599570(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8);
     virtual void vslot_00();
 };
 #endif
@@ -252,7 +252,7 @@ public:
 class TNew599880 {
 public:
     char pad_00[0x5720];          // guest object size 0x5720
-    TNew599880(int p2, int p3, int p4, int p1);
+    TNew599880(PTRINT p2, PTRINT p3, PTRINT p4, PTRINT p1);
 };
 #endif
 #undef T59AC20
@@ -428,7 +428,7 @@ TRIBE_Map* TRIBE_Map::D_599550(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599570)
-C_vt62B308_599570::C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+C_vt62B308_599570::C_vt62B308_599570(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8)
     : C_vt62B308_Base(a1, a3, a4, a5, a6, a7, a8)
 {
 }
@@ -513,7 +513,7 @@ void TRIBE_Map::Vt_599820(int a1)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599880)
-void TRIBE_Map::Vt_599880(int p1, int p2, int p3, int p4)
+void TRIBE_Map::Vt_599880(PTRINT p1, PTRINT p2, PTRINT p3, PTRINT p4)
 {
     this->zone_8ee4 = (TGenVt47FD50*)new TNew599880(p2, p3, p4, p1);
 }

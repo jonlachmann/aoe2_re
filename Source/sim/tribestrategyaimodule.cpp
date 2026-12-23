@@ -88,7 +88,7 @@ public:
 // paths (the first two inline, the third via 0x440A20).
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BE980(int fd, void* p, int n);
 class B56E030 {
 public:
     B56E030(int a, int id);        // 0x411980

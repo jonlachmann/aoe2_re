@@ -25,7 +25,7 @@ struct Map52C930 { int Add_45DA00(void* o, unsigned int* cell); };
 #include "ui/T49AD80List.hpp"
 class B52C930 {
 public:
-    B52C930(PTRINT a1, int a2, int a3, int a4, int a5, int a6);
+    B52C930(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     ~B52C930();
     void* vptr_00;            // +0x00
     char pad_04[4];
@@ -78,7 +78,7 @@ public:
     int f23c, f240, f244;
     unsigned char f248, f249; char p24a[2];
     int f24c; int f250; int f254;
-    U_52C930(PTRINT a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    U_52C930(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7);
     void Init_52D2E0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     void M_408770(short v);
 };
@@ -135,7 +135,7 @@ public:
     int f23c, f240, f244;
     unsigned char f248, f249; char p24a[2];
     int f24c; int f250; int f254;
-    U_52CB90(PTRINT a1, int a2, int a3, int a4, int a5, int a6);
+    U_52CB90(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     void Init_52D2E0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
 #endif
@@ -146,7 +146,7 @@ public:
 #ifndef MATCHED_NATIVE
 class B52CD90 {
 public:
-    B52CD90(int a1, int a2, int a3);   // 0x532DE0
+    B52CD90(int a1, PTRINT a2, int a3);   // 0x532DE0
     ~B52CD90();                        // 0x532EB0
     void* vptr_00;            // +0x00
     char pad_04[4];
@@ -173,8 +173,8 @@ public:
     int f23c, f240, f244;
     unsigned char f248, f249; char p24a[2];
     int f24c; int f250; int f254;
-    U_52CD90(int a1, int a2, int a3);
-    int Load_52D630(int fd, int a2);
+    U_52CD90(int a1, PTRINT a2, int a3);
+    int Load_52D630(int fd, PTRINT a2);
 };
 #endif
 
@@ -305,7 +305,7 @@ class Found52D2E0 { public: void Found_52F480(); };
 // lists are rebuilt (slot +0x32C) and load themselves (0x4057F0), the carried
 // pairs are reallocated; v10.64 has an extra block that is read and dropped.
 extern float g_save_version_6611fc;                                         // save version
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);      // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 struct Ext52D630 {
     char pad_00[0x1ac];
     char f1ac; char p1ad[3];    // +0x1AC
@@ -551,7 +551,7 @@ extern int g_scan_ids_7408fc[];
 // the AI (slot +0x374) and loads it.
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;                                         // save version
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);      // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 #endif
 
 // 0x533570 — save (TRIBE_Combat_Object slot +0x30): base 0x434B20, then the +0x170..
@@ -905,7 +905,7 @@ class T436D50Call { public: float M_436D50(float a1, float a2, float a3); };
 #ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11: MATCH (blk 2 -> 0): +0x214..+0x238 as one inline-ctor member (S52C930g), +0x23C/+0x240/+0x244 plain.
 MATCH_FUNC(0x52C930)
-U_52C930::U_52C930(PTRINT a1, int a2, int a3, int a4, int a5, int a6, int a7)
+U_52C930::U_52C930(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7)
     : B52C930(a1, a2, a3, a4, a5, 0),
       f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0),
       f1dc(0), f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
@@ -953,7 +953,7 @@ TRIBE_Building_Object* TRIBE_Building_Object::D_52CB70(int flags)
 #ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11: MATCH (blk 2 -> 0): +0x214..+0x238 as one inline-ctor member (S52C930g), +0x23C/+0x240/+0x244 plain.
 MATCH_FUNC(0x52CB90)
-U_52CB90::U_52CB90(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
+U_52CB90::U_52CB90(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     : B52C930(a1, a2, a3, a4, a5, 0),
       f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0),
       f1dc(0), f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
@@ -978,7 +978,7 @@ U_52CB90::U_52CB90(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
 #ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11: MATCH (blk 2 -> 0): +0x214..+0x238 as one inline-ctor member (S52C930g), +0x23C/+0x240/+0x244 plain.
 MATCH_FUNC(0x52CD90)
-U_52CD90::U_52CD90(int a1, int a2, int a3)
+U_52CD90::U_52CD90(int a1, PTRINT a2, int a3)
     : B52CD90(a1, a2, 0),
       f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0),
       f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
@@ -1186,7 +1186,7 @@ int TRIBE_Building_Object::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x,
 }
 
 MATCH_FUNC(0x52D630)
-int TRIBE_Building_Object::Load_52D630(int fd, int a2)
+int TRIBE_Building_Object::Load_52D630(int fd, PTRINT a2)
 {
     Ext52D630* s = (Ext52D630*)this;
     Load_533170(fd, a2);
@@ -1811,7 +1811,7 @@ void TRIBE_Building_Object::SetHp_52EFF0(float v, char id)
 }
 
 MATCH_FUNC(0x52F020)
-void TRIBE_Building_Object::SetType_52F020(int a1)
+void TRIBE_Building_Object::SetType_52F020(PTRINT a1)
 {
     this->SetType_533A60(a1);
 }
@@ -2809,7 +2809,7 @@ void TRIBE_Building_Object::M_531770()
 }
 
 MATCH_FUNC(0x5317D0)
-void TRIBE_Building_Object::Draw_5317D0(int a1, int a2, int a3, int a4)
+void TRIBE_Building_Object::Draw_5317D0(PTRINT a1, int a2, int a3, PTRINT a4)
 {
     if (object_state_48 || build_218 != g_flt_0_61c584
         || (owner_0C->Vt_1c(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c)
@@ -2820,7 +2820,7 @@ void TRIBE_Building_Object::Draw_5317D0(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x531860)
-void TRIBE_Building_Object::Draw_531860(int a1, int a2, int a3, int a4)
+void TRIBE_Building_Object::Draw_531860(PTRINT a1, int a2, int a3, int a4)
 {
     if (object_state_48 || build_218 != g_flt_0_61c584
         || (owner_0C->Vt_1c(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c)
@@ -2829,7 +2829,7 @@ void TRIBE_Building_Object::Draw_531860(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x5318E0)
-void TRIBE_Building_Object::Draw_5318E0(int a1, int a2, int a3)
+void TRIBE_Building_Object::Draw_5318E0(PTRINT a1, int a2, int a3)
 {
     if (object_state_48 || build_218 != g_flt_0_61c584
         || (owner_0C->Vt_1c(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c)
@@ -3246,7 +3246,7 @@ void TRIBE_Building_Object::M_532C60(unsigned char v)
 }
 
 MATCH_FUNC(0x532CC0)
-void TRIBE_Building_Object::SetGraphic_532CC0(int a1)
+void TRIBE_Building_Object::SetGraphic_532CC0(PTRINT a1)
 {
     this->SetGraphic_537710(a1);
 }

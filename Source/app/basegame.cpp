@@ -764,13 +764,13 @@ public:
 // 0x41CB00 — load a saved game: same file lookup as 0x41CC10, skip the
 // version dword and the size-prefixed header block, read one dword and let
 // slot +0x3C read the rest.
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 #endif
 
 #ifndef MATCHED_NATIVE
 // 0x41CCC0 — save through a temporary object from slot +0x34 (world +0x6C):
 // its slot +0x08 writes to fd and it is deleted; without one write a 0 dword.
-extern void __cdecl sub_4BE950(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE950(int fd, void* buf, int n);
 class T41CCC0Obj {
 public:
     virtual void Delete(int flags);
@@ -2475,7 +2475,7 @@ char* RGE_Base_Game::GetString_41C920(PTRINT id, char* buf, int len)
 }
 
 MATCH_FUNC(0x41C950)
-void RGE_Base_Game::GetMessage_41C950(int a, int b, int c, int d)
+void RGE_Base_Game::GetMessage_41C950(int a, int b, PTRINT c, int d)
 {
     GetMessageText_028(a, b, 0, c, d);
 }
@@ -2607,7 +2607,7 @@ T4CD320* RGE_Base_Game::Make_41CD20(int a1)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41CD80)
-T4CD260* RGE_Base_Game::Make_41CD80(int a1)
+T4CD260* RGE_Base_Game::Make_41CD80(PTRINT a1)
 {
     return new T4CD260(a1);
 }

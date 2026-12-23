@@ -11,11 +11,11 @@
 // 0x53D850 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x62819C, code 0x65; +0x40 is read from 10.47 saves on, else 0.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T53D850Action {
 public:
-    T53D850Action(int file, int unit, int a3);
+    T53D850Action(int file, PTRINT unit, int a3);
     ~T53D850Action();
     virtual void V0();
     short code_04;                // +0x04
@@ -23,11 +23,11 @@ public:
 };
 class C_vt62819C_53D850 : public T53D850Action {
 public:
-    C_vt62819C_53D850(int file, int unit);
+    C_vt62819C_53D850(int file, PTRINT unit);
     int counted_worker_40;                      // +0x40
 };
 MATCH_FUNC(0x53D850)
-C_vt62819C_53D850::C_vt62819C_53D850(int file, int unit)
+C_vt62819C_53D850::C_vt62819C_53D850(int file, PTRINT unit)
     : T53D850Action(file, unit, 1)
 {
     code_04 = 0x65;
@@ -137,7 +137,7 @@ C_vt62819C_53D900::C_vt62819C_53D900(RGE_Static_Object* unit, void* type, RGE_St
 // 0x53D9A0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_62819Cf;
 MATCH_FUNC(0x53D9A0)
-TRIBE_Action_Build* TRIBE_Action_Build::Init_53D9A0(int a1, PTRINT a2, float a3, float a4, float a5)
+TRIBE_Action_Build* TRIBE_Action_Build::Init_53D9A0(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -177,7 +177,7 @@ C_vt62819C_53D9F0::~C_vt62819C_53D9F0()
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 MATCH_FUNC(0x53DA60)
-void TRIBE_Action_Build::Save_53DA60(int a1)
+void TRIBE_Action_Build::Save_53DA60(PTRINT a1)
 {
     Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 4);

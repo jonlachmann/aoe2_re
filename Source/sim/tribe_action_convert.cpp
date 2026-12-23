@@ -8,12 +8,12 @@
 // 0x4095A0 / 0x409600, vptr 0x628368, code 0x68, defaults +0x44 = 1,
 // +0x48 = -1, +0x5C = -1.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T53F310Target { public: char pad_00[0x38]; float x_38, y_3c, z_40; };
 class T53F310Action {
 public:
-    T53F310Action(int file, int unit, int a3);
+    T53F310Action(int file, PTRINT unit, int a3);
     T53F310Action(PTRINT unit, int a2);
     ~T53F310Action();
     virtual void V0();
@@ -29,7 +29,7 @@ public:
 };
 class C_vt628368_53F310 : public T53F310Action {
 public:
-    C_vt628368_53F310(int file, int unit);
+    C_vt628368_53F310(int file, PTRINT unit);
     unsigned char b40;            // +0x40
     char pad_41[3];
     float f44;                    // +0x44 range factor
@@ -42,7 +42,7 @@ public:
     int target_id_5c;             // +0x5C
 };
 MATCH_FUNC(0x53F310)
-C_vt628368_53F310::C_vt628368_53F310(int file, int unit)
+C_vt628368_53F310::C_vt628368_53F310(int file, PTRINT unit)
     : T53F310Action(file, unit, 1), f44(1.0f), f48(-1.0f), b4c(0), b4d(0), f50(0),
       seen_x_54(0), seen_y_58(0), target_id_5c(-1)
 {
@@ -116,7 +116,7 @@ C_vt628368_53F470::C_vt628368_53F470(PTRINT unit, PTRINT type, T53F310Target* ta
 // 0x53F520 — five-argument constructor wrapper with default fields at +0x40..+0x5c.
 extern char g_vt_628368f;
 MATCH_FUNC(0x53F520)
-TRIBE_Action_Convert* TRIBE_Action_Convert::Init_53F520(int a1, PTRINT a2, int a3, int a4, int a5)
+TRIBE_Action_Convert* TRIBE_Action_Convert::Init_53F520(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
     Init_409600(a1, 1);
     // Store order found by hill-climbing (see 0x5433C0).

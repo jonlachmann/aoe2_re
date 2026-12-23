@@ -81,7 +81,7 @@ public:
     float TargetY_409DF0();
     float TargetZ_409E00();
     void StateName_409CC0(char* buf);
-    RGE_Action* Init_4095A0(int a1, int a2, int a3);   // 0x4095A0 base-action load ctor body (vptr 0x61D2C0)
+    RGE_Action* Init_4095A0(int a1, PTRINT a2, int a3);   // 0x4095A0 base-action load ctor body (vptr 0x61D2C0)
     RGE_Action* Init_409600(PTRINT a1, int a2);           // 0x409600 base-action ctor body (vptr 0x61D2C0)
     RGE_Action* D_4095E0(int flags);   // 0x4095E0 scalar deleting dtor (slot 0)
 };

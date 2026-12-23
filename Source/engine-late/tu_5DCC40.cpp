@@ -61,13 +61,13 @@ public:
 // 0x5DD960 — load ctor: grid size, explored count (save version >= 6.7),
 // player id (2 bytes) and the counter grid; then the player's bit masks.
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
 // 0x5DE690 — load: width, height and the bit words (reallocated when the
 // size changed); an empty size clears the block.
-extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);    // read
+extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 

@@ -6,7 +6,7 @@
 #include "app/C_vt61CE24.hpp"
 
 extern double g_scenario_version_65dcf8;                                   // scenario file version
-extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);    // read
+extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
 
 // 0x5BD520 — ctor: field table, +0x08, no type, all 16 fields -1.

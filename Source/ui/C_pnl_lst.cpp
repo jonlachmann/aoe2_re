@@ -47,8 +47,8 @@ class T4B1390Txt {
 public:
     T4B1390Txt();
     int Setup_4BA310(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
-                     unsigned char a14, int a15, int a16);
+                     int a8, int a9, PTRINT a10, int a11, int a12, int a13,
+                     unsigned char a14, int a15, PTRINT a16);
     void SetAlign_4BB9E0(int a1, int a2);
     char pad_00[0x1a8];
 };
@@ -69,7 +69,7 @@ public:
     virtual void slot_04();
     virtual void slot_05(int a1);
     int Setup_4BA390(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
+                     int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                      unsigned char a14, int a15, int* a16, int a17);
     void SetInt_4B5A00(int a1);
     void M_4BCE70(int a1);

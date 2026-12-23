@@ -21,10 +21,10 @@ extern char g_vt_628998f;
 // 0x544CF0 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x628998, code 0x7B, then the 4-byte field +0x40.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class T628998Action {
 public:
-    T628998Action(int file, int unit, int a3);
+    T628998Action(int file, PTRINT unit, int a3);
     ~T628998Action();
     virtual void V0();
     short code_04;                // +0x04
@@ -34,10 +34,10 @@ public:
 };
 class C_vt628998_544CF0 : public T628998Action {
 public:
-    C_vt628998_544CF0(int file, int unit);
+    C_vt628998_544CF0(int file, PTRINT unit);
 };
 MATCH_FUNC(0x544CF0)
-C_vt628998_544CF0::C_vt628998_544CF0(int file, int unit)
+C_vt628998_544CF0::C_vt628998_544CF0(int file, PTRINT unit)
     : T628998Action(file, unit, 1)
 {
     code_04 = 0x7b;
@@ -54,7 +54,7 @@ TRIBE_Action_Housing* TRIBE_Action_Housing::D_544D60(int flags)
     return this;
 }
 MATCH_FUNC(0x544D80)
-TRIBE_Action_Housing* TRIBE_Action_Housing::Init_544D80(int a1, int a2)
+TRIBE_Action_Housing* TRIBE_Action_Housing::Init_544D80(PTRINT a1, int a2)
 {
     Init_409600(a1, 1);
     *(void**)this = &g_vt_628998f;

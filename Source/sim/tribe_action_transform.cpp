@@ -12,7 +12,7 @@
 // 0x409600, vptr 0x629374, code 0x86, +0x40 dword. The unit ctor resets two
 // ids (0x2DB, 0x277) on the unit's 0x52BDA0 object when it has one.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 class T54C740Obj {
 public:
     void SetOrder_412BE0(int id);
@@ -25,7 +25,7 @@ public:
 class T54C6B0Action {
 public:
     T54C6B0Action(T54C740Unit* unit, int a2);
-    T54C6B0Action(int file, int unit, int a3);
+    T54C6B0Action(int file, PTRINT unit, int a3);
     ~T54C6B0Action();
     virtual void V0();
     short code_04;                // +0x04
@@ -35,7 +35,7 @@ public:
 };
 class C_vt629374_54C6B0 : public T54C6B0Action {
 public:
-    C_vt629374_54C6B0(int file, int unit);
+    C_vt629374_54C6B0(int file, PTRINT unit);
     int new_type_40;                      // +0x40
 };
 class C_vt629374_54C740 : public T54C6B0Action {
@@ -44,7 +44,7 @@ public:
     int new_type_40;                      // +0x40
 };
 MATCH_FUNC(0x54C6B0)
-C_vt629374_54C6B0::C_vt629374_54C6B0(int file, int unit)
+C_vt629374_54C6B0::C_vt629374_54C6B0(int file, PTRINT unit)
     : T54C6B0Action(file, unit, 1)
 {
     code_04 = 0x86;

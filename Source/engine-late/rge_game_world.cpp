@@ -270,7 +270,7 @@ public:
 
     void Vote_46B080();
     void Drop_46B230(int id);
-    void Add_46BCE0(int a1, int a2);
+    void Add_46BCE0(int a1, PTRINT a2);
 
     char pad_004[0xac];
     float field_b0;              // +0xB0
@@ -305,7 +305,7 @@ extern int g_7726b4;
 extern unsigned g_world_log_time_7726c0;
 
 // ---- world loaders / helpers (0x5E3E70..0x5E5CB0) ----
-extern void __cdecl rge_read_4BE980(PTRINT fd, void* buf, int size);
+extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int size);
 typedef void (__cdecl* TWorldLogFn)(int log, const char* fmt, int v);
 extern PTRINT g_debug_log_669558;
@@ -506,7 +506,7 @@ struct T5E7330Obj {
     int placed_1c4;              // +0x1C4
 };
 struct T5E7330List { int field_0; T5E7330Obj** items_4; int count_8; };
-extern void __cdecl sub_4BE950(PTRINT fd, void* buf, int size);     // raw write
+extern void __cdecl sub_4BE950(int fd, void* buf, int size);     // raw write
 extern int g_ver_1_18_661450;                                             // "1.18"
 
 // 0x5E7710 — slot +0x80: load the scenario file <scenario dir><name>:
@@ -531,7 +531,7 @@ extern void __cdecl sub_4BE920(int fd, void* p, int n);           // raw read
 // objects (slot +0x5C under the fixed id), skip 13 bytes, let each player
 // read its block (slot +0x64, version 1.0; gaia stands in for unmapped ones)
 // and reassign the AI files (slot +0x2C).
-extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);           // read
+extern void __cdecl sub_4BE980(int fd, void* p, int n);           // read
 #include "ui/S4CGetBulk.hpp"
 
 #include "ui/S4CGetBulk.hpp"
@@ -2158,7 +2158,7 @@ void RGE_Game_World::LoadEntries_5E4380(int arg)
 
 // 0x5E4390 — slot +0x58: the 0x25C4-byte sim object (0x43A380).
 MATCH_FUNC(0x5E4390)
-void RGE_Game_World::LoadSim_5E4390(int fd, int a2)
+void RGE_Game_World::LoadSim_5E4390(int fd, PTRINT a2)
 {
     sim_68 = (C_cluster_43D450*)new TWorldSimNew(this, a2);
 }

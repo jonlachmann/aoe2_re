@@ -1607,7 +1607,7 @@ struct T62AAE0XC74 {              // 0x74, 0x0C + 4*n bytes
 
 // 0x58D950 — command 0x65 for object o (its owner pays a, flag +0x220).
 MATCH_FUNC(0x58D950)
-void TRIBE_Command::SendResearch_58D950(T62AAE0XObj* o, int a)
+void TRIBE_Command::SendResearch_58D950(T62AAE0XObj* o, PTRINT a)
 {
     if (!o)
         return;
@@ -2141,7 +2141,7 @@ struct T62AAE0XC6F {              // 0x6F, 0x14 + 4*n bytes
 };
 // 0x58E5E0 — command 0x6F: n objects, two ints, a byte and an int.
 MATCH_FUNC(0x58E5E0)
-void TRIBE_Command::SendUnload_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d)
+void TRIBE_Command::SendUnload_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, PTRINT d)
 {
     if (!objs || n < 1)
         return;

@@ -6,13 +6,13 @@
 // 0x4095A0 / 0x409600, vptr 0x628528, code 0x6C; +0x40 = one flag byte per
 // player (calloc of the world's player count).
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
+void __cdecl sub_4BE980(int file, void* buf, int len);
 #include "engine-late/C_vt62D238.hpp"   // folded: T540C10World, T540E70World
 class T540C10Owner { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
 class T540C10Unit { public: char pad_00[0xc]; T540C10Owner* owner_0c; };
 class T540C10Action {
 public:
-    T540C10Action(int file, int unit, int a3);
+    T540C10Action(int file, PTRINT unit, int a3);
     T540C10Action(PTRINT unit, int a2);
     ~T540C10Action();
     virtual void V0();
@@ -27,10 +27,10 @@ public:
 };
 class C_vt628528_540C10 : public T540C10Action {
 public:
-    C_vt628528_540C10(int file, int unit);
+    C_vt628528_540C10(int file, PTRINT unit);
 };
 MATCH_FUNC(0x540C10)
-C_vt628528_540C10::C_vt628528_540C10(int file, int unit)
+C_vt628528_540C10::C_vt628528_540C10(int file, PTRINT unit)
     : T540C10Action(file, unit, 1)
 {
     code_04 = 0x6c;
@@ -40,10 +40,10 @@ C_vt628528_540C10::C_vt628528_540C10(int file, int unit)
 
 class C_vt628528_540CA0 : public T540C10Action {
 public:
-    C_vt628528_540CA0(int unit, PTRINT type, int target);
+    C_vt628528_540CA0(PTRINT unit, PTRINT type, PTRINT target);
 };
 MATCH_FUNC(0x540CA0)
-C_vt628528_540CA0::C_vt628528_540CA0(int unit, PTRINT type, int target)
+C_vt628528_540CA0::C_vt628528_540CA0(PTRINT unit, PTRINT type, PTRINT target)
     : T540C10Action(unit, 1)
 {
     type_30 = type;
@@ -57,7 +57,7 @@ C_vt628528_540CA0::C_vt628528_540CA0(int unit, PTRINT type, int target)
 // 0x540D30 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628528f;
 MATCH_FUNC(0x540D30)
-TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(int a1, PTRINT a2, float a3, float a4, float a5)
+TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;

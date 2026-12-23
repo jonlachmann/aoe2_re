@@ -108,7 +108,7 @@ public:
     void Get_4A3CF0(int* a, int* b);
     void M_4A6160(PTRINT a1, char* a2, int a3, int a4, int a5);
     int M_4A6290(char a1, int a2, int a3);
-    int M_4A6360(class T4A6360Panel* a1, PTRINT a2, int a3, int a4);
+    int M_4A6360(class T4A6360Panel* a1, PTRINT a2, int a3, PTRINT a4);
     int M_4A6570(int a1, int a2, int a3, int a4);
     void ApplyTextColors_4A66A0(class S4BBA00* a1);   // apply text colours/style to a text panel
     void Redraw_4A66F0(class S4BBA00* a1);   // apply the +0x330 colour pair, style 2
@@ -134,28 +134,28 @@ public:
     void M_4A4830(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
     void SetDesignSize_4A3410(int a, int b);
     void DrawBackground_4A2F90(int alt);
-    int CreateButton_4A3DE0(PTRINT parent, T4A3DE0Button** out, PTRINT text, int text2,
+    int CreateButton_4A3DE0(PTRINT parent, T4A3DE0Button** out, PTRINT text, PTRINT text2,
                             PTRINT x, int y, int w, int h, int style, int font,
                             int id);
     int CreateShapeButton_4A4010(PTRINT parent, T4A3DE0Button** out, int x, int y, int w, int h,
                  int font, int id);
     int CreateShapeButton_4A4270(PTRINT parent, T4A3DE0Button** out, int x, int y, int w, int h,
                  int font, int id);
-    int CreateText_4A4600(int parent, T4A4600Txt** out, int text, int x, int y, int w,
+    int CreateText_4A4600(PTRINT parent, T4A4600Txt** out, int text, int x, int y, int w,
                  int h, int* fonts, int a9, int a10, int a11, int a12, int a13);
     int CreateTextFromId_4A44D0(int a1, void* out, int id, int a4, int a5, int a6, int a7,
                  int* a8, int a9, int a10, int a11, int a12, int a13); // slot +0x114
-    int M_4A4890(int a1, T4A4600Txt** out, int a3, int a4, int x, int y, int w,
+    int M_4A4890(PTRINT a1, T4A4600Txt** out, int a3, int a4, int x, int y, int w,
                  int h, int* fonts, int a10, int a11, int a12, int a13); // slot +0x118
     int M_4A4AC0(int a1, void* out, int a3, int a4, int x, int y, int w,
                  int h, int font, int a10, int a11);  // slot +0x124
-    int CreateInput_4A4B20(int a1, class T4A4B20Txt** out, int a3, int a4, int a5,
+    int CreateInput_4A4B20(PTRINT a1, class T4A4B20Txt** out, int a3, int a4, int a5,
                  int x, int y, int w, int h, int font); // slot +0x12C
-    int CreateScrollbar_4A57B0(int a1, class T4A57B0Scroll** out, int a3, int a4, int a5,
+    int CreateScrollbar_4A57B0(PTRINT a1, class T4A57B0Scroll** out, int a3, int a4, int a5,
                  int x, int y, int w, int h);         // slot +0x148
     int M_4A5920(PTRINT a1, class T4A5920Ctl** out, PTRINT a3, int a4, int x, int y,
                  int w, int h, int a9, int a10, int a11, int a12, int a13); // slot +0x150
-    int M_4A5A60(int a1, class T4A5920Ctl** out, int a3, int x, int y, int w,
+    int M_4A5A60(PTRINT a1, class T4A5920Ctl** out, PTRINT a3, int x, int y, int w,
                  int h, int a8, int a9, int a10, int a11, int a12); // slot +0x14C
     int CreateList_4A5230(PTRINT parent, T4A5230Lst** out, int x, int y, int w, int h,
                  int font);
@@ -165,7 +165,7 @@ public:
                  int a13);
     int CreateDropDown_4A4ED0(PTRINT parent, class T4A4ED0Drop** out, int a3, int a4, int x,
                  int y, int w, int h, int font);
-    int CreateScrollbar_4A5480(int parent, class T4A5480Scroll** out,
+    int CreateScrollbar_4A5480(PTRINT parent, class T4A5480Scroll** out,
                  class T4A5480Owner* owner, int a4, int x, int y, int w,
                  int h);
     void Set_4A64F0();

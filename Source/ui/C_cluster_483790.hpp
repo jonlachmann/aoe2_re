@@ -96,7 +96,7 @@ public:
     unsigned char** block;            // +0x120 blocker map block[x][y] (0x485C00)
                                       // sizeof 0x124 (new in 0x487420)
 
-    C_cluster_483790(void* world, int a, int b);              // 0x4834F0 (0x124 bytes)
+    C_cluster_483790(void* world, PTRINT a, int b);              // 0x4834F0 (0x124 bytes)
     C_cluster_483790* Ctor_4834F0(RGE_Game_World* w, float* costs, int n);
     void Dtor_4836A0();
     unsigned char Same_483740(float* costs, int n);           // 0x483740

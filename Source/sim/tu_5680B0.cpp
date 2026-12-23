@@ -1353,7 +1353,7 @@ int C_cluster_55FA40::Center_569C80(int* ids, int n, int* water, int* zone, Vec5
 }
 
 MATCH_FUNC(0x569DD0)
-void C_cluster_55FA40::Track_569DD0(int id, int targetId)
+void C_cluster_55FA40::Track_569DD0(int id, PTRINT targetId)
 {
 #ifndef MATCHED_NATIVE
     Unit569DD0* o = ((Unit569DD0*)World_567BF0()->GetObject_5EA420(id));

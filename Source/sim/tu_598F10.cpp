@@ -42,14 +42,14 @@ public:
 // is set the type-10 read 4788C0 and +4=0xF.
 class TBase62B224Read {
 public:
-    TBase62B224Read(void* f, int a2, int a3, int a4)
+    TBase62B224Read(void* f, PTRINT a2, PTRINT a3, int a4)
         { ((RGE_Master_Static_Object*)this)->Ctor_477E20(f, a2, a3, a4, 0); }
     ~TBase62B224Read();
 };
 TBase62B224Read::~TBase62B224Read() {}
 class TRead62B224_599030 : public TBase62B224Read {
 public:
-    TRead62B224_599030(void* f, int a2, int a3, int a4, int rd);
+    TRead62B224_599030(void* f, PTRINT a2, PTRINT a3, int a4, int rd);
 };
 
 // 0x5990B0 — table-load ctor of vtable 0x62B224: type-10 table ctor 477E60
@@ -72,7 +72,7 @@ public:
 class TNew599130 {
 public:
     char pad_00[0xa4];
-    TNew599130(void* owner, int a1, int a2, int a3, int a4, int flag);
+    TNew599130(void* owner, PTRINT a1, int a2, int a3, int a4, int flag);
 };
 
 // 0x5991B0 — clone: allocate a guest 0xC4-byte copy and run the copy ctor
@@ -124,7 +124,7 @@ TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, RGE_Sprite** tbl2, RGE_Sound** tb
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599030)
-TRead62B224_599030::TRead62B224_599030(void* f, int a2, int a3, int a4, int rd)
+TRead62B224_599030::TRead62B224_599030(void* f, PTRINT a2, PTRINT a3, int a4, int rd)
     : TBase62B224Read(f, a2, a3, a4)
 {
     *(int*)this = 0x62b224;
@@ -150,7 +150,7 @@ TTbl62B224_5990B0::TTbl62B224_5990B0(int fd, void** tbl, PTRINT a3, PTRINT a4, i
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599130)
-void* C_vt62B224::Vt_599130(int a1, int a2, int a3, int a4)
+void* C_vt62B224::Vt_599130(PTRINT a1, int a2, int a3, int a4)
 {
     return new TNew599130(this, a1, a2, a3, a4, 1);
 }

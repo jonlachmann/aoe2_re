@@ -37,7 +37,7 @@ void RGE_Active_Sprite_List::Dtor_41A460()
 
 // 0x41A480 — load: read a flag byte and hand it to slot +0x30 until that
 // returns 0, then reverse the list (records were prepended).
-extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x41A480)
 void RGE_Active_Sprite_List::Load_41A480(int fd, PTRINT a2)
@@ -62,11 +62,11 @@ void RGE_Active_Sprite_List::Load_41A480(int fd, PTRINT a2)
 // from data version 9.23 on, read its group/flags/count bytes.
 // local view kept: the sprite load ctors need real C++ ctors for the new EH states.
 class S41A4E0Plain { public: S41A4E0Plain(int fd, PTRINT a2); char pad_00[0x18]; };
-class S41A4E0Anim { public: S41A4E0Anim(int fd, int a2); char pad_00[0x2c]; };
+class S41A4E0Anim { public: S41A4E0Anim(int fd, PTRINT a2); char pad_00[0x2c]; };
 extern float g_save_version_6611fc;
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41A4E0)
-char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, int a2)
+char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, PTRINT a2)
 {
     N41AAC0* n;
     switch (flag)
