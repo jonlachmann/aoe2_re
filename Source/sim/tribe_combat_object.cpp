@@ -1767,47 +1767,17 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
 
 // 0x534940 — vtable +0x338: stance upkeep for a target command. Random
 // wander increments, posture timer, and a per-unit summon loop.
-// WIP: 736 vs 719 bytes. Decoded structure now correct: initial gate on master
-// f10 (+0x10), 0xd/0x36 gates on class_16 (+0x16), 0x49/0x22f also on f10;
-// f19c/f1a0 random arm is `> g_flt_0_61c584` (r=1 only when both <= 0); mb==0 jumps
-// past the n=k/changed block to the f144 gate; d reuses target's dead arg home
-// [e+4]; fail block shared at 0x53499e. Remaining diff is register allocation:
-// original caches target in ebp (early push ebp) and keeps this in esi, while
-// ours puts target in edi, this in esi, and saves ebp/ebx for late temporaries
-// (push ebx then mov ebp,[esp+0x20]); our frame also uses extra spill slots for
-// mb/tb/d. Tried master-no-cache and const target-local variants; both 736.
-// WIP: 111 instructions differ (was 131; permute: comm swaps, inlined f1a8/f198 reads, reordered r2/fa declarations, parens around f1a0/f3c; rejected candidate moving tb=field_19C after tb==0 check (uninitialized tb), used valid variant moving k=t before tb read; cleaned blank/outer condition parens). Left: register/scheduling differences.
-// logic-check 2026-12-16: imms 0/1, call pushes = bug fixed: field_198 went through ftol_5FCA14(float) (= __ftol, which converts ST0) with the float pushed on the stack, so ST0 was garbage; now a plain (int) cast like the original's fld+ftol (111 -> 102)
-// 2026-12-17 big-WIP wave: 102 -> 95. The count/stance middle is plain
-// if/else now (no goto lower), the master's byte count is a local tested
-// `mb <= 0` (original `test bl,bl; ja`). Left: registers. The original keeps
-// target in ebp, the CSE'd master_08 in edi, mb in bl (ebx pushed late, only on
-// this path) and spills d into target's dead home; ours gives ebx to the
-// master, edi to target, ebp to d and spills mb/tb. The k < d "lower" arm is
-// still laid out inline (original: after the V170 block); else-first and
-// `||` spellings give the same layout.
-// 2026-12-22 wave 7 (97 -> 58): `if (k >= d) {upper} else {lower}` puts the lower arm after the V170
-// block like the original; each rand() is read inside its fa/fb expression (the original computes fa
-// between the two calls); the 1/32767 and 0.5 scales as float literals (operand order of the fmuls);
-// the spawn loop counts n down (k == n there). Left: registers: the original keeps target in ebp, the
-// master in edi and n in memory ([esp+0x14], reloaded into ebx for the loop), ours target edi, master
-// ebp, n ebx; tg removed / non-const, c/k loop copies of n: 58..62.
-// 2026-12-22 wave 9 (58 -> 57, guided_search --prio): n declared (= 0) inside `if (tg)`, `changed` split from
-// its zero store. prioscan: the spawn loop's two master_08 CSE temps 84 -> 118 (above target) give 35.
-// 2026-12-23 wave 10 (57 -> 55): the original's gate tests projectile_144 only when `changed` (the
-// !changed path jumps straight to the n test): `(changed && projectile_144 >= 0) || n > 0` (was a logic
-// difference); and n has no initializer: the mb <= 0 path reads it unset in the original too. Left: n in
-// memory and the target/master registers (above).
-WIP_FUNC(0x534940)
+// MATCH (2026-12-23): n and changed are initialised at the top (n = 0 is a real store in the original, the
+// earlier note was wrong), the Vt_A4 call takes this object's position, not the target's, and the
+// max_total_projectiles / field_19C bytes are read in place. The spawn loop counts an index up to n; with
+// n-- the target ranks above the loop's master reads and takes edi.
+MATCH_FUNC(0x534940)
 bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, int a2)
 {
-    char changed;
-    changed = 0;
-    unsigned char tb;
-    int t, k, d;
-    RGE_Static_Object* const tg = target;
-    if (tg) {
-        int n;
+    int n = 0;
+    bool changed = false;
+    int k, d;
+    if (target) {
         if (master_08->id_10 == 0x20f
             || 0x210 == master_08->id_10
             || 0x2c2 == master_08->id_10) {
@@ -1818,67 +1788,61 @@ bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, i
             }
         }
         if (((TRIBE_Master_Building_Object*)master_08)->projectile_144 < 0) {
-            
             if (((TRIBE_Master_Building_Object*)master_08)->secondary_projectile_1a8 < 0 || ((TRIBE_Master_Building_Object*)master_08)->secondary_projectile_1a8 >= owner_0C->f70)
-                return LaunchProjectile_434FB0(tg, a2);
+                return LaunchProjectile_434FB0(target, a2);
         }
-        unsigned char mb = ((TRIBE_Master_Building_Object*)master_08)->max_total_projectiles_198;
-        if (mb <= 0) {
+        if (((TRIBE_Master_Building_Object*)master_08)->max_total_projectiles_198 <= 0) {
             changed = 1;
-            goto gate;
-        }
-        k = (int)total_projectiles_198;
-        tb = field_19C;
-        if (tb == 0)
-            changed = 1;
-        if (k > mb)
-            k = mb;
-        d = k - tb;
-        if (0xd != master_08->cls_16) {
-            if (((TRIBE_Master_Building_Object*)master_08)->spawn_area_width_19c > g_flt_0_61c584 || ((TRIBE_Master_Building_Object*)master_08)->spawn_area_length_1a0 > g_flt_0_61c584)
-                k = rand_5FCA45() * 2 / 32767 + 1;
-            else
-                k = 1;
-        } else
-            k = d;
-        if (k >= d) {
-            k = d;
-            field_19C = 0;
-            if (master_08->id_10 == 0x49 || master_08->id_10 == 0x22f)
-                this->Notify_407BF0(id_04, id_04, 0x200, 0x258, -1, 0);
         } else {
-            reload_timer_168 = 0.05f;
-            field_19C = (char)(field_19C + (char)k);
-        }
-after_n:
-        n = k;
-        if (changed) {
-            k--;
+            k = (int)total_projectiles_198;
+            if (field_19C == 0)
+                changed = 1;
+            if (k > ((TRIBE_Master_Building_Object*)master_08)->max_total_projectiles_198)
+                k = ((TRIBE_Master_Building_Object*)master_08)->max_total_projectiles_198;
+            d = k - (unsigned char)field_19C;
+            if (0xd != master_08->cls_16) {
+                if (((TRIBE_Master_Building_Object*)master_08)->spawn_area_width_19c > g_flt_0_61c584 || ((TRIBE_Master_Building_Object*)master_08)->spawn_area_length_1a0 > g_flt_0_61c584)
+                    k = rand_5FCA45() * 2 / 32767 + 1;
+                else
+                    k = 1;
+            } else
+                k = d;
+            if (k >= d) {
+                k = d;
+                field_19C = 0;
+                if (master_08->id_10 == 0x49 || master_08->id_10 == 0x22f)
+                    this->Notify_407BF0(id_04, id_04, 0x200, 0x258, -1, 0);
+            } else {
+                reload_timer_168 = 0.05f;
+                field_19C = (char)(field_19C + (char)k);
+            }
             n = k;
+            if (changed) {
+                k--;
+                n = k;
+            }
         }
-gate:
         if ((changed && ((TRIBE_Master_Building_Object*)master_08)->projectile_144 >= 0) || n > 0) {
-            Owner531120* o = tg->owner_0C;
+            Owner531120* o = target->owner_0C;
             if (o->id_9c > 0) {
-                S534940Obj* ob = (S534940Obj*)o->Vt_A4(0x70, tg->world_x_38, tg->world_y_3c, tg->world_z_40, 0);
+                S534940Obj* ob = (S534940Obj*)o->Vt_A4(0x70, world_x_38, world_y_3c, world_z_40, 0);
                 if (ob && master_08->cls_16 == 0x36)
                     ob->f44 = ob->f44 + ob->f44;
             }
             if (n > 0) {
-                do {
+                for (int i = 0; i < n; i++) {
                     float fa = (float)((float)rand_5FCA45() * ((TRIBE_Master_Building_Object*)master_08)->spawn_area_width_19c * 3.0518509e-05f
                                        - ((TRIBE_Master_Building_Object*)master_08)->spawn_area_width_19c * 0.5f);
                     float fb = (float)((float)rand_5FCA45() * ((TRIBE_Master_Building_Object*)master_08)->spawn_area_length_1a0 * 3.0518509e-05f
                                        - (((TRIBE_Master_Building_Object*)master_08)->spawn_area_length_1a0) * 0.5f);
-                    RGE_Master_Static_Object* g = tg->master_08;
-                    float f3 = (g->height_3c) * g_flt_0_5_61C588 + tg->world_z_40;
-                    sub_534C10(tg->world_x_38, tg->world_y_3c, f3, a2, fa, fb, 0, tg);
-                    n--;
-                } while (n != 0);
+                    RGE_Master_Static_Object* g = target->master_08;
+                    float f3 = (g->height_3c) * g_flt_0_5_61C588 + target->world_z_40;
+                    sub_534C10(target->world_x_38, target->world_y_3c, f3, a2, fa, fb, 0, target);
+                }
             }
         }
         if (changed && ((TRIBE_Master_Building_Object*)master_08)->projectile_144 >= 0)
-            return LaunchProjectile_434FB0(tg, a2);
+            return LaunchProjectile_434FB0(target, a2);
     }
 fail:
     return false;
