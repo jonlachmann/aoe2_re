@@ -799,10 +799,9 @@ bool TRIBE_Map::M_59A080(TRect r)
     return v >= 0;
 }
 
-// W11: a goto-built outer loop (`outer: b = v2 - 1; ...; if (++c < 2) goto outer;`):
-// no change (20). Recommend park.
-// 2026-12-21 (wave 6, 20 -> 18): no v2 local, `b = (int)f2 - 1` in the loop (greedy unname sweep).
-WIP_FUNC(0x59A0C0)
+// MATCH (2026-12-23): the footprint is the plain -1..1 double loop with (int)f1 / (int)f2 in the call's
+// arguments; C2 hoists both casts (f2 first, arguments go right to left) and reduces the inner one.
+MATCH_FUNC(0x59A0C0)
 int TRIBE_Map::M_59A0C0(int ax, int ay, TRect r)
 {
     int i = r.left * 4 + r.top;
@@ -830,18 +829,9 @@ int TRIBE_Map::M_59A0C0(int ax, int ay, TRect r)
     {
 #define W59A0 ((TRIBE_World*)world_8ee8)
     int obj = ((S59A0PlayerVT*)W59A0->players_4c[0])->V41(x, f1, f2, 0, 0);
-    int c = -1;
-    int v1 = (int)f1;
-    int b;
-    for (; c < 2; c++)
-    {
-        b = (int)f2 - 1;
-        for (int n = 3; n != 0; n--)
-        {
-            ((S4AF060Vec*)((char*)W59A0->players_4c[W59A0->curr_player_94] + 0xc0))->Add_4AEF90(v1 + c, b);
-            b++;
-        }
-    }
+    for (int c = -1; c < 2; c++)
+        for (int b = -1; b < 2; b++)
+            ((S4AF060Vec*)((char*)W59A0->players_4c[W59A0->curr_player_94] + 0xc0))->Add_4AEF90((int)f1 + c, (int)f2 + b);
 
     if (obj != 0)
         *(unsigned char*)((char*)obj + 0x35) = (unsigned char)y;
