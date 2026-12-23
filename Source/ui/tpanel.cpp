@@ -1562,6 +1562,8 @@ int TPanel::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
 // hoisted loads follow the right-to-left pushes) and wins the tie.
 // 2026-12-23 wave 10 (6): (int)/(unsigned)/`+ 0` casts on either argument, local copies before or after the
 // focus test: 6; prioscan's best is 2 (a4 forced up: registers right, loads still a5-first).
+// 2026-12-23 wave 11 (6): the extra-copy trick that matched 0x4A1500 does not carry over: result variable, nested
+// focus guard, do-while with the own-char call in both arms: 6..37.
 WIP_FUNC(0x4A15B0)
 int TPanel::Char_4A15B0(unsigned a4, int a5)
 {

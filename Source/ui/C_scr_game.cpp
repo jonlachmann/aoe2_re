@@ -1179,6 +1179,8 @@ int SGPnl::M_4B28B0(int a)
 #ifndef MATCHED_NATIVE
 // wave 6 2026-12-21: the first-region diff is the f_11a8 block (the f_1134 block already matches: the
 // original loads [edi] into edi and copies it to ecx); slot pointer / `G4D70Pnl* p` forms there: 8..13.
+// 2026-12-23 wave 11 (8): the six error tests joined, split per term, as else-ifs, or `goto fail` one at a time, and the
+// accessor at each site: 8 at best (15..23 without the accessor). The PlayerState result store is still dropped.
 WIP_FUNC(0x4D70C0)
 C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
 {
@@ -3134,6 +3136,7 @@ int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int
 // original, so team is not address-taken there either).
 // 2026-12-23 wave 10 (8): the original's mode reloads are not an alias effect C2 sees from &team: `int* tp`/`int&`
 // team stores with full chains 17 (mode still CSE'd into ecx), with the mode pointer 8; prioscan, guided_search: no.
+// 2026-12-23 wave 11 (8): the mode tests as else-ifs, switch, log pointer or full chain, in both store orders: 8..51.
 WIP_FUNC(0x4DD780)
 int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
 {
@@ -6626,6 +6629,9 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
 // wave 7 2026-12-22: sel read as `((SGSelObj*)player_1214)->` at single sites (greedy) scores 110 -> 83, but
 // the original reads those sites from sel's stack home [esp+0x1c]; its five [esi+0x1214] loads are the five
 // player_1214 reads of this source. Rejected.
+// 2026-12-23 wave 11 (110): the flag test split per term or as a value, queue set in both arms: 109 at best (1
+// instruction, not applied); sel read before the player test or after it: 110..112. The original holds 0 in ebp
+// from entry and player in ebx; ours has the zero in ebx only from the queue block on.
 WIP_FUNC(0x4E6C30)
 void TRIBE_Screen_Game::M_4E6C30()
 {

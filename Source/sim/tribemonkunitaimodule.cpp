@@ -430,6 +430,9 @@ done2:
 // arm: the original has its own epilogue without `mov eax,6` (eax still holds the call's
 // 6), ours `je`s to the final return-6 block. `r = Base(); if (r == 6) return r;`, a
 // single-exit `res` variable with gotos, a switch, `6 == Base()`: all 5 or 6.
+// 2026-12-23 wave 11 (5): `if (m > 0.0f) { ..; return 6; } fail: return 5;` gives the Base_418880 arm its own epilogue
+// (blk 2), but the fail block then lands at the end (448 vs 425 bytes), so not applied. All 16 goto fail / return 5
+// flips on both layouts and 27 `return 6` / goto / result-variable flips: no form has both.
 WIP_FUNC(0x586820)
 int TribeMonkUnitAIModule::Update_586820(int a)
 {

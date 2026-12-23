@@ -1915,6 +1915,8 @@ int RGE_Action_Object::SetPath_48EEB0(void* pts, int a2, int a3, int mode)
 // W8: `(n = count_0c) < 2` gives the original's eax load (55 -> 50). Left:
 // ralog puts the `new` temp of np (w16, prio 64) ahead of p (w12, prio 46);
 // an inner q local and reusing n for count-1 don't change it.
+// 2026-12-23 wave 11 (34): np filled through a local, inverted null test, the Set_4A6AC0 tail written out per arm, n
+// reused for the last index, np = 0 at three places: 34..99.
 WIP_FUNC(0x48EFC0)
 int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
 {
@@ -3150,6 +3152,8 @@ void RGE_Action_Object::Goto_492350(int x0, int y0, int x1, int y1)
 // both cursors (xs[0] ebp, ys[0] esi).
 // WIP: 128 instructions differ (was 132; permute: moved s decl before side-if and ys[1]=ys[0] after side-if kept for gain; repaired invalid pre-switch tx/ty reads and restored count-- at loop top). Left: register/scheduling differences.
 // 2026-12-22 wave 7 (100 -> 94): `int s = 0;` declared before the first CanReach test (declmove sweep).
+// 2026-12-23 wave 11 (94): `s = 0` after the side test (in both arms or once; the original's place), xs/ys copies before
+// it, four side-test spellings, four found-block spellings: 94..135.
 WIP_FUNC(0x4923D0)
 char RGE_Action_Object::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* outY)
 {
