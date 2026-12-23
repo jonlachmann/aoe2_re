@@ -740,39 +740,6 @@ extern int g_pick_ids_66d4c0[];
 // (world +0x1E4 planner 0x43FAC0 / 0x4400F0). In place, members whose AI
 // accepts the target (AI slot +0x4C) and stand at their slot (<= 1 or within
 // range) attack it (unit slots +0x258, +0xA0).
-// WIP (1984 vs 1976 B, ~126 diff lines, logic and calls complete): (1) the
-// lost-target tails cross-jump the other way (orig: walk arm after the
-// return, `jmp` back into the clear arm's tail; ours: clear arm jumps into
-// the walk arm's tail) - no if/else, goto or duplicated-tail spelling flips
-// it; (2) the 0x469E10 radius argument is reloaded with fld/fstp only via the
-// `(float)(r * 1.0)` stand-in (plain / Radius() / inline getter CSE it into a
-// spill); (3) `test` operand order on the 0x620964 checks (flags vs global;
-// both spellings canonicalise the same) and eax/ecx picks in the
-// `flags |= 0x620964` arms. The three-arm in-place block, indexed slot loop
-// and `int id = e->ids_D8[0]` fixed the t/e register roles. permute: no gain.
-// W9 (119 -> 108): a `lost:` label on the clear arm's tail with `goto lost` from
-// the walk arm (layout now clear / walk / tail; orig clear / tail / walk-jmp-back);
-// `if (count <= 0) goto walk` with walk after the tail gets inverted by VC6 (123).
-// A dead early `unsigned gm = g_group_flag_bit3_620964;` does not flip the `test` operand order.
-// Walk arm first with its own full tail (`if (count <= 0) {...return 0;}`): no merge, 203.
-// W11 (108 -> 106): the 0x469E10 radius arg as a parenthesised member `(rk->radius_1c)`
-// instead of the `* 1.0` stand-in (same lever closed 0x470EA0's slips).
-// WIP: 70 instructions differ (was 74; permute: parenthesised dist subtraction expression; rejected inline_temp reading range_360 after Reset_471BE0 cleared it). Left: remaining register/scheduling differences.
-// WIP: 48 instructions differ, blk 46 (was 49 instr/blk 47; blk-near: swapped t/e declaration order). Left: register/scheduling differences.
-// blk-near 2026-12-18: 1 try + guided_search improved base (46 -> 46), kept improvement, no drop.
-// Tried swap t and e declaration order (47 -> 46 blk, 48 instr); guided_search improved base 46 -> 46.
-// 2026-12-20 (46 -> 28): LOGIC FIX: the walk arm reads range_360 before Reset_471BE0 (which zeroes it;
-// the original loads +0x360 first and pushes the saved copy), so `float r = range_360;` first. With it the
-// `lost:` goto form went to 63; a plain `if (count <= 0) {walk} else {clear}` + one tail gives 29 (p before r: 28; e = 0 after the t
-// test, px/pz locals: no gain). Left: the
-// original lays out clear / tail / walk-jmp-back (ours walk first: `jg clear`); `count > 0` first (63),
-// full tails in both arms (49), goto walk (30). Then the e store/copy order after FindEffect, the
-// test/or operand order on the 0x620964 flags, and rr picks.
-// 2026-12-21 (wave 4, 28): `e = 0` after the t test, goto-walk (C2 still puts walk first, `jg clear`),
-// full tails per arm (clear first: 43, the clear copy jumps forward into walk's; walk first 47).
-// 2026-12-21 wave 5 (28 -> 20): the FindEffect argument through an inline target_34C accessor (accx
-// sweep; the GetObject site, or both, 34-35).
-static inline int Target4712D0(RGE_Unit_Group* p) { return p->target_34C; }
 
 // 0x472970 — collect the members whose master type is class 13 with id
 // 0x23/0x1A6/0x224 into g_pick_ids_66d4c0 (count g_pick_count_66d4bc); unless the first one's
@@ -3533,152 +3500,149 @@ int RGE_Unit_Group::Step_470EA0(int* done)
 static inline void SetFlag_4712D0(unsigned& flags, unsigned bit) { flags |= bit; }
 
 #pragma function(memcpy)
-// 2026-12-22 (wave 7, still 20): two misses. (1) The original zeroes t right before `if (field_350 == 1)`
-// and e (ebp, plus its [esp+0x14] home) only after that arm: `t = 0; if (..==1) t = ..; e = 0; if
-// (..==2) e = ..;` fixes that block (21 alone: the e home store then follows `mov ebp,eax`). (2) The
-// fail block's layout: the original lays out the `target_count_480 > 0` arm (form loop + Reset), then
-// the shared M_46C980/*done/return tail, then the `<= 0` arm ending in `jmp` back to that tail. Ours
-// puts B first (as written) or, inverted, A then B falling into the tail. A copy of the tail per arm
-// gives the original's RPO (A, T_A, B, T_B), but cross-jumping keeps T_B (the then-arm's return jump is
-// created first, so it is the jumper): 48..66 for inverted/dup/goto/label/no-else forms.
-// 2026-12-23 wave 11, 20: zero-initialised t/e with plain ifs gives 29 blk but 52 flat (vs 20/63); all if/else/goto/do-while tail copies 29..166.
-// 2026-12-23 wave 11 (20 -> 16): the four `flags_FC |= bit3` through one inline helper taking the flag word by
-// reference (by pointer: same; helper on the group, `a = a | b`: 20). Joint grid over t/e init, ifs, form loop: 16.
-// 2026-12-23 wave 11 (16): annealed joint edits (1216 compiles): nothing below 16.
-WIP_FUNC(0x4712D0)
+// Matched 2026-12-23 wave 12 (16 -> 0): t and e each zeroed right before their own `if`, the world pointer a named local
+// in both (World()->Find(target_34C) alone lost e's frame slot), the `target_count_480 > 0` arm first with its own copy
+// of the tail, the whole body inside `if (lead)` with ONE `return 0` at the end, and `else if (e) {.. if (m) {..; return 0;} }`.
+// The exits decided the last two instructions (`mov [e],eax; mov ebp,eax` against `mov ebp,eax; mov [e],ebp`).
+MATCH_FUNC(0x4712D0)
 int RGE_Unit_Group::AttackStep_4712D0(int* done)
 {
     if (pending_F4 == 0)
         return 1;
     RGE_Action_Object* lead = World()->GetObject_5EA420(ids_D8[0]);
-    if (!lead)
-        return 0;
-    RGE_Unit_Group* e = 0;
-    RGE_Action_Object* t = 0;
-    if (field_350 == 1)
-        t = World()->GetObject_5EA420(target_34C);
-    if (field_350 == 2)
-        e = (RGE_Unit_Group*)World()->FindEffect_5EB0F0(Target4712D0(this));
-    if ((!t && field_350 == 1) || (!e && field_350 == 2)) {
-        if (target_count_480 <= 0) {
+    if (lead) {
+        RGE_Action_Object* t = 0;
+        if (field_350 == 1) {
+            RGE_Game_World* w = World();
+            t = w->GetObject_5EA420(target_34C);
+        }
+        RGE_Unit_Group* e = 0;
+        if (field_350 == 2) {
+            RGE_Game_World* w = World();
+            e = (RGE_Unit_Group*)w->FindEffect_5EB0F0(target_34C);
+        }
+        if ((!t && field_350 == 1) || (!e && field_350 == 2)) {
+            if (target_count_480 > 0) {
+                if (form_F0) {
+                    TFormSlot* sl = form_F0->slots_0c;
+                    for (int i = 0; i < form_F0->count_04; i++)
+                        sl[i].kind_2c = 0;
+                }
+                Reset_471BE0();
+                M_46C980(active_stance_F8);
+                *done = 0;
+                return 0;
+            }
             Vector3 p = *(Vector3*)pos_354;
             float r = range_360;
             Reset_471BE0();
             M_46DEF0(0, p.x, p.z, r, 0);
-        } else {
-            if (form_F0) {
-                TFormSlot* sl = form_F0->slots_0c;
-                for (int i = 0; i < form_F0->count_04; i++)
-                    sl[i].kind_2c = 0;
-            }
-            Reset_471BE0();
+            M_46C980(active_stance_F8);
+            *done = 0;
+            return 0;
         }
-        M_46C980(active_stance_F8);
-        *done = 0;
-        return 0;
-    }
-    float dist = 3.4028235e38f;
-    if (t && field_350 == 1) {
-        dist = (t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - spacing_118 * 0.5f);
-    } else if (e && field_350 == 2) {
-        RGE_Action_Object* m = World()->GetObject_5EA420(e->Pick_46C1B0((Vector3*)pos_04, -1, -1, 0, 0));
-        Vector3 d;
-        if (m)
-            d = m->Position_407CB0() - *Pos_04();
-        else
-            d = *e->Pos_04() - *Pos_04();
-        dist = (float)sqrt(d.z * d.z + d.x * d.x);
-    }
-    if (field_368 == 0)
-        dist -= 2.0f;
-    C_cluster_469D80* rk = ranks_174.Best_46A520(0);
-    if (!(rk->radius_1c < dist) && (flags_FC & g_group_flag_bit3_620964) <= 0) {
-        int in = rk->InRange_469E10(t, (rk->radius_1c), 0.0f);
-        if (Done_488680() == 1 && in == 1) {
-            slot_32();
-            SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
-        } else if (Done_488680() == 0 && M_4886C0() == 0 && in == 1) {
-            slot_32();
-            SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
-        } else if (field_368 == 0) {
-            slot_32();
-            SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
+        float dist = 3.4028235e38f;
+        if (t && field_350 == 1) {
+            dist = (t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - spacing_118 * 0.5f);
+        } else if (e && field_350 == 2) {
+            RGE_Action_Object* m = World()->GetObject_5EA420(e->Pick_46C1B0((Vector3*)pos_04, -1, -1, 0, 0));
+            Vector3 d;
+            if (m)
+                d = m->Position_407CB0() - *Pos_04();
+            else
+                d = *e->Pos_04() - *Pos_04();
+            dist = (float)sqrt(d.z * d.z + d.x * d.x);
         }
-    } else if (Done_488680() == 0 && rk->radius_1c < dist) {
-        if (field_368 != 1 && !(dist > 1.0f)) {
-            if ((flags_FC & g_group_flag_bit3_620964) <= 0)
+        if (field_368 == 0)
+            dist -= 2.0f;
+        C_cluster_469D80* rk = ranks_174.Best_46A520(0);
+        if (rk->radius_1c >= dist && (flags_FC & g_group_flag_bit3_620964) <= 0) {
+            int in = rk->InRange_469E10(t, (rk->radius_1c), 0.0f);
+            if (Done_488680() == 1 && in == 1) {
+                slot_32();
                 SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
-            slot_32();
-        } else {
-            if (t) {
-                M_46E2D0(t, t->Position_407CB0().x, t->Position_407CB0().z);
+            } else if (Done_488680() == 0 && M_4886C0() == 0 && in == 1) {
+                slot_32();
+                SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
+            } else if (field_368 == 0) {
+                slot_32();
+                SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
+            }
+        } else if (Done_488680() == 0 && rk->radius_1c < dist) {
+            if (field_368 != 1 && dist <= 1.0f) {
+                if ((flags_FC & g_group_flag_bit3_620964) <= 0)
+                    SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
+                slot_32();
+            } else {
+                if (t) {
+                    M_46E2D0(t, t->Position_407CB0().x, t->Position_407CB0().z);
+                    return 0;
+                } else if (e) {
+                    int* ids = e->ids_D8;
+                    RGE_Action_Object* m = World()->GetObject_5EA420(ids[0]);
+                    if (m) {
+                        M_46E2D0(m, m->Position_407CB0().x, m->Position_407CB0().z);
+                        return 0;
+                    }
+                }
                 return 0;
             }
-            if (!e)
-                return 0;
-            int id = e->ids_D8[0];
-            RGE_Action_Object* m = World()->GetObject_5EA420(id);
-            if (!m)
-                return 0;
-            M_46E2D0(m, m->Position_407CB0().x, m->Position_407CB0().z);
-            return 0;
         }
-    }
-    if ((flags_FC & g_group_flag_bit3_620964) <= 0 && field_350 == 1 && t) {
-        Vector3 d;
-        d = t->Position_407CB0() - *(Vector3*)pos_354;
-        if ((float)sqrt(d.x * d.x + d.z * d.z) > 0.1f) {
-            char c = ((TUnitFC*)t)->M_fc(lead->owner_int_0c);
-            if (c == 0xf || (c == (char)0x80 && ((TUGMaster2*)t->master_08)->byte_6d)) {
-                M_46E2D0(t, t->Position_407CB0().x, t->Position_407CB0().z);
+        if ((flags_FC & g_group_flag_bit3_620964) <= 0 && field_350 == 1 && t) {
+            Vector3 d;
+            d = t->Position_407CB0() - *(Vector3*)pos_354;
+            if ((float)sqrt(d.x * d.x + d.z * d.z) > 0.1f) {
+                char c = ((TUnitFC*)t)->M_fc(lead->owner_int_0c);
+                if (c == 0xf || (c == (char)0x80 && ((TUGMaster2*)t->master_08)->byte_6d)) {
+                    M_46E2D0(t, t->Position_407CB0().x, t->Position_407CB0().z);
+                    return 0;
+                }
+                M_46DEF0(0, pos_354[0], pos_354[2], 0, 0);
                 return 0;
             }
-            M_46DEF0(0, pos_354[0], pos_354[2], 0, 0);
-            return 0;
         }
-    }
-    if (Done_488680() == 1)
-        *done = 1;
-    else if (M_4886C0() == 0 && (flags_FC & g_group_flag_bit3_620964) <= 0) {
-        unsigned* f = &flags_FC;
-        *f |= g_group_flag_bit3_620964;
-    }
-    if ((flags_FC & g_group_flag_bit3_620964) > 0 && (flags_FC & g_group_flag_bit4_620968) > 0) {
-        {
-            unsigned* f = &flags_FC;
-            *f &= ~g_group_flag_bit4_620968;
+        if (Done_488680() == 1)
+            *done = 1;
+        else if (M_4886C0() == 0 && (flags_FC & g_group_flag_bit3_620964) <= 0) {
+            SetFlag_4712D0(flags_FC, g_group_flag_bit3_620964);
         }
-        TFormSaved* sv = (TFormSaved*)saved_340;
-        T5E2CF0Obj1E4* planner = World()->obj_1e4;
-        if (field_350 == 1)
-            planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, 0.0f);
-        else
-            planner->Plan_4400F0(this, e, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, 0.0f);
-        if (!saved_340[2] || sv->count_00 <= 0) {
-            Vector3 p = *(Vector3*)pos_354;
-            Reset_471BE0();
-            M_46DEF0(0, p.x, p.z, 0, 0);
-            return 0;
+        if ((flags_FC & g_group_flag_bit3_620964) > 0 && (flags_FC & g_group_flag_bit4_620968) > 0) {
+            {
+                unsigned* f = &flags_FC;
+                *f &= ~g_group_flag_bit4_620968;
+            }
+            TFormSaved* sv = (TFormSaved*)saved_340;
+            T5E2CF0Obj1E4* planner = World()->obj_1e4;
+            if (field_350 == 1)
+                planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, 0.0f);
+            else
+                planner->Plan_4400F0(this, e, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, 0.0f);
+            if (!saved_340[2] || sv->count_00 <= 0) {
+                Vector3 p = *(Vector3*)pos_354;
+                Reset_471BE0();
+                M_46DEF0(0, p.x, p.z, 0, 0);
+                return 0;
+            }
+            SetFormation_46FDE0(sv);
+            StopDropped_471C30();
+            Path_471CB0();
+            *done = 0;
         }
-        SetFormation_46FDE0(sv);
-        StopDropped_471C30();
-        Path_471CB0();
-        *done = 0;
-    }
-    if ((flags_FC & g_group_flag_bit3_620964) > 0 && form_F0) {
-        TFormSlot* s = form_F0->slots_0c;
-        if (s) {
-            for (int k = 0; k < form_F0->count_04; k++) {
-                RGE_Action_Object* u = World()->GetObject_5EA420(s[k].id_00);
-                if (u && u->AI_52BDA0() && CanJoin_46C4B0(s[k].id_00)
-                    && ((UnitAIModule*)u->AI_52BDA0())->AcceptsTarget_4C(t)) {
-                    Vector3 d;
-                    d = s[k].pos_1c - u->Position_407CB0();
-                    float m = (float)sqrt(d.x * d.x + d.z * d.z);
-                    if (!(m > 1.0f) || u->GetMaxRange_128() > m) {
-                        if (u->CurActionType_408C00() != 9 && field_350 == 1 && t) {
-                            u->Halt_48F170();
-                            u->OrderTask_408060(t, t->world_x_38, t->world_y_3c, t->world_z_40);
+        if ((flags_FC & g_group_flag_bit3_620964) > 0 && form_F0) {
+            TFormSlot* s = form_F0->slots_0c;
+            if (s) {
+                for (int k = 0; k < form_F0->count_04; k++) {
+                    RGE_Action_Object* u = World()->GetObject_5EA420(s[k].id_00);
+                    if (u && u->AI_52BDA0() && CanJoin_46C4B0(s[k].id_00)
+                        && ((UnitAIModule*)u->AI_52BDA0())->AcceptsTarget_4C(t)) {
+                        Vector3 d;
+                        d = s[k].pos_1c - u->Position_407CB0();
+                        float m = (float)sqrt(d.x * d.x + d.z * d.z);
+                        if (!(m > 1.0f) || u->GetMaxRange_128() > m) {
+                            if (u->CurActionType_408C00() != 9 && field_350 == 1 && t) {
+                                u->Halt_48F170();
+                                u->OrderTask_408060(t, t->world_x_38, t->world_y_3c, t->world_z_40);
+                            }
                         }
                     }
                 }
