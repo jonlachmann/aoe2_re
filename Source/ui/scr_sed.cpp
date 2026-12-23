@@ -40,19 +40,19 @@ public:
     virtual void s14(); virtual void s18(); virtual void s1c();
     virtual TSedMaster* Clone_20();                             // +0x20
     char type_4;                  // +0x04
-    char pad_05[0x10 - 5];
+    char pad_05[PAD(0x10 - 5, 19)];
     short id_10;                  // +0x10
     char pad_12[0x14 - 0x12];
     short field_14;               // +0x14
-    char pad_16[0x18 - 0x16];
-    int graphic_18;               // +0x18
-    char pad_1c[0x56 - 0x1c];
+    char pad_16[PAD(0x18 - 0x16, 6)];
+    PTRINT graphic_18;               // +0x18
+    char pad_1c[PAD(0x56 - 0x1c, 86)];
     unsigned char field_56;       // +0x56
-    char pad_57[0x1b1 - 0x57];
+    char pad_57[PAD(0x1b1 - 0x57, 410)];
     unsigned char field_1b1;      // +0x1B1
 };
 typedef TSedMaster T516Unit;
-struct TSedCiv { char pad_00[0x18]; short count_18; char pad_1a[2]; TSedMaster** masters_1c; char pad_20[8]; unsigned char style_28; };
+struct TSedCiv { char pad_00[PAD(0x18, 28)]; short count_18; char pad_1a[PAD(2, 2)]; TSedMaster** masters_1c; char pad_20[PAD(8, 16)]; unsigned char style_28; };
 struct TSedObjList { void* Find_49AA90(int id); char pad_00[4]; RGE_Static_Object** items_4; int count_8; };
 // Unit picked on the editor map (+0x7EC/+0x80C/+0x814 slots, player +0x1A4/+0x1A8).
 struct TSedObj { int pad_0; int id_4; char pad_08[PAD(0x38 - 8, 84)]; float x_38; float y_3c; };
@@ -827,9 +827,9 @@ typedef int (__cdecl *SedSprintf1)(char* dst, const char* fmt, int v);
 // selected in the current player's +0x74 table gets cursor 0x15, else the
 // game's default cursor (+0x1E0) as mode 8.
 struct T509000Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char type_4;         // +0x04
-    char pad_05[0x16 - 5];
+    char pad_05[PAD(0x16 - 5, 25)];
     short id_16;                  // +0x16
 };
 struct T509000Player {
@@ -910,7 +910,7 @@ public:
 // diff lines). Tried (sel + tbl), tbl[sel], n * rand(), m assigned in the
 // condition, no m at all, permute.py (6x60, no gain).
 #include "ui/C_vt621200.hpp"   // folded: T50A060Master
-struct T50A060Unit { char pad_00[0x18]; RGE_Master_Static_Object* master_18; };
+struct T50A060Unit { char pad_00[PAD(0x18, 40)]; RGE_Master_Static_Object* master_18; };
 
 // 0x50A2A0 — mouse move: show the help string of the active child under the
 // cursor (editor screen children first, then the +0x914 panel's) in +0x910.
@@ -1085,10 +1085,10 @@ struct T514980Lists {
     unsigned char count_10; char pad_11[3]; T514980Rec2* recs_14;
     unsigned char count_18; char pad_19[3]; T514980Rec3* recs_1c;
 };
-struct T514980Pl { char pad_00[0x74]; void** units_74; char pad_78[0x155 - 0x78]; unsigned char civ_155;
-                   char pad_156[0x102c - 0x156]; T59C600Tech* tech_102c; char pad_1030[0x16c0 - 0x1030];
+struct T514980Pl { char pad_00[0x74]; void** units_74; char pad_78[PAD(0x155 - 0x78, 277)]; unsigned char civ_155;
+                   char pad_156[PAD(0x102c - 0x156, 3978)]; T59C600Tech* tech_102c; char pad_1030[PAD(0x16c0 - 0x1030, 1696)];
                    T514980Lists* lists_16c0; };
-struct T514980Master { char pad_00[8]; char* name_8; short str_c; };
+struct T514980Master { char pad_00[PAD(8, 16)]; char* name_8; short str_c; };
 struct T514980Civ { char pad_00[0x1c]; T514980Master** masters_1c; };
 class T514980Scn {
 public:
@@ -1107,7 +1107,7 @@ public:
 
 // 0x515120 — refill the +0xAE0 list from the +0xB24 entry table: each row is
 // the entry's string-table name (falling back to its own name) with its value.
-struct TSed515Info { char pad_00[8]; char* name_8; short id_c; };
+struct TSed515Info { char pad_00[PAD(8, 16)]; char* name_8; short id_c; };
 struct TSed515Entry { int pad_0; int value_4; TSed515Info* info_8; };
 struct TSed515List { TSed515Entry** items_0; int count_4; };
 struct TSed515120 { char pad_00[0x24]; TSed515List* list_24; };
@@ -1127,7 +1127,7 @@ public:
 // the +0x8 name); then sort all n records by name. Mode 2 tests the editor's
 // own +0xAD8 table for the empty name (as the original does).
 #include "ui/C_vt6234C8.hpp"
-struct T515780Master { char pad_00[8]; char* name_8; short str_c; };
+struct T515780Master { char pad_00[PAD(8, 16)]; char* name_8; short str_c; };
 #define PL515780 ((TSedPlayer*)p)
 #define UNIT515780 ((T515780Master*)PL515780->units_74[i])
 #define FILL515780()                                                        \
@@ -9692,7 +9692,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
 // SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
+enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

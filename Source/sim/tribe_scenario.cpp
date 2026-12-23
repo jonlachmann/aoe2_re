@@ -75,13 +75,12 @@ public:
     char pad_04[PAD(8, 16)];
     unsigned char b_0c;           // +0x0C
     char names_0d[16][0x100];     // +0x0D
-    char pad_100d[0x18ec - 0x100d];
+    char pad_100d[PAD(0x18ec - 0x100d, 2687)];
     float version_18ec;           // +0x18EC
 };
 class C_vt62C47C_5C0AA0 : public T4CD4D0Base {
 public:
     C_vt62C47C_5C0AA0(PTRINT a1);
-    NPAD(18f0, 416)
     int kind_18f0[16];            // +0x18F0
     int flag_1930[16];            // +0x1930
     int id_1970[16];              // +0x1970
@@ -108,7 +107,6 @@ public:
 class C_vt62C47C_5C0BB0 : public T4CD4D0Base {
 public:
     C_vt62C47C_5C0BB0(int fd, int a2);
-    NPAD(18f0, 416)
     int kind_18f0[16];            // +0x18F0
     int flag_1930[16];            // +0x1930
     int id_1970[16];              // +0x1970

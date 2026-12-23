@@ -72,7 +72,7 @@ public:
     int field_04;                 // +0x04
     M406380* master_08;           // +0x08
     O406380* owner_0c;            // +0x0C
-    char pad_10[0x44 - 0x10];
+    char pad_10[PAD(0x44 - 0x10, 76)];
     float field_44;               // +0x44
 };
 struct D406380 {

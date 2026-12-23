@@ -1905,7 +1905,7 @@ RGE_Base_Game* RGE_Base_Game::D_41BC60(int flags)
 // every `return 0` (2096 bytes); in this full TU it shares one epilogue as
 // the original does, so always measure this function in the real file.
 // The `avail` local (PageFile + Phys) is what gives `add eax,edx`.
-enum SymPad_41BC80 { kSymPad41BC80_0, kSymPad41BC80_1, kSymPad41BC80_2 };   // keeps 0x41BC80 at its best C1 symbol numbering (structure pass 4: the TU040 merge and the folds move it; 1..40 enumerators all match, 0 swaps the avail loads at +0x2A4)
+enum SymPad_41BC80 { kSymPad41BC80_0, kSymPad41BC80_1, kSymPad41BC80_2, kSymPad41BC80_3, kSymPad41BC80_4, kSymPad41BC80_5, kSymPad41BC80_6, kSymPad41BC80_7, kSymPad41BC80_8, kSymPad41BC80_9, kSymPad41BC80_10, kSymPad41BC80_11, kSymPad41BC80_12, kSymPad41BC80_13, kSymPad41BC80_14, kSymPad41BC80_15, kSymPad41BC80_16, kSymPad41BC80_17, kSymPad41BC80_18, kSymPad41BC80_19, kSymPad41BC80_20, kSymPad41BC80_21, kSymPad41BC80_22 };   // keeps 0x41BC80 at its best C1 symbol numbering (structure pass 4: the TU040 merge and the folds move it; 1..40 enumerators all match, 0 swaps the avail loads at +0x2A4)
 MATCH_FUNC(0x41BC80)
 int RGE_Base_Game::Setup_41BC80()
 {
@@ -3755,13 +3755,13 @@ void RGE_Base_Game::M_41F7F0(TMousePt41F780* pt)
 MATCH_FUNC(0x41F840)
 T41F840Player* RGE_Base_Game::CurrentPlayer_41F840()
 {
-    PTRINT v1 = ((PTRINT)this->world_41C);
+    RGE_Game_World* v1 = (RGE_Game_World*)this->world_41C;
     if (v1) {
-        short count = *(short*)(v1 + 0x48);
+        short count = v1->player_count_48;
         if (count >= 1) {
-            short index = *(short*)(v1 + 0x94);
+            short index = v1->curr_player_94;
             if (index < count && index >= 0)
-                return *(T41F840Player**)(*(int*)(v1 + 0x4c) + 4 * index);
+                return ((T41F840Player**)v1->players_4c)[index];
         }
     }
     return 0;

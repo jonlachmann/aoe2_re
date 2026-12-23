@@ -181,7 +181,7 @@ struct E_409BD0 {
     PTRINT f38;
     PTRINT f3c;
     PTRINT f40;       // +0x34..+0x40
-    int Match(PTRINT d)
+    PTRINT Match(PTRINT d)
     {
         if (d == f34) return f34;
         if (d == f38) return f38;
@@ -503,7 +503,7 @@ void RGE_Action::M_409BD0(O_409BD0* o)
             return;
         E_409BD0* e = items[i];
         RGE_Static_Object* u = actor_08;
-        int v = e->Match(((PTRINT)u->sprite_10));
+        PTRINT v = e->Match(((PTRINT)u->sprite_10));
         if (v)
             u->SetGraphic_52A380(v);
         V_44(o, (E_409BD0*)task_30, items[i]);

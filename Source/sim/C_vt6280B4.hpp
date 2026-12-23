@@ -52,7 +52,7 @@ public:
     virtual void slot_16();
     virtual void slot_17();
     virtual void slot_18();
-    virtual void Set_4C(int a1);          // +0x4C
+    virtual void Set_4C(PTRINT a1);          // +0x4C
     virtual void slot_20();
     virtual void slot_21();
     virtual void slot_22();
@@ -102,7 +102,7 @@ public:
     int Work_53D7F0(RGE_Static_Object* t, float x, float y, float z); // +0x34   // slot body (the slot is the base's)
     void SetState_53CD90(unsigned char s); // +0x5C   // slot body (the slot is the base's)
 
-    int PickEnemy_53D0E0();               // find the next target (948 bytes)
+    PTRINT PickEnemy_53D0E0();             // find the next target (948 bytes)
     void M_53D4A0(PTRINT a1);
 
     // +0x00 vtable

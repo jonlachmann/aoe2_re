@@ -11,7 +11,7 @@ class C_cluster_542410 {
 public:
     char pad_0[PAD(0x8, 16)];
     T542410Unit* unit_08;         // +0x08
-    int Rate_542410();
-    int M_542660();
-    int M_542680();
+    PTRINT Rate_542410();
+    PTRINT M_542660();
+    PTRINT M_542680();
 };

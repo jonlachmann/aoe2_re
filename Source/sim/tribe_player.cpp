@@ -31,8 +31,9 @@ struct T5A0F60Proto {
     short field_1fa;              // +0x1FA
 };
 struct T5A0F60Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_04;                    // +0x04
+    NPAD(8, 4)
     T5A0F60Proto* proto_08;       // +0x08
 };
 class T5A0F60List {

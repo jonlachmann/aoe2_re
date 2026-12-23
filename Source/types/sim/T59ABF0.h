@@ -4,5 +4,5 @@
 
 class T59ABF0 {
 public:
-    bool M_59ABF0(int);  // aka IsWater_59ABF0
+    bool M_59ABF0(char);  // aka IsWater_59ABF0
 };

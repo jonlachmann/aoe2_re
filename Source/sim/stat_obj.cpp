@@ -2244,16 +2244,16 @@ void RGE_Static_Object::Relink_529AF0()
 MATCH_FUNC(0x529B40)
 PTRINT RGE_Static_Object::GetObject_529B40(PTRINT v)
 {
-    return ((T5EA420*)*(char**)((*(char **)&owner_0c) + 0x8c))->GetObject_5EA420(v);
+    return ((T5EA420*)((RGE_Player*)owner_0c)->world_8c)->GetObject_5EA420(v);
 }
 
 MATCH_FUNC(0x529B60)
 PTRINT RGE_Static_Object::Get_529B60(__int16 a2)
 {
     if (a2 >= 0) {
-        int* v2 = ((int *)this->owner_0c->world_8c);
-        if (a2 < *(__int16*)((char*)v2 + 64))
-            return *(int*)((char*)*(int*)((char*)v2 + 68) + 4 * a2);
+        RGE_Game_World* v2 = (RGE_Game_World*)this->owner_0c->world_8c;
+        if (a2 < v2->sprite_count_40)
+            return ((PTRINT*)v2->sprites_44)[a2];
     }
     return 0;
 }
@@ -3357,7 +3357,7 @@ char RGE_Static_Object::Sound_52BDB0(int a, int b)
         return 0;
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = ((int*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
+        PTRINT entry = ((PTRINT*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
         int n = owner_0c->world_8c->tbl_cols_5e;
         e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
@@ -3374,7 +3374,7 @@ char RGE_Static_Object::M_52BE30(char z, int zone)
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = ((int*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
+        PTRINT entry = ((PTRINT*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
         int n = owner_0c->world_8c->tbl_cols_5e;
         e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
@@ -3391,7 +3391,7 @@ char RGE_Static_Object::Sound_52BEA0()
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = ((int*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
+        PTRINT entry = ((PTRINT*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
         int n = owner_0c->world_8c->tbl_cols_5e;
         e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
@@ -3410,7 +3410,7 @@ int RGE_Static_Object::Sound_52BF20(int a, int b)
     int y = (int)world_y_3c;
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = ((int*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
+        PTRINT entry = ((PTRINT*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
         int n = owner_0c->world_8c->tbl_cols_5e;
         e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
@@ -3425,7 +3425,7 @@ int RGE_Static_Object::Sound_52BFB0(int a, int b, PTRINT c, int d, int f, int g)
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = ((int*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
+        PTRINT entry = ((PTRINT*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
         int n = owner_0c->world_8c->tbl_cols_5e;
         e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else

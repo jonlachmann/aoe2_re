@@ -222,7 +222,7 @@ void RGE_RMM_Standard_Module::InitTerrain_4CA390()
 // land (record 0) ahead of the player lands; map types 0/1 add 1..4 extra
 // lands (each with a gold/stone spot) spaced at least 20 tiles apart; then
 // size the per-land objects' spread (+0x2C) by kind.
-struct T4CA540Map { int f_00; int f_04; int w_08; int h_0c; };
+struct T4CA540Map { PTRINT f_00; PTRINT f_04; int w_08; int h_0c; };
 #define RMS_MAP() ((T4CA540Map*)map_0c)
 // 2026-12-23 wave 11: every case of the -2 switch has its own body, in value order; the 0x42 copy is merged
 // into 0x3B's, and its two round-robin picks keep 0x66's head apart from them.

@@ -47,7 +47,7 @@ struct TObNode {
 
 static inline int ObMin(int a, int b) { return a < b ? a : b; }
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-typedef void (__cdecl* TObCallback)(int ctx, int x0, int y0, int x1, int y1);
+typedef void (__cdecl* TObCallback)(PTRINT ctx, int x0, int y0, int x1, int y1);
 struct TObLevel {                         // 20 bytes, array at +0x118
     int idx_0;
     int shift_4;
@@ -97,7 +97,7 @@ public:
     char pad_1EB;
     float margin_1EC;                     // +0x1EC
     TObCallback cb_1F0;                   // +0x1F0
-    int cbCtx_1F4;                        // +0x1F4
+    PTRINT cbCtx_1F4;                        // +0x1F4
     TObNode* marked_1F8;                  // +0x1F8 list of marked tiles
     int filter_1FC;                       // +0x1FC
     TObPoolNode* spare_200[4];            // +0x200

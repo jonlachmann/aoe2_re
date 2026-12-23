@@ -314,13 +314,13 @@ extern void* __cdecl New_5F8F60_inp(unsigned int n);
 // turning <b>/<i> into a 12-byte style-run list {pos, style, next}. Returns the
 // list head, or 0 when no style run was added.
 struct T4BAFB0Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     char type_04;
-    char pad_05[0x2a - 5];
+    char pad_05[PAD(0x2a - 5, 65)];
     short hp_2a;
     char pad_2c[0x30 - 0x2c];
     unsigned char garrison_30;
-    char pad_31[0x15c - 0x31];
+    char pad_31[PAD(0x15c - 0x31, 379)];
     short armor_15c;
     short attack_15e;
     float range_160;

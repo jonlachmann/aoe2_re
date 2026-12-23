@@ -86,7 +86,7 @@ struct M407A00 {
     RGE_Sprite* f11c;           // +0x11C
 };
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
-struct U407A00 { char pad_00[8]; M407A00* master_08; };
+struct U407A00 { char pad_00[PAD(8, 16)]; M407A00* master_08; };
 
 // ---- from Source/app/C_vt61CE24.cpp
 #include "sim/C_vt62983C.hpp"
@@ -397,7 +397,7 @@ T_407460::T_407460(U407460* unit, U407460* target, float a3, PTRINT a4)
     if (a4 == 0)
     {
         M401930* m = unit_08->master_08;
-        int c = m->f_c8;
+        PTRINT c = m->f_c8;
         if (c == 0)
             field_38 = m->task_18;
         else

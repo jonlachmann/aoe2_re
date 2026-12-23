@@ -151,7 +151,7 @@ struct T451A60Point { int x, y; };
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -162,7 +162,7 @@ struct T451A60Point { int x, y; };
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(aid); \
         } \
     }
@@ -172,7 +172,7 @@ struct T451A60Point { int x, y; };
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, 0, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, 0, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -182,7 +182,7 @@ struct T451A60Point { int x, y; };
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -218,22 +218,22 @@ struct T451A60Point { int x, y; };
 #include "engine-late/C_vt62D238.hpp"
 #include "sim/C_cluster_58F260.hpp"
 struct T453FC0Unit {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     char* name_8;                 // +0x08
     short s0c;                    // +0x0C name string id
     short s0e;                    // +0x0E
-    char pad_10[0x54 - 0x10];
+    char pad_10[PAD(0x54 - 0x10, 104)];
     short s54;                    // +0x54
-    char pad_56[0xa4 - 0x56];
+    char pad_56[PAD(0xa4 - 0x56, 86)];
     int ia4;                      // +0xA4
     int ia8;                      // +0xA8
-    char pad_ac[0x1c2 - 0xac];
+    char pad_ac[PAD(0x1c2 - 0xac, 350)];
     short s1c2;                   // +0x1C2
 };
 struct T453FC0Civ {
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 28)];
     short count_18;               // +0x18
-    char pad_1a[2];
+    char pad_1a[PAD(2, 2)];
     T453FC0Unit** units_1c;       // +0x1C
 };
 #define TT453_CIV(c) ((T453FC0Civ*)g_game_6645c4->world_41C->entries_54[c])
@@ -1940,7 +1940,7 @@ int TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -1951,7 +1951,7 @@ int TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(aid); \
         } \
     }
@@ -1961,7 +1961,7 @@ int TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, 0, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, 0, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -1971,7 +1971,7 @@ int TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            BuildBoxes_456470(r->field_0, &count, v, r, (PTRINT)cr); \
             Add_4567F0(id); \
         } \
     }

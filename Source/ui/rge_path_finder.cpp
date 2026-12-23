@@ -65,7 +65,7 @@ extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cos
 // return true at the first object whose master +0x3C value is positive and
 // whose id is not in the ids[0..n) exclusion list.
 struct PathTileObj_4A9680 {
-    int pad_00;
+    PTRINT pad_00;
     int id;                       // +0x04
     char* master;                 // +0x08
 };

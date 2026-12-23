@@ -834,7 +834,7 @@ public:
 // the first carried pair.
 class Obj531380 {
 public:
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     short id_4;                // +4
     int Progress_547130(short* b, short* c, int d, int e);
 };

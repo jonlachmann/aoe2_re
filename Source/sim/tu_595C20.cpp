@@ -86,7 +86,7 @@ struct T595C20Player { char pad_00[PAD(0x78, 128)]; T595C20Objs* objs_78; };
 // +0x08 block with its two unit references as owner player ids (-1 none).
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 struct T595E70Owner { char pad_00[PAD(0x9c, 200)]; short id_9c; };
-struct T595E70Unit { char pad_00[0xc]; T595E70Owner* owner_c; };
+struct T595E70Unit { char pad_00[PAD(0xc, 24)]; T595E70Owner* owner_c; };
 
 MATCH_FUNC(0x595C20)
 C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)

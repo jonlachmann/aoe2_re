@@ -136,7 +136,7 @@ void OccGrid::Update_5DCEF0(int id, int b5, int b6, int b7,
                 if (cell->count == cell->cap) {
                     int n = cell->cap;
                     OccEntry* items = (OccEntry*)calloc_5F8FF0(n * 2, sizeof(OccEntry));
-                    memcpy(items, cell->items, n * 8);
+                    memcpy(items, cell->items, n * sizeof(OccEntry));
                     free_5F90B0(cell->items);
                     cell->items = items;
                     cell->cap = n * 2;

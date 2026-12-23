@@ -360,7 +360,7 @@ struct Own55D580 {
     RGE_Game_World* world_8c;      // +8C
     char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                  // +9C
-    char pad_a0[0xac - 0xa0];
+    char pad_a0[PAD(0xac - 0xa0, 20)];
     Seen55D580 seen_ac;         // +AC
 };
 struct Player55D580 { char pad_00[PAD(0xf0, 256)]; Own55D580* own_f0; };
@@ -2407,7 +2407,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
     float fbD = 3.402823466e+38f;
     int tmp;
     int ft = ((Player55F200*)player_100)->own_f0->types_74[0x13]->terrain_table_6E;
-    int tv = ((int*)((Player55F200*)player_100)->own_f0->world_8c->tbl_60)[ft];
+    PTRINT tv = ((PTRINT*)((Player55F200*)player_100)->own_f0->world_8c->tbl_60)[ft];
     int cols = ((Player55F200*)player_100)->own_f0->world_8c->tbl_cols_5e;
     TZoneMapData* water = ((Bodies55F200*)map->sub_8eec)->Build_5EC5D0(tv, cols, &tmp);
     int r = rand_5FCA45() % 50;
@@ -2529,7 +2529,7 @@ MATCH_FUNC(0x55F910)
 int C_cluster_55FA40::Get_55F910()
 {
     if (this->width_2ac == -1)
-        this->width_2ac = *(int*)((char*)*(int*)((char*)*(int*)((char*)*(int*)((char*)this->player_100 + 21112) + 140) + 52) + 8);
+        this->width_2ac = ((Player55F850*)this->player_100)->ctx_5278->world_8c->map_34->width;
     return this->width_2ac;
 }
 
@@ -2537,7 +2537,7 @@ MATCH_FUNC(0x55F940)
 int C_cluster_55FA40::Get_55F940()
 {
     if (this->height_2b0 == -1)
-        this->height_2b0 = *(int*)((char*)*(int*)((char*)*(int*)((char*)*(int*)((char*)this->player_100 + 21112) + 140) + 52) + 12);
+        this->height_2b0 = ((Player55F850*)this->player_100)->ctx_5278->world_8c->map_34->height;
     return this->height_2b0;
 }
 

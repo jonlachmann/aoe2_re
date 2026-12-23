@@ -218,9 +218,9 @@ class V78I534E10 {
 public:
     VS10_627428(a) VS10_627428(b) VS10_627428(c)
 #ifdef MATCHED_NATIVE
-    virtual void V78(int a1, PTRINT a2, float a3, void* a4, int a5, int a6);  // +0x78
+    virtual void V78(int a1, PTRINT a2, float a3, void* a4, PTRINT a5, int a6);  // +0x78
 #else  // the float damage as its dword: a float argument moves the fmul (0x534E10)
-    virtual void V78(int a1, PTRINT a2, int a3, void* a4, int a5, int a6);
+    virtual void V78(int a1, PTRINT a2, int a3, void* a4, PTRINT a5, int a6);
 #endif
 };
 

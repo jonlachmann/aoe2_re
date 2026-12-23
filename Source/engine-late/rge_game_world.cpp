@@ -546,7 +546,7 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);           // read
 // the players): each object record carries one more int, stored at +0x20 of
 // the object slot +0x5C returns when positive, and after the players load
 // every object in each player's +0x78 list gets slot +0x2C.
-struct T5E9990Obj { char pad_00[0x20]; int field_20; };
+struct T5E9990Obj { char pad_00[PAD(0x20, 64)]; PTRINT field_20; };
 class T5E9990Unit {
 public:
     virtual void slot_000(); virtual void slot_004(); virtual void slot_008();
@@ -567,7 +567,7 @@ public:
     virtual void slot_000(); virtual void slot_004(); virtual void slot_008();
     virtual void slot_00c(); virtual void slot_010(); virtual void slot_014();
     virtual void slot_018();
-    virtual void Set_01c(int a, short v);
+    virtual void Set_01c(PTRINT a, short v);
 };
 #include "sim/C_vt627094.hpp"   // folded: Obj55FA40, U403FC0, U403490, U4093F0, T48F990Obj, T4915B0Node, T5E9D50Obj, Obj55EB60, T57B7B0Obj, T5BD640Obj, TArrUnitRef, T407650Obj, U4066B0, U628D40Obj, U6291ACObj, T5836B0Obj, U53F200, T538150Obj
 
@@ -2765,7 +2765,7 @@ char RGE_Game_World::Init_5E5B30(TWorldScen* scen)
             if (players_4c[i])
             {
                 players_4c[i]->Update_4AC440();
-                ((S4AF060Vec*)players_4c[i]->member_ac)->Reset_4AF020();
+                players_4c[i]->member_ac.Reset_4AF020();
             }
         }
     }
@@ -3079,7 +3079,7 @@ char RGE_Game_World::Update_5E5CF0()
                 }
             }
             sim_68->Flush_43DAD0();
-            ((S4AF060Vec*)players_4c[i]->member_ac)->Reset_4AF020();
+            players_4c[i]->member_ac.Reset_4AF020();
         }
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])
@@ -4692,12 +4692,12 @@ void RGE_Game_World::Load_5E9D50(int fd, PTRINT a2, int ver)
                 if (o) {
                     if (attr != -1) {
                         if (o->sprite_list_18)
-                            ((T5E9D50Attr*)o->sprite_list_18)->Set_01c(((int)o->sprite_10), attr);
+                            ((T5E9D50Attr*)o->sprite_list_18)->Set_01c(((PTRINT)o->sprite_10), attr);
                         else if (attr != 0 && o->facet_35 == 0)
                             o->SetFacing_52C200(attr);
                     }
                     if (extra > 0)
-                        o->inside_obj_20 = (RGE_Static_Object*)(extra + 1);
+                        o->inside_obj_20 = (RGE_Static_Object*)(PTRINT)(extra + 1);
                 }
             }
         }

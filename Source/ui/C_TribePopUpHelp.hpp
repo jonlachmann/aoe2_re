@@ -78,7 +78,7 @@ public:
 
 // Object at +0x20 with the gate word at +0x04.
 struct T4A1440Field20 {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int field_4;                  // +0x04
 };
 

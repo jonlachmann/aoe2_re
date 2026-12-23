@@ -57,7 +57,7 @@ C_cluster_483790* C_cluster_4872D0::GetQuadtree_487370(S4873F0Unit* u)
 {
     if (!u)
         return 0;
-    return Find_4873A0(((int*)world->tbl_60)[u->kind_6e], world->tbl_cols_5e);
+    return Find_4873A0(((PTRINT*)world->tbl_60)[u->kind_6e], world->tbl_cols_5e);
 }
 
 // 0x4873A0 — the quadtree built for cost table a (b entries), or 0.
@@ -76,7 +76,7 @@ MATCH_FUNC(0x4873F0)
 void C_cluster_4872D0::Add_4873F0(S4873F0Unit* u)
 {
     if (u)
-        Add_487420(((int*)world->tbl_60)[u->kind_6e], world->tbl_cols_5e);
+        Add_487420(((PTRINT*)world->tbl_60)[u->kind_6e], world->tbl_cols_5e);
 }
 
 MATCH_FUNC(0x487420)
