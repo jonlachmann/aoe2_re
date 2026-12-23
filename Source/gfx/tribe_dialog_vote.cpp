@@ -20,7 +20,7 @@
 #include "ui/C_pnl_inp.hpp"
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_cluster_4B3220.hpp"
-#include "ui/C_cluster_4AF870.hpp"
+#include "ui/C_pnl_btn.hpp"
 #include "ui/C_scr_game.hpp"
 #include "ui/T51E7F0Entry.hpp"
 #include "game/C_cluster_422A40.hpp"

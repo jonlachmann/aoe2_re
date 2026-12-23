@@ -9,7 +9,6 @@
 #include "sim/T5BF470.hpp"           // S5BFBF0
 #include "sim/C_cluster_522D20.hpp"
 
-#include "ui/C_pnl_btn_views.hpp"   // S4AF4B0 / S4AF3E0 / S4AF3A0 / S4AF2E0 / S4AF7D0
 
 #include "ui/S4B88A0.hpp"   // S4B88A0 / T4B88A0 / S4B9D70 / T4B9D70
 
@@ -142,8 +141,6 @@ public:
 int T5BFBF0::Other_5BFBF0()
 { return ((S5BFBF0*)this)->S5BFBF0::Get_5BFBF0(); }
 
-void S4AF3A0::SetTextPos_4AF3E0(int a1, int a2)
-{ ((S4AF3E0*)this)->S4AF3E0::SetTextPos_4AF3E0(a1, a2); }
 
 void T4B88A0::Other_4B88A0()
 { ((S4B88A0*)this)->S4B88A0::M_4B88A0(); }
@@ -155,8 +152,6 @@ void T474CB0::Other_474CB0(int a1)
 void T4A1CD0_49F770::Other_4A1CD0()
 { ((TPanel*)this)->TPanel::Hook_4A1CD0(); }
 
-void S4AF2E0::SetNotifyIds_4AF4B0(short a1, int a2, int a3)
-{ ((S4AF4B0*)this)->S4AF4B0::SetNotifyIds_4AF4B0(a1, a2, a3); }
 
 void T4A1CD0::Other_4A1CD0()
 { ((TPanel*)this)->TPanel::Hook_4A1CD0(); }
@@ -219,8 +214,6 @@ void Ta477C60::Other_477C60(int a1)
 int T579640::Get_579640(int a1)
 { return ((S579640*)this)->S579640::Get_579640(a1); }
 
-void S4AF3A0::SetFont_4AF7D0(int a1, int a2, int a3)
-{ ((S4AF7D0*)this)->S4AF7D0::SetFont_4AF7D0(a1, a2, a3); }
 
 char* T43FAB0::Other_43FAB0()
 { return (char*)((S43FAB0*)this)->Self_43FAB0(); }
@@ -237,8 +230,6 @@ int T4364F0::Other_4364F0(int a1, int a2)
 int T567BD0::Get_567BD0(int a1)
 { return ((S567BD0*)this)->S567BD0::Get_567BD0(a1); }
 
-void S4AF2E0::SetSound_4AF860(PTRINT a1)
-{ ((TButtonPanel*)this)->TButtonPanel::SetSound_4AF860(a1); }
 
 int T567BC0::Get_567BC0(int a1)
 { return ((S567BC0*)this)->S567BC0::Get_567BC0(a1); }

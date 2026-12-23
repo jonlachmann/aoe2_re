@@ -520,7 +520,7 @@ public:
     int train_shape_1024;                    // +0x1024 train button shape
     int arr_1028[6];              // +0x1028 (0x4E68A0 button index table)
     PTRINT btn_bg_shape_1040;                    // +0x1040 button background shape
-    int f1044;                    // +0x1044 (0x4E6480 button value)
+    TShape* flashShape_1044;       // +0x1044 (0x4E6480 button value)
     char pad_1048[0x104c - 0x1048];
     int f104c;                    // +0x104C (0x4E4CE0 button shape)
     TShape* shape_1050;     // +0x1050 overlay shape (0x4E1AC0)

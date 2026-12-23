@@ -52,7 +52,6 @@ public:
     bool ReserveRow_4732E0(int a1, int a2);
     bool AddRow_473200(int a1, int a2);
     void InitGroups_4732B0(int a1);
-    void M_4B0EA0(int a1);
     bool SetCellId_4730D0(int x, int y, int v);
     void SetHotkey_472EF0(int a1, int a2, int a3, int a4, int a5, int a6, int a7); // 0x472EF0 set a hotkey cell
     int Get_4731E0(int a2);             // 0x4731E0 row a2 capacity (0 out of range)

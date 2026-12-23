@@ -9,7 +9,7 @@
 #include "ui/C_vt621F6C.hpp"
 #include "ui/C_vt6234C8.hpp"
 
-#include "ui/C_cluster_4AF870.hpp"
+#include "ui/C_pnl_btn.hpp"
 
 class S5D40F0View {               // the +0xFC map view (RGE_View, a panel)
 public:
@@ -31,13 +31,13 @@ public:
     PTRINT field_f8;                 // +0xF8
     S5D40F0View* view_fc;         // +0xFC
     TPanel* panel_100;        // +0x100
-    C_cluster_4AF870* obj_104;         // +0x104
-    C_cluster_4AF870* object_list_btn_108;         // +0x108
-    C_cluster_4AF870* obj_10c;         // +0x10C
-    C_cluster_4AF870* obj_110;         // +0x110
-    C_cluster_4AF870* obj_114;         // +0x114
-    C_cluster_4AF870* obj_118;         // +0x118
-    C_cluster_4AF870* obj_11c;         // +0x11C
+    TButtonPanel* obj_104;         // +0x104
+    TButtonPanel* object_list_btn_108;         // +0x108
+    TButtonPanel* obj_10c;         // +0x10C
+    TButtonPanel* obj_110;         // +0x110
+    TButtonPanel* obj_114;         // +0x114
+    TButtonPanel* obj_118;         // +0x118
+    TButtonPanel* obj_11c;         // +0x11C
     TRIBE_Dialog_Object_List* dialog_120;       // +0x120 object/terrain list dialog
 
     int Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift);   // slot +0xBC

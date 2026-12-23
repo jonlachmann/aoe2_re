@@ -755,7 +755,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
             break;
         }
         float rate;
-        if (*(int*)((char*)g_game_6645c4 + 0x9dc))
+        if (g_game_6645c4->field_9DC)
             rate = t->work_44;
         else
             rate = unit_08->owner_0c->world_8c->delta_sec_a8 * unit_08->master_08->work_rate_104 * type_30->workValue1_1c;

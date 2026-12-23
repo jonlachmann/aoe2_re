@@ -2,7 +2,7 @@
 #include "C_pnl_lst.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_pnl_txt.hpp"
-#include "C_cluster_4AF360.hpp"
+#include "ui/C_pnl_btn.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
 extern "C" int __stdcall sub_4BCF50(int v);
@@ -686,9 +686,9 @@ void TDropDownPanel::M_4B1E00(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
     if (button_fc != 0)
     {
         if (a1 != 0)
-            ((C_cluster_4AF360*)button_fc)->SetShape_4AF4D0(0, a1, a2);
+            button_fc->SetShape_4AF4D0(0, (TShape*)a1, a2);
         else
-            ((C_cluster_4AF360*)button_fc)->SetShape_4AF4D0(0, 0, -1);
+            button_fc->SetShape_4AF4D0(0, 0, -1);
     }
     if (scrollbar_104 != 0)
         scrollbar_104->SetFrames_4B8C30(a1, a3, a4, a5, a6);

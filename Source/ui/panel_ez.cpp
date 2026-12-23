@@ -2480,8 +2480,7 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
         *((unsigned char*)this + 0x470) = 0;
         g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f00));
         g_game_6645c4->SetCursor_41FAA0(0);
-        (*(T4A62901E8**)((char*)g_game_6645c4 + 0x1e8))
-            ->SetInt_48A850(saved_hot_rect_488);
+        g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(saved_hot_rect_488);
         if (a1 == 1) {
             if (this->HelpAt_DC(&p, &n, a2, a3))
                 M_4A6160((PTRINT)this->name_1c, buf, n, a2, a3);

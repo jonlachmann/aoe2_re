@@ -584,8 +584,8 @@ extern void __cdecl sub_4EE210();
 #include "sim/C_vt62C1E0.hpp"   // structure pass 2: the global
 #include "matched_mem.h"
 
-#include "ui/C_cluster_4AF360.hpp"
-#include "ui/C_cluster_4AF870.hpp"
+#include "ui/C_pnl_btn.hpp"
+#include "ui/C_pnl_btn.hpp"
 #include "app/C_vt61DF78.hpp"   // basegame object (0x6645C4)
 
 class S4ED000Draw { public: int M_45E2C0(int w, int a2, int bpp); };
@@ -1146,17 +1146,17 @@ void TRIBE_Screen_Main_Menu::BuildResolutionPanel_4ED000()
             return;
     }
     for (k = 0; k < 3; k++)
-        ((S4AF400*)resolution_btns_958[k])->SetRadioGroup_4AF400((int*)resolution_btns_958, 3);
-    switch (*(int*)(*(char**)((char*)g_game_6645c4 + 0x24) + 0x8f4))
+        ((TButtonPanel*)resolution_btns_958[k])->SetRadioGroup_4AF400((TButtonPanel**)resolution_btns_958, 3);
+    switch (g_game_6645c4->progInfo_24->width_8f4)
     {
     case 0x400:
-        ((C_cluster_4AF870*)resolution_btns_958[1])->SelectRadio_4AF870();
+        ((TButtonPanel*)resolution_btns_958[1])->SelectRadio_4AF870();
         break;
     case 0x500:
-        ((C_cluster_4AF870*)resolution_btns_958[2])->SelectRadio_4AF870();
+        ((TButtonPanel*)resolution_btns_958[2])->SelectRadio_4AF870();
         break;
     default:
-        ((C_cluster_4AF870*)resolution_btns_958[0])->SelectRadio_4AF870();
+        ((TButtonPanel*)resolution_btns_958[0])->SelectRadio_4AF870();
         break;
     }
     if (!((S4ED000Draw*)render_area_20->DrawSystem_0)->M_45E2C0(0x320, 0, 8))
@@ -1191,20 +1191,20 @@ void TRIBE_Screen_Main_Menu::BuildPanel948_4ED180()
             return;
     }
     for (k = 0; k < 3; k++)
-        ((S4AF400*)speed_btns_964[k])->SetRadioGroup_4AF400((int*)speed_btns_964, 3);
+        ((TButtonPanel*)speed_btns_964[k])->SetRadioGroup_4AF400((TButtonPanel**)speed_btns_964, 3);
     switch (g_game_6645c4->Get_421FB0())
     {
     case 1:
-        ((C_cluster_4AF870*)speed_btns_964[2])->SelectRadio_4AF870();
+        ((TButtonPanel*)speed_btns_964[2])->SelectRadio_4AF870();
         break;
     case 2:
-        ((C_cluster_4AF870*)speed_btns_964[1])->SelectRadio_4AF870();
+        ((TButtonPanel*)speed_btns_964[1])->SelectRadio_4AF870();
         break;
     case 3:
-        ((C_cluster_4AF870*)speed_btns_964[0])->SelectRadio_4AF870();
+        ((TButtonPanel*)speed_btns_964[0])->SelectRadio_4AF870();
         break;
     default:
-        ((C_cluster_4AF870*)speed_btns_964[0])->SelectRadio_4AF870();
+        ((TButtonPanel*)speed_btns_964[0])->SelectRadio_4AF870();
         break;
     }
 }

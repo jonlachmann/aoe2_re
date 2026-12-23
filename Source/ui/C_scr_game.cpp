@@ -57,7 +57,7 @@ public:
     void Set_4AF930(int a, int b, int c, int d, int e, int f, int g);
     void Set_5A6790();
     void SetShape_4AF4D0(short index, PTRINT value, short flag);
-    void SetRadioGroup_4AF400(int* group, short n);
+    void SetRadioGroup_4AF400(class G4D70Btn** group, short n);
     void SelectRadio_4AF870();
     void M_4B6C30(int a, int b, int c);
     void SetTextColors_4BBA80(int color, int shadow);
@@ -1148,7 +1148,7 @@ public:
 // 0x4E6480 — per-frame flash of the +0x10E0 button (btn_1074[27]): while the
 // world's +0x298 flag is set, toggle its state 8 <-> 10 once a second;
 // otherwise force it back to 8.
-#include "ui/C_cluster_4AF360.hpp"
+#include "ui/C_pnl_btn.hpp"
 #include "engine-late/C_vt62D238.hpp"
 
 // 0x514410 - slot 52 (+0xD0) set-active, shared with scr_sed: the panel_ez
@@ -1562,7 +1562,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     SetButton_4DFDB0(btn_1074[24], 0, 0x2a, 0, g_game_6645c4->GetStringStatic_020(0x9c75), 0);
 
     for (i = 0; i < 3; i++)
-        btn_1074[i + 22]->SetRadioGroup_4AF400((int*)&btn_1074[22], 3);
+        btn_1074[i + 22]->SetRadioGroup_4AF400(&btn_1074[22], 3);
     btn_1074[22]->SelectRadio_4AF870();
     btn_1074[21]->Show_14(0);
 
@@ -1883,7 +1883,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     grp[2] = pnl_1100;
     grp[3] = pnl_1104;
     for (i = 0; i < 4; i++)
-        grp[i]->SetRadioGroup_4AF400((int*)grp, 4);
+        grp[i]->SetRadioGroup_4AF400(grp, 4);
     pnl_1104->SelectRadio_4AF870();
     pnl_10e8->SetShape_4AF4D0(0, (PTRINT)shape_110c, 0);
     pnl_10e8->SetInt_5AED50(2);
@@ -6515,24 +6515,22 @@ void TRIBE_Screen_Game::ToggleButton_4E6430()
 MATCH_FUNC(0x4E6480)
 void TRIBE_Screen_Game::Flash_4E6480()
 {
-#ifndef MATCHED_NATIVE
-    C_cluster_4AF360* b;
+    TButtonPanel* b;
     if (((TRIBE_World*)g_game_6645c4->world_41C)->obj_298->flag_4) {
         unsigned now = timeGetTime();
         if (now - flash_17c0 >= 1000) {
             flash_17c0 = now;
-            b = (C_cluster_4AF360*)btn_1074[27];
+            b = (TButtonPanel*)btn_1074[27];
             if (b->shapeFrames_17c[0] != 8)
-                b->M_4AF360(f1044, 8, 0, 0, 1, 0);
+                b->SetPicture_4AF360(flashShape_1044, 8, 0, 0, 1, 0);
             else
-                b->M_4AF360(f1044, 10, 0, 0, 1, 0);
+                b->SetPicture_4AF360(flashShape_1044, 10, 0, 0, 1, 0);
         }
     } else {
-        b = (C_cluster_4AF360*)btn_1074[27];
+        b = (TButtonPanel*)btn_1074[27];
         if (b->shapeFrames_17c[0] != 8)
-            b->SetShape_4AF4D0(0, f1044, 8);
+            b->SetShape_4AF4D0(0, flashShape_1044, 8);
     }
-#endif
 }
 
 // 0x4E6520 / 0x4E65D0 — unless vetoed, with a selection, send the player's

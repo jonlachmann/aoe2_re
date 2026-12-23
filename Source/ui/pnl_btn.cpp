@@ -21,7 +21,6 @@
 // 0x4AF2E0 — ten-argument initialiser: dispatch the seven-argument base setup
 // 0x4A0460, store the +0x150/+0x14C pair from a9/a7, run 0x4AF860 with a8, and
 // fill nine entries through 0x4AF4B0 with a10 and zero.
-#include "ui/C_pnl_btn_views.hpp"   // S4AF4B0 / S4AF3E0 / S4AF3A0 / S4AF2E0 / S4AF7D0
 
 // sub_4AF7D0 (VA 0x4AF7D0) - member: stores three args at +0x1f4/+0x1f44/+0x1f48 then calls
 // virtual slot 0x20 with 1.
@@ -70,7 +69,6 @@ static inline TPanel* Par4AFAC0(TButtonPanel* p) { return p->parent_40; }
 #pragma intrinsic(strlen)
 
 // ---- from Source/ui/C_cluster_4AF360.cpp
-#include "C_cluster_4AF360.hpp"
 #include "crt/crt_callees.hpp"
 
 // 0x499C40 — replace a heap string: free the existing pointer, then allocate
@@ -80,9 +78,7 @@ static inline TPanel* Par4AFAC0(TButtonPanel* p) { return p->parent_40; }
 // release and clear +0x208, then when the short argument is non-zero allocate
 // a +0x208 array through 0x5F8FF0(count, 4), record the +0x20C length and copy
 // the argument words into it.
-// S4AF400: ui/C_cluster_4AF360.hpp
 
-#include "ui/C_pnl_btn_views.hpp"   // S4AF4B0 / S4AF3E0 / S4AF3A0 / S4AF2E0 / S4AF7D0
 
 // sub_4AF490 (VA 0x4AF490) - member: field_148 = 3, then the word arg at +0x200.
 
@@ -229,7 +225,6 @@ public:
     char pad_04[0x204 - 0x04];    // +0x04..+0x204
     int field_204;                // +0x204 clear flag
 };
-#include "ui/C_cluster_4AF870.hpp"
 
 // ---- from Source/game/C_global_6645C4.cpp
 #include "game/C_global_6645C4.hpp"
@@ -343,7 +338,7 @@ void TButtonPanel::Destroy_4AF270()
 }
 
 MATCH_FUNC(0x4AF2E0)
-int S4AF2E0::Setup_4AF2E0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
+int TButtonPanel::Setup_4AF2E0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                       PTRINT a8, int a9, int a10)
 {
     Setup_4A0460(a1, a2, a3, a4, a5, a6, 0);
@@ -362,7 +357,7 @@ void TButtonPanel::SetBevelStyle_4AF350(int v)
 }
 
 MATCH_FUNC(0x4AF360)
-void C_cluster_4AF360::M_4AF360(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
+void TButtonPanel::SetPicture_4AF360(TShape* a1, int a2, int a3, int a4, int a5, int a6)
 {
     shapeX_194 = a3;
     shapeY_198 = a4;
@@ -372,23 +367,23 @@ void C_cluster_4AF360::M_4AF360(PTRINT a1, int a2, int a3, int a4, int a5, int a
 }
 
 MATCH_FUNC(0x4AF3A0)
-void S4AF3A0::Setup_4AF3A0(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
+void TButtonPanel::Setup_4AF3A0(char* a1, int a2, int a3, int a4, int a5, int a6)
 {
     SetTextPos_4AF3E0(a5, a6);
-    SetText_4AF510(0, a1);
+    SetText_4AF510_4AF510(0, a1);
     SetFont_4AF7D0(a2, a3, a4);
 }
 
 MATCH_FUNC(0x4AF3E0)
-void S4AF3E0::SetTextPos_4AF3E0(int a1, int a2)
+void TButtonPanel::SetTextPos_4AF3E0(int a1, int a2)
 {
     this->textX_1ec = a1;
     this->textY_1f0 = a2;
-    ((TPanel*)this)->SetRedraw_20(1);
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4AF400)
-void S4AF400::SetRadioGroup_4AF400(int* a1, short a2)
+void TButtonPanel::SetRadioGroup_4AF400(TButtonPanel** a1, short a2)
 {
     buttonType_148 = 2;
     isDown_204 = 0;
@@ -401,28 +396,28 @@ void S4AF400::SetRadioGroup_4AF400(int* a1, short a2)
     if (a2)
     {
         radioCount_20c = a2;
-        radioGroup_208 = (int*)calloc_5F8FF0(a2, 4);
+        radioGroup_208 = (TButtonPanel**)calloc_5F8FF0(a2, sizeof(TButtonPanel*));
         for (short i = 0; i < a2; i++)
             radioGroup_208[i] = a1[i];
     }
 }
 
 MATCH_FUNC(0x4AF490)
-void C_cluster_4AF360::SetMultiState_4AF490(short v)
+void TButtonPanel::SetMultiState_4AF490(short v)
 {
     buttonType_148 = 3;
     stateCount_200 = v;
 }
 
 MATCH_FUNC(0x4AF4B0)
-void S4AF4B0::SetNotifyIds_4AF4B0(short index, int a, int b)
+void TButtonPanel::SetNotifyIds_4AF4B0(short index, int a, int b)
 {
-    *(int*)((char*)this + 0xf8 + index * 4) = a;
-    *(int*)((char*)this + 0x11c + index * 4) = b;
+    notifyId1_f8[index] = a;
+    notifyId2_11c[index] = b;
 }
 
 MATCH_FUNC(0x4AF4D0)
-void C_cluster_4AF360::SetShape_4AF4D0(short index, PTRINT value, short flag)
+void TButtonPanel::SetShape_4AF4D0(short index, TShape* value, short flag)
 {
     if (shapes_158[index] != value || shapeFrames_17c[index] != flag) {
         shapes_158[index] = value;
@@ -542,10 +537,10 @@ void TButtonPanel::SetTextIds_4AF760(int a1, int a2, int a3)
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 MATCH_FUNC(0x4AF7D0)
-void S4AF7D0::SetFont_4AF7D0(int a, int b, int c)
+void TButtonPanel::SetFont_4AF7D0(int a, int b, int c)
 {
     font_1f4 = a;
-    f1 = b;
+    field_1f8 = b;
     textHeight_1fc = c;
     SetRedraw_20(1);
 }
@@ -578,15 +573,15 @@ void TButtonPanel::SetSound_4AF860(PTRINT v)
 }
 
 MATCH_FUNC(0x4AF870)
-int C_cluster_4AF870::SelectRadio_4AF870()
+void TButtonPanel::SelectRadio_4AF870()
 {
     for (int i = 0; i < radioCount_20c; i++)
     {
-        radioGroup_208[i]->field_204 = 0;
-        radioGroup_208[i]->Dispatch_f4(0);
+        radioGroup_208[i]->isDown_204 = 0;
+        radioGroup_208[i]->SetState_F4(0);
     }
     isDown_204 = 1;
-    return SetState_F4(1);
+    SetState_F4(1);
 }
 
 MATCH_FUNC(0x4AF8D0)
@@ -663,14 +658,14 @@ MATCH_FUNC(0x4AFA00)
 int TButtonPanel::GetNotifyId1_4AFA00()
 {
     int index = this->curState_202;
-    return *(int*)((char*)this + 0xf8 + index * 4);
+    return notifyId1_f8[index];
 }
 
 MATCH_FUNC(0x4AFA10)
 int TButtonPanel::GetNotifyId2_4AFA10()
 {
     int index = this->curState_202;
-    return *(int*)((char*)this + 0x11c + index * 4);
+    return notifyId2_11c[index];
 }
 
 // 0x4AFA20 — report the two per-state text lines and return whether line 1
@@ -1224,11 +1219,11 @@ int TButtonPanel::HitTest_4B0BA0(int x, int y)
     if (field_19c == 0)
     {
         short idx = curState_202;
-        TShape* p = *(TShape**)((char*)this + idx * 4 + 0x158);
+        TShape* p = shapes_158[idx];
         if (p)
         {
             return p->Hit_51EC30(x - shapeX_194 - x_0c, y - shapeY_198 - y_10,
-                                 *(short*)((char*)this + idx * 2 + 0x17c),
+                                 shapeFrames_17c[idx],
                                  0, 0, 1) != 0;
         }
     }
@@ -1352,13 +1347,13 @@ void TButtonPanel::ForceCancel_4B0E70()
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 MATCH_FUNC(0x4B0EA0)
-void THotkeyTable::M_4B0EA0(int a1)
+void TButtonPanel::Sound_4B0EA0(int a1)
 {
-    field_2cc = a1;
+    soundId_2cc = a1;
     if (a1 == -1) {
-        field_154 = 0;
+        sound_154 = 0;
     } else {
-        field_154 = g_game_6645c4->Sound_41F6E0(a1);
+        sound_154 = g_game_6645c4->Sound_41F6E0(a1);
     }
 }
 

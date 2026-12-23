@@ -42,7 +42,7 @@ public:
 // 0x4AF2E0 — ten-argument initialiser: dispatch the seven-argument base setup
 // 0x4A0460, store the +0x150/+0x14C pair from a9/a7, run 0x4AF860 with a8, and
 // fill nine entries through 0x4AF4B0 with a10 and zero.
-#include "ui/C_pnl_btn_views.hpp"   // S4AF4B0 / S4AF3E0 / S4AF3A0 / S4AF2E0 / S4AF7D0
+#include "ui/C_pnl_btn.hpp"
 
 // sub_4AF7D0 (VA 0x4AF7D0) - member: stores three args at +0x1f4/+0x1f44/+0x1f48 then calls
 // virtual slot 0x20 with 1.

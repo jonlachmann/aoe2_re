@@ -413,7 +413,7 @@ struct T514World { char pad_00[0x34]; TSedMap* map_34; char pad_38[0x48 - 0x38];
 // state text of buttons (0x4AF400/0x4AF720), bulk int setter (0x48A850),
 // panel mode (0x4A1E50), text panel colours (0x4BB9E0), and the
 // panel_ez text creator 0x4A4570 (returns the slot +0x128 result).
-#include "ui/C_cluster_4AF360.hpp"
+#include "ui/C_pnl_btn.hpp"
 class S4AF720 { public: int SetTextId_4AF720_4AF720(short state, int text); };          // ui/C_pnl_pic.cpp
 #include "ui/C_mouseptr.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -1679,7 +1679,7 @@ class RGE_Static_Object;
 // 0x4E6480 — per-frame flash of the +0x10E0 button (btn_1074[27]): while the
 // world's +0x298 flag is set, toggle its state 8 <-> 10 once a second;
 // otherwise force it back to 8.
-#include "ui/C_cluster_4AF360.hpp"
+#include "ui/C_pnl_btn.hpp"
 #include "engine-late/C_vt62D238.hpp"
 
 // 0x514410 - slot 52 (+0xD0) set-active, shared with scr_sed: the panel_ez
@@ -5516,7 +5516,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     buttons_918[9]->SetHelp_4A21B0(0x772e, -1);
     for (i = 0; i < 10; i++)
     {
-        ((S4AF400*)buttons_918[i])->SetRadioGroup_4AF400((int*)buttons_918, 10);
+        buttons_918[i]->SetRadioGroup_4AF400(buttons_918, 10);
         buttons_918[i]->SetActive_14(1);
     }
     if (!MakeButton_506290(this, &button_940, 0x2724, 0))
@@ -5576,7 +5576,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
         return;
     button_98c->SetHelp_4A21B0(0x7739, -1);
     for (i = 0; i < 3; i++)
-        ((S4AF400*)field_948[i])->SetRadioGroup_4AF400((int*)field_948, 3);
+        field_948[i]->SetRadioGroup_4AF400(field_948, 3);
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_a1c, 0x29a7))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &drop_down_panel_a20))
@@ -5672,9 +5672,9 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
         return;
     drop_down_panel_a14->SetHelp_4A21B0(0x77e3, -1);
     for (i = 0; i < 5; i++)
-        ((S4AF400*)field_998[i])->SetRadioGroup_4AF400((int*)field_998, 5);
+        field_998[i]->SetRadioGroup_4AF400(field_998, 5);
     for (i = 0; i < 5; i++)
-        ((S4AF400*)field_9c4[i])->SetRadioGroup_4AF400((int*)field_9c4, 5);
+        field_9c4[i]->SetRadioGroup_4AF400(field_9c4, 5);
     if (!MakeToggleButton_513A00(ctl_parent_914, field_aa8))
         return;
     field_aa8[0]->SetHelp_4A21B0(0x775c, -1);
@@ -5701,7 +5701,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_acc, 0x277c))
         return;
     for (i = 0; i < 5; i++)
-        ((S4AF400*)field_aa8[i])->SetRadioGroup_4AF400((int*)field_aa8, 5);
+        field_aa8[i]->SetRadioGroup_4AF400(field_aa8, 5);
     field_aa8[0]->SelectRadio_4AF870();
     if (!MakeList_507100(this, &list_ad0, &panel_ad4))
         return;
@@ -5750,10 +5750,10 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     field_b14[3]->SetTextId_4AF720(0, 0x2781);
     field_b14[3]->SetInt_5AED50(3);
     field_b14[3]->SetFont_4AF7D0(color[0], color[1], color[2]);
-    ((S4AF400*)field_b14[0])->SetRadioGroup_4AF400((int*)field_b14, 4);
-    ((S4AF400*)field_b14[1])->SetRadioGroup_4AF400((int*)field_b14, 4);
-    ((S4AF400*)field_b14[2])->SetRadioGroup_4AF400((int*)field_b14, 4);
-    ((S4AF400*)field_b14[3])->SetRadioGroup_4AF400((int*)field_b14, 4);
+    field_b14[0]->SetRadioGroup_4AF400(field_b14, 4);
+    field_b14[1]->SetRadioGroup_4AF400(field_b14, 4);
+    field_b14[2]->SetRadioGroup_4AF400(field_b14, 4);
+    field_b14[3]->SetRadioGroup_4AF400(field_b14, 4);
     field_b14[0]->SelectRadio_4AF870();
     rec_filter_8f0 = 1;
     unit_btn_shape_b28 = new TShape("btnunit.shp", 0xc62a);
@@ -5871,7 +5871,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
         return;
     field_b54[1]->SetHelp_4A21B0(0x7767, -1);
     for (i = 0; i < 2; i++)
-        ((S4AF400*)field_b54[i])->SetRadioGroup_4AF400((int*)field_b54, 2);
+        field_b54[i]->SetRadioGroup_4AF400(field_b54, 2);
     field_b54[0]->SelectRadio_4AF870();
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_b68, 0x288a))
         return;
@@ -5926,7 +5926,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
         return;
     field_b9c[4]->SetHelp_4A21B0(0x77be, -1);
     for (i = 0; i < 5; i++)
-        ((S4AF400*)field_b9c[i])->SetRadioGroup_4AF400((int*)field_b9c, 5);
+        field_b9c[i]->SetRadioGroup_4AF400(field_b9c, 5);
     field_b9c[1]->SelectRadio_4AF870();
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_bb0, 0x10ea))
         return;
@@ -5988,7 +5988,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     if (!MakeLabel_5063B0(ctl_parent_914, &labels_bd8[4], 0x2a31))
         return;
     for (i = 0; i < 5; i++)
-        ((S4AF400*)field_bc4[i])->SetRadioGroup_4AF400((int*)field_bc4, 5);
+        field_bc4[i]->SetRadioGroup_4AF400(field_bc4, 5);
     tab[0] = panel_bc0;
     tab[1] = panel_bf0;
     slot54_4A1FF0(tab, 2);
@@ -6027,7 +6027,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
             return;
     }
     for (i = 0; i < 3; i++)
-        ((S4AF400*)field_c2c[i])->SetRadioGroup_4AF400((int*)field_c2c, 3);
+        field_c2c[i]->SetRadioGroup_4AF400(field_c2c, 3);
     field_c2c[0]->SetHelp_4A21B0(0x77f0, -1);
     field_c2c[1]->SetHelp_4A21B0(0x77f1, -1);
     field_c2c[2]->SetHelp_4A21B0(0x77f2, -1);
@@ -6090,9 +6090,9 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
         if (!MakeToggleButton_513A00(ctl_parent_914, &toggle_rows_ccc[i][2]))
             return;
         toggle_rows_ccc[i][2]->SetHelp_4A21B0(0x77a5, -1);
-        ((S4AF400*)toggle_rows_ccc[i][0])->SetRadioGroup_4AF400((int*)toggle_rows_ccc[i], 3);
-        ((S4AF400*)toggle_rows_ccc[i][1])->SetRadioGroup_4AF400((int*)toggle_rows_ccc[i], 3);
-        ((S4AF400*)toggle_rows_ccc[i][2])->SetRadioGroup_4AF400((int*)toggle_rows_ccc[i], 3);
+        toggle_rows_ccc[i][0]->SetRadioGroup_4AF400(toggle_rows_ccc[i], 3);
+        toggle_rows_ccc[i][1]->SetRadioGroup_4AF400(toggle_rows_ccc[i], 3);
+        toggle_rows_ccc[i][2]->SetRadioGroup_4AF400(toggle_rows_ccc[i], 3);
         toggle_rows_ccc[i][1]->SelectRadio_4AF870();
         if (!MakeCheckButton_513970(ctl_parent_914, &check_buttons_d2c[i]))
             return;
@@ -6368,12 +6368,12 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     for (i = 0; i < drop_down_panel_e68->M_4B26F0(); i++)
         drop_down_panel_e64->AddText_4B2910((char*)drop_down_panel_e68->M_4B2A70(i), drop_down_panel_e68->M_4B2AB0(i));
     drop_down_panel_e64->SelectByValue_4B2810(0);
-    ((S4AF400*)field_db0[0])->SetRadioGroup_4AF400((int*)field_db0, 2);
-    ((S4AF400*)field_db0[1])->SetRadioGroup_4AF400((int*)field_db0, 2);
-    ((S4AF400*)field_dbc[0])->SetRadioGroup_4AF400((int*)field_dbc, 2);
-    ((S4AF400*)field_dbc[1])->SetRadioGroup_4AF400((int*)field_dbc, 2);
-    ((S4AF400*)field_dd0[0])->SetRadioGroup_4AF400((int*)field_dd0, 2);
-    ((S4AF400*)field_dd0[1])->SetRadioGroup_4AF400((int*)field_dd0, 2);
+    field_db0[0]->SetRadioGroup_4AF400(field_db0, 2);
+    field_db0[1]->SetRadioGroup_4AF400(field_db0, 2);
+    field_dbc[0]->SetRadioGroup_4AF400(field_dbc, 2);
+    field_dbc[1]->SetRadioGroup_4AF400(field_dbc, 2);
+    field_dd0[0]->SetRadioGroup_4AF400(field_dd0, 2);
+    field_dd0[1]->SetRadioGroup_4AF400(field_dd0, 2);
     tab4[0] = panel_da8;
     tab4[1] = panel_da0;
     tab4[2] = panel_dc4;
@@ -9678,7 +9678,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
 // SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
+enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

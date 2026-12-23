@@ -929,7 +929,7 @@ int TSavedGameList::FindText_439530(char* text, int v, char* out)
 MATCH_FUNC(0x439610)
 char* TSavedGameList::Dir_439610()
 {
-    return ((char*)*(int**)(((char*)ADDR(g_game_6645c4)) + 0x24) + 0xc3f);
+    return g_game_6645c4->progInfo_24->dir_c3f;
 }
 
 // 0x439620 — write the 0xE48-byte header to name (version 0x11) and rescan.

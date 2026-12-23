@@ -139,7 +139,7 @@ extern int g_wrap_time_73F35C;
 // ---- from Source/ui/C_pnl_lst.cpp
 #include "C_pnl_lst.hpp"
 #include "ui/C_pnl_txt.hpp"
-#include "C_cluster_4AF360.hpp"
+#include "ui/C_pnl_btn.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
 // TDropDownPanel — the 0x622744 panel object whose rows are rewritten by the

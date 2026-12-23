@@ -13,7 +13,7 @@
 // ---- from Source/ui/C_pnl_lst.cpp
 #include "C_pnl_lst.hpp"
 #include "ui/C_pnl_txt.hpp"
-#include "C_cluster_4AF360.hpp"
+#include "ui/C_pnl_btn.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
 extern "C" int __stdcall sub_4BCF50(int v);

@@ -37,7 +37,7 @@ public:
     int textX_1ec;                // +0x1EC text centre x (-1 = width/2)
     int textY_1f0;                // +0x1F0 text centre y (-1 = height/2)
     int font_1f4;                // +0x1F4 font
-    char pad_1f8[0x1fc - 0x1f8];
+    int field_1f8;                // +0x1F8 set with the font (0x4AF7D0)
     int textHeight_1fc;                // +0x1FC text height
     short stateCount_200;              // +0x200 state count
     short curState_202;              // +0x202
@@ -66,6 +66,11 @@ public:
     void SetPosition_4AF9D0(int a, int b, int c, int d); // slot 3 override
     void SetFont_4AF7D0(int a1, int a2, int a3);
     int SetTextId_4AF720(short state, int stringId);   // 0x4AF720 (body named TPicturePanel::SetTextId_4AF720)
+    int Setup_4AF2E0(PTRINT area, PTRINT parent, int x, int y, int w, int h, int drawMode, PTRINT sound, int a9, int id);
+    void Setup_4AF3A0(char* text, int font, int a3, int textHeight, int textX, int textY);
+    void SetTextPos_4AF3E0(int x, int y);
+    void SetPicture_4AF360(TShape* shape, int frame, int x, int y, int a5, int centre);   // state 0's shape and its place
+    void Sound_4B0EA0(int id);                // sound id (-1 = none)
     void SetMultiState_4AF490(short n);       // entry count
     void SetNotifyIds_4AF4B0(short index, int a2, int a3);
     int SetText_4AF510(short index, char* text);

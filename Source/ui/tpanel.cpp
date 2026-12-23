@@ -359,7 +359,7 @@ extern "C" int __cdecl abs(int v);
 // 0x4AF2E0 — ten-argument initialiser: dispatch the seven-argument base setup
 // 0x4A0460, store the +0x150/+0x14C pair from a9/a7, run 0x4AF860 with a8, and
 // fill nine entries through 0x4AF4B0 with a10 and zero.
-#include "ui/C_pnl_btn_views.hpp"   // S4AF4B0 / S4AF3E0 / S4AF3A0 / S4AF2E0 / S4AF7D0
+#include "ui/C_pnl_btn.hpp"
 
 // sub_4AF7D0 (VA 0x4AF7D0) - member: stores three args at +0x1f4/+0x1f44/+0x1f48 then calls
 // virtual slot 0x20 with 1.
@@ -500,7 +500,7 @@ public:
 // ---- from Source/ui/C_pnl_lst.cpp
 #include "C_pnl_lst.hpp"
 #include "ui/C_pnl_txt.hpp"
-#include "C_cluster_4AF360.hpp"
+#include "ui/C_pnl_btn.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
 // TDropDownPanel — the 0x622744 panel object whose rows are rewritten by the
@@ -1487,7 +1487,7 @@ int TribePopUpHelp::M_4A1440()
 {
     if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
         return 0;
-    if (*(int*)(((char*)ADDR(g_game_6645c4)) + 0x30) == 0)
+    if (g_game_6645c4->appActive_30 == 0)
         return 0;
     if (g_iat_IsIconic_61C2A0(((T4A1440Field20*)render_area_20)->field_4) != 0)
         return 0;

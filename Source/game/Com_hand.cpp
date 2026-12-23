@@ -5541,7 +5541,7 @@ int TCommunications_Handler::CheckLobbyLaunch_42DBC0()
             playerState_1fb4[me_10e0] = 2;
             this->field_20 = 1;
             programState_1e38 = 3;
-            SetRandomSeed_42D3F0(*(int*)((char*)g_game_6645c4 + 0x44));
+            SetRandomSeed_42D3F0(g_game_6645c4->seed_44);
             this->mySerial_1d9c = 0x7d1;
         } else
             ((Log3LFn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby Launched Join.");
@@ -5853,7 +5853,7 @@ long TCommunications_Handler::HostSession_42E730(PTRINT a1, int a2, int a3)
         programState_1e38 = 1;
         return hr;
     }
-    SetRandomSeed_42D3F0(*(int*)((char*)g_game_6645c4 + 0x44));
+    SetRandomSeed_42D3F0(g_game_6645c4->seed_44);
     AddSelfPlayer_42EB70();
     GetCaps_42F7A0();
     GetSessionDesc_42F6E0();
