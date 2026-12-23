@@ -1002,6 +1002,8 @@ void TRIBE_Scenario::ApplyPlayerLists_5C21F0(TRIBE_Player* p)
         ((T5C21F0Attr*)p->attrs)->f_c0 = 1.0f;
 }
 
+// 2026-12-23 wave 11 (175 -> 154, orsplit): the last loop's `(action == -1 || action == 0x6e)` guard as two ifs. The same
+// split at any other loop, or a second one on top: no gain. casesplit (own copy per shared case label): no gain.
 WIP_FUNC(0x5C2370)
 TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TRIBE_Master_Building_Object* master, TlUnit62B214* target,
                                          int a4, int a5, int a6, short action, int a8)
@@ -1258,7 +1260,8 @@ not_bld:
         if (target != 0 && target->master->id_10 == 0x252 && actor->master->cls_16 == 4) {
             for (int i = 0; i < self->count; i++) {
                 TlTask62B214* t = self->list[i];
-                if (t->action_type == 0x6e && t->f0a == 0x252 && (action == -1 || action == 0x6e)) return t;
+                if (t->action_type == 0x6e && t->f0a == 0x252 && action == -1) return t;
+                if (t->action_type == 0x6e && t->f0a == 0x252 && action == 0x6e) return t;
             }
             return 0;
         }
