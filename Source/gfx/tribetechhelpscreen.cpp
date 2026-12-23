@@ -4424,45 +4424,47 @@ done:
 // 2026-12-23 wave 11 (105): form search from plain bodies ends at 105/106. The original colours the cell-pointer
 // IV before x0/y0 (loop 2: IV eax, x0 edx, y0 esi, y1 edi; loop 1: IV edx, x0 eax, y0 esi, hx edi, y1 spilled),
 // `hit` in ebx.
+// 2026-12-23 wave 11 round 2 (105 -> 75): the same plain test in both loops, hx and hy both cleared at the top of
+// the item (no flag carried over the loops). Left, registers only: loop 1 colours the cell IV edx, hx edi, hy ebx,
+// y1 in the frame (ours: IV edi, hx ebx, hy in the frame, y1 esi), and one more frame slot in ours. Order x0 before
+// y1 is structurally closer (30 against 35 lines) at blk 81. A joint search over 18 choices (an inlined box test,
+// a shared flag, declaration and compare order, own loop variables): 75.
 WIP_FUNC(0x4596A0)
 int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 {
-    int hit = 0;
     int i;
     for (i = 0; i < colCount_7f8; i++) {
         if (cols_7fc[i].f2a0 == 1) {
-            int y0 = cols_7fc[i].f294 + fee8 + fdc4;
-            int y1 = fe48 + y0;
             int hx = 0;
+            int hy = 0;
+            int y0 = cols_7fc[i].f294 + fee8 + fdc4;
+            int y1 = y0 + fe48;
             int x0 = cols_7fc[i].f290 + fee4 + fdc0;
             if (x0 <= x && x <= x0 + fe4c)
                 hx = 1;
             if (y0 <= y && y <= y1)
-                hit = 1;
-            if (hx == 1 && hit == 1)
+                hy = 1;
+            if (hx == 1 && hy == 1)
                 return (int)&cols_7fc[i].f10;
-            hit = 0;
         }
     }
     for (i = 0; i < rowCount_800; i++) {
         for (int r = 0; r < 5; r++) {
-            int hit_s1 = hit;
             for (int k = 0; k < 5; k++) {
-                int hy = 0;
                 if (rows_804[i].cell[r][k].kind_204 != 0) {
+                    int hx = 0;
+                    int hy = 0;
                     int y0 = rows_804[i].cell[r][k].f284 + fee8 + fdc4;
-                    int x0 = rows_804[i].cell[r][k].f280 + fee4 + fdc0;
                     int y1 = y0 + fe50;
+                    int x0 = rows_804[i].cell[r][k].f280 + fee4 + fdc0;
                     if (x0 <= x && x <= x0 + fe54)
-                        hit_s1 = 1;
+                        hx = 1;
                     if (y0 <= y && y <= y1)
                         hy = 1;
-                    if (hit_s1 == 1 && hy == 1)
+                    if (hx == 1 && hy == 1)
                         return (int)&rows_804[i].cell[r][k];
-                    hit_s1 = 0;
                 }
             }
-            hit = hit_s1;
         }
     }
     return 0;
