@@ -5,11 +5,10 @@
 // Prebuilt third-party lib built with VC5 SP3 (see xaudio.cpp); match.py compiles this directory with refs/vc5sp3.
 #include "Function.hpp"
 
-#ifndef MATCHED_NATIVE
 struct XaSynth {                  // polyphase synthesis state
-    int f0;                       // +0x00 V buffer 0
-    int f4;                       // +0x04 V buffer 1
-    int f8;                       // +0x08 current V buffer (float*)
+    float* f0;                    // +0x00 V buffer 0
+    float* f4;                    // +0x04 V buffer 1
+    float* f8;                    // +0x08 current V buffer
     float* a_c;                   // +0x0C 32 subband samples
     float* b_10;                  // +0x10 input window or 0
     int f14;                      // +0x14 down-sampling shift
@@ -73,7 +72,7 @@ void __cdecl XaSynthStep_5F1ED0(XaSynth* s)
 MATCH_FUNC(0x5F2C80)
 void __cdecl XaSynthOutSub_5F2C80(XaSynth* s)
 {
-    float* b = (float*)s->f8;
+    float* b = s->f8;
     float* w = &g_xa_synth_window_630fd0[16 - s->f18];
     short* out = s->out_1c;
     int mask = (1 << s->f14) - 1;
@@ -146,8 +145,8 @@ void __cdecl XaDct64_5F1F20(XaSynth* s)
 {
     float p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15;
     float pp0, pp1, pp2, pp3, pp4, pp5, pp6, pp7, pp8, pp9, pp10, pp11, pp12, pp13, pp14, pp15;
-    float* out0 = (float*)s->f8 + s->f18;
-    float* out1 = (float*)(s->f8 == s->f0 ? s->f4 : s->f0) + s->f18;
+    float* out0 = s->f8 + s->f18;
+    float* out1 = (s->f8 == s->f0 ? s->f4 : s->f0) + s->f18;
     p0 = s->a_c[0] + s->a_c[31];
     p1 = s->a_c[1] + s->a_c[30];
     p2 = s->a_c[2] + s->a_c[29];
@@ -360,4 +359,3 @@ void __cdecl XaDct64_5F1F20(XaSynth* s)
         out1[0] = -out0[0];
     }
 }
-#endif

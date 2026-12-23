@@ -8,7 +8,6 @@
 // Prebuilt third-party lib built with VC5 SP3 (see xaudio.cpp); match.py compiles this directory with refs/vc5sp3.
 #include "Function.hpp"
 
-#ifndef MATCHED_NATIVE
 struct XaHeader {                 // frame header
     int id_0;                     // +0x00
     int layer_4;                  // +0x04
@@ -24,9 +23,9 @@ struct XaHeader {                 // frame header
     int f2c;                      // +0x2C emphasis
 };
 struct XaSynth {                  // polyphase synthesis state
-    int f0;                       // +0x00
-    int f4;                       // +0x04
-    int f8;                       // +0x08
+    float* f0;                    // +0x00
+    float* f4;                    // +0x04
+    float* f8;                    // +0x08
     float* a_c;                   // +0x0C
     float* b_10;                  // +0x10
     int f14;                      // +0x14
@@ -46,7 +45,7 @@ struct XaL1 {                     // Layer I state
     float out_e34[32];            // +0xE34 synthesis input
     void* dec_eb4;                // +0xEB4
 };
-extern int g_xa_bitrate_table_630e20[][16];
+extern int g_xa_bitrate_table_630d60[9][16];   // kbit/s; three rows (layer I, II, III) for each version
 extern int g_xa_samplerate_table_630fa0[][4];
 extern float g_xa_scalefactors_631850[];
 extern float g_xa_dequant_c_631950[];
@@ -59,7 +58,7 @@ extern unsigned __cdecl sub_5F32C0(void* b, int n);
 MATCH_FUNC(0x5F8710)
 int __cdecl XaL1FrameSize_5F8710(XaHeader* h)
 {
-    int n = g_xa_bitrate_table_630e20[h->id_0 * 3 - h->layer_4][h->bitrate_c] * 12000
+    int n = g_xa_bitrate_table_630d60[h->id_0 * 3 - h->layer_4 + 3][h->bitrate_c] * 12000
             / g_xa_samplerate_table_630fa0[h->id_0][h->rate_10];
     if (h->rate_10 == 0 && h->f14 != 0)
         n++;
@@ -312,4 +311,3 @@ void __cdecl XaL1Synth_5F8DC0(XaL1* s, XaSynth* l, XaSynth* r)
         }
     }
 }
-#endif

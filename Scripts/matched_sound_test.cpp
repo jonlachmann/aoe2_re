@@ -1,9 +1,11 @@
 // Test of the native sound path: the game's sound code (sim/tsound_driver.cpp) over
-// Source/platform/audio.cpp. It plays an effect from the archives and a WAV stream with SDL's
+// Source/platform/audio.cpp. It plays an effect from the archives, WAV and MP3 streams with SDL's
 // dummy driver while AOE_WAV=FILE records the mix, then looks for the source samples in the
 // recording. The mix has twice the sources' rate, so every other frame must be a source sample.
 // Usage: AOE_WAV=FILE sound_test GAME_DIR. Without game data only the
 // parts that need none run.
+//        sound_test --mp3 OUT_DIR FILE.mp3...: decode each into OUT_DIR/NAME.pcm (16-bit samples,
+// for a comparison with another decoder).
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -18,6 +20,21 @@
 int sub_4BE0F0(char* name, char* ftype, char* dir, int use_file);
 extern "C" bool SDL_SetHintWithPriority(const char* name, const char* value, int priority);
 long sub_4BE490(int type, int id, int* owned, int* size);
+
+// the MP3 decoder (Source/lib/xaudio), as the sound driver calls it
+int sub_5EDA60(PTRINT* out);
+void sub_5F0190(PTRINT dec);
+int sub_5EF7A0(PTRINT dec, void* buf);
+void sub_5F0810(void* in, void* buf, int n);
+void sub_5F08B0(void* methods);
+void sub_5EDCC0(PTRINT dec, void* methods);
+int sub_5EE200(PTRINT dec, int name, int id);
+int sub_5EE380(PTRINT dec);
+void sub_5EE620(PTRINT dec);
+void sub_5EE2F0(PTRINT dec);
+struct Mp3Info { int changed_0; void* out_4; unsigned bytes_8; int width_c; int stereo_10; int rate_14; };
+struct Mp3In { int pad_00[5]; void* h_14; };
+struct Mp3Dec { void* name_0; Mp3In* in_4; void* pad_08[3]; Mp3Info* info_14; };
 
 typedef std::vector<short> Pcm;
 static int checks, bad;
@@ -40,7 +57,7 @@ static Pcm Samples(const unsigned char* p, size_t n)
         }
     return out;
 }
-static Pcm ReadWav(const std::string& path)
+static std::vector<unsigned char> ReadAll(const std::string& path)
 {
     std::vector<unsigned char> b;
     if (FILE* f = fopen(path.c_str(), "rb")) {
@@ -50,7 +67,48 @@ static Pcm ReadWav(const std::string& path)
         b.resize(fread(&b[0], 1, b.size(), f));
         fclose(f);
     }
+    return b;
+}
+static Pcm ReadWav(const std::string& path)
+{
+    std::vector<unsigned char> b = ReadAll(path);
     return b.empty() ? Pcm() : Samples(&b[0], b.size());
+}
+
+// all frames of an mp3, fed in the driver's 4096-byte pieces
+static Pcm Decode(const std::string& path, int* rate, int* channels)
+{
+    std::vector<unsigned char> b = ReadAll(path);
+    Pcm out;
+    PTRINT dec = 0;
+    void* methods[11];
+    T(sub_5EDA60(&dec) == 0);
+    if (!dec)
+        return out;
+    sub_5F08B0(methods);
+    sub_5EDCC0(dec, methods);
+    T(sub_5EE200(dec, 0, -1) == 0);
+    T(sub_5EE380(dec) == 0);
+    Mp3Dec* d = (Mp3Dec*)dec;
+    short frame[2 * 1152];
+    size_t at = 0;
+    for (;;) {
+        int r = sub_5EF7A0(dec, frame);
+        if (r == 0) {
+            *rate = d->info_14->rate_14;
+            *channels = d->info_14->stereo_10 ? 2 : 1;
+            out.insert(out.end(), frame, frame + d->info_14->bytes_8 / 2);
+        } else if (r == -103 && at < b.size()) {   // needs more input
+            size_t n = b.size() - at < 0x1000 ? b.size() - at : 0x1000;
+            sub_5F0810(d->in_4->h_14, &b[at], n);
+            at += n;
+        } else if (r != -600)                      // -600: not a frame, look for the next
+            break;
+    }
+    sub_5EE620(dec);
+    sub_5EE2F0(dec);
+    sub_5F0190(dec);
+    return out;
 }
 
 // Where in the recording (stereo) the source (mono) starts, or -1; *same: how many of its samples are there.
@@ -97,6 +155,23 @@ static void Report(const char* what, const Pcm& rec, const Pcm& src, const char*
 
 int main(int argc, char** argv)
 {
+    if (argc > 2 && !strcmp(argv[1], "--mp3")) {
+        for (int i = 3; i < argc; i++) {
+            int rate = 0, channels = 0;
+            Pcm p = Decode(argv[i], &rate, &channels);
+            std::string name = argv[i];
+            name = std::string(argv[2]) + "/" + name.substr(name.rfind('/') + 1) + ".pcm";
+            printf("%s: %d Hz, %d channels, %lu frames\n", name.c_str(), rate, channels,
+                   (unsigned long)(channels ? p.size() / channels : 0));
+            FILE* f = fopen(name.c_str(), "wb");
+            T(f != 0 && !p.empty());
+            if (f) {
+                fwrite(p.empty() ? 0 : &p[0], 2, p.size(), f);
+                fclose(f);
+            }
+        }
+        return bad != 0;
+    }
     const char* wav = getenv("AOE_WAV");
     bool data = argc > 1 && chdir(argv[1]) == 0;
     TSoundMixer* m = (TSoundMixer*)calloc(1, sizeof(TSoundMixer));
@@ -125,9 +200,7 @@ int main(int argc, char** argv)
     d->Init_520CC0(0, 1);
     d->CopyName_520DD0((char*)"sound\\");
     d->SetInt_520F50(m->dsound_0c);
-    for (int i = 0; i < 400; i++)   // every mp3 is refused, and nothing is left open
-        if (d->LoadEx_521090((PTRINT)"scenario\\b1a.mp3", 0, 0, 6) != -1)
-            T(!"mp3 opened");
+    T(d->LoadEx_521090((PTRINT)"scenario\\none.mp3", 0, 0, 6) == -1);
     if (!data || access("Data/sounds.drs", R_OK) != 0) {
         printf("sound test: no game data, the playing parts are skipped\n");
         printf("sound test: %d checks, %d failed\n", checks, bad);
@@ -153,11 +226,13 @@ int main(int argc, char** argv)
     s.Dtor_520740();
 
     // a stream longer than its two-second buffer, refilled from the idle call as the game does
-    const char* names[] = { "terrain\\Wind1.wav", "terrain\\Wave1.wav" };
-    const char* files[] = { "Sound/terrain/Wind1.wav", "Sound/terrain/Wave1.wav" };
-    Pcm streams[2];
-    for (int k = 0; k < 2; k++) {
-        streams[k] = ReadWav(files[k]);
+    const char* names[] = { "terrain\\Wind1.wav", "terrain\\Wave1.wav", "scenario\\b1a.mp3" };
+    const char* files[] = { "Sound/terrain/Wind1.wav", "Sound/terrain/Wave1.wav", "Sound/scenario/b1a.mp3" };
+    Pcm streams[3];
+    for (int k = 0; k < 3; k++) {
+        int hz = 0, channels = 0;
+        streams[k] = k < 2 ? ReadWav(files[k]) : Decode(files[k], &hz, &channels);
+        T(k < 2 || (hz == 22050 && channels == 1));
         double seconds = streams[k].size() / 22050.0;
         int id = d->LoadEx_521090((PTRINT)names[k], 0, 0, 2);
         T(id != -1);
@@ -185,6 +260,7 @@ int main(int argc, char** argv)
         Report("effect", rec, effect, hz);
         Report(names[0], rec, streams[0], "22050 Hz");
         Report(names[1], rec, streams[1], "22050 Hz");
+        Report(names[2], rec, streams[2], "22050 Hz");
     }
     printf("sound test: %d checks, %d failed\n", checks, bad);
     return bad != 0;
