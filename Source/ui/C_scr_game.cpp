@@ -3132,6 +3132,8 @@ int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int
 // 2026-12-22 wave 9 (8): `int* tp = &team; *tp = ..` folds (8); `TCommandLog* q` + q->mode_540 per test 44,
 // full chains 17: C2 CSEs the mode load across the ifs unless the team stores kill it (no lea of team in the
 // original, so team is not address-taken there either).
+// 2026-12-23 wave 10 (8): the original's mode reloads are not an alias effect C2 sees from &team: `int* tp`/`int&`
+// team stores with full chains 17 (mode still CSE'd into ecx), with the mode pointer 8; prioscan, guided_search: no.
 WIP_FUNC(0x4DD780)
 int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
 {
@@ -5934,6 +5936,9 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
 // wave 7 2026-12-22 (164 -> 79, E5 accgreedy): the M_52C040 test reads player_1214 through an inline
 // accessor (ebx = 1 / edi = 0 webs now the original's).
 static inline int Sel_4E4CE0(TRIBE_Screen_Game* p) { return p->player_1214; }
+// 2026-12-23 wave 10 (79): the original's i lives in edi (the #0 register: `inc edi`) and val_24c is reloaded at the
+// latch; ours CSEs the guard's val_24c load into edx for the do-while, the pointer takes edi and i is spilled
+// (`mov [esp+0x2c],edi` at i = 0). for/while forms of the loop 81, i = 0 at the guard 210, at the top 164.
 WIP_FUNC(0x4E4CE0)
 void TRIBE_Screen_Game::M_4E4CE0()
 {

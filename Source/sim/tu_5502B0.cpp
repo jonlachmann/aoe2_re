@@ -129,6 +129,8 @@ struct T550600Ai { char pad_00[0x1030]; T550600List list_1030; };
 // only `c` in its frame: build is the unused a3 param and mark aliases a7 (frame and slots now match).
 // Left: build still loses edi to key's split piece (both prio 12); prioscan on this base: best 35 (key
 // 12 -> 26 with a temp and a param forced), no match; MoveBeside arg locals 50+.
+// 2026-12-23 wave 10 (50): build = 0 after mark / after c, mark = build in case 8, case-8 store order: 50; a fresh
+// `int bld` local 88. dropinit's 28 drops case default's `mark = 1` (tool regex spans `default:\n`): rejected.
 WIP_FUNC(0x550600)
 int T5502B0List::M_550600(int kind, int key, int build, float x, float y, int id, int a7)
 {

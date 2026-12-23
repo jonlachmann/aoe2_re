@@ -1563,6 +1563,8 @@ int TPanel::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
 // (IL order of the right-to-left pushes); the original references a4 first.
 // wave 7 2026-12-22: prio.sh: a4 and a5 both 26 in every block; a5's live range is created first (the
 // hoisted loads follow the right-to-left pushes) and wins the tie.
+// 2026-12-23 wave 10 (6): (int)/(unsigned)/`+ 0` casts on either argument, local copies before or after the
+// focus test: 6; prioscan's best is 2 (a4 forced up: registers right, loads still a5-first).
 WIP_FUNC(0x4A15B0)
 int TPanel::Char_4A15B0(unsigned a4, int a5)
 {

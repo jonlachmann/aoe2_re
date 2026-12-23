@@ -514,6 +514,8 @@ C_vt61F084_44A260::~C_vt61F084_44A260()
 // W13: alias who local w (64), nested ifs (64), condition reorder (70); guided baseline no gain.
 // 2026-12-22 wave 9 (64): same #0-register pattern (ours ebp = 0 from entry, the original none); dead-init sweep
 // (every `T v = K;` dropped singly): no valid hit; armswap/ifswap/contwrap: no.
+// 2026-12-23 wave 10 (64): prio.sh: the entry #0 web (prio 16, ebp) is referenced by the who test, the
+// g_commands_enabled test and one bw=2 block of the stance loop; the original keeps no zero register there.
 WIP_FUNC(0x44A440) // 3248 vs 3235 B, 287 diff (was 414): the parenthesised fee argument `(...->attrs_a8[46])` now gives the original fld/fstp [esp] in the four Tribute_14C calls. Left: ebx/ebp roles swapped (orig: who in ebp, no zero register until the reset block's local xor ebx; ours: who in ebx, zero in ebp from entry, cheat spilled). Tried: inline Fee()/Me() (hoists the fee above the object call), int/char cheat, inline reset/close helpers, float 0.0f stores, shared loop counters, permute.py
 int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id2)
 {

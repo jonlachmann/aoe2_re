@@ -4031,6 +4031,10 @@ void TRIBE_Player::Flags_5A2640()
 // Left: loop back edge reloads cls (ebp) before this (edi); orig this first. Tried loop tail/condition forms,
 // for/while/do/goto, declaration/assignment order, self alias; only swaps touching loop header/assignments worsened (4-402).
 // W13: move self decl after mode/base, swap loop-local arr/cnt decls, guided baseline --force all blk 2; drop.
+// 2026-12-23 wave 10 (2): the back-edge reloads are one scheduler window of equal priority (sched.sh: cls, this,
+// obj, then id after the flags store), so IL order decides, and that follows the split pieces' creation order
+// (priolog: cls's piece is made after colour pass 3, this's after pass 5; the original needs this's first). Not the
+// C1 counter (SymPad 0..64: 2 everywhere); prioscan 482 compiles, guided_search: no.
 WIP_FUNC(0x5A2800)
 int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help)
 {

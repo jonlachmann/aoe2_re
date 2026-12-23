@@ -1859,6 +1859,10 @@ int TribeTacticalAIModule::Assign_57D730(int id, int b, float x, float y)
 // itself (lea). The else-arm `nc = cap+32; if (nc <= n) nc = n;` form gives the lea but nc prio 31 > p 23
 // (edi/ebx swapped, 10: p-first decl, cap/data store order, while copy loop, inline new_ helper all 10).
 // `n = max` forms 31, reversed ternaries 4..8, `int c = l.cap` 3.
+// 2026-12-23 wave 10 (3): priolog: the cap+32 temp's `own ecx-2` is added by priority runs 3 and 4 only (a mov with
+// physical ecx once the cap web is fixed there); the temp is coloured in run 4 of 6, the runs coming from id's
+// only-ebp pieces losing ebp (Order_30's this temp L1885, the b-loop count temp, b). The matched siblings colour it
+// in run 1 with ebx-1 only. prioscan (387), guided_search, a `const int&` AddU parameter, count-down loops: 3..6.
 WIP_FUNC(0x57D850)
 int TribeTacticalAIModule::Order_57D850(int id, float x, float y, int target, int owner, int a, int b,
                              int c, int d, int e)
