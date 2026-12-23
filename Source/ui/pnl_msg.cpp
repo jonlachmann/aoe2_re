@@ -681,17 +681,10 @@ void S4BSetBulk::SetInt_4B7840(int v)
 
 #define A4B7850 ((TDrawArea*)drawArea_334)
 #define DC4B7850 ((void*)((TDrawArea*)drawArea_334)->DC_38)
-// W5-06: the orig `lea edi,[esi+0xfc]` is the strlen text pointer hoisted to
-// the top; a `char* text = text_fc` local is split into low-prio pieces
-// (ralog) and changes nothing (231).
-// W9-9: `if (!strlen(text_fc))` hoists the lea but emits a real scasb (243);
-// a `char* t` used only for strlen is copy-propagated away (231). The orig
-// lea sits between the text load and its test: a hoisted address, source
-// shape unknown. Recommend park.
-// WIP: 131 instructions differ (was 140; permute: swapped y/x declarations, swapped h with y/x decl order; cleaned pads). Left: register/scheduling differences.
-// 2026-12-22 wave 7 (124): text/clip pointer locals in every combination are byte-identical (124); declmove's 123
-// reads P4B7170->width_14 before the Fill call (order change): rejected.
-WIP_FUNC(0x4B7850)
+// 2026-12-23: MATCH (124 -> 0): one `if (oy < 0)` after all the vAlign arms, the
+// shape row's width read once into a local (used by Draw and the rect), x/y/w/h
+// in that order, oy before ox, fmt set first in the no-wrap arm.
+MATCH_FUNC(0x4B7850)
 int C_cluster_4B7720::RenderToImageBuffer_4B7850()
 {
     if (!drawArea_334)
@@ -734,9 +727,9 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
     }
     else
         SetBkMode(DC4B7850, 1);
-    int w = P4B7170->width_14 - 2;
-    int y = imageRect_338[1] + 1;
     int x = clip[0] + 1;
+    int y = imageRect_338[1] + 1;
+    int w = P4B7170->width_14 - 2;
     int h = P4B7170->height_18 - 2;
     if (!GetTextExtentPoint32A(DC4B7850, text_fc, strlen(text_fc), size))
     {
@@ -748,8 +741,8 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
     {
         int cx = size[0];
         int th = size[1] + 2;
-        int ox = 0;
         int oy = 0;
+        int ox = 0;
         int tw = cx + 2;
         unsigned int fmt;
         if (state_f8 == 1)
@@ -777,9 +770,9 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
             }
             else
             {
+                fmt = 0x20;
                 tw = cx + 1;
                 th = size[1] + 1;
-                fmt = 0x20;
                 fit = 1;
             }
             if (hAlign_324 == 4)
@@ -800,25 +793,19 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
             {
                 fmt |= 4;
                 if (fit)
-                {
                     oy = ((P4B7170->height_18 - th) >> 1) - 1;
-                    if (oy < 0)
-                        oy = 0;
-                }
             }
             else if (vAlign_328 == 1)
             {
                 fmt |= 8;
                 if (fit)
-                {
                     oy = P4B7170->height_18 - th - 1;
-                    if (oy < 0)
-                        oy = 0;
-                }
             }
             else if (fit)
                 oy = 0;
         }
+        if (oy < 0)
+            oy = 0;
         if (ox < 0)
             ox = 0;
         savedRect_348[0] = ox;
@@ -845,17 +832,19 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
         {
             TShape* s = (TShape*)field_374;
             TShapeRow* r = &s->rows_10[field_37c];
-            s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - r->width_10 + savedRect_348[0] - 4,
+            int width = r->width_10;
+            s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - width + savedRect_348[0] - 4,
                            r->hotspot_y_1c + savedRect_348[1] + 6, field_37c, 0);
-            savedRect_348[0] += -4 - r->width_10;
+            savedRect_348[0] += -4 - width;
         }
         if (field_378)
         {
             TShape* s = (TShape*)field_378;
             TShapeRow* r = &s->rows_10[field_380];
-            s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - r->width_10 + savedRect_348[0] - 4,
+            int width = r->width_10;
+            s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - width + savedRect_348[0] - 4,
                            r->hotspot_y_1c + savedRect_348[1] + 6, field_380, 0);
-            savedRect_348[0] += -4 - r->width_10;
+            savedRect_348[0] += -4 - width;
         }
         field_370 = 1;
     }
