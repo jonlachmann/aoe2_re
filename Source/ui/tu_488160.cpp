@@ -851,6 +851,11 @@ void RGE_Unit_Group::M_488900()
 // slot (mov), 30x12x12 magnitude inlines (const&/by value/float,float; float or double z) give the copy or the rest,
 // not both; (2) both `bit0 & path->flags_20` exits load the flags into a scratch register, ours into path's ebx;
 // (3) `mov eax,ecx` copy of the order before the link_08 tests; (4) eax/edx in the 0x4A7720 `ids` arm.
+// Round 2: the frame is 12 bytes short. espmap: the original gives `self` and `self2` 8 bytes each (as an int[2] would,
+// blk 123, frame 0x1b8; not applied, the second element is never used, so it would be a padding local) and the last
+// 4 bytes are the d2.z copy of (1). That copy also takes one register pick, shifting all later ones: with plain
+// `(bit0 & path->flags_20.v) > 0` exits the shape is the original's and only the register phase is off (blk 267). About
+// 4000 spellings of the d3 compare tried, C2 propagates the copy away in all of them.
 WIP_FUNC(0x488930)
 int RGE_Unit_Group::M_488930(int a, int b)
 {

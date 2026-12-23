@@ -1010,6 +1010,14 @@ int C_global_751A28::Grow_568CF0(int n)
 
 #pragma intrinsic(memset)
 #pragma function(strcpy)
+#ifndef MATCHED_NATIVE
+static inline int Knows568DA0(Unit568DA0* p, Unit568DA0* o)
+{
+    if (!p || !p->AI_52BDA0())
+        return 1;
+    return p->AI_52BDA0()->Knows_C0(o->id_4, 1);
+}
+#endif
 // 2026-12-21 wave 6 (200 -> 150: g->count_f0, g->flags_1a0, o->id_4, t->f10 and one player_100 read through inline accessors at one site each; E5's accgreedy).
 // 2026-12-22 wave 8 (150): toy tests on `sub eax,900000`: VC6 emits `add r,-K` whenever the left operand is a
 // variable or a CSE temp carried from another block (the `now <= 900000` compare block), `sub r,K` only for an
@@ -1024,6 +1032,12 @@ int C_global_751A28::Grow_568CF0(int n)
 // Left: frame slots and argument order at the Center_569C80 call. An own copy for either other `goto fail`: 139.
 // 2026-12-23 wave 11 (59 -> 56): the entry locals declared all12, water, sum, zone, first with the sum chained to 0;
 // t->f10 read without its accessor. Joint grid of 437 bodies (orders, sum type, time test, scopes, loops): 56.
+// 2026-12-23 wave 11 round 2 (56 -> 26): the all12 test through an inline Knows568DA0(u12, o): the original loads u12 into
+// edi once for both AI_52BDA0 calls and reads o->id_4 late, which also puts u12, all12 and sum in their slots. Left:
+// (1) the failed Center_569C80 call jumps to the shared fail block in the original; `goto fail` gives that but moves the
+// register phase (35); (2) at that call eax holds the -1 until five argument addresses are taken, ours stores zone and
+// first before (492 joint orders/spellings, inline wrappers with pointers or references: no change); (3) with (2) solved the
+// phase should be right everywhere. The `sub eax,900000` mentioned below is matched by now.
 WIP_FUNC(0x568DA0)   // 3599 vs 3611 B, logic complete; from +0x600 (track ring, candidate loop) only frame offsets and `add eax,-900000` (orig `sub eax,900000`; every spelling tried gives add); before that register roles: orig keeps g in esi only up to the static init (reloaded after), the 0x400 counter and j in ebp and no zero/one constant registers, and `this` in ebx across the shore x-loop (hit byte in memory); ours g in ebp, zero const in esi, hit in bl (tried: static as real C++ statics, j/x/y/o scopes, hit types, loop forms, permute 6x40)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigned int start, int* found,
     int otherZone, int boat, int* ok)
@@ -1047,12 +1061,14 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
         atexit_5FD62D(M_569C70);
     }
     if (!((g->flags_1a0.bits & g_ai_bit_masks_6298cc[6]) > 0)) {
-        int all12 = 0;
         int water = 1;
-        Vec568DA0 sum;
-        sum.x = sum.y = sum.z = 0;
+        int all12 = 0;
         int zone = -1;
         int first = -1;
+        Vec568DA0 sum;
+        sum.x = 0;
+        sum.y = 0;
+        sum.z = 0;
         if (!Center_569C80(g->units_50, g->count_f0, &water, &zone, (Vec569C80*)&sum, &all12, &first))
         {
             Clr568DA0(&g->flags_1a0, 6);
@@ -1135,7 +1151,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
             }
             if (otherZone == 1 && water == 1 && o->Zone_52BEA0() == zone)
                 continue;
-            if (all12 == 1 && u12 && u12->AI_52BDA0() && !u12->AI_52BDA0()->Knows_C0(AcG568DA0_7(o), 1))
+            if (all12 == 1 && !Knows568DA0(u12, o))
                 continue;
             if (!(g_find_statics_guard_75fa50 & 2)) {
                 g_find_statics_guard_75fa50 |= 2;
