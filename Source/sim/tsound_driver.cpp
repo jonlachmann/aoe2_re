@@ -312,14 +312,9 @@ int TSoundMixer::Reset_520130()
 }
 
 #pragma intrinsic(memset)
-// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W7-6: SymPad scan 0..63: no change. ralog: stereo is spilled (not coloured),
-// so the reload register comes from spill code, not a round-robin pick.
-// 2026-12-22 wave 8 (2): pickdiff -s: the stereo reload is a Riscify split (cmp, L378); its register
-// comes from the GetReg cursor of the candidate ops below it in the block (ch's add, bits' neg/sbb/and, the
-// nBlockAlign divide): the original's eax needs one candidate op more or fewer below the split. 48
-// ch/bits/nBlockAlign and 7 nAvgBytesPerSec spellings (same code): 2; bits before ch: 11.
-WIP_FUNC(0x520170)
+// 2026-12-23 wave 11: nChannels is stored after nBlockAlign; the store order sets how many split candidates sit
+// below the stereo reload, and so its register.
+MATCH_FUNC(0x520170)
 int TSoundMixer::Hook_520170(int a1, int a2)
 {
 #ifdef MATCHED_NATIVE
@@ -382,10 +377,10 @@ int TSoundMixer::Hook_520170(int a1, int a2)
         int ch = (stereo != 0) + 1;
         int bits = bits16 ? 16 : 8;
         wfx.wFormatTag = 1;
-        wfx.nChannels = ch;
         wfx.nSamplesPerSec = 22050;
         wfx.cbSize = 0;
         wfx.nBlockAlign = bits * ch / 8;
+        wfx.nChannels = ch;
         wfx.nAvgBytesPerSec = wfx.nBlockAlign * 22050;
         wfx.wBitsPerSample = bits;
         sound_buffer_14 = primary_buf_10->lpVtbl->SetFormat(primary_buf_10, &wfx);
