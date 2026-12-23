@@ -582,7 +582,7 @@ public:
     char* M_4CE690();
     char* GetStr_4CFA00(int a1);
 };
-class T4CFC10 { public: char pad_00[0xc9c]; T4CFC10(int a1); void PlayMusic_4D3970(); };
+class T4CFC10 { public: char pad_00[0xc9c]; T4CFC10(char* title, int mode); void PlayMusic_4D3970(); };
 class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, int a3); };
 class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
 class T4E91A0 { public: char pad_00[0x978]; T4E91A0(int a1, int a2, int a3, int a4); };
@@ -2322,7 +2322,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
                 PANELS_5B4B10->SetCurrentPanel_49F770("Blank Screen", 0);
                 M_421F40();
                 UnregisterPanels_5B1560(0);
-                if (new T4CFC10(M_5BC350(2)) == 0)
+                if (new T4CFC10(Title_5BC350(), 2) == 0)
                 {
                     GameOver_5B5360();
                     return;
@@ -2397,7 +2397,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         PANELS_5B4B10->SetCurrentPanel_49F770("Blank Screen", 0);
         M_421F40();
         UnregisterPanels_5B1560(0);
-        T4CFC10* scr = new T4CFC10(M_5BC350(2));
+        T4CFC10* scr = new T4CFC10(Title_5BC350(), 2);
         if (scr == 0)
         {
             GameOver_5B5360();

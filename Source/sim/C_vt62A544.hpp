@@ -58,7 +58,6 @@ public:
 
     int Notify_417A40(S62A544Notify* n, unsigned long t);   // base slot 53
     int TargetType_412C10();
-    int F_413810(Point3i p);
     void F_4174F0();
     int F_419810();
     void F_419820();

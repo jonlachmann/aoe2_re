@@ -1526,7 +1526,7 @@ int UnitAIModule::FindStrongest_414BD0(float* out)
         S412C30Obj* o = (S412C30Obj*)Lookup_419790(g_occ_pairs_772270[i * 2]);
         if (o != 0) {
             float d = ((S412C30Obj*)unit_04)->V_7C(o->master_08->attack_count_128, ((int)(TMasterAttack*)o->master_08->attacks_12c),
-                                    ((S412C30Obj*)unit_04)->V_10C(o, o->owner_0c, o));
+                                    ((S412C30Obj*)unit_04)->V_10C(o), o->owner_0c, o);
             if (bestRec == -1 || d > best) {
                 best = d;
                 bestRec = g_occ_pairs_772270[i * 2];

@@ -221,7 +221,7 @@ public:
     virtual float Dist_200(Vector3 p);   // +0x200
     virtual void u_204(); virtual void u_208(); virtual void u_20C(); virtual void u_210(); virtual void u_214(); virtual void u_218(); virtual void u_21C();
     virtual void u_220(); virtual void u_224(); virtual void u_228(); virtual void u_22C(); virtual void u_230(); virtual void u_234(); virtual void u_238();
-    virtual Point3i Pos_23C(float r, int a, int b, int* ids, int n, char f1, char f2);   // +0x23C
+    virtual Point3i Pos_23C();   // +0x23C
     virtual void u_240(); virtual void u_244(); virtual void u_248(); virtual void u_24C(); virtual void u_250(); virtual void u_254(); virtual void u_258(); virtual void u_25C();
     virtual void u_260(); virtual void u_264(); virtual void u_268(); virtual void u_26C(); virtual void u_270(); virtual void u_274(); virtual void u_278(); virtual void u_27C();
     virtual void u_280(); virtual void u_284(); virtual void u_288(); virtual void u_28C(); virtual void u_290(); virtual void u_294(); virtual void u_298(); virtual void u_29C();
@@ -442,7 +442,7 @@ int TribeSoldierUnitAIModule::Update_588090(int a1)
             if (f178 > 0)
                 f17c = V_CC();
         } else if (unit_04->type_08->id_10 != 0x2c2) {
-            int id = F_413810(unit_04->Pos_23C(0, 1, 1, 0, 0, 1, 0));
+            int id = ((UnitAIModule*)this)->PickTarget_413810(((RGE_Action_Object*)unit_04)->Position_407CB0(), 0, 1, 1, 0, 0, 1, 0);
             if (id != -1) {
                 if (order_28 == 0x2c7)
                     F_419820();

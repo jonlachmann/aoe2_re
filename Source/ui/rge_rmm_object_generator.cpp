@@ -361,8 +361,8 @@ public:
     char pad_04[0x74 - 4];
     void** types_74;             // +0x74
 };
-class T4C52D0Gen { public: S4C3OwnerArray* Analyze_485620(); };
-class T4C52D0Own { public: T4C52D0Gen* GetQuadtree_487370(void* type, int r, int a5, int one); };
+class T4C52D0Gen { public: S4C3OwnerArray* Analyze_485620(int r1, int r2, char flag); };
+class T4C52D0Own { public: T4C52D0Gen* GetQuadtree_487370(void* type); };
 
 MATCH_FUNC(0x4C3A50)
 C_vt623920_4C3A50::C_vt623920_4C3A50(int a1, int a2, S4C3Map* map, void* src,
@@ -1098,7 +1098,7 @@ void RGE_RMM_Object_Generator::M_4C52D0(S4C3Row* row, int r, int a5, int pi)
     used[3] = 0;
     if (!array_1c48)
         array_1c48 = ((T4C52D0Own*)obj_1c44)->GetQuadtree_487370(
-            ((S4C52D0Player**)map_38->players_4c)[0]->types_74[0x53], r, a5, 1)->Analyze_485620();
+            ((S4C52D0Player**)map_38->players_4c)[0]->types_74[0x53])->Analyze_485620(r, a5, 1);
     S4C52D0Player* pl = ((S4C52D0Player**)map_38->players_4c)[pi];
     S4C52D0Arr* arr = (S4C52D0Arr*)array_1c48;
     if (!arr || pi <= 0)

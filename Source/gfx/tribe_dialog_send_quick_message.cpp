@@ -11,13 +11,13 @@
 // The label id as an if/else-assigned local (not an inline ternary argument)
 // gives the original's eax/ecx picks in the label call.
 // local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
-class S44EE00Area { public: int GetPitch_460650(); int M_4A3D20(int v); int M_4A3D30(int v); };
+class S44EE00Area { public: int GetPitch_460650(); char* Get_4A3D20(); int Get_4A3D30(); };
 extern int g_quick_msg_ime_66BDAC;
 class B44EE00_4B0F30 {
 public:
     B44EE00_4B0F30(char* name);   // 0x4B0F30
     ~B44EE00_4B0F30();            // 0x4B11A0
-    int Setup_4B0FA0(int a1, S44EE00Area* area, int w, int h, int a5);
+    int Setup_4B0FA0(int area, S44EE00Area* owner, int w, int h, char* pic, int picId, int a7);
     int AddLabel_4A4570(void* owner, void* slot, int str, int x, int y, int w, int h,
                         int a8, int a9, int a10, int a11);
     int AddEdit_4A4CE0(void* owner, void* slot, void* font, int a4, int a5, int x, int y,
@@ -37,7 +37,7 @@ C_vt61FEAC_44EE00::C_vt61FEAC_44EE00(S44EE00Area* area, int mode)
     : B44EE00_4B0F30("Send Quick Message Dialog"), mode_808(mode)
 {
     *(int*)this = 0x61feac;
-    if (!Setup_4B0FA0(area->GetPitch_460650(), area, 0x21c, 0x23, area->M_4A3D20(area->M_4A3D30(1))))
+    if (!Setup_4B0FA0(area->GetPitch_460650(), area, 0x21c, 0x23, area->Get_4A3D20(), area->Get_4A3D30(), 1))
         return;
     int text;
     if (mode_808 == 0)

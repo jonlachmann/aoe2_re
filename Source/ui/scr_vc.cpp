@@ -220,7 +220,7 @@ void TRIBE_Dialog_Mission::Draw_51E5D0()
 // 0x5B9430 when shown before the game started.
 class T51E690Str {
 public:
-    char* GetStr_4CFA00(int a1, int a2);
+    char* GetStr_4CFA00(int which);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T51E060World, T51E690World
 static inline RGE_Game_World* W51E690() { return g_game_6645c4->world_41C; }
@@ -228,7 +228,7 @@ class T51E690Txt : public TPanel {
 public:
     virtual void slot_61();
     virtual void slot_62();
-    virtual void slot_63(char* text);   // +0xFC set text
+    virtual void slot_63(char* text, int a2);   // +0xFC set text (0x4BA5C0, ret 8)
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51E690)
@@ -237,11 +237,11 @@ int TRIBE_Dialog_Mission::Notify_51E690(TPanel* who, int code, int a3, int a4)
     if (code == 1)
     {
         if (who == page_btns_7f4[0])
-            text_7e8->slot_63(((T51E690Str*)W51E690()->obj_6c)->GetStr_4CFA00(4, 0));
+            text_7e8->slot_63(((T51E690Str*)W51E690()->obj_6c)->GetStr_4CFA00(4), 0);
         if (who == page_btns_7f4[1])
-            text_7e8->slot_63(((T51E690Str*)W51E690()->obj_6c)->GetStr_4CFA00(0, 0));
+            text_7e8->slot_63(((T51E690Str*)W51E690()->obj_6c)->GetStr_4CFA00(0), 0);
         if (who == page_btns_7f4[2])
-            text_7e8->slot_63(((T51E690Str*)W51E690()->obj_6c)->GetStr_4CFA00(1, 0));
+            text_7e8->slot_63(((T51E690Str*)W51E690()->obj_6c)->GetStr_4CFA00(1), 0);
         if (who == ok_btn_7f0)
         {
             if (in_game_800)
