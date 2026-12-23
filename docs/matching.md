@@ -3984,3 +3984,13 @@ force over which variable each loop uses or the order of independent increments.
   WIP: the diff is one moved block (or a join that sits behind a block it is not the textual successor of) and the
   source has a `goto` around a join. Replace the goto by the condition the original programmer would have tested
   again (a flag, a count, a pointer). `switch (err)` does not thread (361).
+- **A pick that is `gone` in the original is a merged source copy: find which one (0x5DF7F0, 9 -> 0; 0x404850, 43 -> 12).**
+  pickdiff shows a constant drift from some pick on: the original made N more picks before it. Look for a run of
+  picks elsewhere in the function that starts at the cursor you have there and ends at the cursor you need: that
+  code was written a second time at this place and cross-jumped away (same registers, so it merges). In 0x5DF7F0 a
+  drift of +1 before case 15 was `case 21: Slot63(3, ..); return 1;` as its own body after case 24, not a
+  fall-through from case 2/3/17 (its five picks start at ecx and end at edx). In 0x404850 the `A || (B && C)` guard
+  before a SetState was two ifs with two copies of the call. Shared labels, fall-throughs and `||` guards are the
+  places to look. Merge failures left after that: flip `return 0;` / `break;` per site.
+- `mov eax,[p]; lea ebp,[eax+K]` for a scan base (ours `mov ebp,[p]; add ebp,K`) is an indexed loop off a local
+  pointer (`T* v = p; .. v->arr[k]`), strength-reduced; a pointer walk coalesces the base with the cursor.
