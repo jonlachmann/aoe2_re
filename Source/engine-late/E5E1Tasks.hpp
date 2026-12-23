@@ -4,7 +4,7 @@
 
 struct E5E1Tasks {
     virtual void v00();
-    virtual E5E1Task* Find_04(E5E2Obj* actor, E5E2Kind* kind, E5E2Obj* target, int a4, int a5,
-                              int a6, short act, int a8);                // +0x04
+    virtual E5E1Task* Find_04(E5E2Obj* actor, E5E2Kind* kind, E5E2Obj* target, float a4, float a5,
+                              float a6, short act, int a8);                // +0x04
     virtual int Ok_08(E5E1Task* t);                                     // +0x08
 };

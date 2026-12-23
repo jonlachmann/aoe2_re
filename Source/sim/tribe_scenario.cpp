@@ -1008,7 +1008,7 @@ static inline int Allied_5C2370(TlUnit62B214* a, TlUnit62B214* b)
 
 MATCH_FUNC(0x5C2370)
 TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TRIBE_Master_Building_Object* master, TlUnit62B214* target,
-                                         int a4, int a5, int a6, short action, int a8)
+                                         float a4, float a5, float a6, short action, int a8)
 {
 #ifndef MATCHED_NATIVE
     int flag = 0;

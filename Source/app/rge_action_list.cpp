@@ -187,7 +187,7 @@ char* RGE_Action_List::Make_4058E0(int fd, short type)
 #define G ((TGame405B70*)this->owner_04)
 // Base object factory; 0x545850 Make_545850 falls back here.
 MATCH_FUNC(0x405B70)
-TObj405B70* RGE_Action_List::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5)
+TObj405B70* RGE_Action_List::Make_405B70(TKey405B70* a1, TSrc405B70* a2, float a3, float a4, float a5)
 {
 #ifndef MATCHED_NATIVE
     TObj405B70* r;

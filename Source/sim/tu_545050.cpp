@@ -125,7 +125,7 @@ TObj545850* C_vt6289FC::Load_5450A0(int file, short type)
 
 
 MATCH_FUNC(0x545850)
-TObj545850 *C_vt6289FC::Make_545850(TKey545850 *a1, int a2, int a3, int a4, int a5)
+TObj545850 *C_vt6289FC::Make_545850(TKey545850 *a1, int a2, float a3, float a4, float a5)
 {
 #ifndef MATCHED_NATIVE
     switch (a1->type_6) {
