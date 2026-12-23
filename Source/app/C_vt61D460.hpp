@@ -24,11 +24,11 @@ struct S61D460Scen {
 };
 
 struct W61D460 {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 228)];
     S61D460Scen* scen_8c;         // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 8)];
     int field_9c;                 // +0x9C (own/gaia player number)
-    char pad_a0[0xd4 - 0xa0];
+    char pad_a0[PAD(0xd4 - 0xa0, 72)];
     unsigned char* field_d4;      // +0xD4 per-player byte table
 };
 

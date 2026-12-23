@@ -28,7 +28,7 @@ struct TKey405B70 {
 };
 
 struct TSrc405B70 {
-    int pad_0;
+    PTRINT pad_0;
     int field_04;                 // +0x04
     char pad_8[PAD(0x38 - 8, 84)];
     float field_38;                 // +0x38
@@ -53,8 +53,8 @@ public:
 
 class TGame405B70 {
 public:
-    int pad_0;
-    int pad_4;
+    PTRINT pad_0;
+    PTRINT pad_4;
     TCfg405B70* field_08;         // +0x08
     TView405B70* Get_52BDA0();
 };

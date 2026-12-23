@@ -153,7 +153,7 @@ public:
     int ResetCtx_40EE00(int idx);
     int Parse_40EEA0(int ctx, char* name, char* (__cdecl* fn)(char* out, char* name), T5CE750Buf* buf);
 };
-struct T5CE750Obj6C { char pad_00[0x139c]; char* names_139c[8]; char pad_13bc[0x13dc - 0x13bc]; unsigned char types_13dc[8]; };
+struct T5CE750Obj6C { char pad_00[PAD(0x139c, 5192)]; char* names_139c[8]; char pad_13bc[PAD(0x13dc - 0x13bc, 64)]; unsigned char types_13dc[8]; };
 extern char** g_ai_file_names_7715e0;
 extern int g_ai_file_count_7715e4;
 extern int g_ai_file_cap_7715e8;

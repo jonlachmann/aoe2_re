@@ -148,12 +148,12 @@ struct S6237E0Map {
 class RGE_RMM_Database_Module {   // random-map land generator base
 public:
     void* vtbl_00;
-    char pad_04[0x0c - 0x04];
+    char pad_04[PAD(0x0c - 0x04, 16)];
     PTRINT map_0c;
-    char pad_10[0x14 - 0x10];
+    char pad_10[PAD(0x14 - 0x10, 8)];
     int right_14;
     int h_18;
-    char pad_1c[0x38 - 0x1c];
+    char pad_1c[PAD(0x38 - 0x1c, 48)];
     PTRINT world_38;
     int map_type_3c;
     int player_count_40;

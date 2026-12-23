@@ -476,14 +476,15 @@ void RGE_Victory_Conditions::CountArea_5D0AC0(ScoreNode5C30C0* n)
 MATCH_FUNC(0x5D0C60)
 PTRINT __stdcall sub_5D0C60(PTRINT a1)
 {
-    PTRINT result = *(PTRINT*)(a1 + 40);
+    ScoreNode5C30C0* n = (ScoreNode5C30C0*)a1;
+    RGE_Static_Object* result = n->obj_28;
     if (result) {
-        if (*(unsigned char*)(result + 72) == 7) {
-            *(unsigned char*)(a1 + 46) = 2;
-            *(int*)(a1 + 40) = 0;
+        if (result->object_state_48 == 7) {
+            n->kind_2e = 2;
+            n->obj_28 = 0;
         }
     }
-    return result;
+    return (PTRINT)result;
 }
 
 // 0x5D0C80 — count destroyed (state 7) units of type +0x04 of the target
@@ -1304,11 +1305,11 @@ int RGE_Victory_Conditions::Sum_5D1ED0(unsigned char tag)
 MATCH_FUNC(0x5D1F00)
 int RGE_Victory_Conditions::Last_5D1F00(char a2)
 {
-    int* v2 = (int*)this->items_14;
+    ScoreItem5C30C0* v2 = this->items_14;
     int result;
-    for (result = 0; v2; v2 = *(int**)((char*)v2 + 36)) {
-        if (*(unsigned char*)((char*)v2 + 2) == (unsigned char)a2)
-            result = *(int*)((char*)v2 + 24);
+    for (result = 0; v2; v2 = v2->next_24) {
+        if (v2->tag_2 == (unsigned char)a2)
+            result = v2->value;
     }
     return result;
 }

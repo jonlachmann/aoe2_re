@@ -121,7 +121,7 @@ public:
 #include "engine-late/C_vt62D238.hpp"
 struct M54A3E0 { char pad_00[PAD(0x10, 28)]; short id_10; char pad_12[0x16 - 0x12]; short class_16; };
 struct U54A3E0 { char pad_00[PAD(8, 16)]; U54A3E0* master_08; char pad_0c[PAD(0x44 - 0x0c, 84)]; float f44; };
-struct T54A3E0Tbl { char pad_00[PAD(0x1904, 6612)]; int f1904; char pad_1908[0x1e98 - 0x1908]; int f1e98; };
+struct T54A3E0Tbl { PTRINT g[0x1000]; };
 // The table is read through an inline world getter in each return (a cached
 // table local put the master in eax and the global in ecx).
 static inline T54A3E0Tbl* W54A3E0() { return ((T54A3E0Tbl *)g_game_6645c4->world_41C->sprites_44); }
@@ -559,36 +559,36 @@ char TRIBE_Action_Shear::Update_549B20()
 }
 
 MATCH_FUNC(0x54A3E0)
-int C_cluster_54A3E0::Other_54A3E0()
+PTRINT C_cluster_54A3E0::Other_54A3E0()
 {
     U54A3E0* u = (U54A3E0*)((char *)this->field_08);
     if (u->f44 > g_flt_0_61c584) {
         u = u->master_08;
         if (((M54A3E0*)u)->class_16 == 4) {
             if (((M54A3E0*)u)->id_10 == 0x250)
-                return W54A3E0()->f1904;
-            return W54A3E0()->f1e98;
+                return W54A3E0()->g[0x1904 / 4];
+            return W54A3E0()->g[0x1e98 / 4];
         }
     }
     return 0;
 }
 
 MATCH_FUNC(0x54A430)
-int C_cluster_54A3E0::M_54A430()
+PTRINT C_cluster_54A3E0::M_54A430()
 {
-    int r = Other_54A3E0();
+    PTRINT r = Other_54A3E0();
     if (r)
         return r;
     return ((Cc53F020*)this->field_08->field_08)->field_c8;
 }
 
 MATCH_FUNC(0x54A450)
-int C_cluster_54A3E0::M_54A450()
+PTRINT C_cluster_54A3E0::M_54A450()
 {
-    int r = Other_54A3E0();
+    PTRINT r = Other_54A3E0();
     if (r)
         return r;
-    return ((int)((RGE_Master_Static_Object*)this->field_08->field_08)->standing_graphic_18);
+    return ((PTRINT)((RGE_Master_Static_Object*)this->field_08->field_08)->standing_graphic_18);
 }
 
 // 0x54A470 — new drop site: go to it (code 8) when it accepts the load,

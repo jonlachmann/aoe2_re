@@ -28,7 +28,7 @@ public:
     virtual void Remove_070();  // +0x70
     int f04;
     T5C9E10Type* type_08;       // +0x08
-    char pad_0c[0x24];
+    char pad_0c[PAD(0x24, 64)];
     float hp_30;                // +0x30
     char pad_34[4];
     float x_38;                 // +0x38

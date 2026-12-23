@@ -8,7 +8,7 @@
 #include "sim/TActionView.hpp"
 
 struct T628F04Res {               // the worked resource (+0x194 user count)
-    char pad_00[0x194];
+    char pad_00[PAD(0x194, 552)];
     unsigned char users_194;      // +0x194
 };
 

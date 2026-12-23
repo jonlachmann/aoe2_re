@@ -33,5 +33,5 @@ public:
     TRIBE_Action_Trade* D_54B0D0(int flags);   // 0x54B0D0 scalar deleting dtor
     TRIBE_Action_Trade* Init_54B1A0(PTRINT a1, PTRINT a2, float a3, float a4, float a5);
     int Get_54BDB0();
-    int Get_54BDE0();
+    PTRINT Get_54BDE0();
 };

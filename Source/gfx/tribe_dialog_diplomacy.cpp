@@ -51,7 +51,7 @@ public:
     unsigned char type_a2;        // +0xA2
     char pad_a3[0xa8 - 0xa3];
     float* attrs_a8;              // +0xA8
-    char pad_ac[PAD(0x155 - 0xac, 173)];
+    char pad_ac[PAD(0x155 - 0xac, 181)];
     unsigned char civ_155;        // +0x155
     char pad_156[PAD(0x102c - 0x156, 3978)];
     T59C600Tech* tree_102c;       // +0x102C

@@ -124,7 +124,7 @@ void RGE_RMM_Connection_Generator::Connect_4C9C30(int g, int a, int b)
     char* gb = (char*)this + g * 0x59c;
     GridNode4BF6B0 node;
     InitNode_4BF6B0((int*)&node);
-    FindPathOnce_4BF980(ax, ay, (PTRINT)&cx, (PTRINT)&cy, (PTRINT)(gb + 0x534));
+    FindPathOnce_4BF980(ax, ay, (PTRINT)&cx, (PTRINT)&cy, (PTRINT)(gb + PAD(0x534, 0x4fc + 96)));
     if (cx != bx || cy != by)
         return;
     int y = cy;
@@ -174,8 +174,8 @@ void RGE_RMM_Connection_Generator::Connect_4C9C30(int g, int a, int b)
     int c;
     while (Pop_4BF790(&node, &x, &y, &c)) {
         int t = tiles[y][x].terrain;
-        if (((int*)(gb + 0x494))[t] > -1)
-            tiles[y][x].terrain = (unsigned char)((int*)(gb + 0x494))[t];
+        if (((int*)(gb + PAD(0x494, 0x45c + 96)))[t] > -1)
+            tiles[y][x].terrain = (unsigned char)((int*)(gb + PAD(0x494, 0x45c + 96)))[t];
     }
     Detach_4BF6E0(&node);
 }

@@ -14,6 +14,6 @@ public:
     void SetState_540820(unsigned char s);       // slot +0x5C
     char Update_5409A0();                        // slot +0x28
     PTRINT Get_540BD0();
-    int Get_540BE0();
+    PTRINT Get_540BE0();
     void Save_53CD40(PTRINT a1);        // 0x53CD40 (body in sim/C_vt6280B4.cpp)
 };

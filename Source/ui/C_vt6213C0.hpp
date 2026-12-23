@@ -79,7 +79,7 @@ struct M6213List {
 // One size class of the object-list block pool (0x44 bytes, map+0x8F24).
 // Blocks hold `size_30`-dword cells; freed cells go on the +0x18 list.
 struct M6213Pool {
-    int** blocks;               // +0x00 block pointers
+    void*** blocks;             // +0x00 block pointers (cells of object pointers)
     int pad_04;
     int* counts;                // +0x08 cells per block
     int index_0c;               // +0x0C size class

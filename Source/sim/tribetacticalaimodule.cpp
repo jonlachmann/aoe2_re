@@ -35,7 +35,7 @@ public:
     B_571760(int a, int b);
     ~B_571760();
     virtual void v00();
-    char pad_04[PAD(0xf0 - 4, 248)];
+    char pad_04[PAD(0xf0 - 4, 244)];
 };
 struct L_571760 : T629C5CList {      // id list, dtor 0x40B4C0
     L_571760() { if (0) free_5F90B0((void*)0); data = 0; count = 0; limit = 0; cap = 0; }
@@ -283,7 +283,7 @@ struct LO573360 : T629C5CList {      // the same list where VC6 called the out-o
 class G_573360 {                     // unit group (TacticalAIGroup), dtor 0x56FAF0
 public:
     ~G_573360();
-    char pad_00[0x258];
+    char pad_00[PAD(0x258, 616)];
 };
 class T_573360 : public B_573360 {
 public:
@@ -303,9 +303,9 @@ public:
     LD573360 list_178;          // +178
     LD573360 list_188;          // +188
     LD573360 list_198;          // +198
-    char pad_1a8[0xa1c - 0x1a8];
+    char pad_1a8[PAD(0xa1c - 0x1a8, 2168)];
     G_573360 groups_a1c;        // +A1C
-    char pad_c74[PAD(0xc98 - 0xc74, 60)];
+    char pad_c74[PAD(0xc98 - 0xc74, 40)];
     LD573360 list_c98;          // +C98
     LD573360 list_ca8;          // +CA8
     LD573360 list_cb8;          // +CB8
@@ -373,13 +373,13 @@ struct S574CA0IntVec {
 struct S574CA0Player {
     char pad_00[PAD(0xf0, 256)];
     C_vt61D5A8* game_f0;
-    char pad_f4[0x104 - 0xf4];
+    char pad_f4[PAD(0x104 - 0xf4, 24)];
     S574CA0Sub104 sub_104;
-    char pad_105[0x1030 - 0x105];
+    char pad_105[PAD(0x1030 - 0x105, 3935)];
     S574CA0Sub1030 sub_1030;
-    char pad_1031[0x1658 - 0x1031];
+    char pad_1031[PAD(0x1658 - 0x1031, 1687)];
     S574CA0Sub1658 sub_1658;
-    char pad_1659[0x1990 - 0x1659];
+    char pad_1659[PAD(0x1990 - 0x1659, 895)];
     S574CA0IntVec ids_1990;
     int Count_410E10(int type);
     PTRINT Find_410F40(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);

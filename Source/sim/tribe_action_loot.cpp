@@ -321,20 +321,13 @@ public:
 #include "sim/Bb53F040.hpp"
 #include "sim/Cb53F040.hpp"
 
-// 0x542410 — work rate for a carrying class-4 unit by resource (+0x4C):
-// the world rate table (+0x44) has one column set for the listed builder /
+// 0x542410 — carry sprite of a carrying class-4 unit by resource (+0x4C):
+// the world sprite table (+0x44) has one sprite set for the listed builder /
 // shore types and one for the rest; 0 when not carrying or no match.
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class T542410Rates {
 public:
-    char pad_0000[PAD(0x1904, 6612)];
-    int r1904, pad_1908, r190c, pad_1910, r1914;     // +0x1904..
-    char pad_1918[0x1e78 - 0x1918];
-    int r1e78;                    // +0x1E78
-    char pad_1e7c[0x1e8c - 0x1e7c];
-    int r1e8c, pad_1e90, r1e94, r1e98, pad_1e9c, r1ea0;   // +0x1E8C..
-    char pad_1ea4[0x2288 - 0x1ea4];
-    int r2288, r228c;             // +0x2288
+    PTRINT g[0x1000];             // sprite table
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T542410World
 #include "ui/C_vt621200.hpp"   // folded: T542410Master
@@ -862,7 +855,7 @@ char TRIBE_Action_Loot::Update_541A80()
 }
 
 MATCH_FUNC(0x542410)
-int C_cluster_542410::Rate_542410()
+PTRINT C_cluster_542410::Rate_542410()
 {
     T542410Unit* u = unit_08;
     if (u->carry_44 > 0.0f && u->master_08->cls_16 == 4) {
@@ -871,28 +864,28 @@ int C_cluster_542410::Rate_542410()
             && id != 0x38 && id != 0x243 && id != 0x250 && id != 0x76 && id != 0x9c) {
             switch (u->res_4c) {
             case 1:
-                return Rates542410()->r1ea0;
+                return Rates542410()->g[0x1ea0 / 4];
             case 2:
-                return Rates542410()->r1e8c;
+                return Rates542410()->g[0x1e8c / 4];
             case 56:
-                return Rates542410()->r1e94;
+                return Rates542410()->g[0x1e94 / 4];
             case 3:
-                return Rates542410()->r228c;
+                return Rates542410()->g[0x228c / 4];
             case 0:
-                return Rates542410()->r1e98;
+                return Rates542410()->g[0x1e98 / 4];
             }
         } else {
             switch (u->res_4c) {
             case 1:
-                return Rates542410()->r190c;
+                return Rates542410()->g[0x190c / 4];
             case 2:
-                return Rates542410()->r1914;
+                return Rates542410()->g[0x1914 / 4];
             case 56:
-                return Rates542410()->r1e78;
+                return Rates542410()->g[0x1e78 / 4];
             case 3:
-                return Rates542410()->r2288;
+                return Rates542410()->g[0x2288 / 4];
             case 0:
-                return Rates542410()->r1904;
+                return Rates542410()->g[0x1904 / 4];
             }
         }
     }
@@ -901,21 +894,21 @@ int C_cluster_542410::Rate_542410()
 
 // 0x542680 — helper test then nested field at +0x18.
 MATCH_FUNC(0x542660)
-int C_cluster_542410::M_542660()
+PTRINT C_cluster_542410::M_542660()
 {
-    int r = (this)->Rate_542410();
+    PTRINT r = (this)->Rate_542410();
     if (r)
         return r;
     return ((Cc53F020*)((*(Aa53F020 **)&this->unit_08))->field_08)->field_c8;
 }
 
 MATCH_FUNC(0x542680)
-int C_cluster_542410::M_542680()
+PTRINT C_cluster_542410::M_542680()
 {
-    int r = (this)->Rate_542410();
+    PTRINT r = (this)->Rate_542410();
     if (r)
         return r;
-    return ((int)((RGE_Master_Static_Object*)((*(Aa53F020 **)&this->unit_08))->field_08)->standing_graphic_18);
+    return ((PTRINT)((RGE_Master_Static_Object*)((*(Aa53F020 **)&this->unit_08))->field_08)->standing_graphic_18);
 }
 
 // WIP: register roles only (as 0x549480): the DropId result should take ecx

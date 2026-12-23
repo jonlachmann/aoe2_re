@@ -19,6 +19,15 @@ public:
     int dirty_c;                  // +0x0C (0x5DDC60)
     void Mark_4AEF90(int x, int y);
 };
+class VisWorld {
+public:
+    char pad_00[PAD(0x34, 64)];
+    class VisMap* map_34;         // +0x34
+    char pad_38[PAD(0x4c - 0x38, 40)];
+    VisPlayer** players_4c;       // +0x4C
+    char pad_50[PAD(0x94 - 0x50, 116)];
+    short ally_94;                // +0x94 current player
+};
 class VisPlayer {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -27,17 +36,11 @@ public:
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void TileSeen_50(int x, int y);
-    char pad_04[0x34 - 4];
-    class VisMap* map_34;         // +0x34 (world)
-    char pad_38[PAD(0x4c - 0x38, 16)];
-    VisPlayer** players_4c;       // +0x4C
-    char pad_50[PAD(0x8c - 0x50, 80)];
-    VisPlayer* world_8c;          // +0x8C
-    char pad_90[PAD(0x94 - 0x90, 8)];
-    short ally_94;                // +0x94
-    char pad_96[PAD(0x9c - 0x96, 14)];
+    char pad_04[PAD(0x8c - 4, 160)];
+    VisWorld* world_8c;           // +0x8C
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
-    char pad_a0[0xac - 0xa0];
+    char pad_a0[PAD(0xac - 0xa0, 20)];
     VisExplore explore_ac;        // +0xAC
     char pad_ac2[PAD(0xfc - 0xac - sizeof(VisExplore), 76)];
     int shared_fc[9];             // +0xFC
@@ -103,7 +106,7 @@ VisGrid* VisGrid::Init_5DD890(VisMap* map, VisPlayer* player)
 
 #pragma function(memset)
 MATCH_FUNC(0x5DD960)
-VisGrid* VisGrid::Load_5DD960(int fd, VisPlayer* world)
+VisGrid* VisGrid::Load_5DD960(int fd, VisWorld* world)
 {
     short id;
     player_04 = world;
@@ -287,7 +290,7 @@ int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, P
                 if (player_08->Get_48F970())
                     player_08->TileSeen_50(tx, ty);
                 if (shared)
-                    ((VisExplore*)((char*)other + OFF(RGE_Player, 0xc0, 244)))->Mark_4AEF90(tx, ty);
+                    ((VisExplore*)((char*)other + OFF(RGE_Player, 0xc0, 248)))->Mark_4AEF90(tx, ty);
                 if (((unsigned char*)t)[0xb] & 0x60) {
                     if (map_0c->Sub_47CC40(tx, ty, &col, &row) && rows_00[row][col] == 0xff
                         && map_0c->Sub_47CCF0(tx, ty, &col, &row, &c3, &d3)) {
@@ -410,7 +413,7 @@ int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6
                 explored_1c++;
                 player_08->explore_ac.Mark_4AEF90(tx, ty);
                 if (shared)
-                    ((VisExplore*)((char*)other + OFF(RGE_Player, 0xc0, 244)))->Mark_4AEF90(tx, ty);
+                    ((VisExplore*)((char*)other + OFF(RGE_Player, 0xc0, 248)))->Mark_4AEF90(tx, ty);
                 *v |= or_2c;
                 c = 1;
                 goto seen;
@@ -516,7 +519,7 @@ int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
                 explored_1c++;
                 player_08->explore_ac.Mark_4AEF90(tx, ty);
                 if (shared)
-                    ((VisExplore*)((char*)other + OFF(RGE_Player, 0xc0, 244)))->Mark_4AEF90(tx, ty);
+                    ((VisExplore*)((char*)other + OFF(RGE_Player, 0xc0, 248)))->Mark_4AEF90(tx, ty);
                 if (flag)
                     t->b9 = 0x80;
                 *v |= or_2c;

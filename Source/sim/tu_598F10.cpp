@@ -90,7 +90,7 @@ TLoad62B224_598F10::TLoad62B224_598F10(RGE_Master_Static_Object* src, int copy)
     SET_VTABLE(this, 62B224);
     if (copy) {
         ((RGE_Master_Static_Object*)this)->Copy_477EA0(src);
-        *((char*)this + 4) = 0xf;
+        ((RGE_Master_Static_Object*)this)->type_04 = 0xf;
     }
 }
 
@@ -116,7 +116,7 @@ TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, RGE_Sprite** tbl2, RGE_Sound** tb
     SET_VTABLE(this, 62B224);
     if (load) {
         ((RGE_Master_Static_Object*)this)->Load_4781E0(fd, tbl2, tbl3);
-        *((char*)this + 4) = 0xf;
+        ((RGE_Master_Static_Object*)this)->type_04 = 0xf;
     }
 }
 
@@ -127,7 +127,7 @@ TRead62B224_599030::TRead62B224_599030(void* f, PTRINT a2, PTRINT a3, int a4, in
     SET_VTABLE(this, 62B224);
     if (rd) {
         ((RGE_Master_Static_Object*)this)->Read_4788C0(f, a2, a3, a4);
-        *((char*)this + 4) = 0xf;
+        ((RGE_Master_Static_Object*)this)->type_04 = 0xf;
     }
 }
 
@@ -138,7 +138,7 @@ TTbl62B224_5990B0::TTbl62B224_5990B0(int fd, void** tbl, PTRINT a3, PTRINT a4, i
     SET_VTABLE(this, 62B224);
     if (ld) {
         ((RGE_Master_Static_Object*)this)->Load_478DD0(fd, tbl, a3, a4);
-        *((char*)this + 4) = 0xf;
+        ((RGE_Master_Static_Object*)this)->type_04 = 0xf;
     }
 }
 

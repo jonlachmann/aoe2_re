@@ -107,7 +107,7 @@ TZoneMap_5EB500::TZoneMap_5EB500(TZoneWorldMap* map, float* costs, int n)
     costs_510 = (float*)calloc_5F8FF0(n, 4);
     memcpy(costs_510, costs, cost_count_514 * sizeof(*costs_510));
     pool_528 = new TZonePool;
-    pool_528->Set_487740(0xc, 0x100, 1);
+    pool_528->Set_487740(sizeof(TZoneNode), 0x100, 1);
     Refresh_5EB770();
     Compute_5EB8F0();
     delete pool_528;

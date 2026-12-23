@@ -1717,8 +1717,8 @@ char TRIBE_World::LoadGame_5CA230(int fd, int full)
         sub_4BE980(fd, &b, 4);
         g_game_6645c4->SetByte_5BB200(b);
     }
-    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((int*)players_4c[0]->masters_74)[83]);
-    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((int*)players_4c[0]->masters_74)[535]);
+    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((PTRINT*)players_4c[0]->masters_74)[83]);
+    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((PTRINT*)players_4c[0]->masters_74)[535]);
     return 1;
 }
 

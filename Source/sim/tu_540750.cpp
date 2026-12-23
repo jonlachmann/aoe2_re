@@ -206,15 +206,15 @@ PTRINT C_vt628448::Get_540BD0()
 
 // 0x540BE0 — choose between a fallback and a table value using a signed index.
 MATCH_FUNC(0x540BE0)
-int C_vt628448::Get_540BE0()
+PTRINT C_vt628448::Get_540BE0()
 {
-    int* v1 = (int*)this->actor_08;
-    int* v2 = *(int**)((char*)v1 + 8);
-    int v3 = *(int*)((char*)v2 + 428);
+    RGE_Static_Object* v1 = (RGE_Static_Object*)this->actor_08;
+    RGE_Master_Combat_Object* v2 = (RGE_Master_Combat_Object*)v1->master_08;
+    int v3 = *(int*)((char*)v2 + OFF(TRIBE_Master_Combat_Object, 0x1ac, 540));
     if (v3 >= 0) {
-        int* v4 = *(int**)((char*)*(int**)((char*)v1 + 12) + 140);
-        int* v5 = *(int**)((char*)v4 + 68);
-        return *(int*)((char*)v5 + 4 * v3);
+        RGE_Game_World* v4 = v1->owner_0c->world_8c;
+        PTRINT* v5 = (PTRINT*)v4->sprites_44;
+        return v5[v3];
     }
-    return *(int*)((char*)v2 + 200);
+    return (PTRINT)v2->walk_graphic_C8;
 }
