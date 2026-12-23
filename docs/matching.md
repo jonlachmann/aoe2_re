@@ -225,12 +225,11 @@ goes up. Say so in the commit message.
 - A failed compile deletes the stale object, so the run goes red, never stale green.
 
 ### Tolerated differences and the rematch list (decided 2026-12-16)
-- **One tolerated byte difference:** the 3-byte alignment filler between a
-  function's code and its jump table. The original has `8d 49 00`
-  (`lea ecx,[ecx+0]`), VC5 emits `90 8b ff` (`nop; mov edi,edi`). It's never
-  executed. `match.py` `analyze()` accepts exactly that pair, only in the tail
-  after the catalog size. It matched XAudio 0x5F87D0 and 0x5F8900. Don't add
-  other tolerances without a decision recorded here.
+- **No tolerated byte differences** (since 2026-12-23). The one exception, the 3-byte jump-table filler (`8d 49 00` in
+  the original, `90 8b ff` from VC5 RTM), went away with VC5 SP3, which writes the original's bytes. Don't add a
+  tolerance without a decision recorded here.
+- **Lost compiler runs:** on a loaded machine wine can drop a cl.exe run (no obj, no error line; "no symbol with
+  suffix" for whole groups of functions). match.py runs those files once more; a second loss still fails.
 - **Padding matches count as MATCH, but go on `data/rematch.json`.** A match that
   needs artificial source (large dead-local padding, forced orderings with no
   readable reason) is listed there with what it depends on, so a later

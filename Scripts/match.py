@@ -153,13 +153,24 @@ def compile_tus(cpps, listing=False, out_dir=None, tu_dir=None, quiet=False):
         extra = ["/FAs", "/Fa" + winpath(od) + "\\"] if listing else []
         # Temp files instead of PIPE: a persistent wineserver inherits pipe fds
         # and can keep communicate() waiting after cl.exe has exited.
-        with tempfile.TemporaryFile() as out:
-            r = subprocess.run(["wine", cl, *flags, *extra,
-                                "/Fo" + winpath(od) + "\\", *[winpath(f) for f in files]],
-                               cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
-                               stdout=out, stderr=subprocess.STDOUT)
-            out.seek(0)
-            text = out.read().decode("utf-8", "replace")
+        # On a loaded machine wine can lose a cl.exe run: no obj and no error line. Those
+        # files get one more run; a real compile error is never retried.
+        text, todo = "", files
+        for retry in (False, True):
+            with tempfile.TemporaryFile() as out:
+                r = subprocess.run(["wine", cl, *flags, *extra,
+                                    "/Fo" + winpath(od) + "\\", *[winpath(f) for f in todo]],
+                                   cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
+                                   stdout=out, stderr=subprocess.STDOUT)
+                out.seek(0)
+                text += out.read().decode("utf-8", "replace")
+            if r.returncode == 0 or re.search(r"\berror\b", text):
+                break
+            todo = [f for f in todo if not os.path.exists(
+                os.path.join(od, os.path.splitext(os.path.basename(f))[0] + ".obj"))]
+            if retry or not todo:
+                break
+            print("compile run lost, retrying %d file(s) in %s" % (len(todo), d), file=sys.stderr)
         if not quiet:
             for line in text.splitlines():
                 if re.search(r"error|warning", line):
@@ -793,15 +804,7 @@ def analyze(ours, masked, va, catalog):
     size = catalog.get(va, {}).get("size", len(ours))
     extra = ours[size:] if len(ours) > size else b""
     orig = original(va, max(size, len(ours)))
-    # The one tolerated byte difference: the 3-byte alignment filler before a
-    # jump table. The original's linker/assembler wrote `lea ecx,[ecx+0]`
-    # (8d 49 00), VC5 writes `nop; mov edi,edi` (90 8b ff); never executed
-    # (XAudio 0x5F87D0, 0x5F8900; docs/matching.md "Tolerated differences").
-    filler = set()
-    for i in range(len(extra) - 2):
-        if extra[i:i + 3] == b"\x90\x8b\xff" and orig[size + i:size + i + 3] == b"\x8d\x49\x00":
-            filler.update((i, i + 1, i + 2))
-    tail_ok = all((size + i) in masked or b in (0x90, 0xcc) or orig[size + i] == b or i in filler
+    tail_ok = all((size + i) in masked or b in (0x90, 0xcc) or orig[size + i] == b
                   for i, b in enumerate(extra))
     same = len(ours) >= size and tail_ok and all(
         o in masked or orig[o] == ours[o] for o in range(size))
