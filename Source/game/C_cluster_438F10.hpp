@@ -2,6 +2,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "ptrint.h"
 
 // 16-byte header block read from each *.mgs file (copied by 0x438FA0).
 struct R438F10Data {
@@ -10,8 +11,8 @@ struct R438F10Data {
 
 // File time, copied and cleared by halves (0x439030).
 struct R438F10Time {
-    unsigned long lo;
-    unsigned long hi;
+    unsigned int lo;
+    unsigned int hi;
 };
 
 // One saved-game listing record (0x20 bytes), filled by 0x439030.
@@ -40,7 +41,7 @@ struct R438FD0Data {
 
 // 16-byte GUID compared field by field by 0x4396F0.
 struct G4396F0 {
-    unsigned long d1;             // +0x00
+    unsigned int d1;             // +0x00
     unsigned short d2;            // +0x04
     unsigned short d3;            // +0x06
     unsigned char d4[8];          // +0x08
@@ -96,10 +97,16 @@ struct R439840Hdr {
 // was C_cluster_438F10
 class TSavedGameList {
 public:
-    char pad_00[0xE54];
+    class TCommunications_Handler* comm_0; // +0x00
+    int log_4;                    // +0x04 the comm object's debug log
+    int field_8;                  // +0x08
+    R439840Hdr header_c;          // +0x0C the defaults (0x439410)
     R438F10* records_E54;           // +0xE54 0x20-stride record array
     int count_E58;                // +0xE58 record count
 
+    TSavedGameList* Init_438ED0(TCommunications_Handler* comm);
+    void Setup_439950();          // 0x439950 log, list and default header
+    void LogSpeed_438EB0(PTRINT a1);
     void M_438F10();
     void Dtor_438F00();           // 0x438F00 forwards to 0x438F10
     void Copy_438FA0(R438F10Data* dst, R438F10Data* src);

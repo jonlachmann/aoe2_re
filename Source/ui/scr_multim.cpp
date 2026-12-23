@@ -18,7 +18,7 @@
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_4BDE90.hpp"
 #include <string.h>
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);        // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);        // sprintf
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...);       // _open
 extern "C" void __cdecl sub_619980(int a, int b);
 class B500940 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame

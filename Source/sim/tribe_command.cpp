@@ -22,7 +22,7 @@ void sub_58A9A0();
 // 0x58A810 — chat line hook: "!MUTE" / "!NOMUTE" (case-insensitive prefix,
 // only when `cmd`) set +0x194; unless muted, a leading number plays taunt n.
 extern "C" int __cdecl sub_5FD067_atoi(const char* s);
-extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
+extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 
 #include "sim/S58AObj.hpp"   // S58AObj
 S58AObj::S58AObj(PTRINT a1, PTRINT a2, int a3)

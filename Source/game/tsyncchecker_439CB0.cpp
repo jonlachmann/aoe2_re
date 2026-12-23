@@ -20,7 +20,6 @@
 // logger by the two wrappers below.
 
 // 0x439CB0 — constructor seeding the 0x37 0x24-stride records.
-extern void __cdecl Hook_439CB0_log(PTRINT a1, int a2, int a3);
 
 MATCH_FUNC(0x439CB0)
 TSyncChecker* TSyncChecker::Init_439CB0(PTRINT a1)
@@ -28,7 +27,7 @@ TSyncChecker* TSyncChecker::Init_439CB0(PTRINT a1)
     comm_0 = (TCommunications_Handler*)a1;
     field_4 = 0x3e8;
     nextCheck_8 = 0xa;
-    Hook_439CB0_log(g_debug_log_669558, 0x651134, 0xa);
+    sub_4378C0(g_debug_log_669558, 0x651134, 0xa);
     int v = 1;
     field_c = v;
     enabled_24 = v;
@@ -57,11 +56,11 @@ TSyncChecker* TSyncChecker::Init_439CB0(PTRINT a1)
 }
 
 // 0x439D40 — clear the 55 0x24-byte records (+0x38..+0x7F4); returns the end
-// pointer (written against raw dword offsets: records at self[14..]).
+// pointer (each record is written around its +0x08 dword).
 MATCH_FUNC(0x439D40)
 int* TSyncChecker::Clear_439D40()
 {
-    int* result = ((int*)this) + 16;
+    int* result = &recs_38[0].field_8;
     int v2 = 55;
     do {
         *(result - 1) = 0;

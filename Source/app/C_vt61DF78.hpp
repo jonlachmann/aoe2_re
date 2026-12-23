@@ -214,7 +214,7 @@ public:
     char text_A4[0x1A8 - 0xA4];   // +0xA4
     int field_1A8;                // +0x1A8
     int field_1AC;                // +0x1AC
-    void* comm_1B0;              // +0x1B0 screen/menu subobject (0x4213D0)
+    class TCommunications_Handler* comm_1B0; // +0x1B0 the comm object (0x41DE50; also g_comm_handler_664520)
     int field_1B4;                // +0x1B4 .. +0x1C4: options 0x41DE50 hands to comm_1B0
     int field_1B8;                // +0x1B8
     int field_1BC;                // +0x1BC

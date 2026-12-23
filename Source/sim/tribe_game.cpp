@@ -8,6 +8,8 @@
 #include "vtable.h"
 #include "C_vt62C1E0.hpp"
 #include "game/C_global_66451C.hpp"
+#include "game/C_lobby_433550.hpp"
+#include "game/C_cluster_423AC0.hpp"
 #include "globals.hpp"
 #include "game/C_cluster_422A40.hpp"
 #include "crt/crt_callees.hpp"
@@ -98,7 +100,7 @@ extern T5B2D00Panel* g_inventory_panel_75fc5c;
 // 0x5B2F20 — slot +0x28 override: text for (kind, id) into buf. Kinds 1 and
 // 0x64..0x69 are the game's own string tables (kind 0x66 id 0x7F..0x86 format
 // a3 into a string); anything else goes to the basegame 0x41C970.
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 
 // 0x62C1E0 accessors (the TRIBE game object).
 #include "sim/C_vt62C1E0.hpp"
@@ -136,7 +138,7 @@ public:
     int ScenarioNames_464F00(char*** names, int* cur);
 };
 class T5B5360Comm { public: int M_42DBB0(); void SetPlayerState_42D5B0(PTRINT slot, int type); };
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 #endif
 
@@ -201,19 +203,15 @@ class T5B5D00Player;
 #include "app/T5B5D00Player.hpp"   // T5B5D00Player
 #undef V4_5B5D00
 #include "app/T5B5D00Scr.hpp"   // T5B5D00Scr
-#include "app/T5B5D00Set.hpp"   // T5B5D00Set
-#include "app/T5B5D00Comm.hpp"   // T5B5D00Comm
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 extern int g_notified_d_75fe04[9];
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
 extern unsigned char g_status_color_772224;
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
-#define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
 #define LOG_5B5D00 g_chat_log_664524
 #undef PL_5B5D00
 #undef SCR_5B5D00
-#undef COMM_5B5D00
 #undef LOG_5B5D00
 #endif
 // 0x5BAB10 — apply a game-settings block (the caller passes it as an int) to
@@ -414,8 +412,6 @@ class T4F2390 { public: char pad_00[0xdc]; int field_dc; char pad_e0[0x7f0 - 0xe
 class T4A5D40 { public: void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5); };
 class T4F4920 : public T4A5D40 { public: char pad_00[0xdbc]; T4F4920(); };
 class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(PTRINT a1); };
-class T15F0 { public: char pad_00[0x17c]; int field_17c; };
-class T1B0 { public: char pad_00[0x15f0]; T15F0* lobby_15f0; T15F0* Get15F0() { return lobby_15f0; } };
 
 extern PTRINT g_664514, g_664518, g_66452c;
 extern PTRINT g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
@@ -916,8 +912,6 @@ struct T5BA220Read { T5BA220Opts o; T5BA220Set s; };
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-#include "app/T5BB930Lobby.hpp"   // T5BB930Lobby
-#include "app/T5BB930Comm.hpp"   // T5BB930Comm
 class T5BB930Setup {
 public:
     virtual void Delete_00(); virtual void Setup_04(); virtual void v008(); virtual void v00c(); virtual void SetColor_10(); virtual void SetActive_14();
@@ -940,7 +934,6 @@ public:
     void StoreSettings_4FED00();
     void Load_4F3560(char* game);
 };
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
 typedef void (__cdecl *Log5BB930a)(int h, int lvl, char* fmt);
 typedef void (__cdecl *Log5BB930b)(int h, int lvl, char* fmt, char* a);
 typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int c);
@@ -981,7 +974,6 @@ extern char g_75FF58;
 #undef V4_5B5D00
 #undef PL_5B5D00
 #undef SCR_5B5D00
-#undef COMM_5B5D00
 #undef LOG_5B5D00
 #undef DRAW_5BC550
 #undef CV_I32
@@ -998,7 +990,6 @@ extern char g_75FF58;
 #undef WORLD_5B9430
 #undef CFG_5B9DF0
 #undef CHAT_5B9DF0
-#undef COMM_5BB930
 #undef GAME_5BBD40
 #pragma function(memset)
 #pragma intrinsic(strcpy)
@@ -1319,7 +1310,7 @@ int TRIBE_Game::SetupGame_5B17D0()
         {
             this->field_1C58 = 1;
             this->lobbyTick_1C5C = g_iat_timeGetTime_61C3C8();
-            if (((T1B0*)this->comm_1B0)->Get15F0()->field_17c == 1)
+            if (comm_1B0->GetLobby()->field_17c == 1)
             {
                 ((S4320E0*)(size_t)g_comm_handler_664520)->M_4320E0(0);
                 Set9BF_421710(0);
@@ -2759,7 +2750,6 @@ char* TRIBE_Game::Name_5B5CB0(PTRINT i)
 }
 
 #ifndef MATCHED_NATIVE
-#define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
 #endif
 #ifndef MATCHED_NATIVE
 #define LOG_5B5D00 g_chat_log_664524
@@ -2895,7 +2885,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, PTRINT a3, PTRINT a4, int a5
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 5:
-        if (player == world_41C->curr_player_94 && COMM_5B5D00->field_1610->count_4 <= 0)
+        if (player == world_41C->curr_player_94 && g_comm_handler_664520->cmdLog_1610->playing_4 <= 0)
             break;
         if (screen_game_149c == 0 || player <= 0 || g_notified_c_75fdf8[player])
             break;
@@ -2907,8 +2897,8 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, PTRINT a3, PTRINT a4, int a5
             GetString_41C920(0xbc5, fmt, 0x100);
         buf[0] = 0;
         if (a4) {
-            if (COMM_5B5D00->PlayerName_42DB70(a4))
-                sub_5FCE14(buf, fmt, COMM_5B5D00->PlayerName_42DB70(a4));
+            if (g_comm_handler_664520->PlayerName_42DB70(a4))
+                sub_5FCE14(buf, fmt, g_comm_handler_664520->PlayerName_42DB70(a4));
         } else {
             sub_5FCE14(buf, fmt, PL_5B5D00(player)->name_98);
         }
@@ -2917,7 +2907,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, PTRINT a3, PTRINT a4, int a5
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 9:
-        if (player == world_41C->curr_player_94 && a4 == COMM_5B5D00->GetMe_42D470())
+        if (player == world_41C->curr_player_94 && a4 == g_comm_handler_664520->GetMe_42D470())
             break;
         if (screen_game_149c == 0 || a4 <= 0 || g_notified_a_75fde0[a4])
             break;
@@ -2925,13 +2915,13 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, PTRINT a3, PTRINT a4, int a5
         PlaySound_4222C0(6, 0, 0);
         GetString_41C920(0xbc5, fmt, 0x100);
         buf[0] = 0;
-        if (!COMM_5B5D00->PlayerName_42DB70(a4))
+        if (!g_comm_handler_664520->PlayerName_42DB70(a4))
             break;
-        sub_5FCE14(buf, fmt, COMM_5B5D00->PlayerName_42DB70(a4));
+        sub_5FCE14(buf, fmt, g_comm_handler_664520->PlayerName_42DB70(a4));
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 6:
-        if (player == world_41C->curr_player_94 && COMM_5B5D00->field_1610->count_4 <= 0)
+        if (player == world_41C->curr_player_94 && g_comm_handler_664520->cmdLog_1610->playing_4 <= 0)
             break;
         if (screen_game_149c == 0)
             break;
@@ -5114,7 +5104,7 @@ int TRIBE_Game::Idle_5BB2D0()
         if (timeGetTime() - lobbyTick_1C5C > 0x7530)
         {
             field_1C58 = 0;
-            if (((T1B0*)g_comm_handler_664520)->Get15F0()->field_17c == 0)
+            if (g_comm_handler_664520->GetLobby()->field_17c == 0)
             {
                 T4F2390* p = new T4F2390();
                 if (p != 0 && p->field_dc == 0)
@@ -5139,9 +5129,9 @@ int TRIBE_Game::Idle_5BB2D0()
         }
         else
         {
-            T15F0* cfg = ((T1B0*)g_comm_handler_664520)->Get15F0();
+            TLobbyHandler* cfg = g_comm_handler_664520->GetLobby();
             if (cfg != 0)
-                ((T5BB_Cfg*)cfg)->Receive_433ED0();
+                cfg->Receive_433ED0();
         }
     }
     int result = ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::Idle_420450();
@@ -5281,7 +5271,6 @@ int TRIBE_Game::OnActivateApp_5BB8A0(int a1, int a2, int a3, int a4)
 }
 
 #ifndef MATCHED_NATIVE
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
 #endif
 #pragma function(strcpy)
 #ifndef MATCHED_NATIVE
@@ -5300,9 +5289,9 @@ void TRIBE_Game::LobbyLaunch_5BB930(char restore)
     if (field_1C58 == 0)
         return;
     if (restore != 0) {
-        if (COMM_5BB930->field_15f0->field_17c == 1)
+        if (g_comm_handler_664520->lobby_15f0->field_17c == 1)
             M_41F5F0();
-        ((Log5BB930a)sub_4378C0)(COMM_5BB930->field_160c, 8, "Got COMM_LOBBY_RESTORE_GAME");
+        ((Log5BB930a)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "Got COMM_LOBBY_RESTORE_GAME");
         memset(s.flags_00, 1, sizeof(s.flags_00));
         field_1C58 = 0;
         s.field_0f = 0;
@@ -5350,25 +5339,25 @@ void TRIBE_Game::LobbyLaunch_5BB930(char restore)
         s.field_152 = 0;
         s.field_153 = 1;
         s.field_154 = 0;
-        COMM_5BB930->field_15f0->Presets_434530(&s);
-        ((Log5BB930b)sub_4378C0)(COMM_5BB930->field_160c, 8, "Attempting to load header %s", s.name_12);
+        g_comm_handler_664520->lobby_15f0->Presets_434530(&s);
+        ((Log5BB930b)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "Attempting to load header %s", s.name_12);
         int ok = g_saved_game_list_66450c->Load_439C90(&hdr, s.name_12);
         if (!hdr.field_14 || !ok) {
-            ((Log5BB930c)sub_4378C0)(COMM_5BB930->field_160c, 8, "Failed: hi.valid %d, hi.validSaveGame %d, retval %d",
+            ((Log5BB930c)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "Failed: hi.valid %d, hi.validSaveGame %d, retval %d",
                 hdr.field_14, hdr.valid_18, ok);
             M_41F5F0();
         }
         if (!hdr.valid_18)
-            COMM_5BB930->M_4328E0(1);
+            g_comm_handler_664520->M_4328E0(1);
         else
-            COMM_5BB930->M_4328E0(0);
+            g_comm_handler_664520->M_4328E0(0);
         char* name = hdr.players_5c4[hdr.me_590].name_10;
         int idx = M_41CE50();
         SetProfileName_41CE90(idx, name);
-        COMM_5BB930->SetMyName_42E2F0(name);
-        COMM_5BB930->M_4320E0(1);
+        g_comm_handler_664520->SetMyName_42E2F0(name);
+        g_comm_handler_664520->M_4320E0(1);
         Set9BF_421710(1);
-        COMM_5BB930->M_432110(s.name_12);
+        g_comm_handler_664520->M_432110(s.name_12);
         M_421AF0(1);
         p = (T5BB930Setup*)g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
         if (p) {
@@ -5380,24 +5369,24 @@ void TRIBE_Game::LobbyLaunch_5BB930(char restore)
         p = (T5BB930Setup*)g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
         if (p)
             p->Load_4F3560(s.name_12);
-        COMM_5BB930->UpdateAllPlayers_42F0E0();
+        g_comm_handler_664520->UpdateAllPlayers_42F0E0();
         return;
     } else {
         field_1C58 = 0;
-        ((Log5BB930a)sub_4378C0)(COMM_5BB930->field_160c, 8, "Got COMM_LOBBY_GAME");
+        ((Log5BB930a)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "Got COMM_LOBBY_GAME");
         Set9BF_421710(0);
         M_421AF0(1);
         p = (T5BB930Setup*)g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
         if (p) {
             p->slot_160();
-            if (COMM_5BB930->IsHost_42D490())
+            if (g_comm_handler_664520->IsHost_42D490())
                 p->StoreSettings_4FED00();
             p->UpdateSummary_4FB500();
         }
         g_panel_system_66ea48.SetCurrentPanel_49F770("MP Setup Screen", 0);
         g_panel_system_66ea48.DestroyPanel_49F960("Status Screen");
     }
-    COMM_5BB930->UpdateAllPlayers_42F0E0();
+    g_comm_handler_664520->UpdateAllPlayers_42F0E0();
 }
 #pragma function(memset, strcpy)
 #endif

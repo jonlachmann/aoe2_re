@@ -500,7 +500,7 @@ public:
 
 // 0x4DB790 — show (or hide) the paused line in the chat panel: "<paused>
 // (<who>)" when the game is paused, else text 0x2330.
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 
 // 0x4DB890 - per-frame game-screen tick (called from the app idle tick
 // 0x5BB2D0 via app+0x149C). Rate-limited by +0x1204/+0x1208; runs the world

@@ -72,7 +72,6 @@ extern "C" int __cdecl _findnext(int h, Find_464AF0* fd);
 extern "C" { extern void* cv_config_ptr; }   // native config object from +0x24
 
 // Constructors/methods the menu-screen bodies call (mangled owner symbols).
-#include "game/S47C4Screen.hpp"   // native path of 0x41DE50 calls Init_425750
 #include "game/C_cluster_423AC0.hpp"
 #include "ui/C_mouseptr.hpp"
 #include "game/C_cluster_424BC0.hpp"   // TDPlayErrorReporter
@@ -271,7 +270,6 @@ extern void __cdecl Hook_422980Init(void* p, PTRINT a1);
 #ifndef MATCHED_NATIVE
 #include "app/basegame_shared2.hpp"   // Rect16_425750, TGuid465
 #include "app/CfgApp.hpp"   // CfgApp
-#include "app/T425750.hpp"   // T425750
 #include "app/T5E4610.hpp"   // T5E4610
 #include "app/T5200F0.hpp"   // T5200F0
 #include "app/T4647C0.hpp"   // T4647C0

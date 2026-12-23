@@ -13,15 +13,7 @@
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (base RGE_Base_Game)
-extern "C" void* cv_s47_15e8;
-extern "C" void* cv_s47_15f8;
-extern "C" void* cv_s47_15fc;
-extern "C" void* cv_s47_1604;
-extern "C" void* cv_s47_1610;
 extern "C" void* cv_config_ptr;
-extern "C" int cv_ui_425650;
-extern "C" int cv_ui_425680;
-extern "C" int cv_ui_4256a0;
 
 #include "game/Com_hand_shared.hpp"   // S43E7D0, R43E7F0
 extern S43E7D0 g_formation_points_667958[0x200];
@@ -111,36 +103,12 @@ struct V4400F0 {                  // static axis vectors (empty dtors 0x440750/0
 
 #pragma intrinsic(strcpy)
 
-// ---------------------------------------------------------------------------
-// Main-menu screen construction (0x425750/0x438120) — reconstructed owner
-// bodies. They stay WIP (byte layout is many hundreds of bytes and several
-// sub-allocations are still lifted), but they are hand-written C++ and feed
-// the byte-exact 0x425650/425680/426A0 setters fresh, populated subobjects.
-
 #include "game/C_cluster_437740.hpp"
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)   // Name80's inline ctor (0x425750); reset after it
 #include "gfx/C_vt61E948.hpp"   // folded: C440C40
 extern TDebugLog* g_669558o;
 #endif
-#include "game/S47C4Screen.hpp"
-
-// 0x425750 — main-menu screen constructor (2322 bytes). Faithful body (non-
-// MATCHED_NATIVE): clears the record arrays, copies the rect arg to +0x12EC and
-// the zeroed +0x1318 rect to +0x12FC/+0x12DC, builds the version number from
-// the 0x64E258 string (':' -> '0', atoi 0x5FCFDC -> +0x12A4), per-player seeds
-// (note the original indexes +0x1C40 with the stale string index), then `new`s
-// 0x43E740/+0x160C, two Name80[n+1] tables (+0x12C8/+0x12CC), 0x437100(0x7D0)/
-// +0x15E8, two 0x1F6-element vectors (+0x1DD8 elt 0x38 ctor 0x426070 dtor
-// 0x426090; +0x1DDC elt 0x18 ctor 0x4260C0 dtor 0x4260E0), 0x424BC0/+0x1604,
-// 0x433550/+0x15F0, 0x438120/+0x15F8, 0x439CB0/+0x15FC, 0x423A70/+0x1610
-// (EH states 0..8 => all callees are out-of-line constructors).
-// Matching needed: the two 0x4378C0 log calls through fixed-arity function
-// pointer typedefs (merged `add esp,0x1c`), and the +0x14AC=0 store written
-// after the +0x2004 copy (VC6 then hoists the +0x12D8 load above it).
-// The +0x1318 zeroing must be an intrinsic memset (xor ecx + 4 stores).
-// MATCHED_NATIVE keeps the previous boot-proof body (7-int signature, cv_s47_*
-// bookkeeping) because the faithful one needs ctor symbols the boot lacks.
 
 // 0x43F8B0 — record vector ctor: empty, no storage.
 MATCH_FUNC(0x43F8B0)

@@ -480,25 +480,15 @@ extern "C" int g_cvt_41bc80_hits;
 extern "C" int g_cvt_5b17d0_hits;
 extern "C" int cv_win_class;
 extern "C" int cv_win_handle;
-extern "C" int cv_de50_hits;
 extern "C" int cv_e070_hits;
-extern "C" int cv_screen47_pop;
 extern "C" int cv_screen7b0_pop;
 extern "C" int cv_screen5c0_pop;
 extern "C" int cv_e070_preset_entries;
 extern "C" int cv_cfg_sound;
 extern "C" void* cv_config_ptr;
 extern "C" void* cv_boot_info;
-extern "C" void* cv_s47_15e8;
-extern "C" void* cv_s47_15f8;
-extern "C" void* cv_s47_15fc;
-extern "C" void* cv_s47_1604;
-extern "C" void* cv_s47_1610;
 extern "C" void* cv_s47_80;
 extern "C" void* cv_s47_90;
-extern "C" int cv_ui_425650;
-extern "C" int cv_ui_425680;
-extern "C" int cv_ui_4256a0;
 extern "C" int cv_ui_5200f0;
 extern "C" int cv_ui_520410;
 extern "C" int cv_ui_520cc0;
@@ -523,18 +513,15 @@ extern "C" int matched_winmain(void)
     fprintf(stderr, "[matched-imports] DC80=%d\n", g_cvt_slot37_hits);
     fprintf(stderr, "[matched-imports] BC80=%d 5B17D0=%d menu-loop=%d\n",
             g_cvt_41bc80_hits, g_cvt_5b17d0_hits, g_cvt_slot04_hits);
-    fprintf(stderr, "[matched-imports] window class/create=%d hwnd=%X menu-screen DE50=%d E070=%d\n",
+    fprintf(stderr, "[matched-imports] window class/create=%d hwnd=%X menu-screen E070=%d\n",
             cv_win_class, cv_win_handle,
-            cv_de50_hits, cv_e070_hits);
+            cv_e070_hits);
     {
         int idle = Native_MenuIdleTicks(g_game_6645c4, 8);
         fprintf(stderr, "[matched-imports] menu idle ticks from matched 0x5BB2D0: %d (body hits %d)\n",
                 idle, g_cvt_idle_hits);
     }
-    fprintf(stderr, "[matched-imports] menu populated: 47C4=%d subobjects 15e8=%d 15f8=%d 15fc=%d 1604=%d 1610=%d; 7B0=%d 5C0=%d preset-entries=%d cfg-sound=%d\n",
-            cv_screen47_pop,
-            cv_s47_15e8 != 0, cv_s47_15f8 != 0, cv_s47_15fc != 0,
-            cv_s47_1604 != 0, cv_s47_1610 != 0,
+    fprintf(stderr, "[matched-imports] menu populated: 7B0=%d 5C0=%d preset-entries=%d cfg-sound=%d\n",
             cv_screen7b0_pop, cv_screen5c0_pop,
             cv_e070_preset_entries, cv_cfg_sound);
     if (cv_config_ptr != 0)
@@ -546,8 +533,7 @@ extern "C" int matched_winmain(void)
         fprintf(stderr, "[matched-imports] info probe: +0xF4E=\"%s\" +0x930=\"%s\"\n",
                 (char*)cv_boot_info + 0xf4e, (char*)cv_boot_info + 0x930);
     }
-    fprintf(stderr, "[matched-imports] matched UI entries: 425650=%d 425680=%d 4256a0=%d 5200F0=%d 520410=%d 520CC0=%d 520DD0=%d 520E10=%d 520E50=%d 520E90=%d 520F50=%d 520ED0=%d 521090=%d\n",
-            cv_ui_425650, cv_ui_425680, cv_ui_4256a0,
+    fprintf(stderr, "[matched-imports] matched UI entries: 5200F0=%d 520410=%d 520CC0=%d 520DD0=%d 520E10=%d 520E50=%d 520E90=%d 520F50=%d 520ED0=%d 521090=%d\n",
             cv_ui_5200f0, cv_ui_520410, cv_ui_520cc0,
             cv_ui_520dd0, cv_ui_520e10, cv_ui_520e50,
             cv_ui_520e90, cv_ui_520f50, cv_ui_520ed0,

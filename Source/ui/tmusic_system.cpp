@@ -29,7 +29,7 @@
 // CD tracks [a1, a2] (1: seek to a5, MCI_PLAY from/to as TMSF), open and play
 // a MIDI file named `name` or music<a1>.mid (2), or stream music<N>.wav/.mp3
 // through the +0x90 sound object (3/4). a4 overrides the current track.
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern int __cdecl sub_5FDCD4(char* path, int flags);                 // _open
 struct MciSeek_4990E0 { int callback; unsigned int to; };
 struct MciOpen_4990E0 { int callback; int device; int type; char* element; char* alias; };

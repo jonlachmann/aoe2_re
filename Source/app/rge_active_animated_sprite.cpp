@@ -154,11 +154,9 @@ typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
-#define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
 #define LOG_5B5D00 g_chat_log_664524
 #undef PL_5B5D00
 #undef SCR_5B5D00
-#undef COMM_5B5D00
 #undef LOG_5B5D00
 #endif
 
@@ -450,7 +448,6 @@ PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
 #endif
 
 // 0x5BBD40 — slot +0x11C override: comm/session notification ids. In mode 3

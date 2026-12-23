@@ -2,6 +2,8 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
+class TCommunications_Handler;
+
 class AppView {
 public:
     virtual void DeletingDtor_000(); virtual void v1(); virtual void WndProc_008(); virtual void SetGameMode_00C(int a1);
@@ -44,7 +46,7 @@ public:
     char pad84[0x90 - 0x84];
     TSound_Driver* soundManager_90;          // +0x90 sound manager
     char pad94[0x1b0 - 0x94];
-    T425750* screen_1b0;            // +0x1B0
+    TCommunications_Handler* comm_1b0;            // +0x1B0
     int f1b4, f1b8, f1bc, f1c0, f1c4;
     char pad1c8[0x1d4 - 0x1c8];
     TRegistry* reg_1d4;               // +0x1D4

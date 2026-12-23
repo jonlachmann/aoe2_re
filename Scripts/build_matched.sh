@@ -121,7 +121,7 @@ done
 PLATFORM=""; SDL_LIBS=""
 rm -f "$B"/platform_*.o "$B"/platform_*.ll
 for d in "${SDL3:-}" /opt/homebrew /usr/local /usr; do
-  [ -n "$d" ] && [ -f "$d/include/SDL3/SDL.h" ] && { SDL3=$d; PLATFORM="window video text"; break; }
+  [ -n "$d" ] && [ -f "$d/include/SDL3/SDL.h" ] && { SDL3=$d; PLATFORM="window video text edit net"; break; }
 done
 if [ -n "$PLATFORM" ]; then
   SDL_LIBS="-L$SDL3/lib -lSDL3 -lfreetype -Wl,-rpath,$SDL3/lib"

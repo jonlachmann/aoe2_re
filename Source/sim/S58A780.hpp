@@ -14,7 +14,7 @@ public:
     int M_58A9D0(PTRINT a1);
     void M_58A7F0(int a1);
     int Muted_58A800();
-    S58A780* Init_58A780(int a1);
+    S58A780* Init_58A780(PTRINT a1);
     int Chat_58A810(char* text, char cmd);
     int Play_58A8B0(int n);
     int Num_58A970(char* text);

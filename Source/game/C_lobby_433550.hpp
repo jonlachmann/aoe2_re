@@ -5,8 +5,10 @@
 
 #include "Function.hpp"
 
-class I433550Lobby;   // game/C_lobby_433550.cpp
-class T433550Rep;   // game/C_lobby_433550.cpp
+class IDPUnknown;            // game/dplay.hpp
+class IDirectPlayLobby3A;    // game/dplay.hpp
+struct DPLCONNECTION;        // game/dplay.hpp
+class TDPlayErrorReporter;   // game/C_cluster_424BC0.hpp
 
 struct G433550 {
     int d0, d1, d2, d3;
@@ -14,15 +16,15 @@ struct G433550 {
 // was C_lobby_433550
 class TLobbyHandler {
 public:
-    int field_0;                  // +0x00
-    PTRINT field_4;                  // +0x04
-    I433550Lobby* lobby_8;        // +0x08 IDirectPlayLobby
-    int log_c;                  // +0x0C log handle
-    PTRINT field_10;                 // +0x10
-    PTRINT* connSettings_14;                // +0x14 connection settings
+    PTRINT hwnd_0;                // +0x00
+    IDPUnknown* unknown_4;        // +0x04 the object DirectPlayLobbyCreate gave
+    IDirectPlayLobby3A* lobby_8;  // +0x08
+    PTRINT log_c;                 // +0x0C log handle
+    IDPUnknown* dplay_10;         // +0x10 the DirectPlay object Connect gave
+    DPLCONNECTION* connSettings_14; // +0x14 connection settings
     unsigned char lobbyLaunched_18;       // +0x18 launched from a lobby
     char pad_19[3];
-    T433550Rep* errors_1c;         // +0x1C error reporter
+    TDPlayErrorReporter* errors_1c; // +0x1C error reporter
     // +0x20..+0x178: Zone AgePresetData (0x158 bytes, copied by 0x433ED0).
     unsigned char civ_avail_20[15]; // +0x20 m_bCivAvail
     unsigned char lock_civ_2f;    // +0x2F m_bLockCivAvail
@@ -56,13 +58,13 @@ public:
     int Status_4337C0();
     unsigned char Connect_433890(void* dp_out); // 0x433890 lobby-launch check / connect
     unsigned char IsHost_433E50();
-    char Get_433E70(int* a2, int* a3);
-    int Presets_434530(int* out);
+    char Get_433E70(char** a2, char** a3);
+    int Presets_434530(void* out)  /* 0x158 bytes */;
     char GetSettings_433EA0(void* out);
     int Receive_433ED0();
     void SatisfyLaunchCriteria_434460(int what);
-    long RequestPresets_434570();
-    long Send_434640(void* data, unsigned int len, G433550 guid);
+    int RequestPresets_434570();
+    int Send_434640(void* data, unsigned int len, G433550 guid);
     void Release_433780();
     void Destroy_433750();
 };
