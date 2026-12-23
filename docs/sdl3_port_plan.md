@@ -125,10 +125,12 @@ This is the classic decomp milestone. It proves nothing is missing and that the 
 Audit with the compiler and scripts:
 
 - clang's `-Wpointer-to-int-cast`, `-Wint-to-pointer-cast` and `-Wshorten-64-to-32`.
-- About 630 raw `*(T*)((char*)p + off)` accesses: replace them with the named members.
-- About 200 pointer↔int casts: use `intptr_t` or the real pointer type.
+- About 550 lines in 88 files with raw `*(T*)((char*)p + off)` accesses: replace them with the named members.
+- About 610 pointer→int and 560 int→pointer casts (clang's count, 2026-12-23): use `PTRINT` (`Source/ptrint.h`) or the real pointer type.
 - Pointers kept in `int` fields: list nodes, user data, `lParam`.
 - Any file I/O that reads or writes whole structs holding pointers.
+
+This is what stops the native game first. Tried 2026-12-23 with the timer, library and global-memory calls faked: it dies in `0x473AE0`, the string loader, which keeps its buffer pointer in an `int`. Right behind it is the game object's constructor (`0x5B0EC0`), which fills the object by raw 32-bit offsets and stores its vtable as an exe address (about 160 lines in the source assign one like that). So the real classes for the startup path come before the SDL3 window can be reached.
 
 Add `static_assert(offsetof(...))` checks that run only in the 32-bit/VC6 build. The original layouts stay documented, and the 64-bit layouts are free to differ.
 
