@@ -66,7 +66,7 @@ public:
     virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
     virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
     virtual void s40();
-    virtual T5464C0Fx* Spawn_A4(int type, float x, float y, float z, int a5);   // +0xA4
+    virtual T5464C0Fx* Spawn_A4(PTRINT type, float x, float y, float z, PTRINT a5);   // +0xA4
     virtual void t00(); virtual void t01(); virtual void t02(); virtual void t03();
     virtual void t04(); virtual void t05(); virtual void t06(); virtual void t07();
     virtual void t08(); virtual void t09(); virtual void t10(); virtual void t11();

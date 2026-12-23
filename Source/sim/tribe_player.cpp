@@ -355,7 +355,7 @@ public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
     virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
-    virtual void EndTurn_30(int a);
+    virtual void EndTurn_30(PTRINT a);
 };
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
 
@@ -474,8 +474,8 @@ public:
     virtual void V10(); virtual void V14(); virtual void V18();
     virtual TB5Obj* Make_1C(TRIBE_Player* owner, float x, float y, float a4);
     virtual void V20();
-    virtual char Blocked_24(TRIBE_Player* owner, float x, float y, int a4, int a5,
-                            int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    virtual char Blocked_24(TRIBE_Player* owner, float x, float y, PTRINT a4, int a5,
+                            int a6, int a7, int a8, int a9, int a10, PTRINT a11, int a12);
     char pad_04[PAD(0x34 - 4, 76)];
     float sx_34;                  // +0x34
     float sy_38;                  // +0x38
@@ -526,7 +526,7 @@ public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
     virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
-    virtual void Start_30(int a);   // +0x30
+    virtual void Start_30(PTRINT a);   // +0x30
 };
 class T5A02F0Ai {
 public:

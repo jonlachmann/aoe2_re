@@ -60,7 +60,7 @@ public:
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual int V50(int id, int a); // +0x50 (0x4364F0)
+    virtual int V50(PTRINT id, int a); // +0x50 (0x4364F0)
 
     char pad_4[0x48];
     int f_4c;  // +0x4C

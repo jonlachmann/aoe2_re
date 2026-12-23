@@ -142,8 +142,8 @@ typedef int (__cdecl* Sprintf3_5BE0A0)(char* dst, char* fmt, int a);
 class T5BE0A0Master { public: virtual void V00(); virtual void V04(); virtual void V08();
     virtual void V0C(); virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
     virtual void V20();
-    virtual char Make_24(TRIBE_Player* p, float x, float y, int a, int b, int c, int d, int e, int f,
-                         int g, int h, int i);   // +0x24
+    virtual char Make_24(TRIBE_Player* p, float x, float y, PTRINT a, int b, int c, int d, int e, int f,
+                         int g, PTRINT h, int i);   // +0x24
     int pad_04[PAD(0x34 / 4 - 1, 19)];
     float size_34;                // +0x34
     float size_38;                // +0x38

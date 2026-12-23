@@ -6,7 +6,7 @@
 class T62AAE0XPlayer {
 public:
     VD10(a) virtual void b0(); virtual void b1(); virtual void b2();
-    virtual void V34(int a, int b, int c, int d, int e, float x, float y, float f, float g, int h, int i, int j);   // +0x34
+    virtual void V34(int a, PTRINT b, int c, int d, int e, float x, float y, float f, float g, int h, int i, int j);   // +0x34
     VD10(c) VD10(d) virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4();
     virtual void e5(); virtual void e6();
     virtual T62AAE0XObj* VA4(int type, float x, float y, float z, int a);   // +0xA4

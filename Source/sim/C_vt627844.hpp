@@ -40,7 +40,7 @@ public:
     virtual void UpdateFacet_360();                                                     // +0x360 627844 537150 627428 530AC0
     virtual int Scan_364(TRIBE_Combat_Object*, int, int, float, float, float, float, void*, TRIBE_Combat_Object*, float *, int *); // +0x364 627844 5362A0 (Scan_5362A0: name clashes with a non-virtual body)
     virtual int LineOfSight_368(TRIBE_Combat_Object*);                                           // +0x368 627844 536450 (LineOfSight_536450: name clashes with a non-virtual body)
-    virtual int ActionProgress_36C(short *, short *, short *, int, int);                   // +0x36C 627844 537B60 627428 52F700
+    virtual int ActionProgress_36C(short *, short *, short *, PTRINT, int);                   // +0x36C 627844 537B60 627428 52F700
     virtual char Repair_370(float, void*, int);                                    // +0x370 627844 536BE0 627428 52DC20 (Repair_536BE0: name clashes with a non-virtual body)
     virtual void MakeAI_374();                                                     // +0x374 627844 535EE0 (MakeAI_535EE0: name clashes with a non-virtual body)
     virtual int Setup_378(int, int, int, int, int);                               // +0x378 627844 532FB0 (Setup_532FB0: name clashes with a non-virtual body)

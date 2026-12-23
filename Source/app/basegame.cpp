@@ -1321,7 +1321,7 @@ public:
     virtual void Vt_15();
     virtual void Vt_16();
     virtual void Vt_17();
-    virtual int Vt_18(PTRINT hwnd, int msg, int wp, PTRINT lp);   // +0x48
+    virtual int Vt_18(PTRINT hwnd, int msg, PTRINT wp, PTRINT lp);   // +0x48
     virtual void Vt_19();
     virtual void Vt_20();
     virtual void Vt_21();
@@ -3633,7 +3633,7 @@ void* RGE_Base_Game::Font_41F6A0(int index)
     PTRINT v2 = this->fonts_20C;
     if (!v2)
         return 0;
-    return (void*)(v2 + 12 * index);
+    return (void*)(v2 + (int)sizeof(TFontEntry41E) * index);
 }
 
 MATCH_FUNC(0x41F6C0)

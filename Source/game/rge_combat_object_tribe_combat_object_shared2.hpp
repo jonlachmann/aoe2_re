@@ -10,7 +10,7 @@ public:
     virtual void V_5C(void* type);                                  // +0x5C
     VS531120(18) VS531120(19) VS531120(1a) VS531120(1b) VS531120(1c)
     virtual void V74();                                             // +0x74
-    virtual void V78(int a1, int a2, float a3, void* a4, PTRINT a5, int a6); // +0x78
+    virtual void V78(int a1, PTRINT a2, float a3, void* a4, PTRINT a5, int a6); // +0x78
     VS531120(1f)
     VS531120(20) VS531120(21) VS531120(22)
     virtual void V8C(float v, char add, char clamp);                // +0x8C
@@ -34,7 +34,7 @@ public:
     VS531120(c7)
     virtual TKey545850* V_320(TRIBE_Building_Object* t, float x, float y, float z, int a5); // +0x320
     VS531120(c9) VS531120(ca) VS531120(cb)
-    virtual void V330(float a1, float a2, float a3, int a4, TRIBE_Building_Object* a5, int a6); // +0x330
+    virtual void V330(float a1, float a2, float a3, PTRINT a4, TRIBE_Building_Object* a5, PTRINT a6); // +0x330
     VS531120(cd) VS531120(ce)
     virtual void V_33C(void* target, PTRINT a2, float x, float y, float z, float f); // +0x33C
     VS531120(d0) VS531120(d1) VS531120(d2) VS531120(d3)
@@ -45,7 +45,7 @@ public:
                        void* map, TRIBE_Building_Object* last, float* angle, int* count); // +0x364
     virtual int Vt_368(TRIBE_Building_Object* a1);
 
-    virtual int Vt_36c(short* a, short* b, short* c, int d, int e);
+    virtual int Vt_36c(short* a, short* b, short* c, PTRINT d, int e);
     VS531120(dc)
     virtual void Vt_374();
 };

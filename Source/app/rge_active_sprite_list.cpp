@@ -237,7 +237,7 @@ void RGE_Active_Sprite_List::Update_41A890(float dt, float speed)
 
 MATCH_FUNC(0x41A910)
 void RGE_Active_Sprite_List::Draw_41A910(short facing, short x, short y, short a4, short a5,
-                             int a6, int a7)
+                             PTRINT a6, PTRINT a7)
 {
     char skip = 0;
     unsigned char group = 0;
@@ -256,21 +256,21 @@ void RGE_Active_Sprite_List::Draw_41A910(short facing, short x, short y, short a
 }
 
 MATCH_FUNC(0x41A9A0)
-void RGE_Active_Sprite_List::M_41A9A0(int a1, short x, short y, int a4, int a5)
+void RGE_Active_Sprite_List::M_41A9A0(int a1, short x, short y, PTRINT a4, PTRINT a5)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         n->obj_0->Vt_14(a1, x, y, a4, a5, (PTRINT)object_8);
 }
 
 MATCH_FUNC(0x41A9F0)
-void RGE_Active_Sprite_List::M_41A9F0(int a1, short x, short y, int a4, int a5, char a6)
+void RGE_Active_Sprite_List::M_41A9F0(int a1, short x, short y, PTRINT a4, PTRINT a5, char a6)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         n->obj_0->Vt_18(a1, x, y, a4, a5, a6);
 }
 
 MATCH_FUNC(0x41AA30)
-short RGE_Active_Sprite_List::Get_41AA30(int id)
+short RGE_Active_Sprite_List::Get_41AA30(PTRINT id)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -279,7 +279,7 @@ short RGE_Active_Sprite_List::Get_41AA30(int id)
 }
 
 MATCH_FUNC(0x41AA60)
-char RGE_Active_Sprite_List::Get_41AA60(int id)
+char RGE_Active_Sprite_List::Get_41AA60(PTRINT id)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -288,7 +288,7 @@ char RGE_Active_Sprite_List::Get_41AA60(int id)
 }
 
 MATCH_FUNC(0x41AA90)
-void RGE_Active_Sprite_List::Set_41AA90(int id, int v)
+void RGE_Active_Sprite_List::Set_41AA90(PTRINT id, int v)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -304,7 +304,7 @@ void RGE_Active_Sprite_List::M_41AAC0(int arg, int unused1, int unused2)
 }
 
 MATCH_FUNC(0x41AAF0)
-char RGE_Active_Sprite_List::M_41AAF0(int id, int v)
+char RGE_Active_Sprite_List::M_41AAF0(PTRINT id, int v)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -313,7 +313,7 @@ char RGE_Active_Sprite_List::M_41AAF0(int id, int v)
 }
 
 MATCH_FUNC(0x41AB20)
-bool RGE_Active_Sprite_List::Done_41AB20(int id)
+bool RGE_Active_Sprite_List::Done_41AB20(PTRINT id)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -322,7 +322,7 @@ bool RGE_Active_Sprite_List::Done_41AB20(int id)
 }
 
 MATCH_FUNC(0x41AB50)
-short RGE_Active_Sprite_List::Get_41AB50(int id, int v)
+short RGE_Active_Sprite_List::Get_41AB50(PTRINT id, int v)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
