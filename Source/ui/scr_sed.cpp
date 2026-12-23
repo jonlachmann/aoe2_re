@@ -3729,6 +3729,9 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
 // of the function) can use nothing but edi; that ends when p takes edi. Forced priorities of v: 5, 12 and 30 to 36 match;
 // 13 to 28 and 38 up do not. So v needs a second use in the loop (32), or a block boundary between `v =` and `i = 0`
 // (9). No natural form found: ~250 random bodies and the listed ones reach those values only with extra code left over.
+// 2026-12-23 wave 12, agent JJ (2, unchanged): no other single live range decides it: with one priority forced at a time (6 values,
+// colour rows down to `v`) only `v` itself gives a match. `v` = 8 (its block, N 4) + 12 (loop body) - 4 (latch). The arm with
+// parameters or other locals in place of `v` / `i`, and the lists read through references, stays at 2 or gets worse.
 WIP_FUNC(0x50A8A0)
 int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id2)
 {
