@@ -4032,6 +4032,9 @@ void TRIBE_Player::Flags_5A2640()
 // region, declaration orders) and redundant tests in most conditions: always 2.
 // 2026-12-23 wave 12, agent K (2): 6300 bodies. Ablation: removing almost any one live range (`kind = 7;` for one) flips the
 // reload order to the original's, so it is a count, not a place; neutral rewrites all give one and the same code.
+// 2026-12-23 wave 12, agent L (2): only live-range ids are left: with `this`'s third piece given the next free id (2 for 19) in C2 the
+// function is exact. Needed: one freed id less, or one web more, before that piece in the second split round. Reads through inlines (sets
+// of 1-8) and literal / local types, about 4700 bodies: 2.
 WIP_FUNC(0x5A2800)
 int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help)
 {

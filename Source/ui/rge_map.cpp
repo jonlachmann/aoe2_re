@@ -1800,6 +1800,9 @@ void RGE_Map::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // 2026-12-23 wave 12, J (2): about 12000 joint bodies (clamp forms, accessors, flag types, loop scopes, zeroing order), no gain. Left:
 // the four reloads after the row loop come out in live-range heap order (x0, y0, x1, this); the original has y0 after this, so
 // it creates or frees another number of live ranges earlier. Parameter types agree with all callees and callers.
+// 2026-12-23 wave 12, L (2): only live-range ids are left: with y0's free-list id forced below this's in C2 the function is exact. Needed: one
+// more folded or coalesced web with an id below h's, before the row loop. The Wd47E0D0 accessor only shifts these ids too (any inline
+// call with a parameter does 4 -> 2), so it is no evidence. Clamp helpers (1852), reads through inlines (about 3000, sets of 1-8): 2.
 WIP_FUNC(0x47E0D0)
 void RGE_Map::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {
