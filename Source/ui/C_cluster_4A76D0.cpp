@@ -217,7 +217,7 @@ fail:
 // zeroes the range. With a terrain quadtree for u's proto, run 0x483F00 into
 // `path` (or a local point list), optionally returning the length; 1 unless
 // it fails with 2/3. Otherwise the 0x66FA50 tile search (0x4A83B0).
-struct PUnit_4A7CC0 { char pad[4]; int id_04; RGE_Master_Static_Object* proto_08; };
+struct PUnit_4A7CC0 { char pad[PAD(4, 8)]; int id_04; RGE_Master_Static_Object* proto_08; };
 class PList_4A7CC0 {
 public:
     char pad[PAD(0x18, 40)];
@@ -307,7 +307,7 @@ int __cdecl sub_4A7CC0(PUnit_4A7CC0* u, PUnit_4A7CC0* t, float x0, float z0, flo
 // The original copies list+0x18 to *len with fld/fstp: reading it through a
 // static inline pointer getter gives that (a member/direct read gives a mov
 // pair), as in 0x4A7CC0.
-struct PUnit_4A8010 { char pad[8]; RGE_Master_Static_Object* proto_08; };
+struct PUnit_4A8010 { char pad[PAD(8, 16)]; RGE_Master_Static_Object* proto_08; };
 class PList_4A8010 {
 public:
     char pad[PAD(0x18, 40)];

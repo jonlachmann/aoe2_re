@@ -126,8 +126,8 @@ struct S436D50Spr { char pad[6]; unsigned char x_6; unsigned char y_7; };
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 class T436DD0Player {
 public:
-    char pad_00[0x88]; VisGrid* vis_88;
-    char pad_8c[0x120 - 0x8c]; unsigned int mask_120; unsigned int mask_124;
+    char pad_00[PAD(0x88, 160)]; VisGrid* vis_88;
+    char pad_8c[PAD(0x120 - 0x8c, 184)]; unsigned int mask_120; unsigned int mask_124;
 };
 
 // 0x434740 — ctor: base (0x407AA0) then the 0x61E328 vptr; a6 != 0 runs Init.
@@ -190,8 +190,8 @@ struct T434CB0Map {
     char pad_00[PAD(8, 16)]; short w_08; short pad_0a; short h_0c;
     char pad_0e[PAD(0x8e8c - 0xe, 36866)]; T434CB0Tile** rows_8e8c;
 };
-struct T434CB0Type { char pad_00[0x34]; float f34; float f38; char pad_3c[0x93 - 0x3c]; unsigned char b_93;
-                     char pad_94[0x13c - 0x94]; unsigned char b_13c; };
+struct T434CB0Type { char pad_00[PAD(0x34, 84)]; float f34; float f38; char pad_3c[PAD(0x93 - 0x3c, 103)]; unsigned char b_93;
+                     char pad_94[PAD(0x13c - 0x94, 232)]; unsigned char b_13c; };
 class T434CB0Tgt {
 public:
 #define V4E(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
@@ -207,8 +207,8 @@ public:
 // (z = the tile's height when inside the map); with blast damage (+0x134 > 1
 // and a radius +0x138) notify every human-player object under the circle (0x20F).
 struct T435170Type {
-    char pad_00[0x2a]; short hp_2a; char pad_2c[0x34 - 0x2c]; float f34; float f38;
-    char pad_3c[0x93 - 0x3c]; unsigned char b_93; char pad_94[0x134 - 0x94];
+    char pad_00[PAD(0x2a, 74)]; short hp_2a; char pad_2c[0x34 - 0x2c]; float f34; float f38;
+    char pad_3c[PAD(0x93 - 0x3c, 103)]; unsigned char b_93; char pad_94[PAD(0x134 - 0x94, 224)];
     float f134; float f138; unsigned char b_13c; char pad_13d[0x144 - 0x13d];
     short w_144; char pad_146[0x14c - 0x146]; float f14c; float f150; float f154;
 };
@@ -524,19 +524,19 @@ extern float g_save_version_6611fc;                                         // s
 class RGE_Action_Object;
 struct T62A544Unit;
 #define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-AI535EE0(C_vt62A628_588330, 0x1a0, C_vt62A628_588330(int a, int b))
-AI535EE0(C_vt62A0C0_584C90, 0x1a0, C_vt62A0C0_584C90(int a, int b))
-AI535EE0(C_vt62A1AC_585DE0, 0x1a0, C_vt62A1AC_585DE0(int a, int b))
-AI535EE0(C_vt629E10_583FA0, 0x1ac, C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
-AI535EE0(C_vt629EF4_584580, 0x1ac, C_vt629EF4_584580(RGE_Action_Object* unit, int b))
-AI535EE0(C_vt629FD8_584870, 0x1a4, C_vt629FD8_584870(int a, int b))
-AI535EE0(C_vt62A460_587300, 0x1a0, C_vt62A460_587300(int a, int b))
-AI535EE0(C_vt62A298_586A00, 0x1a0, C_vt62A298_586A00(int a, int b))
-AI535EE0(C_vt62A37C_586FC0, 0x1a0, C_vt62A37C_586FC0(int a, int b))
-AI535EE0(C_vt62A70C_5888D0, 0x1a0, C_vt62A70C_5888D0(int a, int b))
-AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
-AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
-AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
+AI535EE0(C_vt62A628_588330, PAD(0x1a0, 464), C_vt62A628_588330(PTRINT a, int b))
+AI535EE0(C_vt62A0C0_584C90, PAD(0x1a0, 464), C_vt62A0C0_584C90(PTRINT a, int b))
+AI535EE0(C_vt62A1AC_585DE0, PAD(0x1a0, 464), C_vt62A1AC_585DE0(PTRINT a, int b))
+AI535EE0(C_vt629E10_583FA0, PAD(0x1ac, 480), C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
+AI535EE0(C_vt629EF4_584580, PAD(0x1ac, 480), C_vt629EF4_584580(RGE_Action_Object* unit, int b))
+AI535EE0(C_vt629FD8_584870, PAD(0x1a4, 472), C_vt629FD8_584870(PTRINT a, int b))
+AI535EE0(C_vt62A460_587300, PAD(0x1a0, 464), C_vt62A460_587300(PTRINT a, int b))
+AI535EE0(C_vt62A298_586A00, PAD(0x1a0, 464), C_vt62A298_586A00(PTRINT a, int b))
+AI535EE0(C_vt62A37C_586FC0, PAD(0x1a0, 464), C_vt62A37C_586FC0(PTRINT a, int b))
+AI535EE0(C_vt62A70C_5888D0, PAD(0x1a0, 464), C_vt62A70C_5888D0(PTRINT a, int b))
+AI535EE0(C_vt62A8D8_589520, PAD(0x1a0, 464), C_vt62A8D8_589520(PTRINT a, int b))
+AI535EE0(C_vt62A544_5876D0, PAD(0x1a0, 464), C_vt62A544_5876D0(T62A544Unit* unit, int b))
+AI535EE0(C_vt62A7F0_588CF0, PAD(0x1a0, 464), C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: VDTOR(Del535EE0); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 

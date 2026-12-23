@@ -120,7 +120,7 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 struct M54A3E0 { char pad_00[0x10]; short id_10; char pad_12[0x16 - 0x12]; short class_16; };
-struct U54A3E0 { char pad_00[8]; U54A3E0* master_08; char pad_0c[0x44 - 0x0c]; float f44; };
+struct U54A3E0 { char pad_00[PAD(8, 16)]; U54A3E0* master_08; char pad_0c[PAD(0x44 - 0x0c, 84)]; float f44; };
 struct T54A3E0Tbl { char pad_00[PAD(0x1904, 6612)]; int f1904; char pad_1908[0x1e98 - 0x1908]; int f1e98; };
 // The table is read through an inline world getter in each return (a cached
 // table local put the master in eax and the global in ecx).

@@ -439,7 +439,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     if (!M_4A55F0(&key_bar_82c, key_list_828, 0x14))
         return;
     CTL503350(key_list_828)->M_4BD680(0xf0);
-    *(int*)((char*)key_list_828 + 0x174) = 1;
+    ((TListPanel*)key_list_828)->sorted_174 = 1;
     CTL503350(key_list_828)->M_4BBA00(2);
     M_4A6520(btn_7fc[1], 0x79e0, -1);
     M_4A6520(btn_7fc[3], 0x79e1, -1);
@@ -549,7 +549,7 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     if (!M_4A55F0(&key_bar_82c, key_list_828, 0x14))
         return;
     CTL503350(key_list_828)->M_4BD680(0xf0);
-    *(int*)((char*)key_list_828 + 0x174) = 1;
+    ((TListPanel*)key_list_828)->sorted_174 = 1;
     CTL503350(key_list_828)->M_4BBA00(2);
     M_4A6520(btn_7fc[1], 0x79e0, -1);
     M_4A6520(btn_7fc[3], 0x79e1, -1);

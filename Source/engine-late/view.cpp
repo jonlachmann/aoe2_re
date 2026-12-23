@@ -3672,23 +3672,20 @@ int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char e
 #endif
 }
 
-// 2026-12-23 wave 12 (blk 254 -> 122): blind rewrite. No behaviour difference between the old body and the original.
+// 2026-12-23 wave 12 (blk 254 -> 122 -> 92): blind rewrite. No behaviour difference between the old body and the original.
 // The four dead stores to [ebp-0x2c] (no volatile any more) are one variable tested through an inline helper whose arms
 // all return 0: the tests go only after register allocation, as in 0x4C56B0. Helper, name and `cnt = 1` are a guess, only
 // the four values are in the binary. The edge byte is widened to an int before the 0xff test (`int m`), which gives the
 // mask loop and the blend calls; the phase is a local computed before `if (found)`.
 // `stack` is not initialised: with no neighbour of a higher priority the original also reads two unset entries.
 // Left:
-// - The dedupe loop is NOT the original's spelling. The original is
-//       for (int j = i + 1; j < cnt; j++)
-//           if (out[i] == out[j]) { if (j < cnt - 1) out[j] = out[cnt - 1]; cnt--; j--; }
-//   (its dec/inc pairs are in the code). Written so, this body scores 342: `cnt` (prio 89) takes edx for all of part 2
-//   and `kind` (prio 42) loses ebx. With the priorities forced (kind 60, cnt 20, neighbour table pointer 95) the same
-//   source scores 136 and every other single change to it is worse or equal, so what is missing is something that
-//   lowers cnt and raises kind.
-// - bt: the original loads the int and masks it (`mov ebx,[eax]; and ebx,0xff`). `(unsigned char)(stack[best] & 0xff)`
-//   gives that code, but 125 here (134 against 136 in the forced build).
-// - `n = 2 - n` goes through eax in the original; data is added up in ecx.
+// - The dedupe loop. The original keeps `cnt` in edx inside the inner loop, &out[cnt - 1] in memory, and counts cnt down
+//   before j. Written that way (`out[j] = out[cnt - 1]; cnt--; j--;`), or with cnt-- before j-- in each arm, `cnt` takes
+//   edx for all of part 2 and `kind` loses ebx (blk 262 and up). With `j--` in both arms the rest of part 2 is exact.
+//   10,000 combinations of loop, test and tail spellings give nothing between the two.
+// - bt: the original loads the int and masks it (`mov ebx,[eax]; and ebx,0xff`); `stack[best] & 0xff` gives that code
+//   but costs the registers of part 2.
+// - One operand order (`[edx+eax]`) where the data offset is read, and the order of the stack slots.
 static inline int OffMap_5D8B30(int v)
 {
     if (v != 0) {
@@ -3734,15 +3731,18 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                     bt = map->terrains[bt].replacement_14c;
                 if (bt != t && map->terrains[bt].prio >= prio) {
                     int key = (map->terrains[bt].prio << 8) + bt;
-                    int j;
-                    for (j = 0; j < n; j++)
-                        if (stack[j] == key)
-                            goto next;
-                    stack[n++] = key;
+                    int found = 0;
+                    for (int j = 0; j < n; j++) {
+                        if (stack[j] == key) {
+                            found = 1;
+                            break;
+                        }
+                    }
+                    if (!found)
+                        stack[n++] = key;
                 }
             } else
                 heights[k] = 0;
-        next:;
         }
         if (n < 1)
             n = 2 - n;
@@ -3755,8 +3755,8 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                     best = j;
                 }
             }
-            int bt = (unsigned char)stack[best];
             int bits = 0;
+            int bt = (unsigned char)stack[best];
             for (int k = 0; k < 8; k++) {
                 int nx = g_terrain_neighbours_65e4d8[k].dx + c;
                 int ny = g_terrain_neighbours_65e4d8[k].dy + r;
@@ -3804,7 +3804,8 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             frame = Frame_5DA280(terrain, 0, c, r);
         } else
             frame = 0;
-        unsigned char* data = (unsigned char*)src->slp_0c + *(int*)(src->slp_0c + src->rows_10[frame].malloced_00);
+        unsigned char* data = (unsigned char*)src->slp_0c;
+        data += *(int*)(data + src->rows_10[frame].malloced_00);
         int kind = -1;
         cnt = 0;
         if (g_terrain_draw_mode_65e3c0 >= 2) {
@@ -3849,14 +3850,14 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                 case 16: kind = 0; Elev_5DC270(heights, out, &cnt); break;
             }
             for (int i = 0; i < cnt - 1; i++) {
-                int j = i + 1;
-                while (j < cnt) {
+                for (int j = i + 1; j < cnt; j++) {
                     if (out[i] == out[j]) {
                         if (j < cnt - 1)
-                            out[j] = out[cnt - 1];
+                            out[j--] = out[cnt - 1];
+                        else
+                            j--;
                         cnt--;
-                    } else
-                        j++;
+                    }
                 }
             }
         }
@@ -4141,6 +4142,8 @@ int RGE_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, i
 // 2026-12-23 wave 12, L (2): only live-range ids are left: with `this`'s web given the next free id (31 for 19) in C2 the function is exact.
 // Needed: one web more, or one freed id less, before the split round that makes this / count. Extra symbols at any statement
 // and reads through inlines (sets of 1-8): 2.
+// 2026-12-23 wave 12, BB (2): about 35000 more bodies (unlink / insert / find / new node / clamp / rect tests as inlines, exits, clear
+// loops): 2. `k <= 4` in the id search gives the original's reload order but compares with 4; the original has `cmp edx,5`.
 WIP_FUNC(0x5D9B00)
 int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {
@@ -4650,6 +4653,8 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
 // 2026-12-23 wave 12, J (11): without the `pw` slot pointer it is 77. There the original keeps drag_x_170 in edx into the default arm and
 // folds world back to memory; ours gives edx to world. prioscan on that body: the `switch` value at priority 9 (ours 35)
 // gives 38, no single range matches. Getters for world, drag and the scroll (4900 bodies): identical code.
+// 2026-12-23 wave 12, BB: without `pw` (which stands for nothing in the binary) the best body is 34 (77 before): vy read before vx, edge test
+// an inline taking drag_x / drag_y by value. The need: drag_x's web has prio 5, 13 puts it in edx as in the original (forced: 60).
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {

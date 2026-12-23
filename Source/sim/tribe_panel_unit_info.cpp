@@ -63,7 +63,6 @@ void TRIBE_Panel_Unit_Info::Set_523AD0(PTRINT unit, PTRINT player)
 // lines through slot +0xFC: the first carried resource for class 1, attack /
 // armor / range for classes 2 and 10, attack / armor / 0x524320 / range for
 // 3..7 and 9.
-#ifndef MATCHED_NATIVE
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/C_cluster_525610.hpp"
@@ -95,27 +94,27 @@ public:
 };
 #include "types/ui/C_cluster_4AD860.h"
 struct T523B10Type {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     char* name_08;                // +0x08
     short name_id_0c;             // +0x0C
     char pad_0e[0x18 - 0x0e];
     RGE_Sprite* sprite_18;  // +0x18
-    char pad_1c[0x2a - 0x1c];
+    char pad_1c[PAD(0x2a - 0x1c, 26)];
     short hp_2a;                  // +0x2A
-    char pad_2c[0x54 - 0x2c];
+    char pad_2c[PAD(0x54 - 0x2c, 56)];
     short icon_54;                // +0x54
     char pad_56[0x72 - 0x56];
     short res_72[3];              // +0x72 resource types
     float amount_78[3];           // +0x78 resource amounts
     char pad_84[0x97 - 0x84];
     unsigned char class_97;       // +0x97
-    char pad_98[0x134 - 0x98];
+    char pad_98[PAD(0x134 - 0x98, 220)];
     float range_134;              // +0x134
     char pad_138[0x15c - 0x138];
     short armor_15c;              // +0x15C
     short attack_15e;             // +0x15E
     float range_160;              // +0x160
-    char pad_164[0x1c2 - 0x164];
+    char pad_164[PAD(0x1c2 - 0x164, 110)];
     short icon_add_1c2;           // +0x1C2
 };
 class T523B10 {
@@ -136,7 +135,7 @@ public:
     __forceinline void DrawStats_inl(int full);
     void DrawScore_5A9040();
     int Lookup_524320();
-    char pad_04[0x0c - 4];
+    char pad_04[PAD(0x0c - 4, 16)];
     int x_0c;                     // +0x0C
     int y_10;                     // +0x10
     char pad_14[0x20 - 0x14];
@@ -145,21 +144,21 @@ public:
     int dirty_38;                 // +0x38
     char pad_3c[0x40 - 0x3c];
     T523B10Child* child_40;       // +0x40
-    char pad_44[0x6c - 0x44];
+    char pad_44[PAD(0x6c - 0x44, 76)];
     int field_6c;                 // +0x6C
     int field_70;                 // +0x70
-    char pad_74[0x8c - 0x74];
+    char pad_74[PAD(0x8c - 0x74, 28)];
     void* clip_8c;                // +0x8C
     char pad_90[0xf8 - 0x90];
     void* font_f8;                // +0xF8
-    char pad_fc[0x10c - 0xfc];
+    char pad_fc[PAD(0x10c - 0xfc, 24)];
     TShape* icons_10c;      // +0x10C
     TShape** civ_icons_110; // +0x110
-    char pad_114[0x850 - 0x114];
+    char pad_114[PAD(0x850 - 0x114, 2032)];
     C_cluster_4AD860* player_850;    // +0x850
-    char pad_854[0x864 - 0x854];
+    char pad_854[PAD(0x864 - 0x854, 32)];
     char mode_864;                // +0x864
-    char pad_865[0x968 - 0x865];
+    char pad_865[PAD(0x968 - 0x865, 311)];
     T523B10Type* type_968;        // +0x968
     int civ_96c;                  // +0x96C
 };
@@ -310,7 +309,6 @@ void T523B10::Draw_523B10()
     }
     DrawBody_inl(full);
 }
-#endif
 
 // 0x524130 — unit-info panel (0x626E04) slot +0xFC: draw stat line `row`:
 // the item icon (frame `icon`, -1 none), then "a", "a+(b-a)", "a/b" or "a%"
@@ -326,7 +324,6 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 MATCH_FUNC(0x524130)
 void TRIBE_Panel_Unit_Info::DrawLine_524130(int row, int icon, int mode, int a, int b)
 {
-#ifndef MATCHED_NATIVE
     char text[20];
     if (itemicon_shp_108 && icon != -1 && render_area_20->Lock_45FD90(0, 1))
     {
@@ -364,7 +361,6 @@ void TRIBE_Panel_Unit_Info::DrawLine_524130(int row, int icon, int mode, int a, 
         SelectClipRgn(render_area_20->DC_38, 0);
         render_area_20->ReleaseDC_45FEA0(0);
     }
-#endif
 }
 
 // 0x524300 — call the idle bookkeeping helper 0x4A1CD0 on this, then (the
@@ -410,7 +406,6 @@ int TRIBE_Panel_Unit_Info::Lookup_524320()
     return result;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x5A7420 — constructor: panel base (0x4A0270), vtable 0x62BC64, keep the
 // config args, clear the object snapshot (no object id -1, poll 500 ms,
 // mode 1), the per-player counters and the 0x29 record flags; base setup
@@ -420,10 +415,6 @@ int TRIBE_Panel_Unit_Info::Lookup_524320()
 #include "sim/C_tpnl_obj_Base.hpp"   // C_tpnl_obj_Base
 
 #include "sim/C_tpnl_obj_5A77A0.hpp"   // C_tpnl_obj_5A77A0
-#ifndef MATCHED_NATIVE
-C_tpnl_obj_5A77A0::~C_tpnl_obj_5A77A0();   // moved to Source/sim/tpnl_obj.cpp
-#endif
-#endif
 
 #include "sim/S5AGetBulk.hpp"
 
@@ -471,12 +462,10 @@ void __cdecl sub_5A9690(TRIBE_Panel_Object* p, int row, const char* fmt, ...);  
 // x, 0x65 train / 0x7C / 0x7D build unit type x) at y percent: the item's
 // button (0x5ABB40, id -1), the progress bar frame (sundial +0x118, frame
 // count*y/100) and "<verb> - y%" plus the item name through GDI.
-#ifndef MATCHED_NATIVE
 #include "types/sim/T59C600Tech.h"
 #include "sim/T5A9780Wld.hpp"   // T5A9780Wld
 static inline T5A9780Wld* W_5A9780() { return (T5A9780Wld*)g_game_6645c4->world_41C; }
 typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b);
-#endif
 
 // 0x5A9C40 — production-queue page: the queued items (+0x1E4 count, 0x530F40
 // type per slot, newest drawn first, at most 40, or 19 for an own building
@@ -485,14 +474,12 @@ typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b)
 // the second row `step` px apart (squeezed past `per`), numbered "%d" in white
 // when squeezed; then the sundial progress frame (or 0x507F/0x5080 for states
 // 4/0x20) and "<verb> - y%" plus the item name through GDI.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 #include "sim/C_vt627428.hpp"   // folded: T5A9C40Obj
 typedef int (__cdecl *Sprintf5A9C40a)(char* dst, const char* fmt);
 typedef int (__cdecl *Sprintf5A9C40b)(char* dst, const char* fmt, char* a);
 typedef int (__cdecl *Sprintf5A9C40c)(char* dst, const char* fmt, char* a, int b);
 typedef int (__cdecl *Sprintf5A9C40d)(char* dst, const char* fmt, int a);
-#endif
 
 // 0x5AA4C0 — group page (several units selected): the selection (+0x1A8,
 // newest first, at most 40) as a grid of 40x40 buttons (0x5ABB40, id -2),
@@ -514,10 +501,8 @@ typedef int (__cdecl *Sprintf5A9C40d)(char* dst, const char* fmt, int a);
 // shown object of the same / a different type; a3: add; else select only),
 // -1 toggles the mode page (0x5A7920 3 / 1), anything else goes to the parent
 // panel's slot +0xC4. Then clear the press and redraw.
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"   // folded: T5AB8B0World
 #include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
-#endif
 // logic-check 2026-12-17: +0x28 immediate flag is false positive; both loops
 // run 0x28 iterations (original stores 0x28 to stack counter, ours mov ebp,0x28).
 // WIP (145 diff lines, one cause): the original keeps o in ebp and both 0x28

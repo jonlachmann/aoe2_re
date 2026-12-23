@@ -474,7 +474,7 @@ public:
     int AppendV_4A6FF0(const Vector3& p);
 };
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-struct TUGGroup_488930 { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
+struct TUGGroup_488930 { char pad_00[PAD(0xd0, 236)]; int count_d0; char pad_d4[PAD(4, 8)]; int* ids_d8; };
 // Flat (x/z) length as a member: at the d3 / d2 compare only a member inline gives the original's own copy of d2.z
 // (a free function or the expression in line is propagated away) and its `fld z; fld st0; fmulp` squares.
 struct Vec488930 : Vector3 { float MagnitudeXZ() const { return (float)sqrt(x * x + (z * z)); } };

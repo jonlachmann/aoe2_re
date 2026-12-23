@@ -22,9 +22,9 @@ void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T54AFE0Obj {
 public:
-    char pad_00[0x0c];
-    int owner_0c;                 // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_00[PAD(0x0c, 24)];
+    PTRINT owner_0c;                 // +0x0C
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40

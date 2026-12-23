@@ -78,11 +78,11 @@ public:
 // actor's current master (+0x18/+0xC8/+0x11C) to the new one, else from the
 // old task entry (+0x34..+0x3C) to the new entry.
 struct M407A00 {
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 40)];
     RGE_Sprite* f18;            // +0x18 sprites of the master (RGE_Action_Move_To::sprite_38 candidates)
-    char pad_1c[0xc8 - 0x1c];
+    char pad_1c[PAD(0xc8 - 0x1c, 216)];
     RGE_Sprite* fc8;            // +0xC8
-    char pad_cc[0x11c - 0xcc];
+    char pad_cc[PAD(0x11c - 0xcc, 104)];
     RGE_Sprite* f11c;           // +0x11C
 };
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type

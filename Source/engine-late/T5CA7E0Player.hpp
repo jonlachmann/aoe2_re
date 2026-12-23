@@ -19,17 +19,17 @@ public:
     char pad_04[0x74 - 4];
     PTRINT* masters_74;              // +0x74
     T5CA7E0List* list_78;         // +0x78
-    char pad_7c[0x84 - 0x7c];
+    char pad_7c[PAD(0x84 - 0x7c, 16)];
     RGE_Victory_Conditions* score_84;   // +0x84
-    char pad_88[0xa2 - 0x88];
+    char pad_88[PAD(0xa2 - 0x88, 46)];
     unsigned char type_a2;        // +0xA2 (1 = human)
-    char pad_a3[0xa8 - 0xa3];
+    char pad_a3[PAD(0xa8 - 0xa3, 9)];
     float* attr_a8;               // +0xA8
-    char pad_ac[0x155 - 0xac];
+    char pad_ac[PAD(0x155 - 0xac, 181)];
     unsigned char civ_155;        // +0x155
-    char pad_156[0x15c - 0x156];
+    char pad_156[PAD(0x15c - 0x156, 10)];
     short w_15c;                  // +0x15C
-    char pad_15e[0x1674 - 0x15e];
+    char pad_15e[PAD(0x1674 - 0x15e, 5590)];
     class S539870* sites_1674;    // +0x1674 (0x5CD6B0)
     char pad_1678[0x16c0 - 0x1678];
     class C_cluster_5942E0* obj_16c0; // +0x16C0 (0x5CD6B0)

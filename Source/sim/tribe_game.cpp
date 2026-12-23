@@ -84,13 +84,13 @@ public:
 #include "ui/C_vt621200.hpp"   // folded: T5B2D00Master
 class T5B2D00Unit {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     RGE_Master_Static_Object* master_8;       // +0x08
-    char pad_0c[0x1ee - 0xc];
+    char pad_0c[PAD(0x1ee - 0xc, 666)];
     short id_1ee;                  // +0x1EE
 };
 class T5B2D00List { public: char pad_00[4]; T5B2D00Unit** items_4; int count_8; };
-class T5B2D00Player { public: char pad_00[0x78]; T5B2D00List* list_78; };
+class T5B2D00Player { public: char pad_00[PAD(0x78, 128)]; T5B2D00List* list_78; };
 #include "app/basegame_shared.hpp"   // T5B2D00Panel, T5B5D00Map, T5B88C0Player, T5B88C0World, T5B9430Game, T5BA220Nib, T5BA220Pack, T5BB930Settings
 class T5B2D00Scr { public: void SetPlayer_4DF230(int old_id, int id); };
 extern T5B2D00Panel* g_inventory_panel_75fc5c;
@@ -409,11 +409,6 @@ extern "C" int __stdcall ICInfo_5ECE38(int fccType, int fccHandler, void* info);
 #ifdef _MSC_VER
 #pragma intrinsic(memset, strcpy)     // these bodies inline memset/strcpy
 #endif
-
-class Td5b1190 {
-public:
-    void Other_5b1190();
-};
 
 // 0x5B1190 — TRIBE_Game destructor: save the two registry toggles
 // ("Advanced Buttons" +0x1C8C, "One Click Garrisoning" +0x1C90), destroy the
@@ -1043,7 +1038,7 @@ CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
 MATCH_FUNC(0x5B1170)
 TRIBE_Game* TRIBE_Game::D_5B1170(int flags)
 {
-    ((Td5b1190*)this)->Other_5b1190();
+    ((CvApp_5B1190*)this)->CvApp_5B1190::~CvApp_5B1190();
     if (flags & 1)
         free_5F90B0(this);
     return this;

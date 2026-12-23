@@ -84,9 +84,9 @@ public:
 };
 #include "sim/tribe_player_rge_player_shared.hpp"   // T4AA600SlotVT, T4AA600Def
 struct T4AA600Info {
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 28)];
     short obj_count_18;           // +0x18
-    char pad_1a[2];
+    char pad_1a[PAD(2, 2)];
     T4AA600MasterVT** objs_1c;    // +0x1C
     short attr_count_20;          // +0x20
     char pad_22[2];

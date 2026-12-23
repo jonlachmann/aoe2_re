@@ -9,9 +9,9 @@
 #include "app/C_vt61CAB4.hpp"
 class T543310Target {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     RGE_Master_Static_Object* master_08;     // +0x08
-    char pad_0c[0x38 - 0x0c];
+    char pad_0c[PAD(0x38 - 0x0c, 72)];
     float x_38, y_3c, z_40;       // +0x38
     char pad_44[4];
     unsigned char state_48;       // +0x48

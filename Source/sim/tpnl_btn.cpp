@@ -22,7 +22,7 @@ extern char* __stdcall sub_4A2180(int id);           // string-table lookup (0x6
 #include "sim/C_vt62C1E0.hpp"
 #include "game/C_vt61E15C.hpp"   // RGE_Color_Table
 struct S5A6030Player {
-    char pad_00[0x158];
+    char pad_00[PAD(0x158, 408)];
     RGE_Color_Table* color_table_158;
 };
 

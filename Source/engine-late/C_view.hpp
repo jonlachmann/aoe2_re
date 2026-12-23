@@ -69,7 +69,7 @@ struct ViewTerrain {              // 0x1A0 bytes
 };
 
 struct ViewMap {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     int width;                    // +0x08
     int height;                   // +0x0C
     char pad_10[0x18 - 0x10];
@@ -86,10 +86,10 @@ struct ViewMap {
     short half_tile_height_8eb2;                  // +0x8EB2 half tile height
     short half_tile_width_8eb4;                  // +0x8EB4 half tile width
     short elev_height_8eb6;                  // +0x8EB6 elevation height
-    char pad_8eb8[0x8ecd - 0x8eb8];
+    char pad_8eb8[PAD(0x8ecd - 0x8eb8, 33)];
     char f8ecd;                   // +0x8ECD
     char f8ece;                   // +0x8ECE
-    char pad_8ecf[0x9038 - 0x8ecf];
+    char pad_8ecf[PAD(0x9038 - 0x8ecf, 493)];
     int drop_tile_cache_9038;                    // +0x9038 drop cached tile images after drawing
 
     void Sub_481410(short dx, short dy, ViewTile* tile, float* fx, float* fy);
@@ -448,7 +448,7 @@ public:
     int highlight_id_354;                     // +0x354 highlighted object id
     char pad_358[0x360 - 0x358];
     int f360;                     // +0x360
-    char pad_364[0x368 - 0x364];
+    class TMessagePanel* message_364;   // +0x364 the game screen's message line (set by 0x4D70C0)
     struct ViewAnimNode* anims_368; // +0x368 animation overlay list
     struct ViewFlash* flash_36c;  // +0x36C flash records (0x5D3AA0)
     int num_flash_370;            // +0x370

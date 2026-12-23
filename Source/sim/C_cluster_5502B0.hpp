@@ -13,10 +13,11 @@
 #include "ui/C_vt621200.hpp"   // folded: T5502B0Type, T5502B0UType
 // The unit object handed to the lists (type +0x08, tile position +0x38/+0x3C).
 struct T5502B0Unit {
-    int f0;
+    PTRINT f0;
     int id_4;                     // +0x04
+    NPAD(8, 4)
     RGE_Master_Static_Object* type_8;          // +0x08
-    char pad_0c[0x38 - 0x0c];
+    char pad_0c[PAD(0x38 - 0x0c, 72)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
 };

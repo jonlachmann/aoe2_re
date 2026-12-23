@@ -94,7 +94,7 @@ public:
     virtual int Contains_CC(int x, int y);                               // +0xCC point-in-panel test
     virtual void SetFocus_D0(int on);                                    // +0xD0 focus
     virtual void SetTabLinks_D4(TPanel* prev, TPanel* next);        // +0xD4 tab links
-    virtual void slot54_4A1FF0(TPanel** list, short n);        // +0xD8 link a tab ring
+    virtual void SetTabRing_4A1FF0(TPanel** list, short n);     // +0xD8 link a tab ring
     virtual unsigned char HelpAt_DC(char** text, int* id, int x, int y); // +0xDC help text at point (0x4A21D0)
     virtual void slot_56();
     virtual int AllOk_E4();                                           // +0xE4 all children ok (0x4A22A0)

@@ -1969,7 +1969,7 @@ void TPanel::SetChildOrder_4A1EA0(TPanel* child,
 // 0x4A1FF0 — link a ring of n panels: each gets (previous, next) through
 // slot +0xD4, wrapping at both ends. `this` is unused (`ret 8`).
 MATCH_FUNC(0x4A1FF0)
-void __stdcall sub_4A1FF0(TPanel** list, short n)
+void TPanel::SetTabRing_4A1FF0(TPanel** list, short n)
 {
     for (int i = 0; i < n; i++)
     {

@@ -26,9 +26,9 @@ public:
 #include "ui/C_vt621200.hpp"   // folded: T541250Master, T5415A0Master
 class T541250Target {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     RGE_Master_Static_Object* master_08;     // +0x08
-    char pad_0c[0x38 - 0x0c];
+    char pad_0c[PAD(0x38 - 0x0c, 72)];
     float x_38, y_3c, z_40;       // +0x38
 };
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
@@ -340,9 +340,9 @@ public:
 #include "ui/C_vt621200.hpp"   // folded: T542410Master
 class T542410Unit {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     RGE_Master_Static_Object* master_08;     // +0x08
-    char pad_0c[0x44 - 0x0c];
+    char pad_0c[PAD(0x44 - 0x0c, 84)];
     float carry_44;               // +0x44
     char pad_48[0x4c - 0x48];
     short res_4c;                 // +0x4C

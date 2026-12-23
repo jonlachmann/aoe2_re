@@ -42,7 +42,7 @@ extern int g_ver_1_01_652acc;
 // built by 0x422460 and released by the folded 0x462F00 body.
 class T464AF0Cpn {
 public:
-    char pad_000[0x20c];
+    char pad_000[PAD(0x20c, 528)];
     T464AF0Cpn(char* fname);
 };
 typedef void (__cdecl *Fn4378C0_2)(int a1, int a2);

@@ -230,11 +230,11 @@ struct DmTerrain {                // 0x1A0 bytes, array at map +0x8C
 };
 
 struct DmMap {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 152)];
     DmTerrain terrain_8c[32];     // +0x8C
-    char pad_348c[0x8e8c - 0x348c];
+    char pad_348c[PAD(0x8e8c - 0x348c, 23424)];
     DmTile** rows_8e8c;           // +0x8E8C
-    char pad_8e90[0x8ecd - 0x8e90];
+    char pad_8e90[PAD(0x8ecd - 0x8e90, 73)];
     unsigned char all_visible_8ecd; // +0x8ECD
     unsigned char explored_8ece;  // +0x8ECE
 };

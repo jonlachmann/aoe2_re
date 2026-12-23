@@ -178,7 +178,7 @@ public:
     virtual char VA4(int type, float fx, float fy, float a4, int a5);
     char pad_04[0x74 - 4];
     S4C4Type** types_74;         // +0x74
-    char pad_78[0xa8 - 0x78];
+    char pad_78[PAD(0xa8 - 0x78, 88)];
     S4C4Attrs* attrs_a8;         // +0xA8
     int Get_48F970();
 };

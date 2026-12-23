@@ -655,7 +655,7 @@ public:
 
 #include "ui/C_cluster_4A6990.hpp"   // folded: T48E5C0Node, TUGA8
 #include "game/T5E2CF0Obj1E4.hpp"   // world +0x1E4 formation planner
-struct TUGEffect { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
+struct TUGEffect { char pad_00[PAD(0xd0, 236)]; int count_d0; char pad_d4[PAD(4, 8)]; int* ids_d8; };
 class TUGMaster2 { public: char pad_00[PAD(0x6d, 157)]; char byte_6d; };
 class TUnitFC {
 public:

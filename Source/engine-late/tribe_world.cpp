@@ -77,7 +77,7 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T5CC840Player, TTribeLoadedPlayer, Fg5CCPlayer
-struct TTribe6CView { char pad_00[0x1050]; char* scenario_1050; };  // obj_6c +0x1050
+struct TTribe6CView { char pad_00[PAD(0x1050, 4192)]; char* scenario_1050; };  // obj_6c +0x1050
 
 // 0x5C85D0 — tribe world constructor: base world ctor 0x5E28B0, vtable
 // 0x62C9CC, default rates (rdata 0x62C984..) and limits. Written as a
@@ -163,9 +163,9 @@ public:
     virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual void v1c();
     virtual T5C9790Type* Clone_020();
-    char pad_04[0x10];
+    char pad_04[PAD(0x10, 24)];
     short s_14;                 // +0x14
-    char pad_16[0x40];
+    char pad_16[PAD(0x40, 100)];
     char b_56;                  // +0x56
 };
 struct T5C9790TypeId { char pad_00[0x10]; short id_10; };
@@ -182,7 +182,7 @@ public:
     T5C9790TypeId* type_08;     // +0x08
 };
 struct T5C9790List { int f00; T5C9790Obj** items_4; int count_8; };
-struct T5C9790Entry { char pad_00[0x18]; short count_18; char pad_1a[2]; T5C9790Type** types_1c; char pad_20[8]; char b_28; };
+struct T5C9790Entry { char pad_00[PAD(0x18, 28)]; short count_18; char pad_1a[PAD(2, 2)]; T5C9790Type** types_1c; char pad_20[PAD(8, 16)]; char b_28; };
 class T5C9790Player {
 public:
     char pad_00[0x74];
@@ -262,7 +262,7 @@ class T5CA7E0Obj2A0b { public: T5CA7E0Obj2A0b(); char pad_00[PAD(0x10, 32)]; }; 
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
 #include "engine-late/T5CA7E0List.hpp"   // T5CA7E0List
 #include "engine-late/T5CA7E0Player.hpp"   // T5CA7E0Player
-struct T5CA7E0Civ { char pad_00[0x24]; float* attr_24; char pad_28[0x2c - 0x28]; short w_2c; };
+struct T5CA7E0Civ { char pad_00[PAD(0x24, 48)]; float* attr_24; char pad_28[0x2c - 0x28]; short w_2c; };
 class T5CA7E0Obj58 { public: virtual void v0(); virtual void v1(); virtual void Give_08(short id, T5CA7E0Player* p); };
 #include "types/game/C_cluster_43D450.h"   // folded: T5CA7E0Sim
 #include "types/ui/C_cluster_4873F0.h"

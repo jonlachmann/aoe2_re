@@ -79,10 +79,10 @@ extern "C" int __cdecl _findnext(int h, Find_464AF0* fd);
 // bail out when the index is negative.
 
 MATCH_FUNC(0x463320)
-TPlayerProfile* TPlayerProfile::Init_463320(int fd, int a2, int a3, int version)
+TPlayerProfile::TPlayerProfile(int fd, char** tables, int count, int version)
 {
-    campaign_count_110 = a3;
-    campaigns_114 = a2;
+    campaign_count_110 = count;
+    campaigns_114 = (PTRINT)tables;
     field_104 = -1;
     sub_4BE980(fd, name_00, 0xff);
     sub_4BE980(fd, &profile_id_118, 4);
@@ -218,20 +218,19 @@ TPlayerProfile* TPlayerProfile::Init_463320(int fd, int a2, int a3, int version)
         }
         field_124 = 3;
     }
-    return this;
 }
 
 MATCH_FUNC(0x463AC0)
-TPlayerProfile* TPlayerProfile::Init_463AC0(char* name, int a2, int a3, int a4)
+TPlayerProfile::TPlayerProfile(char* name, int id, char** tables, int count)
 {
     strcpy(name_00, name);
     selected_100 = -1;
     field_104 = -1;
     count_108 = 0;
     items_10c = 0;
-    campaign_count_110 = a4;
-    campaigns_114 = a3;
-    profile_id_118 = a2;
+    campaign_count_110 = count;
+    campaigns_114 = (PTRINT)tables;
+    profile_id_118 = id;
     slot_134 = (T463320Slot*)new_5F8F60(sizeof(T463320Slot));
     slot_138 = (T463320Slot*)new_5F8F60(sizeof(T463320Slot));
     slot_134->field_00 = 1;
@@ -289,7 +288,6 @@ TPlayerProfile* TPlayerProfile::Init_463AC0(char* name, int a2, int a3, int a4)
     field_124 = 3;
     b_13d = 0;
     b_13e = 0;
-    return this;
 }
 
 // 0x463D60 — release the progress records and both slot blocks.

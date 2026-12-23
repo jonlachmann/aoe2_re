@@ -648,6 +648,8 @@ static inline TSound_Driver* Snd_4F6610() { return g_game_6645c4->soundManager_9
 // team-number blocks as inlines, inline setters / getters at every site, dead tests of each buffer): 6 at best. In
 // about 1400 of them checked for it, `this` reached the original's slot 3 times, each through a spilled counter that
 // adds a slot and code the original does not have.
+// 2026-12-23 wave 12, agent CC (6): class table 0x6258F8 checked: 93 slots as here, and the 11 virtuals named with an address sit at their
+// slots. The vs_N placeholders are not compared by name.
 WIP_FUNC(0x4F4920)
 C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 {
@@ -3309,7 +3311,7 @@ void TRIBE_Screen_MP_Setup::SetTabRing_4FC3B0()
         list[0] = start_btn_ac8;
         list[1] = cancel_btn_ad4;
         list[2] = settings_btn_a10;
-        slot54_4A1FF0(list, 3);
+        SetTabRing_4A1FF0(list, 3);
         SetCurrChild_4A1DD0(start_btn_ac8);
         return;
     }
@@ -3318,13 +3320,13 @@ void TRIBE_Screen_MP_Setup::SetTabRing_4FC3B0()
         list[1] = start_btn_ac8;
         list[2] = cancel_btn_ad4;
         list[3] = settings_btn_a10;
-        slot54_4A1FF0(list, 4);
+        SetTabRing_4A1FF0(list, 4);
         SetCurrChild_4A1DD0(chat_input_a00);
         return;
     }
     list[1] = ready_btn_adc;
     list[2] = cancel_btn_ad4;
-    slot54_4A1FF0(list, 3);
+    SetTabRing_4A1FF0(list, 3);
     SetCurrChild_4A1DD0(chat_input_a00);
 }
 

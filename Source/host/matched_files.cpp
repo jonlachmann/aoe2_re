@@ -369,28 +369,43 @@ static int NextData(Search* s, void* out, int name_offset)
     return 0;
 }
 
+// Handles are small numbers: some callers keep them in an int.
+static std::vector<Search*> g_searches;
+
 long FindFirstData(const char* spec, void* out, int name_offset)
 {
     Search* s = Start(spec);
     if (!s)
         return -1;
     NextData(s, out, name_offset);
-    return (long)s;
+    size_t i = 0;
+    while (i < g_searches.size() && g_searches[i])
+        i++;
+    if (i == g_searches.size())
+        g_searches.push_back(0);
+    g_searches[i] = s;
+    return (long)i + 1;
 }
 
-// the game never calls _findclose: the search is freed when it runs out
+// The game never calls _findclose, so a search is freed when it runs out; one that is dropped
+// earlier stays, as it does in the original.
 int FindNextData(long h, void* out, int name_offset)
 {
-    if (h == -1 || h == 0)
+    Search* s = h > 0 && h <= (long)g_searches.size() ? g_searches[h - 1] : 0;
+    if (!s)
         return -1;
-    int r = NextData((Search*)h, out, name_offset);
-    if (r == -1)
-        std::vector<Found>().swap(((Search*)h)->files);
+    int r = NextData(s, out, name_offset);
+    if (r == -1) {
+        delete s;
+        g_searches[h - 1] = 0;
+    }
     return r;
 }
 
 long findfirst_5FEB15(const char* spec, void* out) { return FindFirstData(spec, out, 20); }
 int findnext_5FEBDF(long h, void* out) { return FindNextData(h, out, 20); }
+extern "C" long _findfirst(const char* spec, void* out) { return FindFirstData(spec, out, 20); }
+extern "C" int _findnext(int h, void* out) { return FindNextData(h, out, 20); }
 
 // ---- Win32
 struct HostHandle {

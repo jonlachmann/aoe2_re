@@ -174,7 +174,7 @@ int C_vt61F71C::Setup_44C870(TPanel* parent, char* pic, int pal, int w, int h, c
         esc->hotkeyAlt_2b4 = 0;
         break;
     }
-    slot54_4A1FF0((TPanel**)buttons_808, n);
+    SetTabRing_4A1FF0((TPanel**)buttons_808, n);
     SetCurrChild_4A1DD0(buttons_808[0]);
     return 1;
 }

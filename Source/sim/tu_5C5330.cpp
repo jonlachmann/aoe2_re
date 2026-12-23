@@ -71,12 +71,12 @@ public:
     virtual char Cmd_E8(RGE_Action_Object* o);                           // +0xE8
     virtual bool Path_EC(unsigned char n, float* xs, float* ys);  // +0xEC
     virtual char Cmd_F0(float x, float y);                        // +0xF0
-    char pad_04[0x74 - 4];
+    char pad_04[PAD(0x74 - 4, 184)];
     class G73C0Type** types_74;   // +0x74
     struct G66F0List* sel_78;     // +0x78 selection list
-    char pad_7c[0x9c - 0x7c];
+    char pad_7c[PAD(0x9c - 0x7c, 36)];
     int id_9c;                    // +0x9C player id
-    char pad_a0[0x168 - 0xa0];
+    char pad_a0[PAD(0x168 - 0xa0, 252)];
     float x_168;                  // +0x168 view position
     float y_16c;                  // +0x16C
     char pad_170[0x1a4 - 0x170];
@@ -253,10 +253,11 @@ extern "C" int __cdecl abs(int v);
 // 0x5C7A00 — C_vt62C7CC (main view) hit list: the RGE_View hits (0x5D9B00) plus,
 // when room is left, the object near (x, y) (0x5C7AB0) at level 4 prio 10.
 struct G7AB0Obj {
-    int f0;
+    PTRINT f0;
     int id_4;               // +0x04
+    NPAD(8, 4)
     RGE_Master_Static_Object* type_8;      // +0x08
-    char padc[0x38 - 0xc];
+    char padc[PAD(0x38 - 0xc, 72)];
     float x_38;             // +0x38
     float y_3c;             // +0x3c
 };

@@ -1010,7 +1010,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         tab[n++] = s->btn_1c74;
     if (s->civs_1cd4 && n < 9)
         tab[n++] = (TPanel*)s->civs_1cd4;
-    s->TPanel::slot54_4A1FF0(tab, n);
+    s->TPanel::SetTabRing_4A1FF0(tab, n);
     if (s->player_814) {
         s->fe10 = s->player_814->view_x_168;
         s->fe14 = s->player_814->view_y_16c;
@@ -2842,6 +2842,10 @@ static inline int Top_455D00(TribeTechHelpScreen* s, int i, int cur)
 // 2026-12-23 wave 12, sweep lead (12, unchanged): the lead at 6 is wrong, it stores 0 instead of the group number. Two residues
 // are left and no body has both right: the zero register at the last loop's test, and h + t formed before `t < 0`. A helper that
 // returns found (with `if (!found) t = -1`) gives the second one and the original's block layout, but at 21.
+// 2026-12-23 wave 12, agent Y (12, unchanged): about 12000 more bodies. Slots: the original has the start index i before h, so i
+// needs 5 memory references (h has 4). Zero register, start index copy and both -1 arms come together at 6, but only with a second
+// `t < 0` test after the helper's -1 has been tested, which nobody writes; h + t is still formed after the test there. h + t before
+// the test needs b changed again in the block that finds the column (13); i then has 4 references and swaps slots with h.
 WIP_FUNC(0x455D00)
 void TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -4085,6 +4089,9 @@ void TribeTechHelpScreen::DrawLines_458120()
 // x + w + 2 at each FillRect but keeps y - 2 and bottom + 1 in slots. Every form with x as a named variable, struct
 // member, array element, reference or inline parameter shares them; only x as a sum of two named parts recomputes
 // (section 2), and the parts then take registers. About 6000 bodies, best 396 (noise).
+// 2026-12-23 wave 12, agent Y (398, unchanged): x loaded before y, bottom = y + h before the first FillRect, x + w + 1 named and
+// nx + w / 2 spelled out give the exact size and are closer with registers masked (223 lines against 264), but score 429. Prioscan
+// on that body: nx above ny and item above x gives 283. x, bottom, nx and nc declared once for the function: 387, same structure.
 WIP_FUNC(0x458960)
 void TribeTechHelpScreen::DrawHighlight_458960()
 {
@@ -4455,6 +4462,9 @@ done:
 // block, hy = 0 stands before the kind test, the x test of the second loop spells the sum out and y0 + height is not named.
 // Left: colour order (loop 1's cell pointer edx, ours esi; loop 2's eax, ours edi), and the original computes both y0 + height
 // sums before the tests (naming them gives 71). About 11000 bodies.
+// 2026-12-23 wave 12, agent Y (66, unchanged): flags shared by both loops or not, cleared at six places, x0 / y0 / y1 shared, offset
+// sums grouped or named, order of the tests: about 5000 bodies, nothing below 70. Best by structure (registers masked): 33 lines
+// against 37 here, at 73.
 WIP_FUNC(0x4596A0)
 PTRINT TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 {

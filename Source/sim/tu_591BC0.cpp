@@ -23,9 +23,9 @@ void __cdecl sub_4BEBD0(int fd, void* p, int n);           // write
 // tables.
 
 struct T5940C0Civ {
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 28)];
     short count_18;               // +0x18
-    char pad_1a[2];
+    char pad_1a[PAD(2, 2)];
     int* avail_1c;                // +0x1C
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T5940C0World
@@ -38,9 +38,9 @@ struct T5940C0Proto {
 struct T5940C0Player {
     char pad_00[0x74];
     T5940C0Proto** masters_74;    // +0x74
-    char pad_78[0x155 - 0x78];
+    char pad_78[PAD(0x155 - 0x78, 277)];
     unsigned char civ_155;        // +0x155
-    char pad_156[0x102c - 0x156];
+    char pad_156[PAD(0x102c - 0x156, 3978)];
     T59C600Tech* tech_102c;       // +0x102C
 };
 class Cv_5940C0 : public C_cluster_5942E0 {

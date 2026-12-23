@@ -66,7 +66,7 @@ struct TMap492040 {
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T48F860World, TWorld492040
 struct TOwner492040 {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     RGE_Game_World* world;          // +0x8C
 };
 // Movement record at [this+0x110]: position + per-time velocity.
@@ -251,7 +251,7 @@ public:
     int M_46C690(int player);
 };
 struct T48F860Owner {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     RGE_Game_World* world_8c;       // +0x8C
 };
 

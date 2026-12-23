@@ -409,7 +409,7 @@ extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
 
 static inline int Usable_4EF220(T6251Ctl* c)
 {
-    return c->active_6c && !c->f_2c8;
+    return c->active_6c && !((TButtonPanel*)c)->disabled_2c8;
 }
 
 
@@ -1486,8 +1486,8 @@ int TRIBE_Screen_Main_Menu::M_4EDC70()
         }
     }
     TRIBE_Game* gm = g_game_6645c4;
-    if (*(int*)((char*)field_8f8 + 0x6c) != 0)
-        ((T6251Slots*)copyright_7fc)->Vt_05(0);
+    if (field_8f8->active_6c != 0)
+        copyright_7fc->SetActive_14(0);
     TRIBE_Game* gt = g_game_6645c4;
     if (gt->active_200 == 0)
         gt->Hook_421EC0();
@@ -2028,7 +2028,7 @@ int TRIBE_Screen_Main_Menu::ZonePanel_4EEFC0()
     field_8f4->SetActive_14(0);
     zone_text_8d0->SetActive_14(1);
     findfirst_5FEB15(browser_path_b07, fd);
-    submenu_854[0]->SetRect_1C(0x1dc, 0x168, 0x104, 0x28);
+    submenu_854[0]->SetFixedPos_1C(0x1dc, 0x168, 0x104, 0x28);
     submenu_854[0]->SetTextId_4AF720_4AF720(0, 0x2545);
     submenu_854[0]->SetNotifyIds_4AF4B0(0, 0x10, 0);
     SetHelp_4A6520((T6251Btn*)submenu_854[0], 0x795e, -1);
@@ -2087,13 +2087,13 @@ int TRIBE_Screen_Main_Menu::Setup_4EF220()
     g_game_6645c4->SetInt_5B4530(0);
     title_8fc->SetTextId_F8(0x251c);
     title_8fc->SetActive_14(1);
-    submenu_854[0]->SetRect_1C(0x1dc, 0x58, 0x104, 0x28);
-    submenu_854[1]->SetRect_1C(0x1dc, 0x99, 0x104, 0x28);
-    submenu_854[2]->SetRect_1C(0x1dc, 0xcb, 0x104, 0x28);
-    submenu_854[3]->SetRect_1C(0x1dc, 0xfd, 0x104, 0x28);
-    submenu_854[4]->SetRect_1C(0x1dc, 0x13e, 0x104, 0x28);
-    submenu_854[5]->SetRect_1C(0x1dc, 0x170, 0x104, 0x28);
-    submenu_854[6]->SetRect_1C(0x1dc, 0x1b1, 0x104, 0x28);
+    submenu_854[0]->SetFixedPos_1C(0x1dc, 0x58, 0x104, 0x28);
+    submenu_854[1]->SetFixedPos_1C(0x1dc, 0x99, 0x104, 0x28);
+    submenu_854[2]->SetFixedPos_1C(0x1dc, 0xcb, 0x104, 0x28);
+    submenu_854[3]->SetFixedPos_1C(0x1dc, 0xfd, 0x104, 0x28);
+    submenu_854[4]->SetFixedPos_1C(0x1dc, 0x13e, 0x104, 0x28);
+    submenu_854[5]->SetFixedPos_1C(0x1dc, 0x170, 0x104, 0x28);
+    submenu_854[6]->SetFixedPos_1C(0x1dc, 0x1b1, 0x104, 0x28);
     submenu_854[0]->SetTextId_4AF720_4AF720(0, 0x2408);
     submenu_854[1]->SetTextId_4AF720_4AF720(0, 0x240a);
     submenu_854[2]->SetTextId_4AF720_4AF720(0, 0x240c);
@@ -2187,10 +2187,10 @@ int TRIBE_Screen_Main_Menu::MultiplayerPanel_4EF780()
     }
     title_8fc->SetTextId_F8(0x251d);
     title_8fc->SetActive_14(1);
-    submenu_854[0]->SetRect_1C(0x1f5, 0xb3, 0xc8, 0x28);
-    submenu_854[1]->SetRect_1C(0x20e, 0x17b, 0x96, 0x28);
-    submenu_854[2]->SetRect_1C(0x1c5, 0x1b4, 0x96, 0x28);
-    submenu_854[3]->SetRect_1C(0x261, 0x1b4, 0x96, 0x28);
+    submenu_854[0]->SetFixedPos_1C(0x1f5, 0xb3, 0xc8, 0x28);
+    submenu_854[1]->SetFixedPos_1C(0x20e, 0x17b, 0x96, 0x28);
+    submenu_854[2]->SetFixedPos_1C(0x1c5, 0x1b4, 0x96, 0x28);
+    submenu_854[3]->SetFixedPos_1C(0x261, 0x1b4, 0x96, 0x28);
     submenu_854[0]->SetText_4AF510_4AF510(0, GetString_4A2180(0x2411));
     submenu_854[1]->SetText_4AF510_4AF510(0, GetString_4A2180(0x2412));
     submenu_854[2]->SetText_4AF510_4AF510(0, GetString_4A2180(0x2413));
@@ -2214,7 +2214,7 @@ int TRIBE_Screen_Main_Menu::MultiplayerPanel_4EF780()
             goto found;
     }
     submenu_854[3]->SetActive_14(0);
-    submenu_854[2]->SetRect_1C(0x20e, 0x1b4, 0x96, 0x28);
+    submenu_854[2]->SetFixedPos_1C(0x20e, 0x1b4, 0x96, 0x28);
 found:
     SetHelp_4A6520((T6251Btn*)service_list_9e8, 0x794a, -1);
     SetHelp_4A6520((T6251Btn*)game_list_8e8, 0x794c, -1);
@@ -2250,9 +2250,9 @@ int TRIBE_Screen_Main_Menu::EditorPanel_4EFB00()
     T6251Ctl* list[12];
     title_8fc->SetTextId_F8(0x2520);
     title_8fc->SetActive_14(1);
-    submenu_854[0]->SetRect_1C(0x1dc, 0x58, 0x104, 0x28);
-    submenu_854[1]->SetRect_1C(0x1dc, 0x8a, 0x104, 0x28);
-    submenu_854[2]->SetRect_1C(0x1dc, 0xcb, 0x104, 0x28);
+    submenu_854[0]->SetFixedPos_1C(0x1dc, 0x58, 0x104, 0x28);
+    submenu_854[1]->SetFixedPos_1C(0x1dc, 0x8a, 0x104, 0x28);
+    submenu_854[2]->SetFixedPos_1C(0x1dc, 0xcb, 0x104, 0x28);
     submenu_854[0]->SetTextId_4AF720_4AF720(0, 0x242e);
     submenu_854[1]->SetTextId_4AF720_4AF720(0, 0x242f);
     submenu_854[2]->SetTextId_4AF720_4AF720(0, 0x2431);
@@ -2283,11 +2283,11 @@ void TRIBE_Screen_Main_Menu::AboutPanel_4EFCA0()
 {
     about_text_9a4->SetTextId_F8(0x2524);
     about_text_9a4->SetActive_14(1);
-    about_text_9a4->SetRect_1C(0x1b5, 0x27, 0x162, 0x1a4);
+    about_text_9a4->SetFixedPos_1C(0x1b5, 0x27, 0x162, 0x1a4);
     title_8fc->SetActive_14(0);
     field_9a0->SetActive_14(0);
     field_8f4->SetActive_14(0);
-    submenu_854[0]->SetRect_1C(0x212, 0x22a, 0xf0, 0x28);
+    submenu_854[0]->SetFixedPos_1C(0x212, 0x22a, 0xf0, 0x28);
     submenu_854[0]->SetTextId_4AF720_4AF720(0, 0x2523);
     submenu_854[0]->SetNotifyIds_4AF4B0(0, 0x12, 0);
     submenu_854[0]->SetActive_14(1);
@@ -2320,7 +2320,7 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
     {
     title_8fc->SetActive_14(0);
     about_text_9a4->SetActive_14(0);
-    about_text_9a4->SetRect_1C(0x1b5, 0x44, 0x162, 0x18b);
+    about_text_9a4->SetFixedPos_1C(0x1b5, 0x44, 0x162, 0x18b);
     field_8f4->SetActive_14(0);
     int i;
     for (i = 0; i < 19; i++)
@@ -2712,7 +2712,7 @@ void TRIBE_Screen_Main_Menu::SetTabRing_4F0F70(int a1)
     EnableRowButton_4F22F0(submenu_854[0], a1 == 0);
     list[0] = service_list_9e8;
     int n = 1;
-    if (!submenu_854[0]->f_2c8) {
+    if (!((TButtonPanel*)submenu_854[0])->disabled_2c8) {
         list[1] = submenu_854[0];
         n = 2;
     }

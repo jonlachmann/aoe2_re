@@ -311,17 +311,17 @@ class TPlayer6299;
 
 class TWorld6299 {
 public:
-    char pad0[0x10];
+    char pad0[PAD(0x10, 24)];
     unsigned int time_10;          // +0x10
     char pad14[0x29 - 0x14];
     char f29;                      // +0x29
-    char pad2a[0x48 - 0x2a];
+    char pad2a[PAD(0x48 - 0x2a, 54)];
     short numPlayers_48;           // +0x48
     short pad4a;
     TPlayer6299** players_4c;      // +0x4c
-    char pad50[0x11c - 0x50];
+    char pad50[PAD(0x11c - 0x50, 304)];
     int f11c;                      // +0x11c
-    char pad120[0x216 - 0x120];
+    char pad120[PAD(0x216 - 0x120, 298)];
     unsigned char f216;            // +0x216
 };
 
@@ -380,9 +380,9 @@ public:
     virtual void wc8();
     virtual void VCC(int slot, float v);
     int F_48F970();
-    char pad4[0x8c - 4];
+    char pad4[PAD(0x8c - 4, 160)];
     TWorld6299* world_8c;          // +0x8c
-    char pad90[0x9c - 0x90];
+    char pad90[PAD(0x9c - 0x90, 24)];
     int id_9c;                     // +0x9c
 };
 

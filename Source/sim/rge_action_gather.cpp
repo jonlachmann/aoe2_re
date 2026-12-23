@@ -24,9 +24,9 @@ extern float g_save_version_6611fc;
 #include "app/C_vt61CAB4.hpp"
 #include "sim/rge_action_gather_tribe_action_trade_shared.hpp"   // P403DE0, U403DE0, I403FC0, N403FC0, P403FC0
 struct O403DE0 {                  // target object
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     struct { char pad_00[0x16]; short field_16; }* master_08;   // +0x08
-    char pad_0c[0x38 - 0x0c];
+    char pad_0c[PAD(0x38 - 0x0c, 72)];
     float field_38;               // +0x38
     float field_3c;               // +0x3C
     float field_40;               // +0x40

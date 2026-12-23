@@ -121,7 +121,7 @@ done
 PLATFORM=""; SDL_LIBS=""
 rm -f "$B"/platform_*.o "$B"/platform_*.ll
 for d in "${SDL3:-}" /opt/homebrew /usr/local /usr; do
-  [ -n "$d" ] && [ -f "$d/include/SDL3/SDL.h" ] && { SDL3=$d; PLATFORM="window video text edit audio mp3 net"; break; }
+  [ -n "$d" ] && [ -f "$d/include/SDL3/SDL.h" ] && { SDL3=$d; PLATFORM="window video text edit audio net"; break; }
 done
 if [ -n "$PLATFORM" ]; then
   SDL_LIBS="-L$SDL3/lib -lSDL3 -lfreetype -Wl,-rpath,$SDL3/lib"
@@ -193,7 +193,7 @@ probe_extra() {  # probe_extra PROBE.cpp TAG [--globals] SETOBJS...: echo extra 
   echo "$ex $B/probe_stub_$tag.po"
 }
 # shellcheck disable=SC2086
-EXTRA1=$(probe_extra "$R/Scripts/matched_probe.cpp" self $SELF)
+EXTRA1=$(probe_extra "$R/Scripts/matched_probe.cpp" self "$B/matched_guest_image.o" $SELF)
 # shellcheck disable=SC2086
 if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -Wl,-no_pie \
     -I"$R/Source" "$B/matched_guest_image.o" $SELF $EXTRA1 "$R/Scripts/matched_probe.cpp" -o "$B/probe" 2>"$B/link.err"; then

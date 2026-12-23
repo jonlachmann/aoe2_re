@@ -548,14 +548,14 @@ struct S576120Find {
 
 class S576120 {
 public:
-    char pad_00[0xf4];
+    char pad_00[PAD(0xf4, 256)];
     S576120Find* f4_;      // +F4
     S576120Arr a;          // +F8
     S576120Arr b;          // +108
-    char pad_118[0xa14 - 0x118];
+    char pad_118[PAD(0xa14 - 0x118, 2372)];
     int a14;               // +A14
     int a18;               // +A18
-    char pad_a1c[0xcd8 - 0xa1c];
+    char pad_a1c[PAD(0xcd8 - 0xa1c, 756)];
     int types[4];          // +CD8
     char pad_ce8[0xea0 - 0xce8];
     int cur;               // +EA0

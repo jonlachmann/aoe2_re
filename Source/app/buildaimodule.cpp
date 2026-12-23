@@ -143,9 +143,9 @@ typedef void (__cdecl* FnLog15_40B060)(BuildAIModule* m, char* fmt, int a1, char
 // tail of the +0xF0 list.
 class T40B1A0Type {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     char* name_08;                // +0x08
-    char pad_0c[0x34 - 0xc];
+    char pad_0c[PAD(0x34 - 0xc, 60)];
     float radius_x_34;            // +0x34
     float radius_y_38;            // +0x38
 };

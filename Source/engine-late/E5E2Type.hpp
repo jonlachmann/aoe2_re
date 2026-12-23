@@ -3,6 +3,6 @@
 #pragma once
 
 struct E5E2Type {
-    char pad_00[0x72];
+    char pad_00[PAD(0x72, 162)];
     short id_72;                  // +0x72
 };

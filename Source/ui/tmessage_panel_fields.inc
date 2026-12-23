@@ -32,5 +32,5 @@
     int soundId_384;                // +0x384 sound id (-1 = none)
     char pad_388[4];
     TQueuedMessage* chainHead_38c;           // +0x38C chain head
-    int field_390;                // +0x390
-    int field_394;                // +0x394
+    PTRINT field_390;                // +0x390
+    PTRINT field_394;                // +0x394

@@ -3964,6 +3964,8 @@ void TRIBE_Player::Flags_5A2640()
 // 2026-12-23 wave 12, agent L (2): only live-range ids are left: with `this`'s third piece given the next free id (2 for 19) in C2 the
 // function is exact. Needed: one freed id less, or one web more, before that piece in the second split round. Reads through inlines (sets
 // of 1-8) and literal / local types, about 4700 bodies: 2.
+// 2026-12-23 wave 12, BB (2): about 7000 more bodies (inlines per use, tests, tails). `short mode` gives the original's reload order but
+// loads 16 bits; the original loads the dword. base before mode also gives it, with other loads at the entry.
 WIP_FUNC(0x5A2800)
 int TRIBE_Player::GetHelp_5A2800(int a1, PTRINT a2, int a3, int a4, int a5, int* cursor, int* help)
 {

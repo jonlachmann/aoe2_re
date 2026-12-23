@@ -4,9 +4,9 @@
 
 struct T4EF220Find {
     unsigned attrib;
-    long time_create;
-    long time_access;
-    long time_write;
-    unsigned long size;
+    int time_create;
+    int time_access;
+    int time_write;
+    unsigned size;
     char name[260];               // +0x14
 };

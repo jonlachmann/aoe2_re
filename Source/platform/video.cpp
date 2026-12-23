@@ -34,6 +34,7 @@ static int g_tex_w, g_tex_h;
 static bool g_dirty;
 static Uint64 g_shown;
 
+static const char* g_shot;   // PlatformShot: the file to save to
 // ---- to the screen
 static void Show()
 {
@@ -78,9 +79,10 @@ static void Show()
     SDL_RenderTexture(r, g_texture, 0, 0);
     // for automated runs: AOE_SHOT=FILE.bmp keeps the latest frame, once a second
     static Uint64 last;
-    const char* shot = getenv("AOE_SHOT");
-    if (shot && g_shown >= last + 1000) {
-        last = g_shown;
+    const char* shot = g_shot ? g_shot : getenv("AOE_SHOT");
+    if (shot && (g_shot || g_shown >= last + 1000)) {
+        if (!g_shot)
+            last = g_shown;
         if (SDL_Surface* s = SDL_RenderReadPixels(r, 0)) {
             SDL_SaveBMP(s, shot);
             SDL_DestroySurface(s);
@@ -93,6 +95,12 @@ static void Show()
 // pumping, so a change also shows itself when the last one is a frame old.
 void PlatformPresent() { if (g_dirty || PlatformEditsBlinked()) Show(); }
 void PlatformRepaint() { g_dirty = true; }
+void PlatformShot(const char* file)
+{
+    g_shot = file;
+    Show();
+    g_shot = 0;
+}
 static void Changed()
 {
     g_dirty = true;

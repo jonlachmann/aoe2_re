@@ -86,7 +86,7 @@ public:
     void Append_566470(int k, int v);
     void Rebuild_567A50(PTRINT player, unsigned int since);
     L_55B520 list_f0;           // +F0
-    int f100;                   // +100
+    PTRINT f100;                   // +100
     int f104;                   // +104
     int a108[40];               // +108
     int f1a8;                   // +1A8
@@ -153,7 +153,7 @@ class T_55AE40 : public B_55B520 {
 public:
     T_55AE40(PTRINT a, int player);
     L_55B520 list_f0;           // +F0
-    int f100;                   // +100
+    PTRINT f100;                   // +100
     int f104;                   // +104
     int a108[40];               // +108
     int f1a8;                   // +1A8
@@ -618,7 +618,7 @@ struct S5606 {
 class Node40B540 {
 public:
     Node40B540(float x, float y, float z, float a4, float a5, float a6, int type, char* name);
-    char pad_00[0x80];
+    char pad_00[PAD(0x80, 144)];
 };
 extern char g_ai_map_grid_7519F0;
 // logic-check 2026-12-16: calls 62/63 = codegen: the original cross-jumps the three name-copy paths into one strncpy (0x5FCB40) call site; ours keeps two
@@ -5037,6 +5037,10 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // the found path (p then has edi as its one neighbour). Guard spellings, inline Grow, hoists (about 2300 bodies): 12.
 // 2026-12-23 wave 12, agent V (12): 1248 bodies with the best update, the count and the return written once per arm (merged
 // copies add references), on both paths: i and di keep their priorities, 12.
+// 2026-12-23 wave 12, agent CC (12): one missing reference that leaves no code. Either #-1 has one more use at or above the fill loop
+// (a probe store of -1 after `int k;` gives 1, the store itself), or `i` is still live at the clamp of the new-record path (probe 2), or
+// `o` in the found path's best update (7). It is not a priority: a neighbour with only edi left sends the i*24 temp to ebp (ralog
+// terms). No natural source found: k == -1 tests, -1 initialisers, found index / flag, inline Grow, about 7000 guard probes.
 WIP_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(RGE_Static_Object* o)
 {

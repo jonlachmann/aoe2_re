@@ -29,17 +29,17 @@ public:
     virtual void TileSeen_50(int x, int y);
     char pad_04[0x34 - 4];
     class VisMap* map_34;         // +0x34 (world)
-    char pad_38[0x4c - 0x38];
+    char pad_38[PAD(0x4c - 0x38, 16)];
     VisPlayer** players_4c;       // +0x4C
-    char pad_50[0x8c - 0x50];
+    char pad_50[PAD(0x8c - 0x50, 80)];
     VisPlayer* world_8c;          // +0x8C
-    char pad_90[0x94 - 0x90];
+    char pad_90[PAD(0x94 - 0x90, 8)];
     short ally_94;                // +0x94
-    char pad_96[0x9c - 0x96];
+    char pad_96[PAD(0x9c - 0x96, 14)];
     int id_9c;                    // +0x9C
     char pad_a0[0xac - 0xa0];
     VisExplore explore_ac;        // +0xAC
-    char pad_ac2[0xfc - 0xac - sizeof(VisExplore)];
+    char pad_ac2[PAD(0xfc - 0xac - sizeof(VisExplore), 76)];
     int shared_fc[9];             // +0xFC
     int seen_120;                 // +0x120 explored mask (0x5DDB50)
     int visible_124;              // +0x124 visible mask
@@ -47,10 +47,10 @@ public:
 };
 class VisMap {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     int w_8;                      // +0x08
     int h_c;                      // +0x0C
-    char pad_10[0x8e8c - 0x10];
+    char pad_10[PAD(0x8e8c - 0x10, 36864)];
     VisTile** rows_8e8c;          // +0x8E8C
     char Sub_47CC40(int x, int y, int* col, int* row);
     char Sub_47CCF0(int x, int y, int* a, int* b, int* c, int* d);

@@ -50,7 +50,7 @@ public:
 // with the player count optionally overridden.
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: T5995D0World
-struct T5995D0Game { char pad_00[0x48]; int seed_48; int pad_4c; int seed_50; };
+struct T5995D0Game { char pad_00[PAD(0x48, 100)]; int seed_48; int pad_4c; int seed_50; };
 class T5995D0Rms {
 public:
     T5995D0Rms(char* name, int id);   // 0x4CBD40
@@ -334,8 +334,9 @@ typedef void (__cdecl* TWorldLogFn)(int log, const char* fmt, int v);
 // 0x599E60 — first object on the (a1,a2) cell whose type id is in the
 // 0x108..0x111 range; 0 when the cell is out of bounds or empty.
 struct S599Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_4;
+    NPAD(8, 4)
     RGE_Master_Static_Object* type_8;                         // +0x08
 };
 

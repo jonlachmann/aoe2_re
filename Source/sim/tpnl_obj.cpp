@@ -27,7 +27,6 @@
 // lines through slot +0xFC: the first carried resource for class 1, attack /
 // armor / range for classes 2 and 10, attack / armor / 0x524320 / range for
 // 3..7 and 9.
-#ifndef MATCHED_NATIVE
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/C_cluster_525610.hpp"
@@ -38,7 +37,6 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);          // sprintf
 extern "C" void __cdecl sub_619860(int pal);
 #include "types/ui/C_cluster_4AD860.h"
-#endif
 
 // 0x524130 — unit-info panel (0x626E04) slot +0xFC: draw stat line `row`:
 // the item icon (frame `icon`, -1 none), then "a", "a+(b-a)", "a/b" or "a%"
@@ -54,7 +52,6 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 
 // 0x524320 — first matching word pair in a small tag list.
 
-#ifndef MATCHED_NATIVE
 // 0x5A7420 — constructor: panel base (0x4A0270), vtable 0x62BC64, keep the
 // config args, clear the object snapshot (no object id -1, poll 500 ms,
 // mode 1), the per-player counters and the 0x29 record flags; base setup
@@ -67,71 +64,10 @@ public:
     C_tpnl_obj_5A7420(PTRINT a1, PTRINT a2, int a3, int a4, int a5, PTRINT a6, PTRINT a7, PTRINT a8, O5AADPlr* a9);
     virtual void Delete_00();
     void M_5A7870(O5AADPlr* p);
-    int field_f8;                 // +0xF8
-    int field_fc;                 // +0xFC
-    int field_100;                // +0x100
-    TShape* field_104;      // +0x104 "health.shp"
-    TShape* field_108;      // +0x108 "itemicon.shp"
-    PTRINT field_10c;                // +0x10C
-    PTRINT field_110;                // +0x110
-    PTRINT field_114;                // +0x114
-    TShape* field_118;      // +0x118 "sundial.shp"
-    TShape* field_11c;      // +0x11C "unithalo.shp"
-    S5ABD60Rec rec[0x29];         // +0x120
-    int f82c;                     // +0x82C
-    int f830;                     // +0x830
-    int f834;                     // +0x834
-    int f838[5];                  // +0x838
-    int f84c;                     // +0x84C
-    int f850;                     // +0x850
-    int f854;                     // +0x854
-    int f858;                     // +0x858
-    unsigned long f85c;           // +0x85C
-    unsigned long f860;           // +0x860
-    char b864;                    // +0x864
-    char pad_865[3];
-    int f868;                     // +0x868
-    char pad_86c[4];
-    short w870;                   // +0x870
-    char pad_872[2];
-    float f874;                     // +0x874
-    char b878;                    // +0x878
-    char pad_879[3];
-    float f87c;                     // +0x87C
-    char pad_880[0x88c - 0x880];
-    float f88c;                     // +0x88C
-    short w890, w892, w894;       // +0x890
-    char pad_896[2];
-    float f898;                     // +0x898
-    float f89c;                     // +0x89C
-    short w8a0, w8a2, w8a4;       // +0x8A0
-    char b8a6;                    // +0x8A6
-    char pad_8a7[0x90a - 0x8a7];
-    char b90a;                    // +0x90A
-    char pad_90b;
-    float f90c;                     // +0x90C
-    float f910;                     // +0x910
-    int f914;                     // +0x914
-    int f918;                     // +0x918
-    char b91c;                    // +0x91C
-    char pad_91d[3];
-    int f920;                     // +0x920
-    char pad_924[4];
-    char b928;                    // +0x928
-    char pad_929[3];
-    int f92c[9];                  // +0x92C
-    int f950;                     // +0x950
-    char b954, b955, b956;        // +0x954
-    char pad_957;
-    short w958;                   // +0x958
-    char pad_95a[2];
-    int f95c;                     // +0x95C
-    float f960;                     // +0x960
-    short w964;                   // +0x964
+#include "sim/tribe_panel_object_fields.inc"
 };
 
 #include "sim/C_tpnl_obj_5A77A0.hpp"   // C_tpnl_obj_5A77A0
-#endif
 
 class Td5a77a0 {
 public:
@@ -164,11 +100,9 @@ typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
 // for players 1..8 that exist, one row 14 px apart: the name (0x42DB70 of the
 // comm object 0x664520) in the player's colour (+0x158 +0x04 index) and the
 // score (+0x84 0x4A2060) right-aligned through DrawTextA.
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
-class T5A9040Color { public: char pad_0[4]; int index_4; };
+class T5A9040Color { public: char pad_0[PAD(4, 8)]; int index_4; };
 #include "ui/C_vt622368.hpp"   // folded: O5AADPe, T5A9040Plr
-#endif
 
 // 0x5A92C0 — slot +0xF8: stat row `row` (0..3) of the object panel: the
 // itemicon frame `icon`, the value text by mode (0 "%d" a; 1 a[+bonus];
@@ -188,14 +122,12 @@ typedef int (__cdecl *Sprintf5A9580)(char* dst, const char* fmt, double v);
 // x, 0x65 train / 0x7C / 0x7D build unit type x) at y percent: the item's
 // button (0x5ABB40, id -1), the progress bar frame (sundial +0x118, frame
 // count*y/100) and "<verb> - y%" plus the item name through GDI.
-#ifndef MATCHED_NATIVE
 #include "types/sim/T59C600Tech.h"
 #include "sim/T5A9780Wld.hpp"   // T5A9780Wld
 class T5A9780Scr { public: PTRINT Get_4E8530(); PTRINT Get_4E8550(); };
 static inline T5A9780Wld* W_5A9780() { return (T5A9780Wld*)g_game_6645c4->world_41C; }
 class T5A9780Plr { public: char pad_0[0x74]; TRIBE_Master_Building_Object** f74; };
 typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b);
-#endif
 
 // 0x5A9C40 — production-queue page: the queued items (+0x1E4 count, 0x530F40
 // type per slot, newest drawn first, at most 40, or 19 for an own building
@@ -204,7 +136,6 @@ typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b)
 // the second row `step` px apart (squeezed past `per`), numbered "%d" in white
 // when squeezed; then the sundial progress frame (or 0x507F/0x5080 for states
 // 4/0x20) and "<verb> - y%" plus the item name through GDI.
-#ifndef MATCHED_NATIVE
 class T5A9C40Scr { public: PTRINT Get_4E8540(); };
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 #include "sim/C_vt627428.hpp"   // folded: T5A9C40Obj
@@ -212,16 +143,13 @@ typedef int (__cdecl *Sprintf5A9C40a)(char* dst, const char* fmt);
 typedef int (__cdecl *Sprintf5A9C40b)(char* dst, const char* fmt, char* a);
 typedef int (__cdecl *Sprintf5A9C40c)(char* dst, const char* fmt, char* a, int b);
 typedef int (__cdecl *Sprintf5A9C40d)(char* dst, const char* fmt, int a);
-#endif
 
 // 0x5AA4C0 — group page (several units selected): the selection (+0x1A8,
 // newest first, at most 40) as a grid of 40x40 buttons (0x5ABB40, id -2),
 // up to three rows of `per` cells 41 px apart (squeezed when more), each
 // with its hp bar; the help string is 0xA488 for one unit, 0xA489 when all
 // share a type (or are all class 3), else 0xA48A.
-#ifndef MATCHED_NATIVE
 class T5AA4C0Scr { public: PTRINT M_4E8510(); PTRINT Get_4E8540(); };
-#endif
 
 // 0x5AA870 — garrison page: the units inside the selected object (+0x854
 // list +0x24; only our own when the object is someone else's) as a grid of
@@ -229,19 +157,17 @@ class T5AA4C0Scr { public: PTRINT M_4E8510(); PTRINT Get_4E8540(); };
 // at most 19 when busy), hp bars as in 0x5AA4C0. Help string 0xA492..0xA497:
 // one unit / all of one type / mixed, the even ones for type 20 holders.
 // Returns 0 when there is nothing to show.
-#ifndef MATCHED_NATIVE
 class T5AA870Scr { public: PTRINT Get_4E8540(); };
 class T5AA870List { public: O5AADObj** items; int count; };
 class T5AA870Obj {
 public:
-    char pad_00[0x0c];
+    char pad_00[PAD(0x0c, 24)];
     O5AADPlr* fc;                  // +0x0C owner
-    char pad_10[0x24 - 0x10];
+    char pad_10[PAD(0x24 - 0x10, 40)];
     T5AA870List* f24;              // +0x24 garrisoned units
-    char pad_28[0x180 - 0x28];
-    int f180;                      // +0x180
+    char pad_28[PAD(0x180 - 0x28, 448)];
+    PTRINT f180;                      // +0x180
 };
-#endif
 
 // 0x5AB8B0 — TRIBE_Panel_Object slot +0x98 (mouse up): release the capture; in game
 // modes 4/6/7 act on the pressed +0x82C record when the press is still on it
@@ -250,47 +176,44 @@ public:
 // shown object of the same / a different type; a3: add; else select only),
 // -1 toggles the mode page (0x5A7920 3 / 1), anything else goes to the parent
 // panel's slot +0xC4. Then clear the press and redraw.
-#ifndef MATCHED_NATIVE
 class T5AB8B0Cmd {
 public:
     void Order_58E5E0(O5AADObj** objs, int n, float x, float y, char kind, PTRINT target);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T5AB8B0World
 #include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
-#endif
 static inline RGE_Game_World* World_5AB8B0(TRIBE_Game* g) { return g->world_41C; }  // inline getter
 
 // 0x5AC070 — draw one panel cell: clip to (x, y, w, h), optionally clear it,
 // draw frame of shape there (frame -1 = none), then restore the panel clip.
 #include "ui/T51E7F0Entry.hpp"
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5A7420)
 C_tpnl_obj_5A7420::C_tpnl_obj_5A7420(PTRINT a1, PTRINT a2, int a3, int a4, int a5, PTRINT a6, PTRINT a7, PTRINT a8, O5AADPlr* a9)
 {
     int i;
-    field_f8 = a3;
+    font_f8 = (void*)(PTRINT)a3;
     field_fc = a4;
     field_100 = a5;
-    field_104 = 0;
-    field_108 = 0;
+    health_shp_104 = 0;
+    itemicon_shp_108 = 0;
     field_10c = a7;
     field_110 = a8;
-    field_114 = a6;
-    field_118 = 0;
-    field_11c = 0;
-    f850 = 0;
-    f854 = 0;
-    f858 = -1;
+    shape_114 = a6;
+    sundial_shp_118 = 0;
+    unithalo_shp_11c = 0;
+    player_850 = 0;
+    obj_854 = 0;
+    id_858 = -1;
     f85c = 0;
     f860 = 500;
-    b864 = 1;
-    f868 = 0;
-    w870 = -1;
-    f874 = 0;
-    b878 = 0;
+    mode_864 = 1;
+    master_868 = 0;
+    attribute_type_held_870 = -1;
+    attribute_amount_held_874 = 0;
+    object_state_878 = 0;
     f87c = 0;
-    f88c = 0;
+    hp_88c = 0;
     w890 = 0;
     w892 = 0;
     w894 = 0;
@@ -299,58 +222,57 @@ C_tpnl_obj_5A7420::C_tpnl_obj_5A7420(PTRINT a1, PTRINT a2, int a3, int a4, int a
     w8a0 = 0;
     w8a2 = 0;
     w8a4 = 0;
-    b8a6 = 0;
-    b90a = 0;
+    f_8a6 = 0;
+    facet_90a = 0;
     f90c = 0;
-    f910 = 0;
+    line_of_sight_910 = 0;
     f914 = 0;
     f918 = 0;
-    b91c = 0;
-    f920 = 0;
+    sel_group_91c = 0;
+    owner_920 = 0;
     b928 = 0;
     f950 = 0;
     b954 = 0;
     b955 = 0;
     b956 = 0;
     w958 = -1;
-    f95c = -1;
+    group_id_95c = -1;
     f960 = 0;
-    w964 = -1;
+    cls_964 = -1;
     for (i = 0; i < 9; i++)
         f92c[i] = 0;
     for (i = 0; i < 0x29; i++)
         rec[i].b28 = 0;
-    f82c = -1;
-    f830 = 0;
+    pressed_82c = -1;
+    hover_found_830 = 0;
     if (!M_4A0460(a1, a2, 0, 0, 0, 0, 0)) {
         error_dc = 1;
         return;
     }
     M_5A7870(a9);
-    field_104 = new TShape("health.shp", 0xc639);
-    if (field_104 && !field_104->valid_14) {
-        delete field_104;
-        field_104 = 0;
+    health_shp_104 = new TShape("health.shp", 0xc639);
+    if (health_shp_104 && !health_shp_104->valid_14) {
+        delete health_shp_104;
+        health_shp_104 = 0;
     }
-    field_108 = new TShape("itemicon.shp", 0xc62b);
-    if (field_108 && !field_108->valid_14) {
-        delete field_108;
-        field_108 = 0;
+    itemicon_shp_108 = new TShape("itemicon.shp", 0xc62b);
+    if (itemicon_shp_108 && !itemicon_shp_108->valid_14) {
+        delete itemicon_shp_108;
+        itemicon_shp_108 = 0;
     }
-    field_118 = new TShape("sundial.shp", 0xc64c);
-    if (field_118 && !field_118->valid_14) {
-        delete field_118;
-        field_118 = 0;
+    sundial_shp_118 = new TShape("sundial.shp", 0xc64c);
+    if (sundial_shp_118 && !sundial_shp_118->valid_14) {
+        delete sundial_shp_118;
+        sundial_shp_118 = 0;
     }
-    field_11c = new TShape("unithalo.shp", 0xcf0b);
-    if (field_11c && !field_11c->valid_14) {
-        delete field_11c;
-        field_11c = 0;
+    unithalo_shp_11c = new TShape("unithalo.shp", 0xcf0b);
+    if (unithalo_shp_11c && !unithalo_shp_11c->valid_14) {
+        delete unithalo_shp_11c;
+        unithalo_shp_11c = 0;
     }
-    f834 = 0;
+    row_count_834 = 0;
     f84c = 0;
 }
-#endif
 
 MATCH_FUNC(0x5A7780)
 TRIBE_Panel_Object* TRIBE_Panel_Object::D_5A7780(int flags)
@@ -361,28 +283,26 @@ TRIBE_Panel_Object* TRIBE_Panel_Object::D_5A7780(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5A77A0)
 C_tpnl_obj_5A77A0::~C_tpnl_obj_5A77A0()
 {
-    if (field_104) {
-        delete field_104;
-        field_104 = 0;
+    if (health_shp_104) {
+        delete health_shp_104;
+        health_shp_104 = 0;
     }
-    if (field_108) {
-        delete field_108;
-        field_108 = 0;
+    if (itemicon_shp_108) {
+        delete itemicon_shp_108;
+        itemicon_shp_108 = 0;
     }
-    if (field_118) {
-        delete field_118;
-        field_118 = 0;
+    if (sundial_shp_118) {
+        delete sundial_shp_118;
+        sundial_shp_118 = 0;
     }
-    if (field_11c) {
-        delete field_11c;
-        field_11c = 0;
+    if (unithalo_shp_11c) {
+        delete unithalo_shp_11c;
+        unithalo_shp_11c = 0;
     }
 }
-#endif
 
 // WIP: everything matches up to the unit (+0x854 type 0x50) section. There the
 // original keeps `u = f854` as a separate variable (`mov edi,eax` after the
@@ -466,7 +386,6 @@ unsigned char S5AGetBulk::Get_5A7940()
 MATCH_FUNC(0x5A7950)
 void TRIBE_Panel_Object::Draw_5A7950()
 {
-#ifndef MATCHED_NATIVE
     O5AADObj* unit = 0;
     short x = 0;
     short y = 0;
@@ -950,7 +869,6 @@ void TRIBE_Panel_Object::Draw_5A7950()
     }
     EndDraw_2C();
     M_5ABD60();
-#endif
 }
 
 // WIP (94 diff lines, registers only): the original keeps (int)y in esi and
@@ -971,7 +889,6 @@ void TRIBE_Panel_Object::Draw_5A7950()
 MATCH_FUNC(0x5A9040)
 void TRIBE_Panel_Object::DrawScore_5A9040()
 {
-#ifndef MATCHED_NATIVE
     if (!render_area_20 || !visible_70 || !active_6c) {
         need_redraw_38 = 0;
         return;
@@ -1017,13 +934,11 @@ void TRIBE_Panel_Object::DrawScore_5A9040()
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_score");
     }
     EndDraw_2C();
-#endif
 }
 
 MATCH_FUNC(0x5A92C0)
 void TRIBE_Panel_Object::AddRow_5A92C0(int row, int icon, int mode, int a, int b, int c, int d, int str)
 {
-#ifndef MATCHED_NATIVE
     char s2[20];
     char s1[20];
     char text[40];
@@ -1088,13 +1003,11 @@ void TRIBE_Panel_Object::AddRow_5A92C0(int row, int icon, int mode, int a, int b
 done:
     rows_838[row_count_834] = str;
     row_count_834++;
-#endif
 }
 
 MATCH_FUNC(0x5A9580)
 void TRIBE_Panel_Object::DrawStatRow_5A9580(int row, char* label, float v)
 {
-#ifndef MATCHED_NATIVE
     char text[20];
     if (row > 5)
         return;
@@ -1109,13 +1022,11 @@ void TRIBE_Panel_Object::DrawStatRow_5A9580(int row, char* label, float v)
         SelectObject(render_area_20->DC_38, old);
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_item");
     }
-#endif
 }
 
 MATCH_FUNC(0x5A9690)
 void __cdecl sub_5A9690(TRIBE_Panel_Object* p, int row, const char* fmt, ...)
 {
-#ifndef MATCHED_NATIVE
     char text[1024];
     if (row > 5)
         return;
@@ -1128,13 +1039,11 @@ void __cdecl sub_5A9690(TRIBE_Panel_Object* p, int row, const char* fmt, ...)
         SelectObject(p->render_area_20->DC_38, old);
         p->render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_item");
     }
-#endif
 }
 
 MATCH_FUNC(0x5A9780)
 void TRIBE_Panel_Object::DrawProgress_5A9780(int act, int x, int y)
 {
-#ifndef MATCHED_NATIVE
     int frame;
     PTRINT shape;
     int yoff = 0;
@@ -1207,7 +1116,6 @@ void TRIBE_Panel_Object::DrawProgress_5A9780(int act, int x, int y)
         SelectObject(render_area_20->DC_38, old);
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_research");
     }
-#endif
 }
 
 // Matched in W10 with the SIB recipe: `int* py = &y_10; int* px = &x_0c;`
@@ -1220,7 +1128,6 @@ void TRIBE_Panel_Object::DrawProgress_5A9780(int act, int x, int y)
 MATCH_FUNC(0x5A9C40)
 void TRIBE_Panel_Object::DrawResearch_5A9C40(int y)
 {
-#ifndef MATCHED_NATIVE
     char wrap;
     TRIBE_Building_Object* obj;
     int rect[4];
@@ -1399,7 +1306,6 @@ have:
         SelectObject(render_area_20->DC_38, old);
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_research");
     }
-#endif
 }
 
 // MATCH (2026-12-23): the bar width is `w = (int)step; w = min(w - 2, 0x24);` (one variable, the
@@ -1407,7 +1313,6 @@ have:
 MATCH_FUNC(0x5AA4C0)
 void TRIBE_Panel_Object::DrawGroup_5AA4C0()
 {
-#ifndef MATCHED_NATIVE
     int cols = (width_14 - 8) / 40;
     float step = 41.0f;
     if (!render_area_20->Lock_45FD90("tpnl_obj::draw_group", 1))
@@ -1510,7 +1415,6 @@ void TRIBE_Panel_Object::DrawGroup_5AA4C0()
     }
     render_area_20->SetClipRect_460660(clip_rect_24);
     render_area_20->Unlock_45FE10("tpnl_obj::draw_group");
-#endif
 }
 
 // MATCH (2026-12-23): bar width and o->master_08 reads as in 0x5AA4C0.
@@ -1860,7 +1764,6 @@ tail:
 MATCH_FUNC(0x5AB490)
 void TRIBE_Panel_Object::Refresh_5AB490()
 {
-#ifndef MATCHED_NATIVE
     if (mode_864 == 2) {
         for (int i = 1; i < 9; i++) {
             int p = g_game_6645c4->Get_422210(i);
@@ -1925,7 +1828,6 @@ void TRIBE_Panel_Object::Refresh_5AB490()
         }
     }
     f960 = player_850->fa8->fc;
-#endif
 }
 
 // 0x5AB7C0 — TRIBE_Panel_Object slot +0x94: only in game modes 4/6/7, probe the
@@ -1974,7 +1876,6 @@ int TRIBE_Panel_Object::Hover_5AB860(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x5AB8B0)
 int TRIBE_Panel_Object::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     Hook_4A1CD0();
     TRIBE_Game* g = g_game_6645c4;
     int mode = g->gameMode_1D8;
@@ -2042,7 +1943,6 @@ int TRIBE_Panel_Object::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
     pressed_82c = -1;
     hover_found_830 = 0;
     SetRedraw_20(1);
-#endif
     return 1;
 }
 

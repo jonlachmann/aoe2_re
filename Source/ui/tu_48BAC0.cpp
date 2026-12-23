@@ -12,8 +12,8 @@
 #include "crt/win32_imports.hpp"
 struct S48BHit;
 #include "ui/C_vt621200.hpp"   // folded: S48BType
-struct S48BTab { char pad[0x60]; float** tab; };
-struct S48BOwn { char pad[0x8c]; S48BTab* f8c; };
+struct S48BTab { char pad[PAD(0x60, 152)]; float** tab; };
+struct S48BOwn { char pad[PAD(0x8c, 168)]; S48BTab* f8c; };
 struct S48BObj { int pad0; int f4; RGE_Master_Static_Object* type; S48BOwn* owner; };
 #include "ui/C_vt6213C0.hpp"   // folded: S48BMap
 #include "engine-late/C_vt62D238.hpp"   // folded: S48BWorld
@@ -37,11 +37,11 @@ extern int g_exclude_count_66e3fc;
 // 0x66DFE4 (count 0x66E3FC); a type-0x50 unit also appends its four
 // +0x1C8 slot occupants. 0 when the list is (or becomes) full.
 struct S48BD20Unit {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_4;                     // +0x04
-    char pad_08[0x4e - 8];
+    char pad_08[PAD(0x4e - 8, 106)];
     unsigned char type_4e;        // +0x4E
-    char pad_4f[0x1c8 - 0x4f];
+    char pad_4f[PAD(0x1c8 - 0x4f, 505)];
     S48BD20Unit* slots_1c8[4];    // +0x1C8
 };
 extern int g_exclude_ids_66dfe4[128];

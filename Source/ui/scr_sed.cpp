@@ -954,10 +954,8 @@ static inline T514World* W50A8A0() { return (T514World*)g_game_6645c4->world_41C
 // wave 3 2026-12-21 (blk 421 -> 368): the world read through an inline accessor W50A8A0() (as the
 // later W5xxxxx bodies) at six of the seven sites; the first trig_298->Get_5C06B0(n) stays direct
 // (all seven: 386; 2^7 scan).
-// wave 5 2026-12-21 (blk 368 -> 356): view_y_61f4 in the SetPos call and the first Set_523AD0 player id
-// through inline accessors (accx sweep: singly 361 / 363; view_x too: 367).
-static inline int AcVY_50A8A0(T514World* w) { return w->scn_6c->view_y_61f4; }
-static inline int AcID_50A8A0(TSedPlayer* p) { return p->id_9c; }
+// Line count of a list through an inline call: gives C2 the front-end temp that keeps `o` out of ebx in the d6c arm.
+static inline int Lines_50A8A0(TSedCtl* l) { return l->M_4BCE40(); }
 
 // 0x50D610 — reset the current player's view state (0x4AD800, 0x4ADF40).
 class T50D610Player {
@@ -2897,7 +2895,7 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
                 list[1] = panel_da0;
                 list[2] = panel_dc4;
                 list[3] = panel_d98;
-                slot54_4A1FF0(list, 4);
+                SetTabRing_4A1FF0(list, 4);
                 panel_e34->SetTabLinks_D4(0, 0);
                 M_5162E0(-1);
                 trig_sel_8a4 = list_d4c->GetSelection_4BD3E0();
@@ -3763,21 +3761,14 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
 // test spelled out. The original also computes case 3's age index as `p = sel; if (sel == 0) sel = 8; else
 // sel--; SetAge(p, ..); M_5C1830(sel, age);`, the same if/else in the a84[1] arm and `if (W()->trig_298)`
 // without the tl local: together 174, but each shifts the symbol count and turns 0x51A2E0's two spill reloads
-// round (4 lines; no shift of 1..16 and no declaration order there brings them back), so apply them only with a
-// count-independent 0x51A2E0. Left besides: case 3's block layout (the original keeps the a98 arm's
-// SetCurrChild and lays the edit_a54 loop, the code 3/4 arm and `sel--` out after it; 12 flag, inline-helper
-// and goto spellings of the name test give our layout), who/code read from the stack in case 8, `size` in
-// ebx, and case 10's shared tails (register rotation).
-// 2026-12-23 wave 12 (186 -> 159): case 3's age index and the `if (W()->trig_298)` tests as wave 11 describes them,
-// the d88 arm's list index read before the calls and its empty list tested first, the d80 / d84 arms without a
-// list local, the df4 arm's rectangle stored in field order. All follow the listing, and 0x51A2E0 stays matched with
-// this set. The a84[1] arm's `if (sel == 0) sel = 8; else sel--;` gives 156 but turns 0x51A2E0's spill reloads round.
-// `(float)world_eb4->scn_6c->view_y_61f4` without AcVY is the original's fild, but shifts the eax / ecx / edx rotation
-// (166). Case 3's layout: 15 spellings of the name test, all the same.
-// 2026-12-23 wave 12, second agent (159, unchanged): case 3's order in the original (name loop, code 3/4 arm, `sel--` arm, all
-// after the `sel = 8` jump) fits a layout with the code 3/4 arm first, as `if (code != 0) {3/4 arm} else {..}` gives,
-// whose [code 0 .. `sel = 8`] run was then moved up. That form alone has 230 instead of 308 different instructions
-// with [esp+X] masked, but blk 161 to 164. About 1300 bodies (name test x arm order x loop form) never moved the run.
+// round (4 lines). (Superseded by wave 12.)
+// 2026-12-23 wave 12 (186 -> 159 -> 2). Case 3 is three tests in a row, `if (code == 0) {name fields} if (code == 3 ||
+// code == 4) {..} if (code == 0) {..}`: C2 threads the repeated test and moves the first run up, which is the layout
+// the original has. Plain `id_9c` and `view_y_61f4` (no accessors). `int c = cond_sel_8a8; M_519230(t, c);` in the d58 /
+// d5c / d80 / d84 arms (the original pushes eax there every time) and `int k = (c < Count) + 1;` in d4c / d6c.
+// Case 10's second test is `code == 2 || code == 1` (decides who = edi, code = ebx).
+// Left (blk 2): `v` in the c68 arm is in ebx, the original has edi. Forcing its colour priority from 16 to 12 or less
+// (raforce) gives a match, so nothing else is wrong; about 120 spellings of that loop leave it at 16 or raise it.
 WIP_FUNC(0x50A8A0)
 int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id2)
 {
@@ -4213,9 +4204,33 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                         SEDCTL(ctl_parent_914)->SetCurrChild_4A1DD0(0);
                         break;
                     }
+        }
+        if (code == 3 || code == 4)
+        {
+            char text[0x400];
+            char name[0x400];
+            char cur[0x400];
+            int p = player_sel_8f8 - 1;
+            if (p < 0)
+                p = 0;
+            strcpy(text, SEDCTL(panel_a98)->Get_4B32E0());
+            if (text[0])
+            {
+                name[0] = 0;
+                strncpy_5FCB40(name, SEDCTL(panel_a74)->Get_4B32E0(), 0x400);
+                world_eb4->scn_6c->SetName_4CE5B0(p, name);
+                world_eb4->scn_6c->SetVal_4CE5F0(p, atoi_5FD067(text));
+                cur[0] = 0;
+                strncpy_5FCB40(cur, world_eb4->scn_6c->Name_4CED60(p), 0x400);
+                if (strcmp(cur, ""))
+                    SEDCTL(panel_a74)->Set_4B3160(cur);
+            }
+        }
+        if (code == 0)
+        {
             if (mark_unsaved_901)
                 unsaved_900 = 1;
-            if (drop_down_panel_a30 == who)
+            if (who == drop_down_panel_a30)
             {
                 int age;
                 int p;
@@ -4247,29 +4262,11 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
             {
                 sel = SEDCTL(drop_down_panel_a28)->M_4B29F0();
                 SetCiv_5145C0(sel, SEDCTL(drop_down_panel_a84[1])->M_4B29F0() + 1);
-                sel = sel ? sel - 1 : 8;
+                if (sel == 0)
+                    sel = 8;
+                else
+                    sel--;
                 world_eb4->scn_6c->Set_4CE570(sel, SEDCTL(drop_down_panel_a84[1])->M_4B29F0() + 1);
-            }
-        }
-        else if (code == 3 || code == 4)
-        {
-            char text[0x400];
-            char name[0x400];
-            char cur[0x400];
-            int p = player_sel_8f8 - 1;
-            if (p < 0)
-                p = 0;
-            strcpy(text, SEDCTL(panel_a98)->Get_4B32E0());
-            if (text[0])
-            {
-                name[0] = 0;
-                strncpy_5FCB40(name, SEDCTL(panel_a74)->Get_4B32E0(), 0x400);
-                world_eb4->scn_6c->SetName_4CE5B0(p, name);
-                world_eb4->scn_6c->SetVal_4CE5F0(p, atoi_5FD067(text));
-                cur[0] = 0;
-                strncpy_5FCB40(cur, world_eb4->scn_6c->Name_4CED60(p), 0x400);
-                if (strcmp(cur, ""))
-                    SEDCTL(panel_a74)->Set_4B3160(cur);
             }
         }
         break;
@@ -4289,7 +4286,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
             if (g_game_6645c4->field_424 != -1 && g_game_6645c4->CurrentPlayer_41F840())
             {
                 short id = g_game_6645c4->field_424;
-                unit_panel_b40->Set_523AD0(world_eb4->players_4c[AcID_50A8A0(SEDPL)]->units_74[id], SEDPL);
+                unit_panel_b40->Set_523AD0(world_eb4->players_4c[SEDPL->id_9c]->units_74[id], SEDPL);
             }
             else
                 unit_panel_b40->Set_523AD0(0, 0);
@@ -4473,7 +4470,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
             else if (who == button_c74)
             {
                 SEDPL->SetPos_4ACA30((float)world_eb4->scn_6c->view_x_61f0,
-                                     (float)AcVY_50A8A0(world_eb4), 0);
+                                     (float)world_eb4->scn_6c->view_y_61f4, 0);
                 SEDPL->SetView_4ACA10(world_eb4->scn_6c->view_x_61f0, world_eb4->scn_6c->view_y_61f4);
             }
             else if (who == field_c2c[0])
@@ -4551,7 +4548,10 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
             {
                 int t = SEDCTL(list_d4c)->M_4BD5B0(trig_sel_8a4);
                 M_518850(t);
-                M_519230(t, cond_sel_8a8);
+                {
+                    int c = cond_sel_8a8;
+                    M_519230(t, c);
+                }
                 M_5162E0(t);
                 M_5181C0(t, 0, -1);
                 ShowTrigger_516600(t);
@@ -4565,7 +4565,10 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
             {
                 int t = SEDCTL(list_d4c)->M_4BD5B0(trig_sel_8a4);
                 M_518850(t);
-                M_519230(t, cond_sel_8a8);
+                {
+                    int c = cond_sel_8a8;
+                    M_519230(t, c);
+                }
                 t = M_518110();
                 M_5162E0(t);
                 ShowTrigger_516600(t);
@@ -4629,7 +4632,10 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
             {
                 int t = SEDCTL(list_d4c)->M_4BD5B0(trig_sel_8a4);
                 M_518850(t);
-                M_519230(t, cond_sel_8a8);
+                {
+                    int c = cond_sel_8a8;
+                    M_519230(t, c);
+                }
                 if (W50A8A0()->trig_298 && (o = W50A8A0()->trig_298->Get_5C06B0(t)) != 0)
                 {
                     M_5181C0(t, 2, o->Cond_5BF570(0)->Get_47D9F0());
@@ -4643,7 +4649,10 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
             {
                 int t = SEDCTL(list_d4c)->M_4BD5B0(trig_sel_8a4);
                 M_518850(t);
-                M_519230(t, cond_sel_8a8);
+                {
+                    int c = cond_sel_8a8;
+                    M_519230(t, c);
+                }
                 if (W50A8A0()->trig_298 && (o = W50A8A0()->trig_298->Get_5C06B0(t)) != 0)
                 {
                     M_5181C0(t, 1, o->Eff_5BF830(0)->Get_47D9F0());
@@ -4785,14 +4794,15 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                 return 1;
             }
         }
-        if (code == 1 || code == 2)
+        if (code == 2 || code == 1)
         {
             if (who == list_d4c)
             {
                 int t = SEDCTL(list_d4c)->M_4BD5B0(trig_sel_8a4);
                 int n;
-                int c = cond_sel_8a8;
+                int c;
                 v = SEDCTL(list_d6c)->M_4BD5B0(cond_sel_8a8);
+                c = cond_sel_8a8;
                 if (!SEDCTL(list_d6c)->M_4BCE40() || !SEDCTL(list_d6c)->M_4B67E0())
                     c = -1;
                 M_518850(t);
@@ -4801,9 +4811,12 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                 M_5162E0(n);
                 if (t == n)
                 {
-                    o = ((T514World*)g_game_6645c4->world_41C)->trig_298->Get_5C06B0(n);
+                    o = W50A8A0()->trig_298->Get_5C06B0(n);
                     if (o)
-                        M_5181C0(n, (c < o->Count_460650()) + 1, v);
+                    {
+                        int k = (c < o->Count_460650()) + 1;
+                        M_5181C0(n, k, v);
+                    }
                 }
                 else
                     M_5181C0(n, 0, -1);
@@ -4824,7 +4837,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                 {
                     int s, c;
                     M_518850(t);
-                    if (!SEDCTL(list_d6c)->M_4BCE40())
+                    if (!Lines_50A8A0(SEDCTL(list_d6c)))
                     {
                         s = -1;
                         c = -1;
@@ -4836,7 +4849,8 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                         s = SEDCTL(list_d6c)->M_4BD3E0();
                         c = SEDCTL(list_d6c)->M_4BD5B0(s);
                     }
-                    M_5181C0(t, (s < o->Count_460650()) + 1, c);
+                    int k = (s < o->Count_460650()) + 1;
+                    M_5181C0(t, k, c);
                     SEDCTL(list_d6c)->SetCurLine_4BCEB0((short)s);
                     cond_sel_8a8 = SEDCTL(list_d6c)->M_4BD3E0();
                     if (SEDCTL(list_d6c)->M_4BCE40())
@@ -5854,7 +5868,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     tab[3] = edit_a54[3];
     tab[4] = panel_a74;
     tab[5] = panel_a98;
-    slot54_4A1FF0(tab, 6);
+    SetTabRing_4A1FF0(tab, 6);
     if (!MakeCheckButton_513970(ctl_parent_914, &button_b48))
         return;
     button_b48->SetHelp_4A21B0(0x7768, -1);
@@ -5899,7 +5913,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     panel_b84->SetHelp_4A21B0(0x776e, -1);
     tab[0] = panel_b80;
     tab[1] = panel_b84;
-    slot54_4A1FF0(tab, 2);
+    SetTabRing_4A1FF0(tab, 2);
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_b88, 0x10ec))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_b8c, 0x10e1))
@@ -5991,7 +6005,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
         field_bc4[i]->SetRadioGroup_4AF400(field_bc4, 5);
     tab[0] = panel_bc0;
     tab[1] = panel_bf0;
-    slot54_4A1FF0(tab, 2);
+    SetTabRing_4A1FF0(tab, 2);
     if (!MakeLabel_5063B0(ctl_parent_914, &labels_bf8[0], 0x2af9))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &labels_bf8[1], 0x2afa))
@@ -6378,7 +6392,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     tab4[1] = panel_da0;
     tab4[2] = panel_dc4;
     tab4[3] = panel_d98;
-    slot54_4A1FF0(tab4, 4);
+    SetTabRing_4A1FF0(tab4, 4);
     panel_e34->SetTabLinks_D4(0, 0);
 #endif
 }
@@ -9678,7 +9692,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
 // SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
+enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

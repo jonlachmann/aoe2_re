@@ -6,87 +6,21 @@
 #include "ptrint.h"
 
 #include "Function.hpp"
+#include "ui/C_vt621F6C.hpp"   // TPanel
 
 // Child controls of the menu (text/picture panels): slot 5 (+0x14) shows or
 // hides, slot 7 (+0x1C) sets the rect, slot 63 (+0xFC) takes a picture id.
-class T6251Ctl {
+class T6251Ctl : public TPanel {
 public:
-    void ClearSelection_4BD5E0();              // 0x4BD5E0 clear selection
-    virtual void Delete_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void SetPosSize_0C();
-    virtual void Vt_04();
-    virtual void SetActive_14(int a1);                          // +0x14
-    virtual void SetPositioning_18();
-    virtual void SetRect_1C(int a1, int a2, int a3, int a4);  // +0x1C
-    virtual void SetRedraw_20();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Draw_30();
-    virtual void DrawBackground_34();
-    virtual void DrawOffset_38();
-    virtual void DrawBackground_3C();
-    virtual void Vt_16();
-    virtual void Present_44();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Resize_50();
-    virtual void Vt_21();
-    virtual void Key_58();
-    virtual void Char_5C();
-    virtual void Command_60();
-    virtual void User_64();
-    virtual void Timer_68();
-    virtual void Vt_27();
-    virtual void MouseDown_70();
-    virtual void MouseMove_74();
-    virtual void MouseUp_78();
-    virtual void DblClick_7C();
-    virtual void Wheel_80();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_40();
-    virtual void LeftDblClick_A4();
-    virtual void Vt_42();
-    virtual void Vt_43();
-    virtual void Vt_44();
-    virtual void Vt_45();
-    virtual void RightDblClick_B8();
-    virtual void OwnKey_BC();
-    virtual void OwnChar_C0();
-    virtual void Notify_C4();
-    virtual void Vt_50();
-    virtual void Contains_CC();
-    virtual void SetFocus_D0();
-    virtual void SetTabLinks_D4();
-    virtual void Vt_54();
-    virtual void HelpAt_DC();
-    virtual void Vt_56();
-    virtual void AllOk_E4();
-    virtual void Vt_58();
-    virtual void Vt_59();
-    virtual void Vt_60();
-    virtual void Vt_61();
+    virtual void Vt_61();                                       // +0xF4
     virtual void SetTextId_F8(int id);                          // +0xF8 set text id
-    virtual void SetPicture_FC(PTRINT a1, int a2);                  // +0xFC
+    virtual void SetPicture_FC(PTRINT a1, int a2);              // +0xFC
 
-    void M_4A1E50(int a1, int a2);
+    void ClearSelection_4BD5E0();                               // 0x4BD5E0 clear selection
     void SetNotifyIds_4AF4B0(int a1, int a2, int a3);
     void SetText_4AF510_4AF510(int a1, char* text2);
     void SetTextId_4AF720_4AF720(int a1, int id);
-    void SetTextColor_4BBA80(int c0, int c1);   // 0x4BBA80 set the text colour pair (pnl_txt)
-
-    char pad_04[0x6c - 0x04];
-    int active_6c;                     // +0x6C active
-    char pad_70[0x2c8 - 0x70];
-    int f_2c8;                    // +0x2C8 (0x4F0F70: skip in the tab ring when set)
+    void SetTextColor_4BBA80(int c0, int c1);                   // 0x4BBA80 set the text colour pair (pnl_txt)
 };
 
 // Menu buttons (pnl_btn): 0x5A67D0 sets the pressed state.

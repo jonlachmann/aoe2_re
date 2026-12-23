@@ -16,7 +16,7 @@ class T8eec_47FE40 {
 public:
     T8eec_47FE40(int fd, RGE_Map* map);   // 0x5EC380
     ~T8eec_47FE40();                         // 0x5EC460
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 24)];
 };
 #include "engine-late/C_visgrid.hpp"
 extern float g_save_version_6611fc;

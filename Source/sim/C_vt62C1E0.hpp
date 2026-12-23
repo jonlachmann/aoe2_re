@@ -18,7 +18,7 @@
 class TRIBE_Screen_Game;                 // ui/C_scr_game.hpp
 class T4DF8F0 {
 public:
-    char pad_0000[PAD(0x1064, 4672)];
+    char pad_0000[PAD(0x1064, 4696)];
     PTRINT field_1064;               // +0x1064 (0x5B4240)
     PTRINT field_1068;               // +0x1068 (0x5B4290)
 

@@ -4,4 +4,4 @@
 
 struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
 
-struct T5CA7E0Item { char pad_00[8]; RGE_Master_Static_Object* proto_8; };
+struct T5CA7E0Item { char pad_00[PAD(8, 16)]; RGE_Master_Static_Object* proto_8; };

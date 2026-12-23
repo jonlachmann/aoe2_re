@@ -9,11 +9,11 @@ public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06();
     virtual int Ally_1C(int id);
-    char pad_04[0x9c - 4];
+    char pad_04[PAD(0x9c - 4, 192)];
     int id_9c;                    // +0x9C
     char pad_a0[2];
     char type_a2;                 // +0xA2
-    char pad_a3[0x1a8 - 0xa3];
+    char pad_a3[PAD(0x1a8 - 0xa3, 297)];
     SGSel_4E2CD0* sel_1a8[40];    // +0x1A8
     char pad_248[4];
     int count_24c;                // +0x24C

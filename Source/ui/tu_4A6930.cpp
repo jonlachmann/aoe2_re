@@ -152,7 +152,7 @@ int S4A69F0::M_4A69F0()
     int r = -1;
     char* p = list_4;
     while (p != 0) {
-        r = *(int*)(p + OFF(C_cluster_4A6990, 0x14, 40));
+        r = *(int*)(p + OFF(C_cluster_4A6990, 0x14, 32));
         p = *(char**)(p + PAD(4, 8));
     }
     return r;
@@ -164,7 +164,7 @@ PTRINT S4A69F0::M_4A6A10()
     char* p = list_4;
     PTRINT r = entry_10;
     while (p != 0) {
-        r = *(PTRINT*)(p + OFF(C_cluster_4A6990, 0x10, 32));
+        r = *(PTRINT*)(p + OFF(C_cluster_4A6990, 0x10, 24));
         p = *(char**)(p + PAD(4, 8));
     }
     return r;

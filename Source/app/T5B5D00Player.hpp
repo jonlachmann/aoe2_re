@@ -18,12 +18,12 @@ public:
     char pad_04[0x78 - 4];
     T5B5D00List* list_78;         // +0x78
     T5B5D00List* list_7c;         // +0x7C
-    char pad_80[0x98 - 0x80];
+    char pad_80[PAD(0x98 - 0x80, 48)];
     char* name_98;                // +0x98
     int id_9c;                    // +0x9C
     char pad_a0[0xa2 - 0xa0];
     unsigned char state_a2;       // +0xA2
-    char pad_a3[0x154 - 0xa3];
+    char pad_a3[PAD(0x154 - 0xa3, 197)];
     unsigned char b154;           // +0x154
     char M_4AD440(int id);
 };

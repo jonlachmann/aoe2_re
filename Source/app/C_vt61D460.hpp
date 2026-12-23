@@ -17,7 +17,7 @@ struct P61D460Rec {
 struct R61D460 { PTRINT Get_4A2060(); };
 
 struct S61D460Scen {
-    char pad_00[0x48];
+    char pad_00[PAD(0x48, 104)];
     short count_48;               // +0x48 player count
     char pad_4a[0x4c - 0x4a];
     P61D460Rec** players_4c;      // +0x4C

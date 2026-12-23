@@ -54,15 +54,15 @@ public:
 
 // 0x4058E0 — slot +0x04: load one action of the saved type (each class's
 // (fd, owner) load ctor), 0 for unknown types.
-#define LOADCLS(n, sz) class L##n { public: L##n(int fd, int owner); char pad_[sz]; };
-LOADCLS(407360, 0x44)   // type 1
-LOADCLS(4039B0, 0x40)   // type 4
-LOADCLS(403CF0, 0x54)   // type 5
-LOADCLS(406460, 0x60)   // type 8
-LOADCLS(401000, 0x68)   // type 9
-LOADCLS(402990, 0x40)   // type 10
-LOADCLS(405680, 0x40)   // type 13
-LOADCLS(406230, 0x44)   // type 0x15
+#define LOADCLS(n, sz) class L##n { public: L##n(int fd, PTRINT owner); char pad_[sz]; };
+LOADCLS(407360, PAD(0x44, 104))   // type 1
+LOADCLS(4039B0, PAD(0x40, 104))   // type 4
+LOADCLS(403CF0, PAD(0x54, 120))   // type 5
+LOADCLS(406460, PAD(0x60, 136))   // type 8
+LOADCLS(401000, PAD(0x68, 160))   // type 9
+LOADCLS(402990, PAD(0x40, 104))   // type 10
+LOADCLS(405680, PAD(0x40, 104))   // type 13
+LOADCLS(406230, PAD(0x44, 104))   // type 0x15
 #undef LOADCLS
 
 #define G ((TGame405B70*)this->owner_04)
