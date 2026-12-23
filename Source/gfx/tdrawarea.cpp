@@ -43,12 +43,6 @@ struct DDObj {
     int height_30;             // +0x30 display height
     char pad_34[0x3C - 0x34];
     unsigned char type_3C;    // +0x3C
-
-    void Lost_45F0A0(int hr);
-    void Fail_45F0F0(int hr);
-    int Error_45F1A0(int hr);
-    void Error_45F3F0(int hr);
-    unsigned char FindColor_45F650(int r, int g, int b);
 };
 
 // Clip-span builder allocated by TDrawArea::SetClipBounds_460740.
@@ -339,7 +333,7 @@ char TDrawArea::Restore_45FC30()
     int r = Surface_3C->lpVtbl->fn_60(Surface_3C);
     if (r == 0)
         return 0;
-    DrawSystem_0->Lost_45F0A0(r);
+    ((TDrawSystem*)DrawSystem_0)->Lost_45F0A0(r);
     memset(&sd, 0, 0x6c);
     sd.dwSize = 0x6c;
     if (DrawSystem_0->ddraw_18->lpVtbl->fn_30(DrawSystem_0->ddraw_18, &sd) == 0) {
@@ -357,7 +351,7 @@ char TDrawArea::Restore_45FC30()
                 return 2;
             SetSize_45FED0(Width, Height, 0);
         }
-        DrawSystem_0->Fail_45F0F0(r);
+        ((TDrawSystem*)DrawSystem_0)->Fail_45F0F0(r);
         return 3;
     }
     fx.dwSize = 0x64;
@@ -508,7 +502,7 @@ void TDrawArea::SetSize_45FED0(int w, int h, int extra)
                     fx.dwFillColor = 0;
                     Surface_3C->lpVtbl->fn_14(Surface_3C, 0, 0, 0, 0x1000400, &fx);
                 } else
-                    DrawSystem_0->Error_45F3F0(r);
+                    ((TDrawSystem*)DrawSystem_0)->Err_45F3F0(r);
             }
         } else
             Surface_3C = DrawSystem_0->primary_1c;
@@ -593,7 +587,7 @@ void TDrawArea::Fill_460180(int* a1, int a2)
         hr = Surface_3C->lpVtbl->fn_14(Surface_3C, &dr, 0, 0, 0x1000400, &fx);
     }
     if (hr != 0)
-        DrawSystem_0->Error_45F1A0(hr);
+        ((TDrawSystem*)DrawSystem_0)->Err_45F1A0(hr);
 }
 
 // 0x460360 — fill rect (inclusive {l,t,r,b}; whole area when 0) with colour
@@ -930,7 +924,7 @@ void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
         hr = dst->Surface_3C->lpVtbl->fn_14(dst->Surface_3C, &d, Surface_3C, &s, 0x1000000, 0);
     g_blt_result_66c9b0 = hr;
     g_draw_error_66c9b4 = 0;
-    if (hr != 0 && (g_draw_error_66c9b4 = DrawSystem_0->Error_45F1A0(hr)) != 0)
+    if (hr != 0 && (g_draw_error_66c9b4 = ((TDrawSystem*)DrawSystem_0)->Err_45F1A0(hr)) != 0)
         return;
 done:
     g_draw_error_66c9b4 = 0;
@@ -1752,7 +1746,7 @@ void TDrawArea::BuildTables_461F00()
             for (int b = 0; b < 256; b++) {
                 PaletteEntry pa = pal[a];
                 PaletteEntry pb = pal[b];
-                TransTables_100[i][a][b] = DrawSystem_0->FindColor_45F650(
+                TransTables_100[i][a][b] = ((TDrawSystem*)DrawSystem_0)->Nearest_45F650(
                     (pb.peRed * w + pa.peRed * k) / 100,
                     (pb.peGreen * w + pa.peGreen * k) / 100,
                     (pb.peBlue * w + pa.peBlue * k) / 100);

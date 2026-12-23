@@ -14,6 +14,7 @@
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 #include "crt/win32_imports.hpp"
+#include "gfx/C_cluster_45DF20.hpp"   // draw system (0x45EF10 present)
 
 // 0x48A410 — mouseptr constructor (`new` from 0x41DAA0 with one argument,
 // stored at +0x68: skip the per-frame pre-render). Zeroes the state, seeds
@@ -567,17 +568,13 @@ void TMousePointer::SelectAltRow_48B420(int a1)
 // 0x48B490 — disable the pointer (unless +0x13C holds it): erase it and
 // present the dirty rect through the draw system, hide the Win32 cursor,
 // clear +0x134 and reset the state (0x48B530).
-class T48B490Draw {
-public:
-    void Present_45EF10(TRect* r);
-};
 MATCH_FUNC(0x48B490)
 void TMousePointer::Disable_48B490()
 {
     if (detached_13c == 0) {
         if (initialised_0 && field_138 && drawn_c4) {
             Erase_48B300();
-            ((T48B490Draw*)sys_4->inner_0)->Present_45EF10(&rect_108);
+            ((TDrawSystem*)sys_4->inner_0)->Present_45EF10(&rect_108);
         }
         SetCursor(0);
         enabled_134 = 0;

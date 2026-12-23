@@ -1149,7 +1149,6 @@ public:
 // build keeps the old success contract (the guest draw system is not built).
 #ifndef MATCHED_NATIVE
 #include "gfx/C_cluster_45DF20.hpp"
-class S45EA60 { public: void Present_45EF10(int* a1); void Clear_45EA60(); };
 #include "gfx/TDrawArea.hpp"
 #endif
 
@@ -1496,17 +1495,11 @@ extern int __cdecl sub_5FD481_fflush(void* f);                       // 0x5FD481
 // a free __stdcall handler rather than a thiscall slot. The message payload is
 // spread across four ints: hwnd, msg, wParam, lParam.
 class TRIBE_Game;   // sim/C_vt62C1E0.hpp (derives from RGE_Base_Game)
-#ifdef MATCHED_NATIVE
-class S45EA60 { public: void Clear_45EA60(); };
-#endif
 #include "ui/C_cluster_498F00.hpp"
 
 // DefWindowProcA, IsIconic, IsWindow, GetFocus, GetParent, GetKeyState, GetWindowThreadProcessId:
 // crt/win32_imports.hpp (the VC6 body calls them through the IAT and caches the
 // GetWindowThreadProcessId slot in ebp, so they are dllimport).
-extern "C" void __stdcall sub_45E930(void* obj);
-extern "C" void __stdcall sub_45E8F0(void);
-extern "C" void __stdcall sub_45F6F0(int a1, int a2, int a3);
 extern "C" void __stdcall sub_48A610(void);
 extern "C" void __stdcall sub_461CE0(int a1, int a2);
 
@@ -3342,7 +3335,7 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
         (this->progInfo_24->palette_66e), 0xc544, 1);
     *(void**)&this->drawArea_6C = (((T41D7F0Draw *)this->drawSystem_68))->back_area_0c;
     (((TDrawArea*)this->drawArea_6C))->Fill_460180(0, 0);
-    ((S45EA60*)((T41D7F0Draw *)this->drawSystem_68))->Present_45EF10(0);
+    ((TDrawSystem*)this->drawSystem_68)->Present_45EF10(0);
     g_panel_system_66ea48.M_49FF20();
     return 1;
 #endif
@@ -5126,8 +5119,8 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
                     int v15 = *(int*)(o + 0x68);
                     if (v15 != 0)
                     {
-                        sub_45E930((void*)(size_t)v15);
-                        ((S45EA60*)(size_t)v15)->Clear_45EA60();
+                        ((TDrawSystem*)(size_t)v15)->Restore_45E930();
+                        ((TDrawSystem*)(size_t)v15)->Clear_45EA60();
                         a1->Mark_422420();
                     }
                     g_panel_system_66ea48.M_49FF20();
@@ -5135,8 +5128,9 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
                     {
                         if (*(int*)(o + 0x68) != 0)
                         {
-                            sub_45E8F0();
-                            sub_45F6F0(0, 256, *(int*)(o + 0x68) + 184);
+                            TDrawSystem* ds = *(TDrawSystem**)(o + 0x68);
+                            ds->Clear_45E8F0();
+                            ds->Hook_45F6F0(0, 256, ds->pal_entries_b8);
                         }
                         a1->Mark_422420();
                         InvalidateRect(*(void**)(o + 0x28), 0, 1);

@@ -301,10 +301,6 @@ class T48A8C0Call {
 public:
     int LoadCursors_48A8C0(char* a2, int a3, int a4);
 };
-class T45EF10Call {
-public:
-    void Present_45EF10(long* a2);
-};
 #include "gfx/C_cluster_45F5C0.hpp"
 // The panel system 0x66EA48 (ui/C_cluster_49F630.hpp) as 0x4A5C10 calls it:
 // 0x49FE60/0x49FE90 are void there, but 0x4A5C10 returns whatever they leave
@@ -2403,7 +2399,7 @@ void* T4A5C10::Other_4A5C10(int a2)
             if (v5 != 0 && *(void**)(**(int**)(self + 0x20) + 8) != v5)
             {
                 (*(TDrawArea**)(self + 0x20))->Fill_460180(0, 0);
-                ((T45EF10Call*)**(int**)(self + 0x20))->Present_45EF10(0);
+                ((TDrawSystem*)**(int**)(self + 0x20))->Present_45EF10(0);
                 ((TDrawSystem*)**(int**)(self + 0x20))->SetPalette_45F5C0(v5);
                 this->SetRedraw_20(2);
             }
