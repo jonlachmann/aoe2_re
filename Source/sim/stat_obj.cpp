@@ -1598,6 +1598,10 @@ void RGE_Static_Object::DrawOutline_527AE0(PTRINT area, short x, short y)
 // (arm order and spelling, corner locals, clamp, hp / max forms): the lea pair never appears.
 // 2026-12-23 wave 12, agent CC (9): from the `sx2 = sx1` body: half / height / width as constant locals (700), redundant guards on every
 // statement and condition of the bar block (2500) and random ablation of the whole function (1000): the lea pair never appears.
+// 2026-12-23 wave 12, agent HH (9): blind rewrite of the bar gives the `sx2 = sx1;` form (21). There one force does all of V's (1):
+// sy1 from priority 24 to 48 or more takes eax, and hp then gets ecx and max edi (14). What is left after that: sx1 is held in edx over the
+// sy1 / sy0 statements, where the original keeps sx1 and sy1 in memory only (eax, edx, eax, edx are plain scratch picks).
+// `by--; sy1 = by; by--; sy0 = by;` gives hp ecx and max edi without a force, but stores `by` back, which the original does not (25).
 WIP_FUNC(0x527B60)
 void RGE_Static_Object::DrawSel_527B60(PTRINT area, short x, short y)
 {
