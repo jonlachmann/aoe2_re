@@ -13,8 +13,8 @@ public:
     char pad_10[6];
     V5D_Elev elev[16];            // +0x16
     char pad_76[0x8c - 0x76];
-    V5D_Terrain terrain[87];      // +0x8c
-    char pad_8dec[0x8e8c - 0x8dec];
+    V5D_Terrain terrain[32];      // +0x8c
+    char pad_348c[PAD(0x8e8c - 0x348c, 23168)];   // the border records
     V5D_Tile** rows;              // +0x8e8c
     char pad_8e90[0x8ea8 - 0x8e90];
     short num_terrains;           // +0x8ea8

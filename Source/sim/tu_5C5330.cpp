@@ -95,7 +95,7 @@ public:
     char Wall_59EE50(short id, int x0, int y0, int x1, int y1);
     void SetView_4ACA30(float x, float y, int a3);
 };
-struct G62C7CCPick { float x; float y; short sx; short sy; void* obj; int f10; };
+struct G62C7CCPick { float x; float y; short sx; short sy; void* obj; PTRINT f10; };
 
 // 0x5C53A0 — tail-call forwarder to 0x5DEFD0.
 
@@ -1238,7 +1238,7 @@ void C_vt62C7CC::Wall_5C6BF0()
     G68A0Type* t = ((G68A0Player*)world_10c)->types_74[sel];
     if (!t)
         return;
-    area_20->SetClipRect_460660((int*)((char*)this + OFF(C_vt62C7CC, 0x24, 48)));
+    area_20->SetClipRect_460660((int*)((char*)this + OFF(C_vt62C7CC, 0x24, 56)));
     int x1, x0, y1, y0;
     TMousePt41F780 pt;
     if (!GetRect_5D4190(&x0, &y0, &x1, &y1, 0)) {

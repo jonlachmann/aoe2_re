@@ -145,7 +145,7 @@ public:
     char pad_e0[PAD(0x100 - 0xe0, 40)];
     G4D70Pnl* f_100;              // +0x100 its list
 };
-class G4D70Snd { public: PTRINT AddId_524690(int id, int a2, int a3, int a4, int a5, int a6, int a7); };
+class G4D70Snd { public: PTRINT AddId_524690(int id, float x, float y, int a4, int a5, int a6, int a7); };
 #include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
 
 #include "sim/C_vt62C1E0.hpp"   // folded: A4D70

@@ -33,13 +33,13 @@ public:
     virtual int Slot67(int x, int y);                             // +0x10C
     virtual void Slot68(int x, int y);                            // +0x110
     virtual void Slot69(int x, int y);                            // +0x114
-    char pad_4[0xc4 - 4];
+    char pad_4[PAD(0xc4 - 4, 260)];
     int field_c4;                 // +0xC4
     char pad_c8[0xf0 - 0xc8];
     unsigned char b_f0;           // +0xF0 panel mouse state
-    char pad_f1[0xfc - 0xf1];
+    char pad_f1[PAD(0xfc - 0xf1, 15)];
     V62CEE8_Player* player_fc;    // +0xFC
-    char pad_100[0x158 - 0x100];
+    char pad_100[PAD(0x158 - 0x100, 104)];
     int dragging_158;                    // +0x158 drag in progress
     void Init_443970();
     TRIBE_Diamond_Map* Init_5DE810();

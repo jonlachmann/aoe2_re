@@ -30,7 +30,8 @@ public:
     float y_16c;                  // +0x16C
     char pad_170[PAD(0x1a4 - 0x170, 56)];
     E5E2Obj* sel_1a4;                  // +0x1A4 selection
-    E5E2Obj* sels_1a8[(0x24c - 0x1a8) / 4];   // +0x1A8 (0x5E1470)
+    E5E2Obj* sels_1a8[40];   // +0x1A8 (0x5E1470)
+    int pad_248;
     int nsel_24c;                 // +0x24C
     void Scroll_4ACA30(float x, float y, int a3);
     void Unsel_4AD800();

@@ -97,7 +97,7 @@ public:
     int lay_max;                  // +0x54
     TDrawNode5DC** buckets;       // +0x58
     PTRINT* arr_5c;                  // +0x5c per-layer array (nlayers + 1)
-    int* arr_60;                  // +0x60 per-layer array (nlayers + 1)
+    PTRINT* arr_60;               // +0x60 last node per layer, array (nlayers + 1)
     int base;                     // +0x64
     int nbuckets;                 // +0x68
     TDrawNode5DC** list;          // +0x6c

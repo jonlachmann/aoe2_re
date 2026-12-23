@@ -24,9 +24,9 @@ public:
     int Pitch;                // 0x20
     int Orientation;          // 0x24  1 = top-down rows, else bottom-up
     int ClipLeft;             // 0x28
-    PTRINT ClipTop;              // 0x2C
+    int ClipTop;              // 0x2C
     int ClipRight;            // 0x30
-    PTRINT ClipBottom;           // 0x34
+    int ClipBottom;           // 0x34
     void* DC_38;             // 0x38  cached DC, for a GDI draw area (type 1)
     DDObj* Surface_3C;          // 0x3C  DirectDraw surface (back buffer)
     char SurfDesc_40[0x50 - 0x40];  // 0x40  DDSURFACEDESC (0x6C bytes) filled by Lock

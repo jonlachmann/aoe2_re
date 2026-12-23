@@ -9,6 +9,7 @@
 // are its own. The diamond is described by a per-screen-row span table
 // (+0x12c) and per-diagonal line parameters (+0x130).
 #include "ptrint.h"
+#include "vtable.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_diam_map_rge.hpp"
@@ -29,7 +30,7 @@ struct DiamMapTile {              // 0x1C bytes
     char pad_18[4];
 };
 struct DiamMapTerrain {           // 0x1A0 bytes
-    char pad_00[0x31];
+    char pad_00[PAD(0x31, 57)];
     unsigned char color_hi_31;    // +0x31 minimap colour (flat)
     unsigned char color_mid_32;   // +0x32 minimap colour (sloped)
     char pad_33[0x1a0 - 0x33];
@@ -40,7 +41,7 @@ struct DiamMapWorld {
     int height_0c;                // +0x0C
     char pad_10[PAD(0x8c - 0x10, 128)];
     DiamMapTerrain terrain_8c[32]; // +0x8C
-    char pad_348c[PAD(0x8e8c - 0x348c, 23424)];
+    char pad_348c[PAD(0x8e8c - 0x348c, 23168)];
     DiamMapTile** rows_8e8c;      // +0x8E8C tile rows [row][col]
     char pad_8e90[PAD(0x8ecd - 0x8e90, 73)];
     unsigned char all_visible_8ecd; // +0x8ECD reveal map
@@ -139,7 +140,7 @@ class B443A70_4A03B0 {
 public:
     virtual void vslot_00();
     ~B443A70_4A03B0();            // 0x4A03B0
-    char pad_04[0x12c - 4];
+    char pad_04[PAD(0x12c - 4, 376)];
 };
 class C_diam_map_rge_443A70 : public B443A70_4A03B0 {
 public:
@@ -285,9 +286,7 @@ RGE_Diamond_Map* RGE_Diamond_Map::Init_443970()
     sel_154 = 0;
     f_158 = 0;
     f_160 = 0;
-#ifndef MATCHED_NATIVE
-    *(int*)this = 0x61e9cc;
-#endif
+    SET_VTABLE(this, 61E9CC);
     last_x_150 = -1;
     mask_164 = 0;
     last_y_152 = -1;
@@ -309,6 +308,7 @@ RGE_Diamond_Map* RGE_Diamond_Map::Delete_443A50(int flags)
 MATCH_FUNC(0x443A70)
 C_diam_map_rge_443A70::~C_diam_map_rge_443A70()
 {
+    DTOR_VTABLE(this, 61E9CC);
     ((RGE_Diamond_Map*)this)->ReleaseArea_444210();
     if (lines_130) {
         free_5F90B0(lines_130);

@@ -2,4 +2,4 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-struct T5DF7Draw { char pad_00[0x3d]; unsigned char b3d; };
+struct T5DF7Draw { char pad_00[PAD(0x3d, 101)]; unsigned char b3d; };

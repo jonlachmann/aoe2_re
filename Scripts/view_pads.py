@@ -24,7 +24,7 @@ DOWN = {
     "RGE_Static_Object": ["RGE_Animated_Object", "RGE_Moving_Object", "RGE_Action_Object", "RGE_Combat_Object", "TRIBE_Combat_Object", "TRIBE_Building_Object"],
     "RGE_Master_Static_Object": ["RGE_Master_Animated_Object", "RGE_Master_Moving_Object", "RGE_Master_Action_Object", "RGE_Master_Combat_Object", "TRIBE_Master_Combat_Object", "TRIBE_Master_Building_Object"],
     "RGE_Player": ["TRIBE_Player"], "RGE_Game_World": ["TRIBE_World"], "RGE_Map": ["TRIBE_Map"],
-    "RGE_Base_Game": ["TRIBE_Game"], "RGE_Scenario": ["TRIBE_Scenario"],
+    "RGE_Base_Game": ["TRIBE_Game"], "RGE_Scenario": ["TRIBE_Scenario"], "RGE_View": ["TRIBE_Main_View"],
 }
 for k in ("RGE_Static_Object", "RGE_Master_Static_Object"):
     for i, x in enumerate(DOWN[k][:-1]):
@@ -252,6 +252,11 @@ def main():
         k = (x.get("authoritative") or {}).get("key")
         if k and layout(k):
             real[c] = (k, layout(k))
+    # a plain struct that OVER names is the real type of the views mapped to it
+    for c in set(OVER.values()) - set(real) - {"-"}:
+        k = [k for k, v in db["views"].items() if v["name"] == c and v["scope"] == "top" and layout(k)]
+        if len(k) == 1:
+            real[c] = (k[0], layout(k[0]))
 
     # objects embedded as bytes: their fields count as fields of the class around them
     for c, subs in EMBED.items():

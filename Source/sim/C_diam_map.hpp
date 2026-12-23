@@ -222,7 +222,7 @@ struct DmTile {                   // 28 bytes
 };
 
 struct DmTerrain {                // 0x1A0 bytes, array at map +0x8C
-    char pad_00[0x30];
+    char pad_00[PAD(0x30, 56)];
     unsigned char color_hi_30;    // map +0xBC
     unsigned char color_mid_31;   // map +0xBD
     unsigned char color_lo_32;    // map +0xBE
@@ -232,7 +232,7 @@ struct DmTerrain {                // 0x1A0 bytes, array at map +0x8C
 struct DmMap {
     char pad_00[PAD(0x8c, 152)];
     DmTerrain terrain_8c[32];     // +0x8C
-    char pad_348c[PAD(0x8e8c - 0x348c, 23424)];
+    char pad_348c[PAD(0x8e8c - 0x348c, 23168)];
     DmTile** rows_8e8c;           // +0x8E8C
     char pad_8e90[PAD(0x8ecd - 0x8e90, 73)];
     unsigned char all_visible_8ecd; // +0x8ECD
@@ -264,17 +264,17 @@ public:
 // engine: diam_map ("diam_map::draw*" asserts in 0x444370..0x444D30 and 0x5C3730)
 class C_diam_map {
 public:
-    char pad_000[0x0c];
+    char pad_000[PAD(0x0c, 24)];
     int org_x_0c;                 // +0x0C
     int org_y_10;                 // +0x10
-    char pad_014[0x20 - 0x14];
+    char pad_014[PAD(0x20 - 0x14, 16)];
     TDrawArea* area_20;              // +0x20
     char pad_024[0x40 - 0x24];
     DmParent* parent_40;          // +0x40
-    char pad_044[0x6c - 0x44];
+    char pad_044[PAD(0x6c - 0x44, 76)];
     int active_6c;                // +0x6C
     int visible_70;               // +0x70
-    char pad_074[0xf8 - 0x74];
+    char pad_074[PAD(0xf8 - 0x74, 140)];
     RGE_Game_World* world_f8;            // +0xF8
     DmPlayer* player_fc;          // +0xFC (viewing player)
     DmMap* map_100;               // +0x100

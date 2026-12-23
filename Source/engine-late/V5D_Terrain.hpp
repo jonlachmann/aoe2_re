@@ -7,7 +7,7 @@ struct V5D_Terrain {
     unsigned char loaded;         // +0x00
     char pad_01[0x1f];
     struct V5D_Pic* pic;          // +0x20 (map +0xac)
-    char pad_24[4];
+    char pad_24[PAD(4, 8)];
     int prio;                     // +0x28 (map +0xb4) blend priority
     int btype;                    // +0x2c (map +0xb8) blend type
     char pad_30[0x4d - 0x30];

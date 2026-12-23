@@ -38,7 +38,7 @@ TDrawList5DC* TDrawList5DC::Init_5DC3F0(int a1, int a2, int a3, int a4, int a5, 
     Prep_5DC550(0, a6);
     buckets = (TDrawNode5DC**)calloc_5F8FF0(nbuckets, sizeof(void*));
     arr_5c = (PTRINT*)calloc_5F8FF0(nlayers + 1, sizeof(void*));
-    arr_60 = (int*)calloc_5F8FF0(nlayers + 1, 4);
+    arr_60 = (PTRINT*)calloc_5F8FF0(nlayers + 1, sizeof(void*));
     cap = 100;
     count = 0;
     list = (TDrawNode5DC**)calloc_5F8FF0(100, sizeof(void*));

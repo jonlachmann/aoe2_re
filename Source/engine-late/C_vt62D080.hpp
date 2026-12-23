@@ -57,7 +57,7 @@ public:
     virtual void Box_12c(int a, int b, int c, int d, int e);           // +0x12C (0x5E25D0)
     virtual E5E2Obj* Find_130(int x, int y, int* out, int a4, int a5, int a6, int a7, int a8); // +0x130
     virtual void Slot77();                                             // +0x134 arrow-key scroll (0x5DF370)
-    char pad_04[0x20 - 4];
+    char pad_04[PAD(0x20 - 4, 40)];
     E5DF_Area* area_20;           // +0x20
     TRect rect_24;            // +0x24
     char pad_34[0x40 - 0x34];
@@ -68,9 +68,9 @@ public:
     void *f_50;  // +0x50
     void *f_54;  // +0x54
     void *f_58;  // +0x58
-    char pad_5C[0x1C];
+    char pad_5C[PAD(0x1C, 40)];
     int f_78;  // +0x78 aka f78
-    char pad_7C[0x48];
+    char pad_7C[PAD(0x48, 80)];
     int field_c4;                 // +0xC4
     int mouse_x_c8;                      // +0xC8 last mouse x
     int mouse_y_cc;                      // +0xCC last mouse y
@@ -78,7 +78,7 @@ public:
     unsigned char mouse_f0;       // +0xF0 panel mouse state
     char pad_f1[0xf3 - 0xf1];
     unsigned char bg_color;       // +0xF3
-    char pad_f4[0x108 - 0xf4];
+    char pad_f4[PAD(0x108 - 0xf4, 28)];
     RGE_Game_World* table_108;         // +0x108
     E5E2Player* player_10c;       // +0x10C
     RGE_Map* map_110;             // +0x110
@@ -87,7 +87,7 @@ public:
     float f_140;  // +0x140
     char pad_144[0x4];
     int box_148[4];               // +0x148..+0x154
-    char pad_158_2[0x10];
+    char pad_158_2[PAD(0x10, 28)];
     void *f_168;  // +0x168
     unsigned char drag_16c;           // +0x16C
     char pad_16d[0x178 - 0x16d];
@@ -97,18 +97,18 @@ public:
     void *f_190;  // +0x190
     void *f_194;  // +0x194
     void *f_198;  // +0x198
-    char pad_19C[0x154];
+    char pad_19C[PAD(0x154, 352)];
     void *f_2f0;  // +0x2F0
-    char pad_2F4[0x4C];
+    char pad_2F4[PAD(0x4C, 112)];
     void *f_340;  // +0x340
     char pad_344[0x4];
     void *f_348;  // +0x348
     void *f_34c;  // +0x34C
-    char pad_350[0x1C];
+    char pad_350[PAD(0x1C, 40)];
     E5E2Entry* table_36c;         // +0x36C
     char pad_370[0x4];
     int table_n_374;              // +0x374
-    char pad_378[0x8b0 - 0x378];
+    char pad_378[PAD(0x8b0 - 0x378, 2352)];
     TPanel* child_8b0;             // +0x8B0 child panel redrawn with the view
     unsigned long last_8b4;       // +0x8B4 edge-scroll time
     int scrolling_8b8;            // +0x8B8
@@ -158,8 +158,7 @@ public:
     char Tip_5E25F0(char** text, int* value, int x, int y);
     void Clamp_5E2690(float* p);
     void Sub_5E2710(int v);
-    E5E2Obj* Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clear);
-    void Mark_5E2760(int id, float x, float y, char flags, int a5, int clear);
+    E5E2Obj* Mark_5E2760(int id, float x, float y, char flags, int a5, int clear);
     void ClearMarks_5E2850();
     void ClearMarkers_5C5500();
     int M_5C56B0(int code, int a, int b, int c, int d);

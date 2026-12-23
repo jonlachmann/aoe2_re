@@ -13,7 +13,7 @@
 // view (+0x10C, 0x4ACA30) by an elapsed-time step clamped to cfg+0x8D0 (double
 // for vertical), redraws, and returns the scrolling flag (+0x8B8).
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-struct tagPOINT_ { long x, y; };
+struct tagPOINT_ { int x, y; };
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 #include "ui/C_cluster_49F630.hpp"   // the panel system 0x66EA48
@@ -46,7 +46,6 @@ class E5E2Player;
 MATCH_FUNC(0x5DF040)
 int TRIBE_Main_View::EdgeScroll_5DF040()
 {
-#ifndef MATCHED_NATIVE
     int mode = g_game_6645c4->gameMode_1D8;
     if ((mode == 4 || mode == 6 || mode == 7 || mode == 5)
         && !g_game_6645c4->Hook_41F660(0)
@@ -110,9 +109,6 @@ int TRIBE_Main_View::EdgeScroll_5DF040()
     }
     this->scrolling_8b8 = 0;
     return 0;
-#else
-    return 0;
-#endif
 }
 
 // 0x5DEFD0 — main game view destructor: vtable 0x62D080, drop the marker
@@ -124,9 +120,7 @@ int TRIBE_Main_View::EdgeScroll_5DF040()
 // cfg+0x8DC; otherwise the arrows scroll the world (0x4ACA30) by an elapsed-
 // time step clamped to cfg+0x8D8 (double for vertical), as 0x5DF040 does for
 // the mouse. Redraws this view and +0x8B0 when anything moved.
-#ifndef MATCHED_NATIVE
 #include "types/ui/C_cluster_4AD860.h"   // folded: E5DF_KWorld
-#endif
 
 // Main game view (0x62D080) input/mouse slot overrides. One local view: slots
 // 8 (+0x20 set redraw), 63 (+0xFC 0x5E0F30), 64 (+0x100 0x5E0F80), 65 (+0x104).
@@ -145,7 +139,6 @@ int TRIBE_Main_View::EdgeScroll_5DF040()
 // garrison pick: record the unit (+0x178) and its four +0x1C8 riders (+0x17C)
 // at the lowest level, select them (game slot 4 (8, 1)) and code 9; others
 // capture the mouse.
-#ifndef MATCHED_NATIVE
 struct T5DF7Kind { char pad_00[0x10]; short w10; char pad_12[4]; short w16; };
 #include "app/C_vt61DDB0.hpp"
 #include "sim/C_cluster_525610.hpp"
@@ -159,7 +152,6 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
     return 0x14;
 }
 #define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
 
 // 0x5DFF50 — slot 40 (left button down) base: in game modes 4..7. With
 // +0x16C set: cancel (slot +0x104; on screen 0x15 re-run the +0x148 box), then
@@ -207,7 +199,6 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // and random frame, records the selection; redraws (2 when the unit's level
 // is 0). Result 9 on screen 8: the new unit (+0xA4) targets the clicked unit
 // (+0x1C4 of a 0x50-class one) and returns 9.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T5E10Type
 #include "engine-late/T5E10Attr18.hpp"   // T5E10Attr18
 #include "engine-late/T5E10Unit.hpp"   // T5E10Unit
@@ -224,16 +215,13 @@ static inline unsigned char Level_5E1070(T5E10Unit* u)
     return 0x14;
 }
 #define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
-#endif
 
 #include "engine-late/E5E1Unit.hpp"   // E5E1Unit
-#ifndef MATCHED_NATIVE
 extern "C" int __cdecl abs(int v);
 extern int g_last_clicked_id_65e578;              // last clicked object id
 extern int g_last_click_x_772240;              // last click x
 extern int g_last_click_y_772244;              // last click y
 extern unsigned long g_last_click_time_77223c;    // last click time
-#endif
 
 #include "engine-late/E5E1Task.hpp"   // E5E1Task
 #include "engine-late/E5E1Tasks.hpp"   // E5E1Tasks
@@ -241,9 +229,7 @@ extern unsigned long g_last_click_time_77223c;    // last click time
 // 0x5E2370 — player command +0xB4 at the picked map point (mode 0x2A),
 // unless the pick hit the 0x32 class; a successful command drops marker
 // 0xB91 there. Then game slot 4. (Only with 0x6542C0 and a mouse position.)
-#ifndef MATCHED_NATIVE
 
 // 0x5E25F0 — tooltip: an object picked in mode 0x29 (class 0x34) gives its
 // kind's name string (copied to *text) and value; otherwise the base 0x4A21D0.
 extern "C" char* __cdecl strcpy(char*, const char*);
-#endif
