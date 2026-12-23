@@ -342,8 +342,6 @@ extern "C" void __cdecl sub_61B1E0(PTRINT a1, int a2, int a3, int a4, int a5, in
 #include "engine-late/V5D_AnimNode.hpp"
 #include "engine-late/V5D_Objs.hpp"
 #include "engine-late/V5D_Game.hpp"
-#include "engine-late/V5D_Obj.hpp"
-#include "engine-late/V5D_ObjNode.hpp"
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/V5D_Pick.hpp"
@@ -3345,11 +3343,11 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
         }
     }
 
-    V5D_ObjNode* on;
-    for (on = this->f58; on; on = on->next) {
-        V5D_Obj* o = on->obj;
-        if (o->f6c && o->f38) {
-            o->GetRect_C8(&rc);
+    T4A2280Node* on;
+    for (on = this->first_child_58; on; on = on->next_8) {
+        TPanel* o = on->panel_0;
+        if (o->active_6c && o->need_redraw_38) {
+            o->GetRect_C8((int*)&rc);
             int l = rc.left - dx;
             int t = rc.top - dy;
             int rr = rc.right - dx;
@@ -3358,7 +3356,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                 l = 0;
             if (t < 0)
                 t = 0;
-            V5D_Node* nn = this->draw_list_34c->Add_5DC8F0(3, b, l, t, rr, b, 0, 0, 0, 0, 0x1e, o->fe4, 0);
+            V5D_Node* nn = this->draw_list_34c->Add_5DC8F0(3, b, l, t, rr, b, 0, 0, 0, 0, 0x1e, o->field_e4, 0);
             if (nn) {
                 V5D_Node* tail = this->draw_list_34c->f60[30];
                 if (!tail)

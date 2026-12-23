@@ -90,7 +90,7 @@ public:
     virtual int OwnKey_BC(unsigned a4, int a5, int alt, int ctrl, int shift); // +0xBC own key handler
     virtual int OwnChar_C0(unsigned a4, short a5);                      // +0xC0 own char handler
     virtual int Notify_C4(TPanel* who, PTRINT code, int id1, PTRINT id2); // +0xC4 child notify
-    virtual void GetRect_C8();
+    virtual void GetRect_C8(int* out);                                    // +0xC8 screen rect
     virtual int Contains_CC(int x, int y);                               // +0xCC point-in-panel test
     virtual void SetFocus_D0(int on);                                    // +0xD0 focus
     virtual void SetTabLinks_D4(TPanel* prev, TPanel* next);        // +0xD4 tab links
