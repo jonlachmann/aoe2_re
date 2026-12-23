@@ -309,19 +309,9 @@ void RGE_RANDOM_MAP_MODULE::UnlinkSquare_4C2AD0(int x, int y, int r)
 // matching terrain v[5] / elevation v[4] (4C2A20) that pass 4C26C0, each
 // marked with height v[1] and given its own node list; then grow every seed
 // list round-robin (keys rand%100 + 4C2A00 score) until v[0] tiles are raised.
-// WIP (1248 vs 1245, 42 lines): control flow/calls exact. Left: stack slots
-// (orig hm1 [esp+0x2c], c [0x30], wm1 [0x34]; ours wm1/hm1/c), the grow loop
-// entry puts `lea ebx,nodes` before its jle, and the cell setup keeps y*4 in
-// edi / cell in ebp (ours swapped, x loaded earlier). Tried declaration
-// orders, index vs pointer list loop, row+x cell form; permute 6x60 flat.
-// W5-06: declaration order of c/wm1/hm1 is ignored; a block-scoped `int c` in
-// both loops gives hm1 the orig slot (40 lines) but moves c/wm1 elsewhere.
-// W8 slotlog: c, wm1, hm1 all refs 2 (key 500, tie). A list+K&R-qsort sim
-// gives the original order only if the slot list is wm1, hm1, c, i.e. c's
-// second memory ref must come after wm1's/hm1's in IL order (ours: the grow
-// loop's Pop(&c) precedes `x < wm1`). Block-scoped c's don't share a slot
-// (the first-loop c joins a grow-loop temp's slot). Park.
-WIP_FUNC(0x4C2B50)
+// MATCH (2026-12-23): the grow loop indexes `&nodes[i]` with the function's one `i`, the pool cell is re-read in
+// place (no cell pointer) and the four rand scores are inline in the Push arguments.
+MATCH_FUNC(0x4C2B50)
 char RGE_RMM_Elevation_Generator::PlaceHill_4C2B50(S4C2610Rec r)
 {
     GridNode4BF6B0 nodes[1000];
@@ -330,22 +320,20 @@ char RGE_RMM_Elevation_Generator::PlaceHill_4C2B50(S4C2610Rec r)
     int placed = 0;
     int wm1 = width - 1;
     int hm1 = height - 1;
+    int i;
     if (r.v[2] > 999)
         r.v[2] = 999;
-    for (int k = 0; k < r.v[2]; k++)
-        InitNode_4BF6B0((int*)&nodes[k]);
+    for (i = 0; i < r.v[2]; i++)
+        InitNode_4BF6B0((int*)&nodes[i]);
     InitNode_4BF6B0((int*)&head);
     CollectCells_4C2A20(&head, (unsigned char)r.v[5], (unsigned char)r.v[4]);
     int radius = (int)sqrt((float)r.v[0] / r.v[2]) / 2;
     if (radius < 2)
         radius = 2;
-    for (int i = 0; i < r.v[2];)
-    {
+    for (i = 0; i < r.v[2];) {
         if (!Pop_4BF790(&head, &x, &y, &c))
             break;
-        if (pool_2c[y][x] == 0
-            && CheckBox_4C26C0(x, y, (unsigned char)r.v[5], (unsigned char)r.v[4], r.v[3]))
-        {
+        if (pool_2c[y][x] == 0 && CheckBox_4C26C0(x, y, (unsigned char)r.v[5], (unsigned char)r.v[4], r.v[3])) {
             UnlinkSquare_4C2AD0(x, y, radius);
             tiles[y][x].elevation = (unsigned char)r.v[1];
             if (x > 0)
@@ -361,57 +349,39 @@ char RGE_RMM_Elevation_Generator::PlaceHill_4C2B50(S4C2610Rec r)
         }
     }
     char done;
-    do
-    {
+    do {
         done = 1;
-        GridNode4BF6B0* list = nodes;
-        for (int k = r.v[2]; k > 0; k--, list++)
-        {
+        for (i = 0; i < r.v[2]; i++) {
             if (placed >= r.v[0])
                 continue;
-            if (!Pop_4BF790(list, &x, &y, &c))
+            if (!Pop_4BF790(&nodes[i], &x, &y, &c))
                 continue;
             done = 0;
-            int yy = y;
-            unsigned char* cell = &pool_2c[yy][x];
-            if (*cell <= rand_5FCA45() * 100 / 32767)
-            {
-                MapTile4BF6B0* t = &tiles[yy][x];
-                int t2 = ((RmMap_4C2790*)this)->Check_4C2790((unsigned char)r.v[1], x, y,
-                    r.v[3], (unsigned char)r.v[5], (unsigned char)r.v[4]);
-                if (t->elevation == r.v[4] && t2 > 0)
-                {
+            if (pool_2c[y][x] <= rand_5FCA45() * 100 / 32767) {
+                MapTile4BF6B0* t = &tiles[y][x];
+                int t2 = ((RmMap_4C2790*)this)->Check_4C2790((unsigned char)r.v[1], x, y, r.v[3], (unsigned char)r.v[5], (unsigned char)r.v[4]);
+                if (t->elevation == r.v[4] && t2 > 0) {
                     float f = Score_4C2A00(t2, x, y);
                     t->elevation = (unsigned char)r.v[1];
-                    int rr;
-                    if (x > 0 && t[-1].elevation == r.v[4])
-                    {
-                        rr = rand_5FCA45() * 100 / 32767;
-                        Push_4BF700_alias(list, x - 1, y, 0, (float)rr + f);
+                    if (x > 0 && t[-1].elevation == r.v[4]) {
+                        Push_4BF700_alias(&nodes[i], x - 1, y, 0, (float)(rand_5FCA45() * 100 / 32767) + f);
                     }
-                    if (x < wm1 && t[1].elevation == r.v[4])
-                    {
-                        rr = rand_5FCA45() * 100 / 32767;
-                        Push_4BF700_alias(list, x + 1, y, 0, (float)rr + f);
+                    if (x < wm1 && t[1].elevation == r.v[4]) {
+                        Push_4BF700_alias(&nodes[i], x + 1, y, 0, (float)(rand_5FCA45() * 100 / 32767) + f);
                     }
-                    if (y > 0 && (t - width)->elevation == r.v[4])
-                    {
-                        rr = rand_5FCA45() * 100 / 32767;
-                        Push_4BF700_alias(list, x, y - 1, 0, (float)rr + f);
+                    if (y > 0 && (t - width)->elevation == r.v[4]) {
+                        Push_4BF700_alias(&nodes[i], x, y - 1, 0, (float)(rand_5FCA45() * 100 / 32767) + f);
                     }
-                    if (y < hm1 && t[width].elevation == r.v[4])
-                    {
-                        rr = rand_5FCA45() * 100 / 32767;
-                        Push_4BF700_alias(list, x, y + 1, 0, (float)rr + f);
+                    if (y < hm1 && t[width].elevation == r.v[4]) {
+                        Push_4BF700_alias(&nodes[i], x, y + 1, 0, (float)(rand_5FCA45() * 100 / 32767) + f);
                     }
                     placed++;
                 }
-            }
-            else
-                *cell = 0x65;
+            } else
+                pool_2c[y][x] = 0x65;
         }
     } while (!done);
-    for (int m = 0; m < r.v[2]; m++)
-        Detach_4BF6E0(&nodes[m]);
+    for (i = 0; i < r.v[2]; i++)
+        Detach_4BF6E0(&nodes[i]);
     return 1;
 }
