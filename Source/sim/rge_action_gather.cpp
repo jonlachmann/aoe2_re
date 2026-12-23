@@ -465,6 +465,7 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
 // 2026-12-23 wave 11 (12 -> 5): joint search over return/break/shared exit of all 40 sites (seeds 1..4): state 0xB's
 // SetState(0xf2) leaves by break, status 1/2/5 shares status 3's SetState(2). Left as above: case 8's `!target2_14`
 // copy. Sharing case 7's SetState(8) by label as well shifts the other merges: 55..63, search from there: 11.
+// 2026-12-23 wave 11 (5): annealed joint edits from this body (1593 compiles): nothing below 5.
 WIP_FUNC(0x404850)
 char RGE_Action_Gather::Update_404850()
 {

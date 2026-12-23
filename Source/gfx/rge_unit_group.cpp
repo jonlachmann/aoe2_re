@@ -3544,6 +3544,7 @@ static inline void SetFlag_4712D0(unsigned& flags, unsigned bit) { flags |= bit;
 // 2026-12-23 wave 11, 20: zero-initialised t/e with plain ifs gives 29 blk but 52 flat (vs 20/63); all if/else/goto/do-while tail copies 29..166.
 // 2026-12-23 wave 11 (20 -> 16): the four `flags_FC |= bit3` through one inline helper taking the flag word by
 // reference (by pointer: same; helper on the group, `a = a | b`: 20). Joint grid over t/e init, ifs, form loop: 16.
+// 2026-12-23 wave 11 (16): annealed joint edits (1216 compiles): nothing below 16.
 WIP_FUNC(0x4712D0)
 int RGE_Unit_Group::AttackStep_4712D0(int* done)
 {

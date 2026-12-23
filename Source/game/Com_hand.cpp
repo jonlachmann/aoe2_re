@@ -7330,6 +7330,7 @@ void TCommunications_Handler::SendNextFilePacket_4317A0(int player, int a2)
 // web is eax and carries the final `return 1` (the other exits enter at the reload); ours colours #1 edi (p's copy
 // hint) and the return is a fresh immediate. An unsigned return type: 11.
 // 2026-12-23 wave 11, 11: status/result-variable forms 10..21 (none kept), splits, loop-guard flips: no gain.
+// 2026-12-23 wave 11 (11): joint grid and annealed edits (513 compiles): nothing below 11.
 WIP_FUNC(0x431960)
 int C66451C_431960::FileTransferTick_431960()
 {

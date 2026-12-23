@@ -1272,6 +1272,8 @@ void __cdecl Append_4BAF80(char** out, char* s)
 // 2026-12-22 wave 9 (138 -> 97): the "i" tag arm second (`else if (mbsicmp(tag, "i") != 0) <unknown tag>; else
 // {..; goto addRun;}`, D8 armswap). Then armswap/ifswap/contwrap again: no further step.
 // 2026-12-23 wave 11, 97: `||`/`&&` splits, case-body copies, loop-guard flips: no gain. Left: o threaded in ours (see above), so slots and tag tails differ.
+// 2026-12-23 wave 11 (97): joint grid (1109 compiles): 94, only with `switch (o != 0)` around the 0x46/0x50 test (113 with an if)
+// and without the original's cached food/wood sums in the cost loops; not applied.
 WIP_FUNC(0x4BAFB0)
 int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {
