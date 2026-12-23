@@ -4159,3 +4159,37 @@ More from agent A's second pool (0x449290 160 -> 0, 0x4E6C30 110 -> 76):
 - When a search stalls, start it again from a body in another shape, even a worse one: 0x4688C0 at 73 (`int n` declared
   between two arrays) has the original's length and mostly one register pair wrong; searches from the
   older minimum at 67 never reached that shape.
+
+More from agent B's second pool (0x48D580, 0x48D680, 0x5680B0, 0x4915B0, 0x44A440 -> 0; 0x568DA0 56 -> 2; 0x48F990):
+- **Float constants through `extern float g_flt_*` that sit in .rdata are usually literals (0x5680B0, 24 -> 0; 0x4915B0,
+  22 -> 0).** match.py masks the operand, so both forms look right. With `1e-7f` / `0.0f` C2 can fold a compare on an edge
+  (`s = 0` straight into `s < 1e-7f`) and sorts the frame slots differently. Replace all of a function's uses together:
+  the best partial replacements scored 5 and 10. A sweep over all 109 WIPs found no third case; try it first on new ones.
+- **`c ^= 0xff;` as its own statement, not `(c ^ 0xff)` in the test, together with dropping the row local (0x48D580,
+  0x48D680, 2 -> 0).** Each edit alone looked worse. Try compound assignments jointly with un-naming.
+- **One repeated register load that the original does not repeat = an inline helper with the object as parameter
+  (0x568DA0, 56 -> 26):** `if (!u || !u->AI()) return 1; return u->AI()->Knows(o->id, 1);`. The original loads u into edi
+  once; `u && u->AI() && !u->AI()->Knows(..)` reloads it from its slot. The slots of three other locals came right with it.
+- **Restart the search from the form with the right branch layout, not from the best score.** 0x568DA0: 26 with an own copy
+  of the exit code, 35 with the right `goto fail`. From the 26 nothing moved, from the 35 the count getter gave 2 at once.
+- **Copy the loop idiom of the sibling loop in the same function (0x44A440, 2 -> 0):** `for (i = 0, p = 1; ..; i++, p++)` with
+  `a[i * 3]` and `b[p - 1]`. Derived pointers are stepped where their counter is stepped, so the order of the `add` / `inc` at
+  the latch tells which pointer belongs to which counter.
+- A byte local used once (`unsigned char cheat = F(); if (G() != cheat)`) kept a zero register alive from the function's entry;
+  the call written in the compare removed it (0x44A440, 30 -> 2).
+- A repeated `cmp [mem], k` after a first load is not always an alias effect: a CSE temp that gets no register is folded
+  back to its memory operand (0x4DD780). Compare with a matched sibling before looking for a store that kills the load.
+- espmap against our .asm listing: compare the slot *sizes* too. An 8-byte slot for an int whose address is passed is an int[2]
+  or a small struct (0x488930, self / self2).
+- Reject search hits that narrow a type, reuse a variable after changing it, or cache a member the original reads again
+  (0x48EFC0 at 22, 0x586820 at 4, 0x5787C0 at 50 were all of these).
+- **Old permuter temps in a big function may only serve the frame score (0x48F990, 482 -> 362, masked 362 -> 144).** Removing
+  them raised blk to about 610 and opened the way down. Judge such a function on the masked distance only.
+- When a search stalls, write the parts the listing contradicts by hand, even if that scores worse, and start it again
+  from there (0x48F990: stuck at 222, restarted from 272, then 160 in 7 minutes and 145 later).
+- Reduce a search hit in one pass: score each hunk's revert alone, then revert all the harmless ones together (longest prefix
+  that is not worse). Read the result again: reverting half of a moved store wrote `rec.f0 = v2c` in 0x4E4CE0.
+- A getter must return what the source's type says: `Flags(p).v` with the flag struct returned by value is not the same as a
+  getter returning `p->flags_20.v` (12 differences in 0x48F990).
+- A local assigned once after a loop can share the loop counter's variable (`i = 0; .. i = p->F(3); if (!i ..)`, 0x4E4CE0, 79 -> 65
+  with two orders).
