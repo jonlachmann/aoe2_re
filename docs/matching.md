@@ -219,9 +219,10 @@ goes up. Say so in the commit message.
 - It compares the function's whole `/Gy` COMDAT section against the original,
   for exactly the catalog's size (`data/disasm32_catalog.json`). It ignores VC6's
   trailing `nop` padding to 16 bytes.
-- It masks relocated fields: call targets, global addresses, jump tables. A call
-  to the **wrong** function with the right shape still passes. Check callees
-  against `--target`'s annotations by eye.
+- It masks relocated fields: call targets, global addresses, constants, imports. Since 2026-12-23 a match also needs equal
+  switch-table targets (289a2d67). The other masked words are checked by `Scripts/check_calls.py`, the arguments by
+  `Scripts/check_args.py`; run both after match.py. What is left unchecked, and why a match does not prove the source: "What is not
+  a match" at the end of this file.
 - A failed compile deletes the stale object, so the run goes red, never stale green.
 
 ### Tolerated differences and the rematch list (decided 2026-12-16)
@@ -666,7 +667,8 @@ most of the rest. These rules were measured, and 10 WIPs matched with them:
 ## Call-target check (Scripts/check_calls.py)
 
 match.py masks relocations, so a MATCH_FUNC that calls the wrong function or reads the wrong global still
-passes. `./venv/bin/python Scripts/check_calls.py` (after match.py) resolves every relocation whose target
+passes it. (Wave 12: the script now also compares the words whose symbol has no address in its name, by content, import name or one
+address per symbol: 1c155611, 00f20ab8.) `./venv/bin/python Scripts/check_calls.py` (after match.py) resolves every relocation whose target
 symbol carries an address in its name and compares it with the original: REL32 call/jmp targets (a `jmp`
 thunk in between is accepted) and DIR32 absolutes (original dword == name address + addend). It exits 1 on a
 MATCH mismatch; `--wip` adds WIPs (offsets that drifted are skipped). Run it before every commit, like match.py.
@@ -678,7 +680,7 @@ swapped float-operand load in 0x5CE560 -- since fixed. Reviewed exceptions go in
 Naming rules it relies on:
 - A symbol that stands for an original function/global carries **that** address: `g_6645c4`, not a name
   after the function that uses it. Local helpers named after their caller (`Log_40B060` used in 0x40B060) and
-  ctors/dtors (named after the class anchor) are skipped.
+  ctors/dtors of a class with several marked bodies must stand for one address everywhere (skipped before wave 12).
 - Callee aliases (the batch 43 trick) keep the real address plus a suffix: `M_548550_alias`, not `M_548551`.
 - Calls whose order VC6 decides (two side-effect-free calls in one sum) can come out swapped; check that the
   swap cannot change behaviour before adding them to `KNOWN`.
@@ -744,7 +746,8 @@ Process
   first function in its TU. Keep functions in their owning TU in address order.
 - Decode switch jump tables before blaming registers: 0x537F70 was missing `case 136`; 0x54CAB0's inner
   switches were mapped to the wrong states.
-- check_calls does not check vtable slot offsets (a view had `Done_360` at +0x364 and passed everything).
+- check_calls does not check vtable slot offsets (a view had `Done_360` at +0x364 and passed everything). check_args.py finds one only if the
+  slot's argument size or int/float differs.
 - Check `push` immediates for swapped arguments (a swapped `calloc(0xC,1)` hid in 0x41A760's layout diff),
   and check `[esp+X]` against push depth: a "reload from the arg slot" diff was the wrong argument (0x5E3D90).
 - To iterate on a body whose catalog size is wrong, put a private `data/size_overrides.json` in the scratch dir.
@@ -814,7 +817,7 @@ Ctors and EH
   `__declspec(novtable)` on a split base sharing the vtable (0x411D20). Inline-ctor sub-objects reschedule
   stores (0x52CD90).
 - An EH frame with no state stores: a dead call (`if (0) f();`) in an inline helper used in the mem-init
-  list (0x4108D0).
+  list (0x4108D0). **Corrected in wave 12 (8a807558):** a list ctor with an initial size, `if (n > 0) { data = new int[n]; cap = n; }` and n = 0.
 - `__forceinline` is refused above the inline budget (>=1000); nest forced helpers to get the nested budget.
 
 Pragmas
@@ -892,7 +895,7 @@ Pragmas
 - A bool computed with setl + test (no branch) was an `ok` flag variable, not `||` (0x481100).
 - An operand order exact only as the first function in a TU points to a TU boundary in the original: give it its own S<addr>.cpp (0x47FE40, also 0x402D50).
 - Read a field twice (`r + t->elev` and again) instead of a float local to reproduce a spilled value and early evaluation (0x47D410).
-- Decode the original's unwind map first (FuncInfo at handler+1: maxstate, then one funclet per state): it says which subobjects got EH states. A member ctor with no state store before it is `__declspec(nothrow)`; states that exist but are never stored come from a dead call (`if (0) f();`) in a member's inline ctor. One missing/extra state store reshuffles register roles across the whole function (0x56E030) and moves scheduler windows (0x571760).
+- Decode the original's unwind map first (FuncInfo at handler+1: maxstate, then one funclet per state): it says which subobjects got EH states. A member ctor with no state store before it is `__declspec(nothrow)`; states that exist but are never stored come from the dropped `new` of a sized list ctor (wave 12; not `if (0) f();`, which gives a wrong unwind table). One missing/extra state store reshuffles register roles across the whole function (0x56E030) and moves scheduler windows (0x571760).
 - Storing through a pointer raises a store's scheduler priority (`int* p = &x->f; *p = v;`) (0x5767F0, 0x575F30).
 - A struct member with its own inline ctor moves its stores relative to body statements (0x56F9C0).
 - VC6 can reassociate a float sum written as one expression; a `t = a; t += b; ...` chain keeps source order (0x5685F0).
@@ -928,7 +931,7 @@ Pragmas
 - Watch for swallowed pragmas: `#ifndef MATCHED_NATIVE#pragma intrinsic(strcpy)` on one line silently drops the pragma (0x5049E0).
 - An FP value that must stay on the x87 stack through a conditional `fidiv` is a `double` local (0x4066B0).
 - Reset a counter before its guarding if, not inside it, to keep it in its frame slot (0x42B300).
-- A byte-perfect switch dispatcher can still call the wrong targets: case bodies must be in original body-address order, and check_calls catches it (0x43A750).
+- A byte-perfect switch dispatcher can still call the wrong targets: case bodies must be in original body-address order; check_calls catches it (0x43A750), and match.py compares the table targets since wave 12.
 - A call argument in a named local (`int n = cmd[2];`) before a store of 0 lets the zero constant take the original's register (0x43C1A0).
 - A cross-jumped duplicate tail still makes a round-robin pick: `if (r) { f(r); return; } ...; if (r) f(r);` fixed a vptr register (0x5A5840).
 - A 2-entry byte switch table needs explicit case labels that goto the default label; a plain `break` case is dropped before lowering, and a separate `return 0` adds a third entry (0x59F6B0/0x59F750).
@@ -944,7 +947,7 @@ Pragmas
 - A pointer local for the first member read (`t = tech_80c; t->Find(...)`) can raise `this` above another callee-saved candidate (0x456360).
 - Overload pitfall: `F(0)` binds to the int overload, so two identical tails can't cross-jump; write `(const char*)0` (0x45A820).
 - A float local compared inside a nested `if (vy >= 0)` gives `fld; fst [local]; fcomp`; with `&&` in one condition it is copied through an integer register (0x4511A0).
-- Pure-getter call order in a commutative sum (0x44B500, 0x459400) is a known VC6 order flip that every source spelling either keeps or trades for a register swap; both are whitelisted in check_calls.py KNOWN.
+- Pure-getter call order in a commutative sum (0x44B500, 0x459400) is whitelisted in check_calls.py KNOWN. No spelling in the function fixes it, but the order in which the class DECLARES the two getters moves it (wave 12, d1cff4df: x before width in `C_vt621F6C.hpp` cleared two mismatches of this kind). Whether that also makes these two KNOWN entries superfluous is not checked.
 - An inline helper taking a local by reference (`AddXZ(p, pos)`) stops VC6 caching member reads in stack temps (0x46BC20); `Add(sum, u->Get())` with a `const Vector3&` param adds straight from the returned temporary (`fadd [eax]`, 0x46D500).
 - A vector copy into a member through a pointer base (`lea r,[esi+off]`) comes from an inline setter on a view of the enclosing record (`((Rec*)&target_34C)->Set(v, r)`), not a pointer local or struct assignment (0x46E2D0, 0x46FE80).
 - Dead stores the original keeps (a reset then overwrites) come from an inline `Reset()` on a record view (0x46FE80).
@@ -2314,7 +2317,7 @@ force over which variable each loop uses or the order of independent increments.
   by blk only through a cross-jump side effect of reordering GetString before PlayerName (flat 79 -> 88,
   wrong order: not committed).
 - **New names in a symbol-counter TU shift its pads**: the ten names above moved 0x51A2E0 (C_scr_sed.cpp,
-  kSymPad51A2E0) 90 -> 94; a 0..40 enumerator scan gave 90 at 2/3/9/10/12/13/18/21/23/30 (now 21). Re-scan
+  kSymPad51A2E0; the pad is gone since 94e6106b: inline helpers of an earlier function were missing) 90 -> 94; a 0..40 enumerator scan gave 90 at 2/3/9/10/12/13/18/21/23/30 (now 21). Re-scan
   the TU's SymPad after adding locals to any body in it.
 - **What-if before judging a faithful shape by its blk (0x4C7900, 113 -> 97).** The faithful dispatch (one
   SetFrame call, branchy case 3) had been rejected for its flat diff; by blk it already beat the permuted form,
@@ -2525,7 +2528,8 @@ force over which variable each loop uses or the order of independent increments.
   roles but adds a per-row base IV.
 - 0x4DE050's refused case-24 cross-jump is the FlowOpts cost rule: the two tails match n=3 (call, `mov
   ecx,esi`, jmp; 7 bytes) and other n=2/n=3 merges in the same pass do happen, so the "running totals" of
-  the jumps decide; jumps.sh -v shows identical IL kinds for the pair.
+  the jumps decide; jumps.sh -v shows identical IL kinds for the pair. (Solved in wave 12, ea68895f, by case order: 149 directly behind 24
+  in both switches, so one comparison runs through both cases.)
 - (agent C, ui/app) **Write a shared tail once and let VC6 duplicate it (0x48C240, 2 -> MATCH).** The
   original has three `mov edx,[esi]; mov ecx,esi; call [edx+0x2f4]; pop esi; ret` copies (one per
   if/else-if arm and the fall-through); the WIP wrote `Sync(); return;` in each arm and was one rr pick off
@@ -3246,7 +3250,8 @@ force over which variable each loop uses or the order of independent increments.
   namesub2, argloc, scopehoist, hoistdecl, accx5 (this/self), declmove, compound, zsweep; copysub only the
   0x46C980 hit; guided_search on 5 near WIPs; SymPad scan 0..64 on 0x5A2800 (flat: its last diff is the
   back-edge reload order edi/ebp); `while (1)` for its `for (;;)` (2 -> 21); the dead-store `volatile` of
-  0x5D8B30 cannot be replaced by plain locals or an inline no-op call (both eliminated, 342).
+  0x5D8B30 cannot be replaced by plain locals or an inline no-op call (both eliminated, 342). (Wave 12, e1729b50: an inline helper
+  with a test whose arms both return 0 does it, no volatile.)
 - (agent C: tribeinformationaimodule, tribetacticalaimodule, rge_victory_conditions, tu_445850, tribe_world*,
   diplomacy, rmm land, path finder, objective, make_obj, tu_465490, shear) **A switch compare tree is built
   before cross-jumping: explicit `case X: return -1;` ids must be separate case bodies (0x560E10, parked 91 ->
@@ -4273,7 +4278,7 @@ More from agent B's second pool (0x48D580, 0x48D680, 0x5680B0, 0x4915B0, 0x44A44
   together with early `return 0` guards and the slot array in a local; the joint grid from the 24 body hit after 67 compiles).
 
 ## Lessons from wave 12 (2026-12-23)
-For an agent with one stuck function and an hour. Commits `3c2d7681..16069854`, about 77 functions matched. The source
+For an agent with one stuck function and an hour. Commits `3c2d7681..66155638`, about 81 functions matched. The source
 shape in each table row was checked against the commit's diff; the symptom is the agent's description. "(guess)" = the bytes match, but the binary cannot show that the source was spelled like this.
 
 ### Method: what worked
@@ -4299,8 +4304,11 @@ shape in each table row was checked against the commit's diff; the symptom is th
    nothing alone (0x568DA0 is one). 0x5A2800 and 0x47E0D0 fell within about two minutes each.
 8. After every real step repeat the old grids: neutral spellings stop being neutral. After the match undo each edit alone and keep only what
    is needed. **Read every winning body**: searches narrow types, swap arguments and change logic.
-9. **Stop** when one decision is left and about 3000 random sets give no new code; write that decision into the WIP note. 0x5AF320 (~2950
-   sets) and 0x58C420 (~9000) are at that point. More permuting does not help there, a new construct might.
+9. **List what the binary does not show, and search those choices together.** Where a case stands that merges away whole, `return` or `break`, the
+   order of arms, `if (!x)` or `if (x == 0)`: match.py and the tables cannot tell. 0x4DE050 had resisted about 4000 bodies aimed at the missing
+   merge; a random search over these choices hit within a minute (1601 bodies, 543 codes, `RR12/g1.py`). Compare the hits: they shared one edit,
+   the order of two neighbouring cases. Permute what is there before you look for a construct that vanishes.
+10. **Stop** when one decision is left and about 3000 random sets give no new code; write that decision into the WIP note.
 
 ### Symptom -> source shape
 Exits, merges and block order
@@ -4313,6 +4321,9 @@ Exits, merges and block order
 | a callee-saved push stands behind the early return | `int result` and ONE exit behind it | 0x4598F0 1fb14989 |
 | a short tail is copied into every exit | both loops inside one `if (list) {..}` | 0x595FC0 fd62d38f |
 | a merge begins in the middle of the argument pushes; `xor esi,esi .. mov eax,esi` on one failure path | packet local per arm; `ok` set on every path, single return | 0x4312B0 4bcf6240 |
+| a `jmp` into the middle of case X, the case behind X merged whole; ours keeps X's short tail apart | the two cases are neighbours in BOTH switches | 0x4DE050 ea68895f |
+| a case value has its own jump table entry that leads to the exit | `case 112: return;` (`break;` is joined with the default) | 0x4DE050 1844fdf2 |
+| case bodies in the order 5..8, 9..16, and 1..4 jump into 9..12 | write 1..4 and 9..12 out; the copies count for the priorities | 0x5D8B30 e1729b50 |
 | a merge that ours does not make | the long arm in `if (target2) {..}`, the short arm last, no shared `goto` label | 0x404850 569e3b81 |
 | one instruction pair in the wrong order after a call | own tail per arm, nested ifs | 0x4712D0 89186844 |
 | shared `mov eax,5` in front of the last good arm | `result` in nested if/else, some early returns stay | 0x586820 79553f03 |
@@ -4332,12 +4343,13 @@ Registers, priorities and reloads
 | symptom | source shape | function, commit |
 |---|---|---|
 | `mov eax,[p]; mov eax,[eax+X]`, same register at each step; `cmp r,2` after a load | the member reads of that chain through inline getters, all together | 0x48EFC0 e78ccd8f, 0x419850 707e700b |
-| the field test `->Error()` at 25 creation checks: some sites wrong | the inline at EVERY site, not at some | 0x4D70C0 814e954f |
+| the field test `->Error()` at many creation checks: some sites wrong | the inline at EVERY site, not at some | 0x4D70C0 814e954f |
 | the result of a call is stored to a home that nobody reads | a use that dies later (`if (v == 2) count++` with an unused count) | 0x4D70C0 814e954f |
 | a field is read again at each use, no CSE | inline getter with two equal returns (guess) | 0x4DD780 fd0ea398 |
 | a member is loaded into slots that nobody reads | inline helper that returns 0 on every path (guess) | 0x4C56B0 9fee6795 |
 | `mov eax,ecx` where ours loads straight into eax | ONE read site through a reference (`T*& head = member;`) | 0x488930 d70284e3 |
-| two reloads swapped at a block boundary | a reference or pointer to the member at the first read | 0x5DA7F0 9727eefa, 0x5D9B00 ba511675 |
+| a later read loads the pointer again, ours reuses the register | the FIRST read through a reference to the pointer | 0x5DA7F0 9727eefa |
+| two reloads swapped at a block boundary | array element used through a pointer: `int* up = &used[level]` | 0x5D9B00 ba511675 |
 | the same | an inline where the code was written out | 0x495AD0 5415eb23, 0x47E0D0 a694309f |
 | the same | `(f & 0x100) \|\| (f & 0x400)` for `f & 0x500`, game object in a local | 0x5A2800 4c37d8e2 |
 | `cmp r,5` on a loaded value, ours has `cmp [m],5` | value in a local that is tested a second time | 0x429A50 3cc9f6c5 |
@@ -4346,7 +4358,9 @@ Registers, priorities and reloads
 | a priority is far below that of any local | no local: write `(short)x` at each use, the CSE temp has the low priority | 0x47A080 43c135d8 |
 | `this` or `hdc` loses by 1 or 2 | an arm repeated in the source and merged away | 0x4F1440 476ff479 |
 | the same in GDI code | `__declspec(dllimport)` prototypes, not `g_iat_*` variables | 0x4BC750 97d2211c, 0x4BA810 c26d3c2e |
+| `[edx+eax]` for `[eax+edx]` | one variable shared by two parts of the function, so it is referenced first | 0x5D8B30 e1729b50 |
 | a local's priority is too low | declare it inside the guard, use it for the first call | 0x5DF370 9feee6fa |
+| the same, no spelling of the loop moves it | calls through inline getters with parameters and a named result (guess) | 0x50A8A0 94e6106b |
 | a temp should leave eax free behind a byte test | the test written twice (guess) | 0x5E7330 ff9af53e |
 | a dead load after `test; jle` | an arm that computes the same value again (guess) | 0x4B8FA0 305f8263 |
 | `movsx` above an unrelated `jne` | `int idNum = id;` in front of the earlier test | 0x480C20 c78f884c |
@@ -4363,7 +4377,10 @@ Arithmetic and frame
 | symptom | source shape | function, commit |
 |---|---|---|
 | `lea eax,[edx-1]` where ours has `dec` or `inc` | the bound in a named local at the top (`last`, `maxx`) | 0x4C0380 cbc49824, 0x4C3110 41cb5f7e, 0x5633D0 9794f03a |
-| `add r,-0xc`; `lea r,[..-1]` then `dec` | the constants in named locals (`half = 12`) | 0x528570 19e97134 |
+| `add r,-0xc`; `lea r,[..-1]` then `dec`, or two `lea`s in the wrong order | the constants in named locals (`height = 1`), not `const` | 0x528570 19e97134, 0x527B60 70f75784 |
+| an edge is loaded from its slot, ours computes it | copy it: `sx2 = sx1`, not `sx0 + 23` | 0x527B60 70f75784 |
+| dead stores in another slot than ours | one value per store, not one variable (inline helper, guess) | 0x5D8B30 e1729b50 |
+| EH frame without state stores, unwind entry without a visible call | list ctor with an initial size (`new` is dropped, the state stays) | 0x40A480, 0x4108D0, 0x56DEA0 8a807558 |
 | a preheader has its `lea` / `mov` in another order | the sum in two steps from a local: `y = 0x50; .. y + (i + 1) * 0x23` | 0x447E00 8b10fddc |
 | a counter steps 10, 15, 20 | `r = ring * 5` | 0x5806B0 4c636903 |
 | 32-bit `lea`/`add` on short fields, `cmp di,dx` | corners and parameters are `short`, no copies | 0x52B670 5aedb78d |
@@ -4405,10 +4422,12 @@ VC6 C2 (addresses in C2.DLL, base 0x10700000)
 - **Joint split** (0x107429EE): with 100 blocks or more and at least 3 ranges that fail at once, C2 cuts all of them at region borders. One early
   temp then decides the entry registers of the whole function. The log is `AA12/ralg.py`.
 - After each split the priority pass runs again and adds the copy hints again.
+- **Tail comparison does not stop at a case label or at the `jmp` of the block above.** It can run through several cases in one step. The running
+  totals start at 0 for each label in each pass, so an earlier merge at another label helps nothing (0x1072F529, docs/c2_tools.md).
+- A missing inline function can show up as a SymPad in a later function: 0x51A2E0 needed one until 0x50A8A0 got its helpers (94e6106b).
 - Inline getters use up the inline budget: a getter too many sends another helper out of line (0x417A40).
 - `cmp byte [m],0` is always split, and folded back only if the scheduler leaves the pair adjacent.
 - `D >= S` and `S <= D` differ for NaN (`test ah,1` / `test ah,0x41`). `T12/nan.py` lists our compares and the original's.
-- (hypothesis) 0x5AF320 and 0x58C420 lack a value that two definitions join and whose test C2 removes after the temp was made.
 
 VC5 SP3 (XAudio), read from the binary and its logs, checked on 0x5F16A0, 0x5F0E20 and 0x5F1F20 unless noted
 - The passes are x87 schedule, x87 stack, frame, final schedule. The x87 order is fixed before spills exist, so spills are a consequence.
@@ -4416,34 +4435,40 @@ VC5 SP3 (XAudio), read from the binary and its logs, checked on 0x5F16A0, 0x5F0E
   function decides ties: 0x5F0E20 was exact and scored 197 in the wrong file. Test with the real neighbours in address order.
 - Each parenthesis round a float operation and each float cast is a scheduler node of its own. Search the macro's spelling once for the whole function.
 - A window closes at the first statement end past 80 nodes (81 to 87 seen). Stores through different float pointers keep source order.
-- Slots are tried newest first (VC6: oldest first). One variable has one slot everywhere.
+- Slots are tried newest first. For VC6 the agents disagree: oldest first (VC5 log comparison), last created first (0x5D8B30). One variable has one slot everywhere.
 - `a + b + c` stays left to right, except that C2 forms `a + (b + c)` when `b + c` is a common subexpression. Check the object's tree.
 
 Old text that was wrong is corrected in place: search this file and docs/c2_tools.md for "wave 12".
 - A `volatile` read (0x4B8FA0, 0x5A0640) and "compiler version" (0x586820) were each a source shape in the end. So were the "TU state" of
   0x5DF370 and the "heap addresses" of 0x47E0D0. So treat "compiler state" as unproven until a source shape has been looked for. VC5 does depend on what
   the file declares above the function, and one VC6 body (0x5DF040) still matches only as the first of its file.
-- **Open between agents:** a reference to a member changed 0x488930, 0x5DA7F0 and 0x5D9B00, but about 90 forms on 0x5AF320 / 0x58C420 folded to
-  the plain name. Untested explanation: it needs a store or a second value of the same word between two reads.
+- **Open between agents:** a reference to a member pointer changed 0x488930 and 0x5DA7F0, but about 90 forms on 0x5AF320 / 0x58C420 folded to
+  the plain name. A helper with a reference parameter worked in 0x5DA7F0, not in 0x488930. No explanation yet.
 - **Open:** where a `default:` arm stands is neutral if all copies of its tail merge (0x417A40, 10 places); otherwise the order of the arms decides which
   copy survives (0x5DA7F0, 0x401930).
 
 ### What is not a match
 - `volatile`, padding locals, dummy declarations, dead locals, `y ? y : y`, a cast that only moves a register. They are fine as a **probe** (how many symbols
   or references are missing?). Then find the real construct. No commit with them.
-- A test that is meaningless in the source stays a guess even if it matches. Committed ones: 0x5E7330 (doubled test), 0x4C56B0, 0x4DD780, 0x4B8FA0, the unused
-  `count` in 0x4D70C0, `<stdio.h>` in 0x5F5C60 (only the number of declarations above is known).
+- A test that is meaningless in the source stays a guess even if it matches. Committed ones: 0x5E7330 (doubled test), 0x4C56B0, 0x4DD780, 0x4B8FA0, the edge
+  helper in 0x5D8B30, the getters in 0x50A8A0, the unused `count` in 0x4D70C0, `<stdio.h>` in 0x5F5C60 (only the number of declarations above is known).
 - **Mark a guess above the function**: what the binary shows, what it cannot show, which other spellings give the same bytes. The comment of 0x5E7330 is a good example.
-- **A byte match does not prove which call takes an argument, nor int or float, nor that `this` is passed.** VC6 pushes the same bytes for
-  `Outer(Inner(a, b), c)` and `Outer(Inner(a), b, c)`. Functions that had matched were wrong in 346b426f (arguments on the wrong call), ae81cb7d (floats
-  declared int) and 661ae86f (about 50 forwarders without `this`). Run `Scripts/check_calls.py` and `Scripts/check_args.py`.
+- **A byte match does not prove the source, and equal code bytes are not yet a match.** Three checks see the rest; run all three:
+  - `match.py` compares the switch-table targets (289a2d67). 7 functions that had matched sent cases to the wrong block (b65b1096).
+  - `check_calls.py` compares named targets and, since 1c155611, the unnamed ones: literals, float constants, statics, imports, CRT, vtables, EH
+    data. 27 functions that had matched were wrong (8a807558; its title says 21): `floor` for `ceil`, `"rb"` for `"r"`, 0.5f for 6.0f.
+  - `check_args.py` compares argument sizes with the callee's `ret N`, a lost `this`, and int against float in virtual slots. `Outer(Inner(a, b), c)` and
+    `Outer(Inner(a), b, c)` push the same bytes. Found this way or by hand: 346b426f, ae81cb7d, 661ae86f (about 50 forwarders without `this`).
+- **Still not checked:** vtable slots that a view fills with an unnamed placeholder (391), the length of a vtable, the unnamed words of WIP functions,
+  the order of arguments, int against float in direct calls (`check_args.py --types` lists them), and index tables with other entries but the same
+  targets (`N12/rel.py` compares them).
 - A lower score with another NaN test, sign of zero or signedness is a logic error, not progress.
 
 ### Scratch tools worth promoting (nothing moved yet)
 All in `build/mirror/`, which is git-ignored. "vlib" = needs the 40-line `vlib.py` beside it and a mirror in `w/`; `mv` = needs `Scripts/search/mv.py`.
 - `II12/mix.py`: named edits alone, then in random sets, grouped by code. 0x5A2800, 0x47E0D0. vlib. Promote this first.
 - `P12/levers_fixed.py`: sweeps this wave's levers (type, pair, getter, doubled test, guard, uncopy) over a WIP. No match recorded; has a usage text (it names `Scripts/search/levers.py`, which does not exist yet). mv.
-- `BB12/md.py`: unmatched instructions per region with slots masked. Used on 0x5D8B30 (open). vlib.
+- `BB12/md.py`: unmatched instructions per region with slots masked. 0x5D8B30. vlib.
 - `S12/ps.py`, `H12/pscan.py`: random sample of a grid spec, ranked by byte patterns; ps.py also shows which option a pattern depends on. No match recorded; paths hardcoded. mv.
 - `G12/abl1.py`: turns each return into a goto, one at a time. Diagnosis; paths hardcoded. mv.
 - `K12/abl.py`, `V12/abl.py`: random ablation of statements. Diagnosis. mv; V12's is the shorter.
@@ -4453,14 +4478,21 @@ All in `build/mirror/`, which is git-ignored. "vlib" = needs the 40-line `vlib.p
 - `L12/{lrpatch,lrlog,lrb,stack,why,force}.py`: log and force live-range ids, for swapped reloads. 0x495AD0; rule in `L12/reload_order.md`. One set, own C2 tree.
 - `AA12/ralg.py`: log of colouring, joint splits and regions. Used on 0x4E4CE0. vlib and `w2/`.
 - `GG12/anneal.py`: pool search over choices, best body per code. 0x455D00. Needs its `gg.py`.
-- `KK12/slim.py`: cuts the other marked functions out of a mirror's file, so forced compiles are fast. Needs its `t1.py`.
+- `KK12/slim.py`: cuts the other marked functions out of a mirror's file, so forced compiles are fast. Needs its `t1.py`. It can change the result (0x496480: 188 -> 208).
 - `CC12/g_all.py`: guard probe (each statement under each condition). 0x595FC0. vlib.
 - `MM12/qs/e2.py` + `qs.py`: frame-order simulator, lists the creation orders that give the original's frame. 0x4F4920.
-- `W12/thr.sh`: compiles with another cross-jump limit, shows how many bytes a merge lacks. 0x4BA810; file name and mirror hardcoded.
+- `RR12/tot.py` + `pcj.py`: cross-jump log with the running totals of both jumps. 0x4DE050. vlib; paths hardcoded, own C2 tree.
+- `RR12/g1.py`: random search over whole-function choices the binary leaves open. 0x4DE050. Tied to it (`base.py`); take the method, or feed `mix.py`.
+- `N12/rel.py`: static comparison of all that match.py masks, for WIPs too, with index tables. Needs `N12/dx.py`; no match of its own.
+- `TT12/rw.py`: score, code features and colour priorities for 40 bodies per wine call. Used on 0x496480 (open); imports its `g2.py`, extract it.
+- `OO12/ralg3.py`: `ralg.py` plus which use gets a reload. Used on 0x496480 (open). vlib and `w2/`.
+- `W12/thr.sh`, `RR12/thr.py`: compile with another cross-jump limit, show how many bytes a merge lacks. 0x4BA810; file and mirror hardcoded.
 - `T12/nan.py`: NaN sense of each float compare. Tied to 0x496480, needs `T12/one.py`; small, rewrite it.
 - `U12/{patch5,extra_ra,ralog5,split5,prio5,sl5,fc,scan}.py`: C2 logs and forcing for VC5. 0x5F5C60; paths hardcoded. `M12/{patch5,ev,ids}.py`: score by exact prefix and symbol numbers. 0x5F1F20.
 - `U12/chk.py`: links one XAudio function at its address, compares all bytes, then runs the original and ours on random state. Needs `E12/t`.
 
-### Still running when this was written
-Agents LL, OO and PP. Add their rows to the tables above, not below this line. Open WIPs with a diagnosis in their note: 0x5AF320, 0x58C420, 0x50A8A0, 0x5D8B30, 0x48F990,
-0x496480, 0x4DE050, 0x527B60.
+### Open functions (details in the WIP notes)
+- 0x48F990 (blk 149, agent UU on it): only the priority of `target` in the garrison loops is wrong. 0x496480 (188, agent VV on it): order of colouring
+  before a joint split, and `radius` ties with four parameters.
+- 0x5AF320 (4) and 0x58C420 (3) match only with a redundant test (`y ? y : y`, `count == 0 ? 0 : count`): C2 drops it after the temp took a register pick.
+  Nothing in the binary shows such a test, so it is not used. About 3000 and 9000 random sets of other edits gave nothing.
