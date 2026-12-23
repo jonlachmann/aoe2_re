@@ -438,8 +438,6 @@ public:
     int HostSession_42E730(T6251Guid* guid, int a2, int a3);
     void SetGuid_42F0B0(T6251Guid g);
     void M_4320E0(unsigned char v);
-    char pad_00[0x12dc];
-    T6251Guid field_12dc;         // +0x12DC
 };
 #define NET480 ((T4F0480Net*)g_comm_handler_664520)
 
@@ -2623,7 +2621,7 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
             T4F0480Area* area = (T4F0480Area*)render_area_20;
             SCREENS->SetCurrentPanel_49F770("Main Menu", 0);
             g_game_6645c4->M_41F8A0();
-            T6251Guid cur = NET480->field_12dc;
+            T6251Guid cur = *(T6251Guid*)g_comm_handler_664520->guid_12dc;
             if (cur == g_DPSPGUID_TCPIP_62e3b8)
                 g_game_6645c4->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
             else
@@ -2828,7 +2826,7 @@ int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
         return 0;
     {
         T6251Guid cur;
-        cur = NET480->field_12dc;
+        cur = *(T6251Guid*)g_comm_handler_664520->guid_12dc;
         if (cur == g_DPSPGUID_TCPIP_62e3b8)
             g_game_6645c4->M_5B44D0(0x4c5, "scr3", 0xc385, 0);
         else
@@ -2908,7 +2906,7 @@ int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
 
         {
             T6251Guid cur;
-            cur = NET480->field_12dc;
+            cur = *(T6251Guid*)g_comm_handler_664520->guid_12dc;
             if (cur == g_DPSPGUID_TCPIP_62e3b8 && svc != -2) {
                 char flags[10];
                 char* names[10];
@@ -2995,7 +2993,7 @@ int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(PTRINT a1)
     T4F0480Area* area = (T4F0480Area*)render_area_20;
     SCREENS->SetCurrentPanel_49F770("Join Screen", 0);
     g_game_6645c4->M_41F8A0();
-    cur = NET480->field_12dc;
+    cur = *(T6251Guid*)g_comm_handler_664520->guid_12dc;
     if (cur == g_DPSPGUID_TCPIP_62e3b8)
         g_game_6645c4->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
     else

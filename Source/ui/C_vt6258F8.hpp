@@ -105,7 +105,6 @@ public:
 
 // 0x158-byte settings block filled by 0x434530 (comm +0x15F0) and applied to
 // the controls by 0x4FF020. Each value byte is followed by its "present" flag.
-class S434530;
 struct T4FF020Settings {
     unsigned char Flag(int i) { if (i > 15) return 0; return civs_00[i]; }
     int IsSet(int i) { return i <= 15 && civs_00[i] == 1; }
@@ -157,10 +156,6 @@ struct T4FF020Settings {
     unsigned char field_155;
     unsigned char field_156;
     unsigned char field_157;
-};
-class S434530 {
-public:
-    int GetSettings_434530(T4FF020Settings* out);
 };
 // Game message passed to TCommunications_Handler::SendGameMessage_4332E0 (0x4FAB10, 0x4FB500).
 struct T6258Msg {

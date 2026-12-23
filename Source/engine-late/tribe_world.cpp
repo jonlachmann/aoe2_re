@@ -574,19 +574,15 @@ class T5B5D00Player;
 #include "app/T5B5D00Player.hpp"   // T5B5D00Player
 #undef V4_5B5D00
 #include "app/T5B5D00Scr.hpp"   // T5B5D00Scr
-#include "app/T5B5D00Set.hpp"   // T5B5D00Set
-#include "app/T5B5D00Comm.hpp"   // T5B5D00Comm
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 extern int g_notified_d_75fe04[9];
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
 extern unsigned char g_status_color_772224;
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
-#define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
 #define LOG_5B5D00 g_chat_log_664524
 #undef PL_5B5D00
 #undef SCR_5B5D00
-#undef COMM_5B5D00
 #undef LOG_5B5D00
 #endif
 
@@ -964,9 +960,6 @@ struct T5BA220Pack;
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-#include "app/T5BB930Lobby.hpp"   // T5BB930Lobby
-#include "app/T5BB930Comm.hpp"   // T5BB930Comm
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
 typedef void (__cdecl *Log5BB930a)(int h, int lvl, char* fmt);
 typedef void (__cdecl *Log5BB930b)(int h, int lvl, char* fmt, char* a);
 typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int c);

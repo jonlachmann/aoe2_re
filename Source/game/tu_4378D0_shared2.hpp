@@ -6,4 +6,4 @@
 // every valid named entry is added; the TCP/IP provider (GUID 0x62E3B8) gets
 // string 0x2594 and its index in +0xC18. The entry named like the registry
 // "Default Age Of Empires Multiplayer Service" value (else "") is selected.
-struct G4F0D70 { unsigned long d[4]; };
+struct G4F0D70 { unsigned int d[4]; };

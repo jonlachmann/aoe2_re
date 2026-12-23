@@ -66,7 +66,7 @@ extern void* __cdecl New_5F8F60_inp(unsigned int n);
 extern "C" long __cdecl Ftol_5FCA14_inp(float v);
 extern void __cdecl Append_4BAF80(char** out, char* s);
 typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 
 #pragma intrinsic(memset)
 

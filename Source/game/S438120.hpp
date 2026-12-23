@@ -74,6 +74,7 @@ public:
     TCommSpeedControl* LatencyText_438950();            // 0x438950 [mD]
     char* PlrSpeedText_438AA0();               // 0x438AA0 [mD]
     int OptimalBuf_438B80();                 // 0x438B80 [mD]
+    int M_438C00();                  // 0x438C00 average of the last 50 frame times
     int OptimalGran_438C10();                 // 0x438C10 [mD]
     int AdjustSpeed_438C50(int* a1, int* a2, int a3); // 0x438C50 [mD]
 };

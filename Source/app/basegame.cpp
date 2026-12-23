@@ -121,19 +121,15 @@ class T5B5D00Player;
 #include "app/T5B5D00Player.hpp"   // T5B5D00Player
 #undef V4_5B5D00
 #include "app/T5B5D00Scr.hpp"   // T5B5D00Scr
-#include "app/T5B5D00Set.hpp"   // T5B5D00Set
-#include "app/T5B5D00Comm.hpp"   // T5B5D00Comm
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 extern int g_notified_d_75fe04[9];
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
 extern unsigned char g_status_color_772224;
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
-#define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
 #define LOG_5B5D00 g_chat_log_664524
 #undef PL_5B5D00
 #undef SCR_5B5D00
-#undef COMM_5B5D00
 #undef LOG_5B5D00
 #endif
 
@@ -508,9 +504,6 @@ struct T5BA220Pack;
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-#include "app/T5BB930Lobby.hpp"   // T5BB930Lobby
-#include "app/T5BB930Comm.hpp"   // T5BB930Comm
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
 typedef void (__cdecl *Log5BB930a)(int h, int lvl, char* fmt);
 typedef void (__cdecl *Log5BB930b)(int h, int lvl, char* fmt, char* a);
 typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int c);
@@ -548,7 +541,6 @@ extern char g_75FF58;
 #undef V4_5B5D00
 #undef PL_5B5D00
 #undef SCR_5B5D00
-#undef COMM_5B5D00
 #undef LOG_5B5D00
 #undef DRAW_5BC550
 #undef CV_I32
@@ -570,7 +562,6 @@ extern char g_75FF58;
 #undef WORLD_5B9430
 #undef CFG_5B9DF0
 #undef CHAT_5B9DF0
-#undef COMM_5BB930
 #undef GAME_5BBD40
 #pragma function(memset)
 #pragma intrinsic(strcpy)
@@ -599,19 +590,9 @@ extern "C" int* cv_e4a0_arr;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int* cv_e5d0_arr;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_win_class;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_win_handle;   // defined in Source/app/C_vt61DF78.cpp
-extern "C" int cv_de50_hits;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_e070_hits;   // defined in Source/app/C_vt61DF78.cpp
-extern "C" void* cv_s47_screen;   // defined in Source/app/C_vt61DF78.cpp
-extern "C" void* cv_s47_15e8;   // defined in Source/app/C_vt61DF78.cpp
-extern "C" void* cv_s47_15f8;   // defined in Source/app/C_vt61DF78.cpp
-extern "C" void* cv_s47_15fc;   // defined in Source/app/C_vt61DF78.cpp
-extern "C" void* cv_s47_1604;   // defined in Source/app/C_vt61DF78.cpp
-extern "C" void* cv_s47_1610;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" void* cv_s47_80;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" void* cv_s47_90;   // defined in Source/app/C_vt61DF78.cpp
-extern "C" int cv_ui_425650;   // defined in Source/app/C_vt61DF78.cpp
-extern "C" int cv_ui_425680;   // defined in Source/app/C_vt61DF78.cpp
-extern "C" int cv_ui_4256a0;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_ui_5200f0;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_ui_520410;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_ui_520cc0;   // defined in Source/app/C_vt61DF78.cpp
@@ -622,18 +603,17 @@ extern "C" int cv_ui_520e90;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_ui_520f50;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_ui_520ed0;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_ui_521090;   // defined in Source/app/C_vt61DF78.cpp
-extern "C" int cv_screen47_pop;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_screen7b0_pop;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_screen5c0_pop;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_e070_preset_entries;   // defined in Source/app/C_vt61DF78.cpp
 extern "C" int cv_cfg_sound;   // defined in Source/app/C_vt61DF78.cpp
 
 // Constructors/methods the menu-screen bodies call (mangled owner symbols).
-#include "game/S47C4Screen.hpp"   // native path of 0x41DE50 calls Init_425750
 #include "game/C_cluster_423AC0.hpp"
 #include "ui/C_mouseptr.hpp"
 #include "game/C_cluster_424BC0.hpp"   // TDPlayErrorReporter
 #include "game/C_global_66451C.hpp"   // comm object (+0x1B0)
+#include "game/C_cluster_438F10.hpp"
 // 0x408650 is an empty ret-4 stub (COMDAT-folded; also RGE_Action_Object slot +0xB4);
 // here it is a method of the screen object, not a RGE_Action_Object view.
 #include "host/matched_pe_aliases.hpp"
@@ -1060,9 +1040,6 @@ static int RegSet(int which, const char* name, int v)
     return r->WriteInt_4BDF50(which, name, v);
 }
 
-// The 0x47C4 / 0x7B0 screen shells (0x5C0 is TSound_Driver). Constructed now through the
-// reconstructed 0x425750 / 0x5200F0 entry bodies plus the byte-exact setters.
-struct TScreen47C4 { char pad[0x47c4]; };
 
 // 0x41D5D0 — register the window class (0x41D670 below is its window procedure).
 struct TWndClassA {
@@ -1128,8 +1105,19 @@ extern void __cdecl Hook_422980Init(void* p, PTRINT a1);
 
 #include "app/basegame_shared2.hpp"   // Rect16_425750, TGuid465
 #include "app/CfgApp.hpp"   // CfgApp
-#include "app/T425750.hpp"   // T425750
-class T438ED0 { public: char pad[0xe5c]; T438ED0(T425750* s); };
+// The comm object and the saved-game list as 0x41DE50 makes them and 0x41E000 deletes them.
+class TCommunications_Handler_425750 {
+public:
+    char pad[sizeof(TCommunications_Handler)];
+    TCommunications_Handler_425750(PTRINT hwnd, unsigned char players, TChatLog* chat, Rect16_425750 app);   // 0x425750
+    ~TCommunications_Handler_425750();           // 0x426110
+};
+class TSavedGameList_438ED0 {
+public:
+    char pad[sizeof(TSavedGameList)];
+    TSavedGameList_438ED0(TCommunications_Handler* comm);
+    ~TSavedGameList_438ED0();                    // 0x438F00
+};
 #include "app/T5E4610.hpp"   // T5E4610
 #include "app/T5200F0.hpp"   // T5200F0
 class T462B50 { public: char pad[0x274]; T462B50(); };
@@ -1140,15 +1128,12 @@ extern double __cdecl CpuSpeed_4BD830();                           // 0x4BD830, 
 extern "C" void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // 0x5FCE01
 #include "app/AppView.hpp"   // AppView
 #define APPV ((AppView*)this)
+class T408650Comm { public: void M_408650(PTRINT unused); };   // the empty 0x408650
 // ---------------------------------------------------------------------------
 
-#ifndef MATCHED_NATIVE
 // 0x41E000 — tear down what 0x41DE50 built: delete the 0x66450C object
 // (0x438F00 dtor) and the +0x1B0 screen (0x426110 dtor, also clearing
 // 0x664520), then rebuild through slot +0x9C.
-class T438ED0_41E000 { public: ~T438ED0_41E000(); };     // 0x438F00
-class T425750_41E000 { public: ~T425750_41E000(); };     // 0x426110
-#endif
 
 // 0x41E2D0 (slot +0x60) — music/sound object setup. Gated on config +0x8A4:
 // read the registry volume (0x64D85C); at or below -9900 disable +0x8A4 and
@@ -3027,110 +3012,48 @@ int RGE_Base_Game::slot37_41DC80()
     return 1;
 }
 
-// 0x41DE50 (slot +0x9C) — build the 0x47C4 main-menu screen: `new` it with
-// (hwnd, config byte +0x878, 0x664524 object, 16-byte config rect +0x900 by
-// value), store it at +0x1B0, then `new` the 0xE5C 0x438ED0 object into
-// 0x66450C, run the 0x425650/425680/408650/4256A0 setters from +0x1B4..+0x1C4,
-// publish it at 0x664520 and hand it to +0x41C (0x5E4610) and the 0x6645A0/A4
-// objects (0x42FD00 on the screen). The VC6 path is the byte-exact original;
-// MATCHED_NATIVE keeps the previous host bring-up body (64-bit host pointers
-// cannot live in the 32-bit guest fields the original uses).
+// 0x41DE50 (slot +0x9C) - build the comm object: `new` it with the window, the player
+// count (config +0x878), the chat log and the application GUID (config +0x900, by
+// value), store it at +0x1B0, `new` the saved-game list into 0x66450C, pass the
+// options +0x1B4..+0x1C4 to the setters 0x425650/425680/4256A0 (0x408650 is an empty
+// one), publish the object at 0x664520 and hand it to the world (+0x41C) and the
+// 0x6645A0/A4 host options (0x42FD00).
+#define COMM_41DE50 ((T408650Comm*)comm_1B0)
 MATCH_FUNC(0x41DE50)
 int RGE_Base_Game::SetupComm_41DE50()
 {
-#ifndef MATCHED_NATIVE
-    APPV->screen_1b0 = new T425750((PTRINT)APPV->hwnd_28, APPV->cfg_24->opt_878,
-        *(PTRINT*)&g_chat_log_664524, APPV->cfg_24->r900);
-    APPV->screen_1b0->M_408650((PTRINT)APPV->blk_1078);
-    if (APPV->screen_1b0 == 0)
+    comm_1B0 = (TCommunications_Handler*)new TCommunications_Handler_425750((PTRINT)hwnd_28,
+        progInfo_24->opt_878, g_chat_log_664524, *(Rect16_425750*)progInfo_24->rect_900);
+    COMM_41DE50->M_408650((PTRINT)block_1078);
+    if (comm_1B0 == 0)
         return 0;
-    *(T438ED0**)&g_saved_game_list_66450c = new T438ED0(APPV->screen_1b0);
-    APPV->screen_1b0->M_425650(APPV->f1b4);
-    APPV->screen_1b0->M_425680(APPV->f1bc);
-    APPV->screen_1b0->M_408650(APPV->f1c0);
-    APPV->screen_1b0->M_4256A0(APPV->f1c4);
-    APPV->screen_1b0->M_408650(APPV->f1b8);
-    *(T425750**)&g_comm_handler_664520 = APPV->screen_1b0;
-    if (APPV->world_41C)
-        APPV->world_41C->SetGame_5E4610(APPV->screen_1b0);
+    g_saved_game_list_66450c = (TSavedGameList*)new TSavedGameList_438ED0(comm_1B0);
+    comm_1B0->M_425650(field_1B4);
+    comm_1B0->M_425680(field_1BC);
+    COMM_41DE50->M_408650(field_1C0);
+    comm_1B0->M_4256A0(field_1C4);
+    COMM_41DE50->M_408650(field_1B8);
+    g_comm_handler_664520 = comm_1B0;
+    if (world_41C)
+        ((T5E4610*)world_41C)->SetGame_5E4610(comm_1B0);
     if (g_6645A0)
-        APPV->screen_1b0->M_42FD00(g_6645A0);
+        comm_1B0->M_42FD00(g_6645A0);
     if (g_6645A4)
-        APPV->screen_1b0->M_42FD00(g_6645A4);
+        comm_1B0->M_42FD00(g_6645A4);
     return 1;
-#else
-#ifdef MATCHED_NATIVE
-    ++cv_de50_hits;
-    char* cfg = (char*)cv_config_ptr;
-    PTRINT hwnd = ((PTRINT)this->hwnd_28);
-#else
-    char* cfg = (char*)(size_t)*(int*)((char*)this + 0x24);
-    int hwnd = (int)(size_t)*(int*)((char*)this + 0x28);
-#endif
-    TScreen47C4* p = (TScreen47C4*)(size_t)new_5F8F60(0x47c4);
-    if (p == 0)
-        return 0;
-    memset(p, 0, 0x47c4);
-#ifdef MATCHED_NATIVE
-    cv_s47_screen = p;
-#endif
-    int b0 = 0, b1 = 0, b2 = 0, b3 = 0;
-    if (cfg != 0)
-    {
-        b0 = *(int*)(cfg + 0x900);
-        b1 = *(int*)(cfg + 0x904);
-        b2 = *(int*)(cfg + 0x908);
-        b3 = *(int*)(cfg + 0x90c);
-    }
-    ((S47C4Screen*)p)->Init_425750(hwnd, (PTRINT)(size_t)cfg,
-        *(PTRINT*)&g_chat_log_664524, b0, b1, b2, b3);
-    this->comm_1B0 = p;
-    ((S408650Nop*)p)->M_408650(
-        (PTRINT)(size_t)(this->block_1078));
-    ((TCommunications_Handler*)p)->M_425650(this->field_1B4);
-    ((TCommunications_Handler*)p)->M_425680(this->field_1BC);
-    ((S408650Nop*)p)->M_408650(this->field_1C0);
-    ((TCommunications_Handler*)p)->M_4256A0(this->field_1C4);
-    ((S408650Nop*)p)->M_408650(this->field_1B8);
-    *(void**)&g_comm_handler_664520 = p;
-#ifdef MATCHED_NATIVE
-    {
-        int pop = 0;
-        if (*(int*)((char*)p + 0x12d4)) pop++;
-        if (*(int*)((char*)p + 0x12d8)) pop++;
-        if (*(int*)((char*)p + 0x12ec)) pop++;
-        if (*(int*)((char*)p + 0x130c)) pop++;
-        if (*(int*)((char*)p + 0x15e8)) pop++;
-        if (*(int*)((char*)p + 0x15f8)) pop++;
-        if (*(int*)((char*)p + 0x15fc)) pop++;
-        if (*(int*)((char*)p + 0x1604)) pop++;
-        if (*(int*)((char*)p + 0x1610)) pop++;
-        if (*(int*)((char*)p + 0x18)) pop++;
-        if (*(int*)((char*)p + 0x3524)) pop++;
-        cv_screen47_pop = pop;
-    }
-#endif
-    if (this->world_41C != 0)
-        ((T5E4610*)this->world_41C)->SetGame_5E4610((T425750*)p);
-    if (g_6645A0 != 0)
-        ((TCommunications_Handler*)p)->M_42FD00(g_6645A0);
-    if (g_6645A4 != 0)
-        ((TCommunications_Handler*)p)->M_42FD00(g_6645A4);
-    return 1;
-#endif
 }
+#undef COMM_41DE50
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41E000)
 void RGE_Base_Game::RebuildScreens_41E000()
 {
-    T438ED0_41E000* g = *(T438ED0_41E000**)&g_saved_game_list_66450c;
+    TSavedGameList_438ED0* g = (TSavedGameList_438ED0*)g_saved_game_list_66450c;
     if (g)
     {
         delete g;
-        *(T438ED0_41E000**)&g_saved_game_list_66450c = 0;
+        g_saved_game_list_66450c = 0;
     }
-    T425750_41E000* s = (T425750_41E000*)comm_1B0;
+    TCommunications_Handler_425750* s = (TCommunications_Handler_425750*)comm_1B0;
     if (s)
     {
         delete s;
@@ -3139,7 +3062,6 @@ void RGE_Base_Game::RebuildScreens_41E000()
     }
     SetupComm_41DE50();
 }
-#endif
 
 // 0x41E070 (slot +0xA0) — when config +0x8A8 is set, `new` the 0x7B0 screen
 // (0x5200F0(hwnd, config+0xF4E)) into +0x80; if its 0x520400 gate fails it is
@@ -5508,8 +5430,7 @@ void RGE_Base_Game::Mark_422420()
 MATCH_FUNC(0x422440)
 int RGE_Base_Game::M_422440()
 {
-    char* p = ((char *)this->comm_1B0);
-    if (p == 0)
+    if (comm_1B0 == 0)
         return -1;
-    return *(int*)(p + 0x10e0);
+    return comm_1B0->me_10e0;
 }

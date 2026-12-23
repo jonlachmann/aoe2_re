@@ -44,7 +44,7 @@ public:
     void Set_520500();
     void Set_52C120();
     void M_5204C0();                    // play the queued sounds at 0x5204C0
-    void M_520410(PTRINT a1, int a2);      // set the wave-out volume at 0x520410
+    void M_520410(int a1, int a2);      // set the wave-out volume at 0x520410
     PTRINT Get_4A2060();                   // field_1C; the original folded it with TPanel's getter
     void SetName_5203C0(char* src);     // copy into +0x20 at 0x5203C0
 };

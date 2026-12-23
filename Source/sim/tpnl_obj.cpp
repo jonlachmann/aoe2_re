@@ -64,7 +64,7 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 #include "sim/C_tpnl_obj_Base.hpp"   // C_tpnl_obj_Base
 class C_tpnl_obj_5A7420 : public C_tpnl_obj_Base {
 public:
-    C_tpnl_obj_5A7420(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, PTRINT a7, PTRINT a8, O5AADPlr* a9);
+    C_tpnl_obj_5A7420(PTRINT a1, PTRINT a2, int a3, int a4, int a5, PTRINT a6, PTRINT a7, PTRINT a8, O5AADPlr* a9);
     virtual void Delete_00();
     void M_5A7870(O5AADPlr* p);
     int field_f8;                 // +0xF8
@@ -74,7 +74,7 @@ public:
     TShape* field_108;      // +0x108 "itemicon.shp"
     PTRINT field_10c;                // +0x10C
     PTRINT field_110;                // +0x110
-    int field_114;                // +0x114
+    PTRINT field_114;                // +0x114
     TShape* field_118;      // +0x118 "sundial.shp"
     TShape* field_11c;      // +0x11C "unithalo.shp"
     S5ABD60Rec rec[0x29];         // +0x120
@@ -266,7 +266,7 @@ static inline RGE_Game_World* World_5AB8B0(TRIBE_Game* g) { return g->world_41C;
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5A7420)
-C_tpnl_obj_5A7420::C_tpnl_obj_5A7420(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, PTRINT a7, PTRINT a8, O5AADPlr* a9)
+C_tpnl_obj_5A7420::C_tpnl_obj_5A7420(PTRINT a1, PTRINT a2, int a3, int a4, int a5, PTRINT a6, PTRINT a7, PTRINT a8, O5AADPlr* a9)
 {
     int i;
     field_f8 = a3;

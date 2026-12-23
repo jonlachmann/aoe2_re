@@ -7,7 +7,7 @@
 typedef int (__cdecl* Sprintf2_422460)(char* buf, const char* fmt, const char* a, const char* b);
 typedef int (__cdecl* Open2_422460)(const char* path, int flags);
 typedef int (__cdecl* Open3_422460)(const char* path, int flags, int mode);
-extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
+extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...);
 extern "C" void sub_4BE700(int fh, int size);
 extern "C" void sub_499C40(char** dst, const char* src);

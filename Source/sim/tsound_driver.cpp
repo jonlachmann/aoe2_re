@@ -338,13 +338,13 @@ int TSoundMixer::Get_520400()
 }
 
 MATCH_FUNC(0x520410)
-void TSoundMixer::M_520410(PTRINT a1, int a2)
+void TSoundMixer::M_520410(int a1, int a2)
 {
     if (a2 != 0)
         field_1C = a1;
     if (field_124 == 0)
         return;
-    unsigned int scaled = (unsigned int)(ctrl_1EC.lMaximum - ctrl_1EC.lMinimum) * (UPTRINT)(a1 + 0x2710) / 0x2710u;
+    unsigned int scaled = (unsigned int)(ctrl_1EC.lMaximum - ctrl_1EC.lMinimum) * (unsigned int)(a1 + 0x2710) / 0x2710u;
     value_298 = scaled;
     sound_buffer_14 = g_iat_mixerSetControlDetails_61C3D4(hmixer_128, (int*)&det_280, 0);
 }

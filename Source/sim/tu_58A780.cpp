@@ -25,7 +25,7 @@
 // 0x58A810 — chat line hook: "!MUTE" / "!NOMUTE" (case-insensitive prefix,
 // only when `cmd`) set +0x194; unless muted, a leading number plays taunt n.
 extern "C" int __cdecl sub_5FD067_atoi(const char* s);
-extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
+extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 struct T58A8B0Find { unsigned int attrib, t_create, t_access, t_write, size; char name[260]; };
 
 // 0x58A9A0 — delete the four sound objects (dtor 0x520740).
@@ -151,7 +151,7 @@ extern int g_group_order_stamp_669554;              // group order stamp
 
 extern char g_str_silence_659E78[];
 MATCH_FUNC(0x58A780)
-S58A780* S58A780::Init_58A780(int a1)
+S58A780* S58A780::Init_58A780(PTRINT a1)
 {
     strcpy(name_113, g_game_6645c4->progInfo_24->dir_1776);
     M_58A9D0(a1);

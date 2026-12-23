@@ -44,7 +44,7 @@ extern float g_flt_6_61e690;   // 0x456840 line-height factor
 #include "ui/C_TribePopUpHelp.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
-extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);   // sprintf
+extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);   // sprintf
 typedef int (__cdecl* TSprintf44)(char* buf, const char* fmt, char* a, char* b);
 typedef int (__cdecl* TSprintf44i)(char* buf, const char* fmt, int a);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal,

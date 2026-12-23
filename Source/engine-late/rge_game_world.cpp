@@ -174,15 +174,13 @@ public:
     int field_548;               // +0x548
 };
 
-struct T5E5CF0Game {
-    char pad_0000[0x1610];
-    T5E5CF0Comm* comm_1610;      // +0x1610
-};
 
 struct TWorldTileObj;
 #include "engine-late/T5E5CF0Map.hpp"
 
 #include "game/C_global_66451C.hpp"   // folded: T5E5CF0Path
+struct T5E5CF0Game : TCommunications_Handler { };   // the world's comm object (+0x0C)
+#define CMDLOG_5E5CF0 ((T5E5CF0Comm*)game_0c->cmdLog_1610)
 
 #include "types/game/C_cluster_43D450.h"   // folded: T5E5CF0Sim
 
@@ -661,24 +659,13 @@ extern "C" int* cv_e4a0_arr = 0;       // native full array pointer for +0x7C
 extern "C" int* cv_e5d0_arr = 0;       // native full array pointer for +0x8C
 extern "C" int cv_win_class = 0;     // 0x41D5D0/0x41D6A0 proof counters
 extern "C" int cv_win_handle = 0;
-extern "C" int cv_de50_hits = 0;
+
 extern "C" int cv_e070_hits = 0;
 // Menu-screen population proof: full host pointers kept aside because the guest
 // dword fields at +0x15F8/+0x15FC/+0x15E8/+0x1604/+0x1610/+0x80/+0x90 are not all
 // 8-aligned and cannot carry a 64-bit host pointer.
-extern "C" void* cv_s47_screen = 0;    // the populated 0x47C4 main-menu screen
-extern "C" void* cv_s47_15e8 = 0;      // 0x7D0 TCommandQueue subobject
-extern "C" void* cv_s47_15f8 = 0;      // 0x1168 TCommSpeedControl subobject
-extern "C" void* cv_s47_15fc = 0;      // 0x7F4 TSyncChecker subobject
-extern "C" void* cv_s47_1604 = 0;      // 0x8 TDPlayErrorReporter subobject
-extern "C" void* cv_s47_1610 = 0;      // 0x54C S423A70 subobject
-extern "C" void* cv_s47_80 = 0;        // 0x7B0 game/options screen
-extern "C" void* cv_s47_90 = 0;        // 0x5C0 options sub-screen
 // Matched-UI entry counters (incremented inside the byte-exact bodies under
 // MATCHED_NATIVE only, so the VC6 gate never sees them).
-extern "C" int cv_ui_425650 = 0;
-extern "C" int cv_ui_425680 = 0;
-extern "C" int cv_ui_4256a0 = 0;
 extern "C" int cv_ui_5200f0 = 0;
 extern "C" int cv_ui_520410 = 0;
 extern "C" int cv_ui_520cc0 = 0;
@@ -690,14 +677,12 @@ extern "C" int cv_ui_520f50 = 0;
 extern "C" int cv_ui_520ed0 = 0;
 extern "C" int cv_ui_521090 = 0;
 // Nonzero-field population counts computed after construction.
-extern "C" int cv_screen47_pop = 0;
 extern "C" int cv_screen7b0_pop = 0;
 extern "C" int cv_screen5c0_pop = 0;
 extern "C" int cv_e070_preset_entries = 0;
 extern "C" int cv_cfg_sound = 0;
 
 // Constructors/methods the menu-screen bodies call (mangled owner symbols).
-#include "game/S47C4Screen.hpp"   // native path of 0x41DE50 calls Init_425750
 #include "game/C_cluster_423AC0.hpp"
 #include "ui/C_mouseptr.hpp"
 #include "game/C_cluster_424BC0.hpp"   // TDPlayErrorReporter
@@ -1021,7 +1006,6 @@ void __cdecl Hook_422980Init(void* p, PTRINT a1)
 #ifndef MATCHED_NATIVE
 #include "app/basegame_shared2.hpp"   // Rect16_425750, TGuid465
 #include "app/CfgApp.hpp"   // CfgApp
-#include "app/T425750.hpp"   // T425750
 #include "app/T5E4610.hpp"   // T5E4610
 #include "app/T5200F0.hpp"   // T5200F0
 #include "app/T4647C0.hpp"   // T4647C0
@@ -2516,16 +2500,16 @@ unsigned char RGE_Game_World::Load_5E4E80(char* name, int mode)
     } while (findfirst_5FEB15(next, found) > -1);
     timeout_188 = 0;
     if (mode == 3) {
-        game_0c->comm_1610->M_423AC0();
-        T5E5CF0Comm* c = game_0c->comm_1610;
+        CMDLOG_5E5CF0->M_423AC0();
+        T5E5CF0Comm* c = CMDLOG_5E5CF0;
         int r = c->StartPlayback_424240(path);
         if (r != 1) {
             if (r == 5) {
                 PostMessageA((void*)g_main_hwnd_664528, 0x400, 0x17ca, 0);
-                game_0c->comm_1610->ClosePlayback_4242F0();
+                CMDLOG_5E5CF0->ClosePlayback_4242F0();
                 return 0;
             }
-            game_0c->comm_1610->ClosePlayback_4242F0();
+            CMDLOG_5E5CF0->ClosePlayback_4242F0();
             return 0;
         }
     }
@@ -2935,7 +2919,7 @@ char RGE_Game_World::Update_5E5CF0()
             elapsed = now - last_tick_20;
             if (elapsed > 100)
                 elapsed = 100;
-            else if (elapsed < 50 && game_0c->comm_1610->playing_4 <= 0)
+            else if (elapsed < 50 && CMDLOG_5E5CF0->playing_4 <= 0)
                 return game_state_29;
         }
     }
@@ -2953,34 +2937,34 @@ char RGE_Game_World::Update_5E5CF0()
         world_time_10 = (int)(elapsed * game_speed_24) + old_world_time_14;
 
     delta = 0;
-    if (game_0c->comm_1610->recording_0 > 0)
+    if (CMDLOG_5E5CF0->recording_0 > 0)
     {
-        if (game_0c->comm_1610->field_548 != 0)
-            res = game_0c->comm_1610->WriteTurn_424560(world_time_10, old_world_time_14, 0);
+        if (CMDLOG_5E5CF0->field_548 != 0)
+            res = CMDLOG_5E5CF0->WriteTurn_424560(world_time_10, old_world_time_14, 0);
         else
         {
             delta = world_time_10 - old_world_time_14;
-            res = game_0c->comm_1610->WriteTurn_424560(delta, delta, delta);
+            res = CMDLOG_5E5CF0->WriteTurn_424560(delta, delta, delta);
         }
         if (res != 1)
         {
             C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_panel_system_66ea48.GetCurrentPanel_49F620();
             if (chat)
                 chat->MessageBoxId_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
-            game_0c->comm_1610->CloseRecord_4241B0();
+            CMDLOG_5E5CF0->CloseRecord_4241B0();
         }
-        T5E5CF0Comm* comm = game_0c->comm_1610;
+        T5E5CF0Comm* comm = CMDLOG_5E5CF0;
         i = curr_player_94;
         if (comm->M_424A60(players_4c[i]->view_x_168, players_4c[i]->view_y_16c, i) != 1)
         {
             C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_panel_system_66ea48.GetCurrentPanel_49F620();
             if (chat)
                 chat->MessageBoxId_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
-            game_0c->comm_1610->CloseRecord_4241B0();
+            CMDLOG_5E5CF0->CloseRecord_4241B0();
         }
     }
 
-    if (game_0c->comm_1610->playing_4 > 0)
+    if (CMDLOG_5E5CF0->playing_4 > 0)
     {
         unsigned base = saved_time;
         world_time_10 = base;
@@ -2995,22 +2979,22 @@ char RGE_Game_World::Update_5E5CF0()
             g_game_6645c4->M_41F710();
             return game_state_29;
         }
-        if (game_0c->comm_1610->field_548 != 0)
-            res = game_0c->comm_1610->ReadTurn_424620(&world_time_10, &old_world_time_14, &delta);
+        if (CMDLOG_5E5CF0->field_548 != 0)
+            res = CMDLOG_5E5CF0->ReadTurn_424620(&world_time_10, &old_world_time_14, &delta);
         else
         {
-            res = game_0c->comm_1610->ReadTurn_424620(&delta, &delta, &delta);
+            res = CMDLOG_5E5CF0->ReadTurn_424620(&delta, &delta, &delta);
             old_world_time_14 = base;
             world_time_10 = delta + base;
         }
         wait_start_1e8 = timeGetTime();
-        if (game_0c->comm_1610->field_53c == 0)
+        if (CMDLOG_5E5CF0->field_53c == 0)
             wait_ms_1ec = delta * 2;
-        else if (game_0c->comm_1610->field_53c == 1)
+        else if (CMDLOG_5E5CF0->field_53c == 1)
             wait_ms_1ec = delta;
         if (wait_ms_1ec > 1000)
             wait_ms_1ec = 1000;
-        if (game_0c->comm_1610->field_53c == 2 || res != 1)
+        if (CMDLOG_5E5CF0->field_53c == 2 || res != 1)
             wait_start_1e8 = 0;
         if (res != 1)
         {
@@ -3024,7 +3008,7 @@ char RGE_Game_World::Update_5E5CF0()
                     sprintf_5FCE14(text, "%s - worldtime: %ld", g_game_6645c4->GetStringStatic_020(0x2335), world_time_10);
                     chat->MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
-                game_0c->comm_1610->ClosePlayback_4242F0();
+                CMDLOG_5E5CF0->ClosePlayback_4242F0();
                 return 4;
             }
             if (res == 2)
@@ -3037,12 +3021,12 @@ char RGE_Game_World::Update_5E5CF0()
                     sprintf_5FCE14(text, "%s - worldtime: %ld", g_game_6645c4->GetStringStatic_020(0x2336), world_time_10);
                     chat->MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
-                game_0c->comm_1610->ClosePlayback_4242F0();
+                CMDLOG_5E5CF0->ClosePlayback_4242F0();
                 return 4;
             }
             if (res == 0)
             {
-                game_0c->comm_1610->ClosePlayback_4242F0();
+                CMDLOG_5E5CF0->ClosePlayback_4242F0();
                 return 4;
             }
             if (res != 4)
@@ -3051,14 +3035,14 @@ char RGE_Game_World::Update_5E5CF0()
                 C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_panel_system_66ea48.GetCurrentPanel_49F620();
                 if (chat)
                     chat->MessageBoxId_4A5CE0(0x2334, 0, 0x1c2, 0x64, 1);
-                game_0c->comm_1610->ClosePlayback_4242F0();
+                CMDLOG_5E5CF0->ClosePlayback_4242F0();
                 return 4;
             }
         }
         float x, y;
         int z;
         sim_68->Target_43E480(-1, -1, -1.0f, -1.0f);
-        T5E5CF0Comm* comm_t = game_0c->comm_1610;
+        T5E5CF0Comm* comm_t = CMDLOG_5E5CF0;
         res = comm_t->M_424AF0(&y, &x, &z);
         if (res != 1)
         {
@@ -3072,18 +3056,18 @@ char RGE_Game_World::Update_5E5CF0()
                     sprintf_5FCE14(text, "%s - worldtime: %ld", g_game_6645c4->GetStringStatic_020(0x2336), world_time_10);
                     chat->MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
-                game_0c->comm_1610->ClosePlayback_4242F0();
+                CMDLOG_5E5CF0->ClosePlayback_4242F0();
                 return 4;
             }
             if (res == 0)
             {
-                game_0c->comm_1610->ClosePlayback_4242F0();
+                CMDLOG_5E5CF0->ClosePlayback_4242F0();
                 return 4;
             }
         }
         else
         {
-            T5E5CF0Comm* comm = game_0c->comm_1610;
+            T5E5CF0Comm* comm = CMDLOG_5E5CF0;
             if (comm->field_528 != 0 && comm->field_534 == curr_player_94)
                 players_4c[curr_player_94]->SetPos_4ACA30(y, x, 1);
         }
@@ -3460,10 +3444,10 @@ char RGE_Game_World::Save_5E6E50(char* name, int mode, char a3)
         sub_4BE860(fd);
         if (g_73fe40 == 0) {
             if (mode == 1) {
-                game_0c->comm_1610->M_423AC0();
-                T5E5CF0Comm* c = game_0c->comm_1610;
+                CMDLOG_5E5CF0->M_423AC0();
+                T5E5CF0Comm* c = CMDLOG_5E5CF0;
                 if (c->M_424110(path) == 0) {
-                    game_0c->comm_1610->CloseRecord_4241B0();
+                    CMDLOG_5E5CF0->CloseRecord_4241B0();
                     return 0;
                 }
             }

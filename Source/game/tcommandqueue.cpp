@@ -40,7 +40,6 @@ typedef T437210Row_4371D0 T437210Row;
 // C_cluster_437410 — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
-#include "C_cluster_437410.hpp"
 #include "matched_mem.h"
 
 // 0x437410 — free __cdecl call with two zero arguments.
@@ -48,13 +47,6 @@ typedef T437210Row_4371D0 T437210Row;
 // 0x437420 — filtered stride-0x24 scan over the +0x114 table: count entries
 // whose +0x04 value lies in [a1,a2] (or a1/a2 are both zero) and, for entries
 // whose +0x14 is positive, dispatch the +0x740 callback with the index.
-class T437420Entry {
-public:
-    char pad_00[4];
-    unsigned int field_04;          // +0x04 value
-    char pad_08[0x14 - 0x08];
-    unsigned int field_14;          // +0x14
-};
 
 // 0x437100 — initializer: clamp the first argument to at least 0x14 and store
 // it at +0x08; clear +0x00/+0x04/+0x10C/+0x8E8/+0x8EC/+0x8F0, set +0x110 = 1,
@@ -120,11 +112,6 @@ T437210Row_4371D0::~T437210Row_4371D0()
 MATCH_FUNC(0x437210)
 int TCommandQueue::Resize_437210(unsigned n)
 {
-#ifdef MATCHED_NATIVE
-    // ponytail: native boot keeps the pre-match stub result; the rows' ctor
-    // (0x4373F0) is still a weak stub, so new[] here faults. Drop when it's native.
-    return 0;
-#endif
     if (n < count)
         return 0;
     T437210Row* p = new T437210Row[n + 1];
@@ -165,37 +152,37 @@ int TCommandQueue::Resize_437210(unsigned n)
 }
 
 MATCH_FUNC(0x4373F0)
-TCommandQueue* TCommandQueue::Init_4373F0()
+R437490Row* R437490Row::Init_4373F0()
 {
     int zero = 0;
-    *(int*)((char*)this) = zero;
-    this->last_index_4 = zero;
-    *(unsigned char*)((char*)this + 8) = zero;
-    this->f_10 = zero;
-    this->f_14 = zero;
-    this->f_18 = zero;
-    this->f_1c = -1;
-    this->f_c = zero;
+    this->order_0 = zero;
+    this->turn_4 = zero;
+    this->seq_8 = zero;
+    this->player_10 = zero;
+    this->size_14 = zero;
+    this->field_18 = zero;
+    this->state_1c = -1;
+    this->data_c = (void*)zero;
     return this;
 }
 
 MATCH_FUNC(0x437410)
-int C_cluster_437410::M_437410()
+int TCommandQueue::M_437410()
 {
     return M_437420(0, 0);
 }
 
 MATCH_FUNC(0x437420)
-int C_cluster_437410::M_437420(unsigned int a1, unsigned int a2)
+int TCommandQueue::M_437420(unsigned int a1, unsigned int a2)
 {
     int n = 0;
-    for (unsigned int i = 0; i <= entry_count_04; i++)
+    for (unsigned int i = 0; i <= last_index_4; i++)
     {
-        unsigned int v = ((T437420Entry*)((char*)entries_114 + i * 0x24))->field_04;
+        unsigned int v = records[i].turn_4;
         if ((v >= a1 && v <= a2) || (a1 == 0 && a2 == 0))
         {
             n++;
-            if (((T437420Entry*)((char*)entries_114 + i * 0x24))->field_14 > 0)
+            if (records[i].size_14 > 0)
                 MarkRecord_437740(i);
         }
     }
@@ -223,7 +210,6 @@ void TCommandQueue::FlushPlayer_437490(PTRINT key)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x437520)
 int TCommandQueue::Add_437520(int a1, PTRINT a2, int a3, int a4, unsigned char a5, int a6, int a7)
 {
@@ -270,7 +256,6 @@ int TCommandQueue::Add_437520(int a1, PTRINT a2, int a3, int a4, unsigned char a
     last_0 = idx;
     return 1;
 }
-#endif
 
 // 0x4376D0 — a quarter of the sum of tally row `row` (+0x8FC, [8][4]).
 MATCH_FUNC(0x4376D0)
@@ -293,14 +278,10 @@ void TCommandQueue::GetHighest_437710(int* a, int* b, int* c)
 // 0x437740 — when the index is below count, mark dword +28 in the 36-byte
 // record and return the byte index times nine; invalid indices pass through.
 MATCH_FUNC(0x437740)
-int TCommandQueue::MarkRecord_437740(unsigned index)
+void TCommandQueue::MarkRecord_437740(unsigned index)
 {
-    int result = index;
-    if (index < this->count) {
-        result = 9 * index;
-        *(int*)((char*)this->records + 4 * result + 28) = 1;
-    }
-    return result;
+    if (index < this->count)
+        records[index].state_1c = 1;
 }
 
 // 0x437760 — take the first pending row (count nonzero, state -1): return its

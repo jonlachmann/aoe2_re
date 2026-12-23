@@ -13,7 +13,7 @@
 class TCommunications_Handler;
 
 struct G437B50 {
-    unsigned long Data1;
+    unsigned int Data1;
     unsigned short Data2;
     unsigned short Data3;
     unsigned char Data4[8];

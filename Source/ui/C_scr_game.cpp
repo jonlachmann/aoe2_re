@@ -105,18 +105,18 @@ public:
 };
 class G4D70P68 : public G4D70Pnl {                                             // 0x5A68A0
 public:
-    G4D70P68(int a1, void* a2, int a3, void* a4);
+    G4D70P68(PTRINT a1, void* a2, int a3, void* a4);
     char pad_e0[0x194 - 0xe0];
 };
 class G4D70P74 : public G4D70Pnl {                                             // 0x5A7420
 public:
-    G4D70P74(int a1, void* a2, int a3, int a4, int a5, TShape* a6, TShape* a7,
+    G4D70P74(PTRINT a1, void* a2, int a3, int a4, int a5, TShape* a6, TShape* a7,
              TShape** a8, void* a9);
     char pad_e0[0x968 - 0xe0];
 };
 class G4D70Btn : public G4D70Pnl {                                             // 0x5A5C50
 public:
-    G4D70Btn(int a1, void* a2, PTRINT a3, int a4, int a5, int a6, TShape* a7);
+    G4D70Btn(PTRINT a1, void* a2, PTRINT a3, int a4, int a5, int a6, TShape* a7);
     char pad_e0[0x2e4 - 0xe0];
     unsigned char f_2e4;          // +0x2E4
     char pad_2e5[0x2e8 - 0x2e5];
@@ -125,7 +125,7 @@ public:
 };
 class G4D70Tim : public G4D70Pnl {                                             // 0x5AC2E0
 public:
-    G4D70Tim(int a1, G4D70Pnl* a2);
+    G4D70Tim(PTRINT a1, G4D70Pnl* a2);
     char pad_e0[0x178 - 0xe0];
 };
 class G4D70Txt : public G4D70Pnl {                                             // 0x4B9F70
@@ -135,7 +135,7 @@ public:
 };
 class G4D70Unit : public G4D70Pnl {                                            // 0x4CC540
 public:
-    G4D70Unit(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    G4D70Unit(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
               PTRINT a10, void* a11, G4D70Pnl* a12, G4D70Pnl* a13);
     char pad_e0[0x124 - 0xe0];
 };
@@ -500,7 +500,7 @@ public:
 
 // 0x4DB790 — show (or hide) the paused line in the chat panel: "<paused>
 // (<who>)" when the game is paused, else text 0x2330.
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 
 // 0x4DB890 - per-frame game-screen tick (called from the app idle tick
 // 0x5BB2D0 via app+0x149C). Rate-limited by +0x1204/+0x1208; runs the world
