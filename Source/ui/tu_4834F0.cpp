@@ -724,6 +724,9 @@ int C_cluster_483790::MarkCell_484A30(int level, int x, int y, float px, float p
 // tests). Left: the entry registers (this/x in edx/eax vs eax/edx), the original's `size + y0` temp
 // spilled into the level slot before `lea ebx,[ecx-1]`; a `j = size + y0` first def: 33/34.
 // Then `maxd = (float)(maxd + 0.5f)` for `maxd += 0.5f` (E6 compound.py): 27 -> 25 (px/py too: 25).
+// 2026-12-23 wave 11 (25 -> 5): no named size: both last-cell bounds are locals written out with
+// `1 << level` (that gives the original's registers and its size + y0 temp). Left: order only. The
+// original shifts y before x and copies i before computing x1; 11000 orders of these definitions: 5.
 WIP_FUNC(0x484BE0)
 char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float py,
                                       float r, float maxd)
@@ -734,10 +737,11 @@ char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float p
     maxd = (float)(maxd + 0.5f);
     px -= 0.5f;
     py -= 0.5f;
-    int size = 1 << level;
+    int x1 = (1 << level) + (x << level) - 1;
     int y0 = y << level;
-    for (int i = x << level; i <= size + (x << level) - 1; i++) {
-        for (int j = y0; j <= size + y0 - 1; j++) {
+    int y1 = (1 << level) + (y << level) - 1;
+    for (int i = x << level; i <= x1; i++) {
+        for (int j = y0; j <= y1; j++) {
             if (levels[0][i][j].a) {
                 float dx = (float)i - px;
                 if (dx < 0.0f) dx = -dx;
