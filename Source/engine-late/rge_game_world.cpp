@@ -132,12 +132,12 @@ class TDel51FCB0 { public: ~TDel51FCB0(); };   // sounds
 class TDel58A150 { public: ~TDel58A150(); };   // +0x18C objects
 class TDelV0 { public: VDTOR(TDelV0); };   // scalar deleting dtor in slot 0
 class TDelV2 { public: virtual void v00(); virtual void v04(); VDTOR(TDelV2); }; // slot 2
-class TWorldPathRing { public: ~TWorldPathRing(); char pad_00[0x34]; };  // 0x4A6ED0
+class TWorldPathRing { public: ~TWorldPathRing(); char pad_00[PAD(0x34, 72)]; };  // 0x4A6ED0
 class TWorld_5E2CF0 {
 public:
     virtual void v00();
     ~TWorld_5E2CF0();
-    char pad_004[0x198];
+    char pad_004[PAD(0x198, 552)];
     TWorldPathRing paths_19c;                 // +0x19C
 };
 extern void* g_world_log_file_7726bc;
