@@ -756,30 +756,8 @@ public:
 // 0x1B tile objects), then walk the free edges with 0x532B80 in steps of p's
 // size, preferring the side facing *ox/*oy (or the +0x200 rally point) on
 // the first pass; finally walk the tight ring (+0.5) tile by tile (0x532C10).
-// WIP: structure complete, full size minus folds (2784 vs 2893 B). Left: (1) corner setup:
-// the original keeps field_38, field_3c and (ry + py) on the x87 stack, (rx + px) in p's dead
-// home, and computes y0 and y1 separately; ours CSEs y0 == y1 and uses memory operands
-// (same in the +0.5 ring). (2) `rx * 0.25f + rx + x0` (orig fld rx; fmul .25; fadd rx;
-// fadd x0): SP5 folds a*0.25+a to a*1.25 for every spelling tried (literal, / 4.0f,
-// 0.25f * r, x0 + rx + rx*.25, an extern 0.25 global -> a*(g+1)); only the inline helper
-// with a local keeps the three ops, but adds x0 before rx. (3) register roles: orig p=edi,
-// ebx = 0 then ox, ebp = 1 then oy; ours p=ebp, edi = 0.
 #include "engine-late/C_vt62D238.hpp"
 static inline float Ext_532030(float r) { float q = r * 0.25f; return q + r; }
-// WIP: 294 instructions differ (was 481; permute: temps tmp1/tmp2/tmp3 chained x2/y3 assignments, comm swaps tx==-1.0f, paren remove ty cond, paren px*2, paren e, compound expand s-=px, split reassigned s into s_s1/s_s2; cleaned pads, dead split init/restores, e paren; kept temps and px paren for gain). Left: register/scheduling differences.
-// logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x54 vs ours 0x64)
-// WIP: 278 instructions differ (was 294; permute: parens around rx*2 and world_y_3c+ry, split reassigned s->s_s4 in loop, swapped y0/x1 end assignments kept for gain; cleaned neutral fp1/tmp4, pad1, s_s3 split, comm swaps py*2, i==2 paren, restored cond paren). Left: register/scheduling differences.
-// WIP: 274 instructions differ (was 278; permute: parens around ry*2 kept for gain; cleaned neutral pads, tmp4, tx paren removal, comm swap). Left: register/scheduling differences.
-// WIP 2026-12-18 (blk 279 -> 114): frame now 0x54 like the original. The permuter's s_s1/s_s2/s_s4
-// loop splits were 3 extra slots (the original runs every loop on s, in p's dead home), and
-// unparenthesised `ry * 2 + py * 2` let C1 fold it into the (ry + py) CSE temp, a long-lived 4th
-// extra slot; `(ry * 2) + py * 2` / `(rx * 2) + px * 2` keep the original's two fadd st,st.
-// Left: (1) setup and +0.5 ring: the original keeps wx, wy, (ry + py) on the x87 stack, recomputes
-// x0/x3 and y0/y1 separately and shares only x1=x2, y2=y3; every spelling tried CSEs or copy-propagates
-// differently, which also moves slots (orig list: ry y0 rx i x0 x3 y2 y1 x1 x2 .. y3; ours rx y0 ry
-// i y2 x3 x0 ..: x0 needs +2 refs, y2 -1). (2) Ext_532030 operand order (x0 added before rx).
-static inline float AcG532030_15(TRIBE_Building_Object* p) { return p->world_x_38; }
-static inline float AcG532030_16(TRIBE_Building_Object* p) { return p->world_y_3c; }
 
 // 0x533A60 — refresh the field_08 type pointer (0x537C90) then forward to the
 // same object's 0x434BF0 with a1.
@@ -3062,11 +3040,9 @@ float TRIBE_Building_Object::Cost_531F60(float x, float y, float a3, float a4)
     return (d / (float)((RGE_Game_World*)owner_0C->map_8c)->map_34->width + 0.3f) * d * a3 * 2.0f / a4;
 }
 
-// 2026-12-21 wave 6 (114 -> 101: three world_x_38/world_y_3c reads through inline accessors; E5's accgreedy).
-// 2026-12-23 wave 11 (101 -> 40): both corner blocks written plainly in corner order (x0,y0 .. x3,y3) with the world
-// position in locals, corner 0 reading the members. Four joint grids (9000+ compiles). Left: x0 and y2 swap home slots;
-// the original loads both positions before corner 0 and keeps x0/x3 and y0/y1 as separate computations.
-WIP_FUNC(0x532030)
+// The corners start as copies of the world position and are then moved by the extents (x0 -= ex), which keeps
+// x0/x3 and y0/y1 apart; ey is named so `y0 += ey` is not reassociated.
+MATCH_FUNC(0x532030)
 char TRIBE_Building_Object::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
 {
     int f0 = 0, f1 = 0, f2 = 0, f3 = 0;
@@ -3079,14 +3055,19 @@ char TRIBE_Building_Object::FindSpot_532030(T532C10Proto* p, float* ox, float* o
     float x0, y0, x1, y1, x2, y2, x3, y3;
     float wxa = world_x_38;
     float wya = world_y_3c;
-    x0 = world_x_38 - (rx + px);
-    y0 = AcG532030_16(this) + (ry + py);
-    x1 = rx + wxa + px;
-    y1 = (ry + py) + wya;
-    x2 = rx + wxa + px;
-    y2 = wya - (ry + py);
-    x3 = wxa - (rx + px);
-    y3 = wya - (ry + py);
+    float ex, ey;
+    x0 = wxa;
+    y0 = wya;
+    ex = rx + px;
+    x0 -= ex;
+    ey = ry + py;
+    y0 += ey;
+    x1 = wxa + ex;
+    y1 = wya + ey;
+    x2 = wxa + ex;
+    y2 = wya - ey;
+    x3 = wxa - ex;
+    y3 = wya - ey;
 #define W_532030 ((RGE_Game_World*)owner_0C->map_8c)
     if (W_532030->FindObj_5EA2C0(-1, 0x1b, (int)x0, (int)(y0 - 1.0f), &cnt, 0) != -1
         && W_532030->FindObj_5EA2C0(-1, 0x1b, (int)(x0 + 1.0f), (int)y0, &cnt, 0) != -1)
@@ -3114,7 +3095,9 @@ char TRIBE_Building_Object::FindSpot_532030(T532C10Proto* p, float* ox, float* o
     do {
         if (!f0) {
             if (ty == -1.0f || i == 2 || ty > world_y_3c && dy >= dx && (tx == -1.0f || tx < world_x_38)) {
-                e = x0 + Ext_532030(rx);
+                e = rx * 0.25f;
+                e += rx;
+                e += x0;
                 for (s = x0; s < e; s += px)
                     if (FindSpot_532B80(p, s, y0, px, py, ox, oy))
                         return 1;
@@ -3128,7 +3111,9 @@ char TRIBE_Building_Object::FindSpot_532030(T532C10Proto* p, float* ox, float* o
             if (!f1) {
                 if (ty == -1.0f || i == 2 || (ty > world_y_3c && dy >= dx)) {
                     e = (rx * 2) + px * 2 + x0;
-                    for (s = x0 + Ext_532030(rx); s < e; s += px)
+                    s = Ext_532030(rx);
+                    s += x0;
+                    for (; s < e; s += px)
                         if (FindSpot_532B80(p, s, y0, px, py, ox, oy))
                             return 1;
                 }
@@ -3181,17 +3166,16 @@ char TRIBE_Building_Object::FindSpot_532030(T532C10Proto* p, float* ox, float* o
                     return 1;
         }
     } while (tx != -1.0f && ++i <= 2);
-    float wxb = world_x_38;
-    float wyb = world_y_3c;
-    float hxb = rx + 0.5f;
-    x0 = world_x_38 - hxb;
-    y0 = ry + AcG532030_16(this) + 0.5f;
-    x1 = wxb + hxb;
-    y1 = wyb + ry + 0.5f;
-    x2 = wxb + hxb;
-    y2 = wyb - (ry + 0.5f);
-    x3 = wxb - hxb;
-    y3 = y2;
+    x0 = x1 = x2 = x3 = world_x_38;
+    y0 = y1 = y2 = y3 = world_y_3c;
+    x0 -= 0.5f + rx;
+    y0 += 0.5f + ry;
+    x1 += 0.5f + rx;
+    y1 += 0.5f + ry;
+    x2 += 0.5f + rx;
+    y2 -= 0.5f + ry;
+    x3 -= 0.5f + rx;
+    y3 -= 0.5f + ry;
     for (s = x0 + 1.0f; s < x1; s += 1.0f)
         if (SpotFree_532C10(p, s, y0, ox, oy))
             return 1;
