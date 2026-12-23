@@ -2210,6 +2210,9 @@ int RGE_Action_Object::Follow_48F980()
 // Left: `target` lives in memory over the two garrison loops in the original (loop index in ebx, world in edi); here it keeps ebx
 // and the index gets edi. Forcing its priority under 64 gives 206, so the rest is not that alone: the original takes
 // the world before M_407C60 is called, and the exits with a constant result are laid out in another order.
+// 2026-12-23 wave 12 (213 -> 203): correctness check by differential execution (original code against ours, stubbed calls)
+// found a wrong store: when flag bit 2 is set the original clears `left` (0x48FE4A: [esp+0x1c] with two pushes pending
+// is [esp+0x14]), so the unit counts as arrived; the body cleared `target` instead. No other difference found.
 static inline int Count48F990(T48EAE0Pts* p) { return p->count_0c; }
 static inline int EntryId48F990(C_cluster_4A6990* p) { return p->entryId_14; }
 static inline int Link48F990(C_cluster_4A6990* p) { return p->field_08; }
@@ -2336,7 +2339,7 @@ int RGE_Action_Object::FollowPath_48F990()
                         }
                     }
                     if ((g_path_category_bit2_6219b0 & (unsigned int)P48->categoryMask_30) > 0) {
-                        target = 0;
+                        left = 0.0f;
                         P48->SetCategory_4A6B90(2, 0);
                     }
                 } else {
