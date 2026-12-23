@@ -898,16 +898,9 @@ void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
 
 // 0x5F8460 — Layer I/II: feed 36 sample slots per subband through the
 // synthesis filter (mono mix when both outputs are the same synth).
-// WIP: 27 instructions differ, left: the single-output tail. The original copies the
-// chosen synth into the dead `left` slot in both arms and reloads it (a separate local
-// homed there); a separate local here reshuffles left/right registers (106), so this
-// keeps `left = right`. `sb++, p++` in the for header fixed the pointer bump order.
-// blk-near 2026-12-18: 5 tries + cached guided_search (no improvement), best blk 12 (baseline), no drop.
-// Tried tail inversion + arm swap (18), initialized scoped chosen local (58), default ch=0 then if left==0 (18),
-// swap else order ch then left (14), ternary ch split (19), self-assign left=left full arms (12).
-// 2026-12-21 (wave 4, 12): a separate chosen-synth local in if/else, ternary and default+override forms:
-// 58..66.
-WIP_FUNC(0x5F8460)
+// `sb++, p++` in the for header fixes the pointer bump order. 2026-12-23 wave 11: three changes together (12 -> 58 with
+// the first alone): the chosen synth in its own local, `left->in_c` set inside each arm of `left == right`, o0 before o1.
+MATCH_FUNC(0x5F8460)
 void __cdecl XaL2Synth_5F8460(XkL2* l, XkSynth* left, XkSynth* right)
 {
     int shift;
@@ -922,8 +915,8 @@ void __cdecl XaL2Synth_5F8460(XkL2* l, XkSynth* left, XkSynth* right)
             l->sblimit_34 = lim;
     }
     if (left != 0 && right != 0) {
-        left->in_c = l->out_2db8[0];
         if (left == right) {
+            left->in_c = l->out_2db8[0];
             for (i = l->sblimit_34; i < 32; i++)
                 left->in_c[i] = 0;
             for (i = 0; i < 12; i++) {
@@ -945,6 +938,7 @@ void __cdecl XaL2Synth_5F8460(XkL2* l, XkSynth* left, XkSynth* right)
             }
             return;
         }
+        left->in_c = l->out_2db8[0];
         right->in_c = l->out_2db8[1];
         for (i = l->sblimit_34; i < 32; i++) {
             right->in_c[i] = 0;
@@ -952,8 +946,8 @@ void __cdecl XaL2Synth_5F8460(XkL2* l, XkSynth* left, XkSynth* right)
         }
         for (i = 0; i < 12; i++) {
             for (j = 0; j < 3; j++) {
-                float* o1 = right->in_c;
                 float* o0 = left->in_c;
+                float* o1 = right->in_c;
                 XkL2Sb* p = l->sb;
                 for (sb = 0; sb < l->sblimit_34; sb++) {
                     if (p->bits_4[0] != 0)
@@ -972,19 +966,21 @@ void __cdecl XaL2Synth_5F8460(XkL2* l, XkSynth* left, XkSynth* right)
         }
         return;
     }
+    XkSynth* s;
     if (left != 0) {
+        s = left;
         ch = 0;
     } else {
-        left = right;
+        s = right;
         ch = 1;
     }
-    left->in_c = l->out_2db8[0];
+    s->in_c = l->out_2db8[0];
     for (i = l->sblimit_34; i < 32; i++)
-        left->in_c[i] = 0;
+        s->in_c[i] = 0;
     for (i = 0; i < 12; i++) {
         for (j = 0; j < 3; j++) {
             XkL2Sb* p = l->sb;
-            float* o = left->in_c;
+            float* o = s->in_c;
             for (sb = 0; sb < l->sblimit_34; sb++) {
                 if (p->bits_4[ch] != 0)
                     *o++ = p->smp_4c[ch][i][j];
@@ -992,7 +988,7 @@ void __cdecl XaL2Synth_5F8460(XkL2* l, XkSynth* left, XkSynth* right)
                     *o++ = 0;
                 p++;
             }
-            sub_5F1ED0(left);
+            sub_5F1ED0(s);
         }
     }
 }
