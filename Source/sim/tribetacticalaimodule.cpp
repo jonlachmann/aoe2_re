@@ -379,7 +379,7 @@ struct S574CA0Player {
     S574CA0Sub1030 sub_1030;
     char pad_1031[PAD(0x1658 - 0x1031, 1687)];
     S574CA0Sub1658 sub_1658;
-    char pad_1659[PAD(0x1990 - 0x1659, 895)];
+    char pad_1659[PAD(0x1990 - 0x1659, 903)];
     S574CA0IntVec ids_1990;
     int Count_410E10(int type);
     PTRINT Find_410F40(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
@@ -627,7 +627,7 @@ class T577D20Sites { public: T577D20Site* Find_5671F0(int id); };
 struct T577D20Player {
     char pad_00[PAD(0x1658, 5912)];
     T577D20Sites sites_1658;      // +0x1658
-    char pad_1659[PAD(0x5278 - 0x1659, 15887)];
+    char pad_1659[PAD(0x5278 - 0x1659, 15895)];
     T577D20World* world_5278;     // +0x5278
 };
 

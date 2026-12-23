@@ -301,7 +301,7 @@ public:
     char pad_00[PAD(0xf0, 256)];
     Vt55FA40* f0f0;        // +F0
     char pad_f4[PAD(0x1348 - 0xf4, 4816)];
-    char rules_1348[PAD(0x40e4 - 0x1348, 11992)]; // +1348 DiplomacyAIModule (0x40CFE0)
+    char rules_1348[PAD(0x40e4 - 0x1348, 12000)]; // +1348 DiplomacyAIModule (0x40CFE0)
     Attr55FA40 attrs;      // +40E4
     char pad_41ec[PAD(0x5278 - 0x41ec, 4440)];
     Ctx55FA40* ctx_5278;   // +5278
@@ -327,7 +327,7 @@ public:
     List55FA40 list_2e0;        // +2E0
     List55FA40 list_2f0;        // +2F0
     Grid55FA40 grid_300;        // +300
-    char pad_301[0x328 - 0x301];
+    char pad_301[PAD(0x328 - 0x301, 47)];
     List55FA40 list_328;        // +328
     List55FA40 list_338;        // +338
     int counts_348[750];        // +348 per unit class (+0x10) counts

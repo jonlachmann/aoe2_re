@@ -319,7 +319,7 @@ public:
     TB5Diff1498 diff_1498;        // +0x1498
     char pad_1499[PAD(0x1658 - 0x1499, 471)];
     TB5Obj1658 obj_1658;          // +0x1658
-    char pad_1760[PAD(0x3818 - 0x1760, 8548)];   // +0x3720 resource module (TribeResourceAIModule)
+    char pad_1760[PAD(0x3818 - 0x1760, 8556)];   // +0x3720 resource module (TribeResourceAIModule)
     TB5View3818 plan_3818;        // +0x3818
     char pad_3819[PAD(0x3f4c - 0x3819, 1907)];
     short rulesEval_3f4c;         // +0x3F4C rules evaluated per loop

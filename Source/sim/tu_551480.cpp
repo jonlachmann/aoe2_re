@@ -111,7 +111,7 @@ public:
     struct Rec { int a, b, c, d; };
     Rec rec_19c[8];          // +0x19c per-player
     Rec rec_21c[8];          // +0x21c per-player
-    char pad_29c[PAD(0x11bc - 0x29c, 3976)];
+    char pad_29c[PAD(0x11bc - 0x29c, 3984)];
     int f11bc;               // +0x11bc
     int f11c0;               // +0x11c0
     int f11c4;               // +0x11c4
@@ -1895,7 +1895,7 @@ extern "C" int __cdecl sub_5562A0(int id, int v)
 MATCH_FUNC(0x5562D0)
 int Get_5562D0()
 {
-    return *(int*)(((char*)ADDR(g_741f60)) + OFF(C_cluster_55FA40, 0x1320, 5028));
+    return *(int*)(((char*)ADDR(g_741f60)) + OFF(C_cluster_55FA40, 0x1320, 5036));
 }
 
 MATCH_FUNC(0x5562E0)
@@ -2113,7 +2113,7 @@ void __cdecl sub_556D50(int skip, int useTable, PTRINT table)
                 continue;
             if (!p->ai_1068)
                 continue;
-            val = *(int*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x3f48, 16656));
+            val = *(int*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x3f48, 16664));
         }
         g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-player-number", (short)p->id);
         g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-civ", p->b155);
@@ -2220,7 +2220,7 @@ void __cdecl sub_556D50(int skip, int useTable, PTRINT table)
                 continue;
             if (!p->ai_1068)
                 continue;
-            val = *(int*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x3f48, 16656));
+            val = *(int*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x3f48, 16664));
         }
         switch (p->b155) {
         case 0:
@@ -3161,7 +3161,7 @@ void SetPlayer_55A060(EJ_Player552* p)
     g_ej_741f68 = p;
     g_ej_741f64 = (EJ_Ctx553*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x104, 288));
     g_ej_741f60 = (EJ_Info553*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x1658, 5912));
-    g_ej_741f5c = (TribeTacticalAIModule*)(PTRINT)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x40e4, 17072));
+    g_ej_741f5c = (TribeTacticalAIModule*)(PTRINT)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x40e4, 17080));
     for (int i = 0; i < 11; i++) {
         g_ej_740b00[i].player = -1;
         g_ej_740b00[i].value = -1;

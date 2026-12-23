@@ -1256,6 +1256,6 @@ void __cdecl sub_54FCF0(char* ai)
     g_player_7409ec = (RGE_Player*)ai;
     g_ai_build_list_7409E8 = *(char**)(ai + OFF(TRIBE_Player, 0x1068, 4456)) + OFF(TribeMainDecisionAIModule, 0x104, 288);
     g_ai_build_7409E4 = *(char**)(ai + OFF(TRIBE_Player, 0x1068, 4456)) + OFF(TribeMainDecisionAIModule, 0x1658, 5912);
-    g_ai_tactical_7409E0 = *(char**)(ai + OFF(TRIBE_Player, 0x1068, 4456)) + OFF(TribeMainDecisionAIModule, 0x40e4, 17072);
+    g_ai_tactical_7409E0 = *(char**)(ai + OFF(TRIBE_Player, 0x1068, 4456)) + OFF(TribeMainDecisionAIModule, 0x40e4, 17080);
     g_ai_rule_fired_740af8 = 0;
 }
