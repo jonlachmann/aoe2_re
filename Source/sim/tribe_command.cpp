@@ -949,6 +949,12 @@ struct Cmd117_58C420 {
 // one pick short from there on). No effect: real argument types (float range, char force), m / c spellings, shared loop variables.
 // 2026-12-23 wave 12, last pass (10): the loops as while loops with a hand-written advance at each skip (what matched
 // 0x5787C0), 905 bodies: 10.
+// 2026-12-23 wave 12, sweep leads (10 -> 3): the group count and the unit's +0x4C read through inline getters. Same loads in
+// the same places; the only evidence is the reload order of this / target / c, which is now the original's in the unit loop
+// and the last loop. The getters are a guess at the source, not something the listing shows directly.
+// Left: the listed-group loop reloads `this` into eax after the id, the original into ecx before it (~9400 bodies: 3).
+static inline int GroupCount_58C420(T62AAE0XGroup* g) { return g->count_d0; }
+static inline short HeldType_58C420(T62AAE0XObj* o) { return o->w4c; }
 WIP_FUNC(0x58C420)
 void TRIBE_Command::Do117_58C420(unsigned char* c)
 {
@@ -987,7 +993,7 @@ void TRIBE_Command::Do117_58C420(unsigned char* c)
                 g = world_4x->Group_5EB0F0(gid);
                 if (g == 0)
                     continue;
-                if (g->count_d0 != gcnt)
+                if (GroupCount_58C420(g) != gcnt)
                     g = world_4x->NewGroup_5EB120(1);
             } else
                 g = world_4x->NewGroup_5EB120(1);
@@ -1080,7 +1086,7 @@ void TRIBE_Command::Do117_58C420(unsigned char* c)
             break;
         }
         case 3: {
-            if ((busy || o->w4c == 4) && o->f44 >= 45.0f)
+            if ((busy || HeldType_58C420(o) == 4) && o->f44 >= 45.0f)
                 break;
             T62AAE0XAct544D80* act = new T62AAE0XAct544D80(o, m->range_14);
             if (act)
@@ -1095,7 +1101,7 @@ void TRIBE_Command::Do117_58C420(unsigned char* c)
                 break;
             if (o->f44 <= 0.0f)
                 break;
-            short w = o->w4c;
+            short w = HeldType_58C420(o);
             if (w != 0 && w != 1 && w != 2 && w != 3 && w != 0x10 && w != 0xf && w != 0x11)
                 break;
             int iw = w;
@@ -1120,7 +1126,7 @@ void TRIBE_Command::Do117_58C420(unsigned char* c)
             else
                 r = o->owner_c->obs_78->NearestReachable_49A6F0(a, b, o->x_38, o->y_3c, 1, 2, 0);
             if (r) {
-                if (o->w4c == 0xf || o->w4c == 1 || o->w4c == 0)
+                if (HeldType_58C420(o) == 0xf || HeldType_58C420(o) == 1 || HeldType_58C420(o) == 0)
                     o->V308(r, -1.0f, -1.0f, -1.0f, 0, 0x6e);
                 else
                     o->V308(r, -1.0f, -1.0f, -1.0f, 0, 5);
