@@ -224,7 +224,7 @@ public:
     virtual void p120(); virtual void p124(); virtual void p128(); virtual void p12c(); virtual void p130(); virtual void p134();
     virtual void p138(); virtual void p13c(); virtual void p140(); virtual void p144(); virtual void p148(); virtual void p14c();
     virtual void p150(); virtual void p154(); virtual void p158(); virtual void p15c();
-    virtual void Event_160(int type, int a2, int a3, float x, float y, int a6, int unit);   // +0x160
+    virtual void Event_160(PTRINT type, PTRINT a2, int a3, float x, float y, int a6, int unit);   // +0x160
     char pad_04[PAD(0x8c - 0x04, 160)];
     RGE_Game_World* world_8c;       // +0x8C
     char pad_90[PAD(0x9c - 0x90, 24)];
@@ -234,7 +234,7 @@ class T53DAC0Master {
 public:
     virtual void m000(); virtual void m004(); virtual void m008(); virtual void m00c(); virtual void m010(); virtual void m014();
     virtual void m018(); virtual void m01c(); virtual void m020();
-    virtual char Blocked_24(T53DAC0Player* p, float x, float y, int a4, int a5, int a6, int a7, int a8, int a9, int a10, RGE_Action_Object* o, int a12);   // +0x24
+    virtual char Blocked_24(T53DAC0Player* p, float x, float y, PTRINT a4, int a5, int a6, int a7, int a8, int a9, int a10, RGE_Action_Object* o, int a12);   // +0x24
     char pad_04[PAD(0x10 - 0x04, 20)];
     short id_10;                  // +0x10
     char pad_12[PAD(0x18 - 0x12, 10)];

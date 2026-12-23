@@ -505,7 +505,7 @@ public:
 class Vt52F8A0Fwd {
 public:
     VS10_627428(a) VS10_627428(b) VS10_627428(c)
-    virtual void Damage_78(int a1, int a2, float a3, Owner531120* a4, RGE_Combat_Object* a5, int a6);  // +0x78
+    virtual void Damage_78(int a1, PTRINT a2, float a3, Owner531120* a4, RGE_Combat_Object* a5, int a6);  // +0x78
 };
 #define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 
@@ -755,8 +755,8 @@ class T532C10Proto {
 public:
     VS627428(a0) VS627428(a1) VS627428(a2) VS627428(a3) VS627428(a4)
     VS627428(a5) VS627428(a6) VS627428(a7) VS627428(a8)
-    virtual char Blocked_24(void* owner, float x, float y, int a4, int a5, int a6,
-                            int a7, int a8, int a9, int a10, int a11, int a12);  // +0x24
+    virtual char Blocked_24(void* owner, float x, float y, PTRINT a4, int a5, int a6,
+                            int a7, int a8, int a9, int a10, PTRINT a11, int a12);  // +0x24
     char pad_04[PAD(0x34 - 4, 76)];
     float f34;                    // +0x34 radius x (0x532030)
     float f38;                    // +0x38 radius y

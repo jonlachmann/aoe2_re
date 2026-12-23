@@ -408,7 +408,7 @@ public:
     virtual void o_2FC(); virtual void o_300(); virtual void o_304(); virtual void o_308(); virtual void o_30C(); virtual void o_310();
     virtual void o_314(); virtual void o_318(); virtual void o_31C(); virtual void o_320(); virtual void o_324(); virtual void o_328();
     virtual void o_32C();
-    virtual void V_330(float x, float y, float z, CC40Obj* src, int a5, int a6);  // +0x330
+    virtual void V_330(float x, float y, float z, CC40Obj* src, PTRINT a5, PTRINT a6);  // +0x330
     virtual void o_334(); virtual void o_338();
     virtual void V_33C(CC40Obj* tg, CC40Obj* src, float x, float y, float z, float k);  // +0x33C
     char pad_04[4];

@@ -209,7 +209,7 @@ public:
     virtual void V_028();
     virtual void V_02C();
     virtual void V_030();
-    virtual void Order_34(int a1, int unit, int order, int target, int a5,
+    virtual void Order_34(int a1, PTRINT unit, int order, int target, int a5,
                           float f14, float f18, float f1c, float f20,
                           int a10, int a11, int a12);
     virtual void V_038(); virtual void V_03C(); virtual void V_040(); virtual void V_044();
@@ -374,7 +374,7 @@ public:
     V4_43BC60(8) V4_43BC60(9) V4_43BC60(10) V4_43BC60(11) V4_43BC60(12) V4_43BC60(13)
     V4_43BC60(14) V4_43BC60(15) V4_43BC60(16)
     virtual void V_110(); virtual void V_114(); virtual void V_118();
-    virtual void Notify_11C(int from, int to, int id, int res, int amount, int a6);  // +0x11C
+    virtual void Notify_11C(PTRINT from, int to, int id, PTRINT res, int amount, int a6);  // +0x11C
     char pad_04[PAD(0xa8 - 4, 208)];
     float* attr_a8;               // +0xA8 resources
 };

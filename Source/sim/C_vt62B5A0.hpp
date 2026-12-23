@@ -308,7 +308,7 @@ public:
     virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
     virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
     virtual void Add_40(TB5Obj* obj);   // +0x40
-    virtual void Remove_44(int id);     // +0x44
+    virtual void Remove_44(PTRINT id);     // +0x44
     char pad_04[PAD(0x104 - 4, 280)];
     TB5List104 list_104;          // +0x104
     char pad_105[PAD(0x1030 - 0x105, 3935)];

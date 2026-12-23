@@ -280,8 +280,8 @@ public:
     virtual PTRINT Added_4AE810(void* obj, int a, int b);                               // +0x110 (TRIBE 5A0F60 AddObject_5A0F60)
     virtual void Removed_4AE880(void* obj, int a, int b, PTRINT c);                     // +0x114 (TRIBE 5A1020 Remove_5A1020)
     virtual void Slot_118();                                                         // +0x118 4378C0 M_4378C0 (shared stub); TRIBE 5A0EE0 Log_5A0EE0
-    virtual void Notify_4AE900(int a, int b, int c, int d, int e, int f);                 // +0x11C (TRIBE 5A19C0 Notify_5A19C0)
-    virtual void Slot_120(int a1, int a2);                                           // +0x120 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A1CF0 Track_5A1CF0
+    virtual void Notify_4AE900(PTRINT a, int b, int c, PTRINT d, int e, int f);                 // +0x11C (TRIBE 5A19C0 Notify_5A19C0)
+    virtual void Slot_120(int a1, PTRINT a2);                                           // +0x120 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A1CF0 Track_5A1CF0
     virtual int Slot_124(int a);                                                     // +0x124 407B80 M_407B80 (shared stub); TRIBE 5A1CD0 M_5A1CD0
     virtual void Slot_128(void* f, int detail);                                      // +0x128 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A1FC0 Dump_5A1FC0
     virtual void NewScore_4AE9A0(int a1, PTRINT a2, int a3);                            // +0x12C (TRIBE 5A2340 New84_5A2340)

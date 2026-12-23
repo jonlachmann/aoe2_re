@@ -153,6 +153,8 @@ static void Run()
         fflush(stdout);
         return;
     }
+    if (g->Hook_41F660(1))   // the game screen ends the start pause
+        g->M_41F710();
     int n = 0;
     for (t = timeGetTime(); timeGetTime() - t < (unsigned)seconds * 1000; n++) {
         w->Update_0d0();

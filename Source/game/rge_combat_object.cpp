@@ -19,46 +19,7 @@ struct T435AD0Tbl { int count; int pad; int xy[1]; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T435AD0World
 struct T435EB0Tech { char pad[PAD(0x14c, 396)]; int a_14c; char pad_150[PAD(0x494 - 0x150, 1012)]; int a_494; };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-struct S436B50Ent { short a; short v; };
-struct T435AD0Type {
-    char pad[PAD(4, 8)]; unsigned char kind_4; char pad5[PAD(0x10 - 5, 23)]; short w_10;
-    char pad_12[0x16 - 0x12]; short w_16;
-    NPAD(18, 4)
-    PTRINT field_18;                 // +0x18
-    char pad_1c[PAD(0x2a - 0x1c, 26)];
-    short hp_2a;                  // +0x2A max hit points
-    char pad_2c[PAD(0x4c - 0x2c, 32)];
-    class RGE_Sound* snd_4c;     // +0x4C damage sound
-    char pad_50[PAD(0xc8 - 0x50, 144)];
-    PTRINT task_c8;                  // +0xC8
-    PTRINT task_cc;                  // +0xCC
-    char pad_d0[PAD(0x10c - 0xd0, 72)];
-    unsigned char b_10c;          // +0x10C
-    char pad_10d[PAD(0x11c - 0x10d, 23)];
-    PTRINT field_11c;                // +0x11C
-    unsigned char armor_kind_120; // +0x120 default armor class
-    char pad_121;
-    short narmor_122;             // +0x122 armor entries
-    S436B50Ent* armor_124;        // +0x124 {class, amount}
-    short count_128;              // +0x128
-    short pad_12a;
-    S436B50Ent* ents_12c;         // +0x12C
-    short w_130;                  // +0x130 terrain modifier row (-1 none)
-    char pad_132[PAD(0x134 - 0x132, 6)];
-    float f134;                   // +0x134
-    NPAD(138, 4)
-    float f138;                   // +0x138
-    char pad_13c[PAD(0x144 - 0x13c, 20)];
-    short w_144;                  // +0x144
-    short w_146;                  // +0x146
-    char pad_148[0x14a - 0x148];
-    short w_14a;                  // +0x14A
-    char pad_14c[PAD(0x158 - 0x14c, 32)];
-    float f158;                   // +0x158
-    NPAD(15c, 4)
-    short w_15c;                  // +0x15C
-    short w_15e;                  // +0x15E
-};
+#include "sim/C_vt62B198.hpp"   // TRIBE_Master_Combat_Object
 class T435AD0Obj6c {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
@@ -162,7 +123,7 @@ public:
 class C_vt61E328_434860 : public T4347F0Base {
 public:
     int field_04;                 // +0x04, object id
-    T435AD0Type* field_08;        // +0x08
+    TRIBE_Master_Combat_Object* field_08;        // +0x08
     RGE_Player* owner_0c;       // +0x0C
     char pad_10[PAD(0x38 - 0x10, 64)];
     float world_x_38;                   // +0x38
@@ -201,7 +162,7 @@ public:
     V4E(0) V4E(1) V4E(2) V4E(3) V4E(4) V4E(5) V4E(6)
 #undef V4E
     virtual void v28(); virtual void v29();
-    virtual void V_78(int a1, PTRINT a2, float a3, void* a4, int a5, int a6); // +0x78
+    virtual void V_78(int a1, PTRINT a2, float a3, void* a4, PTRINT a5, int a6); // +0x78
 };
 
 // 0x435170 — vtable +0x334: fire the type's projectile (+0x144 index into the
@@ -238,7 +199,7 @@ public:
     V4E(0) V4E(1) V4E(2) V4E(3) V4E(4) V4E(5) V4E(6)
 #undef V4E
     virtual void v28(); virtual void v29();
-    virtual void V_78(int a1, PTRINT a2, float a3, void* a4, int a5, int a6); // +0x78
+    virtual void V_78(int a1, PTRINT a2, float a3, void* a4, PTRINT a5, int a6); // +0x78
 };
 
 // 0x4355E0 — vtable +0x78: take damage. Hit points drop by the slot +0x7C
@@ -251,7 +212,7 @@ public:
 #define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
     V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6)
     virtual void v28(); virtual void v29(); virtual void v30();
-    virtual float V_7C(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5); // +0x7C
+    virtual float V_7C(int a1, PTRINT a2, float a3, void* a4, RGE_Combat_Object* a5); // +0x7C
 #undef V4
     char M_52C240(int* x, int* y);
 };
@@ -270,7 +231,7 @@ struct T4356F0Tile { char pad_00[5]; unsigned char terrain_5; };
 
 // 0x435840 — best attack amount: the highest class-4 entry, else the highest
 // of the default class and every entry; *b = the type's +0x15C.
-#define TY_435840 ((T435AD0Type*)master_08)
+#define TY_435840 ((TRIBE_Master_Combat_Object*)master_08)
 
 // 0x435EB0 — attack unit `id` with a missile task (0x401170, 0x68 bytes);
 // a running kind-9 task on it is redirected. Kind-4 units first pick their
@@ -900,7 +861,7 @@ C_vt61E328_434860::~C_vt61E328_434860()
 {
     if (field_04 >= 0)
         g_occ_grid_772278->Update_5DCEF0(field_04, owner_0c->player_id, (int)world_x_38, (int)world_y_3c, field_161,
-                           field_08->w_16, vis_15c, 0, (OccEntry**)sprites_138);
+                           field_08->cls_16, vis_15c, 0, (OccEntry**)sprites_138);
 }
 
 // 0x434900 — init variant (base 0x407E50): clear the sprite slots and the
@@ -1006,18 +967,18 @@ void RGE_Combat_Object::SetType_434BF0(PTRINT a)
 {
     if (id_04 >= 0)
         g_occ_grid_772278->Update_5DCEF0(id_04, owner_0c->player_id, (int)world_x_38, (int)world_y_3c, field_161,
-                           master_08->w_16, vis_15c, 0, (OccEntry**)sprites_138);
+                           master_08->cls_16, vis_15c, 0, (OccEntry**)sprites_138);
     SetType_408010(a);
     if (id_04 >= 0)
         g_occ_grid_772278->Update_5DCEF0(id_04, owner_0c->player_id, (int)world_x_38, (int)world_y_3c, field_161,
-                           master_08->w_16, 0, vis_15c, (OccEntry**)sprites_138);
+                           master_08->cls_16, 0, vis_15c, (OccEntry**)sprites_138);
 }
 
 MATCH_FUNC(0x434CB0)
 bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, PTRINT a4, RGE_Combat_Object* skip, RGE_Combat_Object* a6)
 {
     T434CB0Map* map = (T434CB0Map*)owner_0c->world_8c->map_34;
-    float r = master_08->f138;
+    float r = master_08->blast_width_138;
     float half = r * 0.5f;
     short wm = map->w_08 - 1;
     short hm = map->h_0c - 1;
@@ -1070,14 +1031,14 @@ bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, PTRINT a4, RGE_Co
                 float d2 = ey * ey + ex * ex;
                 if (r2 > d2) {
                     short q = (short)(rand_5FCA45() * 100 / 32767);
-                    if (q > master_08->w_146)
+                    if (q > master_08->accuracy_146)
                         continue;
                     float f = TravelFactor_10C(o);
                     float s = (float)sqrt(d2);
                     if (s > half)
                         f = (half - (s - half)) / half * f;
-                    T435AD0Type* g = master_08;
-                    ((T434CB0Tgt*)o)->V_78(g->count_128, (PTRINT)g->ents_12c, f, owner_0c, a4, 1);
+                    TRIBE_Master_Combat_Object* g = master_08;
+                    ((T434CB0Tgt*)o)->V_78(g->attack_count_128, (PTRINT)g->attacks_12c, f, owner_0c, a4, 1);
                 }
             }
         }
@@ -1187,7 +1148,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, PTRINT a4)
                     if (o->owner_0c->Get_48F970() != 1)
                         continue;
                     o->Notify_170(id_04, o->id_04, 0x20f, id_04, (int)o->hp_30,
-                             o->master_08->hp_2a);
+                             o->master_08->hit_points_2a);
                 }
             }
         }
@@ -1203,22 +1164,22 @@ bool RGE_Combat_Object::HitTarget_4354E0(RGE_Combat_Object* target, int a2, floa
 {
     if (!target)
         return false;
-    if (master_08->f138 > g_flt_0_61c584) {
+    if (master_08->blast_width_138 > g_flt_0_61c584) {
         Area_330(a3, a4, a5, a2, 0, target);
         return true;
     }
-    if (master_08->w_10 != 0x49 &&
-        master_08->w_10 != 0x22f)
+    if (master_08->id_10 != 0x49 &&
+        master_08->id_10 != 0x22f)
         Notify_170(id_04, id_04, 0x200, 0x258,
               target->id_04, 0);
     int q = rand_5FCA45() * 100 / 32767;
-    if (q > master_08->w_146 &&
-        master_08->w_144 < 0)
+    if (q > master_08->accuracy_146 &&
+        master_08->projectile_144 < 0)
         return true;
     float f = TravelFactor_10C(target);
     f *= a6;
-    T435AD0Type* g = master_08;
-    ((T4354E0Tgt*)target)->V_78(g->count_128, (PTRINT)g->ents_12c, f, owner_0c, a2, 1);
+    TRIBE_Master_Combat_Object* g = master_08;
+    ((T4354E0Tgt*)target)->V_78(g->attack_count_128, (PTRINT)g->attacks_12c, f, owner_0c, a2, 1);
     return true;
 }
 
@@ -1228,33 +1189,33 @@ void RGE_Combat_Object::Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Co
     hp_30 = hp_30 - ((T4355E0Self*)this)->V_7C(a1, a2, a3, a4, a5);
     int who = -1;
     if (a5) {
-        if (a5->master_08->kind_4 == 0x3c)
+        if (a5->master_08->type == 0x3c)
             who = a5->field_178;
         else
             who = a5->id_04;
-        Notify_170(who, id_04, 0x1f4, a5->id_04, (int)hp_30, master_08->hp_2a);
+        Notify_170(who, id_04, 0x1f4, a5->id_04, (int)hp_30, master_08->hit_points_2a);
         if (a5->owner_0c != owner_0c)
             owner_0c->Notify_4AE900(id_04, who, 0x212, a5->id_04, (int)hp_30,
-                                             master_08->hp_2a);
+                                             master_08->hit_points_2a);
     }
     if (hp_30 < 1.0) {
         hp_30 = 0;
         owner_0c->Slot_120(id_04, who);
     }
-    if (master_08->snd_4c) {
+    if (master_08->damage_sound_4c) {
         int x, y;
         if (((T4355E0Self*)this)->M_52C240(&x, &y))
-            master_08->snd_4c->Play_51FF10(1, x, y, -1, -1);
+            master_08->damage_sound_4c->Play_51FF10(1, x, y, -1, -1);
     }
 }
 
 MATCH_FUNC(0x4356F0)
-float RGE_Combat_Object::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4, int a5)
+float RGE_Combat_Object::Armor_4356F0(int n, TMasterAttack* atk, float mult, PTRINT a4, PTRINT a5)
 {
-    T435AD0Type* t = master_08;
-    short row = t->w_130;
-    int narm = t->narmor_122;
-    S436B50Ent* arm = t->armor_124;
+    TRIBE_Master_Combat_Object* t = master_08;
+    short row = t->terrain_defense_130;
+    int narm = t->armor_count_122;
+    TMasterAttack* arm = t->armors_124;
     float terr = 1.0f;
     if (row >= 0) {
         T4356F0Tile* tile = (T4356F0Tile*)tile_1c;
@@ -1267,15 +1228,15 @@ float RGE_Combat_Object::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4
     float dmg = 0.0f;
     if (atk) {
         for (int i = 0; i < n; i++) {
-            int def = t->armor_kind_120;
+            int def = t->base_armor_120;
             int armor = def;
             if (arm && narm > 0) {
                 for (int j = 0; j < narm; j++)
-                    if (arm[j].a == atk[i].a)
-                        armor = arm[j].v;
+                    if (arm[j].cls == atk[i].cls)
+                        armor = arm[j].amount;
             }
             float fa = armor;
-            float d = (atk[i].v - fa) * terr * mult;
+            float d = (atk[i].amount - fa) * terr * mult;
             if (d > 0.0)
                 dmg += d;
         }
@@ -1303,28 +1264,28 @@ void RGE_Combat_Object::ResetReload_435830()
     this->reload_timer_168 = t;
 }
 
-#define TY_435840 ((T435AD0Type*)master_08)
+#define TY_435840 ((TRIBE_Master_Combat_Object*)master_08)
 MATCH_FUNC(0x435840)
 void RGE_Combat_Object::Attack_435840(short* a, short* b)
 {
     int i;
     *a = -1;
-    if (TY_435840->armor_124) {
-        for (i = 0; i < TY_435840->narmor_122; i++) {
-            if (TY_435840->armor_124[i].a == 4 && TY_435840->armor_124[i].v > *a)
-                *a = TY_435840->armor_124[i].v;
+    if (TY_435840->armors_124) {
+        for (i = 0; i < TY_435840->armor_count_122; i++) {
+            if (TY_435840->armors_124[i].cls == 4 && TY_435840->armors_124[i].amount > *a)
+                *a = TY_435840->armors_124[i].amount;
         }
     }
     if (*a == -1) {
-        *a = TY_435840->armor_kind_120;
-        if (TY_435840->armor_124) {
-            for (i = 0; i < TY_435840->narmor_122; i++) {
-                if (TY_435840->armor_124[i].v > *a)
-                    *a = TY_435840->armor_124[i].v;
+        *a = TY_435840->base_armor_120;
+        if (TY_435840->armors_124) {
+            for (i = 0; i < TY_435840->armor_count_122; i++) {
+                if (TY_435840->armors_124[i].amount > *a)
+                    *a = TY_435840->armors_124[i].amount;
             }
         }
     }
-    *b = TY_435840->w_15c;
+    *b = TY_435840->displayed_armor_15c;
 }
 
 // 0x435900 — best armor amount: the highest class-4/3 entry, else the
@@ -1334,28 +1295,28 @@ void RGE_Combat_Object::Armor_435900(short* a, short* b)
 {
     int i;
     *a = 0;
-    if (TY_435840->ents_12c) {
-        for (i = 0; i < TY_435840->count_128; i++) {
-            if ((TY_435840->ents_12c[i].a == 4 || TY_435840->ents_12c[i].a == 3)
-                && TY_435840->ents_12c[i].v > *a)
-                *a = TY_435840->ents_12c[i].v;
+    if (TY_435840->attacks_12c) {
+        for (i = 0; i < TY_435840->attack_count_128; i++) {
+            if ((TY_435840->attacks_12c[i].cls == 4 || TY_435840->attacks_12c[i].cls == 3)
+                && TY_435840->attacks_12c[i].amount > *a)
+                *a = TY_435840->attacks_12c[i].amount;
         }
     }
     if (*a == 0) {
-        if (TY_435840->ents_12c) {
-            for (i = 0; i < TY_435840->count_128; i++) {
-                if (TY_435840->ents_12c[i].v > *a)
-                    *a = TY_435840->ents_12c[i].v;
+        if (TY_435840->attacks_12c) {
+            for (i = 0; i < TY_435840->attack_count_128; i++) {
+                if (TY_435840->attacks_12c[i].amount > *a)
+                    *a = TY_435840->attacks_12c[i].amount;
             }
         }
     }
-    *b = TY_435840->w_15e;
+    *b = TY_435840->displayed_attack_15e;
 }
 
 MATCH_FUNC(0x4359B0)
 void RGE_Combat_Object::Range_4359B0(int* a, int* b)
 {
-    *a = *(int*)&master_08->f134;
+    *a = *(int*)&master_08->max_range_134;
     *b = *(int*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x160, 464));
 }
 
@@ -1371,7 +1332,7 @@ void RGE_Combat_Object::M_435A10(RGE_Combat_Object* o)
 {
     M_41A410(o);
     if (o->id_04 >= 0)
-        Notify_170(o->id_04, id_04, 0x2bb, o->master_08->w_16, 0, 0);
+        Notify_170(o->id_04, id_04, 0x2bb, o->master_08->cls_16, 0, 0);
 }
 
 // 0x435A50 — update the attached object (`persist` via 52AE50), then if the
@@ -1382,7 +1343,7 @@ void RGE_Combat_Object::Attach_435A50(PTRINT a1, int a2)
     M_52AE50(a1, a2);
     if (inside_obj_20 && id_04 >= 0) {
         g_occ_grid_772278->Update_5DCEF0(id_04, owner_0c->player_id, (int)world_x_38, (int)world_y_3c, field_161,
-                           master_08->w_16, vis_15c, 0, (OccEntry**)sprites_138);
+                           master_08->cls_16, vis_15c, 0, (OccEntry**)sprites_138);
         vis_15c = 0;
     }
 }
@@ -1400,7 +1361,7 @@ unsigned char RGE_Combat_Object::Update_435AD0()
         int x, y;
         unsigned int old;
         RGE_Combat_Object* p;
-        if (master_08->kind_4 == 0x50 && (p = inner_1C4) != 0) {
+        if (master_08->type == 0x50 && (p = inner_1C4) != 0) {
             x = (int)p->world_x_38;
             y = (int)p->world_y_3c;
             old = vis_15c;
@@ -1436,7 +1397,7 @@ unsigned char RGE_Combat_Object::Update_435AD0()
         unsigned int nv = vis_15c;
         if (nv != old) {
             g_occ_grid_772278->Update_5DCEF0(id_04, owner_0c->player_id, x, y, field_161,
-                               master_08->w_16, old, nv, (OccEntry**)sprites_138);
+                               master_08->cls_16, old, nv, (OccEntry**)sprites_138);
             if (field_16c) {
                 RGE_Game_World* w = owner_0c->world_8c;
                 int found = -1;
@@ -1451,7 +1412,7 @@ unsigned char RGE_Combat_Object::Update_435AD0()
                     RGE_Player* pl = owner_0c->world_8c->players_4c[found];
                     SetOwner_4c(pl);
                     if (pl == (RGE_Player*)g_game_6645c4->CurrentPlayer_41F840()) {
-                        if (master_08->kind_4 != 0x50 || inner_1C4 == 0) {
+                        if (master_08->type != 0x50 || inner_1C4 == 0) {
                             g_game_6645c4->PlaySound_4222C0(0x26, 0, 0);
                             T435AD0Snd* s = (T435AD0Snd*)g_game_6645c4->slot_011();
                             if (s)
@@ -1474,8 +1435,8 @@ unsigned char RGE_Combat_Object::Update_435AD0()
 MATCH_FUNC(0x435DF0)
 void RGE_Combat_Object::Retype_435DF0(RGE_Combat_Object* a1)
 {
-    if (sprite_10 == master_08->field_11c) {
-        PTRINT v = ((T435AD0Type*)a1)->field_11c;
+    if (sprite_10 == (PTRINT)master_08->attack_graphic_11c) {
+        PTRINT v = (PTRINT)((TRIBE_Master_Combat_Object*)a1)->attack_graphic_11c;
         if (v)
             SetGraphic_040(v);
     }
@@ -1509,9 +1470,9 @@ int RGE_Combat_Object::UseUnit_435EB0(int id, int a2)
         actions_130->M_406170()->Move_34((PTRINT)target, target->world_x_38, target->world_y_3c, target->world_z_40);
         return 1;
     }
-    if (master_08->w_16 == 4) {
+    if (master_08->cls_16 == 4) {
         int p;
-        if (master_08->b_10c == 1) {
+        if (master_08->task_swap_group_10C == 1) {
             p = ((T435EB0Tech*)owner_0c->masters_74)->a_14c;
             if (p)
                 SetType_05C(p);
@@ -1522,8 +1483,8 @@ int RGE_Combat_Object::UseUnit_435EB0(int id, int a2)
         }
     }
     T401170Task* task = new T401170Task(this, target, 0, 0, 0,
-        master_08->f134, master_08->f158,
-        master_08->w_144, master_08->w_14a);
+        master_08->max_range_134, master_08->min_range_158,
+        master_08->projectile_144, master_08->frame_delay_14a);
     if (!task)
         return 0;
     actions_130->Clear_4058C0();
@@ -1541,8 +1502,8 @@ int RGE_Combat_Object::MoveTo_4360A0(float x, float y, float z, int a4)
         (actions_130->M_406170()->Kind_18() == 9 || actions_130->M_406170()->Kind_18() == 7))
         return 1;
     T4012F0Task* task = new T4012F0Task(this, x, y, z, 0, 0, 0,
-        master_08->f134, master_08->f158,
-        master_08->w_144, master_08->w_14a);
+        master_08->max_range_134, master_08->min_range_158,
+        master_08->projectile_144, master_08->frame_delay_14a);
     if (!task)
         return 0;
     actions_130->Clear_4058C0();
@@ -1566,8 +1527,8 @@ int RGE_Combat_Object::Attack_436240(PTRINT id, float a2, int a3)
         actions_130->M_406170()->V_4C() == target &&
         actions_130->M_406170()->Kind_18() == 1)
         return 1;
-    T435AD0Type* ty = master_08;
-    PTRINT t = ty->task_cc ? ty->task_cc : ty->task_c8;
+    TRIBE_Master_Combat_Object* ty = master_08;
+    PTRINT t = (PTRINT)(ty->run_graphic_CC ? ty->run_graphic_CC : ty->walk_graphic_C8);
     T407460Task* task = new T407460Task(this, target, a2, t);
     if (!task)
         return 0;
@@ -1590,11 +1551,11 @@ int RGE_Combat_Object::AttackPoint_436370(float a1, float a2, float a3, float a4
         return 1;
     PTRINT t;
     if (a6) {
-        t = master_08->task_c8;
+        t = (PTRINT)master_08->walk_graphic_C8;
     } else {
-        t = master_08->task_cc;
+        t = (PTRINT)master_08->run_graphic_CC;
         if (!t)
-            t = master_08->task_c8;
+            t = (PTRINT)master_08->walk_graphic_C8;
     }
     T4073F0Task* task = new T4073F0Task(this, a1, a2, a3, a4, t);
     if (!task)
@@ -1723,14 +1684,14 @@ int RGE_Combat_Object::ClearOrders_436AF0()
 {
     actions_130->Clear_4058C0();
     if (object_state_48 == 2)
-        SetGraphic_040(master_08->field_18);
+        SetGraphic_040((PTRINT)master_08->standing_graphic_18);
     return 1;
 }
 
 MATCH_FUNC(0x436B20)
 int RGE_Combat_Object::SetIdleGraphic_436B20()
 {
-    SetGraphic_040(master_08->field_18);
+    SetGraphic_040((PTRINT)master_08->standing_graphic_18);
     return 1;
 }
 
@@ -1744,12 +1705,12 @@ MATCH_FUNC(0x436B50)
 float RGE_Combat_Object::Sum_436B50()
 {
     float r = g_flt_0_61c584;
-    T435AD0Type* t = master_08;
-    S436B50Ent* e = t->ents_12c;
+    TRIBE_Master_Combat_Object* t = master_08;
+    TMasterAttack* e = t->attacks_12c;
     int n;
-    if (e && (n = t->count_128) > 0) {
+    if (e && (n = t->attack_count_128) > 0) {
         for (int i = 0; i < n; i++) {
-            float v = (float)e[i].v;
+            float v = (float)e[i].amount;
             if (v > g_flt_0_61c584)
                 r += v;
         }
@@ -1763,8 +1724,8 @@ MATCH_FUNC(0x436BA0)
 float RGE_Combat_Object::M_436BA0(RGE_Combat_Object* target)
 {
     float f = target->TravelFactor_10C(this);
-    T435AD0Type* g = target->master_08;
-    return Sum_07C(g->count_128, (PTRINT)g->ents_12c, f, target->owner_0c, target);
+    TRIBE_Master_Combat_Object* g = target->master_08;
+    return Sum_07C(g->attack_count_128, (PTRINT)g->attacks_12c, f, target->owner_0c, target);
 }
 
 MATCH_FUNC(0x436BE0)
@@ -1780,13 +1741,13 @@ int RGE_Combat_Object::InRange_436BE0(PTRINT a, int* out)
 MATCH_FUNC(0x436C50)
 float RGE_Combat_Object::GetMaxRange_436C50()
 {
-    return master_08->f134;
+    return master_08->max_range_134;
 }
 
 MATCH_FUNC(0x436C60)
 float RGE_Combat_Object::GetMinRange_436C60()
 {
-    return master_08->f158;
+    return master_08->min_range_158;
 }
 
 // 0x436C70 — current-task id: queue must be active, task +0x4C must be non-null.

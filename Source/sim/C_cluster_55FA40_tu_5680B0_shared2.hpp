@@ -26,7 +26,7 @@ public:
     virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0();
     virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8();
     virtual void v1bc(); virtual void v1c0(); virtual void v1c4();
-    virtual int Path_1C8(int id, float range, int a3, int player, int a5, List55FA40* out);  // +0x1C8 0x48DA30
+    virtual int Path_1C8(int id, float range, PTRINT a3, int player, int a5, List55FA40* out);  // +0x1C8 0x48DA30
     virtual int Path_1CC(Point3i tile, float range, int id, int a6, int a7, int a8, int a9, int a10,
                          int a11, TArrPath* path);  // +0x1CC 0x48DC00
     virtual int Line_1D0(int kind, float* x, float* y, TArrPath* path);  // +0x1D0 0x48DCD0

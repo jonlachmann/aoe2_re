@@ -285,8 +285,8 @@ public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
     virtual void s08();
-    virtual char CanPlace(RGE_Player* o, float x, float y, int a3, int a4, int a5, int a6,
-                          int a7, int a8, int a9, int a10, int a11);       // +0x24
+    virtual char CanPlace(RGE_Player* o, float x, float y, PTRINT a3, int a4, int a5, int a6,
+                          int a7, int a8, int a9, PTRINT a10, int a11);       // +0x24
     char pad_04[PAD(0x34 - 4, 76)];
     float f34;                    // +0x34 half width
     float f38;                    // +0x38 half height
@@ -333,7 +333,6 @@ public:
 // inline helper, if(vis) arms, permute.py (no gain).
 extern float g_flt_2000_626f8c;
 #include "engine-late/C_visgrid.hpp"
-struct Player52C240 { char pad_00[PAD(0x88, 144)]; VisGrid* vis_88; char pad_8c[PAD(0x168 - 0x8c, 280)]; float x_168; float y_16c; };
 #include "ui/C_vt6213C0.hpp"   // folded: Map52C240
 #include "gfx/C_cluster_45DF20.hpp"   // folded: Cfg524F30, Cfg52C240, T5E5CF0Cfg, S45DDB0, C_cluster_45F8A0
 
@@ -3533,8 +3532,8 @@ char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
 {
     int tx = (int)world_x_38;
     int ty = (int)world_y_3c;
-    Player52C240* p = (Player52C240*)g_game_6645c4->CurrentPlayer_41F840();
-    if (!p || !p->vis_88)
+    RGE_Player* p = (RGE_Player*)g_game_6645c4->CurrentPlayer_41F840();
+    if (!p || !((VisGrid*)p->visible_88))
         return 0;
     if (tx < 0 || ty < 0) {
         *x = 0;
@@ -3546,12 +3545,12 @@ char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
         *y = -5000;
         return 0;
     }
-    unsigned char c = p->vis_88->Get_5DDB50(tx, ty);
+    unsigned char c = ((VisGrid*)p->visible_88)->Get_5DDB50(tx, ty);
     if (c == 0xf || (c == 0x80 && !owner_0c->world_8c->map_34->no_fog_8ece) ||
         (c == 0 && owner_0c->world_8c->map_34->all_visible_8ecd && !owner_0c->world_8c->map_34->no_fog_8ece)) {
-        float px = p->x_168;
+        float px = p->view_x_168;
         float dx = world_x_38 - px;
-        float py = p->y_16c;
+        float py = p->view_y_16c;
         float dy = world_y_3c - py;
         *x = (int)((dy + dx) * owner_0c->world_8c->tile_scale_a0);
         int d = (int)(screen_y_offset_2a * g_flt_2000_626f8c / g_game_6645c4->drawSystem_68->width_2c +

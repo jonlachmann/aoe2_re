@@ -112,7 +112,7 @@ public:
     virtual void v16C(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17C(); virtual void v180(); virtual void v184(); virtual void v188();
     virtual void v18C(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19C(); virtual void v1A0(); virtual void v1A4(); virtual void v1A8();
     virtual void v1AC(); virtual void v1B0(); virtual void v1B4(); virtual void v1B8();
-    virtual int Attack_1BC(int target, float range, int a, int b, int c, int d); // +0x1BC
+    virtual int Attack_1BC(PTRINT target, float range, PTRINT a, int b, int c, int d); // +0x1BC
     int id_04;                    // +0x04
     RGE_Master_Static_Object* type_08;         // +0x08
     class RGE_Player* owner_0c; // +0x0C

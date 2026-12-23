@@ -244,7 +244,7 @@ public:
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
     virtual void v40(); virtual void v44(); virtual void v48();
     virtual int CanTarget_4c(class T570150U* t);    // +0x4C
-    virtual int CanType_50(int type);               // +0x50
+    virtual int CanType_50(PTRINT type);               // +0x50
     int Target_412C00();
     int Kind_5BF820();
 };

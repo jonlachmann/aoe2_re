@@ -398,7 +398,7 @@ public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void V30(int a);
+    virtual void V30(PTRINT a);
 };
 
 class TObj1658_6299 : public TVt30_6299 {
@@ -958,7 +958,7 @@ public:
     virtual void v330(); virtual void v334(); virtual void v338(); virtual void v33c(); virtual void v340(); virtual void v344();
     virtual void v348(); virtual void v34c(); virtual void v350(); virtual void v354(); virtual void v358(); virtual void v35c();
     virtual void v360(); virtual void v364(); virtual void v368();
-    virtual int V36C(short* a, short* b, short* c, int d, int e);   // +0x36c
+    virtual int V36C(short* a, short* b, short* c, PTRINT d, int e);   // +0x36c
 
     int id_4;                     // +0x04
     class RGE_Master_Static_Object* type_8;    // +0x08

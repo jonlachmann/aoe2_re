@@ -7,7 +7,7 @@ public:
     VD100(a) VD100(b) VD10(c0)
     virtual void v220(); virtual void v221(); virtual void v222(); virtual void v223();
     virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228();
-    virtual void Order_36C(short* a, short* b, short* c, int d, int e);   // +0x36C
+    virtual void Order_36C(short* a, short* b, short* c, PTRINT d, int e);   // +0x36C
     char pad_04[8 - 4];
     RGE_Master_Static_Object* type_8;          // +0x08
     T58AD40Owner* owner_c;        // +0x0C

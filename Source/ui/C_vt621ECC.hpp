@@ -35,7 +35,7 @@ public:
     virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3();
     virtual void V4(); virtual void V5(); virtual void V6(); virtual void V7();
     virtual void V8(); virtual void V9(); virtual void V10(); virtual void V11();
-    virtual void Save_30(int fd);
+    virtual void Save_30(PTRINT fd);
 };
 // The array's own slot 0 (0x49A3A0): load one item of the given kind.
 class TArrLoader {

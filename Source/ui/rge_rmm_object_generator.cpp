@@ -113,8 +113,8 @@ public:
     virtual void V06();
     virtual void V07();
     virtual void V08();
-    virtual char V24(void* player, float fx, float fy, int a4, int a5,
-        int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    virtual char V24(void* player, float fx, float fy, PTRINT a4, int a5,
+        int a6, int a7, int a8, int a9, int a10, PTRINT a11, int a12);
     char pad_04[PAD(0x10 - 4, 20)];
     short class_10;              // +0x10
     char pad_12[0x16 - 0x12];
@@ -266,8 +266,8 @@ public:
     virtual void V06();
     virtual void V07();
     virtual void V08();
-    virtual char V24(void* a1, float fa, float fb, int a4, int a5,
-        int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    virtual char V24(void* a1, float fa, float fb, PTRINT a4, int a5,
+        int a6, int a7, int a8, int a9, int a10, PTRINT a11, int a12);
     virtual void V28(float* fx, float* fy, void* map, int a4);
     char pad_04[PAD(0x34 - 4, 76)];
     float f34;                    // +0x34

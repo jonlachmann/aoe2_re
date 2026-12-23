@@ -14,10 +14,10 @@ public:
     virtual void Init_04(int a, int b);        // +0x04
     virtual void Save_08(PTRINT fd);              // +0x08
     virtual void Update_0C(float dt, float speed);  // +0x0C
-    virtual void Draw_10(short facing, int x, int y, int a4, int a5, int a6,
-                         int a7, PTRINT view);    // +0x10
-    virtual void Vt_14(int a1, int x, int y, int a4, int a5, PTRINT view);  // +0x14
-    virtual void Vt_18(int a1, int x, int y, int a4, int a5, char a6);  // +0x18
+    virtual void Draw_10(short facing, int x, int y, int a4, int a5, PTRINT a6,
+                         PTRINT a7, PTRINT view);    // +0x10
+    virtual void Vt_14(int a1, int x, int y, PTRINT a4, PTRINT a5, PTRINT view);  // +0x14
+    virtual void Vt_18(int a1, int x, int y, PTRINT a4, PTRINT a5, char a6);  // +0x18
     virtual short Get_1C();                    // +0x1C
     virtual char Get_20();                     // +0x20
     virtual void Set_24(int v);                // +0x24
@@ -78,17 +78,17 @@ public:
     void Add_41A760(RGE_Sprite* g, unsigned char group, int a3, int a4, int a5);
     void Remove_41A820(PTRINT id);
     void Update_41A890(float dt, float speed);
-    void Draw_41A910(short facing, short x, short y, short a4, short a5, int a6,
-                     int a7);
-    short Get_41AA30(int id);
-    char Get_41AA60(int id);
-    void Set_41AA90(int id, int v);
+    void Draw_41A910(short facing, short x, short y, short a4, short a5, PTRINT a6,
+                     PTRINT a7);
+    short Get_41AA30(PTRINT id);
+    char Get_41AA60(PTRINT id);
+    void Set_41AA90(PTRINT id, int v);
     void M_41AAC0(int arg, int unused1, int unused2);
-    void M_41A9A0(int a1, short x, short y, int a4, int a5);
-    void M_41A9F0(int a1, short x, short y, int a4, int a5, char a6);
-    char M_41AAF0(int id, int v);
-    bool Done_41AB20(int id);
-    short Get_41AB50(int id, int v);
+    void M_41A9A0(int a1, short x, short y, PTRINT a4, PTRINT a5);
+    void M_41A9F0(int a1, short x, short y, PTRINT a4, PTRINT a5, char a6);
+    char M_41AAF0(PTRINT id, int v);
+    bool Done_41AB20(PTRINT id);
+    short Get_41AB50(PTRINT id, int v);
     char M_41AB80(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4, PTRINT id, int a6);
     unsigned char Min_41ABD0();
     N41AAC0* Set_41AC00(PTRINT id, unsigned char value);   // 0x41AC00 node flags_5

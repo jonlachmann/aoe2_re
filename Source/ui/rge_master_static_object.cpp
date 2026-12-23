@@ -412,7 +412,7 @@ public:
     virtual int Vt_18();
     virtual int Vt_1C();
     virtual int Vt_20();
-    virtual int Vt_24(int a1, char* a2, int a3);
+    virtual int Vt_24(PTRINT a1, char* a2, int a3);
     virtual int Vt_28(int a1, int a2, int a3, char* a4, int a5);
 
     TWinMainObj* Init_5B0EC0(char* info, int a2);   // thiscall ctor at 0x5B0EC0
