@@ -251,7 +251,7 @@ def member_calls(tu):
         if len(slots) != 1 or size >= 1000:
             lost += 1
             continue
-        if "thiscall" in d["type"] and not re.search(r"[*&]$|\b(int|char|short|long|float|double|void|bool)$", ret.strip()):
+        if "thiscall" in d["type"] and not re.search(r"[*&]$|\b(int|char|short|long|float|double|void|bool|U?PTRINT)$", ret.strip()):
             size += 4                            # hidden pointer of a struct result
         f = n.parent
         while f is not None and f.kind not in ("CXXMethodDecl", "FunctionDecl", "CXXConstructorDecl", "CXXDestructorDecl"):

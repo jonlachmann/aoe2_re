@@ -42,7 +42,6 @@ public:
 #include "app/S48F970Get.hpp"
 #include "host/matched_pe_aliases.hpp"
 
-#include "ui/S4A0C10.hpp"            // S4A0C10 / T4A0C10
 
 #include "sim/S58A780.hpp"          // S58A780 / S58SetBulk
 
@@ -198,8 +197,6 @@ int S48F970Get::Get_48F970()
 void S408650Nop::M_408650(int a1)
 { ((RGE_Action_Object*)this)->RGE_Action_Object::M_408650(a1); }
 
-void T4A0C10::Other_4A0C10(int a1)
-{ ((S4A0C10*)this)->S4A0C10::M_4A0C10(a1); }
 
 
 void Td474250::Other_474250()

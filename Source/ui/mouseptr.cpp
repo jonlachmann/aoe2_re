@@ -182,15 +182,15 @@ int TMousePointer::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int i
 // S48SetBulk: ui/C_mouseptr.hpp
 
 MATCH_FUNC(0x48A840)
-void S48SetBulk::SetHotRectOn_48A840(int v)
+void TMousePointer::SetHotRectOn_48A840(int v)
 {
-    *(int*)((char*)this + 0x144) = v;
+    hotRectOn_144 = v;
 }
 
 MATCH_FUNC(0x48A850)
-void S48SetBulk::SetHotRectActive_48A850(int v)
+void TMousePointer::SetHotRectActive_48A850(int v)
 {
-    *(int*)((char*)this + 0x148) = v;
+    hotRectActive_148 = v;
 }
 
 

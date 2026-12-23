@@ -116,6 +116,14 @@ public:
                   int a8, int a9, int a10, int a11);
     int M_4A4830(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
     void SetDesignSize_4A3410(int a, int b);
+    void SetShade_4A3BB0(int a1);
+    char* GetPicName_4A3CB0();
+    int GetPicId_4A3CC0();
+    TShape* GetPic_4A3CD0();
+    PTRINT GetPalette_4A3CE0();
+    int GetTextStyle_4A3D10();
+    char* GetButtonPicName_4A3D20();
+    int GetButtonPicId_4A3D30();
     void DrawBackground_4A2F90(int alt);
     int CreateButton_4A3DE0(PTRINT parent, T4A3DE0Button** out, PTRINT text, PTRINT text2,
                             PTRINT x, int y, int w, int h, int style, int font,

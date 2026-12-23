@@ -25,7 +25,7 @@ public:
     int Split_4A1C10(int wparam, unsigned int lparam, int* pt, int* a4, int* a5);
     void ReadWindowText_4B3220();
     char* GetText_4B32E0();       // 0x4B32E0 current text
-    int GetImeOpenStatus_4B4550();               // 0x4B4550 (body named C_cluster_4B4550::GetImeOpenStatus_4B4550)
+    int GetImeOpenStatus_4B4550();               // 0x4B4550
     char* GetTrimmed_4B4400(char* out, int n);
     void SyncFocus_4B44F0();
     int FilterChar_4B3DB0(PTRINT ch);
