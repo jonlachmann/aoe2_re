@@ -78,18 +78,21 @@ public:
 
 // Object at +0x20 with the gate word at +0x04.
 struct T4A1440Field20 {
-    char pad_00[4];
-    int field_4;                  // +0x04
+    PTRINT field_0;
+    PTRINT field_4;               // +0x04 window
 };
 
-// 0x45ABD0 icon list: count byte, then three parallel 5-int arrays.
+// 0x45ABD0 icon list: count byte, then three parallel arrays of five. The caller passes the ones
+// inside a tree cell (+0x20C), so the pointers follow without a gap.
+#pragma pack(push, 4)
 struct HelpIcons_45ABD0 {
     unsigned char count;          // +0x00
     char pad_01[3];
     int a[5];                     // +0x04
     int b[5];                     // +0x18
-    int c[5];                     // +0x2C
+    PTRINT c[5];                  // +0x2C tree cells
 };
+#pragma pack(pop)
 
 // vtable 0x620274 (was C_TribePopUpHelp)
 class TribePopUpHelp : public TPanel {

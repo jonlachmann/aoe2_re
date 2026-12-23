@@ -437,7 +437,7 @@ public:
     char pad_74[PAD(0xf8 - 0x74, 140)];
     int field_f8;                 // +0xF8 hot spots valid
     int field_fc;                 // +0xFC hot spot count
-    struct DrawSpot { int a; int kind; TPopCell_45AFE0* cell; int x; int y; } spot_100[4];   // +0x100 = Spot, typed
+    struct DrawSpot { PTRINT a; PTRINT kind; TPopCell_45AFE0* cell; PTRINT x; PTRINT y; } spot_100[4];   // +0x100 = Spot, typed
     TShape* pic_150;        // +0x150 kind 1 picture
     TShape* pic_154;        // +0x154 kind 3
     TShape* pic_158;        // +0x158 kind 4
@@ -2817,10 +2817,6 @@ static inline int Top_455D00(TribeTechHelpScreen* s, int i, int cur)
 // 2026-12-23 wave 12, sweep lead (12, unchanged): the lead at 6 is wrong, it stores 0 instead of the group number. Two residues
 // are left and no body has both right: the zero register at the last loop's test, and h + t formed before `t < 0`. A helper that
 // returns found (with `if (!found) t = -1`) gives the second one and the original's block layout, but at 21.
-// 2026-12-23 wave 12, agent Y (12, unchanged): about 12000 more bodies. Slots: the original has the start index i before h, so i
-// needs 5 memory references (h has 4). Zero register, start index copy and both -1 arms come together at 6, but only with a second
-// `t < 0` test after the helper's -1 has been tested, which nobody writes; h + t is still formed after the test there. h + t before
-// the test needs b changed again in the block that finds the column (13); i then has 4 references and swaps slots with h.
 WIP_FUNC(0x455D00)
 void TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -4062,9 +4058,6 @@ void TribeTechHelpScreen::DrawLines_458120()
 // x + w + 2 at each FillRect but keeps y - 2 and bottom + 1 in slots. Every form with x as a named variable, struct
 // member, array element, reference or inline parameter shares them; only x as a sum of two named parts recomputes
 // (section 2), and the parts then take registers. About 6000 bodies, best 396 (noise).
-// 2026-12-23 wave 12, agent Y (398, unchanged): x loaded before y, bottom = y + h before the first FillRect, x + w + 1 named and
-// nx + w / 2 spelled out give the exact size and are closer with registers masked (223 lines against 264), but score 429. Prioscan
-// on that body: nx above ny and item above x gives 283. x, bottom, nx and nc declared once for the function: 387, same structure.
 WIP_FUNC(0x458960)
 void TribeTechHelpScreen::DrawHighlight_458960()
 {

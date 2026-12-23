@@ -14,7 +14,7 @@ class TRIBE_Dialog_Address_List : public TDialogPanel {
 public:
     void M_447C00();              // 0x447C00 close the dialog (body ignores this)
     TRIBE_Dialog_Address_List* D_447BE0(int flags);   // 0x447BE0 scalar deleting dtor
-    int Handle_447D10(int src, int code, int a3, int a4);   // input handler slot
+    int Handle_447D10(PTRINT src, int code, int a3, int a4);   // input handler slot
     void Accept_447DD0();         // 0x447DD0 hand the edit text to +0x820, close
 
     void* f_800;                  // +0x800

@@ -794,7 +794,6 @@ class T5E28B0 { public: char pad_00[0x1f4]; T5E28B0(); };
 
 // 0x41F710 — notify the +0x1B0 screen (0x42D2E0) and flag the world's +0x28
 // byte.
-class T42D2E0 { public: void TogglePause_42D2E0(); };
 
 // 0x421320 — format the per-frame timing averages (+0x548.. totals divided
 // by the +0x530 frame count, at least 1) into the +0x430 text.
@@ -3660,7 +3659,7 @@ PTRINT RGE_Base_Game::Sound_41F6E0(int i)
 MATCH_FUNC(0x41F710)
 void RGE_Base_Game::M_41F710()
 {
-    ((T42D2E0*)comm_1B0)->TogglePause_42D2E0();
+    ((TCommunications_Handler*)comm_1B0)->TogglePause_42D2E0();
     if (world_41C)
         world_41C->resync_28 = 1;
 }
