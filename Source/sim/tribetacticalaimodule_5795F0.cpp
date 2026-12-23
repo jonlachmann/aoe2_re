@@ -306,53 +306,7 @@ int __cdecl sub_4A8010(RGE_Action_Object* o, float x, float y, float tx, float t
 #include "sim/T57CCA0Retask.hpp"   // T57CCA0Retask
 #endif
 
-// 0x57D850 — order the unit to (x, y) (0x57BED0) or to attack target
-// (order 0x2BC), marking the a/b waypoints (16-byte x/y records) first.
-// WIP (parked): only the inlined +0xCC8 Grow differs. Target-local GrowT with
-// `int cap32 = l.cap + 32; nc = (cap32 > n) ? cap32 : n;` gets nc=ebx/p=edi and
-// only 2 diff: the lea [ecx+0x20] is hoisted before cmp eax,ecx/jl (orig computes
-// it after the branch). Moving cap32 into the else branch (block-scoped or
-// assigned after the branch) keeps the lea after the branch but swaps roles or
-// adds ecx/mov ebx (16 diff, +16 bytes). Tried earlier: p-first decl, split/merged
-// helper, store order, cond flips, waypoint loop forms, manual inline, NewCap/Max
-// helper, goto/||, inverted test. Shared helper priority forcing (_nc$/_p$) fixes
-// target but breaks ~10 TU neighbors.
-// prio scan 2026-12-17 (docs/prio_scan.md): nc must fall below the loop piece of p
-// (31 -> 23); comparing cap + 32 itself instead of re-reading nc does it (as in
-// the matched 0x440A20): 10 -> 3. Left: the original computes cap+32 in the dying
-// ecx and copies it (`add ecx,20; cmp; mov ebx,ecx`), ours `lea ebx`; c/ternary/
-// += spellings all coalesce the same way.
-// 2026-12-21: the line above reads the diff backwards (left = original): the ORIGINAL is
-// `lea ebx,[ecx+0x20]; cmp ebx,eax; jg; mov ebx,eax` and ours (this form) the add ecx/mov ebx copy.
-// `else { nc = l.cap + 32; if (nc <= n) nc = n; }` gives the original's shape with only nc/p swapped
-// (edi/ebx, blk 10): prio nc 31 vs p 23 (prio.sh: loop body block N=3, p +12 / nc -6). The add/copy
-// form is kept for its lower number (3). 0x56E5E0 is the real add/copy case.
 struct T57D850Pt { float x; float y; int f8; int fc; };
-#ifndef MATCHED_NATIVE
-static inline void Grow_57D850(T629C5CList& l, int n)
-{
-    int nc;
-    if (n < l.cap)
-        nc = n;
-    else if (l.cap + 32 > n)
-        nc = l.cap + 32;
-    else
-        nc = n;
-    int* p = (int*)new_5F8F60(nc * 4);
-    if (!p) return;
-    for (int j = 0; j < l.cap && j < nc; j++) p[j] = l.data[j];
-    free_5F90B0(l.data);
-    l.data = p;
-    l.cap = nc;
-}
-static inline void AddU_57D850(T629C5CList& l, int v)
-{
-    if (l.Contains(v)) return;
-    if (l.count > l.cap - 1) Grow_57D850(l, l.count + 1);
-    l.data[l.count] = v;
-    l.count++;
-}
-#endif
 
 // 0x57DE40 — rebuild the group set: disband empty groups, make a 0x6D
 // group per unit in +0xCB8, then grow/shrink the 0x65 groups to
@@ -1840,22 +1794,12 @@ int TribeTacticalAIModule::Assign_57D730(int id, int b, float x, float y)
     return 1;
 }
 
-// 2026-12-21 wave 3: ralog: the cap+32 temp has own ecx-2 / ebx-1 here but only ebx-1 in the matched
-// 0x57DAC0 (same header AddUnique gives blk 3 here); 16 Grow spellings scripted (best 3), arm/percent forms no change.
-// 2026-12-22 wave 8 (3): ralog: our cap+32 temp has own ecx-2 (two priority passes) where 0x57DAC0's has
-// only ebx-1 (nc: own eax-3 vs -1), so the extra passes come from elsewhere in this body; 6 more Grow forms 3..31.
-// 2026-12-22 wave 9 (3): ralog: the cap+32 temp (prio 16) is coloured after the `l.cap` CSE temp (web 1/2,
-// prio 24, ecx) and inherits ecx-2 (> nc's ebx-1); it needs prio >= 25 or the cap web <= 15 to take ebx
-// itself (lea). The else-arm `nc = cap+32; if (nc <= n) nc = n;` form gives the lea but nc prio 31 > p 23
-// (edi/ebx swapped, 10: p-first decl, cap/data store order, while copy loop, inline new_ helper all 10).
-// `n = max` forms 31, reversed ternaries 4..8, `int c = l.cap` 3.
-// 2026-12-23 wave 10 (3): priolog: the cap+32 temp's `own ecx-2` is added by priority runs 3 and 4 only (a mov with
-// physical ecx once the cap web is fixed there); the temp is coloured in run 4 of 6, the runs coming from id's
-// only-ebp pieces losing ebp (Order_30's this temp L1885, the b-loop count temp, b). The matched siblings colour it
-// in run 1 with ebx-1 only. prioscan (387), guided_search, a `const int&` AddU parameter, count-down loops: 3..6.
-WIP_FUNC(0x57D850)
+// 0x57D850: order unit `id` at `target` (order 0x2BC) or to (x, y), after marking the b waypoints at `a`; list it in +0xCC8.
+// 2026-12-23 wave 11: MATCH (3 -> 0): waypoints read as p[i] (not a walked pointer) and the percentage in a `pct` local, as in
+// 0x57DBE0; plain list_cc8.AddUnique like the siblings (the old AddU/Grow helpers were not needed).
+MATCH_FUNC(0x57D850)
 int TribeTacticalAIModule::Order_57D850(int id, float x, float y, int target, int owner, int a, int b,
-                             int c, int d, int e)
+    int c, int d, int e)
 {
 #ifndef MATCHED_NATIVE
     if (id != -1) {
@@ -1863,30 +1807,30 @@ int TribeTacticalAIModule::Order_57D850(int id, float x, float y, int target, in
         if (o && o->Get_52BDA0()) {
             T57D850Pt* p = (T57D850Pt*)a;
             if (p && b > 0) {
-                for (int i = 0; i < b; i++, p++)
-                    Mark_580640(id, (char)(int)p->x, (char)(int)p->y);
+                for (int i = 0; i < b; i++)
+                    Mark_580640(id, (char)(int)p[i].x, (char)(int)p[i].y);
             }
             if (target != -1) {
                 T629C5CUnit* t = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(target);
                 if (!t)
-                    goto fail;
+                    return 0;
                 RGE_Static_Object* busy = o->ActionTarget_408A90();
                 int act = 0;
                 if (o->Get_52BDA0())
                     act = o->Get_52BDA0()->Id_412BD0();
                 if ((!busy || !d) && act != 0x2db) {
                     player_f4->info_f0->Order_30(player_f4->info_f0->id_9c, id, 0x2bc, t->id_04, t->owner_0c->player_id, t->world_x_38,
-                                t->world_y_alias_3c, 1.0f, o->GetMaxRange_128(), 1, 0, e);
+                        t->world_y_alias_3c, 1.0f, o->GetMaxRange_128(), 1, 0, e);
                 }
             } else {
                 float dd = o->Dist_52B510(x, y, 1.0f);
-                Order_57BED0(id, x, y, 1.0f, Percent_57DE20(dd));
+                int pct = Percent_57DE20(dd);
+                Order_57BED0(id, x, y, 1.0f, pct);
             }
-            AddU_57D850(list_cc8, id);
+            list_cc8.AddUnique(id);
             return 1;
         }
     }
-fail:
 #endif
     return 0;
 }
