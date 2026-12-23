@@ -1685,51 +1685,29 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
 // turns (0x489D40 against +x), and its last unit; the outline then runs
 // along row 0, down the last point of each middle row, back along the
 // last row and up the first points, closed, in colour 0xFF on list 3.
-// WIP: full length and block layout match (draw loop exact). Left: in the
-// row loop the original has j in edi and the strength-reduced row offset /
-// v / the cnt value in ebp; ours swaps edi and ebp (ralog: v is coloured
-// before j and avoids ebp for a low-priority n piece and the zero constant).
-// The original also keeps the zero in edx (re-zeroed at the row-loop head),
-// n in esi with home [esp+0x18], and spills nrows/last to [esp+0x14]/
-// [esp+0x24] (ours swapped). Matching notes: cnt declared first and n
-// initialised after rows (frame order); `int c = cnt[r]; rows[r][c] = ...;
-// cnt[r] = c + 1;` loads the count before the position call like the
-// original; the row-0 copy is a loop (VC6 makes it rep movsd without a
-// movsb tail); the last-row loop indexes rows[nrows - 1].
 #pragma intrinsic(memset)
-// WIP: blk 69 -> 67 via guided copy_add cnt[r] = c; cnt[r] += 1 in j==0 arm, guided on 67 no gain (74 instr differ, was 76; permute: inlined nrows = field_24 reads, parenthesised k expressions; cleaned blank line). Left: remaining register/scheduling differences.
-// 2026-12-21 wave 6 (67): the original zeroes n (`xor esi,esi; mov [esp+0x18],esi`) between the pts and
-// rows ctor loops; `int n = 0;` declared there: 117, first or after cnt: 184.
-// 2026-12-23 wave 11 (67): partial form search from a plain body (declaration order, append spelling per arm, link
-// loops): best 69.
-// 2026-12-23 wave 11 round 2 (67, no gain): a 24-dimension body search on the structure score finds nothing better.
-// Left: the row offset is in ebp and j in edi in the original, the other way round in ours, and its zeroes come
-// from two registers (edx, esi) in the entry block.
-// Later the same day, a better starting shape (blk 73, not applied): `int n = 0;` declared between `pts` and `rows`, and
-// `if (i + 1 < n)` in the draw loop. Same length as the original; left are ebp/edi swapped (orig: ebp = row offset, v
-// and c; edi = j) and the zero in edx (ours ebp). prioscan: j above v alone gives 33. A redundant `j > 0` in the
-// second arm gives 41, but it leaves a `jle` the original does not have. A joint search without it: 73.
-WIP_FUNC(0x4688C0)
+// The appended positions are plain struct copies (the (Vector3&) casts step
+// round TPathVec's own operator=). `r` is unsigned but compared as signed: with
+// a signed r the row address of `v` is added the other way round.
+MATCH_FUNC(0x4688C0)
 void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
 {
     int cnt[50];
     TPathVec pts[50];
-    TPathVec rows[50][50];
     int n = 0;
+    TPathVec rows[50][50];
     memset(cnt, 0, sizeof(cnt));
     Vector3 ax;
     ax.y = 0.0f;
     ax.z = 0.0f;
     ax.x = 1.0f;
-    int r;
-    for (r = 0; r < field_24; r++) {
+    for (unsigned r = 0; (int)r < field_24; r++) {
         float prev = 0.0f;
         for (int j = 0; j < tables_28[r].count - 1; j++) {
             RGE_Action_Object* u = World()->GetObject_5EA420(slots_0c[tables_28[r].Get_465920(j)].id_00);
             if (!u)
                 continue;
-            RGE_Action_Object* v =
-                World()->GetObject_5EA420(slots_0c[tables_28[r].Get_465920(j + 1)].id_00);
+            RGE_Action_Object* v = World()->GetObject_5EA420(slots_0c[tables_28[r].Get_465920(j + 1)].id_00);
             if (!v)
                 continue;
             Vector3 d;
@@ -1737,33 +1715,31 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
             float cur = ((C_cluster_489C60*)g)->Turn_489D40(&ax, &d, 3.4028235e38f, 0);
             if (j == 0) {
                 int c = cnt[r];
-                rows[r][c] = u->Position_407CB0();
-                cnt[r] = c; cnt[r] += 1;
+                (Vector3&)rows[r][c] = u->Position_407CB0();
+                cnt[r] = c + 1;
             } else if (fabs(prev - cur) > 1e-7f) {
                 int c = cnt[r];
-                rows[r][c] = u->Position_407CB0();
+                (Vector3&)rows[r][c] = u->Position_407CB0();
                 cnt[r] = c + 1;
             }
             prev = cur;
         }
-        RGE_Action_Object* u = World()->GetObject_5EA420(
-            slots_0c[tables_28[r].Get_465920(tables_28[r].count - 1)].id_00);
-        if (u) {
-            int c = cnt[r];
-            rows[r][c] = u->Position_407CB0();
-            cnt[r] = c + 1;
-        }
+        int end = tables_28[r].count - 1;
+        RGE_Action_Object* w = World()->GetObject_5EA420(slots_0c[tables_28[r].Get_465920(end)].id_00);
+        if (w)
+            (Vector3&)rows[r][cnt[r]++] = w->Position_407CB0();
     }
-    for (; n < cnt[0]; n++)
-        pts[n] = rows[0][n];
-    int last = field_24 - 1;
     int k;
+    for (k = 0; k < cnt[0]; k++, n++)
+        pts[n] = rows[0][k];
+    int nrows = field_24;
+    int last = nrows - 1;
     for (k = 1; k < last; k++)
         pts[n++] = rows[k][cnt[k] - 1];
-    for (k = cnt[field_24 - 1] - 1; k >= 0; k--)
-        pts[n++] = rows[field_24 - 1][k];
+    for (k = cnt[nrows - 1] - 1; k >= 0; k--)
+        pts[n++] = rows[nrows - 1][k];
     for (k = last; k >= 1; k--)
-        pts[n++] = rows[(k)][0];
+        pts[n++] = rows[k][0];
     for (int i = 0; i < n; i++) {
         if (i < n - 1)
             g_object_manager_66db74->DrawLine_49F1C0(pts[i].x, pts[i].z, pts[i + 1].x, pts[i + 1].z, 0xff, 3);
