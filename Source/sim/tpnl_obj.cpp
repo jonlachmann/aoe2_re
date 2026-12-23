@@ -472,6 +472,8 @@ unsigned char S5AGetBulk::Get_5A7940()
 // merged; the common pushes are then hoisted above the branch like the original). The two calls alone: 184,
 // the arms' scratch registers then differ. Left: scratch-register rotation around the icon == -1 exits and
 // the [edx+esi] operand order of the first cell's y.
+// Then (16 -> 10): `off++` for the angle frame's cell offset, and the gather rows return after their AddRow. Left:
+// scratch rotation after the three amount rows, and `icon = -1` of the farm switch stored from str's ecx.
 WIP_FUNC(0x5A7950)
 void TRIBE_Panel_Object::Draw_5A7950()
 {
@@ -556,13 +558,13 @@ void TRIBE_Panel_Object::Draw_5A7950()
             int shape;
             if (o->master_08->interface_kind_97 == 2 || o->master_08->interface_kind_97 == 0xa) {
                 shape = ((int*)field_110)[o->b250];
-                off = 1;
+                off++;
                 frame += o->master_08->graphics_angle_1c2;
             } else
                 shape = field_10c;
             if (o->owner_0c->f158)
                 sub_619860(o->owner_0c->f158->f_0C);
-            DrawCell_5AC070((TShape*)shape, frame, x_0c + off + 0x11, off + y_10 + 0x17, 0x24, 0x24, 1);
+            DrawCell_5AC070((TShape*)shape, frame, x_0c + off + 0x11, y_10 + off + 0x17, 0x24, 0x24, 1);
         } else
             DrawCell_5AC070(0, -1, x_0c + 0x12, y_10 + 0x18, 0x24, 0x24, 1);
         if (unithalo_shp_11c)
@@ -836,8 +838,12 @@ void TRIBE_Panel_Object::Draw_5A7950()
                     icon = -1;
                     break;
                 }
-                if (icon != -1)
+                if (icon != -1) {
                     AddRow_f8(row, icon, 0, (int)(p->attribute_amount_held_44 + 0.5f), 0, 0, 0, str);
+                    EndDraw_2C();
+                    M_5ABD60();
+                    return;
+                }
             }
         }
         EndDraw_2C();
