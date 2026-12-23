@@ -190,7 +190,7 @@ class T627094Gfx {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06();
-    virtual int Make_1C(RGE_Player* o, float x, float y, float z);  // +0x1c
+    virtual PTRINT Make_1C(RGE_Player* o, float x, float y, float z);  // +0x1c
 };
 
 // 0x529AF0 — vtable +0x2C: after load, re-run SetLocation and resolve the

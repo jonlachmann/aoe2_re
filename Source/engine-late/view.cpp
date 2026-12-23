@@ -3733,6 +3733,10 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             } else
                 heights[k] = 0;
         }
+#ifdef MATCHED_NATIVE
+        if (n < 1)      // no higher neighbour left: the original reads unset stack entries here; blend with itself
+            stack[0] = stack[1] = (prio << 8) + t;
+#endif
         if (n < 1)
             n = 2 - n;
         for (int i = 0; i < n; i++) {
