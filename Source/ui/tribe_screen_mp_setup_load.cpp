@@ -265,19 +265,11 @@ void TRIBE_Screen_MP_Setup_Load::ShowSavedSettings_4F3830()
 }
 
 #define REC hdr_ddc.players_5c4[slot]
-// big-WIP wave 2026-12-17: pickwhatif --scan best single shift @25-1 (type-3 sprintf, L369) -> 127; first phase break is already at L306, downstream of the p/slot colour swap above.
-// wave 2 2026-12-21 (blk 152 -> 71): the two st==2 call results passed as arguments are named
-// (`cd`, `nm`): two more ranges in that block raise the ranges it references, which gives the
-// original's entry (this stays in ecx and its [esp+0x1c] home, the row base ebx). Not the original's
-// shape in that arm (it loads the cd label's vtable into ebp before the M_421860 call, i.e. the
-// nested call), so the real lever is elsewhere; left: st in ebp+spill, p/slot roles, the arm itself.
-// 2026-12-22 wave 8 (71): inline wrappers for the two st==2 call results (Cd/Nm, `$T` ranges) give the
-// same 71 and the same arg-first order as the named cd/nm; `TRIBE_Game* g = g_game_6645c4;` copies fold (152).
-// 2026-12-23 wave 11 (71 -> 49): no `p` local (i + 1 at each use), the used/else order of the drop-list chain and
-// two SelectByValue calls. Left: the st == 2 arm. The original evaluates `cd_label[i]->SetActive_14(g->M_421860(i))`
-// and the SetTextLines call as nested arguments (receiver vtable in ebp first); written that way the two receiver
-// temps outrank i + 1 and slot in the allocator (126). Inline getters on the player record: no change.
-WIP_FUNC(0x4F3B70)
+// MATCH (2026-12-23): the controls are read through a plain cast of `this`, not the Base() inline: with a plain member
+// receiver VC6 loads it once for the vtable and again after the nested argument call (cd_label / SetTextLines in the
+// st == 2 arm); Base() makes the receiver a temp that is kept in a register across the call.
+#define MPS ((TRIBE_Screen_MP_Setup*)this)
+MATCH_FUNC(0x4F3B70)
 void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
 {
     char buf[500];
@@ -286,22 +278,20 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
     for (int i = 0; i < 8; i++) {
         if (!saved_loaded_da4)
             return;
-        int slot = g_comm_handler_664520->M_4323F0((char*)&hdr_ddc, (i + 1));
+        int slot = g_comm_handler_664520->M_4323F0((char*)&hdr_ddc, i + 1);
         if (slot == 14 || slot < 0 || slot > 8)
             return;
         int st = g_comm_handler_664520->PlayerState_42D580(i + 1);
-        int mine = g_comm_handler_664520->GetMe_42D470() == i + 1;
+        int mine = g_comm_handler_664520->GetMe_42D470() == (i + 1);
         if (st == 2) {
             ((TPanel*)pics_dbc[i])->SetActive_14(0);
-            int cd = g_game_6645c4->M_421860(i);
-            Base()->cd_label_8c0[i]->SetActive_14(cd);
-            char* nm = (char*)g_game_6645c4->M_4218A0(i);
-            Base()->field_8e0[i]->SetTextLines_FC(nm, 0);
-            Base()->field_8e0[i]->SetActive_14(1);
+            MPS->cd_label_8c0[i]->SetActive_14(g_game_6645c4->M_421860(i));
+            MPS->field_8e0[i]->SetTextLines_FC((char*)g_game_6645c4->M_4218A0(i), 0);
+            MPS->field_8e0[i]->SetActive_14(1);
         } else {
-            Base()->percent_940[i]->SetPercent_5AC1C0(0);
-            Base()->cd_label_8c0[i]->SetActive_14(0);
-            Base()->field_8e0[i]->SetActive_14(0);
+            MPS->percent_940[i]->SetPercent_5AC1C0(0);
+            MPS->cd_label_8c0[i]->SetActive_14(0);
+            MPS->field_8e0[i]->SetActive_14(0);
             if (hdr_ddc.players_5c4[i + 1].type_04 == 3 || hdr_ddc.players_5c4[i + 1].type_04 == 4)
                 st = 4;
         }
@@ -311,22 +301,38 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
         else
             colour = 0;
         ((Sprintf3_4F3B70)sub_5FCE14)(buf, "%d", colour);
-        Base()->color_label_900[i]->SetTextLines_FC(buf, 0);
+        MPS->color_label_900[i]->SetTextLines_FC(buf, 0);
         switch (colour) {
-        case 1: Base()->color_label_900[i]->SetTextColors_4BBA80(0xff0000, 0); break;
-        case 2: Base()->color_label_900[i]->SetTextColors_4BBA80(0xff, 0); break;
-        case 3: Base()->color_label_900[i]->SetTextColors_4BBA80(0xff00, 0); break;
-        case 4: Base()->color_label_900[i]->SetTextColors_4BBA80(0xffff, 0); break;
-        case 5: Base()->color_label_900[i]->SetTextColors_4BBA80(0xffff00, 0); break;
-        case 6: Base()->color_label_900[i]->SetTextColors_4BBA80(0xff00ff, 0); break;
-        case 7: Base()->color_label_900[i]->SetTextColors_4BBA80(0xdfdfdf, 0); break;
-        case 8: Base()->color_label_900[i]->SetTextColors_4BBA80(0x182ff, 0); break;
+        case 1:
+            MPS->color_label_900[i]->SetTextColors_4BBA80(0xff0000, 0);
+            break;
+        case 2:
+            MPS->color_label_900[i]->SetTextColors_4BBA80(0xff, 0);
+            break;
+        case 3:
+            MPS->color_label_900[i]->SetTextColors_4BBA80(0xff00, 0);
+            break;
+        case 4:
+            MPS->color_label_900[i]->SetTextColors_4BBA80(0xffff, 0);
+            break;
+        case 5:
+            MPS->color_label_900[i]->SetTextColors_4BBA80(0xffff00, 0);
+            break;
+        case 6:
+            MPS->color_label_900[i]->SetTextColors_4BBA80(0xff00ff, 0);
+            break;
+        case 7:
+            MPS->color_label_900[i]->SetTextColors_4BBA80(0xdfdfdf, 0);
+            break;
+        case 8:
+            MPS->color_label_900[i]->SetTextColors_4BBA80(0x182ff, 0);
+            break;
         }
         if (st == 2 || st == 4)
-            Base()->color_label_900[i]->SetActive_14(1);
+            MPS->color_label_900[i]->SetActive_14(1);
         else
-            Base()->color_label_900[i]->SetActive_14(0);
-        Base()->color_btn_960[i]->SetDisabled_4AF980(1);
+            MPS->color_label_900[i]->SetActive_14(0);
+        MPS->color_btn_960[i]->SetDisabled_4AF980(1);
         int team;
         if (REC.used_00)
             team = REC.team_9c;
@@ -337,51 +343,48 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
             strcpy(buf, "-");
         else
             ((Sprintf3_4F3B70)sub_5FCE14)(buf, "%d", team);
-        Base()->team_label_920[i]->SetTextLines_FC(buf, 0);
-        Base()->team_label_920[i]->SetActive_14(0);
+        MPS->team_label_920[i]->SetTextLines_FC(buf, 0);
+        MPS->team_label_920[i]->SetActive_14(0);
         if (st == 2 || st == 4)
-            Base()->team_label_920[i]->SetActive_14(1);
-        Base()->team_btn_980[i]->SetDisabled_4AF980(1);
-        Base()->team_btn_980[i]->SetState_F4(team);
+            MPS->team_label_920[i]->SetActive_14(1);
+        MPS->team_btn_980[i]->SetDisabled_4AF980(1);
+        MPS->team_btn_980[i]->SetState_F4(team);
         int c;
         if (st == 2 && !g_comm_handler_664520->IsReady_42F5C0(i + 1))
             c = 0xff;
         else
             c = 0xff00;
-        Base()->player_drop_9a0[i]->SetTextColors_4B1AB0(c, 0);
-        Base()->name_label_840[i]->SetTextColors_4BBA80(c, 0);
-        Base()->player_drop_9a0[i]->Clear_4B2AD0();
+        MPS->player_drop_9a0[i]->SetTextColors_4B1AB0(c, 0);
+        MPS->name_label_840[i]->SetTextColors_4BBA80(c, 0);
+        MPS->player_drop_9a0[i]->Clear_4B2AD0();
         if (st == 2) {
-            Base()->player_drop_9a0[i]->AddText_4B2910(g_comm_handler_664520->PlayerName_42DB70(i + 1), st);
-            Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
+            MPS->player_drop_9a0[i]->AddText_4B2910(g_comm_handler_664520->PlayerName_42DB70(i + 1), st);
+            MPS->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
         } else if (REC.used_00) {
             if (REC.type_04 == 2 || REC.type_04 == 4) {
                 ((Sprintf2_4F3B70)sub_5FCE14)(buf, REC.name_10);
-                Base()->player_drop_9a0[i]->AddText_4B2910(buf, 0);
+                MPS->player_drop_9a0[i]->AddText_4B2910(buf, 0);
             } else if (REC.type_04 == 3) {
                 ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
-                Base()->player_drop_9a0[i]->AddText_4B2910(buf, 4);
+                MPS->player_drop_9a0[i]->AddText_4B2910(buf, 4);
             } else {
                 ((TPanel*)pics_dbc[i])->SetActive_14(1);
                 ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
-                Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
-                Base()->player_drop_9a0[i]->AddText_4B2910(buf, 0);
+                MPS->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
+                MPS->player_drop_9a0[i]->AddText_4B2910(buf, 0);
             }
         } else {
-            Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
+            MPS->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
         }
         if (REC.type_04 == 3)
-            Base()->player_drop_9a0[i]->SelectByValue_4B2810(Base()->player_drop_9a0[i]->M_4B2A10(4));
+            MPS->player_drop_9a0[i]->SelectByValue_4B2810(MPS->player_drop_9a0[i]->M_4B2A10(4));
         else
-            Base()->player_drop_9a0[i]->SelectByValue_4B2810(Base()->player_drop_9a0[i]->M_4B2A10(st));
+            MPS->player_drop_9a0[i]->SelectByValue_4B2810(MPS->player_drop_9a0[i]->M_4B2A10(st));
         int ready = 0;
         if (REC.used_00) {
             ((Log4_4F3B70)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "fillPlayers: headerIndex is valid - %d", slot);
             if (st == 2) {
-                if (g_comm_handler_664520->IsReady_42F5C0(i + 1))
-                    c = 0xff00;
-                else
-                    c = 0xff;
+                c = g_comm_handler_664520->IsReady_42F5C0(i + 1) ? 0xff00 : 0xff;
                 strcpy(buf, REC.name_10);
             } else {
                 int t = REC.type_04;
@@ -405,35 +408,34 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
             }
         } else {
             ((Log4_4F3B70)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "fillPlayers: headerIndex is NOT valid - %d", slot);
-            strcpy(buf, Base()->GetString_4A2180(0x25d4));
+            strcpy(buf, MPS->GetString_4A2180(0x25d4));
             c = 0xff00;
         }
-        Base()->name_label_840[i]->SetTextLines_FC(buf, 0);
+        MPS->name_label_840[i]->SetTextLines_FC(buf, 0);
         ((LogS_4F3B70)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "playerNameText[%d]->set_text(%s)", i, buf);
-        Base()->player_drop_9a0[i]->SetTextColors_4B1AB0(c, 0);
-        Base()->name_label_840[i]->SetTextColors_4BBA80(c, 0);
+        MPS->player_drop_9a0[i]->SetTextColors_4B1AB0(c, 0);
+        MPS->name_label_840[i]->SetTextColors_4BBA80(c, 0);
         if (ready)
-            Base()->name_label_840[i]->SetFontId_4BB930(8);
+            MPS->name_label_840[i]->SetFontId_4BB930(8);
         int civ;
         if (REC.used_00)
             civ = REC.civ_98;
         else
             civ = 1;
-        ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", Base()->GetString_4A2180(civ + 0x27f6));
-        Base()->civ_label_880[i]->SetTextLines_FC(buf, 0);
-        Base()->civ_label_880[i]->SetActive_14(0);
+        ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", MPS->GetString_4A2180(civ + 0x27f6));
+        MPS->civ_label_880[i]->SetTextLines_FC(buf, 0);
+        MPS->civ_label_880[i]->SetActive_14(0);
         if (st == 2 || st == 4)
-            Base()->civ_label_880[i]->SetActive_14(1);
-        Base()->civ_drop_9c0[i]->SetActive_14(0);
-        if (g_comm_handler_664520->IsHost_42D490() && !mine && !ready_d34
-            && (REC.type_04 == 1 || REC.type_04 == 3) && REC.used_00) {
-            Base()->player_drop_9a0[i]->SetActive_14(1);
-            Base()->name_label_840[i]->SetActive_14(0);
+            MPS->civ_label_880[i]->SetActive_14(1);
+        MPS->civ_drop_9c0[i]->SetActive_14(0);
+        if (g_comm_handler_664520->IsHost_42D490() && !mine && !ready_d34 && (REC.type_04 == 1 || REC.type_04 == 3) && REC.used_00) {
+            MPS->player_drop_9a0[i]->SetActive_14(1);
+            MPS->name_label_840[i]->SetActive_14(0);
         } else {
-            Base()->player_drop_9a0[i]->SetActive_14(0);
-            Base()->name_label_840[i]->SetActive_14(1);
+            MPS->player_drop_9a0[i]->SetActive_14(0);
+            MPS->name_label_840[i]->SetActive_14(1);
         }
-        Base()->field_8a0[i]->SetActive_14(0);
+        MPS->field_8a0[i]->SetActive_14(0);
     }
 }
 
