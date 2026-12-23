@@ -9703,24 +9703,11 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
             }                                                            \
         }
 #pragma intrinsic(strcmp)
-// WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
-// WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
-// guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-// wave 3 2026-12-21 (blk 90 -> 4): the trigger part reads the world through 0x519B40's inline
-// W519B40() accessor (the scratch round-robin of (2) falls into step). Left: the Wallace_scn1 arm is
-// laid out after the chain (orig: `jne; mov ebx,0xabe0; jmp` first); the natural if/else-if chain
-// with SymPad re-scanned is 11, `else return 0` 8. SymPad 0..48 re-scanned: 5 is in the best run.
-// wave 4 2026-12-21 (blk 4 -> 4): the three dead `int padN = 0;` locals in the strcmp arm removed (SymPad
-// 7 -> 5 keeps blk 4). With the Wallace_scn1 arm first (natural chain 11, `goto found` 11) both
-// `return 0` epilogues become one `je` target at the end instead of the original's inline copies;
-// the chain's else-arm shape keeps them inline but lays the abe0 arm last. Return/goto spellings of
-// the three exits (12 combinations): no change.
-// wave 6 2026-12-21: the natural chain (abe0 arm first) with all 2^3 return/goto spellings of the three
-// exits and SymPad +0..23 extra enumerators: best 11 (the two inline `return 0` epilogues merge).
-// wave 7 2026-12-22: natural Wallace_scn1-first chain with 14 exit spellings (return/goto, fail label in
-// `if (!f) { fail: return 0; }`): 15..17, the name-empty return then joins the shared epilogue.
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20 };   // keeps 0x51A2E0 at its best C1 symbol numbering (wave 7 2026-12-22: 4 after 0x50A8A0's top-exit field_918 loop, runs 3-4, 11, 13, 34; structure pass 4: 14 after T627094Shape left sim/C_vt627094.hpp, runs 6, 13-15, 36, 53, 55; 12 after tu_prune.py dropped the TU's unused copies, runs 1, 4, 11-13, 22, 31, 33, 41; 60 after the IAT-slot pointers moved to crt/win32_imports.hpp, runs 6, 15, 17, 25, 48-49, 52, 59-61; 4 after g_saved_game_list_66450c's local declaration left, runs 3-4, 11, 13, 34, 51, 53, 60; 14 after the chat-log view T4DCB10Snd left the TU, runs 6, 13-15, 36, 53, 55; 5 after crt/crt_callees.hpp replaced the CRT prototypes, runs 4-6, 15, 24, 26, 34, 57-58, 61; 30 after crt/win32_imports.hpp replaced its prototypes, runs 5, 7, 22, 29-31; 46 after globals.hpp entered the TU; wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
-WIP_FUNC(0x51A2E0)
+// MATCH 2026-12-23 (wave 11): the name chain is a plain if/else-if with a final `else id = 0;` and one `if (id ==
+// 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
+// else arm merged the inline epilogues), without the permuter's three dead pad locals, SymPad re-scanned.
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12 };   // C1 symbol numbering for 0x51A2E0 (0 at 7, 11, 13, 14, 16, 25, 26, 31, 33, 41, 42, 49, 58 of 0..63; else 2..6): re-scan with Scripts/types/sympad.py after declaration changes above
+MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {
     char out[1025];
@@ -9743,8 +9730,9 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
     char* name = world_eb4->scn_6c->Name_4CE680();
     if (*name == 0)
         return 0;
-    if (strcmp(name, "Wallace_scn1.scn")) {
-        if (!strcmp(name, "Wallace_scn2.scn"))
+    if (!strcmp(name, "Wallace_scn1.scn"))
+        id = 0xabe0;
+    else if (!strcmp(name, "Wallace_scn2.scn"))
         id = 0xac44;
     else if (!strcmp(name, "Wallace_scn3.scn"))
         id = 0xaca8;
@@ -9805,9 +9793,9 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
     else if (!strcmp(name, "Mongols_scn6.scn"))
         id = 0xb798;
     else
-        goto fail_2;
-    } else
-        id = 0xabe0;
+        id = 0;
+    if (id == 0)
+        return 0;
     buf[0] = 0;
     out[0] = 0;
     sub_5FCE14(buf, "ScnStrTbl.txt");
@@ -9817,14 +9805,14 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
         if (dot)
         {
             buf[0] = 0;
-            strncpy_5FCB40(buf, name, dot - name + 1);
+            strncat_5FED10(buf, name, dot - name + 1);
             strncat_5FED10(buf, "txt", 3);
             ((Sprintf51A2E0)sub_5FCE14)(out, "StrTbl_%s", buf);
         }
     }
     f = fopen_5FCE01(out, "wb");
     if (!f)
-        goto fail_3;
+        return 0;
     ((Fprintf51A2E0a)sub_5FD58E)(f, "   ////////////////////////////////////////// \n");
     ((Fprintf51A2E0b)sub_5FD58E)(f, "   //  scenario name: %s \n", name);
     ((Fprintf51A2E0b)sub_5FD58E)(f, "   ////////////////////////////////////////// \n", name);
@@ -9905,9 +9893,6 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
     ((Fprintf51A2E0a)sub_5FD58E)(f, "   /////////////////////////////////////////////  \n");
     if (W519B40()->trig_298)
     {
-        int pad4 = 0;
-        int pad5 = 0;
-        int pad6 = 0;
         for (t = 0; t < W519B40()->trig_298->Count_5C05A0(); t++)
         {
             trig = W519B40()->trig_298->Get_5C06B0(t);
@@ -9985,6 +9970,4 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
     panel_bf0->SetRedraw_20(2);
     fclose_5FCD00(f);
     return 1;
-fail_1: fail_2: fail_3:
-    return 0;
 }
