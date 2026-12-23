@@ -90,7 +90,7 @@ static inline int Cnt_582250(T629C5CList* l) { return l->count; }
 
 // Unit view for 0x582730: current action list (+0x130), slots +0x128 range
 // and +0x1BC attack test.
-struct T582730Cur { int vtbl; short kind_4; };
+struct T582730Cur { void* vtbl; short kind_4; };
 class T582730Acts { public: T582730Cur* Cur_406170(); };
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T582730Unit {

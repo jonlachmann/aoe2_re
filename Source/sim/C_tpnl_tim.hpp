@@ -17,7 +17,7 @@ struct T5AC660Color {
 };
 struct C_tpnl_tim_Clock {
     char pad_00[PAD(0x10, 24)];
-    unsigned long field_10;        // +0x10 elapsed game time (ms)
+    unsigned int field_10;        // +0x10 elapsed game time (ms)
     char pad_14[PAD(0x4c - 0x14, 80)];
     C_tpnl_tim_Player** field_4c;  // +0x4C player array
     char pad_50[PAD(0x210 - 0x50, 600)];

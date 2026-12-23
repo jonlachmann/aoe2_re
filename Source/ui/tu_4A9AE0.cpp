@@ -60,7 +60,6 @@ extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, i
 // the matched 0x4927C0 forwarder. Each entry reads the source directly (no
 // locals) so VC6 interleaves the integer copies with the fchs/fst chain.
 extern float g_view_scale_621ddc[3];   // view scale x, y, z
-extern float g_view_scale_table_653290[24];  // derived scale table
 
 // 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
 // [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).

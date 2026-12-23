@@ -60,7 +60,7 @@ class TZone_47BC70 { public: virtual void Delete(int flags); };
 class TZoneNew_47C120 {
 public:
     TZoneNew_47C120(int fd);                            // 0x4C0F90
-    TZoneNew_47C120(int a1, int a2, int a3, int a4);    // 0x4C0AE0
+    TZoneNew_47C120(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4);    // 0x4C0AE0
     void Save_4C1240(int fd);                           // 0x4C1240
     char pad_00[sizeof(RGE_RMM_Database_Module)];
 };
@@ -305,14 +305,14 @@ extern int g_explored_mask_77220c;
 // scratch-register round robin of both later arms.
 #include "crt/win32_imports.hpp"
 struct M6213MemStatus {
-    unsigned long dwLength;
-    unsigned long dwMemoryLoad;
-    unsigned long dwTotalPhys;
-    unsigned long dwAvailPhys;
-    unsigned long dwTotalPageFile;
-    unsigned long dwAvailPageFile;
-    unsigned long dwTotalVirtual;
-    unsigned long dwAvailVirtual;
+    unsigned int dwLength;
+    unsigned int dwMemoryLoad;
+    unsigned int dwTotalPhys;
+    unsigned int dwAvailPhys;
+    unsigned int dwTotalPageFile;
+    unsigned int dwAvailPageFile;
+    unsigned int dwTotalVirtual;
+    unsigned int dwAvailVirtual;
 };
 class M6213Shape {
 public:
@@ -871,7 +871,7 @@ void RGE_Map::Load_47C120(int fd)
 }
 
 MATCH_FUNC(0x47C180)
-void RGE_Map::Make_47C180(int a1, int a2, int a3, int a4)
+void RGE_Map::Make_47C180(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4)
 {
     zone_8ee4 = (TGenVt47FD50*)new TZoneNew_47C120(a2, a3, a4, a1);
 }

@@ -324,7 +324,7 @@ public:
                            int remove, int keepMin, int keepMax);
     void Project_481410(short px, short py, struct S481410Tile* tile, float* outX, float* outY);
     void Load_47C120(int fd);
-    void Make_47C180(int a1, int a2, int a3, int a4);
+    void Make_47C180(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4);
     void Reset_47C800();
     void Init_47C6B0(unsigned char terrain, unsigned char elev);
     void Refresh_47C870(int x0, int y0, int x1, int y1);   // 0x47C870 (ui/C_cluster_480C20.cpp)

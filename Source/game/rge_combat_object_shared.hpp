@@ -56,5 +56,5 @@ public:
 class B532EB0 {
 public:
     virtual void v00();
-    ~B532EB0();
+    ~B532EB0();   // 0x434860
 };

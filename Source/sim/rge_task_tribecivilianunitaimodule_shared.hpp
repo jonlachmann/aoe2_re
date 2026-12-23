@@ -10,7 +10,7 @@ public:
     S585060x8(a) S585060x8(b) S585060x8(c) S585060x8(d) S585060x8(e) S585060x8(f) S585060x8(g)
     S585060x8(h) S585060(i0) S585060(i1) S585060(i2) S585060(i3) S585060(i4) S585060(i5)
     S585060(i6)
-    virtual void Notify_11C(int a, int b, int type, int c, int d, int e);   // +0x11C
+    virtual void Notify_11C(PTRINT a, int b, int type, PTRINT c, int d, int e);   // +0x11C
     char pad_04[PAD(0x8c - 4, 160)];
     RGE_Game_World* world_8c;       // +0x8C
     char pad_90[PAD(0x9c - 0x90, 24)];

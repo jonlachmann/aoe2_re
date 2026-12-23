@@ -45,7 +45,7 @@ public:
     char pad_134[PAD(0x164 - 0x134, 88)];
     int field_164;                // +0x164
     char pad_168[0x170 - 0x168];
-    int field_170;                // +0x170
+    float field_170;              // +0x170 longest flight distance
     unsigned char field_174;      // +0x174
     char pad_175[0x178 - 0x175];
     int target_178;               // +0x178
@@ -54,8 +54,8 @@ public:
     float X() { return x_38; }
     float Y() { return y_3c; }
     float Z() { return z_40; }
-    void TargetObj_487C50(RGE_Missile_Object* a1, RGE_Missile_Object* a2, int a3, int a4);
-    void TargetPoint_487D10(RGE_Missile_Object* a1, float x, float y, float z, int a5, int a6, PTRINT a7);
+    void TargetObj_487C50(RGE_Missile_Object* a1, RGE_Missile_Object* a2, float a3, int a4);
+    void TargetPoint_487D10(RGE_Missile_Object* a1, float x, float y, float z, float a5, int a6, PTRINT a7);
     int Move_487DE0();
     T621518List* LineHits_487E90(float x, float y, float z);
     float SetZ_488000(float z);

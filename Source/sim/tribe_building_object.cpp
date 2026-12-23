@@ -491,7 +491,7 @@ public:
     VS10_627428(a) VS10_627428(b) VS10_627428(c) VS10_627428(d) VS10_627428(e)
     VS10_627428(f) VS10_627428(g) VS10_627428(h) VS627428(i0) VS627428(i1) VS627428(i2)
     VS627428(i3) VS627428(i4) VS627428(i5) VS627428(i6) VS627428(i7)
-    virtual void Notify_160(int code, int a2, int a3, float x, float y, int a6, int a7);  // +0x160
+    virtual void Notify_160(int code, int a2, int a3, float x, float y, PTRINT a6, int a7);  // +0x160
 };
 
 
@@ -807,14 +807,6 @@ public:
 // (0x537C90), credit -1.0 (0x532F10), then base destructor 0x434860.
 // Ownership fact: 0x532DC0 is the scalar deleting destructor that calls it.
 #include "game/C_vt61E328.hpp"
-#ifdef MATCHED_NATIVE
-class U_532EB0 {
-public:
-    char pad_00[0x1AC];
-    void RestoreMaster_537C90();
-    ~U_532EB0();
-};
-#else
 extern void sub_ThrowDummy();
 class U_532EB0 : public B532EB0 {
 public:
@@ -822,7 +814,6 @@ public:
     void RestoreMaster_537C90();
     ~U_532EB0();
 };
-#endif
 
 struct Pair627428 { short type; short amount; };
 class Own530AD0 {
@@ -2077,7 +2068,7 @@ void TRIBE_Building_Object::Turn_52F850(int a1)
 }
 
 MATCH_FUNC(0x52F8A0)
-void TRIBE_Building_Object::Damage_52F8A0(int a1, int a2, float a3, Owner531120* a4, RGE_Combat_Object* a5, int a6)
+void TRIBE_Building_Object::Damage_52F8A0(int a1, PTRINT a2, float a3, Owner531120* a4, RGE_Combat_Object* a5, int a6)
 {
     float old = hp_30;
     if (field_249)

@@ -11,8 +11,9 @@ from clang's AST, the slots from data/class_map.json, matched to views as check_
 Reported per call:
   stack   a parameter past the registers has another width in the body: it and all after it are wrong
   half    the body takes 64 bits, the call passes an int: the upper half is whatever was there
-  cut     the call passes a real pointer, the body takes an int
-Bodies that only return are left out.
+  cut     the call passes a pointer or PTRINT, the body takes an int
+  result  the body returns a pointer or PTRINT, the call takes it as an int
+Bodies that only return and parameters the body does not read are left out.
 
   check_widths.py [FILTER]    # FILTER: a regular expression on the report lines
 """
@@ -43,7 +44,7 @@ def wide(ret, params):
         if t in C.PASSED_BY_VALUE:
             return "S"
         return "f" if t == "float" else "d" if t == "double" else "i"
-    return " ".join(map(k, params))
+    return " ".join([k(ret) if ret.strip() != "void" else "v", *map(k, params)])
 
 
 def body_word(t):
@@ -53,39 +54,52 @@ def body_word(t):
 
 def bodies():
     """address -> (demangled name, words of the parameters without `this`) of the native methods"""
-    out, names = {}, {}
+    out, names, unread = {}, {}, {}
     for p in glob.glob(M.ROOT + "/build/matched/*.ll"):
         if os.path.basename(p).startswith(("matched_", "platform_")):
             continue
+        read = unused(p)
         for s, g in N.read_ll(p)[0].items():
             if g[0] and s.startswith("_Z"):
-                names[s] = g
+                names[s], unread[s] = g, read.get(s, ())
     dem = N.demangle(["_" + s for s in names])
     for s, g in names.items():
         d = dem.get("_" + s, s).partition("(")[0]
         m = re.search(r"::~?\w*_([0-9A-F]{6})$", d)
         if m:
-            out[int(m[1], 16)] = (d, [body_word(t[0]) for t in g[2][1:]])
+            ret = g[1][0]
+            out[int(m[1], 16)] = (d, ["v" if ret == "void" else body_word(ret)]
+                                  + ["-" if i in unread[s] else body_word(t[0]) for i, t in enumerate(g[2])][1:])
+    return out
+
+
+def unused(path):
+    """symbol -> indexes of the parameters the function does not read"""
+    out = {}
+    for m in re.finditer(r'^define [^@\n]*@"?([\w.$]+)"?\((.*)\n((?:[^}\n].*\n|\n)*)', open(path).read(), re.M):
+        depth, end = 1, 0
+        for end, c in enumerate(m[2]):
+            depth += (c == "(") - (c == ")")
+            if not depth:
+                break
+        out[m[1]] = {i for i, a in enumerate(N.split_args(m[2][:end]))
+                     if (v := re.search(r"(%[\w.]+)$", a)) and not re.search(re.escape(v[1]) + r"(?![\w.])", m[3])}
     return out
 
 
 def compare(call, body):
-    """the problem with this call, or None"""
-    if len(call) != len(body) or "S" in call or "S" in body:
-        return None
+    """[(what, parameter)] of the problems with this call; parameter 0 is the result"""
+    if len(call) != len(body) or "S" in call[1:] or "S" in body[1:]:
+        return []
+    out = [("result", 0)] if call[0] == "i" and body[0] in "PL" else []
     ints = 1                                   # `this`
-    for i, (c, b) in enumerate(zip(call, body)):
+    for i, (c, b) in enumerate(zip(call[1:], body[1:]), 1):
         if c in "fd" or b in "fd":
             continue
         ints += 1
-        if (c in "PL") != (b in "PL"):
-            if ints > 8:
-                return "stack", i
-            if b in "PL":
-                return "half", i
-            if c == "P":
-                return "cut", i
-    return None
+        if b != "-" and (c in "PL") != (b in "PL"):
+            out.append(("stack" if ints > 8 else "half" if b in "PL" else "cut", i))
+    return out
 
 
 def main():
@@ -123,12 +137,16 @@ def main():
             if len(per) > 1 and any(not any(v.values()) for v in per.values()):
                 unsure += any(any(v.values()) for v in per.values())
                 continue                       # some class this view fits agrees
-            hits = {a: p for v in per.values() for a, p in v.items() if p}
-            if hits:
-                a, (what, i) = sorted(hits.items(), key=lambda h: ("stack", "half", "cut").index(h[1][0]))[0]
-                lines.append("%-5s %s +0x%X (%s), argument %d; %s takes (%s)  [%s]" % (
-                    what, cls, 4 * slot, kind.replace(" ", ""), i + 1, native[a][0], "".join(native[a][1]), ", ".join(sorted(where)[:3])
-                    + (" and %d more" % (len(where) - 3) if len(where) > 3 else "")))
+            hits = collections.defaultdict(list)   # (problem, parameter): bodies
+            for v in per.values():
+                for a, ps in v.items():
+                    for q in ps:
+                        hits[q].append(a)
+            for (what, i), at in sorted(hits.items()):
+                b = native[at[0]]
+                lines.append("%-6s %s +0x%X (%s), argument %d; %s takes (%s)%s  [%s]" % (
+                    what, cls, 4 * slot, kind.replace(" ", ""), i, b[0], "".join(b[1]), " and %d more" % (len(at) - 1) if len(at) > 1 else "",
+                    ", ".join(sorted(where)[:3]) + (" and %d more" % (len(where) - 3) if len(where) > 3 else "")))
     flt = re.compile(sys.argv[1]) if len(sys.argv) > 1 else None
     lines = sorted(l for l in lines if not flt or flt.search(l))
     print("\n".join(lines))

@@ -807,9 +807,9 @@ void RGE_Player::Forward_4AB020(int a1, PTRINT a2, int a3, int a4, int a5, float
 // 0x4AB0B0 — rewrite the first argument into its stack home and relay
 // (1, &a1, a2, a3, a4) to the world sub-object's 0x43D500.
 MATCH_FUNC(0x4AB0B0)
-void RGE_Player::CmdOrder_4AB0B0(int a1, PTRINT a2, float a3, float a4)
+void RGE_Player::CmdOrder_4AB0B0(PTRINT a1, PTRINT a2, float a3, float a4)
 {
-    int t = a1;
+    PTRINT t = a1;
     ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
 }
 
@@ -2436,7 +2436,7 @@ bool RGE_Player::CmdOrder_4AE130(PTRINT a1, float a2, float a3)
         S622368Act2* e = ((C_vt622368_VT*)*(void**)l0)->V50(a1, a2, a3, 0);
         if (e)
             e->V30(this);
-        ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500((int*)l0, l1, a1, a2, a3);
+        ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500((PTRINT*)l0, l1, a1, a2, a3);
         return true;
     }
     return false;
@@ -2444,9 +2444,9 @@ bool RGE_Player::CmdOrder_4AE130(PTRINT a1, float a2, float a3)
 
 // 0x4AE1C0 — same 0x43D500 relay as 0x4AB0B0, but always reports success.
 MATCH_FUNC(0x4AE1C0)
-bool RGE_Player::CmdOrder_4AE1C0(int a1, PTRINT a2, float a3, float a4)
+bool RGE_Player::CmdOrder_4AE1C0(PTRINT a1, PTRINT a2, float a3, float a4)
 {
-    int t = a1;
+    PTRINT t = a1;
     ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
     return true;
 }

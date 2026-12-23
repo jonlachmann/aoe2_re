@@ -23,7 +23,7 @@ public:
     virtual void O_174(); virtual void O_178(); virtual void O_17C(); virtual void O_180(); virtual void O_184(); virtual void O_188(); virtual void O_18C(); virtual void O_190();
     virtual void O_194(); virtual void O_198(); virtual void O_19C(); virtual void O_1A0(); virtual void O_1A4(); virtual void O_1A8(); virtual void O_1AC(); virtual void O_1B0();
     virtual void O_1B4(); virtual void O_1B8();
-    virtual int V_1BC(int id, float range, int a, int b, int c, int d);   // +0x1BC
+    virtual int V_1BC(PTRINT id, float range, PTRINT a, int b, int c, int d);   // +0x1BC
     virtual int V_1C0(Point3i pt, float range, int a, int b, int c, int d, int e);   // +0x1C0
     virtual void O_1C4(); virtual void O_1C8(); virtual void O_1CC(); virtual void O_1D0(); virtual void O_1D4(); virtual void O_1D8(); virtual void O_1DC(); virtual void O_1E0();
     virtual void O_1E4(); virtual void O_1E8(); virtual void O_1EC(); virtual void O_1F0(); virtual void O_1F4(); virtual void O_1F8(); virtual void O_1FC(); virtual void O_200();

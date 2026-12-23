@@ -54,7 +54,7 @@ public:
     char Update_546BA0();
     char Finish_546CC0();
     int Cancel_547080();
-    char Make_546FF0(int* out);
+    char Make_546FF0(PTRINT* out);
     void Progress_547130(short* type, short* pct, int a3, int a4);
     TRIBE_Action_Make_Obj* D_546830(int flags);   // 0x546830 scalar deleting dtor
 };

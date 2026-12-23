@@ -190,7 +190,7 @@ class T627094Gfx {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06();
-    virtual int Make_1C(RGE_Player* o, float x, float y, float z);  // +0x1c
+    virtual PTRINT Make_1C(RGE_Player* o, float x, float y, float z);  // +0x1c
 };
 
 // 0x529AF0 — vtable +0x2C: after load, re-run SetLocation and resolve the
@@ -872,14 +872,6 @@ extern float g_flt_51_627c04;
 // (0x537C90), credit -1.0 (0x532F10), then base destructor 0x434860.
 // Ownership fact: 0x532DC0 is the scalar deleting destructor that calls it.
 #include "game/C_vt61E328.hpp"
-#ifdef MATCHED_NATIVE
-class U_532EB0 {
-public:
-    char pad_00[0x1AC];
-    void RestoreMaster_537C90();
-    ~U_532EB0();
-};
-#else
 extern void sub_ThrowDummy();
 class U_532EB0 : public B532EB0 {
 public:
@@ -887,7 +879,6 @@ public:
     void RestoreMaster_537C90();
     ~U_532EB0();
 };
-#endif
 
 // 0x531470 — change the terrain under the building now, or defer it to
 // +0x248 while the tile is hidden from the viewing player.
@@ -2171,7 +2162,7 @@ void RGE_Static_Object::UpdateDamage_529870()
                 }
                 if (newIdx != oldIdx) {
                     if (newIdx > -1) {
-                        int g = ((T627094DamageGfx*)(S4781E0Entry*)master_08->damage_graphics_9c)[newIdx].field_00;
+                        PTRINT g = ((T627094DamageGfx*)(S4781E0Entry*)master_08->damage_graphics_9c)[newIdx].field_00;
                         if (g) {
                             switch (((T627094DamageGfx*)(S4781E0Entry*)master_08->damage_graphics_9c)[newIdx].field_05) {
                             case 2:
@@ -2197,7 +2188,7 @@ void RGE_Static_Object::UpdateDamage_529870()
                     }
                     if (oldIdx > -1) {
                         RGE_Master_Static_Object* w = master_08;
-                        int g = ((T627094DamageGfx*)(S4781E0Entry*)w->damage_graphics_9c)[oldIdx].field_00;
+                        PTRINT g = ((T627094DamageGfx*)(S4781E0Entry*)w->damage_graphics_9c)[oldIdx].field_00;
                         if (g) {
                             switch (((T627094DamageGfx*)(S4781E0Entry*)w->damage_graphics_9c)[oldIdx].field_05) {
                             case 2:

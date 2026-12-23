@@ -830,11 +830,11 @@ typedef int (*EJ_Cb4)(int, int, int, int);
 // fact functions below query through 0x741F60.
 class EJ_Info553 {
 public:
-    char pad_00[0x19c];
+    char pad_00[PAD(0x19c, 440)];
     struct Rec { int a, b, c, d; };
     Rec rec_19c[8];          // +0x19c per-player
     Rec rec_21c[8];          // +0x21c per-player
-    char pad_29c[0x11bc - 0x29c];
+    char pad_29c[PAD(0x11bc - 0x29c, 3976)];
     int f11bc;               // +0x11bc
     int f11c0;               // +0x11c0
     int f11c4;               // +0x11c4
@@ -1225,8 +1225,7 @@ class S412C30Obj;
 #include "engine-late/C_vt62D238.hpp"
 extern unsigned int g_path_flag_bit1_61D804;
 extern S413Rec* g_occ_buckets_772260[5];
-extern int g_occ_row_count_77225C;
-extern int* g_occ_pairs_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
+extern int g_occ_counts_77224c[5];
 #include "engine-late/C_occgrid.hpp"   // g_occ_grid_772278 unit occupancy grid
 extern OccGrid* g_occ_grid_772278;
 class RGE_Action_Object;
@@ -1314,9 +1313,8 @@ static inline RGE_Game_World* W419B20(RGE_Action_Object* u) { return u->owner_0c
 // +0xA0); then move 2 * speed (10 for a class-0x14 human player unit) the
 // other way, random when the sum is ~0, or toward the +0x16C home when it's
 // more than 5 away in mode 1 (slot +0x98).
-extern int g_occ_counts2_772250[5];
+extern int g_occ_counts_77224c[5];
 #include "sim/T586330Row.hpp"
-extern T586330Row* g_occ_rows_772264[5];
 
 class S417A40Obj;
 #include "app/S417A40Obj.hpp"   // S417A40Obj
@@ -3492,7 +3490,7 @@ void TRIBE_Player::SetStance_5A1370(int a1, int a2)
 }
 
 MATCH_FUNC(0x5A13A0)
-void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
+void TRIBE_Player::InitAI_5A13A0(PTRINT a1, char* plan, char* rules, int a4, int a5)
 {
     char path[224];
     char rname[224];

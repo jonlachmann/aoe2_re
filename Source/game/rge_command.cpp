@@ -293,10 +293,10 @@ struct TCmdPlayerSet {            // player settings command (0x43D210)
 // Command layout compared by 0x43D310 (kinds 0/2/3: target, count, point, ids).
 struct TCmdSame {
     unsigned char kind_00;
-    char pad_01[PAD(3, 7)];
-    PTRINT a_04;
+    char pad_01[3];
+    int a_04;
     unsigned char count_08;
-    char pad_09[PAD(3, 7)];
+    char pad_09[3];
     float x_0c;
     float y_10;
     int ids_14[1];

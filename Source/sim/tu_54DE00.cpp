@@ -982,11 +982,12 @@ void __cdecl sub_54F1A0(int a1, int a2)
     ((T7409E4Ai*)g_ai_build_7409E4)->M_562F00(a1 - 1, a2);
 }
 
+extern int g_ej_740b58[256];
 MATCH_FUNC(0x54F1C0)
 void Set_54F1C0(int index, int value)
 {
     if (index >= 1 && index <= 0x100)
-        g_ai_set_values_740b54[index] = value;
+        (g_ej_740b58 - 1)[index] = value;   // goal ids start at 1
 }
 
 MATCH_FUNC(0x54F1E0)

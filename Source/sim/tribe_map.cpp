@@ -39,7 +39,7 @@ public:
 // vtable 0x62B308.
 class C_vt62B308_599570 : public C_vt62B308_Base {
 public:
-    C_vt62B308_599570(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8);
+    C_vt62B308_599570(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8);
     virtual void vslot_00();
 };
 
@@ -414,7 +414,7 @@ TRIBE_Map* TRIBE_Map::D_599550(int flags)
 }
 
 MATCH_FUNC(0x599570)
-C_vt62B308_599570::C_vt62B308_599570(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8)
+C_vt62B308_599570::C_vt62B308_599570(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8)
     : C_vt62B308_Base(a1, a3, a4, a5, a6, a7, a8)
 {
 }

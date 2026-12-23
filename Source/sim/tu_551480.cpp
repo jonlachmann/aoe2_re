@@ -107,11 +107,11 @@ typedef int (*EJ_Cb4)(int, int, int, int);
 // fact functions below query through 0x741F60.
 class EJ_Info553 {
 public:
-    char pad_00[0x19c];
+    char pad_00[PAD(0x19c, 440)];
     struct Rec { int a, b, c, d; };
     Rec rec_19c[8];          // +0x19c per-player
     Rec rec_21c[8];          // +0x21c per-player
-    char pad_29c[0x11bc - 0x29c];
+    char pad_29c[PAD(0x11bc - 0x29c, 3976)];
     int f11bc;               // +0x11bc
     int f11c0;               // +0x11c0
     int f11c4;               // +0x11c4
@@ -303,7 +303,7 @@ extern int g_ai_game_val_5BB150_741f7c;
 
 // sub_5562A0 (VA 0x5562A0) - cdecl: whether global table 0x740B54[id]
 // equals the second arg, for id in [1,0x100].
-extern int g_ai_set_values_740b54[];
+extern int g_ej_740b58[256];
 
 // 0x5566D0 — AI script fact: entry (current player id +0x9C, b) of the
 // 0x741F58 table (0x411B40).
@@ -1889,7 +1889,7 @@ extern "C" int __cdecl sub_5562A0(int id, int v)
 {
     if (id < 1 || id > 0x100)
         return 0;
-    return g_ai_set_values_740b54[id] == v;
+    return (g_ej_740b58 - 1)[id] == v;
 }
 
 MATCH_FUNC(0x5562D0)

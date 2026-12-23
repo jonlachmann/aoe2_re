@@ -136,7 +136,7 @@ void S5BE940::Save_5BDFB0(int fd)
 #include "app/C_vt61CE24.hpp"
 #include "globals.hpp"
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
-typedef int (__cdecl* Sprintf3_5BE0A0)(char* dst, char* fmt, int a);
+typedef int (__cdecl* Sprintf3_5BE0A0)(char* dst, char* fmt, PTRINT a);
 // local view kept: the master's +0x24 create slot (TB5Proto has no vtable) and
 // the unit AI's +0x54 slot (T61CE24AI has none modelled)
 class T5BE0A0Master { public: virtual void V00(); virtual void V04(); virtual void V08();

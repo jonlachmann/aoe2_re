@@ -7,7 +7,7 @@ public:
     VD10(a) VD10(b) VD10(c) VD10(d) VD10(e) VD10(f) VD10(g) VD10(h)
     virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c();
     virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c();
-    virtual void Queue_160(int a, int b, int c, float d, float e, int f, int g);   // +0x160
+    virtual void Queue_160(int a, int b, int c, float d, float e, PTRINT f, int g);   // +0x160
     char pad_04[0x74 - 4];
     T58B050Tech** techs_74;       // +0x74
     char pad_78[PAD(0x3aa - 0x78, 1050)];

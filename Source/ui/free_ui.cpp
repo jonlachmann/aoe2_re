@@ -17,7 +17,7 @@
 // the matched 0x4927C0 forwarder. Each entry reads the source directly (no
 // locals) so VC6 interleaves the integer copies with the fchs/fst chain.
 extern float g_view_scale_621ddc[3];   // view scale x, y, z
-extern float g_view_scale_table_653290[24];  // derived scale table
+extern float g_trace_dirs_653270[32];       // 16 directions (0x4927C0 fills the last 12)
 
 // 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
 // [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
@@ -121,30 +121,30 @@ void sub_4927C0()
 MATCH_FUNC(0x4927D0)
 void sub_4927D0()
 {
-    g_view_scale_table_653290[0] = g_view_scale_621ddc[0];
-    g_view_scale_table_653290[1] = g_view_scale_621ddc[0];
-    g_view_scale_table_653290[2] = g_view_scale_621ddc[0];
-    g_view_scale_table_653290[3] = -g_view_scale_621ddc[0];
-    g_view_scale_table_653290[4] = -g_view_scale_621ddc[0];
-    g_view_scale_table_653290[5] = -g_view_scale_621ddc[0];
-    g_view_scale_table_653290[6] = -g_view_scale_621ddc[0];
-    g_view_scale_table_653290[7] = g_view_scale_621ddc[0];
-    g_view_scale_table_653290[8] = g_view_scale_621ddc[1];
-    g_view_scale_table_653290[9] = g_view_scale_621ddc[2];
-    g_view_scale_table_653290[10] = g_view_scale_621ddc[2];
-    g_view_scale_table_653290[11] = g_view_scale_621ddc[1];
-    g_view_scale_table_653290[12] = g_view_scale_621ddc[2];
-    g_view_scale_table_653290[13] = -g_view_scale_621ddc[1];
-    g_view_scale_table_653290[14] = g_view_scale_621ddc[2];
-    g_view_scale_table_653290[15] = -g_view_scale_621ddc[1];
-    g_view_scale_table_653290[16] = -g_view_scale_621ddc[1];
-    g_view_scale_table_653290[17] = -g_view_scale_621ddc[2];
-    g_view_scale_table_653290[18] = -g_view_scale_621ddc[2];
-    g_view_scale_table_653290[19] = -g_view_scale_621ddc[1];
-    g_view_scale_table_653290[20] = -g_view_scale_621ddc[2];
-    g_view_scale_table_653290[21] = g_view_scale_621ddc[1];
-    g_view_scale_table_653290[22] = -g_view_scale_621ddc[1];
-    g_view_scale_table_653290[23] = g_view_scale_621ddc[2];
+    g_trace_dirs_653270[8] = g_view_scale_621ddc[0];
+    g_trace_dirs_653270[9] = g_view_scale_621ddc[0];
+    g_trace_dirs_653270[10] = g_view_scale_621ddc[0];
+    g_trace_dirs_653270[11] = -g_view_scale_621ddc[0];
+    g_trace_dirs_653270[12] = -g_view_scale_621ddc[0];
+    g_trace_dirs_653270[13] = -g_view_scale_621ddc[0];
+    g_trace_dirs_653270[14] = -g_view_scale_621ddc[0];
+    g_trace_dirs_653270[15] = g_view_scale_621ddc[0];
+    g_trace_dirs_653270[16] = g_view_scale_621ddc[1];
+    g_trace_dirs_653270[17] = g_view_scale_621ddc[2];
+    g_trace_dirs_653270[18] = g_view_scale_621ddc[2];
+    g_trace_dirs_653270[19] = g_view_scale_621ddc[1];
+    g_trace_dirs_653270[20] = g_view_scale_621ddc[2];
+    g_trace_dirs_653270[21] = -g_view_scale_621ddc[1];
+    g_trace_dirs_653270[22] = g_view_scale_621ddc[2];
+    g_trace_dirs_653270[23] = -g_view_scale_621ddc[1];
+    g_trace_dirs_653270[24] = -g_view_scale_621ddc[1];
+    g_trace_dirs_653270[25] = -g_view_scale_621ddc[2];
+    g_trace_dirs_653270[26] = -g_view_scale_621ddc[2];
+    g_trace_dirs_653270[27] = -g_view_scale_621ddc[1];
+    g_trace_dirs_653270[28] = -g_view_scale_621ddc[2];
+    g_trace_dirs_653270[29] = g_view_scale_621ddc[1];
+    g_trace_dirs_653270[30] = -g_view_scale_621ddc[1];
+    g_trace_dirs_653270[31] = g_view_scale_621ddc[2];
 }
 
 MATCH_FUNC(0x499BA0)

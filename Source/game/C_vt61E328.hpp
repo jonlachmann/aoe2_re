@@ -47,7 +47,7 @@ public:
     virtual void TrackVis_06C();
     virtual void Kill_070();
     virtual void ZeroHp_074();
-    virtual void Damage_078(int a1, int a2, float a3, void* a4, int a5, int a6); // +0x78
+    virtual void Damage_078(int a1, PTRINT a2, float a3, void* a4, PTRINT a5, int a6); // +0x78
     virtual float Sum_07C(int a1, PTRINT a2, float a3, void* a4, RGE_Combat_Object* a5); // +0x7C
     virtual void Turn_80();
     virtual void IsReloaded_084();
@@ -217,7 +217,7 @@ public:
     virtual void PrependAction_314();
     virtual void SetAction_318(void* task); // +0x318
     virtual void AppendAction_31C();
-    virtual int MakeTask_320(RGE_Combat_Object* t, float x, float y, float z, int a5); // +0x320
+    virtual PTRINT MakeTask_320(RGE_Combat_Object* t, float x, float y, float z, int a5); // +0x320
     virtual void NotifyAI_324();
     virtual void Init_328();
     virtual void Make_32C();
@@ -265,7 +265,7 @@ public:
     char pad_17c[PAD(0x1c4 - 0x17c, 96)];
     RGE_Combat_Object* inner_1C4;        // +0x1C4
 
-    void Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5, int a6); // 0x4355E0 (slot +0x78)
+    void Damage_4355E0(int a1, PTRINT a2, float a3, void* a4, RGE_Combat_Object* a5, int a6); // 0x4355E0 (slot +0x78)
     float Armor_4356F0(int n, struct TMasterAttack* atk, float mult, PTRINT a4, PTRINT a5);    // 0x4356F0
     void OrderAttack_436220(int a, int b);
     int Init_407E80(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
@@ -290,7 +290,7 @@ public:
     void M_52AE50(PTRINT a1, int a2);
     void SetType_434BF0(PTRINT a);
     bool Area_434CB0(float x, float y, float z, PTRINT a4, RGE_Combat_Object* skip, RGE_Combat_Object* a6); // 0x434CB0 area damage
-    bool HitTarget_4354E0(RGE_Combat_Object* target, int a2, float a3, float a4, float a5, float a6);
+    bool HitTarget_4354E0(RGE_Combat_Object* target, PTRINT a2, float a3, float a4, float a5, float a6);
     void Retype_435DF0(RGE_Combat_Object* a1);
     void Attach_435A50(PTRINT a1, int a2);
     float M_436BA0(RGE_Combat_Object* target);

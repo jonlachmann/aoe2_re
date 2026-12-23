@@ -291,6 +291,6 @@ public:
     RGE_Game_World* D_5E2CD0(int flags);   // 0x5E2CD0 scalar deleting dtor
     char GetGameState_5E68D0();                 // 0x5E68D0 game_state_29
     void LoadEntries_5E4380(int arg);            // 0x5E4380 slot +0x34 with arg
-    void M_5E3BE0(int a, int b, int c, int d);   // 0x5E3BE0 map_34 slot +0x08
+    void M_5E3BE0(PTRINT a, PTRINT b, PTRINT c, PTRINT d);   // 0x5E3BE0 map_34 slot +0x08
     void M_5E7CB0(int a1);
 };

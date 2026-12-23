@@ -235,7 +235,7 @@ class T546CC0Sites { public: RGE_Action_Object* NearestReachable_49A6F0(int type
 class T546CC0Garrison {
 public:
     virtual void s00();
-    virtual int Accept_04(RGE_Action_Object* o, void* master, RGE_Action_Object* t, float x, float y, float a6, int a7, int a8);
+    virtual PTRINT Accept_04(RGE_Action_Object* o, void* master, RGE_Action_Object* t, float x, float y, float a6, int a7, int a8);
 };
 #include "ui/C_vt620C7C.hpp"   // folded: T546CC0Master
 #include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
@@ -245,7 +245,7 @@ MATCH_FUNC(0x546CC0)
 char TRIBE_Action_Make_Obj::Finish_546CC0()
 {
     RGE_Action_Object* obj;
-    if (!Make_546FF0((int*)&obj)) {
+    if (!Make_546FF0((PTRINT*)&obj)) {
         SetState_4015F0(10);
         g_game_6645c4->Notify_40(0x68, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
         return 0;
@@ -307,7 +307,7 @@ class T546FF0Type {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06();
-    virtual int Make_1C(T628B7CPlayer* owner, float x, float y, float z);   // +0x1C
+    virtual PTRINT Make_1C(T628B7CPlayer* owner, float x, float y, float z);   // +0x1C
 };
 class T546FF0Unit {
 public:
@@ -318,7 +318,7 @@ public:
     char Spot_532030(T546FF0Type* t, float* x, float* y);
 };
 MATCH_FUNC(0x546FF0)
-char TRIBE_Action_Make_Obj::Make_546FF0(int* out)
+char TRIBE_Action_Make_Obj::Make_546FF0(PTRINT* out)
 {
     int id = type_40;
     if (id == 0x53 && rand_5FCA45() % 100 >= 50)

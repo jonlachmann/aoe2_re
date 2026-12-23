@@ -3,6 +3,7 @@
 
 `(View*)object`: both describe the same memory, so a field at the same 32-bit offset must be at the
 same native offset. clang's AST gives the casts, view_pads.py the layouts.
+A second list: casts between the address of a pointer and the address of an int, which read or write half of it.
   check_casts.py [FILTER]     # FILTER: part of a class or file name
 Each line is a pair, the first differing field, the number of differing fields and one place.
 A cast to a base class part or to an unrelated type sharing the first bytes can be harmless: judge.
@@ -23,10 +24,36 @@ CAST = re.compile(r"^([ |`-]*)(?:CStyleCastExpr|CXXReinterpretCastExpr|CXXStatic
 TY = re.compile(r"^[ |`-]*\w+ \S+ <[^>]*>.*? " + T)
 
 
+HALF = []
+PP = re.compile(r"^([ |`-]*)CStyleCastExpr \S+ <([^>]*)>.*? '([^']*)'(?::'[^']*')? .*<BitCast")
+QT = re.compile(r"^[ |`-]*\w+ \S+ <[^>]*>.*? '([^']*)'(?::'([^']*)')?")
+INTS = ("int *", "unsigned int *", "const int *", "long *", "unsigned long *")
+
+
+def halves(p, lines):
+    out, line = [], 0
+    for i, l in enumerate(lines):
+        k = re.search(r"(?:line|\.cpp|\.hpp):(\d+):\d+", l)
+        if k:
+            line = int(k[1])
+        m = PP.match(l)
+        if not m or i + 1 >= len(lines):
+            continue
+        t = QT.match(lines[i + 1])
+        if not t:
+            continue
+        a, b = t[2] or t[1], m[3]
+        dbl = lambda x: x.endswith("**") or x == "PTRINT *"
+        if dbl(a) and b in INTS[:3] or a in INTS[:3] and dbl(b):
+            out.append("%s:%d  %s as %s" % (os.path.relpath(p, V.R), line, a, b))
+    return out
+
+
 def one(p):
     r = subprocess.run(["clang++", "-x", "c++", "-std=c++98", "-w", "-fms-extensions", "-fsyntax-only", "-ferror-limit=0", "-fno-color-diagnostics"]
                        + V.INC + ["-I" + os.path.dirname(p)] + V.G64 + ["-Xclang", "-ast-dump", p], capture_output=True, cwd=V.R)
     lines = r.stdout.decode("latin1").split("\n")
+    HALF.extend(halves(p, lines))
     pairs, line = {}, 0
     for i, l in enumerate(lines):
         k = re.search(r"(?:line|\.cpp|\.hpp):(\d+):\d+", l)
@@ -70,6 +97,9 @@ def main():
     out = ["%s -> %s: %d, %s  (%s)" % (a, b, n, s, w) for (a, b), (n, s, w) in sorted(seen.items()) if flt in a + b + w]
     print("\n".join(out))
     print(len(out), "pairs of classes with differing layouts")
+    half = sorted(h for h in set(HALF) if flt in h)
+    print("\n".join(half))
+    print(len(half), "casts between pointer and int storage")
 
 
 if __name__ == "__main__":

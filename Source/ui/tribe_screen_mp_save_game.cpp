@@ -189,8 +189,8 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 typedef int (__cdecl *Sprintf3_5002D0)(char* dst, const char* fmt, char* a, char* b);
 struct T5002D0Find {
     unsigned attrib;
-    long time_create, time_access, time_write;
-    unsigned long size;
+    int time_create, time_access, time_write;
+    unsigned int size;
     char name[260];
 };
 MATCH_FUNC(0x5002D0)

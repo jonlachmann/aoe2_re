@@ -5,6 +5,6 @@
 class Handler530460 {
 public:
     virtual void v00();
-    virtual int Vt_04(RGE_Action_Object* u, class Master530460* m, RGE_Action_Object* t, float x, float y,
+    virtual PTRINT Vt_04(RGE_Action_Object* u, class Master530460* m, RGE_Action_Object* t, float x, float y,
                       float a6, int a7, int a8);                     // +0x04
 };
