@@ -433,6 +433,7 @@ done2:
 // 2026-12-23 wave 11 (5): `if (m > 0.0f) { ..; return 6; } fail: return 5;` gives the Base_418880 arm its own epilogue
 // (blk 2), but the fail block then lands at the end (448 vs 425 bytes), so not applied. All 16 goto fail / return 5
 // flips on both layouts and 27 `return 6` / goto / result-variable flips: no form has both.
+// 2026-12-23 wave 11 round 2 (5): a search hit at 4 scaled m for y before x used it (different result): rejected.
 WIP_FUNC(0x586820)
 int TribeMonkUnitAIModule::Update_586820(int a)
 {

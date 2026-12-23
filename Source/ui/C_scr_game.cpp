@@ -3137,6 +3137,10 @@ int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int
 // team stores with full chains 17 (mode still CSE'd into ecx), with the mode pointer 8; prioscan, guided_search: no.
 // 2026-12-23 wave 11 (8): the mode tests as else-ifs, switch, log pointer or full chain, in both store orders: 8..51.
 // Joint grid of 309 bodies (mode, store order, locals, dispatch forms): 8.
+// 2026-12-23 wave 11 round 2 (8): the mode reloads are register pressure, not aliasing: the matched sibling 0x4E45C0 has the
+// same table and keeps mode in ecx because its team is in a register. Here the CSE temp gets none (eax log, ecx game_1200,
+// edx the constant 1, team in memory) and is folded back to memory. Out-param inline getters (pointer / reference, if /
+// else-if / switch), team stores through a pointer, a getter per test: 13..69.
 WIP_FUNC(0x4DD780)
 int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
 {

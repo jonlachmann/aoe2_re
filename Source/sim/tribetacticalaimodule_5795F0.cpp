@@ -2633,6 +2633,9 @@ void TribeTacticalAIModule::EndAttackDelay_580680(int id)
 // 2026-12-23 wave 11 (24 -> 18): the best tile is an int[2] (best_xy), [0] initialised first: store order exact. Left: case 5
 // is its own `lea ecx,[eax+ebp]` block in the original, ours cross-jumps it into case 6 (one rr pick less). Grid of 300
 // bodies: per-case spelling and order, y locals, continue guards, no accessor: 18.
+// 2026-12-23 wave 11 round 2 (18): case 5 is `lea ecx,[eax+ebp]` in its own block in the original; ours is `add eax,ebp` and
+// tail-merges. 1440 joint spellings of the add cases (+=, r + xy, xy + r, through a local, from m->world, store order,
+// IsSet receiver) and a population search of 300 s: 18.
 WIP_FUNC(0x5806B0)
 int TribeTacticalAIModule::Locate_5806B0(int id, int* xy)
 {

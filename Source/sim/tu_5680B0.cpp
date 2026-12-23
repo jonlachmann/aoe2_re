@@ -1032,20 +1032,19 @@ static inline int Knows568DA0(Unit568DA0* p, Unit568DA0* o)
 // Left: frame slots and argument order at the Center_569C80 call. An own copy for either other `goto fail`: 139.
 // 2026-12-23 wave 11 (59 -> 56): the entry locals declared all12, water, sum, zone, first with the sum chained to 0;
 // t->f10 read without its accessor. Joint grid of 437 bodies (orders, sum type, time test, scopes, loops): 56.
-// 2026-12-23 wave 11 round 2 (56 -> 26): the all12 test through an inline Knows568DA0(u12, o): the original loads u12 into
-// edi once for both AI_52BDA0 calls and reads o->id_4 late, which also puts u12, all12 and sum in their slots. Left:
-// (1) the failed Center_569C80 call jumps to the shared fail block in the original; `goto fail` gives that but moves the
-// register phase (35); (2) at that call eax holds the -1 until five argument addresses are taken, ours stores zone and
-// first before (492 joint orders/spellings, inline wrappers with pointers or references: no change); (3) with (2) solved the
-// phase should be right everywhere. The `sub eax,900000` mentioned below is matched by now.
-WIP_FUNC(0x568DA0)   // 3599 vs 3611 B, logic complete; from +0x600 (track ring, candidate loop) only frame offsets and `add eax,-900000` (orig `sub eax,900000`; every spelling tried gives add); before that register roles: orig keeps g in esi only up to the static init (reloaded after), the 0x400 counter and j in ebp and no zero/one constant registers, and `this` in ebx across the shore x-loop (hit byte in memory); ours g in ebp, zero const in esi, hit in bl (tried: static as real C++ statics, j/x/y/o scopes, hit types, loop forms, permute 6x40)
+// 2026-12-23 wave 11 round 2 (56 -> 2): the all12 test through an inline Knows568DA0(u12, o) (the original loads u12 into edi
+// once for both AI_52BDA0 calls and reads o->id_4 late; that also puts u12, all12 and sum in their slots: 26), the failed
+// Center_569C80 call as `goto fail` (alone 35), and the unit count through its getter everywhere (2). Left: the game pointer
+// for GetObject_5EA420(first) in ecx, ours eax. 600 joint forms of that call, the result test and the entry locals: 2.
+// The `sub eax,900000` mentioned below is matched by now.
+WIP_FUNC(0x568DA0)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigned int start, int* found,
     int otherZone, int boat, int* ok)
 {
     #ifndef MATCHED_NATIVE
     if (!g)
         return 0;
-    if (!g->units_50 || g->count_f0 <= 0) {
+    if (!g->units_50 || AcG568DA0_1(g) <= 0) {
         Clr568DA0(&g->flags_1a0, 6);
         return 0;
     }
@@ -1069,11 +1068,8 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
         sum.x = 0;
         sum.y = 0;
         sum.z = 0;
-        if (!Center_569C80(g->units_50, g->count_f0, &water, &zone, (Vec569C80*)&sum, &all12, &first))
-        {
-            Clr568DA0(&g->flags_1a0, 6);
-            return 0;
-        }
+        if (!Center_569C80(g->units_50, AcG568DA0_1(g), &water, &zone, (Vec569C80*)&sum, &all12, &first))
+            goto fail;
         Unit568DA0* u12 = (Unit568DA0*)W568DA0()->GetObject_5EA420(first);
         if (g->f138 > 0) {
             for (int j = g->f138 - 1; j >= 0; j--) {
@@ -1188,7 +1184,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
     }
     {
         float best = 16.0f;
-        for (int k = 0; k < g->count_f0; k++) {
+        for (int k = 0; k < AcG568DA0_1(g); k++) {
             Unit568DA0* u = (Unit568DA0*)W568DA0()->GetObject_5EA420(g->units_50[k]);
             if (u && u->Radius_128() < best)
                 best = u->Radius_128();

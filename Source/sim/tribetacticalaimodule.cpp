@@ -2898,6 +2898,8 @@ static inline void SetPos_5787C0(T629C5CGroup* g, float x, float y, float z) { g
 static inline int Target_5787C0(T629C5CGroup* g) { return g->target_id_fc; }
 static inline int Type_5787C0(T629C5CGroup* g) { return g->type_48; }
 static inline int Ready_5787C0(T629C5CGroup* g, int ok) { if (g->count_f4 > g->count_f0) return 0; if (!ok && g->count_f0 > 1) return 0; if ((g_ai_group_ready_flag_629cf8 & g->flags_1a0.bits) > 0u) return 1; return 0; }
+// 2026-12-23 wave 11 round 2 (65): a search hit at 50 kept g->sub_f8 in a local across the `== 8` arm. Rejected: the original
+// reads [esi+0xf8] again for the `== 9` test, and that arm can end with `g = g->next_38`.
 WIP_FUNC(0x5787C0)
 void TribeTacticalAIModule::Groups_5787C0()
 {

@@ -954,6 +954,7 @@ float RGE_Action_Object::Diff_48CBC0(RGE_Action_Object* t, float x, float y)
 // 2026-12-23 wave 11 (11 -> 9): the rate-0 arm wraps with if / else if and one shared Sync call. Left: the original computes
 // the step (6.28 / n) before the `d < 0` jump and uses `fsubr` / `fadd`; ours recomputes it per arm. Two joint grids (500
 // bodies: step as double/float local, ternaries, second Diff in its own local, n and guard forms): 9.
+// 2026-12-23 wave 11 round 2 (9): population search of 240 s with joint edits: 9.
 WIP_FUNC(0x48CC70)
 bool RGE_Action_Object::Turn_48CC70(RGE_Action_Object* t, float x, float y)
 {
@@ -1916,6 +1917,8 @@ int RGE_Action_Object::SetPath_48EEB0(void* pts, int a2, int a3, int mode)
 // an inner q local and reusing n for count-1 don't change it.
 // 2026-12-23 wave 11 (34): np filled through a local, inverted null test, the Set_4A6AC0 tail written out per arm, n
 // reused for the last index, np = 0 at three places: 34..99.
+// 2026-12-23 wave 11 round 2 (34): 1500 whole-body forms (np init place, n type, guard shape, world local, call written per
+// mode arm, store order): 34. A search hit at 22 narrowed a3 to short: rejected.
 WIP_FUNC(0x48EFC0)
 int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
 {
