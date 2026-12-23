@@ -1278,187 +1278,187 @@ void RGE_Master_Static_Object::SaveAll_479B10(int fd)
 // Caching it in a local gives 148 and the right colouring, but that is one read, not the binary's four: rejected.
 // The master height is an x87 value from its load on (fld, fcom); a float local is copied through an integer
 // register here, a double local keeps it on the stack but compares against 8-byte constants.
+// 2026-12-23 wave 12, agent Q (221 -> 173): rewritten blind a second time. The terrain byte is compared as an unsigned char, the
+// range test nests the body, and the master height is a double local with float compares, which keeps it on the x87 stack (fld,
+// fcom, fstp st) like the original. No behaviour difference to the old body or the binary. Left: `this` in ebx, bx0/bx1 in
+// ebp/ebx and `map` spilled over the perimeter (here esi, ebx, ebp), and 1.0 is loaded as a dword (a qword here).
+// Rejected: 151 with bottom as char (cuts the coordinate) and foundation_a_60 tested twice (not in the binary).
 WIP_FUNC(0x47A080)
 char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
                                                      char check_visible, char check_terrain, int unused6,
                                                      char use_alt_radius, char ignore_height, char check_objects,
                                                      S47A080Obj* skip, int unused11)
 {
-    S47A080Map* map = ((S47A080Map*)player->world_8C->map_34);
-    float* tbl = ((float**)player->world_8C->tbl_60)[terrain_table_6E];
-    float sx, sy;
+    S47A080Map* map = (S47A080Map*)player->world_8C->map_34;
+    float* terrain_ok = (float*)player->world_8C->tbl_60[terrain_table_6E];
+    float rx, ry;
     if (use_alt_radius) {
-        sx = alt_radius_x_64;
-        sy = alt_radius_y_68;
+        rx = alt_radius_x_64;
+        ry = alt_radius_y_68;
     } else {
-        sx = radius_x_34;
-        sy = radius_y_38;
+        rx = radius_x_34;
+        ry = radius_y_38;
     }
-    float x0 = x - sx;
-    float y0 = y - sy;
-    float x1 = sx + x - 0.001f;
-    float y1 = sy + y - 0.001f;
-    if (x0 < 0.0f || map->width_08 <= x1 || y0 < 0.0f || map->height_0C <= y1)
-        return 7;
-    short tx0 = (short)x0;
-    short tx1 = (short)x1;
-    short ty0 = (short)y0;
-    short ty1 = (short)y1;
-    short xa, xb, ya, yb;
-    if (foundation_a_60 < 0 && foundation_b_62 < 0) {
-        xa = tx0;
-        ya = ty0;
-        xb = tx1;
-        yb = ty1;
-    } else {
-        short yy = (short)y;
-        short xx = (short)x;
-        short t = map->rows_8E8C[yy][xx].terrain_05;
-        if (t != foundation_a_60 && t != foundation_b_62)
-            return 1;
-        xa = xx;
-        xb = xa;
-        ya = yy;
-        yb = ya;
-    }
-    char found_a = 0;
-    char found_b = 0;
-    if (border_terrain_a_5C >= 0 || border_terrain_b_5E >= 0) {
-        short left = xa - 1;
-        short i;
-        short top = ya - 1;
-        if (top >= 0)
-            for (i = xa; i <= xb; i++) {
-                short t = map->rows_8E8C[top][i].terrain_05;
-                if (t == border_terrain_a_5C)
-                    found_a = 1;
-                if (t == border_terrain_b_5E)
-                    found_b = 1;
-            }
-        short right = xb + 1;
-        if (right < map->width_08)
-            for (i = ya; i <= yb; i++) {
-                short t = map->rows_8E8C[i][right].terrain_05;
-                if (t == border_terrain_a_5C)
-                    found_a = 1;
-                if (t == border_terrain_b_5E)
-                    found_b = 1;
-            }
-        short bottom = yb + 1;
-        if (bottom < map->height_0C)
-            for (i = xb; i >= xa; i--) {
-                short t = map->rows_8E8C[bottom][i].terrain_05;
-                if (t == border_terrain_a_5C)
-                    found_a = 1;
-                if (t == border_terrain_b_5E)
-                    found_b = 1;
-            }
-        if (left >= 0)
-            for (i = yb; i >= ya; i--) {
-                short t = map->rows_8E8C[i][left].terrain_05;
-                if (t == border_terrain_a_5C)
-                    found_a = 1;
-                if (t == border_terrain_b_5E)
-                    found_b = 1;
-            }
-        if (!found_a && !found_b)
-            return 1;
-    }
-    char visible = 0;
-    short elev = map->rows_8E8C[ty1][tx0].elevation_06;
-    short elev_lo = elev - 1;
-    short elev_hi = elev + 1;
-    short cx, cy;
-    for (cx = tx0; cx <= tx1; cx++) {
-        for (cy = ty0; cy <= ty1; cy++) {
-            if (id_10 != 0x299 && id_10 != 0x29a) {
-                if (id_10 == 0x2a1 || id_10 == 0x2a2) {
-                    if (tx1 - cx != cy - ty0)
-                        continue;
+    float fleft = x - rx;
+    float ftop = y - ry;
+    float fright = rx + x - 0.001f;
+    float fbottom = ry + y - 0.001f;
+    if (fleft >= 0.0f && fright < map->width_08 && ftop >= 0.0f && fbottom < map->height_0C) {
+        short x0 = (short)fleft;
+        short x1 = (short)fright;
+        short y0 = (short)ftop;
+        short y1 = (short)fbottom;
+        short by0, by1, bx0, bx1;
+        short i, j;
+        if (foundation_a_60 < 0 && foundation_b_62 < 0) {
+            bx0 = x0;
+            bx1 = x1;
+            by0 = y0;
+            by1 = y1;
+        } else {
+            short ty = (short)y;
+            short tx = (short)x;
+            short terrain = map->rows_8E8C[ty][tx].terrain_05;
+            if (terrain != foundation_a_60 && terrain != foundation_b_62)
+                return 1;
+            bx0 = tx;
+            bx1 = bx0;
+            by0 = ty;
+            by1 = by0;
+        }
+        char found_a = 0;
+        char found_b = 0;
+        if (border_terrain_a_5C >= 0 || border_terrain_b_5E >= 0) {
+            short left = bx0 - 1;
+            short top = by0 - 1;
+            unsigned char t;
+            if (top >= 0) {
+                for (i = bx0; i <= bx1; i++) {
+                    t = map->rows_8E8C[top][i].terrain_05;
+                    if (t == border_terrain_a_5C)
+                        found_a = 1;
+                    if (t == border_terrain_b_5E)
+                        found_b = 1;
                 }
-            } else {
-                if (cx - tx0 != cy - ty0)
+            }
+            short right = bx1 + 1;
+            if (right < map->width_08) {
+                for (i = by0; i <= by1; i++) {
+                    t = map->rows_8E8C[i][right].terrain_05;
+                    if (t == border_terrain_a_5C)
+                        found_a = 1;
+                    if (t == border_terrain_b_5E)
+                        found_b = 1;
+                }
+            }
+            short bottom = by1 + 1;
+            if (bottom < map->height_0C) {
+                for (i = bx1; i >= bx0; i--) {
+                    t = map->rows_8E8C[bottom][i].terrain_05;
+                    if (t == border_terrain_a_5C)
+                        found_a = 1;
+                    if (t == border_terrain_b_5E)
+                        found_b = 1;
+                }
+            }
+            if (left >= 0) {
+                for (i = by1; i >= by0; i--) {
+                    t = map->rows_8E8C[i][left].terrain_05;
+                    if (t == border_terrain_a_5C)
+                        found_a = 1;
+                    if (t == border_terrain_b_5E)
+                        found_b = 1;
+                }
+            }
+            if (found_a == 0 && found_b == 0)
+                return 1;
+        }
+        char visible = 0;
+        short elevation = map->rows_8E8C[y1][x0].elevation_06;
+        short low = elevation - 1;
+        short high = elevation + 1;
+        for (i = x0; i <= x1; i++) {
+            for (j = y0; j <= y1; j++) {
+                if (id_10 != 0x299 && id_10 != 0x29a) {
+                    if ((id_10 == 0x2a1 || id_10 == 0x2a2) && x1 - i != j - y0)
+                        continue;
+                } else if (i - x0 != j - y0)
                     continue;
-            }
-            if (tbl[map->rows_8E8C[cy][cx].terrain_05] <= 0.05f)
-                return 2;
-            if (check_visible) {
-                if (g_game_6645c4->gameMode_1D8 == 7 || player->visible_88->Get_5DDB50(cx, cy))
-                    visible = 1;
-            }
-            if (check_terrain) {
-                short kind = map->rows_8E8C[cy][cx].kind_04;
-                short el = map->rows_8E8C[cy][cx].elevation_06;
-                switch (terrain_mode_6C) {
-                case 3:
-                    if (cx == tx0 || cy == ty1) {
-                        if (el < elev_lo || el > elev_hi)
+                if (terrain_ok[map->rows_8E8C[j][i].terrain_05] <= 0.05f)
+                    return 2;
+                if (check_visible) {
+                    if (g_game_6645c4->gameMode_1D8 == 7 || player->visible_88->Get_5DDB50(i, j))
+                        visible = 1;
+                }
+                if (check_terrain) {
+                    short slope = map->rows_8E8C[j][i].kind_04;
+                    short level = map->rows_8E8C[j][i].elevation_06;
+                    switch (terrain_mode_6C) {
+                    case 3:
+                        if ((i == x0 || j == y1) && (level < low || level > high))
                             return 3;
+                        break;
+                    case 2:
+                        if (slope != 0)
+                            return 3;
+                        break;
+                    case 1:
+                        if (slope != 0 && slope != 5 && slope != 7 && slope != 6 && slope != 8)
+                            return 3;
+                        break;
                     }
-                    break;
-                case 2:
-                    if (kind != 0)
-                        return 3;
-                    break;
-                case 1:
-                    if (kind != 0 && kind != 5 && kind != 7 && kind != 6 && kind != 8)
-                        return 3;
-                    break;
                 }
             }
         }
-    }
-    if (check_visible == 1 && !visible)
-        return 5;
-    if (sx <= 0.0f && sy <= 0.0f)
-        return 0;
-    tx0 = (short)(x - 8.0f);
-    ty0 = (short)(y - 8.0f);
-    tx1 = (short)(x + 8.0f);
-    ty1 = (short)(y + 8.0f);
-    if (tx0 < 0)
-        tx0 = 0;
-    if (tx1 >= map->width_08)
-        tx1 = map->width_08 - 1;
-    if (ty0 < 0)
-        ty0 = 0;
-    if (ty1 >= map->height_0C)
-        ty1 = map->height_0C - 1;
-    if (id_10 == 0x3b)
-        height_3c = 1.0f;
-    if (check_objects && (ignore_height || height_3c > 0.0f)) {
-        for (cy = ty0; cy <= ty1; cy++) {
-            S47A080Tile* t = &map->rows_8E8C[cy][tx0];
-            for (cx = tx0; cx <= tx1; t++, cx++) {
-                if (t->obj_count_0D) {
-                    int n = t->obj_count_0D;
-                    for (int k = 0; k < n; k++) {
-                        S47A080Obj* o = t->objs_14[k];
-                        if (o == skip)
-                            continue;
-                        if (o->state_48 >= 7)
-                            continue;
-                        {
+        if (check_visible == 1 && !visible)
+            return 5;
+        if (rx <= 0.0f && ry <= 0.0f)
+            return 0;
+        x0 = (short)(x - 8.0f);
+        y0 = (short)(y - 8.0f);
+        x1 = (short)(x + 8.0f);
+        y1 = (short)(y + 8.0f);
+        if (x0 < 0)
+            x0 = 0;
+        if (x1 >= map->width_08)
+            x1 = map->width_08 - 1;
+        if (y0 < 0)
+            y0 = 0;
+        if (y1 >= map->height_0C)
+            y1 = map->height_0C - 1;
+        if (id_10 == 0x3b)
+            height_3c = 1.0f;
+        if (check_objects && (ignore_height || height_3c > 0.0f)) {
+            for (j = y0; j <= y1; j++) {
+                S47A080Tile* tile = &map->rows_8E8C[j][x0];
+                for (i = x0; i <= x1; tile++, i++) {
+                    if (tile->obj_count_0D) {
+                        for (int k = 0; k < tile->obj_count_0D; k++) {
+                            S47A080Obj* o = tile->objs_14[k];
+                            if (o == skip)
+                                continue;
+                            if (o->state_48 >= 7)
+                                continue;
                             RGE_Master_Moving_Object* m = o->master_08;
-                            if (m->can_be_built_on_53 != 1) {
-                                float mrx = m->radius_x_34;
-                                float mry = m->radius_y_38;
-                                float mh = (m->id_10 == 0x3b || (cls_16 == 0xf && m->cls_16 == 0x31) ||
-                                            (m->height_3c == 0.0f && m->type_04 == 0x50 && m->id_10 != 0x32))
-                                               ? 1.0f
-                                               : m->height_3c;
-                                if (mrx > 0.0f && mry > 0.0f && mh > 0.0f && height_3c > 0.0f) {
-                                    float dx = o->x_38 - x;
-                                    float dy = o->y_3C - y;
-                                    if (dy < 0.0f)
-                                        dy = -dy;
-                                    if (dx < 0.0f)
-                                        dx = -dx;
-                                    if (dx < mrx + sx && dy < mry + sy) {
-                                        if (out_id)
-                                            *out_id = o->id_04;
-                                        return 6;
-                                    }
+                            if (m->can_be_built_on_53 == 1)
+                                continue;
+                            float orx = m->radius_x_34;
+                            float ory = m->radius_y_38;
+                            double oh = m->height_3c;
+                            if (m->id_10 == 0x3b || (cls_16 == 0xf && m->cls_16 == 0x31)
+                                || ((float)oh == 0.0f && m->type == 0x50 && m->id_10 != 0x32))
+                                oh = 1.0f;
+                            if (orx > 0.0f && ory > 0.0f && (float)oh > 0.0f && height_3c > 0.0f) {
+                                float dx = o->x_38 - x;
+                                float dy = o->y_3C - y;
+                                if (dy < 0.0f)
+                                    dy = -dy;
+                                if (dx < 0.0f)
+                                    dx = -dx;
+                                if (dx < orx + rx && dy < ory + ry) {
+                                    if (out_id)
+                                        *out_id = o->id_04;
+                                    return 6;
                                 }
                             }
                         }
@@ -1466,8 +1466,9 @@ char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, floa
                 }
             }
         }
+        return 0;
     }
-    return 0;
+    return 7;
 }
 
 MATCH_FUNC(0x47A910)
