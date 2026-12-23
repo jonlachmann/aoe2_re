@@ -691,22 +691,10 @@ int TRIBE_Main_View::Slot36_5DF7A0(int a, int b, int c, int d)
 #define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
 #endif
 #ifndef MATCHED_NATIVE
-// WIP (full size, 3 local diffs): (1) case 15's Pick argument loads rotate
-// (orig player in edx / pick in ecx, ours ecx / eax); (2) the `out` (+0x17C)
-// spill store lands at its definition, the orig stores it in the 0x50 arm
-// (defining it there instead makes SP5 cross-jump case 9's code-9 tail into
-// case 15's); (3) the rider base is `mov ebp,[f178]; add ebp,0x1C8`, orig
-// `mov eax,[f178]; lea ebp,[eax+0x1C8]`. Tried: &sub[0], index loop, an f178
-// local, ?: / macro min (the explicit per-arm `if (lv >= L) lv = L` matches).
-// W9 (56): ralog -l: (1) is the round-robin cursor, case 15 needs one more pick
-// before L920 (ours player=ecx, orig edx). Case 24 Redraw copied into both arms
-// (not cross-jumped, +2 picks) and an explicit `slot_004; return 1` copy in
-// case 24 (not merged): both worse.
-// 2026-12-21 (wave 3): `out` defined in the 0x50 arm (where the original stores it) now
-// gives 11 -> 9 (the case 9 / case 15 tail no longer cross-jumps the wrong way). Left: (1)
-// and (3) above; &sub[0], a p178 local, pick.obj->sub_1c8, index loop, increment order: 9..136.
-// 2026-12-21 (wave 5): rider base through an inline accessor, a `pv` local, `&sub[0]`: 9 (no change).
-WIP_FUNC(0x5DF7F0)
+// 2026-12-23 wave 11: MATCH. case 21 (`Slot63(3, ..); return 1;`) is its own body after case 24, cross-jumped into
+// case 2/3/17's identical tail: its five gone picks move case 15's Pick argument registers. The rider scan indexes
+// `pv->sub_1c8[k]` / `f17c[k]` off a local pointer (`mov eax,[f178]; lea ebp,[eax+0x1C8]`).
+MATCH_FUNC(0x5DF7F0)
 int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
 {
     short x0, y0, x1, y1;
@@ -772,7 +760,6 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
             player_10c->Unsel_4AD800();
             Redraw_20(1);
         }
-    case 21:
         Slot63(3, a, b, c, d);
         return 1;
     case 24: {
@@ -790,6 +777,9 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
         g_game_6645c4->slot_004(0, 0);
         return 1;
     }
+    case 21:
+        Slot63(3, a, b, c, d);
+        return 1;
     case 15:
         if (Pick_5E1A50(0x29, 0, a, b, &pick, player_10c->sel_1a4, 1) == 0x34
             && pick.obj->kind_8->id_16 != 0x22) {
@@ -803,10 +793,9 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
                 f17c[i] = 0;
             if (preview_178->kind_8->kind_4 == 0x50) {
                 ((T5DF7Sel*)g_game_6645c4)->Set(pick.obj->kind_8->w10, 0, 0);
-                E5E2Obj** out = f17c;
-                E5E2Obj** src = preview_178->sub_1c8;
-                for (int k = 0; k < 4; k++, src++, out++) {
-                    E5E2Obj* u = *src;
+                E5E2Obj* pv = preview_178;
+                for (int k = 0; k < 4; k++) {
+                    E5E2Obj* u = pv->sub_1c8[k];
                     if (u) {
                         if (u->attr_18) {
                             if (lv >= u->attr_18->Min_41ABD0())
@@ -816,7 +805,7 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
                                 lv = u->attr_10->MinType_526430();
                         } else if (lv >= 0x14)
                             lv = 0x14;
-                        *out = u;
+                        f17c[k] = u;
                         u->b48 = 7;
                     }
                 }
