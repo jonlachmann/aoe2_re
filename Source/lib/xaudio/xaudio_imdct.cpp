@@ -156,45 +156,45 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
 }
 
 // One 6-point IMDCT of the short block's window k. HI/LO store window slot i (6..11 / 0..5) times value v.
+// The parentheses fix VC5's schedule: each one is a node in its x87 scheduler.
 #define DCT12(k, HI, LO) \
     { \
-        float in0, in1, in2, in3, in4, in5; \
         float tmp0, tmp1, tmp2; \
         in0 = in[0 + (k)]; \
         in1 = in[3 + (k)] + in[0 + (k)]; \
         in2 = in[6 + (k)] + in[3 + (k)]; \
-        in4 = in[12 + (k)] + in[9 + (k)]; \
         in3 = in[9 + (k)] + in[6 + (k)]; \
-        in5 = (in[15 + (k)] + in[12 + (k)]); \
-        in5 = in5 + in3; \
-        in3 = in3 + in1; \
+        in4 = in[12 + (k)] + in[9 + (k)]; \
+        in5 = in[15 + (k)] + in[12 + (k)]; \
+        in5 += in3; \
+        in3 += in1; \
         tmp1 = (in0 - in4); \
-        in2 = MUL(0.8660254f, in2); \
-        in3 = MUL(0.8660254f, in3); \
-        tmp2 = MUL(0.70710677f, (in1 - in5)); \
+        in2 = (0.8660254f * in2); \
+        in3 = (0.8660254f * in3); \
+        tmp2 = (0.70710677f * ((in1 - in5))); \
         tmp0 = tmp1 + tmp2; \
         HI(10, tmp0) \
-        tmp1 = tmp1 - tmp2; \
+        tmp1 -= tmp2; \
         HI(7, tmp0) \
         LO(1, tmp1) \
-        in0 = in0 + ((0.5f) * in4); \
+        in0 = in0 + (0.5f * in4); \
         LO(4, tmp1) \
-        in1 += (float)((0.5f) * in5); \
-        in4 = in0 + in2; \
+        in1 += (0.5f * in5); \
+        in4 = (in0 + in2); \
         in0 = (in0 - in2); \
-        in5 = ((0.5176381f) * (in1 + in3)); \
-        in1 = MUL(1.9318516f, (in1 - in3)); \
+        in5 = (0.5176381f * (in1 + in3)); \
+        in1 = 1.9318516f * ((in1 - in3)); \
         in3 = in4 + in5; \
         in4 -= in5; \
         in2 = in0 + in1; \
-        in0 = in0 - in1; \
+        in0 -= in1; \
         HI(11, in2) \
         HI(6, in2) \
         HI(8, in3) \
+        HI(9, in3) \
         LO(0, in0) \
         LO(5, in0) \
         LO(2, in4) \
-        HI(9, in3) \
         LO(3, in4) \
     }
 #define WIN(i, v) ((wi[i]) * (v))
@@ -207,16 +207,13 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
 // 0x5F16A0 — the three 6-point IMDCTs of a short block, windowed and overlap-added in place. in = h->a[sb] (stride 3
 // per window), out1 = h->c[sb] is both the previous overlap and the new one, ts = column sb of h->b. The pointers must
 // come from the struct fields: VC5 then knows ts/out1 stores can't touch in[] and keeps in0 = in[0] on the FPU stack
-// like the original.
-// 2026-12-23 wave 12: rewritten from the assembly with one macro for the three windows (488 under SP3 -> 135). Every
-// stored value has the same operation tree as the original (symbolic x87 run, even and odd subband). Left: spill slots
-// of in3/in4/tmp1 and the place of the last four stores; two searches from different starts both stop there.
-WIP_FUNC(0x5F16A0)
+// like the original. Windows 1 and 2 share one set of in0..in5 (stack slots); ts is read first (argument slot order).
+MATCH_FUNC(0x5F16A0)
 void __cdecl XaDct12_5F16A0(XiHybrid* h, int sb)
 {
+    float* ts = &h->b[0][sb];
     float* in = h->a[sb];
     float* out1 = h->c[sb];
-    float* ts = &h->b[0][sb];
     float* wi = (sb & 1) ? g_xa_imdct_windows_odd_637cd8[2] : g_xa_imdct_windows_637cc8[2];
     ts[0 * 32] = out1[0];
     ts[1 * 32] = out1[1];
@@ -224,10 +221,16 @@ void __cdecl XaDct12_5F16A0(XiHybrid* h, int sb)
     ts[3 * 32] = out1[3];
     ts[4 * 32] = out1[4];
     ts[5 * 32] = out1[5];
-    DCT12(0, W0_OUT, W0_OUT)
-    DCT12(1, W1_HI, W1_LO)
-    out1[12] = out1[13] = out1[14] = out1[15] = out1[16] = out1[17] = 0;
-    DCT12(2, W2_HI, W2_LO)
+    {
+        float in0, in1, in2, in3, in4, in5;
+        DCT12(0, W0_OUT, W0_OUT)
+    }
+    {
+        float in0, in1, in2, in3, in4, in5;
+        DCT12(1, W1_HI, W1_LO)
+        out1[12] = out1[13] = out1[14] = out1[15] = out1[16] = out1[17] = 0;
+        DCT12(2, W2_HI, W2_LO)
+    }
 }
 
 #endif
