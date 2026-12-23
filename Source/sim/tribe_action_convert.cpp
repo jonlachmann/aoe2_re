@@ -494,176 +494,167 @@ public:
     unsigned char engaged_4c;     // +0x4C
     char Update_53FE60();
 };
-// WIP: 78 instructions differ, blk 28 (was 46 instr/blk 40; blk-near guided_search: case 4 outer break -> return 0). Left: remaining register/scheduling differences.
-// logic-check 2026-12-16: calls 47/49 = codegen: the original cross-jumps the post-fcomp `slot +0x5C(0xD); return 0` into an earlier identical block; ours keeps copies (branch sense inverted, same values)
-// blk-near 2026-12-18: 5 tries + guided_search baseline 40 -> 28 (78 instr), kept improvement, no drop.
-// Tried scoped T53FE60Obj* t6 local for target_10 guard (40), case11 status 1/2/5 return0 (40),
-// reorder case11 inner arms 1/2/5 first (45), case11 inner switch->if/else (55), swap outer case11/case4 (56);
-// guided_search best edit case4 outer break -> return0 (40 -> 28); guided_search improved base 28 -> 28.
-// 2026-12-21: the head differs in layout: the original's first check (target_id_18) jumps FORWARD into
-// the target_10 check's fail copy (laid out after it). `goto fail` into the second if gives that layout
-// but then SetTarget2_58(0) pushes eax (the known-0 call result) instead of 0 and the default/fcomp
-// cross-jumps change (42); C1 normalises if/goto/if(0) spellings alike.
-// 2026-12-22 wave 8 (28): jumps.sh: the return-join list has the first copy (L513) ahead of the third if's
-// (L520), so ours keeps the first; nested/inverted/split forms of either if: 28 or 53, goto forms (also with
-// the target2 test nested or `== 0`): 42.
-WIP_FUNC(0x53FE60)
+// 0x53FE60: convert action update: checks both targets, then runs the state machine (11 approach, 4 move, 6 turn, 7 chant:
+// roll against the resist chance, change the owner on success, 13 lost). Returns 0, 1 (done), 3 (stop) or 4 (abort).
+// 2026-12-23 wave 11: MATCH (28 -> 0). The two target guards are if/else nests around the rest, not early returns;
+// case 4's range test is `<= range -> state 6, else state 0xd` with cases 1 and 2 sharing one SetState(6). The rest is
+// the `break` / `return 0` choice per exit (cross-jump order); the old `return 0` flip in case 4 hid it.
+MATCH_FUNC(0x53FE60)
 char C_vt628368_53FE60::Update_53FE60()
 {
     if (target_id_18 != -1 && !unit_08->owner_0c->world_8c->GetObject_5EA420(target_id_18)) {
         SetTarget_54(0);
         SetState_5C(3);
-        return 0;
-    }
-    if (target2_id_1c != -1 && !unit_08->owner_0c->world_8c->GetObject_5EA420(target2_id_1c))
-        SetTarget2_58(0);
-    if (target_10 && (target_10->object_state_48 != 2 || target_10->inside_obj_20)) {
-        SetTarget_54(0);
-        SetState_5C(3);
-        return 0;
-    }
-    if (target_10 && unit_08->owner_0c->IsSelf_4AAEE0(target_10->owner_0c->player_id) == 1) {
-        unsigned char s = state_0c;
-        if (s == 7 || s == 6 || s == 4) {
-            if (unit_08->master_08->cls_16 != 0x35 || engaged_4c)
-                unit_08->SetHeldAttribute_52B330(0x22, 0);
-        }
-        SetState_5C(1);
-        unit_08->Notify_407BF0(unit_08->id_04, unit_08->id_04, 0x1fb, 0x25c, 0, 0);
-        return 4;
-    }
-    ((TRIBE_Action_Convert*)this)->Update_540580();
-    switch (state_0c) {
-    case 11:
-        switch (actions_34->Status_10()) {
-        case 4:
+    } else {
+        if (target2_id_1c != -1 && !unit_08->owner_0c->world_8c->GetObject_5EA420(target2_id_1c))
+            SetTarget2_58(0);
+        if (target_10 && (target_10->object_state_48 != 2 || target_10->inside_obj_20)) {
             SetTarget_54(0);
-            SetState_5C(0xb);
-            break;
-        case 3:
-            SetState_5C(0xd);
-            break;
-        case 1:
-        case 2:
-        case 5:
             SetState_5C(3);
-            break;
-        }
-        break;
-    case 4:
-        switch (actions_34->Status_10()) {
-        case 4:
-        case 5:
-            SetTarget_54(0);
-            SetState_5C(0xb);
-            break;
-        case 3:
-            if (unit_08->Dist_52B460(target_10) > range_44) {
-                SetState_5C(0xd);
-                break;
-            }
-        case 1:
-            SetState_5C(6);
-            break;
-        case 2:
-            SetState_5C(6);
-            break;
-        }
-        return 0;
-    case 6:
-        if (!target_10) {
-            SetState_5C(3);
-            return 0;
-        }
-        if (!unit_08->Turn_48CC70(target_10, 0, 0))
-            break;
-        SetState_5C(7);
-        if (time_48 <= 0.0f) {
-            g_game_6645c4->Notify_40(0x89, unit_08->owner_0c->player_id, target_10->owner_0c->player_id, target_10->id_04,
-                                (int)(time_48 * 100.0f));
-            RGE_Action_Object* t = target_10;
-            t->Notify_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
-            T53FE60Ping* p = ((T53FE60Ui*)g_game_6645c4->screen_game_149c)->ping_1068;
-            if (p)
-                p->AddPing_5C3260(unit_08, 1);
-        }
-        break;
-    case 7: {
-        RGE_Action_Object* t = target_10;
-        if (!t) {
-            SetState_5C(3);
-            return 0;
-        }
-        t->Notify_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
-        time_48 += unit_08->owner_0c->world_8c->delta_sec_a8;
-        timer_2c -= unit_08->owner_0c->world_8c->delta_sec_a8;
-        if (timer_2c > 0.0f)
-            break;
-        if (target_10 && target_10->owner_0c->player_id > 0)
-            target_10->owner_0c->Make_4AD4F0(0x70, unit_08->world_x_38, unit_08->world_y_3c, unit_08->world_z_40, 0);
-        int roll = rand_5FCA45() * 100 / 0x7fff;
-        RGE_Action_Object* u = unit_08;
-        float bonus = 0;
-        if (u->master_08->cls_16 != 0x35) {
-            T53FE60Master* m = ((T53FE60Master*)target_10->master_08);
-            if (m->id_10 == 0x1c0 || m->id_10 == 0x222 || m->class_16 == 2 || m->class_16 == 0x14
-                || m->class_16 == 0x15 || m->class_16 == 0x16 || m->class_16 == 0x35 || m->b97 == 2 || m->b97 == 0xa)
-                bonus = 3.0f;
-        }
-        RGE_Action_Object* tt = target_10;
-        RGE_Player* tp = tt->owner_0c;
-        T53FE60Res* tr = ((T53FE60Res*)tp->attrs);
-        if (tr->f[0x134 / 4] != 0.0f)
-            bonus += tr->f[0x134 / 4];
-        if (bonus > 0.0f)
-            roll = (int)(roll * bonus);
-        float maxt;
-        float mint;
-        int thresh;
-        if (tt->master_08->cls_16 == 3 || tt->master_08->cls_16 == 0x34) {
-            T53FE60Res* ur = ((T53FE60Res*)u->owner_0c->attrs);
-            thresh = (int)ur->f[0x2d8 / 4];
-            mint = ur->f[0x2d0 / 4];
-            maxt = ur->f[0x2d4 / 4];
         } else {
-            thresh = ((T53FE60Master*)u->master_08)->s146;
-            mint = type_30->min_1c;
-            maxt = type_30->max_20;
-        }
-        RGE_Player* up = u->owner_0c;
-        if (time_48 < ((T53FE60Res*)up->attrs)->f[0x2c0 / 4] + tr->f[0x2c8 / 4] + mint)
-            thresh = -1000;
-        else if (!(((T53FE60Res*)up->attrs)->f[0x2c4 / 4] + tr->f[0x2cc / 4] + maxt > time_48))
-            thresh = 1000;
-        if (roll <= thresh) {
-            g_game_6645c4->Notify_40(0x7b, up->player_id, tp->player_id, tt->id_04, (int)(time_48 * 100.0f));
-            ((TRIBE_Action_Convert*)this)->Release_540730();
-            int n = 0;
-            RGE_Action_Object* o = target_10;
-            if (o->master_08) {
-                for (int k = 0; k < 3; k++)
-                    if (((T53FE60Master*)o->master_08)->cost_16c[k].type >= 0 && ((T53FE60Master*)o->master_08)->cost_16c[k].flag == 1)
-                        n += ((T53FE60Master*)o->master_08)->cost_16c[k].amount;
+            if (target_10 && unit_08->owner_0c->IsSelf_4AAEE0(target_10->owner_0c->player_id) == 1) {
+                unsigned char s = state_0c;
+                if (s == 7 || s == 6 || s == 4) {
+                    if (unit_08->master_08->cls_16 != 0x35 || engaged_4c)
+                        unit_08->SetHeldAttribute_52B330(0x22, 0);
+                }
+                SetState_5C(1);
+                unit_08->Notify_407BF0(unit_08->id_04, unit_08->id_04, 0x1fb, 0x25c, 0, 0);
+                return 4;
             }
-            o->owner_0c->AddAttr_4AC310(0x9a, 1.0f, 0);
-            target_10->owner_0c->AddAttr_4AC310(0x62, (float)-n, 0);
-            if (((T53FE60Res*)target_10->owner_0c->attrs)->f[0x188 / 4] < 0.0f)
-                target_10->owner_0c->SetAttr_4AC250(0x62, 0.0f);
-            target_10->ChangeOwner_408960((unit_08->owner_0c));
-            unit_08->owner_0c->AddAttr_4AC310(0x29, 1.0f, 0);
-            unit_08->owner_0c->AddAttr_4AC310(0xaa, (float)n, 0);
-            unit_08->SetHeldAttribute_52B330(0x22, 0);
-            SetState_5C(3);
+            ((TRIBE_Action_Convert*)this)->Update_540580();
+            switch (state_0c) {
+            case 11:
+                switch (actions_34->Status_10()) {
+                case 4:
+                    SetTarget_54(0);
+                    SetState_5C(0xb);
+                    break;
+                case 3:
+                    SetState_5C(0xd);
+                    break;
+                case 1:
+                case 2:
+                case 5:
+                    SetState_5C(3);
+                    break;
+                }
+                break;
+            case 4:
+                switch (actions_34->Status_10()) {
+                case 4:
+                case 5:
+                    SetTarget_54(0);
+                    SetState_5C(0xb);
+                    break;
+                case 3:
+                    if (unit_08->Dist_52B460(target_10) <= range_44)
+                        SetState_5C(6);
+                    else
+                        SetState_5C(0xd);
+                    break;
+                case 1:
+                case 2:
+                    SetState_5C(6);
+                    return 0;
+                }
+                return 0;
+            case 6:
+                if (!target_10) {
+                    SetState_5C(3);
+                    return 0;
+                }
+                if (!unit_08->Turn_48CC70(target_10, 0, 0))
+                    break;
+                SetState_5C(7);
+                if (time_48 <= 0.0f) {
+                    g_game_6645c4->Notify_40(0x89, unit_08->owner_0c->player_id, target_10->owner_0c->player_id, target_10->id_04,
+                        (int)(time_48 * 100.0f));
+                    RGE_Action_Object* t = target_10;
+                    t->Notify_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
+                    T53FE60Ping* p = ((T53FE60Ui*)g_game_6645c4->screen_game_149c)->ping_1068;
+                    if (p)
+                        p->AddPing_5C3260(unit_08, 1);
+                }
+                break;
+            case 7: {
+                RGE_Action_Object* t = target_10;
+                if (!t) {
+                    SetState_5C(3);
+                    return 0;
+                }
+                t->Notify_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
+                time_48 += unit_08->owner_0c->world_8c->delta_sec_a8;
+                timer_2c -= unit_08->owner_0c->world_8c->delta_sec_a8;
+                if (timer_2c > 0.0f)
+                    break;
+                if (target_10 && target_10->owner_0c->player_id > 0)
+                    target_10->owner_0c->Make_4AD4F0(0x70, unit_08->world_x_38, unit_08->world_y_3c, unit_08->world_z_40, 0);
+                int roll = rand_5FCA45() * 100 / 0x7fff;
+                RGE_Action_Object* u = unit_08;
+                float bonus = 0;
+                if (u->master_08->cls_16 != 0x35) {
+                    T53FE60Master* m = ((T53FE60Master*)target_10->master_08);
+                    if (m->id_10 == 0x1c0 || m->id_10 == 0x222 || m->class_16 == 2 || m->class_16 == 0x14
+                        || m->class_16 == 0x15 || m->class_16 == 0x16 || m->class_16 == 0x35 || m->b97 == 2 || m->b97 == 0xa)
+                        bonus = 3.0f;
+                }
+                RGE_Action_Object* tt = target_10;
+                RGE_Player* tp = tt->owner_0c;
+                T53FE60Res* tr = ((T53FE60Res*)tp->attrs);
+                if (tr->f[0x134 / 4] != 0.0f)
+                    bonus += tr->f[0x134 / 4];
+                if (bonus > 0.0f)
+                    roll = (int)(roll * bonus);
+                float maxt;
+                float mint;
+                int thresh;
+                if (tt->master_08->cls_16 == 3 || tt->master_08->cls_16 == 0x34) {
+                    T53FE60Res* ur = ((T53FE60Res*)u->owner_0c->attrs);
+                    thresh = (int)ur->f[0x2d8 / 4];
+                    mint = ur->f[0x2d0 / 4];
+                    maxt = ur->f[0x2d4 / 4];
+                } else {
+                    thresh = ((T53FE60Master*)u->master_08)->s146;
+                    mint = type_30->min_1c;
+                    maxt = type_30->max_20;
+                }
+                RGE_Player* up = u->owner_0c;
+                if (time_48 < ((T53FE60Res*)up->attrs)->f[0x2c0 / 4] + tr->f[0x2c8 / 4] + mint)
+                    thresh = -1000;
+                else if (!(((T53FE60Res*)up->attrs)->f[0x2c4 / 4] + tr->f[0x2cc / 4] + maxt > time_48))
+                    thresh = 1000;
+                if (roll <= thresh) {
+                    g_game_6645c4->Notify_40(0x7b, up->player_id, tp->player_id, tt->id_04, (int)(time_48 * 100.0f));
+                    ((TRIBE_Action_Convert*)this)->Release_540730();
+                    int n = 0;
+                    RGE_Action_Object* o = target_10;
+                    if (o->master_08) {
+                        for (int k = 0; k < 3; k++)
+                            if (((T53FE60Master*)o->master_08)->cost_16c[k].type >= 0 && ((T53FE60Master*)o->master_08)->cost_16c[k].flag == 1)
+                                n += ((T53FE60Master*)o->master_08)->cost_16c[k].amount;
+                    }
+                    o->owner_0c->AddAttr_4AC310(0x9a, 1.0f, 0);
+                    target_10->owner_0c->AddAttr_4AC310(0x62, (float)-n, 0);
+                    if (((T53FE60Res*)target_10->owner_0c->attrs)->f[0x188 / 4] < 0.0f)
+                        target_10->owner_0c->SetAttr_4AC250(0x62, 0.0f);
+                    target_10->ChangeOwner_408960((unit_08->owner_0c));
+                    unit_08->owner_0c->AddAttr_4AC310(0x29, 1.0f, 0);
+                    unit_08->owner_0c->AddAttr_4AC310(0xaa, (float)n, 0);
+                    unit_08->SetHeldAttribute_52B330(0x22, 0);
+                    SetState_5C(3);
+                }
+                SetState_5C(4);
+                return 0;
+            }
+            case 1:
+                return 1;
+            case 13:
+                unit_08->Notify_407BF0(unit_08->id_04, unit_08->id_04, 0x1f9, 0x25c, 0, 0);
+                SetState_5C(2);
+                return 3;
+            }
         }
-        SetState_5C(4);
-        break;
-    }
-    case 1:
-        return 1;
-    case 13:
-        unit_08->Notify_407BF0(unit_08->id_04, unit_08->id_04, 0x1f9, 0x25c, 0, 0);
-        SetState_5C(2);
-        return 3;
     }
     return 0;
 }
