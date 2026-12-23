@@ -242,6 +242,10 @@ void C_vt62B024::Save_595E70(int fd)
 // this in ebx, zero in edi and the scan as in the original, but `go` stays in memory and the epilogue is doubled.
 // 2026-12-23 wave 12, agent K (7): with both loops as plain `for` and a tail that is more than a store (`if (field_10 != t) ..`, a
 // compare the original lacks, or a float copy) the layout is exact with one exit (39 / 32); this/#0 stay swapped. 15000 bodies.
+// 2026-12-23 wave 12, agent V (7): the loops are two plain `for` loops (`break` on start > t; 49 as written). Two decisions
+// are left: this (-44) must colour after #0 (-54), and the tail must not be copied per exit. A tail with a second statement is
+// not copied and brings this to -52. With `field_10 = t; field_8 = 0;` and this forced to -60 the distance is 1, the added
+// store itself. So the original's tail had one more operation that leaves no code. 720 loop forms and 60 tails: not found.
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {

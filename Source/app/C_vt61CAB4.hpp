@@ -31,9 +31,9 @@ struct TSrc405B70 {
     int pad_0;
     int field_04;                 // +0x04
     char pad_8[0x38 - 8];
-    int field_38;                 // +0x38
-    int field_3C;                 // +0x3C
-    int field_40;                 // +0x40
+    float field_38;                 // +0x38
+    float field_3C;                 // +0x3C
+    float field_40;                 // +0x40
 };
 
 struct TCfg405B70 {
@@ -48,7 +48,7 @@ struct TCfg405B70 {
 class TView405B70 {
 public:
     void SetAction_412BF0(int a1);
-    void M_416D50(PTRINT a1, int a2, int a3, int a4);
+    void M_416D50(PTRINT a1, float a2, float a3, float a4);
 };
 
 class TGame405B70 {
@@ -64,12 +64,12 @@ public:
     int vt_0;
 };
 
-class T4029C0 : public TObj405B70 { public: T4029C0(TGame405B70*, TKey405B70*, int, int, int); char pad_[0x40 - 4]; };
+class T4029C0 : public TObj405B70 { public: T4029C0(TGame405B70*, TKey405B70*, float, float, float); char pad_[0x40 - 4]; };
 class T401170 : public TObj405B70 { public: T401170(TGame405B70*, TSrc405B70*, PTRINT, PTRINT, int, float, int, short, short); char pad_[0x68 - 4]; };
-class T4012F0 : public TObj405B70 { public: T4012F0(TGame405B70*, int, int, int, int, int, int, int, int, short, short); char pad_[0x68 - 4]; };
-class T4039E0 : public TObj405B70 { public: T4039E0(TGame405B70*, TKey405B70*, int, int, int); char pad_[0x40 - 4]; };
+class T4012F0 : public TObj405B70 { public: T4012F0(TGame405B70*, float, float, float, int, int, int, int, int, short, short); char pad_[0x68 - 4]; };
+class T4039E0 : public TObj405B70 { public: T4039E0(TGame405B70*, TKey405B70*, float, float, float); char pad_[0x40 - 4]; };
 class T403DE0 : public TObj405B70 { public: T403DE0(TGame405B70*, TKey405B70*, TSrc405B70*); char pad_[0x54 - 4]; };
-class T403EF0 : public TObj405B70 { public: T403EF0(TGame405B70*, TKey405B70*, int, int, int); char pad_[0x54 - 4]; };
+class T403EF0 : public TObj405B70 { public: T403EF0(TGame405B70*, TKey405B70*, float, float, float); char pad_[0x54 - 4]; };
 class T4062D0 : public TObj405B70 { public: T4062D0(TGame405B70*, TKey405B70*); char pad_[0x44 - 4]; };
 class T4056B0 : public TObj405B70 { public: T4056B0(TGame405B70*, TSrc405B70*); char pad_[0x40 - 4]; };
 
@@ -105,7 +105,7 @@ public:
     char M_405E60();
     char Update_405EB0();
     void RemapTasks_4061F0(O_409BD0* a1, E_409BD0* a2, E_409BD0* a3);
-    TObj405B70* Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5);
+    TObj405B70* Make_405B70(TKey405B70* a1, TSrc405B70* a2, float a3, float a4, float a5);
     RGE_Action_List* D_4057B0(int flags);   // 0x4057B0 scalar deleting dtor
     char* Make_4058E0(int fd, short type);
 };

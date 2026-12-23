@@ -112,7 +112,7 @@ public:
     void Dtor_4013E0();
     void Remap_402890(RGE_Master_Combat_Object* m, E_402890* from, E_402890* to);
     void Save_4013F0(int fd);
-    int Retarget_402110(RGE_Action_Object* t, int a2, int a3, int a4);   // 0x402110
+    int Retarget_402110(RGE_Action_Object* t, float a2, float a3, float a4);   // 0x402110
 };
 
 // Actions the action classes queue on their +0x34 list (0x4073F0 move to a

@@ -5198,6 +5198,8 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // 2026-12-23 wave 12 (12): 3500 joint bodies (loop with found flag or index, arm spellings, clamp, declarations): 12.
 // 2026-12-23 wave 12, agent K (12): random ablation: only the grow guard taken as constant true gives the original registers of
 // the found path (p then has edi as its one neighbour). Guard spellings, inline Grow, hoists (about 2300 bodies): 12.
+// 2026-12-23 wave 12, agent V (12): 1248 bodies with the best update, the count and the return written once per arm (merged
+// copies add references), on both paths: i and di keep their priorities, 12.
 WIP_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 {

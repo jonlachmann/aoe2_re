@@ -3040,7 +3040,7 @@ void TRIBE_Building_Object::Order_537880(void* a1, float a2, float a3, float a4,
         }
         if (master_08->cls_16 == 0x33 && r != 0) {
             T54C060* p = new T54C060((PTRINT)this, (PTRINT)t,
-                *(int*)&world_x_38, *(int*)&world_y_3c, -1);
+                world_x_38, world_y_3c, -1);
             if (p)
                 this->SetAction_408850(p);
             return;
@@ -3346,7 +3346,7 @@ int TRIBE_Building_Object::UseUnit_5382B0(int id, int a2)
                     }
                 } else if (master_08->cls_16 == 0x33) {
                     T54C060* p = new T54C060((PTRINT)this, (PTRINT)t,
-                        *(int*)&world_x_38, *(int*)&world_y_3c, -1);
+                        world_x_38, world_y_3c, -1);
                     if (p)
                         this->SetAction_408850(p);
                     return 0;
