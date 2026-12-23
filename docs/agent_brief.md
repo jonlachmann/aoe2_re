@@ -190,7 +190,7 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
 - `unsigned char` bitfields reproduce packed-message pack/unpack bodies.
 - A 10-byte clear `lea eax,[p]; xor edx,edx; mov [eax],edx...` is a plain char loop, not memset.
 - Versioned load ctors whose read branch has its OWN EH epilogue in the original (ours shares one exit)
-  may be a compiler-version difference (original built with VC6 SP3, ours SP5): park those quickly.
+  look like a compiler-version difference, but in wave 12 every such suspect was a source shape (docs/matching.md, "Lessons from wave 12").
 
 ### Batch 28/S1-S5 notes
 - Structuring just moved most free_* bodies into owner TUs and left one authoritative header per class.
