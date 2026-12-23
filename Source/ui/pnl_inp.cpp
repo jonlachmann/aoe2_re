@@ -636,7 +636,7 @@ void TInputPanel::Draw_4B5040()
     }
 }
 
-#pragma function(strcpy)
+char* __cdecl mbscpy_5FF700(char*, const char*);   // __mbscpy
 // 0x4B5190 — set text (slot +0x124): copy (or clear) into the current
 // buffer, reset length/caret/view, put the caret at the end unless mode 7,
 // refresh the line view.
@@ -648,7 +648,7 @@ void TInputPanel::SetText_4B5190(char* text)
         if (text == 0)
             *text_1c0 = 0;
         else
-            strcpy(text_1c0, text);
+            mbscpy_5FF700(text_1c0, text);
         short len = mbslen_5FF6C5(text_1c0);
         textLen_1cc = len;
         caret_1d4 = 0;
@@ -663,7 +663,6 @@ void TInputPanel::SetText_4B5190(char* text)
     }
 }
 
-#pragma intrinsic(strcpy)
 // 0x4B5210 — insert one character at the caret: refuse (sound or MessageBeep,
 // 0) when full; otherwise rebuild the text into the other buffer as
 // prefix + ch + rest, advance length and caret, refresh the line view and

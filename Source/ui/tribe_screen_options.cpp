@@ -292,7 +292,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     lastBlink_844 = 0;
     blinkInterval_848 = GetCaretBlinkTime();
     PTRINT dd = g_game_6645c4->drawArea_6C;
-    if (!M_4B9B60(dd, "scr6", 0xc3a4, 1)) {
+    if (!M_4B9B60(dd, "scr2p", 0xc3a4, 1)) {
         error_dc = 1;
         return;
     }
@@ -398,7 +398,7 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     lastBlink_844 = 0;
     blinkInterval_848 = GetCaretBlinkTime();
     T5038A0Dd* dd = (T5038A0Dd*)g_game_6645c4->drawArea_6C;
-    if (!M_4A23E0(dd, 0, "scr6", 0xc3a4, 0, dd->w_18 / 2 - 400, dd->h_1c / 2 - 300, 800, 600, 0)) {
+    if (!M_4A23E0(dd, 0, "scr2p", 0xc3a4, 0, dd->w_18 / 2 - 400, dd->h_1c / 2 - 300, 800, 600, 0)) {
         error_dc = 1;
         return;
     }

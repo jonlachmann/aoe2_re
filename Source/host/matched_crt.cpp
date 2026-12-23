@@ -118,6 +118,9 @@ char* mbsdec_5FF5FD(const char* start, const char* p)
     return (char*)prev;
 }
 
+char* mbscpy_5FF700(char*, const char*);
+char* mbscpy_5FF700(char* d, const char* s) { return strcpy(d, s); }
+
 unsigned int mbslen_5FF6C5(const char* s)
 {
     unsigned n = 0;

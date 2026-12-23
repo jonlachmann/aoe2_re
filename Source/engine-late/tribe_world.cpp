@@ -1452,7 +1452,7 @@ void TRIBE_World::InitScripts_5C9A50()
 MATCH_FUNC(0x5C9B20)
 void TRIBE_World::Checksum_5C9B20(char* name)
 {
-    void* f = fopen_5FCE01(name, "rb");
+    void* f = fopen_5FCE01(name, "r");
     if (f) {
         unsigned sum = 0;
         unsigned v = 0;

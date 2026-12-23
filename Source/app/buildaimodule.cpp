@@ -29,10 +29,7 @@ public:
     char name_3aa[0x101];         // +0x3AA
     char name_4ab[0x101];         // +0x4AB
     int field_5ac;                // +0x5AC
-    PTRINT field_5b0;                // +0x5B0
-    int field_5b4;                // +0x5B4
-    int field_5b8;                // +0x5B8
-    int field_5bc;                // +0x5BC
+    A40A5E0 block_5b0;            // +0x5B0
 
     T_40A480(int a1, int a2);
 };
@@ -211,14 +208,8 @@ typedef int (__cdecl* FnScan8_40C240)(char* s, char* fmt, float* a, float* b, fl
 
 MATCH_FUNC(0x40A480)
 T_40A480::T_40A480(int a1, int a2)
-    : B40A480((char*)ADDR(0x64d108), 0x3e9, a2, a1)
+    : B40A480((char*)ADDR(0x64d108), 0x3e9, a2, a1), field_1a4(0), field_5ac(0)
 {
-    field_1a4 = 0;
-    field_5ac = 0;
-    field_5b0 = 0;
-    field_5b4 = 0;
-    field_5b8 = 0;
-    field_5bc = 0;
     SET_VTABLE(this, 61D328);
     list_f0.next_6c = &list_f0;
     list_f0.prev_70 = &list_f0;

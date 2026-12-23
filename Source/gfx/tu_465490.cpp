@@ -39,9 +39,8 @@ struct S4654F0Rec {
 #include "engine-late/C_vt62D238.hpp"   // folded: S4655B0World, T440760World
 #include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
 
-// 0x465630 — split `n` into a near-square grid: *cols from floor(sqrt(n)),
+// 0x465630 — split `n` into a near-square grid: *cols from ceil(sqrt(n)),
 // *rows = ceil(n / cols), then shrink cols while cols > rows / 2.
-extern "C" double __cdecl floor(double);
 extern "C" double __cdecl sqrt(double);
 
 // 0x465770 — formation rank of a unit by its type class (+0x16): 3 front,
@@ -362,7 +361,7 @@ void __cdecl sub_4655B0(float* p)
 MATCH_FUNC(0x465630)
 void __cdecl sub_465630(int n, int* cols, int* rows)
 {
-    int r = (int)floor(sqrt((double)n));
+    int r = (int)ceil(sqrt((double)n));
     if (r <= 0)
         r = 1;
     *cols = n / r;
@@ -388,7 +387,7 @@ void __cdecl sub_465630(int n, int* cols, int* rows)
 MATCH_FUNC(0x4656D0)
 void __cdecl sub_4656D0(int n, int* rows, int* cols)
 {
-    int r = (int)floor(sqrt((double)n));
+    int r = (int)ceil(sqrt((double)n));
     if (r <= 0)
         r = 1;
     *cols = n / r;
@@ -1944,7 +1943,7 @@ int C_cluster_465B10::M_4691A0(TFormGroup* g)
     for (i = 0; i < count_04; i++) {
         int k;
         for (k = 0; k < n; k++) {
-            if (fabs(keys[k] - slots_0c[i].dir_04.x) < 0.0000001) {
+            if (fabs(keys[k] - slots_0c[i].dir_04.x) < 0.0000001f) {
                 lists[k][cnt[k]++] = i;
                 break;
             }

@@ -1134,7 +1134,7 @@ MATCH_FUNC(0x4F6BE0)
 void TRIBE_Screen_MP_Setup::Countdown_4F6BE0(int code)
 {
     T4F6BE0Msg msg;
-    sub_4378C0(g_comm_handler_664520->log_160c, 1, "Sending countdown message: secstillstart", code);
+    sub_4378C0(g_comm_handler_664520->log_160c, 1, "Sending countdown message: secstillstart %d", code);
     msg.type_01 = 0x37;
     msg.code_08 = code;
     g_comm_handler_664520->SendGameMessage_4332E0(&msg, -1);
