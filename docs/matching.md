@@ -4084,3 +4084,28 @@ force over which variable each loop uses or the order of independent increments.
 - **Read every sweep log, not only its last line or your wrapper's summary.** An unread orsplit log held the 0x54FED0 match
   while its note said "no gain", and a wrapper printed "same" for a run whose log had 64 -> 30 (gotoinl3 restores the
   file). A grid where every variant fails to compile also ends without a hit: check one variant's compiler output.
+- (agent D: unitaimodule, view, tribeinformationaimodule, tu_445850, ...) **Undo hand-made and permuter locals first:
+  write the expression where it is used and let C2 do the CSE (0x5D5210, 231 -> 0; 0x55EB60, 138 -> 0; 0x445AC0,
+  132 -> 0; 0x5D46C0, 100 -> 14).** `(short)pk.x - 2`, `rows[row].x`, `t->type_8->cls_16`, `recs[k][i].id` at every
+  use. The named copy changes priorities and the rr phase of the whole function. The exception is a pointer chain
+  read right before a call (`world = game->world; t = world->Get(recs[k][i].id);`), which wanted the local.
+- **Write equal tails out in every arm (0x43FAC0, 2 -> 0; 0x585060, 8 -> 0).** 0x43FAC0's compare that sat "too early"
+  between an fsub and its fstp: the arms were `if (x == .5) Z; else if (z != .5) {X; Z;} else X;`, not nested ifs with
+  one X. 0x585060's shared `drop:` / `none:` labels were one copy of the three calls per task arm.
+- Same for pointers: `if (dir == 1) p = bits + row * stride; else p = bits + (h - row - 1) * stride;` in full per arm,
+  not a partial offset plus a common tail (0x446090, 34 -> 0; 0x445850, 96 -> 0).
+- **A block in the wrong place: let the first `if` only set the flag and test the flag again (0x5D6140, 4 -> 0):**
+  `if (in map) inmap = 1; else { inmap = 0; if (..) continue; } if (inmap) {..} else vis = 0;`.
+- One variable for two values stops a fold (0x5D4DC0, 21 -> 0): `n = cols / 2 + 2; tx -= n; n = rows / 2 + 1; tx += n;`
+  keeps both memory updates; with `a` and `b` C2 folds them to `tx += b - a`.
+- Short constant loops `for (k = 1; k <= 4; k++) a[k] = 0;`, one per array, unroll fully and give one zero register
+  per loop; hand-unrolled stores share one (0x5D9B00, 37 -> 2).
+- **Frame slots:** out-params of the wrong width shift the frame: check what the callee stores (`short*`, 0x5DA460,
+  11 -> 0). When the frame is large, map each of our locals to its original offset: two locals at one original offset
+  are the same variable or live in sibling scopes (0x55B520, 38 -> 2; 0x561340, 292 -> 56).
+- Array growth: `delete [] member;`, not `free_5F90B0(member)`: the direct call makes one rr pick more (0x412530,
+  0x55CD10, 0x561340).
+- `short k; if (flag == 0) for (k = 0; ..)` against `short k = 0;` before the if, a flag declared at the top and
+  assigned later, and the inner null test of an inlined delete (0x4AB660, 3 -> 0) matched only in combination: each
+  alone is equal or worse. Agent C's joint grid is the tool for this; 10-14 groups of 2-6 spellings took 20-150
+  compiles per match here.
