@@ -38,9 +38,10 @@ public:
     T41E5D0Entry(PTRINT a1, char* a2, int a3);
 };
 
+#include "ui/C_vt622F54.hpp"   // TScreenPanel
 class T41EA60Dialog {
 public:
-    char pad_00[0x7e4];
+    char pad_00[sizeof(TScreenPanel)];
     T41EA60Dialog(char* a1);
     int Setup_4B9B60(PTRINT a1, PTRINT a2, int a3, int a4);
 };

@@ -1,10 +1,10 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt61FEAC.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"
 
 
-#ifndef MATCHED_NATIVE
 // 0x44EE00 — constructor: screen base 0x4B0F30("Send Quick Message
 // Dialog"), mode a2 at +0x808, then the dialog frame (0x4B0FA0, 540x35),
 // the label (0x4A4570, string 0x2668 / 0x266D by mode) and the message edit
@@ -24,7 +24,10 @@ public:
     int AddEdit_4A4CE0(void* owner, void* slot, void* font, int a4, int a5, int x, int y,
                        int w, int h, int a10, int a11, int a12, int a13);
     void Focus_4A1DD0(void* p);
-    char pad_00[0x800];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61FEAC_44EE00 : public B44EE00_4B0F30 {
 public:
@@ -37,7 +40,7 @@ MATCH_FUNC(0x44EE00)
 C_vt61FEAC_44EE00::C_vt61FEAC_44EE00(S44EE00Area* area, int mode)
     : B44EE00_4B0F30("Send Quick Message Dialog"), mode_808(mode)
 {
-    *(int*)this = 0x61feac;
+    SET_VTABLE(this, 61FEAC);
     if (!Setup_4B0FA0(area->GetPitch_460650(), area, 0x21c, 0x23, area->Get_4A3D20(), area->Get_4A3D30(), 1))
         return;
     int text;
@@ -52,7 +55,6 @@ C_vt61FEAC_44EE00::C_vt61FEAC_44EE00(S44EE00Area* area, int mode)
         return;
     Focus_4A1DD0(edit_800);
 }
-#endif
 
 class Td44ef20 {
 public:
@@ -67,18 +69,19 @@ TRIBE_Dialog_Send_Quick_Message* TRIBE_Dialog_Send_Quick_Message::D_44EF00(int f
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x44EF20 — destructor body: delete the two children, then the screen base
 // dtor 0x4B11A0.
 class T44EF20Child {
 public:
-    virtual ~T44EF20Child();
+    VDTOR(T44EF20Child);
 };
 class B44EF20_4B11A0 {
 public:
     virtual void vslot_00();
     ~B44EF20_4B11A0();            // 0x4B11A0
-    char pad_04[0x800 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61FEAC_44EF20 : public B44EF20_4B11A0 {
 public:
@@ -90,10 +93,9 @@ public:
 MATCH_FUNC(0x44EF20)
 C_vt61FEAC_44EF20::~C_vt61FEAC_44EF20()
 {
-    delete ok_800;
-    delete label_804;
+    VDEL(ok_800);
+    VDEL(label_804);
 }
-#endif
 
 // 0x44EF90 — edit box notify: Enter (code 0) sends a non-empty message
 // (chat: unless the game object takes it as a command (+0x5C), to all or to

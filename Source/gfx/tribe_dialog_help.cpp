@@ -3,19 +3,22 @@
 // Assembled by Scripts/tu_move.py from Source/gfx/C_vt61F268.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/gfx/C_vt61F268.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt61F268.hpp"
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 #include "sim/C_vt62C1E0.hpp"         // g_game_6645c4
 
-#ifndef MATCHED_NATIVE
 // 0x44B400 — constructor: screen base 0x4B0F30("Help Dialog"), vtable
 // 0x61F268, then the setup 0x44B500(a1..a6).
 class B44B400_4B0F30 {
 public:
     B44B400_4B0F30(char* name);   // 0x4B0F30
     ~B44B400_4B0F30();            // 0x4B11A0
-    char pad_00[0x914];
+    PTRINT field_00;               // vtable, stored by the constructor
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61F268_44B400 : public B44B400_4B0F30 {
 public:
@@ -27,7 +30,6 @@ public:
 #include "gfx/tribe_dialog_diplomacy_tribe_dialog_help_shared.hpp"   // B44B470_4B11A0
 #include "gfx/C_vt61F268_44B470.hpp"   // C_vt61F268_44B470
 
-#endif
 
 // 0x44B500 — setup: copy the return-screen name, keep the topic, build the
 // 340-wide frame (0x4B0FA0 via slot +0x160), the message text (slot +0x128,
@@ -40,26 +42,23 @@ public:
 #include "crt/win32_imports.hpp"
 struct T44B500Font { int f0, f4, height_8; };   // 12-byte 0x41F6A0 record
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x44B400)
 C_vt61F268_44B400::C_vt61F268_44B400(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6)
     : B44B400_4B0F30("Help Dialog")
 {
-    *(int*)this = 0x61f268;
+    SET_VTABLE(this, 61F268);
     Setup_44B500(a1, a2, a3, a4, a5, a6);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x44B470)
 C_vt61F268_44B470::~C_vt61F268_44B470()
 {
-    delete ok_90c;
-    delete help_910;
-    delete text_908;
-    delete child_904;
+    DTOR_VTABLE(this, 61F268);
+    VDELETE((T44B470Child*)ok_90c);
+    VDELETE((T44B470Child*)help_910);
+    VDELETE((T44B470Child*)text_908);
+    VDELETE((T44B470Child*)child_904);
 }
-#endif
 
 MATCH_FUNC(0x44B500)
 void TRIBE_Dialog_Help::Setup_44B500(TPanel* parent, char* back, PTRINT text, int topic, int x, int y)
@@ -124,7 +123,6 @@ void TRIBE_Dialog_Help::Setup_44B500(TPanel* parent, char* back, PTRINT text, in
     SetTabRing_4A1FF0(list, n);
 }
 
-#ifndef MATCHED_NATIVE
 // 0x44B860 — child notify: ok closes the dialog (reactivate +0x804, destroy
 // "Help Dialog"); the help button does the same and opens empires.hlp at
 // the +0x800 topic (HELP_KEY).
@@ -148,7 +146,6 @@ int TRIBE_Dialog_Help::Notify_44B860(void* who, int code, int a3, int a4)
     }
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
-#endif
 
 // 0x44B920 — mouse handler: a press outside the dialog (slot +0xCC) acts as
 // the ok button; otherwise the panel_ez handler 0x4A3370.

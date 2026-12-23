@@ -62,9 +62,9 @@ public:
     virtual void Vt_E0();         // +0xE0
     virtual int Vt_E4();          // +0xE4
 #undef V49F
-    char pad_04[0x40 - 0x04];
+    char pad_04[PAD(0x40 - 0x04, 80)];
     T49FHelp* help_40;            // +0x40
-    char pad_44[0x74 - 0x44];
+    char pad_44[PAD(0x74 - 0x44, 84)];
     int f74;                      // +0x74
     T49FPanel* GetId_48F970();
     void Set_5BE8D0(T49FPanel* p);
@@ -72,8 +72,8 @@ public:
     void SetInt_5BFB20(T49FPanel* p);
 };
 struct T49FHelp {
-    char pad_00[0x3c];
-    int f3c;                      // +0x3C
+    char pad_00[PAD(0x3c, 80)];
+    PTRINT f3c;                      // +0x3C
 };
 
 // 0x49F770 — lookup through 0x49FA50, drop the +0x04 registration, clear the
@@ -160,6 +160,11 @@ public:
 void T49F650Key::SetIndex_5BE8D0(PTRINT index) { ((TPanel*)this)->prev_panel_04 = (TPanel*)index; }
 void T49FB00Obj::SetIndex_5BE8D0(PTRINT index) { ((TPanel*)this)->prev_panel_04 = (TPanel*)index; }
 void TPanelSystem::SetCapturePanel_5BE8D0(PTRINT index) { capturePanel_04 = index; }
+T49FPanel* T49FPanel::GetId_48F970() { return (T49FPanel*)((TPanel*)this)->prev_panel_04; }
+void T49FPanel::Set_5BE8D0(T49FPanel* p) { ((TPanel*)this)->prev_panel_04 = (TPanel*)p; }
+T49FPanel* T49FPanel::Get_47D9F0() { return (T49FPanel*)((TPanel*)this)->prev_modal_08; }
+void T49FPanel::SetInt_5BFB20(T49FPanel* p) { ((TPanel*)this)->prev_modal_08 = (TPanel*)p; }
+void T49F8E0Obj::SetInt_5BFB20(PTRINT v) { ((TPanel*)this)->prev_modal_08 = (TPanel*)v; }
 #else
 void T49F650Key::SetIndex_5BE8D0(PTRINT index)
 {

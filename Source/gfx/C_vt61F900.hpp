@@ -15,16 +15,7 @@ class TEditPanel;
 // vtable 0x61F900 (was C_vt61F900)
 class TRIBE_Dialog_Player_Name : public TDialogPanel {
 public:
-    int mode_800;                 // +0x800
-    int delete_index_804;                // +0x804 profile index to delete (-1 none)
-    TRIBE_Screen_Main_Menu* parent_808;       // +0x808 main menu
-    void* text_80c;               // +0x80C
-    void* label_810;              // +0x810
-    void* label_814;              // +0x814
-    TButtonPanel* ok_818;            // +0x818
-    TButtonPanel* cancel_81c;        // +0x81C
-    TEditPanel* edit_820;         // +0x820 name edit box
-    int return_mode_824;                // +0x824 main-menu mode to return to
+#include "ui/dialog_player_name_fields.inc"
 
     TRIBE_Dialog_Player_Name* D_44CEE0(int flags);
     void SetInt_44CFC0(int v);    // 0x44CFC0 delete_index_804 = v

@@ -1,5 +1,6 @@
 // TRIBE_Screen_History — panel_ez screen with vtable 0x624E2C (87 slots). Deleting dtor
 // 0x4EA710 (slot 0) runs the dtor body 0x4EA780.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -19,13 +20,12 @@
 // the first miss), loop forms, caching f_804, permute.py --climb 6.
 // W11: the orig pushes literal 0,0 for the +0x7F0 M_4A4830 call while the
 // hotkey stores use the ebp zero; char a9/a10 params: no change.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_pnl_scbr.hpp"
-extern char g_vt_624E2C;
+#include "ui/C_pnl_pic.hpp"
 #include "globals.hpp"
 class TScr4EA260 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
@@ -42,35 +42,22 @@ public:
                  int a10, int a11);
     char* GetString_4A2180(int id);
     void SetCurrChild_4A1DD0(TPanel* child);
-    char pad_00[0x20];
-    int render_area_20;                 // +0x20 draw area
-    char pad_24[0xdc - 0x24];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x328 - 0xe0];
-    unsigned char bevel_328[6];   // +0x328 bevel colours
-    char pad_32e[0x7e4 - 0x32e];
+    PTRINT field_00;               // vtable, stored by the constructor
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
-class T4EA260Pic {               // local view kept: pnl_pic ctor 0x4B7F20 for the new-expression EH state (0x244 bytes)
+class T4EA260Pic : public TPicturePanel {   // local view kept: pnl_pic ctor 0x4B7F20 for the new-expression EH state (0x244 bytes)
 public:
     T4EA260Pic();
-    int M_4B8040(PTRINT area, void* parent, int x, int y, int w, int h, char* name, int id, int a9,
+    int M_4B8040(TDrawArea* area, void* parent, int x, int y, int w, int h, char* name, int id, int a9,
                  int a10);
-    char pad_00[0x244];
 };
 class C_vt624E2C_4EA260 : public TScr4EA260 {
 public:
     C_vt624E2C_4EA260();
     void Init_4EA730();
     int Notify_4EA870(TPanel* who, int code, int id1, int id2);
-    TListPanel* topic_list_7e4;             // +0x7E4 topic list
-    TPanel* panel_7e8;            // +0x7E8 list scroll bar
-    TPanel* text_7ec;            // +0x7EC title
-    TListPanel* text_7f0;             // +0x7F0 text box
-    TPanel* panel_7f4;            // +0x7F4 text scroll bar
-    T4EA260Pic* picture_7f8;            // +0x7F8 picture
-    T4EA260Pic* picture_7fc;            // +0x7FC picture
-    TButtonPanel* panel_800;             // +0x800 back button
-    TPanel* panel_804;            // +0x804
+#include "ui/history_fields.inc"
 };
 // 2026-12-17 prio hits: the L135 temp (42, ebx) must rise over the L125 temp (48, ebp) that holds the
 // zero constant's role; guided_search --prio (72 compiles, competitor sites too): no move.
@@ -93,7 +80,7 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
 {
     int fonts[4];
     int i;
-    *(void**)this = &g_vt_624E2C;
+    SET_VTABLE(this, 624E2C);
     Init_4EA730();
     PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr_hist", 0xc38e, 1, 0, 0, 0, 0, 1)) {
@@ -109,8 +96,8 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     if (!((TEasy_Panel*)this)->M_4A55F0(&panel_7e8, topic_list_7e4, 0x14))
         return;
     ApplyTextColors_4A66A0(topic_list_7e4);
-    ((TTextPanel*)topic_list_7e4)->SetBevel_10C(0, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3],
-                                 bevel_328[4], bevel_328[5]);
+    ((TTextPanel*)topic_list_7e4)->SetBevel_10C(0, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2], bevel_colors_328[3],
+                                 bevel_colors_328[4], bevel_colors_328[5]);
     ((TListPanel*)topic_list_7e4)->SetInt_4B67D0(0);
     ((TTextPanel*)topic_list_7e4)->M_4BBAA0(0, 0x15cad7);
     ((TTextPanel*)topic_list_7e4)->M_4BBA60(3);
@@ -123,12 +110,12 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     picture_7f8 = new T4EA260Pic();
     if (!picture_7f8)
         return;
-    if (!picture_7f8->M_4B8040(render_area_20, this, 0x151, 0x4a, 0x17f, 0xb9, "hist_pic", 0xc3f2, 0, 1))
+    if (!((T4EA260Pic*)picture_7f8)->M_4B8040(render_area_20, this, 0x151, 0x4a, 0x17f, 0xb9, "hist_pic", 0xc3f2, 0, 1))
         return;
     picture_7fc = new T4EA260Pic();
     if (!picture_7fc)
         return;
-    if (!picture_7fc->M_4B8040(render_area_20, this, 0xe, 0x197, 0xd8, 0xa1, "hist_pic", 0xc3f2, 0, 1))
+    if (!((T4EA260Pic*)picture_7fc)->M_4B8040(render_area_20, this, 0xe, 0x197, 0xd8, 0xa1, "hist_pic", 0xc3f2, 0, 1))
         return;
     if (!M_4A3D40(this, &panel_800, 0x4f4c, 0, 0x1b0, 0x214, 0xbe, 0x25, 0, 0, 0))
         return;
@@ -160,7 +147,6 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     SetCurrChild_4A1DD0(text_7f0);
     Notify_4EA870(topic_list_7e4, 2, 0, 0);
 }
-#endif
 
 class Td4ea780 {
 public:
@@ -201,28 +187,19 @@ public:
     virtual void vslot_00(int a1);
     ~B4EA780();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt624E2C_4EA780 : public B4EA780 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt624E2C_4EA780();
-    void* topic_list_7e4;                  // +0x7E4
-    void* panel_7e8;                  // +0x7E8
-    void* text_7ec;                  // +0x7EC
-    void* text_7f0;                  // +0x7F0
-    void* panel_7f4;                  // +0x7F4
-    void* picture_7f8;                  // +0x7F8
-    void* picture_7fc;                  // +0x7FC
-    void* panel_800;                  // +0x800
-    void* panel_804;                  // +0x804
-    char pad_808[0x80c - 0x808];
-    TShape* shape_80c;          // +0x80C
+#include "ui/history_fields.inc"
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EA780)
 C_vt624E2C_4EA780::~C_vt624E2C_4EA780()
 {
+    DTOR_VTABLE(this, 624E2C);
     Destroy_4A2120(&text_7ec);
     Destroy_4A2120(&topic_list_7e4);
     Destroy_4A2120(&panel_7e8);
@@ -238,22 +215,21 @@ C_vt624E2C_4EA780::~C_vt624E2C_4EA780()
         shape_80c = 0;
     }
 }
-#endif
 
 // 0x4EA870 — slot +0xC4 child notify of the "History Screen": a new list
 // selection shows its title, two pictures and the history\<name> text file;
 // the back button returns to the main menu, quit leaves through 0x41F5F0.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_pnl_pic.hpp"
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);    // sprintf
+#include "ui/C_vt6251E4.hpp"
 class T4EA870Menu {               // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
 public:
     T4EA870Menu();
-    char pad_00[0xd2c];
+    char pad_00[sizeof(TRIBE_Screen_Main_Menu)];
 };
 MATCH_FUNC(0x4EA870)
 int TRIBE_Screen_History::Notify_4EA870(TPanel* who, int code, int id1, int id2)
@@ -319,4 +295,3 @@ int TRIBE_Screen_History::Notify_4EA870(TPanel* who, int code, int id1, int id2)
     }
     return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
 }
-#endif

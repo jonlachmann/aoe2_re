@@ -10,13 +10,7 @@
 // vtable 0x6225E0 (was C_vt6225E0)
 class TDialogPanel : public TEasy_Panel {
 public:
-    int field_7e4;                // +0x7E4
-    TPanel* prev_focus_7e8;        // +0x7E8 panel focused before this screen
-    TPanel* owner_7ec;        // +0x7EC owner panel the screen is centred on
-    int field_7f0;                // +0x7F0 (default 11)
-    int field_7f4;                // +0x7F4 (default 11)
-    int field_7f8;                // +0x7F8 (default 11)
-    int field_7fc;                // +0x7FC
+#include "ui/tdialog_panel_fields.inc"
 
     TDialogPanel* D_4B0F80(int flags);   // 0x4B0F80 scalar deleting dtor (slot 0)
     int Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,

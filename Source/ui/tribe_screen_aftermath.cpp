@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt624100.hpp"
 #include "crt/crt_callees.hpp"
@@ -47,11 +48,9 @@ public:
     int M_4A3D40(void* parent, P4D3C60** out, int id, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(P4D3C60* p);
-    char pad_00[0xdc];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x328 - 0xe0];
-    unsigned char bevel_328[6];   // +0x328 bevel colours
-    char pad_32e[0x7e4 - 0x32e];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt624100_4D3C60 : public TScr4D3C60 {
 public:
@@ -61,11 +60,10 @@ public:
     P4D3C60* scrollbar_7ec;           // +0x7EC
     P4D3C60* continue_7f0;           // +0x7F0
 };
-#ifndef MATCHED_NATIVE
 // World view through an inline getter: both scenario-text arms load the world
 // into eax and share the +0x6C load and call (it also fixed the &field_7e4
 // vs &field_7ec register choice).
-struct W4D3C60W { char pad[0x6c]; T4D3C60Scn* obj_6c; };
+struct W4D3C60W { char pad[PAD(0x6c, 176)]; T4D3C60Scn* obj_6c; };
 static inline W4D3C60W* W4D3C60() { return (W4D3C60W*)g_game_6645c4->world_41C; }
 MATCH_FUNC(0x4D3C60)
 C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
@@ -95,12 +93,11 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
     M_4A4830(this, &text_7e8, text, 0x57, 0x57, 0x272, 0x1aa, 0xb, 0, 0, 1);
     ((TEasy_Panel*)this)->M_4A55F0(&scrollbar_7ec, text_7e8, 0x14);
     ((TEasy_Panel*)this)->Redraw_4A66F0((class TTextPanel*)text_7e8);
-    text_7e8->SetBevel_10C(3, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3],
-                       bevel_328[4], bevel_328[5]);
+    text_7e8->SetBevel_10C(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2], bevel_colors_328[3],
+                       bevel_colors_328[4], bevel_colors_328[5]);
     M_4A3D40(this, &continue_7f0, 0xc352, 0, 0x131, 0x226, 0xbe, 0x25, 0, 0, 0);
     SetCurrChild_4A1DD0(continue_7f0);
 }
-#endif
 
 class Td4d3e70 {
 public:
@@ -119,13 +116,14 @@ TRIBE_Screen_Aftermath* TRIBE_Screen_Aftermath::D_4D3E50(int flags)
 // through their virtual deleting dtors, then the screen base dtor 0x4B9B50.
 class P4D3E70 {
 public:
-    virtual ~P4D3E70();
+    VDTOR(P4D3E70);
 };
 class B4D3E70 {
 public:
     virtual void vslot_00(int a1);
     ~B4D3E70();                   // 0x4B9B50
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt624100_4D3E70 : public B4D3E70 {
 public:
@@ -136,20 +134,18 @@ public:
     P4D3E70* scrollbar_7ec;           // +0x7EC
     P4D3E70* continue_7f0;           // +0x7F0
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D3E70)
 C_vt624100_4D3E70::~C_vt624100_4D3E70()
 {
     if (title_7e4)
-        delete title_7e4;
+        VDEL(title_7e4);
     if (text_7e8)
-        delete text_7e8;
+        VDEL(text_7e8);
     if (scrollbar_7ec)
-        delete scrollbar_7ec;
+        VDEL(scrollbar_7ec);
     if (continue_7f0)
-        delete continue_7f0;
+        VDEL(continue_7f0);
 }
-#endif
 
 // 0x4D3F00 — slot +0x4C (idle): make sure the app is active, then the
 // panel base tick 0x4A1160.

@@ -70,7 +70,7 @@ public:
     virtual void slot_05(int a1);
     int Setup_4BA390(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7,
                      int a8, int a9, PTRINT a10, int a11, int a12, int a13,
-                     unsigned char a14, int a15, int* a16, int a17);
+                     unsigned char a14, int a15, PTRINT* a16, int a17);
     void SetInt_4B5A00(int a1);
     void M_4BCE70(int a1);
     void SetScrollbar_4BA530(void* a1, int a2);
@@ -387,7 +387,7 @@ MATCH_FUNC(0x4B1390)
 int TDropDownPanel::Setup_4B1390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8,
                          unsigned char a9, int a10, int a11, int a12, int a13, int a14,
                          short a15, int a16, int a17, int a18, int a19, int a20,
-                         int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
+                         PTRINT* a21, int a22, int a23, int a24, int a25, int a26, int a27,
                          int a28, int a29)
 {
     row_base_10c = a15;

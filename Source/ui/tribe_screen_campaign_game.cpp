@@ -1,47 +1,19 @@
 // TRIBE_Screen_Campaign_Game — panel_ez screen with vtable 0x624AF4 (87 slots). Deleting dtor
 // 0x4E8860 (slot 0) runs the dtor body 0x4E8940.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt624AF4.hpp"
+#include "ui/C_pnl_txt.hpp"
+#include "ui/C_pnl_btn.hpp"
 
 // 0x4E8620 — constructor ("Campaign Game Screen", vtable 0x624AF4): screen
 // base ctor 0x4B9B30 (EH state 0), reset the fields, load the "cam" screen
 // info, then build the title text, the scenario list, the back button (tab
 // ring of one) and the hidden +0x978 control. Written as the ctor of an
 // address-suffixed view over a local screen base, like 0x4D6120.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
-extern char g_vt_624AF4;
-class TListPnl4E8620 {           // +0x984 list: slot +0x10C sets the bevel colours
-public:
-    virtual void Delete_00(); virtual void Setup_04(); virtual void v08(); virtual void v0c();
-    virtual void SetColor_10(); virtual void SetActive_14(); virtual void SetPositioning_18(); virtual void v1c();
-    virtual void SetRedraw_20(); virtual void RedrawOverlaps_24(); virtual void BeginDraw_28(); virtual void v2c();
-    virtual void Draw_30(); virtual void DrawBackground_34(); virtual void DrawOffset_38(); virtual void v3c();
-    virtual void DrawOffsetAlt_40(); virtual void Present_44(); virtual void v48(); virtual void v4c();
-    virtual void Resize_50(); virtual void Paint_54(); virtual void Key_58(); virtual void v5c();
-    virtual void Command_60(); virtual void User_64(); virtual void Timer_68(); virtual void v6c();
-    virtual void MouseDown_70(); virtual void MouseMove_74(); virtual void MouseUp_78(); virtual void v7c();
-    virtual void Wheel_80(); virtual void OwnWheel_84(); virtual void ExtraButton_88(); virtual void v8c();
-    virtual void Move_90(); virtual void LeftDown_94(); virtual void LeftHold_98(); virtual void v9c();
-    virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
-    virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc();
-    virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc();
-    virtual void vd0(); virtual void vd4(); virtual void vd8(); virtual void vdc();
-    virtual void ve0(); virtual void ve4(); virtual void ve8(); virtual void vec();
-    virtual void vf0(); virtual void vf4(); virtual void vf8(); virtual void vfc();
-    virtual void v100(); virtual void v104(); virtual void v108();
-    virtual void SetBevel_10C(int style, int c0, int c1, int c2, int c3, int c4, int c5);
-};
-class TBtn4E8620 {               // +0x974 back button
-public:
-    char pad_00[0x2a8];
-    int hotkey_2a8;
-    int hotkeyShift_2ac;
-    int hotkeyCtrl_2b0;
-    int hotkeyAlt_2b4;
-};
 class TScr4E8620 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
     TScr4E8620(char* name);
@@ -59,11 +31,9 @@ public:
     void SetInt_4A6510(int v);
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
-    char pad_00[0xdc];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x328 - 0xe0];
-    unsigned char bevel_328[6];   // +0x328 bevel colours
-    char pad_32e[0x7e4 - 0x32e];
+    PTRINT field_00;               // vtable, stored by the constructor
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt624AF4_4E8620 : public TScr4E8620 {
 public:
@@ -71,14 +41,8 @@ public:
     void Init_4E8880();
     void M_4E8C40();
     void M_4E8EA0();
-    TPanel* title_7e4;            // +0x7E4
-    char pad_7e8[0x974 - 0x7e8];
-    TBtn4E8620* main_menu_btn_974;            // +0x974
-    TPanel* x_btn_978;            // +0x978
-    char pad_97c[0x984 - 0x97c];
-    TListPnl4E8620* panel_984;        // +0x984
+#include "ui/campaign_game_fields.inc"
 };
-#endif
 
 class Td4e8940 {
 public:
@@ -93,30 +57,14 @@ public:
     virtual void vslot_00(int a1);
     ~B4E8940();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt624AF4_4E8940 : public B4E8940 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt624AF4_4E8940();
-    void* title_7e4;                  // +0x7E4
-    char pad_7e8[0x7fc - 0x7e8];
-    void* panel_7fc;                  // +0x7FC
-    void* panel_800;                  // +0x800
-    void* panel_804;                  // +0x804
-    void* panel_808;                  // +0x808
-    void* panel_80c;                  // +0x80C
-    void* panel_button_810[8];               // +0x810
-    char pad_830[0x8d0 - 0x830];
-    void* f_8d0[8];               // +0x8D0
-    char pad_8f0[0x970 - 0x8f0];
-    void* back_btn_970;                  // +0x970
-    void* main_menu_btn_974;                  // +0x974
-    void* x_btn_978;                  // +0x978
-    void* panel_97c;                  // +0x97C
-    void* panel_980;                  // +0x980
-    void* panel_984;                  // +0x984
-    void* panel_988;                  // +0x988
+#include "ui/campaign_game_fields.inc"
 };
 
 // 0x4E8880 — reset the child panel pointers and the eight per-scenario button
@@ -132,35 +80,30 @@ public:
 class T4E8A70Menu {              // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
 public:
     T4E8A70Menu();
-    char pad_00[0xd2c];
+    char pad_00[sizeof(TRIBE_Screen_Main_Menu)];
 };
 
 // 0x4E8C40 — read the campaign button table: extract resource 'bina' 0xC4A8
 // to a temp file, read it whole, split it into up to eight lines and parse
 // each line's space-separated numbers into the per-button tables (the last
 // four optional), then close and delete the temp file.
-#ifndef MATCHED_NATIVE
 #include "ui/tu_4BE0F0.hpp"
-#endif
 
 // 0x4E8EA0 — build the campaign buttons: map each "cam<n>" campaign file to
 // its button n (+0x8B0), then create the eight picture buttons (+0x810) and
 // their eight caption texts (+0x8D0) from the table 0x4E8C40 read.
-#ifndef MATCHED_NATIVE
 #include "sim/C_tpnl_btn.hpp"
 #include <stdio.h>
 #include <string.h>
-#endif
 
 // 0x4E9110 — open the "Game Mission Dialog" and drop the campaign screen.
 
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E8620)
 C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
 {
     TPanel* list[10];
-    *(void**)this = &g_vt_624AF4;
+    SET_VTABLE(this, 624AF4);
     g_game_6645c4->M_421A50();
     Init_4E8880();
     M_4E8C40();
@@ -175,13 +118,13 @@ C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
         return;
     if (!M_4A4830(this, &panel_984, "", 0x22, 0x162, 0x1c4, 0xbe, 0xb, 0, 0, 1))
         return;
-    panel_984->SetBevel_10C(3, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3], bevel_328[4],
-                        bevel_328[5]);
+    panel_984->SetBevel_10C(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2], bevel_colors_328[3], bevel_colors_328[4],
+                        bevel_colors_328[5]);
     SetInt_4A6500(panel_984);
     SetInt_4A6510(1);
     if (!M_4A3D40(this, &main_menu_btn_974, 0x2be9, 0, 0x124, 0x226, 0xc3, 0x25, 0, 0, 0))
         return;
-    TBtn4E8620* b = main_menu_btn_974;
+    TButtonPanel* b = main_menu_btn_974;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
@@ -195,7 +138,6 @@ C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
     M_4A1FF0(list, 1);
     SetCurrChild_4A1DD0((TPanel*)main_menu_btn_974);
 }
-#endif
 
 MATCH_FUNC(0x4E8860)
 TRIBE_Screen_Campaign_Game* TRIBE_Screen_Campaign_Game::D_4E8860(int flags)
@@ -238,10 +180,10 @@ void TRIBE_Screen_Campaign_Game::Init_4E8880()
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E8940)
 C_vt624AF4_4E8940::~C_vt624AF4_4E8940()
 {
+    DTOR_VTABLE(this, 624AF4);
     Destroy_4A2120(&title_7e4);
     Destroy_4A2120(&panel_984);
     Destroy_4A2120(&panel_988);
@@ -261,9 +203,7 @@ C_vt624AF4_4E8940::~C_vt624AF4_4E8940()
         Destroy_4A2120(&f_8d0[i]);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E8A70)
 int TRIBE_Screen_Campaign_Game::Notify_4E8A70(TPanel* who, int code, int id1, int id2)
 {
@@ -298,9 +238,7 @@ int TRIBE_Screen_Campaign_Game::Notify_4E8A70(TPanel* who, int code, int id1, in
     }
     return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E8C40)
 void TRIBE_Screen_Campaign_Game::M_4E8C40()
 {
@@ -329,7 +267,7 @@ void TRIBE_Screen_Campaign_Game::M_4E8C40()
         buf = (char*)malloc_5F8F80(size);
         if (fread_5FFD23(buf, 1, size, fp) != size)
         {
-            __asm nop
+            NOP
         }
     }
     lines[0] = strtok_5FE735(buf, nl);
@@ -373,9 +311,7 @@ void TRIBE_Screen_Campaign_Game::M_4E8C40()
     if (buf)
         free_5F90B0(buf);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E8EA0)
 void TRIBE_Screen_Campaign_Game::M_4E8EA0()
 {
@@ -428,9 +364,7 @@ void TRIBE_Screen_Campaign_Game::M_4E8EA0()
                     0xb, 0, 0, 0);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E9110)
 void TRIBE_Screen_Campaign_Game::OpenMission_4E9110()
 {
@@ -439,4 +373,3 @@ void TRIBE_Screen_Campaign_Game::OpenMission_4E9110()
     g_panel_system_66ea48.SetCurrentPanel_49F770("Game Mission Dialog", 0);
     g_panel_system_66ea48.DestroyPanel_49F960("Campaign Game Screen");
 }
-#endif

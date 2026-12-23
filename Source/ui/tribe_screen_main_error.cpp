@@ -24,9 +24,9 @@ public:
     int M_4A3D40(void* parent, TPanel** out, int id, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(TPanel* p);
-    char pad_00[0xdc];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x7e4 - 0xe0];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt625340_4F2390 : public TScr4F2390 {
 public:
@@ -35,7 +35,6 @@ public:
     TPanel* ok_btn_7e8;        // +0x7E8
     TPanel* x_btn_7ec;        // +0x7EC
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F2390)
 C_vt625340_4F2390::C_vt625340_4F2390() : TScr4F2390("Main Error Screen")
 {
@@ -56,7 +55,6 @@ C_vt625340_4F2390::C_vt625340_4F2390() : TScr4F2390("Main Error Screen")
         SetCurrChild_4A1DD0(ok_btn_7e8);
     }
 }
-#endif
 
 
 class Td4f2510 {
@@ -81,7 +79,8 @@ public:
     virtual void vslot_00(int a1);
     ~B4F2510();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt625340_4F2510 : public B4F2510 {
 public:
@@ -90,14 +89,12 @@ public:
     void* text_7e4;              // +0x7E4
     void* ok_btn_7e8;              // +0x7E8
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F2510)
 C_vt625340_4F2510::~C_vt625340_4F2510()
 {
     Destroy_4A2120(&text_7e4);
     Destroy_4A2120(&ok_btn_7e8);
 }
-#endif
 
 // 0x4F2580 — slot +0xC4 (child notify): either button (+0x7E8/+0x7EC)
 // clicked -> game 0x41F5F0; else the panel_ez handler.

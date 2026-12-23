@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_TRIBE_Screen_Options.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "crt/win32_imports.hpp"
@@ -22,6 +23,7 @@
 #include "C_TRIBE_Screen_Options.hpp"
 #include "matched_mem.h"
 #include "ui/C_pnl_lst.hpp"
+#include "ui/C_pnl_pic.hpp"
 #include "game/C_global_6645C4.hpp"
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
@@ -31,7 +33,6 @@ public:
     void Other_447530();
 };
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "game/T503350Ctl.hpp"   // T503350Ctl
 #define CTL503350(p) ((T503350Ctl*)(p))
@@ -51,35 +52,7 @@ extern char* g_str_ptr_1997_1999_64d4b0;
 extern char* g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-class T446EA0Panel {
-public:
-    virtual void Delete_00(); virtual void Setup_04(); virtual void Vt_02(); virtual void SetPosSize_0C();
-    virtual void SetColor_10(); virtual void SetActive_14(); virtual void SetPositioning_18(); virtual void SetFixedPos_1C();
-    virtual void SetRedraw_20(); virtual void RedrawOverlaps_24(); virtual void BeginDraw_28(); virtual void EndDraw_2C();
-    virtual void Draw_30(); virtual void DrawBackground_34(); virtual void DrawOffset_38(); virtual void DrawBackground_3C();
-    virtual void DrawOffsetAlt_40(); virtual void Present_44(); virtual void Vt_18(); virtual void Idle_4C();
-    virtual void Resize_50(); virtual void Paint_54(); virtual void Key_58(); virtual void Char_5C();
-    virtual void Command_60(); virtual void User_64(); virtual void Timer_68(); virtual void Scroll_6C();
-    virtual void MouseDown_70(); virtual void MouseMove_74(); virtual void MouseUp_78(); virtual void DblClick_7C();
-    virtual void Wheel_80(); virtual void OwnWheel_84(); virtual void ExtraButton_88(); virtual void OwnExtraButton_8C();
-    virtual void Move_90(); virtual void LeftDown_94(); virtual void LeftHold_98(); virtual void LeftDrag_9C();
-    virtual void LeftUp_A0(); virtual void LeftDblClick_A4(); virtual void RightDown_A8(); virtual void RightHold_AC();
-    virtual void RightDrag_B0(); virtual void RightUp_B4(); virtual void RightDblClick_B8(); virtual void OwnKey_BC();
-    virtual void OwnChar_C0(); virtual void Notify_C4(); virtual void GetRect_C8(); virtual void Contains_CC();
-    virtual void SetFocus_D0(); virtual void SetTabLinks_D4(); virtual void Vt_54(); virtual void HelpAt_DC();
-    virtual void Vt_56(); virtual void AllOk_E4(); virtual void Vt_58(); virtual void Vt_59();
-    virtual void QueryPoint_F0(); virtual void Vt_61(); virtual void Vt_62(); virtual void SetText_FC();
-    virtual void Vt_64(); virtual void Vt_65(); virtual void Vt_66();
-    virtual void SetBevel_10C(int a1, int c0, int c1, int c2, int c3, int c4, int c5);  // +0x10C
-    void SetBackground_4BBAC0(int a, unsigned char b);
-    int GetTextRect_4BD6A0(TRect* r);
-    char pad_04[0x2a8 - 4];
-    int hotkey_2a8;               // +0x2A8 (button hotkey: key, shift, ctrl, alt)
-    int hotkeyShift_2ac;
-    int hotkeyCtrl_2b0;
-    int hotkeyAlt_2b4;
-};
-class T446EA0Pic {
+class T446EA0Pic : public TPicturePanel {
 public:
     T446EA0Pic();                 // 0x4B7F20
     int Setup_4B8040(void* area, void* parent, int x, int y, int w, int h, char* name,
@@ -87,55 +60,35 @@ public:
     void M_4B81A0(int a1, int a2);
     int GetX_47DA00();
     int GetWidth_5C07A0();
-    char pad_00[0x244];
 };
 #include "types/game/C_cluster_421880.h"
 class B446EA0_4B0F30 {
 public:
     B446EA0_4B0F30(char* name);   // 0x4B0F30
     ~B446EA0_4B0F30();            // 0x4B11A0
-    char pad_00[0x0c];
-    int x_0c;                     // +0x0C
-    char pad_10[0x20 - 0x10];
-    void* area_20;                // +0x20 draw area
-    char pad_24[0x328 - 0x24];
-    unsigned char colors_328[6];  // +0x328 text colours
-    char pad_32e[0x800 - 0x32e];
+    PTRINT field_00;               // vtable, stored by the constructor
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61EAD8_446EA0 : public B446EA0_4B0F30 {
 public:
-    T446EA0Panel* title_800;      // +0x800
-    T446EA0Panel* version_804;    // +0x804
-    T446EA0Panel* pidLabel_808;   // +0x808
-    T446EA0Panel* pidText_80c;    // +0x80C
-    T446EA0Panel* label_810;      // +0x810
-    T446EA0Panel* text_814;       // +0x814
-    T446EA0Panel* label_818;      // +0x818
-    T446EA0Panel* pid_81c;        // +0x81C
-    T446EA0Panel* copyright_820;  // +0x820
-    T446EA0Panel* back_824;       // +0x824
-    T446EA0Panel* back_828;       // +0x828
-    T446EA0Panel* credits_82c;    // +0x82C
-    T446EA0Panel* ok_830;         // +0x830
-    T446EA0Pic* circle_834;       // +0x834
-    T446EA0Pic* logos_838;        // +0x838
+#include "ui/dialog_about_fields.inc"
     C_vt61EAD8_446EA0(TPanel* parent);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
-    int Text_4A4830(void* parent, T446EA0Panel** out, char* text, int x, int y, int w, int h,
+    int Text_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);
-    int Label_4A4570(void* parent, T446EA0Panel** out, PTRINT id, int x, int y, int w, int h,
+    int Label_4A4570(void* parent, void* out, PTRINT id, int x, int y, int w, int h,
                      int font, int a9, int a10, int a11);
-    int Pic_4A5920(void* parent, T446EA0Pic** out, char* name, int id, int x, int y, int w,
+    int Pic_4A5920(void* parent, void* out, char* name, int id, int x, int y, int w,
                    int h, int a9, int a10, int a11, int a12, int a13);
-    int Add_4A3D40(void* parent, T446EA0Panel** out, int text, int text2, PTRINT x, int y, int w,
+    int Add_4A3D40(void* parent, void* out, int text, int text2, PTRINT x, int y, int w,
                    int h, int a9, int a10, int id);
     char* GetString_4A2180(int id);
     void GetString_4A2140(PTRINT id, char* buf, int len);
-    void Link_4A1FF0(T446EA0Panel** list, short n);
-    void SetCurrChild_4A1DD0(T446EA0Panel* child);
+    void Link_4A1FF0(TPanel** list, short n);
+    void SetCurrChild_4A1DD0(TPanel* child);
 };
-#endif
-#ifndef MATCHED_NATIVE
 // 0x447530 — TRIBE_Dialog_About destructor body: drop the fifteen child panels
 // (0x4A2120), then the screen base dtor 0x4B11A0.
 // local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
@@ -144,38 +97,30 @@ public:
     virtual void vslot_00();
     ~B447530_4B11A0();            // 0x4B11A0
     void Destroy_4A2120(void* slot);
-    char pad_04[0x800 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61EAD8_447530 : public B447530_4B11A0 {
 public:
-    void* panels_800[15];              // +0x800..+0x838 child panels
+#include "ui/dialog_about_fields.inc"
     virtual void vslot_00();
     ~C_vt61EAD8_447530();
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/S498DC0.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-class T447650Credits { public: T447650Credits(); char pad_00[0xc28]; };   // 0x4D6120
-#endif
-#ifndef MATCHED_NATIVE
+#include "ui/C_vt624614.hpp"
+class T447650Credits { public: T447650Credits(); char pad_00[sizeof(TRIBE_Screen_Credits)]; };   // 0x4D6120
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-#endif
-#ifndef MATCHED_NATIVE
 #include "game/rge_combat_object_shared2.hpp"   // B448960_4B11A0
 #include "game/rge_combat_object_shared6.hpp"   // C_vt61EEA0_448960
-#ifndef MATCHED_NATIVE
-C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_config.cpp
-#endif
-#endif
-#ifndef MATCHED_NATIVE
 // 0x448B70 — Config Dialog notify (slot +0xC4): OK applies hotkeys, the
 // check box, game speed, mouse buttons, volumes and the screen size, then
 // returns to the game screen (or the main menu); the sliders apply volume
@@ -191,8 +136,6 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-#endif
-#ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
 // optional rows from the game state (multiplayer / scenario / host flags),
 // centre the 316x326 frame, then one 220x30 button per row from y (0x18,
@@ -206,16 +149,9 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#endif
-#ifndef MATCHED_NATIVE
 #include "game/rge_combat_object_shared3.hpp"   // B44C170_4B11A0
 #include "game/rge_combat_object_shared7.hpp"   // C_vt61F5B8_44C170
-#ifndef MATCHED_NATIVE
-C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_menu.cpp
-#endif
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x44C1E0 — menu button handler: save (1, 13 = save and quit; the
 // multiplayer save screen outside 0x4217B0 mode), load (2), quit-and-load
 // (3), back to the game (8), quit (4), options (5, 0x447E00), achievements
@@ -224,7 +160,6 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_me
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
 extern int g_close_requested_74067C;
-#endif
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -251,28 +186,20 @@ extern char g_str_empty_653680[];           // 0x653680
 
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_472E50.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "game/T504110Hk.hpp"   // T504110Hk
 #define Hk504110(p) ((T504110Hk*)(p))
-#endif
 
 #include "game/T504560Hk.hpp"   // T504560Hk
 #define Lst504560(p) ((TListPanel*)(p))
 #define Hk504560(p) ((T504560Hk*)(p))
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_504970
-#else
-#define TRACE_NOP_504970 __asm nop
-#endif
+#define TRACE_NOP_504970 NOP
 
 // 0x5049E0 — bind the key to the selected hotkey line: clear the hotkey
 // that already uses it (and blank its line), store it, rewrite the selected
@@ -283,25 +210,22 @@ extern char g_str_empty_653680[];           // 0x653680
 // in-place row/col, declaration order, permute.py; w6: separate v/row/col
 // locals (45 lines). w6 also fixed `#ifndef MATCHED_NATIVE#pragma intrinsic`
 // on one line (the strcpy pragma was swallowed; strcpy is now inline).
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 #define Lst5049E0(p) ((TListPanel*)(p))
-#endif
 
 // 0x504BB0 — slot +0x58 (key): Enter starts waiting for a key; while
 // waiting, Esc, an unnamed key, F10 and 0..9 cancel, Ctrl/Alt/Shift pass to
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x446EA0)
 C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dialog")
 {
-    T446EA0Panel* list[2];
+    TPanel* list[2];
     TRect rect;
     char text[0x200];
     char line[0x1000];
-    *(int*)this = 0x61ead8;
+    SET_VTABLE(this, 61EAD8);
     title_800 = 0;
     version_804 = 0;
     pidLabel_808 = 0;
@@ -321,8 +245,8 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
                       ((S4AGetBulk*)parent)->Get_4A3D20(), ((S4AGetBulk*)parent)->Get_4A3D30(), 1))
         return;
     Text_4A4830(this, &back_824, g_str_empty_662BE0, 10, 10, 0x230, 0x1ae, 4, 0, 0, 0);
-    back_824->SetBevel_10C(3, colors_328[0], colors_328[1], colors_328[2], colors_328[3],
-                           colors_328[4], colors_328[5]);
+    back_824->SetBevel_10C(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2], bevel_colors_328[3],
+                           bevel_colors_328[4], bevel_colors_328[5]);
     Text_4A4830(this, &back_828, g_str_empty_662BE0, 0xc, 0xc, 0x22c, 0x1aa, 4, 0, 0, 0);
     back_828->SetBackground_4BBAC0(1, 0);
     Label_4A4570(this, &title_800, 0x2419, 0x14, 0x14, 0x21c, 0x32, 4, 0, 0, 0);
@@ -332,12 +256,12 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
     GetString_4A2140(0x2424, text, 0x200);
     if (text[0] == 0) {
         Label_4A4570(this, &pidLabel_808, 0x241b, 0x14, 0x5f, 0x21c, 0x14, 10, 0, 0, 0);
-        if (pidLabel_808 && pidLabel_808->GetTextRect_4BD6A0(&rect)) {
+        if (pidLabel_808 && pidLabel_808->GetTextRect_4BD6A0((PTRINT)&rect)) {
             circle_834 = new T446EA0Pic();
             if (circle_834) {
-                circle_834->Setup_4B8040(area_20, this, rect.right - x_0c + 6, 0x61, 0xc, 0xc,
+                ((T446EA0Pic*)circle_834)->Setup_4B8040(render_area_20, this, rect.right - x_0c + 6, 0x61, 0xc, 0xc,
                                          "circlep", 0xc4e0, 0, 1);
-                circle_834->M_4B81A0(2, 0);
+                ((T446EA0Pic*)circle_834)->M_4B81A0(2, 0);
                 sprintf(line, GetString_4A2180(0x241c), g_str_ptr_1997_1999_64d4b0);
                 Text_4A4830(this, &pidText_80c, line,
                             circle_834->GetX_47DA00() - x_0c + circle_834->GetWidth_5C07A0(),
@@ -355,7 +279,7 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
     sprintf(line, GetString_4A2180(0x2423), g_str_ptr_1995_1999_64d4b4);
     Text_4A4830(this, &text_814, line, 0x14, 0x87, 0x21c, 0x64, 10, 0, 0, 1);
     Label_4A4570(this, &label_818, 0x241e, 0x14, 0xf0, 0x5f, 0x14, 10, 0, 0, 0);
-    if (label_818 && label_818->GetTextRect_4BD6A0(&rect)) {
+    if (label_818 && label_818->GetTextRect_4BD6A0((PTRINT)&rect)) {
         char* pid = g_registry_66451C->ReadString_4BE010(0, "PID");
         if (!pid)
             pid = "00000-000-0000000-00000";
@@ -366,7 +290,7 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
     Text_4A4830(this, &copyright_820, line, 0x14, 0x109, 0x21c, 0xdc, 10, 0, 0, 1);
     Add_4A3D40(this, &credits_82c, 0x2420, 0, 0x5a, 0x1cc, 0xaa, 0x1e, 0, 0, 0);
     Add_4A3D40(this, &ok_830, 0x2421, 0, 0x140, 0x1cc, 0xaa, 0x1e, 0, 0, 0);
-    T446EA0Panel* ok = ok_830;
+    TButtonPanel* ok = ok_830;
     ok->hotkey_2a8 = 0x1b;
     ok->hotkeyShift_2ac = 0;
     ok->hotkeyCtrl_2b0 = 0;
@@ -376,7 +300,6 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
     Link_4A1FF0(list, 2);
     SetCurrChild_4A1DD0(credits_82c);
 }
-#endif
 
 MATCH_FUNC(0x4474F0)
 int TRIBE_Screen_Options::GetDesignH_4474F0()
@@ -399,29 +322,27 @@ TRIBE_Dialog_About* TRIBE_Dialog_About::D_447510(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x447530)
 C_vt61EAD8_447530::~C_vt61EAD8_447530()
 {
-    Destroy_4A2120(&panels_800[0]);
-    Destroy_4A2120(&panels_800[1]);
-    Destroy_4A2120(&panels_800[2]);
-    Destroy_4A2120(&panels_800[3]);
-    Destroy_4A2120(&panels_800[4]);
-    Destroy_4A2120(&panels_800[5]);
-    Destroy_4A2120(&panels_800[6]);
-    Destroy_4A2120(&panels_800[7]);
-    Destroy_4A2120(&panels_800[8]);
-    Destroy_4A2120(&panels_800[11]);
-    Destroy_4A2120(&panels_800[12]);
-    Destroy_4A2120(&panels_800[13]);
-    Destroy_4A2120(&panels_800[14]);
-    Destroy_4A2120(&panels_800[9]);
-    Destroy_4A2120(&panels_800[10]);
+    DTOR_VTABLE(this, 61EAD8);
+    Destroy_4A2120(&title_800);
+    Destroy_4A2120(&version_804);
+    Destroy_4A2120(&pidLabel_808);
+    Destroy_4A2120(&pidText_80c);
+    Destroy_4A2120(&label_810);
+    Destroy_4A2120(&text_814);
+    Destroy_4A2120(&label_818);
+    Destroy_4A2120(&pid_81c);
+    Destroy_4A2120(&copyright_820);
+    Destroy_4A2120(&credits_82c);
+    Destroy_4A2120(&ok_830);
+    Destroy_4A2120(&circle_834);
+    Destroy_4A2120(&logos_838);
+    Destroy_4A2120(&back_824);
+    Destroy_4A2120(&back_828);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x447650 — slot +0xC4 (button pressed): close back to the game screen, or
 // open the credits screen; anything else goes to the panel_ez handler.
 MATCH_FUNC(0x447650)
@@ -452,4 +373,3 @@ int TRIBE_Dialog_About::Notify_447650(TPanel* who, int code, int a3, int a4)
     }
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
-#endif

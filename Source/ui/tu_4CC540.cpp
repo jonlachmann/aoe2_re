@@ -17,11 +17,7 @@ public:
     virtual void Delete_00();
     SdBase4CC540();                // 0x4A0270
     ~SdBase4CC540();               // 0x4A03B0
-    char pad_04[0x20 - 4];
-    TDrawArea* render_area_20;  // +0x20
-    char pad_24[0xdc - 0x24];
-    int error_dc;                 // +0xDC
-    char pad_e0[0xf8 - 0xe0];
+#include "ui/tpanel_fields.inc"
 };
 class Btn4CC540 {                // pnl_btn (0x2D4 bytes)
 public:
@@ -179,7 +175,8 @@ class SdBase4CCAF0 {
 public:
     virtual void Vt_00();
     ~SdBase4CCAF0();               // 0x4A03B0
-    char pad_04[0x104 - 4];
+#include "ui/tpanel_fields.inc"
+    char pad_f8[PAD(0x104 - 0xf8, 24)];
 };
 class TDel4CCAF0 {               // child control: slot 0 = scalar deleting dtor
 public:

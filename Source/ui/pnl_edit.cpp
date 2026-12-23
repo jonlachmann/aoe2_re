@@ -45,7 +45,6 @@ public:
 // 0x4B3220 — pull the window text into the +0x100 buffer (at most +0xFC
 // chars; an overlong text is written back truncated with a beep) and keep the
 // selection length at +0x150.
-extern int (__stdcall *g_61C2F4_e)(void* hwnd, int msg, int* w, int* l);
 
 // 0x4B2F60 — panel-edit setup (11 args): record the edit style (+0x12C), max
 // length (+0xFC, +1 for the terminator when positive), font (+0x130) and
@@ -428,7 +427,7 @@ void TEditPanel::ReadWindowText_4B3220()
         }
         start = 0;
         end = 0;
-        g_61C2F4_e(hwnd_f8, 0xb0, &start, &end);
+        g_iat_SendMessageA_61C2F4(hwnd_f8, 0xb0, (PTRINT)&start, (PTRINT)&end);
         field_150 = end - start;
     }
 }
@@ -919,7 +918,7 @@ void TEditPanel::Draw_4B4030()
     if (stock_object_10C && active_6c && have_focus_78)
     {
         unsigned char c = (unsigned char)GetNearestPaletteIndex(
-            ((int*)render_area_20->DrawSystem_0)[2], field_114[5]);
+            ((PTRINT*)render_area_20->DrawSystem_0)[2], field_114[5]);
         render_area_20->Fill_460180(clip_rect_24, c);
     }
     else if (parent_40)

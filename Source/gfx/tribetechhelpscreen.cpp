@@ -11,9 +11,6 @@
 #include "sim/C_cluster_456360.hpp"
 #include <stdlib.h>
 #include "ui/C_vt621F6C.hpp"
-#ifdef MATCHED_NATIVE
-#include "engine-late/C_vt62C9CC.hpp"   // C_TribeWorld (0x453FC0 reads its +0x1F4); the guest build includes it below
-#endif
 #ifdef _MSC_VER
 #pragma intrinsic(abs)
 #endif
@@ -36,7 +33,6 @@ extern float g_flt_6_61e690;   // 0x456840 line-height factor
 // also computes +0xF08 as `mov ecx,eax; add ecx,edx`. Tried: x locals for the
 // button / draw-area args (fixed the first two), pointer locals, literal vs
 // field args, store orders.
-#ifndef MATCHED_NATIVE
 #include "gfx/TDrawArea.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_scr_game.hpp"
@@ -51,12 +47,15 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(v
     unsigned long color);
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
 static inline RGE_Game_World* W() { return g_game_6645c4->world_41C; }
-struct TTechPal { char pad_00[8]; void* pal_08; };   // [draw area + 0] palette owner
+struct TTechPal { char pad_00[PAD(8, 16)]; void* pal_08; };   // [draw area + 0] palette owner
 class TScr44F1D0 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
     TScr44F1D0(char* name);
     ~TScr44F1D0();
-    char pad_00[0x7f8];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+    char pad_7e4[0x7f8 - 0x7e4];
 };
 class C_TribeTechHelpScreen_44F1D0 : public TScr44F1D0 {   // local view kept: address-named ctor
 public:
@@ -64,7 +63,6 @@ public:
     char pad_7f8[0x1d98 - 0x7f8];
 };
 extern char g_vt_620090;
-#endif
 
 class Td4511a0 {
 public:
@@ -75,12 +73,13 @@ public:
 // both >= 0) back to the player, free the column/row tables, the tech data,
 // the close-button area, both node lists and the four shapes, drop every
 // child panel (0x4A2120), then the screen base dtor 0x4B9B50.
-#ifndef MATCHED_NATIVE
 class TScrBase_4511A0 {           // local view: screen base (dtor 0x4B9B50) with its vptr
 public:
     virtual void Delete_00();
     ~TScrBase_4511A0();
-    char pad_04[0x7f8 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+    char pad_7e4[0x7f8 - 0x7e4];
 };
 // The view's virtual makes the compiler store the vptr at entry, before the
 // EH state store (an explicit store was scheduled after it).
@@ -90,9 +89,7 @@ public:
     ~C_TribeTechHelpScreen_4511A0();
     char pad_7f8[0x1d98 - 0x7f8];
 };
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x451440 — child notify: the close-program dialog going away (unpausing
 // unless it said "cancel") returns to this screen; the close button goes
 // back to the +0x808 panel; the scroll buttons scroll by 16x the speed
@@ -110,7 +107,6 @@ public:
 #include "ui/C_vt621F6C_views.hpp"
 #include "sim/C_cluster_520CE0.hpp"
 #include <string.h>
-#endif
 
 // 0x451970 — key: the tech-tree hotkey (0x2B) or Esc closes the screen back
 // to the +0x808 panel (unpausing first).
@@ -119,7 +115,6 @@ public:
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x451A60 — idle tick: refresh (0x459400), arrow-key scroll (0x451BA0),
 // then the hover timer: a cursor resting 500 ms on a tree item opens its
 // popup; finally the panel base tick and the +0x808 panel's slot 19.
@@ -128,7 +123,6 @@ public:
 struct T451A60Point { int x, y; };
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 
-#endif
 
 // 0x4522D0 — first layout pass: the town centre column (0x6D, tech list 1)
 // then two fixed chains of buildings, each building's node-A boxes linked
@@ -218,16 +212,16 @@ struct T451A60Point { int x, y; };
 #include "engine-late/C_vt62D238.hpp"
 #include "sim/C_cluster_58F260.hpp"
 struct T453FC0Unit {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     char* name_8;                 // +0x08
     short s0c;                    // +0x0C name string id
     short s0e;                    // +0x0E
-    char pad_10[0x54 - 0x10];
+    char pad_10[PAD(0x54 - 0x10, 104)];
     short s54;                    // +0x54
-    char pad_56[0xa4 - 0x56];
+    char pad_56[PAD(0xa4 - 0x56, 86)];
     int ia4;                      // +0xA4
     int ia8;                      // +0xA8
-    char pad_ac[0x1c2 - 0xac];
+    char pad_ac[PAD(0x1c2 - 0xac, 350)];
     short s1c2;                   // +0x1C2
 };
 struct T453FC0Civ {
@@ -271,7 +265,6 @@ static inline TTechRow* Rows4556E0(TribeTechHelpScreen* p) { return p->rows_804;
 // back edge; for/while/top-exit/goto shapes all 2).
 static inline float Scale455930(TribeTechHelpScreen* p) { return p->res_scale_dd8; }
 
-#ifndef MATCHED_NATIVE
 // 0x457760 — TribeTechHelpScreen::draw (slot +0x30): clip to the tree view
 // (when scrolling, blit the old view over by +0xE04 and redraw only the
 // uncovered strip), draw the background, then the node pictures (pass 1,
@@ -284,7 +277,6 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
 extern "C" void __cdecl sub_619860(int a1);
 
-#endif
 
 // 0x459310 — TribeTechHelpScreen::draw_node_text: the cell's two label lines
 // (white, set up by the caller) below the node box.
@@ -308,13 +300,9 @@ extern "C" void __cdecl sub_619860(int a1);
 // hover popup and re-lays the view (0x45A1D0). Returns the scrolling flag.
 // VC6 calls the two pure getters of `width - edge + x` in the other order
 // (check_calls KNOWN, like 0x44B500); forcing the order swaps cfg/IAT regs.
-#ifndef MATCHED_NATIVE
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"
-#endif
 
 #undef TT4522
 #undef TT4522P
@@ -340,7 +328,6 @@ public:
     void Other_45a5e0();
 };
 
-#ifndef MATCHED_NATIVE
 // 0x45A510 — init: panel base 0x4A0270, clear the help state, border style 3
 // and the four (-1, 0, 0, -1, -1) hot-spot records at +0x100.
 // 0x45A5E0 — destructor body: drop the text panel (0x4A2120), clear the
@@ -351,25 +338,29 @@ public:
     virtual void vslot_00();
     ~B45A5E0_4A03B0();            // 0x4A03B0
     void Destroy_4A2120(void* slot);
-    char pad_04[0x150 - 4];
+#include "ui/tpanel_fields.inc"
+    char pad_f8[PAD(0x150 - 0xf8, 168)];
 };
 class C_TribePopUpHelp_45A5E0 : public B45A5E0_4A03B0 {
 public:
-    int pic_150, pic_154, pic_158, node_15c;
-    char pad_160[0x178 - 0x160];
-    int f_178, lineh_17c, font_180, width_184;
+    PTRINT pic_150;
+    PTRINT pic_154;
+    PTRINT pic_158;
+    PTRINT node_15c;
+    char pad_160[PAD(0x178 - 0x160, 24)];
+    PTRINT f_178;
+    PTRINT lineh_17c;
+    int font_180;
+    int width_184;
     void* txt_188;
     virtual void vslot_00();
     ~C_TribePopUpHelp_45A5E0();
 };
-#endif
 
 // 0x45A670 — setup: panel base setup (0x4A0460), no border, then new the
 // text panel inside a (28, 13) margin (8 px on the right, 13 at the bottom;
 // the full size when too small) with fonts 10/0x11/0x12/0x13.
-#ifndef MATCHED_NATIVE
 #include "gfx/S45SetBulk.hpp"
-#endif
 
 // 0x45A820 — panel_ez-style creator: new a popup (0x19C, ctor 0x45A510) into
 // *out, read string 0x65 (atoi, result unused), take the font record (font,
@@ -380,7 +371,6 @@ public:
 // The first branch's `ext + h` add: C2 orders a commutative add by symbol id
 // (larger first); a named h defined before ext makes ext the first operand
 // (`add eax,edx` into ext), which also lines up every later scratch register.
-#ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(void* dc, void* tm);
 struct T45A820Metrics {           // TEXTMETRICA (0x38 bytes)
     int tmHeight;
@@ -394,7 +384,6 @@ class T45A820Pop : public TribePopUpHelp {   // ctor 0x45A510
 public:
     T45A820Pop();
 };
-#endif
 
 // 0x45AB50 — slot +0x1C: lay out the panel, then place the text panel
 // inside the border (x = border + 25, y = border + 10, or 0 when too small).
@@ -422,7 +411,6 @@ public:
 // its frame slot sorts first, which also fixed the 0/1 constant registers),
 // and a `DrawSpot& sp` reference in the DC loop (moves the y-address temp id
 // so ty sorts before sp.y in both text-y sums).
-#ifndef MATCHED_NATIVE
 #include <string.h>
 struct TPopCell_45AFE0 {          // tree cell shown in a hot spot (TechHelp TTechCell)
     char pad_00[0x10];
@@ -436,17 +424,17 @@ struct TPopCell_45AFE0 {          // tree cell shown in a hot spot (TechHelp TTe
 };
 class TPopDraw_45AFE0 {           // local view: panel base fields + the popup's hot spots
 public:
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 24)];
     int field_0c;                 // +0x0C x
     int field_10;                 // +0x10 y
     int field_14;                 // +0x14 width
     int field_18;                 // +0x18 height
-    char pad_1c[4];
+    char pad_1c[PAD(4, 8)];
     TDrawArea* field_20;        // +0x20 draw area
-    char pad_24[0x6c - 0x24];
+    char pad_24[PAD(0x6c - 0x24, 116)];
     int field_6c;                 // +0x6C
     int field_70;                 // +0x70
-    char pad_74[0xf8 - 0x74];
+    char pad_74[PAD(0xf8 - 0x74, 140)];
     int field_f8;                 // +0xF8 hot spots valid
     int field_fc;                 // +0xFC hot spot count
     struct DrawSpot { int a; int kind; TPopCell_45AFE0* cell; int x; int y; } spot_100[4];   // +0x100 = Spot, typed
@@ -460,14 +448,13 @@ public:
     int f16c;
     int ox_170;                   // +0x170 icon offset
     int oy_174;                   // +0x174
-    int f178;
-    int lineh_17c;                // +0x17C line height
+    PTRINT f178;
+    PTRINT lineh_17c;                // +0x17C line height
     int font_180;                 // +0x180
-    char pad_184[0x198 - 0x184];
+    char pad_184[PAD(0x198 - 0x184, 24)];
     int border_198;               // +0x198
     void Draw_45AFE0();
 };
-#endif
 
 // 0x45B520 — forward a1 to the +0x188 panel's 0x4BD7A0 (list-panel view).
 #include "ui/Tc4BD7A0.hpp"
@@ -502,10 +489,8 @@ extern TPalFix446D50 g_6521d8_446D50[];   // = g_palette_fixes_6521d8 (typed TPa
 // +8 height, negative = top-down; 0x446050 gives stride/height/direction).
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
-#ifndef MATCHED_NATIVE
 extern int g_blit_src_x_66a9a4[];            // per-column source x of a scaled blit
 
-#endif
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
 extern TPalFix44 g_palette_fixes_6521d8[];
@@ -523,7 +508,6 @@ extern TPalFix44 g_palette_fixes_6521d8[];
 // declaration orders, while loop, operator new, delete[], swapped loop tests.
 #include "gfx/S440A20.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x44F1D0 — tech tree screen ctor. Matched 2026-12-17 (big-WIP wave, 118 -> 0): the five
 // resolution blocks are one uniform if/else shape (the permuter's ternaries were difflib
 // alignment gains), `ff08 = fe78; ff08 += fe74` gives the original's `mov ecx,eax; add ecx,edx`,
@@ -1335,7 +1319,6 @@ fail_1: fail_2: fail_3: fail_4: fail_5: fail_6: fail_7: fail_8: fail_9:
 fail_10: fail_11: fail_12: fail_13: fail_14: fail_15: fail_16: fail_17: fail_18:
 fail_19: fail_20: fail_21: fail_22: fail_23: fail_24: fail_25: fail_26:;
 }
-#endif
 
 MATCH_FUNC(0x451180)
 TribeTechHelpScreen* TribeTechHelpScreen::D_451180(int flags)
@@ -1346,7 +1329,6 @@ TribeTechHelpScreen* TribeTechHelpScreen::D_451180(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4511A0)
 C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
 {
@@ -1437,9 +1419,7 @@ C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
         d->Destroy_4A2120(&s->txt_1ce8[i]);
     s->panel_808 = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // SelectCiv is called on every path: after the switch to the new tree and in the else of each
 // `if (tech_810)`; C2 merges the six copies into the original's two.
 MATCH_FUNC(0x451440)
@@ -1585,7 +1565,6 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
     }
     return Forward_4A1BE0(who, code, a3, a4);
 }
-#endif
 
 // 0x451860 — mouse press: over a tree item (0x4598F0) arm the hover popup
 // for it, show the popup panel and redraw; then the panel_ez handler.
@@ -1644,7 +1623,6 @@ int TribeTechHelpScreen::Key_451970(int key, int a2, int alt, int ctrl, int shif
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x451A60)
 int TribeTechHelpScreen::Idle_451A60()
 {
@@ -1681,9 +1659,7 @@ int TribeTechHelpScreen::Idle_451A60()
         panel_808->Idle_4C();
     return r;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x451BA0 — arrow-key scrolling while this window is in front (and the
 // close-program dialog is not up): left/right held scroll by elapsed time
 // (capped at 128) through 0x456A10; a scroll drops the hover popup and
@@ -1759,7 +1735,6 @@ clear:
     }
     return moved;
 }
-#endif
 
 // 0x451DC0 — forward (a1, a5, a6, a7) to the panel_ez 0x4B9B60 setup.
 MATCH_FUNC(0x451DC0)
@@ -3717,7 +3692,6 @@ found:
     return result;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x457760)
 void TribeTechHelpScreen::Draw_457760()
 {
@@ -3857,7 +3831,6 @@ void TribeTechHelpScreen::Draw_457760()
     scroll_dir_e08 = 0;
     fe0c = 0;
 }
-#endif
 
 // 0x457EC0 — TribeTechHelpScreen::draw_background_art: without
 // "techback.slp" fill one colour band per age (colour_1cf0[24..27], else
@@ -4321,7 +4294,6 @@ void TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
     }
 }
 
-#ifndef MATCHED_NATIVE
 // MATCH 2026-12-23 (wave 11): h = fe64 in each kind arm (the arms' tails merge, so the load stays ahead of y and
 // is not forwarded into `h -= 2`; 10 -> 2); x/y/w/h zeroed at the declaration (dead stores)
 // put y's symbol id before h's (operand order of the last sum).
@@ -4357,9 +4329,7 @@ void TribeTechHelpScreen::DrawNodeText_459310(TTechCell cell)
     TextOutA(render_area_20->DC_38, x + 2, y + h + 0x21, cell.line1_104, strlen(cell.line1_104));
     TextOutA(render_area_20->DC_38, x + 2, y + f1c44 + h + 0x21, cell.line2_17c, strlen(cell.line2_17c));
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x459400)
 int TribeTechHelpScreen::EdgeScroll_459400()
 {
@@ -4431,7 +4401,6 @@ done:
     }
     return fdf0;
 }
-#endif
 
 // 0x4596A0 — hit test: the marked column (cell view at +0x10) or row cell
 // whose box contains (x, y); 0 if none. VC6 reproduces the original's odd
@@ -4503,7 +4472,6 @@ PTRINT TribeTechHelpScreen::HitTest_4596A0(int x, int y)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x4598F0 — hover popup: hit-test (x, y); on a new item fill the popup with
 // its name (split before "(<cost>"), the link caption when it has link icons,
 // size it to the text and icons and place it next to the item, clamped to the
@@ -4596,7 +4564,6 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
     }
     return result;
 }
-#endif
 
 // 0x459C90 — find the item drawn for id: kind 4 (unit) / 3 (tech) search
 // the row cells (the last match wins), kind 1 the marked columns (cell
@@ -4638,7 +4605,6 @@ PTRINT TribeTechHelpScreen::FindItem_459C90(int id, int kind)
     return (PTRINT)ret;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x459E20 — scroll to the selected object: 1 resets the scroll; otherwise
 // centre the view on the selected object's box (a building's column, a unit's
 // row cell; the 0x6D column when nothing matches) and move the cursor onto it
@@ -4719,7 +4685,6 @@ done:
         SetCursorPos(x, y);
     M_45A1D0();
 }
-#endif
 
 // 0x45A1D0 — lay out the child panels (slot +0x1C): the civ text, the civ
 // name, the civ selector, the per-age name pairs (centred between the age
@@ -4764,7 +4729,6 @@ void TribeTechHelpScreen::M_45A1D0()
     text_1c78->SetText_108(text_143c, 0, 0);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45A510)
 TribePopUpHelp* TribePopUpHelp::Init_45A510()
 {
@@ -4796,7 +4760,6 @@ TribePopUpHelp* TribePopUpHelp::Init_45A510()
     }
     return this;
 }
-#endif
 
 MATCH_FUNC(0x45A5C0)
 TribePopUpHelp* TribePopUpHelp::D_45A5C0(int flags)
@@ -4807,7 +4770,6 @@ TribePopUpHelp* TribePopUpHelp::D_45A5C0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45A5E0)
 C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
 {
@@ -4820,9 +4782,7 @@ C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
     f_178 = 0;
     lineh_17c = 0;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45A670)
 int TribePopUpHelp::Setup_45A670(PTRINT a1, PTRINT a2, int a3, int a4, int w, int h, PTRINT a7,
                                     PTRINT a8, PTRINT a9, int a10, int a11, int a12, int a13,
@@ -4859,9 +4819,7 @@ int TribePopUpHelp::Setup_45A670(PTRINT a1, PTRINT a2, int a3, int a4, int w, in
     txt_188->M_4BBA40(0);
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45A820)
 int TribePopUpHelp::Create_45A820(PTRINT parent, PTRINT out, int a3, int a4, int w, int h, int font,
                                     int a8, int a9, int a10, int a11, int a12, int a13)
@@ -4931,7 +4889,6 @@ int TribePopUpHelp::Create_45A820(PTRINT parent, PTRINT out, int a3, int a4, int
     (*o)->h_160[5] = 3;
     return 1;
 }
-#endif
 
 // 0x45AB10 — outer size for a w x h text area: *a5 = a4 * (a2 + 30) plus
 // both borders + 30, *a6 = a3 plus both borders + 8.
@@ -4944,7 +4901,6 @@ int* TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
     return result;
 }
 
-#ifndef MATCHED_NATIVE
 // 2026-12-20: scripted 6 y/yb forms x 4 tw positions x 3 arg spellings, with and without a `b` local
 // (border_198 re-read): all 18.
 // 2026-12-21 wave 5: no `yb` local: `y = b + 10` and the height written as h - ((b + 10) + (b + 10))
@@ -4967,9 +4923,7 @@ void TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
         txt_188->SetFixedPos_1C(x, y, tw, h - ((b + 10) + (b + 10)));
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x45ABD0 — lay the help icons out in rows at the bottom of the popup (spot
 // records, at most 4), then fit the text box above them.
 // 2026-12-22 wave 8 (15 -> MATCH): the row top is its own variable `ry` added to y at each
@@ -5027,7 +4981,6 @@ void TribePopUpHelp::SetIcons_45ABD0(int x, PTRINT y, int w, int h, HelpIcons_45
     field_fc = 0;
     this->SetFixedPos_1C(x, y, w, h);
 }
-#endif
 
 // 0x45ADD0 / 0x45AF70 — border style (and colours): styles 1/2/5 draw a
 // 1-pixel border, 3/6 two pixels, 4/7 three; anything else none.
@@ -5086,7 +5039,6 @@ void TribePopUpHelp::SetMarkupText_45AEF0(PTRINT a, int b, int c)
         txt_188->SetMarkupText_108((char*)a, b, c);
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45AF20)
 int TribePopUpHelp::Lines_45AF20()
 {
@@ -5095,16 +5047,13 @@ int TribePopUpHelp::Lines_45AF20()
         r = txt_188->GetLineCount_4BCE40();
     return r;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45AF40)
 void TribePopUpHelp::SetColor_45AF40(int color, int shadow)
 {
     if (txt_188)
         txt_188->SetTextColors_4BBA80(color, shadow);
 }
-#endif
 
 MATCH_FUNC(0x45AF60)
 void S45SetBulk::SetByte_45AF60(unsigned char v)
@@ -5137,7 +5086,6 @@ void TribePopUpHelp::SetStyle_45AF70(int style)
     }
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45AFE0)
 void TPopDraw_45AFE0::Draw_45AFE0()
 {
@@ -5240,7 +5188,6 @@ void TPopDraw_45AFE0::Draw_45AFE0()
     }
     ((TribePopUpHelp*)this)->DrawBorder_45B330();
 }
-#endif
 
 // 0x45B330 — TribePopUpHelp::draw_border: style +0x18C (0 = none) picks the
 // draw-area primitive like pnl_txt's 0x4BC560: 1 frame (+0x196), 2/5

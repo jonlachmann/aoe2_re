@@ -208,7 +208,7 @@ public:
 // vtable install stays a literal store, and carries the ctor address for the
 // VC6 constructor mangling.
 class TShape;
-class T4A2F90Shape;
+class TDrawArea;
 class T4A3A50Shape;
 class C_vt622060_4A2370 : public C_vt621F6C_4A00E0 {
 public:

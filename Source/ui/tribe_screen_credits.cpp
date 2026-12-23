@@ -1,15 +1,15 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt624614.hpp"
+#include "ui/C_scr_cred.hpp"
 #include "ui/C_cluster_4BDE90.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "sim/C_cluster_520CE0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
-#ifndef MATCHED_NATIVE
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);    // sprintf
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...); // _open
-#endif
 
 // 0x4D6120 — the credits screen constructor ("Credits Screen", vtable
 // 0x624614). Written as the ctor of an address-suffixed view over a local
@@ -17,14 +17,13 @@ extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...); // _open
 // Reads data\list.cr, picks the scroll delay/step from the registry
 // "Processor Speed" value, creates the centred credits list (0x4D6930),
 // loads credits2/3.slp and starts the credits music.
-extern char g_vt_624614;
 #include "globals.hpp"
 struct T4D6120Font { int f0, f4, f8; };
-class T4D6120List {               // TRIBE_Panel_Credits, 0x1C4 bytes
+class T4D6120List : public TPanel {   // TRIBE_Panel_Credits
 public:
-    T4D6120List(void* parent, int area, int x, int y, int w, int h, int delay,
+    T4D6120List(void* parent, TDrawArea* area, int x, int y, int w, int h, int delay,
                 int step, int f0, int f4, int f8, char* text);      // 0x4D6930
-    char pad_00[0x1c4];
+    char pad_f8[sizeof(TRIBE_Panel_Credits) - sizeof(TPanel)];
 };
 class TScr4D6120 {
 public:
@@ -32,34 +31,15 @@ public:
     ~TScr4D6120();                // 0x4B9B50
     int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void SetF8_4A3410(int a, int b);
-    char pad_00[0x14];
-    int width_14;                 // +0x14 width
-    int field_18;                 // +0x18 height
-    char pad_1c[0x20 - 0x1c];
-    int render_area_20;                 // +0x20 draw area
-    char pad_24[0xdc - 0x24];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x208 - 0xe0];
-    TShape* field_208;      // +0x208 background picture
-    char pad_20c[0x7e4 - 0x20c];
+    PTRINT field_00;               // vtable, stored by the constructor
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt624614_4D6120 : public TScr4D6120 {
 public:
     C_vt624614_4D6120();
-    T4D6120List* credits_7e4;       // +0x7E4
-    int field_7e8;
-    int field_7ec;
-    int time_7f0;
-    int time_7f4;
-    int field_7f8;
-    char pad_7fc[0xc00 - 0x7fc];
-    TShape* pics_c00[3];   // +0xC00
-    int field_c0c[4];             // +0xC0C
-    int field_c1c;                // +0xC1C
-    int code_c20;                // +0xC20
-    int music_c24;                // +0xC24
+#include "ui/credits_fields.inc"
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D6120)
 C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
 {
@@ -74,7 +54,7 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
     int i;
     PTRINT dd;
 
-    *(void**)this = &g_vt_624614;
+    SET_VTABLE(this, 624614);
     credits_7e4 = 0;
     field_7e8 = 1;
     field_7ec = 1;
@@ -85,7 +65,7 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
     code_c20 = 0;
     music_c24 = -1;
     for (i = 0; i < 7; i++)
-        (&pics_c00[0])[i] = 0;
+        pics_c00[i] = 0;
     dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr_cred", 0xc38b, 1))
     {
@@ -124,11 +104,11 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
             step = 4;
         }
     }
-    credits_7e4 = new T4D6120List(this, render_area_20, width_14 / 2 - 200, field_18 / 2 - 150,
+    credits_7e4 = new T4D6120List(this, render_area_20, width_14 / 2 - 200, height_18 / 2 - 150,
                                 400, 300, delay, step, font->f0, font->f4, font->f8, text);
     if (text)
         free_5F90B0(text);
-    pics_c00[0] = field_208;
+    pics_c00[0] = bg_pic_208;
     for (i = 1; i < 3; i++)
     {
         sub_5FCE14(name, "credits%d.slp", i + 1);
@@ -137,7 +117,6 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
     if (g_game_6645c4->soundManager_90)
         music_c24 = g_game_6645c4->soundManager_90->LoadEx_521090((PTRINT)"stream\\credits.mp3", 0, 0, 1);
 }
-#endif
 
 class Td4d63f0 {
 public:
@@ -163,22 +142,19 @@ class B4D63F0 {
 public:
     virtual void vslot_00(int a1);
     ~B4D63F0();                   // 0x4B9B50
-    char pad_04[0x208 - 4];
-    TShape* field_208;      // +0x208
-    char pad_20c[0x7e4 - 0x20c];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt624614_4D63F0 : public B4D63F0 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt624614_4D63F0();
-    P4D63F0* credits_7e4;           // +0x7E4
-    char pad_7e8[0xc00 - 0x7e8];
-    TShape* pics_c00[7];   // +0xC00
+#include "ui/credits_fields.inc"
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D63F0)
 C_vt624614_4D63F0::~C_vt624614_4D63F0()
 {
+    DTOR_VTABLE(this, 624614);
     int i;
     for (i = 0; i < 7; i++)
     {
@@ -188,14 +164,13 @@ C_vt624614_4D63F0::~C_vt624614_4D63F0()
             pics_c00[i] = 0;
         }
     }
-    field_208 = 0;
+    bg_pic_208 = 0;
     if (credits_7e4)
     {
-        delete credits_7e4;
+        VDELETE((P4D63F0*)credits_7e4);
         credits_7e4 = 0;
     }
 }
-#endif
 
 // 0x4D64A0 — call cleanup helper and report success; five stacked arguments.
 #include "ui/C_vt624614.hpp"
@@ -229,7 +204,6 @@ extern void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float durati
                                      PaletteEntry* src, int a5, int a6);
 extern int __cdecl FadeStep_4D6E50();
 #include "crt/win32_imports.hpp"
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D64B0)
 int TRIBE_Screen_Credits::Idle_4D64B0()
 {
@@ -299,9 +273,7 @@ int TRIBE_Screen_Credits::Idle_4D64B0()
     Exit_4D6810();
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D6730)
 void TRIBE_Screen_Credits::Draw_4D6730()
 {
@@ -327,7 +299,6 @@ void TRIBE_Screen_Credits::Draw_4D6730()
     }
     Draw_4B9B90();
 }
-#endif
 
 // 0x4D67B0 — slot +0x58 key: Enter or Escape leave the credits.
 MATCH_FUNC(0x4D67B0)
@@ -356,12 +327,12 @@ int TRIBE_Screen_Credits::Notify_4D67D0(TPanel* who, int code, int a3, int a4)
 // 0x4D6810 — leave the credits: stop the music, then return to the game
 // screen if one exists, else build the main menu (0x4EB4B0) and show it.
 #include "ui/S498DC0.hpp"
+#include "ui/C_vt6251E4.hpp"
 class T4D6810Menu {
 public:
     T4D6810Menu();                // 0x4EB4B0
-    char pad_00[0xd2c];
+    char pad_00[sizeof(TRIBE_Screen_Main_Menu)];
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D6810)
 void TRIBE_Screen_Credits::Exit_4D6810()
 {
@@ -385,4 +356,3 @@ void TRIBE_Screen_Credits::Exit_4D6810()
     }
     g_panel_system_66ea48.DestroyPanel_49F960("Credits Screen");
 }
-#endif

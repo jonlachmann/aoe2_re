@@ -4,19 +4,19 @@
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 
 class TEditPanel;
 class TListPanel;
 
 // vtable 0x61ECBC (was C_vt61ECBC)
-class TRIBE_Dialog_Address_List {
+class TRIBE_Dialog_Address_List : public TDialogPanel {
 public:
     void M_447C00();              // 0x447C00 close the dialog (body ignores this)
     TRIBE_Dialog_Address_List* D_447BE0(int flags);   // 0x447BE0 scalar deleting dtor
     int Handle_447D10(int src, int code, int a3, int a4);   // input handler slot
     void Accept_447DD0();         // 0x447DD0 hand the edit text to +0x820, close
 
-    char pad_000[0x800];
     void* f_800;                  // +0x800
     TEditPanel* edit_804;         // +0x804 name edit box
     void* f_808;                  // +0x808

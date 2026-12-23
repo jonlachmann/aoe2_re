@@ -12,8 +12,7 @@
 // vtable 0x61F5B8 (was C_vt61F5B8)
 class TRIBE_Dialog_Menu : public TDialogPanel {
 public:
-    TButtonPanel* buttons_800[11];   // +0x800
-    char pad_82c[0x830 - 0x82c];  // +0x82C: sizeof 0x830 (new(0x830) before the ctor 0x44BD30 in 0x4E36B0)
+#include "ui/dialog_menu_fields.inc"
 
     TRIBE_Dialog_Menu* D_44C150(int flags);
     int Notify_44C1E0(TPanel* who, int code, int id, int id2);   // slot +0xC4

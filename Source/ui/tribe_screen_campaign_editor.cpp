@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt6242DC.hpp"
 #include "crt/crt_callees.hpp"
@@ -15,7 +16,6 @@ extern void __cdecl sub_499C40(char** dst, char* s);           // *dst = strdup(
 // save / add / remove / move buttons, both scenario lists with scroll bars,
 // cancel / exit, the tab ring, then fill the lists and open the campaign.
 // Written as the ctor of an address-suffixed view over a local screen base.
-#ifndef MATCHED_NATIVE
 extern char g_vt_6242DC;
 class TScr4D3F90 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
@@ -37,9 +37,9 @@ public:
     char* GetString_4A2180(int id);
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
-    char pad_00[0xdc];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x7e4 - 0xe0];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt6242DC_4D3F90 : public TScr4D3F90 {
 public:
@@ -143,7 +143,6 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
     Open_4D48E0();
     modified_7e4 = 0;
 }
-#endif
 
 // The campaign file built by 0x4D4A30: a real ctor/dtor pair over the
 // TCampaignFile object so `new` gets its EH state (the original allocates
@@ -156,15 +155,13 @@ public:
     T4D4A30Cpn(char* fname);                                                     // 0x422460 load
     ~T4D4A30Cpn();                                                               // 0x462F00
 };
-#ifndef MATCHED_NATIVE
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 struct T6242DCFind {
     unsigned attrib;
-    long time_create, time_access, time_write;
-    unsigned long size;
+    int time_create, time_access, time_write;
+    unsigned size;
     char name[260];
 };
-#endif
 
 class Td4d4480 {
 public:
@@ -184,13 +181,15 @@ TRIBE_Screen_Campaign_Editor* TRIBE_Screen_Campaign_Editor::D_4D4460(int flags)
 // dtor 0x4B9B50. Written as an address-suffixed dtor view (like 0x4D5920).
 class P4D4480 {
 public:
-    virtual ~P4D4480();
+    VDTOR(P4D4480);
 };
 class B4D4480 {
 public:
     virtual void vslot_00(int a1);
     ~B4D4480();                   // 0x4B9B50
-    char pad_04[0x7e8 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+    char pad_7e4[0x7e8 - 0x7e4];
 };
 class C_vt6242DC_4D4480 : public B4D4480 {
 public:
@@ -214,48 +213,46 @@ public:
     P4D4480* down_btn_824;           // +0x824
     P4D4480* campaign_drop_828;           // +0x828
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D4480)
 C_vt6242DC_4D4480::~C_vt6242DC_4D4480()
 {
     g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
     g_panel_system_66ea48.DestroyPanel_49F960("Load Dialog");
     if (panel_7e8)
-        delete panel_7e8;
+        VDEL(panel_7e8);
     if (panel_7f0)
-        delete panel_7f0;
+        VDEL(panel_7f0);
     if (panel_7f4)
-        delete panel_7f4;
+        VDEL(panel_7f4);
     if (scenario_list_7f8)
-        delete scenario_list_7f8;
+        VDEL(scenario_list_7f8);
     if (panel_800)
-        delete panel_800;
+        VDEL(panel_800);
     if (campaign_list_7fc)
-        delete campaign_list_7fc;
+        VDEL(campaign_list_7fc);
     if (panel_804)
-        delete panel_804;
+        VDEL(panel_804);
     if (panel_7ec)
-        delete panel_7ec;
+        VDEL(panel_7ec);
     if (name_edit_808)
-        delete name_edit_808;
+        VDEL(name_edit_808);
     if (campaign_drop_828)
-        delete campaign_drop_828;
+        VDEL(campaign_drop_828);
     if (exit_btn_810)
-        delete exit_btn_810;
+        VDEL(exit_btn_810);
     if (save_btn_814)
-        delete save_btn_814;
+        VDEL(save_btn_814);
     if (cancel_btn_80c)
-        delete cancel_btn_80c;
+        VDEL(cancel_btn_80c);
     if (add_btn_818)
-        delete add_btn_818;
+        VDEL(add_btn_818);
     if (remove_btn_81c)
-        delete remove_btn_81c;
+        VDEL(remove_btn_81c);
     if (up_btn_820)
-        delete up_btn_820;
+        VDEL(up_btn_820);
     if (down_btn_824)
-        delete down_btn_824;
+        VDEL(down_btn_824);
 }
-#endif
 
 // 0x4D4600 — refill the campaign drop-down with the "<dir>*.cpn" files (minus
 // the 4-char extension; the bare "cam" file is skipped), then restore the
@@ -263,7 +260,6 @@ C_vt6242DC_4D4480::~C_vt6242DC_4D4480()
 MATCH_FUNC(0x4D4600)
 void TRIBE_Screen_Campaign_Editor::FillCampaigns_4D4600()
 {
-#ifndef MATCHED_NATIVE
     char buf[0x100];
     T6242DCFind fd;
     long h;
@@ -287,7 +283,6 @@ void TRIBE_Screen_Campaign_Editor::FillCampaigns_4D4600()
     campaign_drop_828->SetCurrChild_4A1DD0(name_edit_808);
     SetCurrChild_4A1DD0(campaign_drop_828);
     SetCurrChild_4A1DD0(exit_btn_810);
-#endif
 }
 
 // 0x4D4710 — refill the available-scenarios list with the "<dir>*.scn" files
@@ -295,7 +290,6 @@ void TRIBE_Screen_Campaign_Editor::FillCampaigns_4D4600()
 MATCH_FUNC(0x4D4710)
 void TRIBE_Screen_Campaign_Editor::FillScenarios_4D4710()
 {
-#ifndef MATCHED_NATIVE
     char buf[0x100];
     T6242DCFind fd;
     long h;
@@ -315,7 +309,6 @@ void TRIBE_Screen_Campaign_Editor::FillScenarios_4D4710()
             scenario_list_7f8->AddLine_4BCF90((PTRINT)buf, 0, 0);
         } while (findnext_5FEBDF(h, &fd) != -1);
     }
-#endif
 }
 
 // 0x4D47E0 — load the open campaign's scenario names into the +0x7FC list.
@@ -361,7 +354,6 @@ bool TRIBE_Screen_Campaign_Editor::CheckScenarios_4D4860()
 // 0x4D48E0 — open the campaign named in the edit box: if "<dir><name>.cpn"
 // exists, load it (0x422460), refill the scenario lists and keep the campaign
 // list only if every scenario is available; the load object is deleted again.
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D48E0)
 void TRIBE_Screen_Campaign_Editor::Open_4D48E0()
 {
@@ -392,7 +384,6 @@ done:
         modified_7e4 = 0;
     }
 }
-#endif
 
 // 0x4D4A30 — save: build "<name>.cpn" from the edit box and the campaign list
 // (display names + "<name>.scn" files), write it through the 0x422560 build
@@ -528,7 +519,6 @@ public:
     T4D4EB0Menu();                // 0x4EB4B0
     char pad_00[0xd2c];
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D4EB0)
 int TRIBE_Screen_Campaign_Editor::Notify_4D4EB0(TPanel* who, int code, int a3, int a4)
 {
@@ -639,7 +629,6 @@ out2:
     }
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
-#endif
 
 // 0x4D5340 — the campaign name may not be the reserved "cam" (any case);
 // complain with string 0x2BD7 and fail, else succeed (empty name fails

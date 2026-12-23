@@ -311,17 +311,28 @@ extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 
 #include "game/tu_4378D0_tribe_screen_main_menu_shared.hpp"   // T4EE340Join
 
+#include "gfx/C_vt61F900.hpp"
+#include "ui/C_vt6258F8.hpp"
+#include "ui/C_vt6267F0.hpp"
+#include "ui/C_vt624AF4.hpp"
+#include "ui/C_vt6244B8.hpp"
+#include "ui/C_vt625008.hpp"
+#include "ui/C_vt626614.hpp"
+#include "ui/C_vt6242DC.hpp"
+#include "ui/C_vt62551C.hpp"
+#include "ui/C_vt624614.hpp"
+#include "ui/C_vt6256F8.hpp"
 class T44CBD0_4EE340 {
 public:
     virtual void Delete_00();
-    char pad_04[0x828 - 0x04];
+    char pad_04[sizeof(TRIBE_Dialog_Player_Name) - sizeof(void*)];
     T44CBD0_4EE340(void* parent, char* text, int a3, int mode);
 };
 #include "gfx/C_vt61F900.hpp"   // the PlayerName dialog (0x44CFC0)
 class T503350_4EE340 {
 public:
     virtual void Delete_00();
-    char pad_04[0x84c - 0x04];
+    char pad_04[sizeof(TRIBE_Screen_Options) - sizeof(void*)];
     T503350_4EE340();
 };
 
@@ -451,29 +462,25 @@ public:
     virtual long __stdcall FlipToGDISurface_28();
 };
 struct T4F0480Sys {
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 48)];
     T4F0480DD* dd;                // +0x18
-    char pad_1c[0x3c - 0x1c];
+    char pad_1c[PAD(0x3c - 0x1c, 44)];
     unsigned char field_3c;
     unsigned char field_3d;
 };
 struct T4F0480Area {
     T4F0480Sys* sys;
 };
-struct T4F0480Ctl {
-    char pad_00[0x6c];
-    int field_6c;
-};
 
-class T4F0480MP { public: T4F0480MP(); char pad[0xdbc]; };          // 0x4F4920
-class T4F0480Scn { public: T4F0480Scn(); char pad[0x854]; };        // 0x51C320
-class T4F0480CGame { public: T4F0480CGame(); char pad[0x98c]; };    // 0x4E8620
-class T4F0480CSel { public: T4F0480CSel(); char pad[0x838]; };      // 0x4D53F0
-class T4F0480Load { public: T4F0480Load(); char pad[0x800]; };      // 0x4EAB30
-class T4F0480EdOpen { public: T4F0480EdOpen(); char pad[0x800]; };  // 0x51BB40
-class T4F0480CEd { public: T4F0480CEd(); char pad[0x830]; };        // 0x4D3F90
-class T4F0480MPLoad { public: T4F0480MPLoad(); char pad[0x808]; };  // 0x4F25D0
-class T4F0480Credits { public: T4F0480Credits(); char pad[0xc28]; }; // 0x4D6120
+class T4F0480MP { public: T4F0480MP(); char pad[sizeof(TRIBE_Screen_MP_Setup)]; };          // 0x4F4920
+class T4F0480Scn { public: T4F0480Scn(); char pad[sizeof(TRIBE_Screen_Select_Scenario)]; };        // 0x51C320
+class T4F0480CGame { public: T4F0480CGame(); char pad[sizeof(TRIBE_Screen_Campaign_Game)]; };    // 0x4E8620
+class T4F0480CSel { public: T4F0480CSel(); char pad[sizeof(TRIBE_Screen_Campaign_Selection)]; };      // 0x4D53F0
+class T4F0480Load { public: T4F0480Load(); char pad[sizeof(TRIBE_Screen_Load_Saved_Game)]; };      // 0x4EAB30
+class T4F0480EdOpen { public: T4F0480EdOpen(); char pad[sizeof(TRIBE_Screen_Edit_Scenario)]; };  // 0x51BB40
+class T4F0480CEd { public: T4F0480CEd(); char pad[sizeof(TRIBE_Screen_Campaign_Editor)]; };        // 0x4D3F90
+class T4F0480MPLoad { public: T4F0480MPLoad(); char pad[sizeof(TRIBE_Screen_Load_MP_Saved_Game)]; };  // 0x4F25D0
+class T4F0480Credits { public: T4F0480Credits(); char pad[sizeof(TRIBE_Screen_Credits)]; }; // 0x4D6120
 
 
 #include "game/tu_4378D0_shared2.hpp"   // G4F0D70
@@ -543,7 +550,7 @@ typedef int (__cdecl* Sprintf4F1440)(char* dst, const char* fmt, int a);
 class T4F1C80Setup {              // local view kept: the 0x4F3460 setup-screen ctor for the new-expression EH state
 public:
     T4F1C80Setup(char* name);
-    char pad[0x1c24];
+    char pad[sizeof(TRIBE_Screen_MP_Setup_Load)];
 };
 
 // 0x4F1F50 — slot +0x64 (WM_USER) of the main menu: 0x17C1 (lobby launch)
@@ -2585,7 +2592,7 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
         SCREENS->DestroyPanel_49F960("Main Menu");
         break;
     case 7:
-        if (((T4F0480Ctl*)service_list_9e8)->field_6c && !field_c25 && !field_c1c)
+        if (service_list_9e8->active_6c && !field_c25 && !field_c1c)
             HostService_4F1010();
         break;
     case 8:
