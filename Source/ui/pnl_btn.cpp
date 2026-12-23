@@ -133,20 +133,6 @@ extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, i
 // finish. Like 0x4A2C00 the vtable store must be compiler-emitted (before the
 // EH state = 0 store), so under VC6 the dtor uses a local vptr-carrying base
 // (B4B7FF0, dtor = 0x4A03B0); natively the raw-store form is kept.
-#ifndef MATCHED_NATIVE
-#include "ui/pnl_btn_shared.hpp"   // B4B7FF0
-class C_pnl_pic_4B7FF0 : public B4B7FF0 {
-public:
-    virtual void vslot_00(int a1);
-    ~C_pnl_pic_4B7FF0();
-};
-#else
-#include "ui/T4A03B0.hpp"
-class C_pnl_pic_4B7FF0 {
-public:
-    ~C_pnl_pic_4B7FF0();
-};
-#endif
 
 // ---- from Source/ui/C_cluster_4AF870.cpp
 // C_cluster_4AF870 — bodies moved out of free_ui.cpp by owner evidence

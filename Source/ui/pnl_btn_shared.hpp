@@ -2,10 +2,8 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class B4B7FF0 {
 public:
     virtual void vslot_00(int a1);
     ~B4B7FF0();                    // 0x4A03B0
 };
-#endif

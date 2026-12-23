@@ -147,7 +147,6 @@ public:
 // As in 0x4A2C00, the vtable store must be compiler-emitted ahead of the EH
 // state store, so under VC6 a local vptr-carrying base (dtor = 0x4A03B0) is used.
 #include "ui/C_pnl_inp.hpp"
-#ifndef MATCHED_NATIVE
 class B4BA100 {
 public:
     virtual void vslot_00(int a1);
@@ -157,21 +156,9 @@ class C_pnl_txt_4BA100 : public B4BA100 {
 public:
     virtual void vslot_00(int a1);
     ~C_pnl_txt_4BA100();
-    char pad_04[0x15c - 4];
-    TShape* bgShape_15c;       // +0x15C
-    char pad_160[0x194 - 0x160];
-    void* gdiObject_194;               // +0x194
+#include "ui/tpanel_fields.inc"
+#include "ui/ttext_panel_fields.inc"
 };
-#else
-class C_pnl_txt_4BA100 {
-public:
-    ~C_pnl_txt_4BA100();
-    char pad_00[0x15c];
-    PTRINT bgShape_15c;                 // +0x15C (guest pointer)
-    char pad_160[0x194 - 0x160];
-    PTRINT gdiObject_194;                 // +0x194 (guest handle)
-};
-#endif
 
 // 0x4BB930 — look up the 12-byte app colour record a1 (10 when negative;
 // 0x41F6A0) and apply its first word to all four +0x108 colours and the
@@ -572,12 +559,12 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
     ((TInputPanel*)this)->ClearLines_4BD5F0();
     if (bgShape_15c != 0)
     {
-        delete (TShape*)(long)bgShape_15c;
+        delete bgShape_15c;
         bgShape_15c = 0;
     }
     if (gdiObject_194 != 0)
     {
-        g_iat_DeleteObject_61C098((void*)(long)gdiObject_194);
+        g_iat_DeleteObject_61C098((void*)gdiObject_194);
         gdiObject_194 = 0;
     }
 }

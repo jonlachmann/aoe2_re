@@ -52,24 +52,19 @@ public:
 // 0x4B4630 — pnl_inp destructor: reinstall the 0x622A28 vtable, free both text
 // buffers (+0x1C4/+0x1C8), clear the current-buffer pointer, re-enable the
 // mouse (+0x80 = 1), then the pnl_txt dtor 0x4BA100 (shadow base B4B4630).
-#ifndef MATCHED_NATIVE
 class B4B4630 {
 public:
     virtual void vslot_00(int a1);
     ~B4B4630();                   // 0x4BA100
-    char pad_04[0x80 - 4];
-    int field_80;                 // +0x80 mouse enable
-    char pad_84[0x1c0 - 0x84];
+#include "ui/tpanel_fields.inc"
+#include "ui/ttext_panel_fields.inc"
 };
 class C_pnl_inp_4B4630 : public B4B4630 {
 public:
-    char* text_1c0;              // +0x1C0
-    char* textA_1c4;              // +0x1C4
-    char* textB_1c8;              // +0x1C8
+#include "ui/tinput_panel_fields.inc"
     virtual void vslot_00(int a1);
     ~C_pnl_inp_4B4630();
 };
-#endif
 
 #include "sim/C_cluster_520720.hpp"
 #include "crt/win32_imports.hpp"
@@ -226,6 +221,9 @@ TInputPanel* TInputPanel::D_4B4610(int flags)
 MATCH_FUNC(0x4B4630)
 C_pnl_inp_4B4630::~C_pnl_inp_4B4630()
 {
+#ifdef MATCHED_NATIVE
+    SET_VTABLE(this, 622A28);
+#endif
     if (textA_1c4)
     {
         free_5F90B0(textA_1c4);
@@ -237,7 +235,7 @@ C_pnl_inp_4B4630::~C_pnl_inp_4B4630()
         textB_1c8 = 0;
     }
     text_1c0 = 0;
-    field_80 = 1;
+    handle_mouse_80 = 1;
 }
 #endif
 

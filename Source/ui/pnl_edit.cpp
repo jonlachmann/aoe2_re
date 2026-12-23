@@ -27,28 +27,13 @@ public:
 extern void __stdcall sub_5ED9F4(int a1, int a2, int a3, int a4);
 extern void __stdcall sub_5ED9EE(void* a1, int a2);
 extern void __cdecl sub_4B2F30(void* a1, int a2);
-#ifndef MATCHED_NATIVE
 #include "ui/C_pnl_edit_pnl_edit_shared.hpp"   // B4B2E30
 class C_pnl_edit_4B2E30 : public B4B2E30 {
 public:
     virtual void vslot_00(int a1);
     ~C_pnl_edit_4B2E30();
-    char pad_04[0xf8 - 4];
-#else
-#include "ui/T4A03B0.hpp"
-class C_pnl_edit_4B2E30 {
-public:
-    ~C_pnl_edit_4B2E30();
-    char pad_00[0xf8];
-#endif
-    void* field_f8;               // +0xF8 edit HWND
-    char pad_fc[0x100 - 0xfc];
-    PTRINT field_100;                // +0x100 text buffer
-    char pad_104[0x108 - 0x104];
-    int field_108;                // +0x108
-    char pad_10c[0x164 - 0x10c];
-    int field_164;                // +0x164 input context
-    int field_168;                // +0x168
+#include "ui/tpanel_fields.inc"
+#include "ui/tedit_panel_fields.inc"
 };
 
 // 0x4B3120 — allocate a -0x15 record then configure it with four arguments.
@@ -318,33 +303,30 @@ C_pnl_edit_4B2E30::~C_pnl_edit_4B2E30()
 #ifdef MATCHED_NATIVE
     SET_VTABLE(this, 622934);
 #endif
-    if (field_f8 != 0 && field_108 == 0)
+    if (hwnd_f8 != 0 && field_108 == 0)
     {
-        g_iat_ShowWindow_61C2FC(field_f8, 0);
+        g_iat_ShowWindow_61C2FC(hwnd_f8, 0);
         field_108 = 1;
     }
-    if (field_100 != 0)
+    if (text_100 != 0)
     {
-        free_5F90B0((void*)field_100);
-        field_100 = 0;
+        free_5F90B0(text_100);
+        text_100 = 0;
     }
-    if (field_f8 != 0)
+    if (hwnd_f8 != 0)
     {
         if (field_164 != 0)
         {
             sub_5ED9F4(field_164, 0x15, 4, 0);
-            sub_4B2F30(field_f8, 0);
+            sub_4B2F30(hwnd_f8, 0);
             if (field_168 != 0)
-                sub_5ED9EE(field_f8, field_164);
+                sub_5ED9EE(hwnd_f8, field_164);
             field_164 = 0;
         }
-        if (g_iat_IsWindow_61C30C(field_f8))
-            g_iat_DestroyWindow_61C2EC(field_f8);
-        field_f8 = 0;
+        if (g_iat_IsWindow_61C30C(hwnd_f8))
+            g_iat_DestroyWindow_61C2EC(hwnd_f8);
+        hwnd_f8 = 0;
     }
-#ifdef MATCHED_NATIVE
-    ((T4A03B0*)this)->Other_4A03B0();
-#endif
 }
 
 #pragma function(strcpy)

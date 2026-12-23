@@ -16,28 +16,13 @@ extern void (*g_pfn_61c0bc)();
 extern void __stdcall sub_5ED9F4(int a1, int a2, int a3, int a4);
 extern void __stdcall sub_5ED9EE(void* a1, int a2);
 extern void __cdecl sub_4B2F30(void* a1, int a2);
-#ifndef MATCHED_NATIVE
 #include "ui/C_pnl_edit_pnl_edit_shared.hpp"   // B4B2E30
 class C_pnl_edit_4B2E30 : public B4B2E30 {
 public:
     virtual void vslot_00(int a1);
     ~C_pnl_edit_4B2E30();
-    char pad_04[0xf8 - 4];
-#else
-#include "ui/T4A03B0.hpp"
-class C_pnl_edit_4B2E30 {
-public:
-    ~C_pnl_edit_4B2E30();
-    char pad_00[0xf8];
-#endif
-    void* field_f8;               // +0xF8 edit HWND
-    char pad_fc[0x100 - 0xfc];
-    PTRINT field_100;                // +0x100 text buffer
-    char pad_104[0x108 - 0x104];
-    int field_108;                // +0x108
-    char pad_10c[0x164 - 0x10c];
-    int field_164;                // +0x164 input context
-    int field_168;                // +0x168
+#include "ui/tpanel_fields.inc"
+#include "ui/tedit_panel_fields.inc"
 };
 
 // 0x4B3120 — allocate a -0x15 record then configure it with four arguments.

@@ -22,56 +22,12 @@ public:
     virtual void Delete_00();
     void SetActive_4A07A0(int v);
     void SetPosSize_4A0630(int a1, int a2, int a3, int a4);
-    char pad_04[0x0c - 4];
-    int field_0c;                 // +0x0C
-    int field_10;                 // +0x10
-    int width_14;                 // +0x14 width
-    int field_18;                 // +0x18 height
-    int field_1c;                 // +0x1C name pointer
-    TDrawArea* render_area_20;        // +0x20 draw area
-    char pad_24[0x80 - 0x24];
-    int field_80;                 // +0x80
-    char pad_84[0xf7 - 0x84];
-    unsigned char field_f7;       // +0xF7
+#include "ui/tpanel_fields.inc"
 };
 class C_pnl_msg_4B6890 : public C_pnl_msg_Base {
 public:
     C_pnl_msg_4B6890(int a1, int a2, int a3);
-    int field_f8;                 // +0xF8
-    unsigned char field_fc;       // +0xFC
-    char pad_fd[0x2fc - 0xfd];
-    int hasText_2fc;                // +0x2FC
-    int field_300;                // +0x300
-    int field_304;                // +0x304 default 10000
-    int msgId_308;                // +0x308 a1
-    int msgParam1_30c;                // +0x30C a2
-    int msgParam2_310;                // +0x310 a3
-    unsigned char field_314;      // +0x314
-    unsigned char field_315;      // +0x315
-    char pad_316[0x324 - 0x316];
-    int field_324;                // +0x324 default 2
-    int field_328;                // +0x328
-    int field_32c;                // +0x32C
-    int gdiObject_330;                // +0x330
-    int drawArea_334;                // +0x334
-    int rect_338;                // +0x338
-    int field_33c;                // +0x33C
-    int field_340;                // +0x340
-    int field_344;                // +0x344
-    int savedRect_348[4];             // +0x348 copied rect
-    char pad_358[0x368 - 0x358];
-    int areaWidth_368;                // +0x368 default -1
-    int areaHeight_36c;                // +0x36C default -1
-    int field_370;                // +0x370
-    int field_374;                // +0x374
-    int field_378;                // +0x378
-    int field_37c;                // +0x37C
-    int field_380;                // +0x380
-    int soundId_384;                // +0x384 default -1
-    char pad_388[4];
-    int chainHead_38c;                // +0x38C
-    int field_390;                // +0x390
-    int field_394;                // +0x394
+#include "ui/tmessage_panel_fields.inc"
 };
 
 
@@ -89,13 +45,7 @@ public:
 class C_pnl_msg_4B69C0 : public C_pnl_msg_Base {
 public:
     ~C_pnl_msg_4B69C0();
-    char pad_f8[0x330 - 0xf8];
-    PTRINT gdiObject_330;                // +0x330 GDI object
-    PTRINT drawArea_334;                // +0x334 draw area
-    char pad_338[0x384 - 0x338];
-    int soundId_384;                // +0x384 sound id (-1 = none)
-    char pad_388[4];
-    int chainHead_38c;                // +0x38C chain head
+#include "ui/tmessage_panel_fields.inc"
 };
 
 
@@ -208,7 +158,7 @@ C_pnl_msg_4B6890::C_pnl_msg_4B6890(int a1, int a2, int a3)
     field_394 = 0;
     SET_VTABLE(this, 622C74);
     field_fc = 0;
-    field_80 = 0;
+    handle_mouse_80 = 0;
     SetActive_4A07A0(0);
 }
 
@@ -224,6 +174,9 @@ TMessagePanel* TMessagePanel::D_4B69A0(int flags)
 MATCH_FUNC(0x4B69C0)
 C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
 {
+#ifdef MATCHED_NATIVE
+    SET_VTABLE(this, 622C74);
+#endif
     if (gdiObject_330 != 0)
     {
         g_iat_DeleteObject_61C098((void*)gdiObject_330);
@@ -244,9 +197,9 @@ C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
     }
     while (chainHead_38c != 0)
     {
-        PTRINT n = chainHead_38c;
-        chainHead_38c = *(int*)(n + 0x240);
-        free_5F90B0((void*)n);
+        TQueuedMessage* n = chainHead_38c;
+        chainHead_38c = n->next_240;
+        free_5F90B0(n);
     }
 }
 

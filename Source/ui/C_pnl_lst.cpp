@@ -25,7 +25,7 @@ class SdBaseB1310 {
 public:
     virtual void Vt_00();
     ~SdBaseB1310();
-    char pad_04[0xf8 - 4];
+#include "ui/tpanel_fields.inc"
 };
 class C_vt622744_4B1310 : public SdBaseB1310 {
 public:
@@ -370,6 +370,9 @@ TDropDownPanel* TDropDownPanel::D_4B12F0(int flags)
 MATCH_FUNC(0x4B1310)
 C_vt622744_4B1310::~C_vt622744_4B1310()
 {
+#ifdef MATCHED_NATIVE
+    SET_VTABLE(this, 622744);
+#endif
     Destroy_4A2120_4A2120(&button_fc);
     Destroy_4A2120_4A2120(&list_100);
     Destroy_4A2120_4A2120(&scrollbar_104);

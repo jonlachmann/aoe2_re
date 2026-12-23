@@ -591,6 +591,8 @@ class T4E91A0 { public: char pad_00[0x978]; T4E91A0(PTRINT a1, int a2, int a3, i
 // Scenarios" 0x4E91A0, else 0x4D53F0), 4 "King Scenarios", 3 open, default
 // editor menu. A failed screen (+0xDC set) is deleted; otherwise its panel is
 // shown, vtable +0x0C(2) signalled and the pending +0x664538 message posted.
+#include "ui/C_vt621F6C.hpp"
+#include "ui/C_vt6251E4.hpp"   // TRIBE_Screen_Main_Menu
 class T5B50D0Screen {
 public:
     virtual ~T5B50D0Screen();
@@ -598,7 +600,7 @@ public:
     char* M_4A2060();
     void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5);
 };
-class T5B50D0Menu : public T5B50D0Screen { public: char pad_f8[0xd2c - 0xf8]; T5B50D0Menu(); };      // 0x4EB4B0
+class T5B50D0Menu : public T5B50D0Screen { public: char pad_f8[sizeof(TRIBE_Screen_Main_Menu) - sizeof(TPanel)]; T5B50D0Menu(); };      // 0x4EB4B0
 class T5B50D0Open : public T5B50D0Screen { public: char pad_f8[0x98c - 0xf8]; T5B50D0Open(); };      // 0x4E8620
 class T5B50D0List : public T5B50D0Screen {                                                         // 0x4E91A0
 public:
