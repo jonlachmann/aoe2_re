@@ -1457,25 +1457,9 @@ have:
 #endif
 }
 
-// WIP (control flow and x87 match; frame slots and two registers differ):
-// the original keeps the type t in ebx and y in a frame slot (ours y in
-// ebx, t in a slot), and assigns slots col 0x10, y 0x14, skip 0x18, per 0x1C,
-// k 0x20, str 0x24, step 0x28, shape 0x2C, shape1 0x34, shape2 0x38; ours
-// shift most of them by one. The a/b float locals give the fild/fdivp step,
-// the break + i < cnt test the 0xA48A/0xA489 block order.
-// WIP: blk 74 -> 73 via reversing the str condition to i >= cnt first (69 instr differ, was 71); guided on 73 no gain.
-// W13: shape before x (109), hoisting decls (73/109), removing t alias (122), post-call master direct/local (122), single post-call use (73). Left: original keeps o in ebp, t in ebx, y/row shared slot, shape spilled; ours o ebx, t ebp, shape in register, per/k/row slots shifted.
-// 2026-12-21 (wave 6, 73 -> 70): `int k = 0` before `int y = row * 42 + 4` (declmove.py).
-// 2026-12-22 (wave 7, 70 -> 50): `k++` at the end of the loop body (the original increments after the col
-// wrap; y then lives in its frame slot like the original) and the str scan as `goto diff` with the 0xa489
-// store on the fall-through and `if (0) { diff: str = 0xa48a; }` (the original's block order; break/else
-// forms add a compare). Left: o/t swap ebx/ebp (orig o ebp, t ebx, w ebx, hp ebp) and the shape test
-// before x with t re-read after AddCell (the original's order): that form is 88..109 here.
-// 2026-12-22 (wave 8, 50 -> 28): the shape pick before x (the original's order) together with maxhp read
-// as `o->master_08->hit_points_2a` (the original re-reads master after AddCell; alone 64, the shape move
-// alone 50). Left: the original also takes the +0xB4 test from that re-read (`mov ebx,[ebp+8]` after the
-// call, t's second web in ebx); `t = o->master_08;` there or both reads through o->master_08: 109..118.
-WIP_FUNC(0x5AA4C0)
+// MATCH (2026-12-23): the bar width is `w = (int)step; w = min(w - 2, 0x24);` (one variable, the
+// min macro's shape), and the master is read through o->master_08 everywhere (no named t).
+MATCH_FUNC(0x5AA4C0)
 void TRIBE_Panel_Object::DrawGroup_5AA4C0()
 {
 #ifndef MATCHED_NATIVE
@@ -1551,18 +1535,16 @@ void TRIBE_Panel_Object::DrawGroup_5AA4C0()
         O5AADObj* o = player_850->sel_1a8[j];
         if (!o)
             continue;
-        TRIBE_Master_Building_Object* t = o->master_08;
-        int shape = t->interface_kind_97 == 2 || t->interface_kind_97 == 0xa ? shape2 : shape1;
+        int shape = o->master_08->interface_kind_97 == 2 || o->master_08->interface_kind_97 == 0xa ? shape2 : shape1;
         int x = (int)(col * step + 8.0f);
-        AddCell_5ABB40(k, x, y, 0x28, 0x28, (TShape*)shape, t->icon_id_54, o->owner_0c, -2, o->id_04, str, t->lang_name_0c);
-        if (!(t->selection_effect_b4 & 2)) {
+        AddCell_5ABB40(k, x, y, 0x28, 0x28, (TShape*)shape, o->master_08->icon_id_54, o->owner_0c, -2, o->id_04, str, o->master_08->lang_name_0c);
+        if (!(o->master_08->selection_effect_b4 & 2)) {
             int hp = (int)o->hp_30;
             int maxhp = o->master_08->hit_points_2a;
             if (hp > 0 && maxhp > 0) {
                 render_area_20->SetClipRect_460660(clip_rect_24);
-                int w = (int)step - 2;
-                if (w >= 0x24)
-                    w = 0x24;
+                int w = (int)step;
+                w = w - 2 < 0x24 ? w - 2 : 0x24;
                 if (hp == maxhp)
                     render_area_20->FillRect_461490(x_0c + x + 2, y_10 + y + 0x24, x_0c + w + x + 1,
                                               y_10 + y + 0x25, 0xf1);
@@ -1586,22 +1568,8 @@ void TRIBE_Panel_Object::DrawGroup_5AA4C0()
 #endif
 }
 
-// WIP: 56 instructions differ (was 98; permute: removed redundant t = o->master_08 re-read after AddCell; cleaned dead tail read). Left: control flow, x87 and block layout match; the
-// original keeps the row y (row*42+4, -42 per wrapped row) in the dead busy
-// param home [esp+0x44] and the type t in ebx; ours gives y ebx, so t is
-// re-read through eax and the frame slots shift (orig rows/first/k 0x28,
-// cols/cnt/i 0x30, shape 0x34; ours 0x20/0x34/0x38). Tried: busy reused as
-// y, `row` + strength-reduced row*42+4, permute.py (decl order only).
-// blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 56);
-// hoisted y decl (56), moved y assignment outside if (64), hoisted t to function scope (56).
-// 2026-12-22 (wave 7, 50 -> 25): `k++` moved to the loop end before `if (k > last)` (the original's
-// `inc; cmp last; jg` there); y now sits in busy's dead slot like the original. Left: w takes ebp (orig
-// ebx; w's ebx score carries the 0x46/2 constant webs) so hp/maxhp swap register/slot; t re-read after
-// AddCell (orig `mov ebx,[ebp+8]` there) and t loaded after the owner test both cost (96/31).
-// 2026-12-21 (wave 6, 56 -> 50): `t = o->master_08` read before the owner test (a pure load moved up
-// a test, declmove.py; the binary's order there is unchanged) and `step` declared before cols. Left:
-// step and the int at [esp+0x28] swap frame slots, the y/t register story above.
-WIP_FUNC(0x5AA870)
+// MATCH (2026-12-23): bar width and o->master_08 reads as in 0x5AA4C0.
+MATCH_FUNC(0x5AA870)
 int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
 {
 #ifdef MATCHED_NATIVE
@@ -1706,21 +1674,19 @@ int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
         O5AADObj* o = ((T5AA870Obj*)obj_854)->f24->items[i];
         if (!o)
             continue;
-        TRIBE_Master_Building_Object* t = o->master_08;
         if (obj_854->owner_0c != player_850 && o->owner_0c != player_850)
             continue;
-        if (t->type_04 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)
+        if (o->master_08->type_04 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)
             continue;
         int x = (int)(col * step + 122.0f);
-        AddCell_5ABB40(k, x, y, 0x28, 0x28, (TShape*)shape, t->icon_id_54, o->owner_0c, -3, o->id_04, str, t->lang_name_0c);
-        if (!(t->selection_effect_b4 & 2)) {
+        AddCell_5ABB40(k, x, y, 0x28, 0x28, (TShape*)shape, o->master_08->icon_id_54, o->owner_0c, -3, o->id_04, str, o->master_08->lang_name_0c);
+        if (!(o->master_08->selection_effect_b4 & 2)) {
             int hp = (int)o->hp_30;
-            int maxhp = t->hit_points_2a;
+            int maxhp = o->master_08->hit_points_2a;
             if (hp > 0 && maxhp > 0) {
                 render_area_20->SetClipRect_460660(clip_rect_24);
-                int w = (int)step - 2;
-                if (w >= 0x24)
-                    w = 0x24;
+                int w = (int)step;
+                w = w - 2 < 0x24 ? w - 2 : 0x24;
                 if (hp == maxhp)
                     render_area_20->FillRect_461490(x_0c + x + 2, y_10 + y + 0x24, x_0c + w + x + 1,
                                               y_10 + y + 0x25, 0xf1);
