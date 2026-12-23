@@ -3354,6 +3354,8 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, PTRINT b)
 // 2026-12-23 wave 12 (7): about 3000 bodies (case 24 through inlines, duplicate arms with dead tests, random return <->
 // break in both switches, each return through one exit): 7 at best, none merges the second case 24 into the first.
 // Left: what makes the first case 24's jump total large enough (docs/c2_tools.md, cost rule: over 20 bytes).
+// 2026-12-23 wave 12 round 3 (7): return / break and `== 0` / `!` / `?:` in either case 24, and six kinds of function in front of
+// this one (FPO, naked, inline asm, frame pointer, EH): 7.
 WIP_FUNC(0x4DE050)
 void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
 {
@@ -6692,6 +6694,10 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
 // front of `queue_n_1e2 <= 0` (blk 50) fixes (2) only and is wrong: the binary reads f17c4 in the two loops and nowhere between
 // (research would vanish on page 1). Tried: zero inits of i, n, queue, flag moved to earlier blocks (116 bodies), the forms of the
 // 0x2d / f17c / t tests (58), parameter types of SetupButton_4DFF50 (514), statement ablation (2500): none gives (1), best 76.
+// 2026-12-23 wave 12 round 3 (76): (1) comes from C2's joint split (0x107429EE, 110 blocks): it runs after the first loop's two
+// temps are coloured (prio 227 ebp, 213 ebx) and the entry region then keeps only edi free. With the &records_121c temp (prio 698)
+// forced below 213 the entry is exact (player ebx, 0 ebp), the second loop then spills player instead of its offset (blk 159).
+// So one loop temp must rank differently; 247 pairs of natural edits (locals' scope, queue / flag forms, guards): best 76.
 WIP_FUNC(0x4E6C30)
 void TRIBE_Screen_Game::M_4E6C30()
 {
