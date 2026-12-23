@@ -119,7 +119,6 @@ class P403FC0;
 // WIP: 190 instructions differ (was 238; permute: return->break in case 7 (switch ends with return 0), duplicated merged case 3/4/5 body for case 4; formatted case label line). Left: register/scheduling differences.
 // logic-check 2026-12-16: imm 5, calls 83/87 = codegen: 5 is a jump-table byte (tables counted past ret); extra calls are per-site `V_5C(k); return` copies (v+0x5C 23/26, 0x48F970 4/5) the original cross-jumps
 // W13: goto-shared L_f2 f2 tails from case0xb/case6/case8 -> 111; guided baseline no gain.
-static inline int Active_404850(RGE_Action_Object* p) { return p->owner_0c->Get_48F970(); }
 #endif
 
 // 0x4053A0 / 0x4053F0 — the work-rate pickers called from the 0x4040D0
@@ -458,6 +457,11 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
 // picks edx for the case-6 end copy (pickdiff: phase break at SetState(7), IL order L605/L602/L595), so it
 // merges into the !t copy and status 4 keeps its own. pickwhatif --scan: best 170 (@74-1), no match; `goto
 // set_f2b` from status 4: 96; a block-local id for the case-6 end test: 43.
+// 2026-12-23 wave 11 (43 -> 12): pickdiff counts the duplicate copies: each 0xF2 site (case 6 !t, case 6 end,
+// case 8 end) is two source copies (`if (A || B) {..} if (C && D) {..}`), no set_f2a label, no Active accessor,
+// `id` in case 8 a ternary; then `return 0` vs `break` per site fixes the merges. All rr picks in phase. Left:
+// case 8's `if (!target2_14) { SetState(8); return 0; }` cross-jumps into case 7's copy in the original (je
+// 0x4f7), ours keeps its own (4 instructions, under the 20-byte limit). No flip/join of the sites moves it.
 WIP_FUNC(0x404850)
 char RGE_Action_Gather::Update_404850()
 {
@@ -497,10 +501,10 @@ char RGE_Action_Gather::Update_404850()
                     return 0;
                 }
                 u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, 0);
-                return 0;
+                break;
             }
         }
-        return 0;
+        break;
     case 0xb: case 0xf: case 0xf2:
         switch (subActions_34->Status_10()) {
         case 4:
@@ -584,8 +588,10 @@ char RGE_Action_Gather::Update_404850()
                 return 0;
             }
             id = u->master_08->id_10;
-            if (id == 0x103 || id == 0xd6)
-                goto set_f2a;
+            if (id == 0x103 || id == 0xd6) {
+                SetState_4015F0(0xf2);
+                return 0;
+            }
             if (id == 0xd && field_40 == 0x31) {
                 SetState_4015F0(0xf2);
                 return 0;
@@ -603,7 +609,11 @@ char RGE_Action_Gather::Update_404850()
         }
         SetTarget_402960(0);
         id = actor_08->master_08->id_10;
-        if (id == 0x103 || id == 0xd6 || (id == 0xd && field_40 == 0x31)) {
+        if (id == 0x103 || id == 0xd6) {
+            SetState_4015F0(0xf2);
+            return 0;
+        }
+        if (id == 0xd && field_40 == 0x31) {
             SetState_4015F0(0xf2);
             return 0;
         }
@@ -701,9 +711,7 @@ char RGE_Action_Gather::Update_404850()
             }
             if (task_30->depositSnd_48)
                 task_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
-            id = task_30->resOut_18;
-            if (id == -1)
-                id = actor_08->attribute_type_held_4c;
+            id = task_30->resOut_18 == -1 ? actor_08->attribute_type_held_4c : task_30->resOut_18;
             ((U403FC0*)actor_08)->owner_0c->V_78(id, actor_08->attribute_amount_held_44, 1);
             u = ((U403FC0*)actor_08);
             u->owner_0c->V_58(u->field_04, id, (int)u->field_44);
@@ -738,15 +746,18 @@ char RGE_Action_Gather::Update_404850()
             }
             if (*(int*)&targetX_20 != (int)0xbf800000 && *(int*)&targetY_24 != (int)0xbf800000) {
                 id = actor_08->master_08->id_10;
-                if (id == 0x103 || id == 0xd6 || (id == 0xd && field_40 == 0x31)) {
-                set_f2a:
+                if (id == 0x103 || id == 0xd6) {
+                    SetState_4015F0(0xf2);
+                    break;
+                }
+                if (id == 0xd && field_40 == 0x31) {
                     SetState_4015F0(0xf2);
                     return 0;
                 }
                 SetState_4015F0(0xb);
                 return 0;
             }
-            if (Active_404850(actor_08) == 1) {
+            if (actor_08->owner_0c->Get_48F970() == 1) {
                 SetState_4015F0(1);
                 return 0;
             }
