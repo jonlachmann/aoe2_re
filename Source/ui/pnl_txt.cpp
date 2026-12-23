@@ -1217,36 +1217,13 @@ void __cdecl Append_4BAF80(char** out, char* s)
     }
 }
 
-// WIP: full body, same block structure; remaining diff is register allocation.
-// The parse loop walks its own cursor `p` (two defs, so not coalesced with src):
-// src's cold entry range then outranks style/this and takes ebp like the
-// original (style ebx, this spilled; 573 -> 159). The tech paths are else-arms
-// (not `goto parse`), so the first one jumps to the second one's store block
-// like the original (-> 156). Left, root cause: VC6 threads `o == 0` (init and
-// the two range-fail `o = 0`) straight to the parse code; the original keeps
-// o in esi from the init (xor esi,esi) and tests it on every path, so o is a
-// long esi range there, which pushes the accumulators to food/wood memory +
-// stone/gold ebx/edi and orders the frame slots (obj,this,wood,food,head).
-// An opaque o test (out-of-line call) gave 107; no source form that keeps the
-// inline test unthreaded was found (ternary, goto-shared `o = 0`, inline
-// helper, nested ifs, bool flag, register, copy init, SP3 c2: all threaded).
-// The tag-branch cross-jumps (hp/piercearmor tails merge in ours) follow the
-// round-robin from there.
-// Batch 28: the catalog size (496) stopped at 0x4BB1A0, which is this body's
-// tail (now data/not_functions.json; real size 2343 in size_overrides.json), so
-// the whole body is compared now: 975 diff lines. Original homes differ from
-// the prologue on: tech-path accumulators food/wood/stone/gold = esi/edx/ebx/edi
-// (stored to +0x28/+0x24/+0x38/+0x3C), obj-cost loop walks a pointer from
-// o+0x16E with a 3-count (food/wood in memory). permute --pragmas: best 794 ("a",on).
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// WIP: 139 instructions differ (was 156; permute: swapped wood=0/food=0 init, split reassigned wood into wood_s1/wood_s2 in two loops, pre/post ++ i, field ptr fp1; cleaned/inlined fp1). Left: register/scheduling differences.
-// logic-check 2026-12-16: calls 67/65 = codegen: two `sprintf; 0x4BAF80` tails the original keeps inline are cross-jumped in ours (0x4BAF80 25/24, 0x5FCE14 8/7)
-// 2026-12-22 wave 7 (138): retshape's 127 turns a style-switch `break` into `return 0` (logic): rejected.
-// 2026-12-22 wave 9 (138 -> 97): the "i" tag arm second (`else if (mbsicmp(tag, "i") != 0) <unknown tag>; else
-// {..; goto addRun;}`, D8 armswap). Then armswap/ifswap/contwrap again: no further step.
-// 2026-12-23 wave 11, 97: `||`/`&&` splits, case-body copies, loop-guard flips: no gain. Left: o threaded in ours (see above), so slots and tag tails differ.
-// 2026-12-23 wave 11 (97): joint grid (1109 compiles): 94, only with `switch (o != 0)` around the 0x46/0x50 test (113 with an if)
-// and without the original's cached food/wood sums in the cost loops; not applied.
+// 2026-12-23 wave 12 (97 -> 43): the unit part is under its own `if (mode != 1)`. The tech paths then skip it, `o`
+// is not threaded any more and stays in esi, and every register and frame slot matches up to 0x4BB46B.
+// Left, only cross-jumping and block order: the original has the add-run code in the "b" arm with "i" jumping back
+// to it (ours moves it behind "i"), one shared "<invalid tag>" tail per register (attack/range/garrison go on into
+// the "<unknown tag>" one; hp/piercearmor) and no merge of the hp / piercearmor sprintf tails. `inTag = 0` in each
+// arm gives the shared invalid tails but merges the sprintf ones (84..96); own copies of the add-run code put `cur`
+// into ebx instead of `style` (194); `continue`, inline helpers, goto per case: no gain (~3000 bodies).
 WIP_FUNC(0x4BAFB0)
 int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {
@@ -1335,17 +1312,20 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
         else
             o = 0;
     }
-    if (o != 0 && (o->type_04 == 0x46 || o->type_04 == 0x50))
+    if (mode != 1)
     {
-        obj = o;
-        for (i = 0; i < 3; i++)
+        if (o != 0 && (o->type_04 == 0x46 || o->type_04 == 0x50))
         {
-            switch (o->cost_16c[i].type)
+            obj = o;
+            for (i = 0; i < 3; i++)
             {
-            case 0: food += o->cost_16c[i].amount; break;
-            case 1: wood += o->cost_16c[i].amount; break;
-            case 2: stone += o->cost_16c[i].amount; break;
-            case 3: gold += o->cost_16c[i].amount; break;
+                switch (o->cost_16c[i].type)
+                {
+                case 0: food += o->cost_16c[i].amount; break;
+                case 1: wood += o->cost_16c[i].amount; break;
+                case 2: stone += o->cost_16c[i].amount; break;
+                case 3: gold += o->cost_16c[i].amount; break;
+                }
             }
         }
     }
