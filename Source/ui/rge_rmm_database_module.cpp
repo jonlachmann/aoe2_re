@@ -560,6 +560,12 @@ void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count,
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_vt622368.hpp"
 // W12: permute.py 15 rounds from the current form: flat (12).
+// 2026-12-23 wave 10 (12 -> 2): the j-loop's win init inside an explicit guard (`j = 0; if (j < dist[i]) { int win
+// = dist[i]; for (; ..) } }`, E9 guardx: the original stores win after the zero-trip test) and team[i] read into
+// `int tt` before the k-loop (compared as `pos[k] == tt`; `tt == pos[k]` 3). Left: the for(;;) back edge
+// reloads nl (ebp) before win (ebx), the original win first, so its ebp reload cross-jumps into the loop-top
+// reload block (0x4ED); win/nl colour at the same prio -56 (ties 379/334); decl position of win, no nl / all-nl
+// spellings and a SymPad scan 0..64: no change.
 WIP_FUNC(0x4C1910)
 void RGE_RMM_Database_Module::InitLands_4C1910(int a1)
 {
@@ -675,56 +681,59 @@ void RGE_RMM_Database_Module::InitLands_4C1910(int a1)
             if (team[k] == -1)
                 break;
         int slot = k;
-        int win = dist[i];
-        for (j = 0; j < dist[i]; j++) {
-            for (;;) {
-                int d;
-                for (q = 0; q < win; q++) {
-                    d = order[slot][q];
-                    if (team[d] == -1) {
-                        team[d] = i;
-                        break;
-                    }
-                }
-                if (q < win)
-                    break;
-                if (win < nl)
-                    win++;
-                for (q = nl - 1; q >= 0; q--) {
-                    d = order[slot][q];
-                    if (team[d] == -1) {
-                        far_ = d;
-                        break;
-                    }
-                }
-                int tm = -1;
-                for (q = 0; q < nl; q++) {
-                    int e = order[far_][q];
-                    if (team[e] != i && team[e] > -1) {
-                        tm = team[e];
-                        victim = e;
-                        for (k = 0; k < win; k++) {
-                            int c = order[slot][k];
-                            if (team[c] == tm) {
-                                tm = team[c];
-                                victim = c;
-                                break;
-                            }
+        j = 0;
+        if (j < dist[i]) {
+            int win = dist[i];
+            for (; j < dist[i]; j++) {
+                for (;;) {
+                    int d;
+                    for (q = 0; q < win; q++) {
+                        d = order[slot][q];
+                        if (team[d] == -1) {
+                            team[d] = i;
+                            break;
                         }
-                        break;
                     }
-                }
-                team[far_] = tm;
-                team[victim] = -1;
-                for (q = nl - 1; q >= 0; q--) {
-                    int c = order[tm][q];
-                    if (team[c] == tm) {
-                        for (k = 0; k < nl; k++) {
-                            d = order[far_][k];
-                            if (team[d] == -1 && d != victim) {
-                                team[c] = -1;
-                                team[d] = tm;
-                                break;
+                    if (q < win)
+                        break;
+                    if (win < nl)
+                        win++;
+                    for (q = nl - 1; q >= 0; q--) {
+                        d = order[slot][q];
+                        if (team[d] == -1) {
+                            far_ = d;
+                            break;
+                        }
+                    }
+                    int tm = -1;
+                    for (q = 0; q < nl; q++) {
+                        int e = order[far_][q];
+                        if (team[e] != i && team[e] > -1) {
+                            tm = team[e];
+                            victim = e;
+                            for (k = 0; k < win; k++) {
+                                int c = order[slot][k];
+                                if (team[c] == tm) {
+                                    tm = team[c];
+                                    victim = c;
+                                    break;
+                                }
+                            }
+                            break;
+                        }
+                    }
+                    team[far_] = tm;
+                    team[victim] = -1;
+                    for (q = nl - 1; q >= 0; q--) {
+                        int c = order[tm][q];
+                        if (team[c] == tm) {
+                            for (k = 0; k < nl; k++) {
+                                d = order[far_][k];
+                                if (team[d] == -1 && d != victim) {
+                                    team[c] = -1;
+                                    team[d] = tm;
+                                    break;
+                                }
                             }
                         }
                     }
@@ -735,8 +744,9 @@ void RGE_RMM_Database_Module::InitLands_4C1910(int a1)
     for (k = 0; k < nl; k++)
         dist[k] = -1;
     for (i = 0; i < nl; i++) {
+        int tt = team[i];
         for (k = 0; k < land_count_1460; k++) {
-            if (dist[k] == -1 && team[i] == pos[k]) {
+            if (dist[k] == -1 && pos[k] == tt) {
                 dist[k] = i;
                 break;
             }
