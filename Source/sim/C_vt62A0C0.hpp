@@ -26,7 +26,7 @@ public:
     virtual void slot_13();
     virtual void slot_14();
     virtual int V_3C(int cls, int a, int b, int c, int d, int* out);   // +0x3C
-    virtual int V_40(int a, int b, int c, int d);   // +0x40
+    virtual int V_40(int a, int b, int c, int* d);   // +0x40
     virtual int V_44(int* x, int* y, int f);   // +0x44
     virtual void slot_18();
     virtual void slot_19();
@@ -85,14 +85,14 @@ public:
     int M_585DC0();
     int Handles_584EF0(int cls);          // slot 9
     int Order_584F20(int id, int a2);     // slot 22
-    int Base_4157E0(PTRINT id, int a2);
+    int Base_4157E0(int id, int a2);
     int HandlesType_584FB0(int type);     // slot 10
     int Group_584FE0(int cls);            // slot 47
     int Take_585BB0(int id, int a2);      // slot 57
     int Board_585C50(int a);              // slot 58
     int Flee_416610(int a, int b);
     void SetTask_412BF0(int task);
-    void Note_416DA0(PTRINT id, int cls, float x, float y, float z);
+    void Note_416DA0(int id, int cls, float x, float y, float z);
     int Notify_585060(struct S585060Note* n, unsigned long t);   // slot 53
     int Notify_417A40(struct S585060Note* n, unsigned long t);   // base slot 53
     void F_413580(struct S585060Note* n);

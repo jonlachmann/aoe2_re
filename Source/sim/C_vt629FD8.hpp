@@ -16,7 +16,7 @@ public:
     virtual void V_1C(Msg584AC0* m);   // +0x1C
     virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C();
     virtual void m_30(); virtual void m_34(); virtual void m_38();
-    virtual int V_3C(int a, int b, int c, int d, int e, int f);   // +0x3C
+    virtual int V_3C(int a, int b, int c, int d, int e, int* f);   // +0x3C
     virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C();
     virtual void m_50();
     virtual void V_54(int a);          // +0x54

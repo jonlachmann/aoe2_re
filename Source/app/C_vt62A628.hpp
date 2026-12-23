@@ -20,7 +20,7 @@ public:
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
     virtual void v0c(); virtual void v0d(); virtual void v0e();
-    virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
+    virtual int V_3C(int id, int a, int b, int c, int d, int* e);   // +0x3C
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14();
     virtual void V_54(int f);                                      // +0x54

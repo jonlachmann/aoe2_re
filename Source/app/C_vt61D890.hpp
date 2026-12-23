@@ -34,8 +34,8 @@ public:
     virtual void m_24();
     virtual int V_28(int a);   // +0x28
     virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
-    virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
-    virtual void m_40();
+    virtual int V_3C(int id, int a, int b, int c, int d, int* e);   // +0x3C
+    virtual int V_40(int kind, int id, int maxv, int* out);   // +0x40 (0x415160)
     virtual int V_44(int* x, int* y, int f);   // +0x44
     virtual void __cdecl Log_4197C0(char* fmt, int val);   // +0x48
     virtual int AcceptsTarget_4C(RGE_Action_Object* o);   // +0x4C
@@ -98,24 +98,24 @@ public:
     int Enter_415E00(int a1, int a2);
     int UnloadAt_415E60(float a1, float a2, float a3, int a4);
     int TransportTo_415ED0(int a1, float a2, float a3);
-    int Attack_415F70(PTRINT a1, int a2);
-    int AttackTarget_416000(PTRINT a1, float a2, int a3);
-    int UseUnit_4157E0(PTRINT a1, int a2);
-    int F_415870(PTRINT a1);
-    int Hunt_415920(PTRINT a1, int a2);
-    int F_4159D0(PTRINT a1, int a2);
-    int Heal_415A70(PTRINT a1, int a2);
-    int Gather_415B10(PTRINT a1, int a2);
-    int Repair_415BB0(PTRINT a1, int a2);
-    int Build_415C50(PTRINT a1, int a2);
-    int Trade_415CF0(PTRINT a1, int a2);
+    int Attack_415F70(int a1, int a2);
+    int AttackTarget_416000(int a1, float a2, int a3);
+    int UseUnit_4157E0(int a1, int a2);
+    int F_415870(int a1);
+    int Hunt_415920(int a1, int a2);
+    int F_4159D0(int a1, int a2);
+    int Heal_415A70(int a1, int a2);
+    int Gather_415B10(int a1, int a2);
+    int Repair_415BB0(int a1, int a2);
+    int Build_415C50(int a1, int a2);
+    int Trade_415CF0(int a1, int a2);
     int F_416090_416090(float x, float y, float z, float a4, int a5, int a6);
-    int F_416AC0(PTRINT a1, float a2, int a3);
-    int MoveToObject_416B60(PTRINT a1, float a2, int a3);
+    int F_416AC0(int a1, float a2, int a3);
+    int MoveToObject_416B60(int a1, float a2, int a3);
     int MoveToPoint_416BE0(float a1, float a2, float a3, int a4);
     int UseUnitAt_416C40(int a1, int a2, int a3, int a4);
     int Explore_416CB0(int a1, int a2, int a3);
-    void SetTarget_416DA0(PTRINT a1, int a2, float a3, float a4, float a5);
+    void SetTarget_416DA0(int a1, int a2, float a3, float a4, float a5);
     void SetStance_4174A0(char a1);       // 0x4174A0 stance (body in app/C_vt62A628.cpp)
     int F_416DE0(int v);
     int F_4175B0();
@@ -140,11 +140,11 @@ public:
     void SetAction_412BF0(int v);   // 0x412BF0 save +0x30 into +0x54, set +0x30
     void ClearTarget_416D20();
     void CallForHelp_417250(int id);
-    void SetTargetPos_416D50(PTRINT id, float x, float y, float z);
+    void SetTargetPos_416D50(int id, float x, float y, float z);
     int MoveTo_416100(float x, float y, float z, int a4);
     int MoveNear_416360(float x, float y, float z, int a4, int a5);   // slot +0x9C
     int Flee_416610(int a, int id);   // slot +0xA0
-    int Target_4159D0(PTRINT a1, int order);
+    int Target_4159D0(int a1, int order);
     int AddOrder_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10);
     int AddNote_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
     void F_419700(unsigned long t);
@@ -152,7 +152,7 @@ public:
     int FindStrongest_414BD0(float* out);     // 0x414BD0 (slot +0x34 twin)
     int FindClosest_414CA0(float* out);     // 0x414CA0 slot +0x34
     int NearestTracked_414D30(float* out);
-    bool F_4199C0_4199C0(int a1, int a2, S4199Vec pos, PTRINT target, S4199Vec pos2);
+    bool F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2);
     bool F_419E80_419E80(S4199Rec* r);
     S4199Rec* PopRecord_419EE0();
     void ClearRing_419F20();
