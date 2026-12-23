@@ -3936,3 +3936,39 @@ force over which variable each loop uses or the order of independent increments.
   code) and the 0x566E60 sibling's `(int)d` spellings for 0x566500 (i stays 53); `k < 50` with `a = &nodes[2k]` for
   0x4BF890 (16); direct `Get(*ids)` for 0x43CEC0 (49); an unsigned return type for 0x431960 (its #1 web must reach
   the final `return 1`, the original enters the epilogue past `mov eax,1`).
+- (agent D: tribe_player, tribetacticalaimodule_5795F0, xaudio_kernels, C_scr_game, rge_rmm_database_module,
+  tsyncchecker, tu_591BC0, diam_map, tu_5502B0, tu_5680B0, diplomacy, rge_moving_object, rge_path_finder, tpanel,
+  monk/trade/explore and small TUs) **Run the shape tools again after a WIP moves: a two-step MATCH (0x4C1910, 12 ->
+  2 -> MATCH).** Step 1 was E9's guardx (run here over the files E did not own): the j-loop's `int win = dist[i];`
+  went inside an explicit guard (`j = 0; if (j < dist[i]) { int win = dist[i]; for (; ..) } }`; the original stores
+  win after the zero-trip test), plus `team[i]` read into `int tt` before the k-loop (`pos[k] == tt`; `tt == pos[k]`
+  is one worse): 12 -> 2. The 2 looked like a spill-reload order at the for(;;) back edge (nl before win; the
+  original's ebp reload cross-jumps into the loop-top reload block), and SymPad 0..64, decl positions, prioscan and
+  guided_search all stayed at 2. A5's loopx, run over the new body, then matched
+  with its first hit: the far scan `for (q = nl - 1; q >= 0; q--)` as `for (q = nl - 1; ; q--) { if (!(q >=
+  0)) break; ..}` changes where its zero-trip edge goes, and that edge is the one that has to join the reload
+  block. A WIP that a lever moves is a new body for every older sweep; re-run the cheap shape tools (loopx, tails,
+  retshape, cwgreedy) on it before diagnosing the new residue.
+- **A back-edge reload order with equal scheduler priority follows the split pieces' creation order (0x5A2800,
+  diagnosis).** sched.sh shows the reloads (cls, this, obj; id after the flags store) in one window at priority 20,
+  so IL order decides; priolog's per-pass @R rows show cls's piece made after colour pass 3 and this's after pass 5
+  (the original needs this's reload first). Not the C1 counter (SymPad 0..64 flat), not a single priority
+  (prioscan 482 compiles). The split order is the colour-failure cascade, so look for a source change that moves
+  which range fails first (or, as in 0x4C1910, a CFG change that makes the order irrelevant).
+- **A temp's `own` preference for a register can come from later priority runs only (0x57D850, diagnosis).**
+  priolog's @Q lines (ret=1072079e: a mov with a physical register) give the cap+32 temp its ecx preference only in
+  runs 3 and 4 of 6, once the cap web is fixed in ecx; it is coloured in run 4. The runs come from the id
+  parameter's only-ebp pieces losing ebp (Order_30's this temp, the b-loop count temp, b). The matched siblings
+  colour the temp in run 1 with only the copy's ebx-1, which is why the same header AddUnique gives lea there and
+  add/copy here. Count the `@P enter` lines and read when the preference appears before trying spellings.
+- **Tool pitfall: E9's dropinit regex spans lines.** `^(\s+)[\w:]+\s+(\w+) = K;` with re.M matches
+  `default:\n        mark = 1;` as a "declaration" and drops a case's store (0x550600: 50 -> 28, a logic change).
+  Its other hits here (0x568DA0 first/all12, 0x57CCA0 a/b, 0x4E6C30 queue) drop initializers the original does
+  store: rejected. Check the original for the store before taking any dropinit hit.
+- Found nothing (record so nobody repeats): B9 ternret/guardwrap/elsewrap over the A/C/E files of this pool;
+  dropinit and guardx over the A/B/C files; a guardx variant for `for (T i = ..)` loops and guard-alone forms
+  (D10/e9/guardx2.py) over all 40 WIPs; prioscan over 12 close WIPs (only 0x4A15B0 closer: 6 -> 2, known) and
+  guided_search over 15; tails/loopx/retshape/namesub2/unnameg/argg/compound/copysub/accgreedy/cmpflip/swapadj
+  over 34 WIPs (hits above plus unnameg's 0x568DA0 63 -> 61: the candidate record read as
+  `recs_2bc[i].f` at each use, no `r` pointer local); `> -1` / `>= 0`, continue/wrap and loop-top-exit forms of 0x5C42D0's tx/ty loops
+  (C2 gives identical code for each family); loop-end and while(1) shapes of 0x5A2800 (while(1) 21 where for(;;) is 2).
