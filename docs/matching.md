@@ -4068,3 +4068,19 @@ force over which variable each loop uses or the order of independent increments.
   for the wrong 0x5F3AB0 body. The same happened with 0x51A2E0 after 0x5199A0.
 - A mirror can disagree with the main checkout on such count-sensitive functions (xaudio.cpp: 125/127 in a mirror, 127/127
   in main, same source): take the mirror's baseline first and decide in the main checkout.
+- (agent A, second pool: tribetacticalaimodule, tpanel, C_scr_game, rge_moving_object, tu_5680B0, ...) **What the hits were
+  (57CCA0 58, 53FE60 28, 4E03B0 17, 4A1500 35, 586330 24, 5685F0 6, 4923D0 94, 57D850 3, all -> 0; 44A440 64 -> 30):**
+  - no pointer to the current element: `cands_18[i].f` at every use (0x5685F0), `p[i].x` instead of `p++` (0x57D850).
+  - no named temps at all: a count byte and an id both read through the table at each use (0x586330). Dropping one of
+    the two scores 17 or 35, so an "each local alone" sweep rejects it.
+  - or one more named temp, copied from a matched sibling (`int pct = Percent(d); Order(.., pct)`, 0x57D850). Its special
+    inline Grow/AddU helpers were a red herring: the plain `list.AddUnique(id)` of the siblings is exact.
+  - test + call written out in each arm of `if (shift) .. else ..` (0x4A1500): the copies cross-jump, but their extra
+    `this` references raise its priority above the parameters. The same trick did nothing for 0x4A15B0.
+  - a flag set in every arm and tested after them choosing between two calls (0x4E03B0 font pick).
+  - guards as if/else nests around the rest, then `break` / `return 0` flipped in pairs over all exits (0x53FE60).
+  - two symmetrical loops end the same way: `break` on success, the "not found" value after the loop, one test (0x57CCA0).
+  - guard polarity per switch case, `if (at edge) { turn } else step;` (0x4923D0: 39 -> 0 once the grid had it).
+- **Read every sweep log, not only its last line or your wrapper's summary.** An unread orsplit log held the 0x54FED0 match
+  while its note said "no gain", and a wrapper printed "same" for a run whose log had 64 -> 30 (gotoinl3 restores the
+  file). A grid where every variant fails to compile also ends without a hit: check one variant's compiler output.
