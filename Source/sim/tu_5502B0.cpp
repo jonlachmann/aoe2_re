@@ -114,37 +114,22 @@ public:
 };
 struct T550600Ai { char pad_00[0x1030]; T550600List list_1030; };
 #endif
-// WIP: register allocation only. VC6 gives edi to `key` (4 uses) and spills
-// `build`; the original keeps build in edi and reads key from its arg slot.
-// Also the +0x58 vcall loads the vptr via ecx (original: [eax+0x1030]).
-// Tried: build==1 compare, mark=build, decl order, member-object/cast forms.
-// W8: ralog shows build/mark are not register candidates at all here (key's split
-// piece gets edi); a7 reused as mark, `== build` compare: no change.
-// W9 (154): ralog: build is an "only edi" candidate (prio 12, w 6) that loses
-// edi to key's split piece (prio 12, tie 35), so it spills. `== build` is
-// constant-propagated (still cmp eax,1); build init before the a7 call drops
-// its prio to 1. Reusing the dead a3 param as build gives the orig's 4-byte
-// frame (push ecx) and 132, but build is still spilled (to a3's slot).
-// 2026-12-21 wave 5 (88 -> 50): the original keeps mark in the dead a7 arg slot ([esp+0x28]) and has
-// only `c` in its frame: build is the unused a3 param and mark aliases a7 (frame and slots now match).
-// Left: build still loses edi to key's split piece (both prio 12); prioscan on this base: best 35 (key
-// 12 -> 26 with a temp and a param forced), no match; MoveBeside arg locals 50+.
-// 2026-12-23 wave 10 (50): build = 0 after mark / after c, mark = build in case 8, case-8 store order: 50; a fresh
-// `int bld` local 88. dropinit's 28 drops case default's `mark = 1` (tool regex spans `default:\n`): rejected.
-WIP_FUNC(0x550600)
-int T5502B0List::M_550600(int kind, int key, int build, float x, float y, int id, int a7)
+// 2026-12-23 wave 11 (50 -> 0): case -1 and default set `build = 0` again. The stores fold away (edi is still 0) but
+// their references lift build above key for edi. mark lands in the dead a7 slot by itself.
+MATCH_FUNC(0x550600)
+int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, int id, int a7)
 {
 #ifndef MATCHED_NATIVE
     if (a7 != -1)
         ai_5c0->M_56BC40(a7);
-    build = 0;
-    int& mark = a7;   // the original keeps mark in the dead a7 arg slot
-    mark = 0;
+    int mark = 0;
+    int build = 0;
     char c = 2;
     switch (kind) {
     case -1:
         mark = 1;
         c = 0;
+        build = 0;
         break;
     case 1: break;
     case 2: break;
@@ -159,6 +144,7 @@ int T5502B0List::M_550600(int kind, int key, int build, float x, float y, int id
         break;
     case 10: break;
     default:
+        build = 0;
         mark = 1;
         break;
     }
