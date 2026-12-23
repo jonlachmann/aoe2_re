@@ -538,12 +538,14 @@ TRIBE_Master_Building_Object* TRIBE_Master_Building_Object::Clone_596F50()
 // part-loop call; ralog f 34 vs this 79); f-form variants, float w/h locals: no gain.
 // 2026-12-21 (wave 6, 147 -> 130): the Draw x written `p->dx_8 + sx` at both argument slots (no x local;
 // greedy unname sweep).
+// 2026-12-23 (wave 11, 130 -> 74): no spr/s sprite locals, x and y named, w/h loaded first with -w/-h written
+// inline at the calls: the whole outline tail now matches. Left: f (ralog prio 32)
+// must be coloured before this (43); f forms, frame reuse, inline outline helper, sprite reference: no change.
 WIP_FUNC(0x596FC0)
 void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
                              int outline, unsigned char color)
 {
-    T596FC0Sprite* spr = *(T596FC0Sprite**)((char*)this + 0x18);
-    if (!spr)
+    if (!*(T596FC0Sprite**)((char*)this + 0x18))
         return;
     int f = graphics_angle_1c2;
     if (adjacent_mode_1c0) {
@@ -554,22 +556,22 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
             --f;
         }
     }
-    spr->Draw_525D20(f, a6, sx, sy, sx, sy, pal, area, 10);
+    (*(T596FC0Sprite**)((char*)this + 0x18))->Draw_525D20(f, a6, sx, sy, sx, sy, pal, area, 10);
     if (stack_unit_1c6 != -1 && *(T596FC0Sprite**)((char*)this + 0x18)) {
         short n = (*(T596FC0Sprite**)((char*)this + 0x18))->count_36;
         if (n > 1) {
             int save = g_shape_draw_key_7407a0;
             for (short i = 0; i < n; i++) {
-                T596FC0Sprite* s = *(T596FC0Sprite**)((char*)this + 0x18);
-                T596FC0Part* p = s->Part(i);
-                if (!p || p->sprite_4 == s)
+                T596FC0Part* p = (*(T596FC0Sprite**)((char*)this + 0x18))->Part(i);
+                if (!p || p->sprite_4 == *(T596FC0Sprite**)((char*)this + 0x18))
                     continue;
                 int dy = p->dy_a;
                 if (!dy)
                     continue;
                 g_shape_draw_key_7407a0 = save + dy;
+                int x = p->dx_8 + sx;
                 int y = dy + sy;
-                p->sprite_4->Draw_525D20(f, a6, p->dx_8 + sx, y, p->dx_8 + sx, y, pal, area, 10);
+                p->sprite_4->Draw_525D20(f, a6, x, y, x, y, pal, area, 10);
             }
             g_shape_draw_key_7407a0 = save;
         }
@@ -578,12 +580,11 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
     short x0, y0, x1, y1, x2, y2, x3, y3;
     T596FC0Map* map = ((T596FC0Map*)g_game_6645c4->world_41C->map_34);
     float w = radius_x_34;
-    float nw = -w;
-    float nh = -radius_y_38;
-    map->ToScreen_482270(&x0, &y0, w, nh, 0.0f, sx, sy);
-    map->ToScreen_482270(&x1, &y1, w, radius_y_38, 0.0f, sx, sy);
-    map->ToScreen_482270(&x2, &y2, nw, radius_y_38, 0.0f, sx, sy);
-    map->ToScreen_482270(&x3, &y3, nw, nh, 0.0f, sx, sy);
+    float h = radius_y_38;
+    map->ToScreen_482270(&x0, &y0, w, -h, 0.0f, sx, sy);
+    map->ToScreen_482270(&x1, &y1, w, h, 0.0f, sx, sy);
+    map->ToScreen_482270(&x2, &y2, -w, h, 0.0f, sx, sy);
+    map->ToScreen_482270(&x3, &y3, -w, -h, 0.0f, sx, sy);
     g_7407b0_596FC0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_shape_draw_id_7407a8);
     }
 }
