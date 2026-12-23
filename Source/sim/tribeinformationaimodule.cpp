@@ -1743,16 +1743,10 @@ T_55B520::T_55B520(int player, int fd)
 #endif
 
 #ifndef MATCHED_NATIVE
-// W8: first divergence +0x2FA: the `v = list_2e0.count` store is scheduled after the pushes
-// (orig before the lea, which then reuses eax); the extra pick rotates eax/ecx/edx for the rest.
-// Tried an int* store, `&(v = ...)`, n for the counts: no change.
-// W9: a block-scoped `int c` for the count: 65 (frame +4); pad scan: flat.
-// WIP: 16 instructions differ (was 39; permute: split list count/Ref stores through named temps cnt2e0/ref2e0/cnt2f0/ref2f0). Left: first divergence +0x2FA scheduling of the v = list_2e0.count store and extra pick.
-// 2026-12-23 wave 10 (16): the first divergence is now +0x39F (the inlined Ref(i7)/Grow tail: nc reload orig eax,
-// ours ecx, then the data/value/&v picks one step off). pickdiff: -1 drift between picks 47 and 48 inside the
-// Ref/Grow; pickwhatif scan (all singles, 544 pairs): no match (best 12, @47-1 @50+1), so not the rr count alone.
-// `int& r = list_2e0.Ref(i7); v = r;` 14 but forms the element address separately (add eax,ebx; [eax]): not kept.
-WIP_FUNC(0x55CD10)
+// 2026-12-23 wave 11: matched. The list's inlined Grow frees its old array through a pointer local (C_cluster_55FA40.hpp;
+// `delete [] data` gives the same code), which fixes the phase after each Ref; then the plain `v = list.Ref(i);`
+// without the permuter's named temps.
+MATCH_FUNC(0x55CD10)
 T_55CD10::~T_55CD10()
 {
     for (int i1 = 0; i1 < 4; i1++) {
@@ -1816,16 +1810,14 @@ T_55CD10::~T_55CD10()
             v = cnt2e0;
             sub_4BEBD0(fd, &v, 4);
             for (int i7 = 0; i7 < list_2e0.count; i7++) {
-                int ref2e0 = list_2e0.Ref(i7);
-                v = ref2e0;
+                v = list_2e0.Ref(i7);
                 sub_4BEBD0(fd, &v, 4);
             }
             int cnt2f0 = list_2f0.count;
             v = cnt2f0;
             sub_4BEBD0(fd, &v, 4);
             for (int i8 = 0; i8 < list_2f0.count; i8++) {
-                int ref2f0 = list_2f0.Ref(i8);
-                v = ref2f0;
+                v = list_2f0.Ref(i8);
                 sub_4BEBD0(fd, &v, 4);
             }
             sub_4BE860(fd);

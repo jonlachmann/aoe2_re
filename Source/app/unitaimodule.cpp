@@ -472,13 +472,9 @@ extern void __stdcall sub_419700(int a1);
 #ifndef MATCHED_NATIVE
 // 0x411D20 ctor. The stores before the 0x61D890 vptr store are member inits
 // (mem-init list; list_9c via S411List's inline ctor).
-// WIP: one store left: the EH this-save `mov [esp+0x10], esi` is scheduled
-// after the ring_60 ctor stores in the original (0xA6), ours after its two
-// S4199Vec ctors (0x86). Window 1 is full (81 nodes, limit 80). Tried
-// S4199Rec ctor via an inline Init(), ring_60 in the base part (worse).
-// W5: re-checked: window 1 still 81 nodes FULL; no change tried that keeps
-// every store (each of the 81 nodes appears in the original too).
-WIP_FUNC(0x411D20)
+// 2026-12-23 wave 11: matched by clearing both vectors of the ring record through Zero() (S4199Rec.hpp): the
+// ring link stores then come after the pos_20 stores in the scheduler, and the EH this-save falls between them.
+MATCH_FUNC(0x411D20)
 C_cluster_411D20::C_cluster_411D20(int a, int b)
     : C_cluster_411D20Base(a, b),
       field_98((unsigned int)rand_5FCA45() % 500u),
@@ -638,29 +634,17 @@ void UnitAIModule::Save_412080(int fd)
 // logic-check 2026-12-17: +0x10/+0x14 field flags are false positives; ours
 // writes those offsets on the record pointer, original writes [ebx+4]/[ebx+8]
 // through ebx=rec+0xc, both reaching the same fields.
-// WIP (logic checked against the asm): the new'd S4199Rec* in the ring loop
-// outranks fd (ralog prio 802 vs 669), so fd gets edi and the loop vars esi
-// (original: fd esi, ring/loop vars edi); frame 0x20C vs 0x210 (3 slots short:
-// original slots 0xC..0x2C, buf 0x30, record 0x54); field_98 = 0 reuses a zero
-// register. Tried: `continue` on a null record, a second pointer local.
-// W9-3: also shrink-wrapped push/pop ebx matches; the only lever left is r's
-// priority (802, short dense range) vs fd (669); not attempted further (park).
-// 2026-12-21 wave 6 (225 -> 201): the record ctor zeroes pos_c through the sub-object
-// (S4199Rec.hpp: the body's y/z stores use the member-init ebx base) and the event count
-// is a function-scope local (its own slot at [esp+0xc]: frame 0x210 like the original).
-// Left: r ($T new, prio 706) still outranks fd (669) and takes esi; raforce `_fd$=720`
-// gives 107 (all registers); then frame slots (nnotes/old share [0x18], has at [0x2c] in
-// the original) and the inlined AddUnique picks. Declaration order: no effect (120 perms);
-// count locals block-scoped: 210-226.
-// 2026-12-23 wave 10 (diagnostic, not applied): B10 tailcopy greedy (copy the rest of the function into the then-arm
-// of `if (ver >= 11.04)` and of `if (ver >= 11.05)`, ending in return) gives 201 -> 175: doubled use weights move
-// the r/fd priorities. A plausible source for that duplication was not found.
-WIP_FUNC(0x412530)
+// 2026-12-23 wave 11: matched. Three steps: both ring-record vectors cleared through Zero() (S4199Rec.hpp, 201 -> 105:
+// r and fd take the original's registers), ne block-scoped and has function-scoped (the original's frame, 95), and the
+// inlined list growth frees its old array through a pointer local, as `delete [] arr` does (C_vt61D890.hpp).
+MATCH_FUNC(0x412530)
 void T412530::Load_412530(int fd)
 {
-    int norders, nnotes, nids;
+    int norders;
+    int nnotes;
+    int nids;
     char buf[0x24];
-    int ne;
+    int has;
     sub_4BE980(fd, &field_08, 4);
     sub_4BE980(fd, &order_28, 4);
     sub_4BE980(fd, &field_2c, 4);
@@ -723,7 +707,7 @@ void T412530::Load_412530(int fd)
     sub_4BE980(fd, &flag_178, 1);
     sub_4BE980(fd, &field_17c, 4);
     {
-        int has = 0;
+        has = 0;
         sub_4BE980(fd, &has, 4);
         if (has == 1) {
             path_180 = new TPtList_4A6E60(-1);
@@ -762,6 +746,7 @@ void T412530::Load_412530(int fd)
     else
         F_416E90_416E90(1000);
     if (g_save_version_6611fc >= g_flt_11_05_61d97c) {
+        int ne;
         sub_4BE980(fd, &ne, 4);
         for (int i = 0; i < ne; i++) {
             int a, t;
