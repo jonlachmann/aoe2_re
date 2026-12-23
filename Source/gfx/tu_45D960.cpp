@@ -11,7 +11,7 @@
 class RGE_Player;
 class TrkObj45DB {
 public:
-    char pad_00[PAD(4, 8)];
+    PTRINT vtable_00;
     int id_04;
     RGE_Master_Static_Object* type_08;
     RGE_Player* player_0c;

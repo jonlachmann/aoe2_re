@@ -275,7 +275,7 @@ void __cdecl Log_424200(TCommandLog* s, const char* fmt, ...)
     if (s->log_1c != -1) {
         va_list ap;
         va_start(ap, fmt);
-        int n = vsprintf_5FD11E(s->buf_20, fmt, ap);
+        int n = VSPRINTF(s->buf_20, fmt);
         write_5FE04F(s->log_1c, s->buf_20, n);
         commit_5FE314(s->log_1c);
     }

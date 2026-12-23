@@ -2,7 +2,6 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 // 0x504110 — slot +0xC4 (child notify): a click on the key list starts
 // waiting for a key, a group-list pick refills the key list, "YesNoDialog"
 // yes (0) restores all default hotkeys; the screen's buttons (type 3, code 1)
@@ -16,4 +15,3 @@ public:
     void SetHotkey_472EF0(int row, int col, int key, unsigned char ctrl,
                           unsigned char alt, unsigned char shift, int id);
 };
-#endif

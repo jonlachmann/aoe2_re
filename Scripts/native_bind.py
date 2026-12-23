@@ -142,13 +142,34 @@ def plain(t):
     return (t[0] + " " + t[1]).strip()
 
 
-def forward(name, view, body_name, body, xtor=False, method=False):
+def forward(name, view, body_name, body, xtor=False, method=False, member=False):
     """(IR text, None) or (None, reason). xtor: name is a constructor or destructor; arm64 macOS
     has those return `this`, which the body may not"""
     (_, vret, vargs, vvar, _), (_, bret, bargs, bvar, _) = view, body
-    if vvar or bvar:
+    if vvar and not bvar:
         return None, "variadic"
     f, vals = Fn(), []
+    if bvar:
+        # the body reads its variable arguments from where a variadic call puts them
+        k = len(bargs)
+        if [x[0] for x in vargs[:k]] != [x[0] for x in bargs] or (vvar and len(vargs) != k):
+            return None, "variadic"
+        ret = (bret[1] + " " + bret[0]).strip()
+        passed = ["%s %%a%d" % (plain(x), i) for i, x in enumerate(vargs[:k])]
+        for i, x in enumerate(vargs[k:], k):
+            if x[0] in ("i1", "i8", "i16"):
+                passed.append("i32 " + f.convert("%%a%d" % i, x[0], x[1], "i32", ""))
+            elif x[0] == "float":
+                passed.append("double " + f.emit("fpext float %%a%d to double" % i))
+            else:
+                passed.append("%s %%a%d" % (x[0], i))
+        if (vret[0], bret[0]) != ("void", "void") and vret[0] != bret[0]:
+            return None, "result %s for %s" % (bret[0], vret[0])
+        call = "%scall %s (%s, ...) %s(%s%s)" % ("musttail " if vvar else "", ret, ", ".join(x[0] for x in bargs), q(body_name),
+                                                 ", ".join(passed), ", ..." if vvar else "")
+        f.lines += ["  " + call, "  ret void"] if bret[0] == "void" else ["  %%r = %s" % call, "  ret %s %%r" % bret[0]]
+        return "\n".join(["define %s %s(%s%s) {" % (ret, q(name), ", ".join("%s %%a%d" % (plain(x), i) for i, x in enumerate(vargs)),
+                                                   ", ..." if vvar else "")] + f.lines + ["}"]), None
     if method and [a[0] for a in vargs[1:]] == [a[0] for a in bargs]:   # the body is a free function: it never reads `this`
         vals = ["%%a%d" % (i + 1) for i in range(len(bargs))]
     elif [a[0] for a in vargs] == [a[0] for a in bargs]:
@@ -157,10 +178,14 @@ def forward(name, view, body_name, body, xtor=False, method=False):
         vw, bw = [words(a[0]) for a in vargs], [words(a[0]) for a in bargs]
         if None in vw or None in bw:
             return None, "struct or 8-byte argument"
-        if sum(vw) != sum(bw):
+        # a method whose body is static or free: the body never reads `this`
+        skip = member and sum(vw) == sum(bw) + 1 and vargs[0][0] == "ptr"
+        if sum(vw) - skip != sum(bw):
             return None, "argument count %d for %d" % (sum(vw), sum(bw))
         flat = []
         for i, (t, w) in enumerate(zip(vargs, vw)):
+            if skip and i == 0:
+                continue
             if t[0].startswith("["):
                 flat += [(f.emit("extractvalue %s %%a%d, %d" % (t[0], i, k)), "float", "") for k in range(w)]
             else:
@@ -186,8 +211,6 @@ def forward(name, view, body_name, body, xtor=False, method=False):
     elif bret[0] == "void" or vret[0] == "void":
         f.lines.append("  " + call)
         f.lines.append("  ret void" if vret[0] == "void" else "  ret %s zeroinitializer" % vret[0])
-        if vret[0] != "void" and vret[0] != "i32":
-            return None, "result: body returns nothing"
     else:
         r = f.convert(f.emit(call), bret[0], bret[1], vret[0], vret[1], ret=True)
         if r is None:
@@ -357,8 +380,8 @@ def main():
         view = max(views.values(), key=lambda g: RANK.get(g[1][0], 3)) if views else None
         a, why, body = method_addr(s), "no address in the name", None
         if not a:
-            m = re.search(r"_([0-9A-F]{6})_\w{1,4}$", dem[s].partition("(")[0])   # Hook_4378C0_V: one more view of 0x4378C0
-            a = int(m.group(1), 16) if m else None
+            m = re.search(r"_([0-9A-F]{6})_(?:\w{1,4}|alias)$|_([0-9A-F]{6})v$", dem[s].partition("(")[0])   # Hook_4378C0_V: one more view of 0x4378C0
+            a = int(m.group(1) or m.group(2), 16) if m else None
         if a and exe.get_data(a - 0x400000, 1) in (b"\xc3", b"\xc2"):   # the original only returns: whatever it is given
             _, ret, vargs, var, _ = view or (0, ("void", ""), [], False, 0)
             text.append("define %s %s(%s) {\n  ret %s\n}" % (
@@ -381,7 +404,8 @@ def main():
                 if any(c in needset and method_addr(c) == a for c in g[4]):
                     why = "body forwards to an unbound name"
                     continue
-                ir, why = forward(s, view, d, g, is_xtor(s), "::" in dem[s].partition("(")[0] and "::" not in dem[d].partition("(")[0])
+                ir, why = forward(s, view, d, g, is_xtor(s), "::" in dem[s].partition("(")[0] and "::" not in dem[d].partition("(")[0],
+                                  "::" in dem[s].partition("(")[0])
                 if ir:
                     body = d
                     text.append(ir)
@@ -421,7 +445,7 @@ def main():
     decl = ['declare i32 @"%s"()' % i for i in sorted(imports) if i not in need]
     for d in sorted(bodies):
         g = next(g for g in sigs[d].values() if g[0])
-        decl.append("declare %s %s(%s)" % ((g[1][1] + " " + g[1][0]).strip(), q(d), ", ".join(plain(x) for x in g[2])))
+        decl.append("declare %s %s(%s)" % ((g[1][1] + " " + g[1][0]).strip(), q(d), ", ".join([plain(x) for x in g[2]] + ["..."] * g[3])))
     for i, s in enumerate(stubs):
         g = sigs.get(s) and max(sigs[s].values(), key=lambda g: RANK.get(g[1][0], 3))
         ret = g[1][0] if g else "i32"

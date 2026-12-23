@@ -66,19 +66,12 @@ public:
 // The vtable store must be compiler-emitted (before the EH state = 0 store),
 // so under VC6 the dtor uses a local vptr-carrying base (B4A2C00, dtor =
 // 0x4A03B0) with the guest layout; natively the raw-store form is kept.
-#ifndef MATCHED_NATIVE
 #include "ui/panel_ez_shared.hpp"   // B4A2C00
 class C_vt622060_4A2C00 : public B4A2C00 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt622060_4A2C00();
 };
-#else
-class C_vt622060_4A2C00 : public C_vt621F6C_4A00E0 {
-public:
-    ~C_vt622060_4A2C00();
-};
-#endif
 class T4A2C00Node {
 public:
     virtual void vslot_00(int a1);
@@ -92,7 +85,7 @@ public:
 // (clamped to the panel), fill it with +0x468, draw the picture into it and
 // remap the whole area through the +0x460 shadow table.
 struct T4A2D50Sys {
-    char pad_00[0x28];
+    void* pad_00[10];             // the TDrawSystem handles and pointers
     int flags_28;                 // +0x28
 };
 typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
@@ -172,11 +165,6 @@ public:
 };
 
 // The parent panel: only its +0x18/+0x1C extent is read.
-struct T4A23E0Parent {
-    char pad_00[0x18];
-    int width;   // +0x18
-    int height;  // +0x1C
-};
 
 extern PTRINT __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 extern int __cdecl sub_5FCD56(char* str, char* fmt, ...);
@@ -346,7 +334,7 @@ public:
     virtual void SetText_FC(char* text, int a2);           // +0xFC
     virtual void s64();
     virtual void SetStringId_104(int id, int a2, int a3);  // +0x104
-    char pad_04[0x6c - 4];
+    char pad_04[PAD(0x6c - 4, 164)];
     int field_6c;                 // +0x6C
 };
 
@@ -673,6 +661,7 @@ public:
 // 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
 #include "ui/T4A5920Ctl.hpp"
 
+#include "gfx/C_vt61F71C.hpp"
 // 0x4A5CE0..0x4A6160 — the message-box family: look the message up by
 // string id (0x4A2140, 0x200 bytes) or take it as text, create the named
 // dialog screen (0x814 bytes, ctor 0x44C790; default names "OKDialog",
@@ -684,7 +673,7 @@ public:
     T4A5D40Dlg(char* name);       // 0x44C790
     int Setup_44C870(TEasy_Panel* parent, char* shape, int shapeId, int a4, int a5,
                      int buttons, char* text, int w, int h, int a10);
-    char pad_00[0x814];
+    char pad_00[sizeof(C_vt61F71C)];
 };
 class T4A6160Dlg {
 public:
@@ -802,7 +791,7 @@ int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
     int c1r, c1g, c1b, c2r, c2g, c2b, c3r, c3g, c3b;
     int c4r, c4g, c4b, c5r, c5g, c5b, c6r, c6g, c6b;
     char* buf;
-    T4A23E0Parent* parent = (T4A23E0Parent*)a1;
+    TDrawArea* parent = (TDrawArea*)a1;
 
     info_arg_484 = a10;
     mustFree = -1;
@@ -813,8 +802,8 @@ int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
         a7 = 0;
         if (parent != 0)
         {
-            a8 = parent->width;
-            a9 = parent->height;
+            a8 = parent->Width;
+            a9 = parent->Height;
         }
         else
         {
@@ -825,9 +814,9 @@ int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
     else if (a8 > 0 && a9 > 0 && parent != 0)
     {
         if (a6 == -1)
-            a6 = parent->width / 2 - a8 / 2;
+            a6 = parent->Width / 2 - a8 / 2;
         if (a7 == -1)
-            a7 = parent->height / 2 - a9 / 2;
+            a7 = parent->Height / 2 - a9 / 2;
     }
     if (Setup_4A0460(a1, a2, a6, a7, a8, a9,
                                                   0) == 0)
@@ -897,10 +886,10 @@ int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
     {
         SetInt_4A38F0(1);
         SetInt_4A3900(0);
-        if (this->render_area_20->Width >= 0x400 &&
+        if (render_area_20->Width >= 0x400 &&
             strcmpi_5FF460(bg2Pic, "none") != 0)
         {
-            if (this->render_area_20->Width < 0x500)
+            if (render_area_20->Width < 0x500)
             {
                 M_4A3430(bg2Pic, bg2PicId);
                 M_4A35A0(bg2Pal, bg2PalId);
@@ -1075,7 +1064,7 @@ void TEasy_Panel::SetupShadowArea_4A2D50(int force)
         T4A2D50Sys** ps = (T4A2D50Sys**)&render_area_20->DrawSystem_0;
         (*ps)->flags_28 &= 1;
         ((Sprintf3_4A2D50)sub_5FCE14)(name, "%s Shadow Panel", (PTRINT)name_1c);
-        bg_shape_480 = (T4A2F90Shape*)new TDrawArea(name, 0);
+        bg_shape_480 = new TDrawArea(name, 0);
     }
     if (bg_shape_480 != 0) {
         int x0, y0, x1, y1;
@@ -1086,13 +1075,13 @@ void TEasy_Panel::SetupShadowArea_4A2D50(int force)
             w = width_14;
         if (h > height_18)
             h = height_18;
-        if (((TDrawArea*)bg_shape_480)->Attach_45FB60(((PTRINT)render_area_20->DrawSystem_0), w, h, 0, 0) != 0) {
-            ((TDrawArea*)bg_shape_480)->Fill_460180(0, fill_color_468);
-            if (((TDrawArea*)bg_shape_480)->Lock_45FD90("panel_ez::setup_shadow_area", 1) != 0) {
+        if (bg_shape_480->Attach_45FB60(((PTRINT)render_area_20->DrawSystem_0), w, h, 0, 0) != 0) {
+            bg_shape_480->Fill_460180(0, fill_color_468);
+            if (bg_shape_480->Lock_45FD90("panel_ez::setup_shadow_area", 1) != 0) {
                 bg_pic_208->Draw_51EFF0((TDrawArea*)bg_shape_480, 0, 0, 0, 0);
-                ((TDrawArea*)bg_shape_480)->Set_461B40(bg_remap_460);
-                ((TDrawArea*)bg_shape_480)->RemapRect_461B50(0, 0, w - 1, h - 1);
-                ((TDrawArea*)bg_shape_480)->Unlock_45FE10("panel_ez::setup_shadow_area");
+                bg_shape_480->Set_461B40(bg_remap_460);
+                bg_shape_480->RemapRect_461B50(0, 0, w - 1, h - 1);
+                bg_shape_480->Unlock_45FE10("panel_ez::setup_shadow_area");
             }
         }
     }
@@ -1142,8 +1131,8 @@ void TEasy_Panel::DrawBackground_4A2F90(int alt)
     {
         if (need_redraw_38 == 2 && draw_fill_320)
             render_area_20->Fill_460180(clip_rect_24, fill_color_alt_469);
-        w = bg_shape_480->width_18;
-        h = bg_shape_480->height_1c;
+        w = bg_shape_480->Width;
+        h = bg_shape_480->Height;
         switch (bg_mode_31C)
         {
         case 0:
@@ -2446,7 +2435,7 @@ void TEasy_Panel::M_4A6160(PTRINT a1, char* a2, int a3, int a4, int a5)
 MATCH_FUNC(0x4A61E0)
 void TEasy_Panel::BusyOn_4A61E0()
 {
-    *((unsigned char*)this + OFF(TEasy_Panel, 0x470, 1228)) = 1;
+    modal_470 = 1;
     g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f8b));
     g_game_6645c4->SetCursor_41FAA0(6);
     saved_hot_rect_488 = g_game_6645c4->mousePtr_1E8->GetHotRect_48A860();
@@ -2456,7 +2445,7 @@ void TEasy_Panel::BusyOn_4A61E0()
 MATCH_FUNC(0x4A6240)
 void TEasy_Panel::BusyOff_4A6240()
 {
-    *((unsigned char*)this + OFF(TEasy_Panel, 0x470, 1228)) = 0;
+    modal_470 = 0;
     g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f00));
     g_game_6645c4->SetCursor_41FAA0(0);
     g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(saved_hot_rect_488);
@@ -2474,8 +2463,8 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
     char* p;
     char buf[1000];
     p = buf;
-    if (*((unsigned char*)this + OFF(TEasy_Panel, 0x470, 1228)) == 1) {
-        *((unsigned char*)this + OFF(TEasy_Panel, 0x470, 1228)) = 0;
+    if (modal_470 == 1) {
+        modal_470 = 0;
         g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f00));
         g_game_6645c4->SetCursor_41FAA0(0);
         g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(saved_hot_rect_488);

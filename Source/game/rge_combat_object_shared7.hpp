@@ -4,7 +4,7 @@
 
 class C_vt61F5B8_44C170 : public B44C170_4B11A0 {
 public:
-    void* buttons_800[11];
+#include "ui/dialog_menu_fields.inc"
     virtual void vslot_00();
     ~C_vt61F5B8_44C170();
 };

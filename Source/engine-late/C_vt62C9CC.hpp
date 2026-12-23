@@ -55,7 +55,7 @@ public:
     char Update_5CE600();                                // slot +0xD0
     void LoadMap_5C8E00(int fd, PTRINT a2);                // slot +0x4C
     void LoadSim_5C8E70(int fd, PTRINT a2);                 // slot +0x58
-    void Load6C_5C8F30(int fd);                          // slot +0x10C
+    void Load6C_5C8F30(PTRINT world);                          // slot +0x10C
     void Load58_5C8F90(int fd);                          // slot +0x50
     void Load_5C8FF0(int fd, PTRINT a2, PTRINT a3);            // slot +0x5C
     char Load_5C9210(char* dir, void* a, void* b);       // slot +0xC4
@@ -82,7 +82,7 @@ public:
     void LoadMap_5C8A90(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8, PTRINT a9); // slot +0x28
     void LoadTree_5C8B30(char* name);                    // 0x5C8B30
     char Init_5C8B90(void* f);                           // slot +0x00
-    void Load6C_5C8ED0(int a1, int a2);                  // slot +0x110
+    void Load6C_5C8ED0(int a1, PTRINT a2);                  // slot +0x110
     void Save_5C9230(int fd);                            // slot +0xF8
     void LoadPlayer_5C9620(int fd, char type, short id); // slot +0x38
     void AddPlayer_5CA090(short id, char civ, char type, int a4, char* name); // slot +0x74

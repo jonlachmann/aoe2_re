@@ -3,18 +3,18 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_vt6256F8.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt6256F8.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt6256F8.hpp"
 #include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "globals.hpp"
 #include "C_pnl_btn.hpp"
+#include "ui/C_pnl_pic.hpp"
 
 #include "crt/win32_imports.hpp"
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 typedef int (__cdecl *Sprintf3Fn_4F6850)(char*, int, int);
 
-#include "ui/tribe_screen_mp_setup_tribe_screen_mp_setup_load_shared.hpp"   // T4F6850Ctl, T4F6850Text
-#include "ui/tribe_screen_mp_setup_tribe_screen_mp_setup_load_shared2.hpp"   // T6256Label
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/S438120.hpp"
 #include "sim/C_cluster_520CE0.hpp"
@@ -27,12 +27,12 @@ class SdBase4F37C0 {             // local view kept: real base dtor (0x4F6080) f
 public:
     virtual void Vt_00();
     ~SdBase4F37C0();
-    char pad_04[0xda4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/mp_setup_fields.inc"
 };
 class C_vt6256F8_4F37C0 : public SdBase4F37C0 {
 public:
-    int saved_loaded_da4;                    // +0xDA4
-    char pad_da8[0xdbc - 0xda8];
     void* pics_dbc[8];               // +0xDBC
     virtual void Vt_00();
     ~C_vt6256F8_4F37C0();
@@ -47,21 +47,18 @@ public:
     virtual void Vt_00();
     SdBase4F3460();
     ~SdBase4F3460();
-    char pad_04[0x840 - 4];
-    T4F6850Text* name_840[8];     // +0x840
-    char pad_860[0xda4 - 0x860];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/mp_setup_fields.inc"
 };
-class TPic4F3460 : public T4F6850Ctl {   // local view kept: real ctor 0x4B7F20 for the new-expression EH state
+class TPic4F3460 : public TPicturePanel {   // local view kept: real ctor 0x4B7F20 for the new-expression EH state
 public:
     TPic4F3460();
-    int M_4B8040(PTRINT a1, void* parent, int x, int y, int w, int h, char* file,
+    int M_4B8040(TDrawArea* area, void* parent, int x, int y, int w, int h, char* file,
                  int id, int a9, int a10);
-    char pad_04[0x244 - 4];
 };
 class C_vt6256F8_4F3460 : public SdBase4F3460 {
 public:
-    int saved_loaded_da4;                    // +0xDA4
-    char pad_da8[0xdbc - 0xda8];
     TPic4F3460* pics_dbc[8];         // +0xDBC
     virtual void Vt_00();
     C_vt6256F8_4F3460(char* game);
@@ -117,7 +114,6 @@ public:
     void Apply_465140();
 };
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F3460)
 C_vt6256F8_4F3460::C_vt6256F8_4F3460(char* game)
 {
@@ -126,16 +122,15 @@ C_vt6256F8_4F3460::C_vt6256F8_4F3460(char* game)
     for (i = 0; i < 8; i++) {
         pics_dbc[i] = 0;
         pics_dbc[i] = new TPic4F3460;
-        pics_dbc[i]->M_4B8040(*(int*)((char*)this + 0x20), this, 0xc6, 0x54 + i * 0x18,
+        pics_dbc[i]->M_4B8040(render_area_20, this, 0xc6, 0x54 + i * 0x18,
                            0x64, 0x64, "hourglas.slp", 0xcf09, 1, 1);
-        pics_dbc[i]->SetVisible_14(0);
+        pics_dbc[i]->SetActive_14(0);
     }
     for (i = 0; i < 8; i++)
-        name_840[i]->SetText_fc(g_str_empty_662BE0, 0);
+        name_label_840[i]->SetTextLines_FC(g_str_empty_662BE0, 0);
     if (game)
         Load_4F3560(game);
 }
-#endif
 
 MATCH_FUNC(0x4F3560)
 void TRIBE_Screen_MP_Setup_Load::Load_4F3560(char* game)
@@ -161,9 +156,9 @@ void TRIBE_Screen_MP_Setup_Load::Load_4F3560(char* game)
     saved_loaded_da4 = 1;
     int i;
     for (i = 0; i < 8; i++)
-        ((T4F6850Text*)name_label_840[i])->SetText_fc(g_str_empty_662BE0, 0);
-    s87();
-    s88();
+        name_label_840[i]->SetTextLines_FC(g_str_empty_662BE0, 0);
+    RefreshPlayers_4FAB10();
+    ReadSettings_4FF020();
     for (i = 0; i < 8; i++) {
         int p = i + 1;
         if (!saved_loaded_da4)
@@ -191,6 +186,7 @@ void TRIBE_Screen_MP_Setup_Load::Load_4F3560(char* game)
 MATCH_FUNC(0x4F37C0)
 C_vt6256F8_4F37C0::~C_vt6256F8_4F37C0()
 {
+    DTOR_VTABLE(this, 6256F8);
     for (int i = 0; i < 8; i++)
         Destroy_4A2120(&pics_dbc[i]);
 }
@@ -449,7 +445,7 @@ void TRIBE_Screen_MP_Setup_Load::UpdateControls_4F4300(int a1)
 {
     if (!saved_loaded_da4)
         return;
-    UpdateControls_4FE3B0(a1);
+    TRIBE_Screen_MP_Setup::UpdateControls_4FE3B0(a1);
     ((TButtonPanel*)reset_btn_d30)->SetDisabled_4AF980(1);
     for (int i = 0; i < 8; i++) {
         int p = i + 1;
@@ -464,11 +460,11 @@ void TRIBE_Screen_MP_Setup_Load::UpdateControls_4F4300(int a1)
             && (hdr_ddc.players_5c4[slot].type_04 == 1
                 || hdr_ddc.players_5c4[slot].type_04 == 3)
             && hdr_ddc.players_5c4[slot].used_00) {
-            ((T4F6850Ctl*)player_drop_9a0[i])->SetVisible_14(1);
-            ((T4F6850Ctl*)name_label_840[i])->SetVisible_14(0);
+            player_drop_9a0[i]->SetActive_14(1);
+            name_label_840[i]->SetActive_14(0);
         } else {
-            ((T4F6850Ctl*)player_drop_9a0[i])->SetVisible_14(0);
-            ((T4F6850Ctl*)name_label_840[i])->SetVisible_14(1);
+            player_drop_9a0[i]->SetActive_14(0);
+            name_label_840[i]->SetActive_14(1);
         }
     }
 }
@@ -479,7 +475,7 @@ int TRIBE_Screen_MP_Setup_Load::UserCommand_4F4420(unsigned msg, int arg)
     if (ignore_commands_da8)
         return 1;
     if (msg != 0x17af)
-        return UserCommand_4F9AE0(msg, arg);
+        return TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(msg, arg);
     ((Log4_4F4420)sub_4378C0)(g_debug_log_669558, "$$$ USER_COMMAND: COMM_LAUNCH_GAME (%d,%d)", 0x17af, arg);
     if (g_game_6645c4->soundManager_90 && g_game_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
         g_game_6645c4->soundManager_90->Stop_521720(sound_b9c);
@@ -561,7 +557,7 @@ int TRIBE_Screen_MP_Setup_Load::LaunchCheck_4F4500(int a1)
         countdown_end_dac = timeGetTime();
         return 1;
     }
-    return s91();
+    return Launch_4F8710();
 }
 
 // 0x4F47C0 — slot +0x16C override: launch the saved game. Flush pending

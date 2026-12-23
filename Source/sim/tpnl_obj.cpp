@@ -1030,9 +1030,7 @@ void __cdecl sub_5A9690(TRIBE_Panel_Object* p, int row, const char* fmt, ...)
     char text[1024];
     if (row > 5)
         return;
-    va_list ap;
-    va_start(ap, fmt);
-    vsprintf_5FD11E(text, fmt, ap);
+    VSPRINTF(text, fmt);
     if (p->render_area_20->GetDC_45FE50("tpnl_obj::draw_item")) {
         SetBkMode(p->render_area_20->DC_38, 1);
         SetTextColor(p->render_area_20->DC_38, 0);

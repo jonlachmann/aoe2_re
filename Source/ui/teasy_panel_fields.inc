@@ -37,7 +37,7 @@
     int field_474;                // +0x474 (0x4A3710)
     PTRINT edit_color_478;                // +0x478 edit colour pair (0x4A4CE0)
     int edit_color2_47C;                // +0x47C
-    T4A2F90Shape* bg_shape_480;      // +0x480 background shape
+    TDrawArea* bg_shape_480;      // +0x480 background area
     int info_arg_484;                // +0x484 last argument of the setup (0x4A23E0)
     int saved_hot_rect_488;                // +0x488 mouse hot rect state while busy (0x4A61E0)
     int f_48c;                // +0x48C (0x4A6510)

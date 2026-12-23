@@ -62,18 +62,14 @@ extern T5B2D00Panel* g_inventory_panel_75fc5c;
 // last one (profile 0x464D90/0x464DB0/0x464F00). Then end the world
 // (+0xCC) and show the follow-up screen (0x5B50D0 id 1..4), or chain into
 // the +0x1254 next scenario ("%s.scn" through 0x5BA080).
-#ifndef MATCHED_NATIVE
 typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
-#endif
 
 // 0x5B55A0 — restart: back to "Blank Screen", drop the game/status/combat
 // screens, end the world (+0xCC) and restore the eight comm player types
 // (+0x1ABC). A saved game reloads <+0x18B4>.gam (else .mgl), otherwise the
 // game restarts through 0x5B7BC0 (with the +0x4C speed swapped into +0x44).
 // On failure the main menu, with string 0x961 as a message.
-#ifndef MATCHED_NATIVE
 #include "ui/C_vt622060.hpp"
-#endif
 
 // 0x5B5740 — show progress string 0x44D, drop the world, build a fresh one
 // (+0xC8) and test-load it by name (+0xC0 with cfg +0x1F8 / +0xF3), then
@@ -90,8 +86,6 @@ extern int g_io_check_off_6539ac;
 // to the "Game Screen".
 #include "ui/S4CGetBulk.hpp"
 
-#define U_5B5AB0(o) (*(unsigned long*)((char*)this + (o)))
-#undef U_5B5AB0
 
 // 0x5B5C70 — the name string of entry `i` of the world's +0x1F4 table
 // (0x58FF79 gives its string id); 0 without a world or table.
@@ -163,10 +157,8 @@ typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 // 0x5BC7C0 — end the video: restore the saved display mode (+0x1484/+0x1488,
 // 8 bpp) if it was switched, clear the primary, reapply the saved palette,
 // repaint, state 2, slot +0xBC, the arrow cursor, 0x41F8B0; clear +0x1474.
-#ifndef MATCHED_NATIVE
 #include "gfx/C_cluster_45DF20.hpp"
 #include "gfx/C_cluster_45F5C0.hpp"
-#endif
 
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 // 0x5BC8A0 — leave a multiplayer game: in game modes 4..7 save the world when
@@ -188,10 +180,8 @@ extern int g_comm_quiet_75ff38;
 // bit for the cursor block / numpad divide), else string `id` from the key
 // table (always for F1..F24 and 0xFB..0xFF, or when 0x65D3E4 is set), else
 // the digit/letter itself. Returns the buffer ("" for unknown keys).
-#ifndef MATCHED_NATIVE
 extern int g_65d3e4;
 extern char g_key_name_75fc60[];
-#endif // !MATCHED_NATIVE
 
 #ifdef MATCHED_NATIVE
 extern "C" int g_cvt_ctor41_hits;   // defined in Source/sim/C_vt62C1E0.cpp
@@ -212,15 +202,9 @@ extern int g_64d3f4[];
 // Raw 32-bit-layout field access: the guest object is described by its
 // 32-bit offsets, so these bodies address it by offset (the class's typed
 // void* fields would shift on the 64-bit host build).
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
 #ifdef MATCHED_NATIVE
 extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt61DF78.cpp
 #endif
-#define CV_CFG() ((char*)this->progInfo_24)
-#define CV_REGCTX() (this->registry_1D4)
 
 // Callees of 0x41B760/0x5B0EC0/0x5B17D0 that are byte-verified members of
 // local classes in other TUs (same class names, so the symbols resolve).
@@ -251,10 +235,8 @@ extern int g_have_codec_75ff44, g_65d3e4, g_low_memory_664538;
 // 0x5B1560 — unregister every dialog/screen panel from the 0x66EA48 panel
 // list (0x49F960 by name); a1 also drops the game screens and clears +0x149C.
 // Guest-only (guest panel list); native keeps the lifted/stub resolution.
-#ifndef MATCHED_NATIVE
 #define PANELS_5B1560 (&g_panel_system_66ea48)
 #undef PANELS_5B1560
-#endif // !MATCHED_NATIVE
 
 // 0x539A60's class (body in sim/C_vt627D48.cpp); the base's non-trivial
 // destructor keeps the `new` EH frame below.
@@ -349,10 +331,8 @@ extern int g_have_codec_75ff44;
 // the 0x5B4420 progress text, create the world (0x5B57F0) if needed and start
 // it (0x5B88C0). a1 != 0 continues into 0x5B9430; else the multimedia screen
 // 3 with the world's +0x6C name. Returns 0 on failure.
-#ifndef MATCHED_NATIVE
 extern unsigned char g_75ff34;
 extern int g_comm_quiet_75ff38;
-#endif // !MATCHED_NATIVE
 
 // 0x5B7D90 — load the saved game <name> as a restored multiplayer game: like
 // 0x5B84F0 (status text, end a running game, create the world, world +0xE4
@@ -369,9 +349,7 @@ extern unsigned char g_75ff35;
 // "Scenario Editor Screen", set state 0; in campaign-test mode hand the
 // 0x64D4C0 flag over to 0x65D3F8. Try 0x5B8260, then 0x5BA080, then the
 // scenario editor menu (0x5B50D0); if all fail, 0x41F5F0.
-#ifndef MATCHED_NATIVE
 extern PTRINT g_65d3f8;
-#endif // !MATCHED_NATIVE
 
 // 0x5B8260 — start a single-player scenario <name>.scn: reset the game
 // options (scenario mode, no cheats, speed 0x4B, ...), read the scenario's
@@ -460,9 +438,7 @@ extern unsigned char g_66bda4;
 // 0x34-byte bitfield record plus the optional name and hand it to the +0x1B0
 // slot manager (0x42FAE0). Speed 1.0/2.0/other -> 1/3/2. The two read-back
 // blocks sit in one local struct: as separate locals VC6 swaps their frame slots.
-#ifndef MATCHED_NATIVE
 struct T5BA220Pack;
-#endif // !MATCHED_NATIVE
 
 // 0x5BA5C0 — the reverse of 0x5BA220: take the host's packed options record
 // (+0x1B0 0x42FB70, >= 0x34 bytes) and apply every field through the option
@@ -502,18 +478,11 @@ extern char g_75FF58;
 
 #undef GAME_5BBD40
 
-#undef U_5B5AB0
 #undef V4_5B5D00
 #undef PL_5B5D00
 #undef SCR_5B5D00
 #undef LOG_5B5D00
 #undef DRAW_5BC550
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
 #undef PANELS_5B1560
 #undef SND_5B1EB0
 #undef PANELS_5B4590
@@ -678,8 +647,6 @@ public:
 };
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
-#ifndef MATCHED_NATIVE
-#endif
 
 // 0x41CC10 — build an object from a saved file: name under the game
 // directory (config +0xD44), or (a2) from the profile list's current entry;
@@ -716,9 +683,11 @@ public:
 
 // 0x41CD20 / 0x41CD80 / 0x41CDE0 — factory slots: `new` the 0x14-byte
 // 0x4CD320 / 0x4CD260 objects and the 0x19F4-byte 0x4CD5C0 object from a1.
-class T4CD320 { public: char pad_00[PAD(0x14, 32)]; T4CD320(int a1); };
-class T4CD260 { public: char pad_00[PAD(0x14, 32)]; T4CD260(PTRINT a1); };
-class T4CD5C0 { public: char pad_00[PAD(0x19f4, 7080)]; T4CD5C0(int a1, int a2); };
+#include "ui/C_vt623E50.hpp"
+#include "ui/C_vt623E5C.hpp"
+class T4CD320 { public: char pad_00[sizeof(RGE_Scenario_Header)]; T4CD320(int a1); };
+class T4CD260 { public: char pad_00[sizeof(RGE_Scenario_Header)]; T4CD260(PTRINT a1); };
+class T4CD5C0 { public: char pad_00[sizeof(RGE_Scenario)]; T4CD5C0(int a1, PTRINT a2); };
 
 // Family at 0x41CE50: three forwards on the pointer field at +0x1c. Null gives
 // -1 (M_41CE50) or 0 (M_41CE60); the arg-taking variant just forwards.
@@ -825,15 +794,11 @@ class T5E28B0 { public: char pad_00[PAD(0x1f4, 680)]; T5E28B0(); };
 
 // 0x41F710 — notify the +0x1B0 screen (0x42D2E0) and flag the world's +0x28
 // byte.
-class T42D2E0 { public: void TogglePause_42D2E0(); };
-struct W41F710 { char pad_00[PAD(0x28, 48)]; unsigned char b28; };
 
 // 0x421320 — format the per-frame timing averages (+0x548.. totals divided
 // by the +0x530 frame count, at least 1) into the +0x430 text.
 typedef int (__cdecl *Sprintf421320)(char*, const char*, unsigned, unsigned,
     unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
-#define U421320(o) (*(unsigned*)((char*)this + (o)))
-#undef U421320
 
 // 0x4213F0 — fetch the 0xB0-byte options record from the +0x1B0 screen
 // (0x42FB70) and apply it (0x421430) when the size matches.
@@ -910,7 +875,7 @@ public:
 
 // 0x4221E0 — build the temporary 0x41CC10(a1, 0) object, read its +0x0C
 // value and delete it (0 when none was built).
-class T4221E0Obj { public: virtual void Delete(int flags); char pad_04[8]; int field_0c; };
+class T4221E0Obj { public: virtual void Delete(int flags); int pad_04[2]; int field_0c; };
 
 // sub_422440 (VA 0x422440, 0x15 bytes) - member getter: dword at
 // [+0x1b0]->+0x10e0, or -1 when null.
@@ -1009,9 +974,7 @@ public:
     T41D670Target* field_0;       // +0x00 slot table
 };
 
-#ifndef MATCHED_NATIVE
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-#endif
 
 // 0x41D7F0 (slot +0x84) — draw-system setup after window creation. When config
 // +0x89C (fullscreen) is set, GetDC(0)/GetDeviceCaps(BITSPIXEL)/ReleaseDC
@@ -1210,9 +1173,7 @@ int sub_465270();   // moved to Source/gfx/rge_game_info.cpp
 extern int g_last_tick_664550;                  // last accepted tick stamp (0xFA gate)
 #include "ui/C_pnl_btn.hpp"   // TButtonPanel::M_5C6880
 
-#ifndef MATCHED_NATIVE
 #pragma warning(default: 4035)
-#endif
 
 // 0x4205E0 (slot +0xD4) — mouse-move handler: with +0x2C set, poke the +0x1E8
 // cursor object (0x48B5B0 when 0x48A870 reports it active, else 0x48B000(0))
@@ -1282,9 +1243,7 @@ public:
     virtual void Vt_11(); virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14();
     virtual void Vt_15();
 };
-#ifndef MATCHED_NATIVE
 
-#endif
 
 // ---- 0x420FA0 per-second timing roll-over --------------------------------
 // Thirty 0x20-byte timing slots live at +0x554 (slot 0 = whole frame, the
@@ -1296,14 +1255,14 @@ public:
 // timing log open on game state 4 one line of per-frame averages is written.
 // Then the counters move to +0x53C..+0x544 and reset.
 struct TStat420FA0 {
-    unsigned long cur;            // +0x00
-    unsigned long last;           // +0x04
-    unsigned long stamp;          // +0x08
+    unsigned int  cur;            // +0x00
+    unsigned int  last;           // +0x04
+    unsigned int  stamp;          // +0x08
     int sum;                      // +0x0C, counts toward the summed total
     int frozen;                   // +0x10
     int pad14;                    // +0x14
-    unsigned long cur2;           // +0x18
-    unsigned long last2;          // +0x1C
+    unsigned int  cur2;           // +0x18
+    unsigned int  last2;          // +0x1C
 };
 struct TVal420FA0 { char pad[8]; int v; };
 struct TPlayer420FA0 { char pad[PAD(0x78, 128)]; TVal420FA0* a; TVal420FA0* b; };
@@ -1312,15 +1271,15 @@ struct TApp420FA0 {
     char pad_00[PAD(0x41c, 1176)];
     TWorld420FA0* world;          // +0x41C
     char pad_420[0x530 - 0x420];
-    unsigned long n530;           // +0x530 frame counter
-    unsigned long n534;           // +0x534
-    unsigned long n538;           // +0x538
-    unsigned long prev53c;        // +0x53C
-    unsigned long prev540;        // +0x540
-    unsigned long prev544;        // +0x544
-    unsigned long rate548;        // +0x548
-    unsigned long rate54c;        // +0x54C
-    unsigned long rate550;        // +0x550
+    unsigned int  n530;           // +0x530 frame counter
+    unsigned int  n534;           // +0x534
+    unsigned int  n538;           // +0x538
+    unsigned int  prev53c;        // +0x53C
+    unsigned int  prev540;        // +0x540
+    unsigned int  prev544;        // +0x544
+    unsigned int  rate548;        // +0x548
+    unsigned int  rate54c;        // +0x54C
+    unsigned int  rate550;        // +0x550
     TStat420FA0 st[30];           // +0x554
 };
 extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // 0x5FD58E
@@ -1531,12 +1490,11 @@ public:
 };
 
 // 0x41C800 — per-slot 32-byte stats block, accumulate and update high-water.
+
+// The game object seen from slot 0 of its timing records: `this + 32 * index` is formed first (0x41C800).
 struct S41C800Stats {
-    char pad_00[0x554];
-    unsigned accumulated;        // 0x554
-    char pad_558[0x568 - 0x558];
-    unsigned last;               // 0x568
-    unsigned high_water;         // 0x56c
+    char pad_00[PAD(0x554, 1492)];
+    TAppStat41C800 stat;
 };
 
 // 0x41EFE0 — six-argument dialog font setup. Retrieve the dialog text into
@@ -1579,7 +1537,6 @@ public:
 // 0x41FAA0 — forward an int through the object at +0x1e8.
 
 #undef F41ED90
-#undef U421320
 #undef APPV
 
 // ---- from Source/app/C_cluster_41F470.cpp
@@ -1620,10 +1577,6 @@ extern int (__stdcall *g_iat_GetUpdateRect_61C29C)(void* a1, void* a2, int a3);
 // Basegame (RGE_Base_Game, app/C_vt61DF78.hpp) accessor(s).
 #include "app/C_vt61DF78.hpp"
 
-#define CV_CFG() ((char*)this->progInfo_24)
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
 #pragma intrinsic(memset)
 // 0x41B760 — base (application, vtable 0x61DF78) constructor body, entered as
 // a thiscall member by the 0x5B0EC0 constructor. Owner is really RGE_Base_Game
@@ -1874,9 +1827,7 @@ RGE_Base_Game* RGE_Base_Game::D_41BC60(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 #define APPV ((AppView*)this)
-#endif
 // 0x41BC80 (slot +0x74) — real device/window/menu bring-up. This is the full
 // original control flow: timeGetTime seed, registry resolution/option reads,
 // the +0x158 order/name call, the 0x41F200/0x41F3A0/0x422180/0x465270 gates,
@@ -1905,7 +1856,7 @@ RGE_Base_Game* RGE_Base_Game::D_41BC60(int flags)
 // every `return 0` (2096 bytes); in this full TU it shares one epilogue as
 // the original does, so always measure this function in the real file.
 // The `avail` local (PageFile + Phys) is what gives `add eax,edx`.
-enum SymPad_41BC80 { kSymPad41BC80_0, kSymPad41BC80_1, kSymPad41BC80_2, kSymPad41BC80_3, kSymPad41BC80_4, kSymPad41BC80_5, kSymPad41BC80_6, kSymPad41BC80_7, kSymPad41BC80_8, kSymPad41BC80_9, kSymPad41BC80_10, kSymPad41BC80_11, kSymPad41BC80_12, kSymPad41BC80_13, kSymPad41BC80_14, kSymPad41BC80_15, kSymPad41BC80_16, kSymPad41BC80_17, kSymPad41BC80_18, kSymPad41BC80_19, kSymPad41BC80_20, kSymPad41BC80_21, kSymPad41BC80_22 };   // keeps 0x41BC80 at its best C1 symbol numbering (structure pass 4: the TU040 merge and the folds move it; 1..40 enumerators all match, 0 swaps the avail loads at +0x2A4)
+enum SymPad_41BC80 { kSymPad41BC80_0, kSymPad41BC80_1, kSymPad41BC80_2, kSymPad41BC80_3, kSymPad41BC80_4, kSymPad41BC80_5, kSymPad41BC80_6, kSymPad41BC80_7, kSymPad41BC80_8, kSymPad41BC80_9, kSymPad41BC80_10 };   // keeps 0x41BC80 at its best C1 symbol numbering (structure pass 4: the TU040 merge and the folds move it; 1..40 enumerators all match, 0 swaps the avail loads at +0x2A4)
 MATCH_FUNC(0x41BC80)
 int RGE_Base_Game::Setup_41BC80()
 {
@@ -2076,7 +2027,7 @@ void V41C330::Dtor_41C330()
     V41C330* v = this;
     char help[0x100];
     char name[260];
-    v->vtbl = (void*)0x61df78;
+    SET_VTABLE(v, 61DF78);
     if (v->map_68)
         v->reg_1d4->WriteInt_4BDF50(1, "Screen Size", v->cfg_24->width_8f4);
     v->reg_1d4->WriteInt_4BDF50(1, "Graphics Detail Level", v->cfg_24->field_8f8);
@@ -2263,10 +2214,10 @@ MATCH_FUNC(0x41C800)
 void* RGE_Base_Game::Add_41C800(int index, unsigned value)
 {
     S41C800Stats* result = (S41C800Stats*)((char*)this + 32 * index);
-    result->accumulated += value;
-    *(volatile unsigned*)&result->last = value;
-    if (value > result->high_water)
-        result->high_water = value;
+    result->stat.total_00 += value;
+    *(volatile unsigned*)&result->stat.last_14 = value;
+    if (value > result->stat.high_18)
+        result->stat.high_18 = value;
     return result;
 }
 
@@ -3699,9 +3650,9 @@ PTRINT RGE_Base_Game::Sound_41F6E0(int i)
 MATCH_FUNC(0x41F710)
 void RGE_Base_Game::M_41F710()
 {
-    ((T42D2E0*)comm_1B0)->TogglePause_42D2E0();
+    ((TCommunications_Handler*)comm_1B0)->TogglePause_42D2E0();
     if (world_41C)
-        ((W41F710*)world_41C)->b28 = 1;
+        world_41C->resync_28 = 1;
 }
 
 MATCH_FUNC(0x41F730)
@@ -3755,13 +3706,13 @@ void RGE_Base_Game::M_41F7F0(TMousePt41F780* pt)
 MATCH_FUNC(0x41F840)
 T41F840Player* RGE_Base_Game::CurrentPlayer_41F840()
 {
-    RGE_Game_World* v1 = (RGE_Game_World*)this->world_41C;
-    if (v1) {
-        short count = v1->player_count_48;
+    RGE_Game_World* w = world_41C;
+    if (w) {
+        short count = w->player_count_48;
         if (count >= 1) {
-            short index = v1->curr_player_94;
+            short index = w->curr_player_94;
             if (index < count && index >= 0)
-                return ((T41F840Player**)v1->players_4c)[index];
+                return (T41F840Player*)w->players_4c[index];
         }
     }
     return 0;
@@ -4541,9 +4492,8 @@ int RGE_Base_Game::OnDestroy_420F60(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x420FA0)
 void RGE_Base_Game::M_420FA0()
 {
-#ifndef MATCHED_NATIVE
     TApp420FA0* app = (TApp420FA0*)this;
-    unsigned long total = 0;
+    unsigned int total = 0;
     int i;
     for (i = 0; i < 30; i++)
     {
@@ -4563,7 +4513,7 @@ void RGE_Base_Game::M_420FA0()
     else
         app->st[0].last = total;
     app->st[0].stamp = timeGetTime();
-    unsigned long frame = app->st[0].last;
+    unsigned int frame = app->st[0].last;
     if (frame > total)
         app->st[4].last = frame - total;
     else
@@ -4572,8 +4522,8 @@ void RGE_Base_Game::M_420FA0()
         app->st[9].last = app->st[2].last - app->st[6].last - app->st[7].last;
     else
         app->st[9].last = 0;
-    unsigned long q;
-    unsigned long n;
+    unsigned int q;
+    unsigned int n;
     if (frame != 0 && (n = app->n530) != 0 && (q = frame / n) != 0)
         app->rate548 = 1000 / q;
     else
@@ -4599,7 +4549,7 @@ void RGE_Base_Game::M_420FA0()
         }
         // The averages divide by the re-read +0x534 field: a cached local
         // lets VC6 merge the seven zero tests into one.
-        unsigned long a, b, cc, dd, ee, ff, gg;
+        unsigned int a, b, cc, dd, ee, ff, gg;
         if (app->n534 == 0) a = 0; else a = app->st[4].last / app->n534;
         if (app->n534 == 0) b = 0; else b = app->st[13].last / app->n534;
         if (app->n534 == 0) cc = 0; else cc = (app->st[12].last + app->st[10].last) / app->n534;
@@ -4624,11 +4574,8 @@ void RGE_Base_Game::M_420FA0()
     app->n530 = 0;
     app->n534 = 0;
     app->n538 = 0;
-#else
-#endif
 }
 
-#define U421320(o) (*(unsigned*)((char*)this + (o)))
 MATCH_FUNC(0x421320)
 void RGE_Base_Game::FormatTimingStats_421320()
 {
@@ -4636,10 +4583,10 @@ void RGE_Base_Game::FormatTimingStats_421320()
     if (!n)
         n = 1;
     ((Sprintf421320)sub_5FCE14_sprintf)(text_430, g_str_fps_u_rend_u_view_u_map_u_sc_64D9AC,
-        U421320(OFF(RGE_Base_Game, 0x548, 1480)), U421320(OFF(RGE_Base_Game, 0x598, 1560)) / n, U421320(OFF(RGE_Base_Game, 0x618, 1688)) / n,
-        U421320(OFF(RGE_Base_Game, 0x638, 1720)) / n, U421320(OFF(RGE_Base_Game, 0x5b8, 1592)) / n, U421320(OFF(RGE_Base_Game, 0x578, 1528)) / n,
-        U421320(OFF(RGE_Base_Game, 0x698, 1816)) / n, U421320(OFF(RGE_Base_Game, 0x6f8, 1912)) / n, U421320(OFF(RGE_Base_Game, 0x5d8, 1624)) / n,
-        U421320(OFF(RGE_Base_Game, 0x558, 1496)) / n);
+        (unsigned)rate548, stats_554[2].field_04 / n, stats_554[6].field_04 / n,
+        stats_554[7].field_04 / n, stats_554[3].field_04 / n, stats_554[1].field_04 / n,
+        stats_554[10].field_04 / n, stats_554[13].field_04 / n, stats_554[4].field_04 / n,
+        stats_554[0].field_04 / n);
 }
 
 MATCH_FUNC(0x4213B0)
@@ -4797,7 +4744,7 @@ int RGE_Base_Game::Get9B4_421850() { return field_9B4; }
 MATCH_FUNC(0x421860)
 int RGE_Base_Game::M_421860(int index)
 {
-    return ((unsigned char*)this)[0x9b5 + index] & 1;
+    return array_9B5[index] & 1;
 }
 
 MATCH_FUNC(0x421880)
@@ -4888,7 +4835,7 @@ MATCH_FUNC(0x421A80)
 void RGE_Base_Game::M_421A80(char* src)
 {
     strncpy_5FCB40(this->text_929, src, 0x80);
-    ((unsigned char*)this)[0x9a8] = 0;
+    text_929[0x7f] = 0;
 }
 
 MATCH_FUNC(0x421AB0)
@@ -5148,7 +5095,6 @@ int RGE_Base_Game::Get_421FB0()
 MATCH_FUNC(0x421FC0)
 void RGE_Base_Game::Resize_421FC0(int w, int h)
 {
-#ifndef MATCHED_NATIVE
     AppFC0* app = (AppFC0*)this;
     if (app->dim_6c->w == w && app->dim_6c->h == h)
         return;
@@ -5198,9 +5144,6 @@ void RGE_Base_Game::Resize_421FC0(int w, int h)
                          wr.bottom - wr.top - cr.bottom + h, 0);
     }
     g_panel_system_66ea48.DestroyPanel_49F960(g_str_status_screen_64D90C);
-#else
-    (void)w; (void)h;
-#endif
 }
 
 // 0x422180 — compare a trimmed +0x518 string of the basegame object with a1.

@@ -9,7 +9,7 @@
 // vtable 0x623E50 (was C_vt623E50)
 class RGE_Scenario_Header {
 public:
-    char pad_00[sizeof(void*)];             // +0x00 vptr (raw guest layout)
+    void* vtbl_00;
     int error_4;                  // +0x04
     int version_8;                  // +0x08
     int timestamp_c;                  // +0x0C

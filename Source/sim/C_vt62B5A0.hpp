@@ -154,15 +154,6 @@ struct TB5ObjList {
 };
 #include "ui/C_vt6213C0.hpp"   // folded: TB5Map
 // world +0x34
-struct TB5Scen {                  // world +0x6C scenario
-    char pad_00[PAD(0x1050, 4192)];
-    char* aiFile_1050;            // +0x1050 AI script name
-    char pad_1054[PAD(0x1398 - 0x1054, 984)];
-    char* aiNames_1398[1];        // +0x1398 per-player rule set
-    char pad_139c[PAD(0x61f0 - 0x139c, 20316)];
-    int x_61f0;                   // +0x61F0 camera start
-    int y_61f4;                   // +0x61F4
-};
 class TB5Visible { public: char Get_5DDB50(int x, int y); };
 class C_objlists;                 // per-player visible-object lists (engine-late/C_objlists.hpp)
 #include "ui/C_vt622368.hpp"   // folded: TB5Player

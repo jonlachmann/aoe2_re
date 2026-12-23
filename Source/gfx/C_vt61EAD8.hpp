@@ -8,10 +8,7 @@
 // vtable 0x61EAD8 (was C_vt61EAD8)
 class TRIBE_Dialog_About : public TDialogPanel {
 public:
-    TPanel* panels_800[11];   // +0x800 child panels
-    TPanel* credits_82c;      // +0x82C "credits" button
-    TPanel* ok_830;           // +0x830 close button
-    TPanel* panels_834[2];    // +0x834
+#include "ui/dialog_about_fields.inc"
 
     TRIBE_Dialog_About* D_447510(int flags);
     int Notify_447650(TPanel* who, int code, int a3, int a4);   // slot +0xC4

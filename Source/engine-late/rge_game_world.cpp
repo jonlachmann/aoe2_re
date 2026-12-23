@@ -386,11 +386,12 @@ public:
     char pad_00[PAD(0xc, 24)];
 };
 
+#include "ui/C_vt623E5C.hpp"
 class TWorld6CNew {                           // 0x19F4-byte +0x6C object
 public:
     TWorld6CNew(void* w);                     // 0x4CD4D0
-    TWorld6CNew(int a1, int a2);              // 0x4CD5C0
-    char pad_00[PAD(0x19f4, 7080)];
+    TWorld6CNew(int a1, PTRINT a2);              // 0x4CD5C0
+    char pad_00[sizeof(RGE_Scenario)];
 };
 #include "gfx/C_vt62094C.hpp"   // RGE_Tech
 class TWorld58New { public: TWorld58New(int fd); char pad_00[sizeof(RGE_Tech)]; };          // 0x462500
@@ -1023,25 +1024,6 @@ T41E5D0Entry::T41E5D0Entry(PTRINT a1, char* a2, int a3)
 void __cdecl Hook_41E5D0Ctor(void* p, PTRINT a1, char* a2, int a3)
 {
     ((C_cluster_520720*)p)->M_520720(a1, (PTRINT)(size_t)a2, a3);
-}
-
-// 0x41EA60 — post-screen init. WIP success contract.
-// 0x4B9B30 constructs the 0x7E4 dialog object and installs vtable 0x622F54; its
-// real body is matched in Source/ui/free_ui.cpp, so the stub ctor below only
-// keeps the VC6 EH frame by calling an external hook (the hook is empty here).
-extern void __cdecl Hook_41EA60Ctor(void* p, char* a1);
-T41EA60Dialog::T41EA60Dialog(char* a1)
-{
-    Hook_41EA60Ctor(this, a1);
-}
-void __cdecl Hook_41EA60Ctor(void* p, char* a1)
-{
-    (void)p; (void)a1;
-}
-int T41EA60Dialog::Setup_4B9B60(PTRINT a1, PTRINT a2, int a3, int a4)
-{
-    (void)a1; (void)a2; (void)a3; (void)a4;
-    return 1;
 }
 
 // Minimal shapes of the shared owner classes whose matched methods are called
@@ -2042,7 +2024,7 @@ void RGE_Game_World::LoadSprites_5E4110(int fd)
 
 // 0x5E41F0 — slot +0x110: the +0x6C object (0x4CD5C0).
 MATCH_FUNC(0x5E41F0)
-void RGE_Game_World::Init6C_5E41F0(int a1, int a2)
+void RGE_Game_World::Init6C_5E41F0(int a1, PTRINT a2)
 {
     obj_6c = (T5E5CF0Obj6C*)new TWorld6CNew(a1, a2);
 }

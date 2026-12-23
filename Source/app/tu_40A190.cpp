@@ -41,7 +41,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 // 0x40B060 — log the plan name and every build-list entry (two formats by
 // its +0x84 flag).
 #include "C_vt61D324.hpp"
-extern "C" void __cdecl Log_40B060(BuildAIModule* m, char* fmt, ...);   // 0x411630
+extern "C" void __cdecl sub_411630(BuildAIModule* m, char* fmt, ...);   // 0x411630
 typedef void (__cdecl* FnLog3_40B060)(BuildAIModule* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog15_40B060)(BuildAIModule* m, char* fmt, int a1, char* a2, int a3,
                                        int a4, int a5, int a6, int a7, int a8, int a9,

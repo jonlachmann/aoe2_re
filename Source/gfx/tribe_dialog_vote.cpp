@@ -6,6 +6,7 @@
 // TRIBE_Dialog_Vote — the "Vote System Dialog" (vtable 0x6203EC; scalar deleting dtor
 // 0x45BDA0 lives in ui/C_TRIBE_Screen_Options.cpp). Vote bookkeeping over the
 // comm object g_comm_handler_664520 and the debug sink 0x4378C0.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "globals.hpp"
@@ -46,7 +47,6 @@ extern "C" void __cdecl sub_619860(int a1);
 // on created_8dc (overwritten with the creation time further down).
 // Written over an address-suffixed view so the real screen-base ctor/dtor
 // (0x4B0F30/0x4B11A0) give the EH frame.
-#ifndef MATCHED_NATIVE
 #include "ui/S4AGetBulk.hpp"
 #include <string.h>
 class B45B600_4B0F30 {            // local view: screen base ctor/dtor and panel_ez creators
@@ -65,11 +65,10 @@ public:
     int Edit_4A4CE0(void* parent, void* out, char* text, int a4, int a5, int x, int y, int w,
                     int h, int font, int a11, int a12, int a13);
     void SetCurrChild_4A1DD0(TPanel* child);
-    char pad_00[0x14];
-    int width_14;                 // +0x14
-    char pad_18[0x328 - 0x18];
-    unsigned char bevel_328[6];   // +0x328 bevel colours
-    char pad_32e[0x800 - 0x32e];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 typedef int (__cdecl *Sprintf2_45B600)(char* dst, char* fmt);
@@ -111,7 +110,6 @@ public:
     int status_a48;               // +0xA48
     unsigned int time_a4c;        // +0xA4C
 };
-#endif
 
 // 0x45BF80 — send the vote message (type 0x38, status, this player).
 struct T45BF80Msg {
@@ -170,7 +168,6 @@ public:
 // +0x1C, +0x154 flag), clear the game screen flag (0x4E8610).
 #include "ui/C_vt622368.hpp"   // folded: P45C4E0, P45C8B0
 
-#ifndef MATCHED_NATIVE
 // 0x45C8B0 — destructor body: install the 0x6203EC vtable, clear the comm
 // object's vote state, scan the seated players for two allied vote records
 // whose +0x154 bytes disagree (found flag at stack +0x20), clear the game
@@ -183,7 +180,9 @@ public:
     virtual void vslot_00();
     ~B45C8B0_4B11A0();                     // 0x4B11A0 (masked)
     void Destroy_4A2120(void* slot);       // 0x4A2120
-    char pad_04[0x800 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt6203EC_45C8B0 : public B45C8B0_4B11A0 {
 public:
@@ -213,7 +212,6 @@ public:
     virtual void vslot_00();
     ~C_vt6203EC_45C8B0();
 };
-#endif
 
 // The chat-edit branch body lives in an inline member helper: in the original
 // its prologue pushes ebp only where it is inlined (after the a2 load), and its
@@ -378,7 +376,6 @@ class Td45c8b0 {
 public:
     void Other_45c8b0();
 };
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "game/T503350Ctl.hpp"   // T503350Ctl
 #define CTL503350(p) ((T503350Ctl*)(p))
@@ -399,28 +396,15 @@ extern char* g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-#endif
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-#endif
-#ifndef MATCHED_NATIVE
-#include "game/rge_combat_object_shared2.hpp"   // B448960_4B11A0
-#include "game/rge_combat_object_shared6.hpp"   // C_vt61EEA0_448960
-#ifndef MATCHED_NATIVE
-C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_config.cpp
-#endif
-#endif
-#ifndef MATCHED_NATIVE
 // 0x448B70 — Config Dialog notify (slot +0xC4): OK applies hotkeys, the
 // check box, game speed, mouse buttons, volumes and the screen size, then
 // returns to the game screen (or the main menu); the sliders apply volume
@@ -436,8 +420,6 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-#endif
-#ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
 // optional rows from the game state (multiplayer / scenario / host flags),
 // centre the 316x326 frame, then one 220x30 button per row from y (0x18,
@@ -451,16 +433,7 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#endif
-#ifndef MATCHED_NATIVE
-#include "game/rge_combat_object_shared3.hpp"   // B44C170_4B11A0
-#include "game/rge_combat_object_shared7.hpp"   // C_vt61F5B8_44C170
-#ifndef MATCHED_NATIVE
-C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_menu.cpp
-#endif
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x44C1E0 — menu button handler: save (1, 13 = save and quit; the
 // multiplayer save screen outside 0x4217B0 mode), load (2), quit-and-load
 // (3), back to the game (8), quit (4), options (5, 0x447E00), achievements
@@ -469,7 +442,6 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_me
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
 extern int g_close_requested_74067C;
-#endif
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -496,28 +468,20 @@ extern char g_str_empty_653680[];           // 0x653680
 
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_472E50.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "game/T504110Hk.hpp"   // T504110Hk
 #define Hk504110(p) ((T504110Hk*)(p))
-#endif
 
 #include "game/T504560Hk.hpp"   // T504560Hk
 #define Lst504560(p) ((TListPanel*)(p))
 #define Hk504560(p) ((T504560Hk*)(p))
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_504970
-#else
-#define TRACE_NOP_504970 __asm nop
-#endif
+#define TRACE_NOP_504970 NOP
 
 // 0x5049E0 — bind the key to the selected hotkey line: clear the hotkey
 // that already uses it (and blank its line), store it, rewrite the selected
@@ -528,24 +492,21 @@ extern char g_str_empty_653680[];           // 0x653680
 // in-place row/col, declaration order, permute.py; w6: separate v/row/col
 // locals (45 lines). w6 also fixed `#ifndef MATCHED_NATIVE#pragma intrinsic`
 // on one line (the strcpy pragma was swallowed; strcpy is now inline).
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 #define Lst5049E0(p) ((TListPanel*)(p))
-#endif
 
 // 0x504BB0 — slot +0x58 (key): Enter starts waiting for a key; while
 // waiting, Esc, an unnamed key, F10 and 0..9 cancel, Ctrl/Alt/Shift pass to
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45B600)
 C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int status)
     : B45B600_4B0F30("Vote System Dialog")
 {
     char buf[100];
     TButtonPanel* group[3];
-    *(int*)this = 0x6203ec;
+    SET_VTABLE(this, 6203EC);
     humans_938 = CountVoters_45BE60();
     child_800 = 0;
     child_804 = 0;
@@ -647,8 +608,8 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int
         return;
     if (!Scroll_4A55F0(&field_880, list_890, 0x14))
         return;
-    list_890->SetBevel_10C(3, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3], bevel_328[4],
-                           bevel_328[5]);
+    list_890->SetBevel_10C(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2], bevel_colors_328[3], bevel_colors_328[4],
+                           bevel_colors_328[5]);
     list_890->Clear_4BD5E0();
     if (!Text_4A4570(this, &field_888, 0x2668, 0, 0x1c9, 0x4b, 0x1e, 4, 1, 1, 0))
         return;
@@ -680,7 +641,6 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int
     for (i = 1; i < 9; i++)
         SetVote_45C2F0(i, 0);
 }
-#endif
 
 MATCH_FUNC(0x45BDA0)
 TRIBE_Dialog_Vote* TRIBE_Dialog_Vote::D_45BDA0(int flags)
@@ -1057,7 +1017,6 @@ void TRIBE_Dialog_Vote::Close_45C880()
         g_comm_handler_664520->Clear206C_431D90();
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45C8B0)
 C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
 {
@@ -1125,7 +1084,6 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
         free_5F90B0(entry);
     }
 }
-#endif
 
 MATCH_FUNC(0x45CBA0)
 int TRIBE_Dialog_Vote::Notify_45CBA0(TPanel* who, int a2, int a3, int a4)

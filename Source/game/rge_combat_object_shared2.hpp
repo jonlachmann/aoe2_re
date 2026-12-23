@@ -10,5 +10,7 @@ public:
     virtual void vslot_00();
     ~B448960_4B11A0();            // 0x4B11A0
     void Destroy_4A2120(void* slot);
-    char pad_04[0x804 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };

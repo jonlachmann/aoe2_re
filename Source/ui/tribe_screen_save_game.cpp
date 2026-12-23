@@ -5,6 +5,7 @@
 // ---- from Source/ui/C_vt62615C.cpp
 // TRIBE_Screen_Save_Game — panel_ez screen with vtable 0x62615C (87 slots). Deleting dtor
 // 0x5052A0 (slot 0) runs the dtor body 0x5052C0.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -14,9 +15,8 @@
 // base 0x4B9B30, background "scr2"/0xC384; title (save game / scenario),
 // name edit box (default 0x5B42E0's name), file list + scroll bar, save /
 // delete / cancel buttons, fill the list, tab ring; mode 2 starts the save.
-// Only field_a08(kind) is a mem-initializer: its load then gets an earlier IL
+// Only is_scenario_a08(kind) is a mem-initializer: its load then gets an earlier IL
 // seq than the zero stores (equal scheduler priority, ties keep IL order).
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include <string.h>
 #include "ui/C_pnl_btn.hpp"
@@ -39,32 +39,18 @@ public:
                  int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(void* child);
     void M_4A1FF0(void** list, short n);
-    char pad_04[0xdc - 4];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x7e4 - 0xe0];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
-class T504EB0Ctl { public: void SetE8_4A21B0(int id, int a); void Set_4B3160(char* t); };
 class C_vt62615C_504EB0 : public B504EB0 {
 public:
     virtual void Delete_00(int a1);
     C_vt62615C_504EB0(int kind, char* name, int a3, int mode);
-    T504EB0Ctl* title_7e4;        // +0x7E4
-    T504EB0Ctl* name_edit_7e8;        // +0x7E8 name edit box
-    TListPanel* list_7ec;          // +0x7EC
-    T504EB0Ctl* panel_7f0;        // +0x7F0
-    TButtonPanel* ok_btn_7f4;         // +0x7F4
-    TButtonPanel* cancel_btn_7f8;         // +0x7F8
-    TButtonPanel* delete_btn_7fc;         // +0x7FC
-    char name_800[0xa08 - 0x800]; // +0x800
-    int field_a08;                // +0xA08
-    int field_a0c;                // +0xA0C
-    int field_a10;                // +0xA10
-    int field_a14;                // +0xA14
+#include "ui/save_game_fields.inc"
     void Fill_5053C0();
     void LogName_505380(char* buf);
     int Notify_5054C0(void* who, int code, int a3, int a4);
 };
-#endif
 
 class Td5052c0 {
 public:
@@ -79,42 +65,34 @@ public:
     virtual void vslot_00(int a1);
     ~B5052C0();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt62615C_5052C0 : public B5052C0 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt62615C_5052C0();
-    void* title_7e4;                  // +0x7E4
-    void* name_edit_7e8;                  // +0x7E8
-    void* list_7ec;                  // +0x7EC
-    void* panel_7f0;                  // +0x7F0
-    void* ok_btn_7f4;                  // +0x7F4
-    void* cancel_btn_7f8;                  // +0x7F8
-    void* delete_btn_7fc;                  // +0x7FC
+#include "ui/save_game_fields.inc"
 };
 
 // 0x5053C0 — fill the list with the saved game ("<dir>*.gam") or, with
 // +0xA08 set, scenario ("<dir>*.scn") names without the extension.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include <string.h>
 typedef int (__cdecl *Sprintf2_5053C0)(char* dst, const char* fmt, char* a);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 struct T5053C0Find {
     unsigned attrib;
-    long time_create, time_access, time_write;
-    unsigned long size;
+    int time_create, time_access, time_write;
+    unsigned int size;
     char name[260];
 };
-#endif
 
 // 0x5054C0 — notify handler (slot +0xC4): the delete confirmation ("Cancel
 // Dialog", code 0 deletes the selected file), delete button, list click,
 // save (button, edit-box enter, list double click: name.gam/.scn, refuse an
 // empty or existing name, save by +0xA08 kind), cancel (back to the game or
 // the editor), the OK/yes-no message boxes; else the panel_ez handler.
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"   // g_panel_system_66ea48
 class T5054C0Who { public: char* Get_4A2060(); };
 class T5054C0Edit { public: void GetTrimmed_4B4400(char* buf, int len); void Set_4B3160(char* t); };
@@ -125,22 +103,20 @@ typedef int (__cdecl *SprintfV_5054C0)(char* dst, const char* fmt, ...);
 #define EDIT5054C0 ((T5054C0Edit*)name_edit_7e8)
 #undef WHO5054C0
 #undef EDIT5054C0
-#endif
 
 // 0x505AE0 — save the scenario under +0x800 (message box when the world's
 // save slot +0xFC fails), then continue by +0xA0C: 1 reopen the editor,
 // 2 the "Scenario Editor Open" screen, 3 load the game, else back to the
 // editor; finally drop the status and save screens.
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"   // g_panel_system_66ea48
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/S4CGetBulk.hpp"
+#include "ui/C_vt626614.hpp"
 class T505AE0Scr {                // local view kept: real ctor (0x51BB40) for the new-expression EH state
 public:
     T505AE0Scr();                 // 0x51BB40 (TRIBE_Screen_Edit_Scenario)
-    char pad_00[0x800];
+    char pad_00[sizeof(TRIBE_Screen_Edit_Scenario)];
 };
-#endif
 
 #undef WHO5054C0
 #undef EDIT5054C0
@@ -164,7 +140,6 @@ public:
 #include "ui/C_pnl_lst.hpp"
 #include "game/C_global_6645C4.hpp"
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #define CTL503350(p) ((T503350Ctl*)(p))
 
@@ -181,21 +156,15 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-#endif
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-#endif
-#ifndef MATCHED_NATIVE
 // 0x448B70 — Config Dialog notify (slot +0xC4): OK applies hotkeys, the
 // check box, game speed, mouse buttons, volumes and the screen size, then
 // returns to the game screen (or the main menu); the sliders apply volume
@@ -211,8 +180,6 @@ public:
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-#endif
-#ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
 // optional rows from the game state (multiplayer / scenario / host flags),
 // centre the 316x326 frame, then one 220x30 button per row from y (0x18,
@@ -226,9 +193,7 @@ public:
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x44C1E0 — menu button handler: save (1, 13 = save and quit; the
 // multiplayer save screen outside 0x4217B0 mode), load (2), quit-and-load
 // (3), back to the game (8), quit (4), options (5, 0x447E00), achievements
@@ -236,7 +201,6 @@ public:
 // screen built with new (EH states 0..7).
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
-#endif
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -254,26 +218,18 @@ public:
 
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_472E50.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #define Hk504110(p) ((T504110Hk*)(p))
-#endif
 
 #define Lst504560(p) ((TListPanel*)(p))
 #define Hk504560(p) ((T504560Hk*)(p))
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_504970
-#else
-#define TRACE_NOP_504970 __asm nop
-#endif
+#define TRACE_NOP_504970 NOP
 
 // 0x5049E0 — bind the key to the selected hotkey line: clear the hotkey
 // that already uses it (and blank its line), store it, rewrite the selected
@@ -284,9 +240,7 @@ public:
 // in-place row/col, declaration order, permute.py; w6: separate v/row/col
 // locals (45 lines). w6 also fixed `#ifndef MATCHED_NATIVE#pragma intrinsic`
 // on one line (the strcpy pragma was swallowed; strcpy is now inline).
-#ifndef MATCHED_NATIVE
 #define Lst5049E0(p) ((TListPanel*)(p))
-#endif
 
 // 0x504BB0 — slot +0x58 (key): Enter starts waiting for a key; while
 // waiting, Esc, an unnamed key, F10 and 0..9 cancel, Ctrl/Alt/Shift pass to
@@ -296,10 +250,9 @@ public:
 // 0x505380 — "commandlog - <day>.<month>.<year> - <hour>.<min>" for now.
 extern int __cdecl sub_5FCE14_5d(char* dst, char* fmt, int a, int b, int c, int d, int e);
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x504EB0)
 C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
-    : B504EB0("Save Game Screen"), field_a08(kind)
+    : B504EB0("Save Game Screen"), is_scenario_a08(kind)
 {
     void* tab[5];
     char buf[500];
@@ -318,22 +271,22 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
     SetInt_4A39E0(0);
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x320, 0x258);
-    if (!M_4A4570(this, &title_7e4, (field_a08 != 0) + 0x24c3, 0x64, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
+    if (!M_4A4570(this, &title_7e4, (is_scenario_a08 != 0) + 0x24c3, 0x64, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
         return;
     if (!M_4A4CE0(this, &name_edit_7e8, name,
                   0xf6 - strlen(g_game_6645c4->installDir_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_game_6645c4->installDir_210),
-                  5, 0x68, 0x46, 0x258, 0x17, 0xb, 1, field_a08 != 0, 1))
+                  5, 0x68, 0x46, 0x258, 0x17, 0xb, 1, is_scenario_a08 != 0, 1))
         return;
-    name_edit_7e8->SetE8_4A21B0(0x7670, -1);
+    name_edit_7e8->SetHelp_4A21B0(0x7670, -1);
     if (field_a10) {
         LogName_505380(buf);
-        name_edit_7e8->Set_4B3160(buf);
+        name_edit_7e8->SetText_4B3160(buf);
     }
     if (!CreateList_4A5230(this, &list_7ec, 0x68, 0x6b, 0x258, 0x1a4, 0xb))
         return;
     if (!((TEasy_Panel*)this)->M_4A55F0(&panel_7f0, list_7ec, 0x14))
         return;
-    panel_7f0->SetE8_4A21B0(0x7671, -1);
+    panel_7f0->SetHelp_4A21B0(0x7671, -1);
     if (!M_4A3D40(this, &ok_btn_7f4, 0xfa1, 0, 0x6c, 0x21a, 0x8c, 0x2c, 0, 0, 0))
         return;
     if (!M_4A3D40(this, &delete_btn_7fc, 0x24c9, 0, 0x14a, 0x21a, 0x8c, 0x2c, 0, 0, 0))
@@ -365,7 +318,6 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
     if (field_a14)
         Notify_5054C0(ok_btn_7f4, 1, 0, 0);
 }
-#endif
 
 MATCH_FUNC(0x5052A0)
 TRIBE_Screen_Save_Game* TRIBE_Screen_Save_Game::D_5052A0(int flags)
@@ -376,10 +328,10 @@ TRIBE_Screen_Save_Game* TRIBE_Screen_Save_Game::D_5052A0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5052C0)
 C_vt62615C_5052C0::~C_vt62615C_5052C0()
 {
+    DTOR_VTABLE(this, 62615C);
     g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
     Destroy_4A2120(&title_7e4);
     Destroy_4A2120(&name_edit_7e8);
@@ -389,7 +341,6 @@ C_vt62615C_5052C0::~C_vt62615C_5052C0()
     Destroy_4A2120(&cancel_btn_7f8);
     Destroy_4A2120(&delete_btn_7fc);
 }
-#endif
 
 #pragma function(strcpy)
 #pragma function(strlen)
@@ -405,7 +356,6 @@ void TRIBE_Screen_Options::LogName_505380(char* out)
 
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5053C0)
 void TRIBE_Screen_Save_Game::Fill_5053C0()
 {
@@ -432,15 +382,9 @@ void TRIBE_Screen_Save_Game::Fill_5053C0()
         } while (findnext_5FEBDF(h, &fd) != -1);
     }
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 #define EDIT5054C0 ((T5054C0Edit*)name_edit_7e8)
-#endif
-#ifndef MATCHED_NATIVE
 #define WHO5054C0 ((T5054C0Who*)who)
-#endif
-#ifndef MATCHED_NATIVE
 // Matched (w9): the "%s.gam"/"%s%s" sprintfs go through a variadic typedef (the
 // original flushes the stack after each), the "%s%s" dir is an if/else of two calls,
 // and the save button's dispatch has no inner `return 1` after its boxes (the
@@ -587,9 +531,7 @@ int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
     }
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x505AE0)
 void TRIBE_Screen_Save_Game::SaveScenario_505AE0()
 {
@@ -621,4 +563,3 @@ void TRIBE_Screen_Save_Game::SaveScenario_505AE0()
     g_panel_system_66ea48.DestroyPanel_49F960("Status Screen");
     g_panel_system_66ea48.DestroyPanel_49F960("Save Game Screen");
 }
-#endif

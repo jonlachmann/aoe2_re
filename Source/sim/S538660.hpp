@@ -43,6 +43,7 @@ public:
     void Add_539720(char skip, float x, float y);
     int Get_5397A0(char raw, int i, float* x, float* y);
     void AddSite_5397F0(char mode, float a2, float a3, unsigned char a4);   // 0x5397F0 append site node
+    PTRINT GetCount_49F620();     // +0x10 (one body with TPanel::GetY)
     char Count_539910(int id, int* first, char* count);
     char Trim_539980(class S539870Node* n);
 };
@@ -62,23 +63,23 @@ public:
 
 class S539870 {
 public:
-    char pad_00[4];
+    PTRINT field_00;
     S539870Node* field_4;
     S539870Node* Find_539870(unsigned char key);
 };
 
 class S539890 {
 public:
-    char pad_00[4];
-    int* head;                    // self[1]
+    PTRINT field_00;
+    S539870Node* head;                  // self[1]
 
     char Find_539890(int a2, PTRINT* a3);
 };
 
 class S5398D0 {
 public:
-    char pad_00[4];
-    int* head;                    // self[1]
+    PTRINT field_00;
+    S539870Node* head;                  // self[1]
 
     char Find_5398D0(int a2, PTRINT* a3);
 };

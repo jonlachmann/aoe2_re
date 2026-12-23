@@ -4613,203 +4613,171 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
 }
 
 #ifndef MATCHED_NATIVE
-// WIP: 144 instructions differ (was 150; permute: if_negate_swap drag branch, removed parens around y condition, reordered m/edge declarations, swapped drag_x/drag_y stores, temp tmp1=pick.x; cleaned pads). Left: register/scheduling differences.
-// logic-check 2026-12-16: calls 33/34 = bug fixed: the permuter's `int tmp1 = pick.x` truncated the float x passed to sel_1a4->Move_38 (extra _ftol + fild); pick.x goes straight in, call counts now equal (144 -> 149)
-// WIP: 144 instructions differ (was 149; permute: temp tmp1=pick.x kept for gain). Left: register/scheduling differences.
-// 2026-12-17 big-WIP wave: logic bug fixed again (144 -> 149): a later permute
-// round had put `int tmp1 = pick.x` back, truncating the float x for Move_38.
-// 2026-12-18 slot wave 2 (blk 149 -> 94): one function-scope `pt` for the
-// three cursor warps (the original keeps all three at [esp+0x18]; frame now
-// 0x24 like the original) and the default arm ends with its own copy of the
-// view-centre compare + return (the original's second copy at the end).
-// Left: drag_x (+0x170, read at entry) is spilled to [esp+0x10] because the
-// world pointer loaded for vx/vy is CSE'd into the default arm's first
-// SetPos and takes edx (the original reloads world there; World() getter,
-// a world local, vx/vy order, a px local did not change it); case 6 does not
-// fall into the shared compare (case 8's `drag = x, y` arm is not
-// cross-jumped into case 6's); scheduling of the default arm's warp and the
-// m == 4 block order.
-// 2026-12-21 (wave 5, 94 -> 29): the default arm reads the world through a slot pointer `pw = &world`
-// at the first SetPos (object and view_x) and the second's view_y (a 2^6 cross product over the six
-// world reads of the two edge-scroll SetPos lines; greedy from there over all 19 reads x {chain, pw,
-// accessor} finds nothing more). It breaks the entry CSE of the world pointer the note above describes,
-// so drag_x is no longer spilled; but it adds `mov eax,ecx` copies the original does not have (the
-// original reloads [esi+0x10c] per SetPos without them). Left: those copies, case 6's shared tail.
-// 2026-12-21 (wave 6, 29 -> 25): the warp's drag stores x before y like cases 7/8 (swap2.py). Case 6
-// with its own copy of the view compare (+ return 0 / + the whole tail): 44 / 88.
-// 2026-12-22 wave 9 (25, analysis): the original's compare after case 6 is the switch JOIN, laid out there
-// (case 8's warp arm `jmp`s to it, case 8's `drag = x, y` arm `jle`s into case 6's identical two stores):
-// in the original that 9-byte store tail cross-jumped (C2's cost estimate needs > 20, see
-// docs/matching.md wave 9), ours keeps two copies and the join lands after case 8. pickdiff: the rr
-// phase is right through case 8 (the default arm's `ox = drag_x` pick is one ahead). `goto redraw`
-// into case 7's warp tail from a case-6 compare copy scores 20 but is not the original's shape.
-// 2026-12-23 wave 11 (25 -> 11, joint search): cases 7 and 8 and the default arm each end with their own compare /
-// SetRedraw / return. Left: the pw slot pointer (its `mov eax,ecx` copies are not in the original); without it
-// (plain world-> everywhere) the best of 350 variants is 47.
-// 2026-12-23 wave 11, second pass (11): joint search (510 variants: each of the 8 world reads as world / *pw / cast / base
-// cast, both SetPos lines with a world local or ny/nx locals, pw's place, the 1/16 factor, ox/oy order, exit form): 11.
-// 2026-12-23 wave 12 (11): about 3150 joint variants. Without the `pw` slot pointer: 77, 47 at best. Left: the world temp of the
-// entry gets no register in the default arm, drag_x stays in edx and &drag_x in ebp in the original.
-// 2026-12-23 wave 12, J (11): without the `pw` slot pointer it is 77. There the original keeps drag_x_170 in edx into the default arm and
-// folds world back to memory; ours gives edx to world. prioscan on that body: the `switch` value at priority 9 (ours 35)
-// gives 38, no single range matches. Getters for world, drag and the scroll (4900 bodies): identical code.
-// 2026-12-23 wave 12, BB: without `pw` (which stands for nothing in the binary) the best body is 34 (77 before): vy read before vx, edge test
-// an inline taking drag_x / drag_y by value. The need: drag_x's web has prio 5, 13 puts it in edx as in the original (forced: 60).
+// 2026-12-23 wave 12, FF (17, one allocator priority left): no slot pointer any more. The source is right down to one priority: with drag_x's live
+// range forced to 13..15 (it has 5; edge has 15), or the world pointer's piece forced to 4 or less (it has 12), VC6 gives the original byte for
+// byte. What did it:
+//  - the default arm stands before case 8 (any place before it): its `return 0` then merges into the switch join's (the last `jne` goes back to 0x5DA913);
+//  - the whole body sits in `if (x != drag_x || y != drag_y) { .. } return 0;`: the entry keeps its own `return 0` copy;
+//  - the cursor warps set pt.x before pt.y: down_y_cc is live when down_x_c8 gets its register, which is the round-robin step that was missing.
+// Left: world's piece (entry to the first scroll) is coloured before drag_x and takes edx. Priority = sum over blocks of N * refs * 2, N = ranges
+// referenced in the block, constants included; drag_x needs +8 (e.g. one more reference in the first edge block) or world -8 (e.g. one reference less
+// at the entry, or a block border between the vx / vy reads and the switch). About 6000 combinations of code-neutral spellings leave 5 / 12.
+// Older results: a `ViewWorld** pw = &world` slot pointer in the default arm gave 11, but nothing in the binary stands for it.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
-    if (x == drag_x_170 && y == drag_y_174)
-        return 0;
-    ViewWorld** pw = &world;
-    float vx = world->view_x;
-    float vy = world->view_y;
-    int d;
-    ViewPick pick;
-    ViewPOINT pt;
-    switch (drag_16c) {
-    case 2:
-        drag_x_170 = x;
-        drag_y_174 = y;
-        Clip_4A1D80(&drag_x_170, &drag_y_174);
-        this->SetRedraw_20(1);
-        return 0;
-    case 6:
-        if (this->Contains_CC(x, y) &&
-            Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33)
-            world->SetPos_4ACA30(pick.x + 0.5f, pick.y + 0.5f, 0);
-        drag_x_170 = x;
-        drag_y_174 = y;
-        break;
-    case 7:
-        d = y - drag_y_174;
-        if (d != 0 && d < 100 && d > -100) {
-            short s = (short)(d * 0.5f);
-            ((ViewWorldScroll*)world)->s172 += s;
-            ((ViewWorldScroll*)world)->s170 -= s;
-        }
-        d = x - drag_x_170;
-        if (d != 0 && d < 100 && d > -100) {
-            short s = (short)(d * 0.5f);
-            ((ViewWorldScroll*)world)->s172 += s;
-            ((ViewWorldScroll*)world)->s170 += s;
-        }
-        if (abs(y - down_y_cc) > 8 || abs(x - down_x_c8) > 8) {
-            pt.y = down_y_cc;
-            pt.x = down_x_c8;
-            ClientToScreen(render_area_20->Wnd_4, &pt);
-            SetCursorPos(pt.x, pt.y);
-            drag_x_170 = down_x_c8;
-            drag_y_174 = down_y_cc;
-        } else {
+    if (x != drag_x_170 || y != drag_y_174) {
+        float vx = world->view_x;
+        float vy = world->view_y;
+        int d;
+        ViewPick pick;
+        ViewPOINT pt;
+        switch (drag_16c) {
+        case 2:
             drag_x_170 = x;
             drag_y_174 = y;
-        }
-        this->SetRedraw_20(1);
-        return 1;
-    case 8:
-        d = y - drag_y_174;
-        if (d != 0 && d < 100 && d > -100) {
-            float s = (float)(int)(d * 0.5f);
-            world->SetPos_4ACA30(world->view_x - s, world->view_y + s, 0);
-        }
-        d = x - drag_x_170;
-        if (d != 0 && d < 100 && d > -100) {
-            float s = (float)(int)(d * 0.5f);
-            world->SetPos_4ACA30(world->view_x + s, world->view_y + s, 0);
-        }
-        if (abs(y - down_y_cc) <= 8 && abs(x - down_x_c8) <= 8) {
+            Clip_4A1D80(&drag_x_170, &drag_y_174);
+            this->SetRedraw_20(1);
+            return 0;
+        case 6:
+            if (this->Contains_CC(x, y) &&
+                Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33)
+                world->SetPos_4ACA30(pick.x + 0.5f, pick.y + 0.5f, 0);
             drag_x_170 = x;
             drag_y_174 = y;
-        } else {
-            pt.y = down_y_cc;
-            pt.x = down_x_c8;
-            ClientToScreen(render_area_20->Wnd_4, &pt);
-            SetCursorPos(pt.x, pt.y);
-            drag_x_170 = down_x_c8;
-            drag_y_174 = down_y_cc;
-        }
-        if (vx != world->view_x || vy != world->view_y) {
+            break;
+        case 7:
+            d = y - drag_y_174;
+            if (d != 0 && d < 100 && d > -100) {
+                short s = (short)(d * 0.5f);
+                ((ViewWorldScroll*)world)->s172 += s;
+                ((ViewWorldScroll*)world)->s170 -= s;
+            }
+            d = x - drag_x_170;
+            if (d != 0 && d < 100 && d > -100) {
+                short s = (short)(d * 0.5f);
+                ((ViewWorldScroll*)world)->s172 += s;
+                ((ViewWorldScroll*)world)->s170 += s;
+            }
+            if (abs(y - down_y_cc) > 8 || abs(x - down_x_c8) > 8) {
+                pt.x = down_x_c8;
+                pt.y = down_y_cc;
+                ClientToScreen(render_area_20->Wnd_4, &pt);
+                SetCursorPos(pt.x, pt.y);
+                drag_x_170 = down_x_c8;
+                drag_y_174 = down_y_cc;
+            } else {
+                drag_x_170 = x;
+                drag_y_174 = y;
+            }
             this->SetRedraw_20(1);
             return 1;
-        }
-        return 0;
-    default: {
-        unsigned char m = drag_16c;
-        int edge;
-        if (m == 3 || m == 4 || m == 9) {
-            if ((x < clip_rect_24[0] + tile_w && x < drag_x_170) ||
-                (x > clip_rect_24[2] - tile_w && x > drag_x_170) ||
-                y < clip_rect_24[1] + tile_h && y < drag_y_174 ||
-                (y > clip_rect_24[3] - tile_h && y > drag_y_174))
+        default: {
+            unsigned char m = drag_16c;
+            int edge;
+            if (m == 3 || m == 4 || m == 9) {
+                if ((x < clip_rect_24[0] + tile_w && x < drag_x_170) ||
+                    (x > clip_rect_24[2] - tile_w && x > drag_x_170) ||
+                    (y < clip_rect_24[1] + tile_h && y < drag_y_174) ||
+                    (y > clip_rect_24[3] - tile_h && y > drag_y_174))
+                    edge = 1;
+                else
+                    edge = 0;
+            } else {
                 edge = 1;
-            else
-                edge = 0;
-        } else {
-            edge = 1;
-        }
-        d = y - drag_y_174;
-        if (d != 0 && d < 200 && d > -200 && edge) {
-            float s = d * 0.0625f;
-            (*pw)->SetPos_4ACA30((*pw)->view_x - s, world->view_y + s, 0);
-        }
-        d = x - drag_x_170;
-        if (d != 0 && d < 200 && d > -200 && edge) {
-            float s = d * 0.0625f;
-            world->SetPos_4ACA30(world->view_x + s, (*pw)->view_y + s, 0);
-        }
-        int ox = drag_x_170;
-        int oy = drag_y_174;
-        drag_x_170 = x;
-        drag_y_174 = y;
-        if (edge) {
-            if (abs(y - down_y_cc) > 8 || abs(x - down_x_c8) > 8) {
+            }
+            d = y - drag_y_174;
+            if (d != 0 && d < 200 && d > -200 && edge) {
+                float s = d * 0.0625f;
+                world->SetPos_4ACA30(world->view_x - s, world->view_y + s, 0);
+            }
+            d = x - drag_x_170;
+            if (d != 0 && d < 200 && d > -200 && edge) {
+                float s = d * 0.0625f;
+                world->SetPos_4ACA30(world->view_x + s, world->view_y + s, 0);
+            }
+            int ox = drag_x_170;
+            int oy = drag_y_174;
+            drag_x_170 = x;
+            drag_y_174 = y;
+            if (edge) {
+                if (abs(y - down_y_cc) > 8 || abs(x - down_x_c8) > 8) {
+                    pt.x = down_x_c8;
                 pt.y = down_y_cc;
+                    ClientToScreen(render_area_20->Wnd_4, &pt);
+                    SetCursorPos(pt.x, pt.y);
+                    drag_x_170 = down_x_c8;
+                    drag_y_174 = down_y_cc;
+                }
+            } else {
+                down_x_c8 = x;
+                down_y_cc = y;
+            }
+            m = drag_16c;
+            if (m == 3) {
+                if (Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33 && world)
+                    SetRect_5D40F0(map_left_148, map_top_14c, (int)pick.x, (int)pick.y);
+            } else if (m == 4) {
+                if (((ViewWorldScroll*)world)->sel_1a4 &&
+                    Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33) {
+                    ((ViewWorldScroll*)world)->sel_1a4->Move_38(pick.x, pick.y, 0);
+                    ViewSelMove* s = ((ViewWorldScroll*)world)->sel_1a4;
+                    unsigned char ok;
+                    if (s->f18)
+                        ok = s->f18->Min_41ABD0();
+                    else if (s->f10)
+                        ok = s->f10->MinType_526430();
+                    else
+                        ok = 1;
+                    if (!ok)
+                        this->SetRedraw_20(2);
+                    else
+                        this->SetRedraw_20(1);
+                }
+            } else if (m == 9) {
+                this->Click_108(ox, oy, x, y, 2);
+                this->SetRedraw_20(1);
+            }
+            if (vx != world->view_x || vy != world->view_y) {
+                this->SetRedraw_20(1);
+                return 1;
+            }
+            return 0;
+        }
+        case 8:
+            d = y - drag_y_174;
+            if (d != 0 && d < 100 && d > -100) {
+                float s = (float)(int)(d * 0.5f);
+                world->SetPos_4ACA30(world->view_x - s, world->view_y + s, 0);
+            }
+            d = x - drag_x_170;
+            if (d != 0 && d < 100 && d > -100) {
+                float s = (float)(int)(d * 0.5f);
+                world->SetPos_4ACA30(world->view_x + s, world->view_y + s, 0);
+            }
+            if (abs(y - down_y_cc) <= 8 && abs(x - down_x_c8) <= 8) {
+                drag_x_170 = x;
+                drag_y_174 = y;
+            } else {
                 pt.x = down_x_c8;
+                pt.y = down_y_cc;
                 ClientToScreen(render_area_20->Wnd_4, &pt);
                 SetCursorPos(pt.x, pt.y);
                 drag_x_170 = down_x_c8;
                 drag_y_174 = down_y_cc;
             }
-        } else {
-            down_x_c8 = x;
-            down_y_cc = y;
-        }
-        m = drag_16c;
-        if (m == 3) {
-            if (Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33 && world)
-                SetRect_5D40F0(map_left_148, map_top_14c, (int)pick.x, (int)pick.y);
-        } else if (m == 4) {
-            if (((ViewWorldScroll*)world)->sel_1a4 &&
-                Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33) {
-                ((ViewWorldScroll*)world)->sel_1a4->Move_38(pick.x, pick.y, 0);
-                ViewSelMove* s = ((ViewWorldScroll*)world)->sel_1a4;
-                unsigned char ok;
-                if (s->f18)
-                    ok = s->f18->Min_41ABD0();
-                else if (s->f10)
-                    ok = s->f10->MinType_526430();
-                else
-                    ok = 1;
-                if (!ok)
-                    this->SetRedraw_20(2);
-                else
-                    this->SetRedraw_20(1);
+            if (vx != world->view_x || vy != world->view_y) {
+                this->SetRedraw_20(1);
+                return 1;
             }
-        } else if (m == 9) {
-            this->Click_108(ox, oy, x, y, 2);
-            this->SetRedraw_20(1);
+            return 0;
         }
-        if (vx != world->view_x || vy != world->view_y) {
-            this->SetRedraw_20(1);
-            return 1;
-        }
-        return 0;
+        if (vx == world->view_x && vy == world->view_y)
+            return 0;
+        this->SetRedraw_20(1);
+        return 1;
     }
-    }
-    if (vx == world->view_x && vy == world->view_y)
-        return 0;
-    this->SetRedraw_20(1);
-    return 1;
+    return 0;
 }
 #endif
 

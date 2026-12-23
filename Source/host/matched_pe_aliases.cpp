@@ -56,6 +56,9 @@ public:
 #include "sim/S567BC0.hpp"          // S567BC0 / S567BD0
 
 #include "ui/C_pnl_btn.hpp"
+#include "ui/T4A3DE0Button.hpp"
+#include "ui/C_pnl_pic.hpp"
+#include "ui/pnl_pic_tribe_screen_main_menu_shared.hpp"   // T6251Pic
 #include "ui/C_pnl_lst.hpp"           // TListPanel
 
 
@@ -277,3 +280,49 @@ void sub_4654D0()
 int TSound_Driver::Stub_5EA410(PTRINT)
 { return 0; }
 
+// Field accessors of different classes with the same offset are one function in the original. The
+// native offsets differ, so each class has its own here.
+#include "ui/C_vt621F6C.hpp"
+#include "sim/T5BF470.hpp"           // trigger
+#include "sim/S5BFCC0.hpp"           // trigger list
+int TPanel::GetX_47DA00() { return x_0c; }
+PTRINT TPanel::GetY_49F620() { return y_10; }
+int TPanel::GetWidth_5C07A0() { return width_14; }
+int TPanel::GetHeight_5C05A0() { return height_18; }
+void* TPanel::GetRenderArea_460650() { return render_area_20; }
+void TButtonPanel::SetInt_5AED50(int a1) { drawMode_14c = a1; }
+#include "sim/C_vt62C064.hpp"        // timeline panel
+void TRIBE_Panel_Timeline::SetTextColor_48A840(int v) { text_color_144 = v; }
+void TRIBE_Panel_Timeline::SetField148_48A850(int v) { field_148 = v; }
+#include "sim/S538660.hpp"           // score history
+PTRINT S538660::GetCount_49F620() { return count_10; }
+void T4A3DE0Button::SetInt_5AED50(int a1) { ((TButtonPanel*)this)->drawMode_14c = a1; }
+
+// partial views of TPanel
+class S44EE00Area { public: PTRINT GetPitch_460650(); };
+PTRINT S44EE00Area::GetPitch_460650() { return (PTRINT)((TPanel*)this)->render_area_20; }
+int T6251Pic::GetX_47DA00() { return ((TPanel*)this)->x_0c; }
+int T6251Pic::Get_5C07A0() { return ((TPanel*)this)->width_14; }
+class T4B1E60Pnl { public: int GetX_47DA00(); PTRINT GetY_49F620(); int GetW_5C07A0(); int GetH_5C05A0(); };
+int T4B1E60Pnl::GetX_47DA00() { return ((TPanel*)this)->x_0c; }
+PTRINT T4B1E60Pnl::GetY_49F620() { return ((TPanel*)this)->y_10; }
+int T4B1E60Pnl::GetW_5C07A0() { return ((TPanel*)this)->width_14; }
+int T4B1E60Pnl::GetH_5C05A0() { return ((TPanel*)this)->height_18; }
+
+// partial views of the trigger and of the trigger list
+#define TRIGGER ((T5BF470*)this)
+class T5181C0Trig { public: PTRINT Count_460650(); int* Conds_4A2060(); };
+PTRINT T5181C0Trig::Count_460650() { return TRIGGER->count_20; }
+int* T5181C0Trig::Conds_4A2060() { return TRIGGER->condOrder_1c; }
+class T518730Trig { public: PTRINT Count_460650(); };
+PTRINT T518730Trig::Count_460650() { return TRIGGER->count_20; }
+class T519B40Trig { public: PTRINT Count_460650(); };
+PTRINT T519B40Trig::Count_460650() { return TRIGGER->count_20; }
+class TSedTrig { public: PTRINT Count_460650(); };
+PTRINT TSedTrig::Count_460650() { return TRIGGER->count_20; }
+class TSedTrigList { public: int Count_5C05A0(); };
+int TSedTrigList::Count_5C05A0() { return ((S5BFCC0*)this)->count_18; }
+class T519B40Trigs { public: int Count_5C05A0(); };
+int T519B40Trigs::Count_5C05A0() { return ((S5BFCC0*)this)->count_18; }
+class T518110Trigs { public: int Count_5C05A0(); };
+int T518110Trigs::Count_5C05A0() { return ((S5BFCC0*)this)->count_18; }

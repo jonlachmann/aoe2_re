@@ -73,6 +73,13 @@ int __cdecl isdigit_5FD0A0(int);
 int __cdecl isalnum_5FD0F0(int);
 // 0x5FD11E (_vsprintf)
 int __cdecl vsprintf_5FD11E(char*, const char*, va_list);
+// vsprintf for a function whose last named parameter is `fmt` and that ends in `...`
+#ifdef MATCHED_NATIVE
+int VSprintf(char* out, const char* fmt, __builtin_va_list ap);   // host/matched_crt.cpp
+#define VSPRINTF(out, fmt) ({ __builtin_va_list ap_; __builtin_va_start(ap_, fmt); int n_ = VSprintf(out, fmt, ap_); __builtin_va_end(ap_); n_; })
+#else
+#define VSPRINTF(out, fmt) vsprintf_5FD11E(out, fmt, (char*)&fmt + 4)
+#endif
 // 0x5FD16F (_asctime)
 char* __cdecl asctime_5FD16F(const TTm* tm);
 // 0x5FD245 (_localtime)

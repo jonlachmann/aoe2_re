@@ -197,7 +197,6 @@ extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 #ifndef MATCHED_NATIVE
 typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 
-#include "sim/C_cluster_5B4530.hpp"   // folded: T4EF220App
 
 #endif
 

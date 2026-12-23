@@ -59,19 +59,12 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // The vtable store must be compiler-emitted (before the EH state = 0 store),
 // so under VC6 the dtor uses a local vptr-carrying base (B4A2C00, dtor =
 // 0x4A03B0) with the guest layout; natively the raw-store form is kept.
-#ifndef MATCHED_NATIVE
 #include "ui/panel_ez_shared.hpp"   // B4A2C00
 class C_vt622060_4A2C00 : public B4A2C00 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt622060_4A2C00();
 };
-#else
-class C_vt622060_4A2C00 : public C_vt621F6C_4A00E0 {
-public:
-    ~C_vt622060_4A2C00();
-};
-#endif
 
 #include "gfx/TDrawArea.hpp"
 
@@ -683,13 +676,13 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
 // 0x4BA530 (pnl_txt) — bind an optional source at +0x148 and its value at +0x14C;
 // when the source exists, cache its result at +0x180 and notify slot +0x0C.
 MATCH_FUNC(0x4BA530)
-void TTextPanel::SetScrollbar_4BA530(S5C07A0* a1, int a2)
+void TTextPanel::SetScrollbar_4BA530(TPanel* a1, int a2)
 {
     scrollbar_148 = (TPanel*)a1;
     field_14c = a2;
     if (a1)
     {
-        field_180 = a1->Get_5C07A0();
+        field_180 = a1->GetWidth_5C07A0();
         this->SetPosSize_0C(x_0c, y_10, width_14, height_18);
     }
 }

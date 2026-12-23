@@ -1,11 +1,11 @@
 // TRIBE_Dialog_Player_Name — vtable class 0x61F900: a panel_ez game screen (base dtor
 // 0x4B11A0); children at +0x80C and +0x818..+0x820.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "gfx/C_vt61F900.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x44CBD0 — constructor ("PlayerName Dialog", a2 = prompt text, a3 = mode,
 // a4 kept at +0x824): 367x164 frame, the prompt (+0x80C); mode 0 shows a
 // label (+0x814) and ok/cancel, otherwise a label (+0x810), the name edit
@@ -20,20 +20,14 @@ class B44CBD0_4B0F30 {
 public:
     B44CBD0_4B0F30(char* name);   // 0x4B0F30
     ~B44CBD0_4B0F30();            // 0x4B11A0
-    char pad_00[0x800];
+    PTRINT field_00;               // vtable, stored by the constructor
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61F900_44CBD0 : public B44CBD0_4B0F30 {
 public:
-    int mode_800;                 // +0x800
-    int delete_index_804;                // +0x804
-    TPanel* parent_808;       // +0x808
-    void* text_80c;               // +0x80C
-    void* label_810;              // +0x810
-    void* label_814;              // +0x814
-    TButtonPanel* ok_818;            // +0x818
-    TButtonPanel* cancel_81c;        // +0x81C
-    TEditPanel* edit_820;         // +0x820
-    int return_mode_824;                // +0x824
+#include "ui/dialog_player_name_fields.inc"
     C_vt61F900_44CBD0(TPanel* parent, PTRINT text, int mode, int a4);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void Set_4A39C0(int a, int b);
@@ -54,17 +48,17 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(TPanel* parent, PTRINT text, int mode, int 
     : B44CBD0_4B0F30("PlayerName Dialog")
 {
     void* list[3];
-    *(int*)this = 0x61f900;
+    SET_VTABLE(this, 61F900);
     text_80c = 0;
     label_810 = 0;
     edit_820 = 0;
     ok_818 = 0;
     cancel_81c = 0;
-    parent_808 = parent;
+    parent_808 = (TRIBE_Screen_Main_Menu*)parent;
     mode_800 = mode;
     return_mode_824 = a4;
     delete_index_804 = -1;
-    if (!Setup_4B0FA0(parent_808->GetRenderArea_460650(), parent_808, 0x16f, 0xa4,
+    if (!Setup_4B0FA0(((TPanel*)parent_808)->GetRenderArea_460650(), (TPanel*)parent_808, 0x16f, 0xa4,
                       ((S4AGetBulk*)parent_808)->Get_4A3D20(),
                       ((S4AGetBulk*)parent_808)->Get_4A3D30(), 1))
         return;
@@ -111,7 +105,6 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(TPanel* parent, PTRINT text, int mode, int 
     Link_4A1FF0(list, 3);
     SetCurrChild_4A1DD0(edit_820);
 }
-#endif
 
 class Td44cf00 {
 public:
@@ -126,7 +119,6 @@ TRIBE_Dialog_Player_Name* TRIBE_Dialog_Player_Name::D_44CEE0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x44CF00 — destructor body: delete (and clear) the children, clear
 // +0x808, then the screen base dtor 0x4B11A0. +0x80C is released twice, as
 // in the original.
@@ -138,45 +130,42 @@ class B44CF00_4B11A0 {
 public:
     virtual void vslot_00();
     ~B44CF00_4B11A0();            // 0x4B11A0
-    char pad_04[0x808 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61F900_44CF00 : public B44CF00_4B11A0 {
 public:
-    int parent_808;
-    T44CF00Child* text_80c;
-    int label_810, label_814;
-    T44CF00Child* ok_818;
-    T44CF00Child* cancel_81c;
-    T44CF00Child* edit_820;
+#include "ui/dialog_player_name_fields.inc"
     virtual void vslot_00();
     ~C_vt61F900_44CF00();
 };
 MATCH_FUNC(0x44CF00)
 C_vt61F900_44CF00::~C_vt61F900_44CF00()
 {
+    DTOR_VTABLE(this, 61F900);
     if (text_80c) {
-        delete text_80c;
+        VDELETE((T44CF00Child*)text_80c);
         text_80c = 0;
     }
     if (edit_820) {
-        delete edit_820;
+        VDELETE((T44CF00Child*)edit_820);
         edit_820 = 0;
     }
     if (text_80c) {
-        delete text_80c;
+        VDELETE((T44CF00Child*)text_80c);
         text_80c = 0;
     }
     if (ok_818) {
-        delete ok_818;
+        VDELETE((T44CF00Child*)ok_818);
         ok_818 = 0;
     }
     if (cancel_81c) {
-        delete cancel_81c;
+        VDELETE((T44CF00Child*)cancel_81c);
         cancel_81c = 0;
     }
     parent_808 = 0;
 }
-#endif
 
 // 0x44CFD0 — child notify: mode 0 (delete) ok removes profile +0x804 and
 // refreshes, ok/cancel return to the main menu; in the edit modes ok (or

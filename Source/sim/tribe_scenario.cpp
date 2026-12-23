@@ -69,71 +69,23 @@ public:
 class T4CD4D0Base {
 public:
     T4CD4D0Base(PTRINT a1);
-    T4CD4D0Base(int fd, int a2);  // 0x4CD5C0 load ctor
+    T4CD4D0Base(int fd, PTRINT a2);  // 0x4CD5C0 load ctor
     ~T4CD4D0Base();
     virtual void V0();
-    char pad_04[PAD(8, 16)];
-    unsigned char b_0c;           // +0x0C
-    char names_0d[16][0x100];     // +0x0D
-    char pad_100d[PAD(0x18ec - 0x100d, 2687)];
-    float version_18ec;           // +0x18EC
+#include "ui/rge_scenario_fields.inc"
 };
 class C_vt62C47C_5C0AA0 : public T4CD4D0Base {
 public:
     C_vt62C47C_5C0AA0(PTRINT a1);
-    int kind_18f0[16];            // +0x18F0
-    int flag_1930[16];            // +0x1930
-    int id_1970[16];              // +0x1970
-    int f19b0[16];                // +0x19B0
-    char pad_19f0[PAD(4, 12)];
-    int limits_19f4[16][6];       // +0x19F4
-    char pad_1b74[0x4ccc - 0x1b74];
-    int f4ccc;                    // +0x4CCC
-    int pad_4cd0;
-    int f4cd4;                    // +0x4CD4
-    char pad_4cd8[0x51d8 - 0x4cd8];
-    int f51d8[3];                 // +0x51D8
-    int f51e4[16];                // +0x51E4
-    int f5224;                    // +0x5224
-    int f5228;                    // +0x5228
-    int f522c;                    // +0x522C
-    char pad_5230[0x61f0 - 0x5230];
-    int f61f0;                    // +0x61F0
-    int f61f4;                    // +0x61F4
+#include "sim/tribe_scenario_fields.inc"
     void Init_5C1480();
 };
 
 // Same object, load-ctor view (full per-player table layout).
 class C_vt62C47C_5C0BB0 : public T4CD4D0Base {
 public:
-    C_vt62C47C_5C0BB0(int fd, int a2);
-    int kind_18f0[16];            // +0x18F0
-    int flag_1930[16];            // +0x1930
-    int id_1970[16];              // +0x1970
-    int f19b0[16];                // +0x19B0
-    char pad_19f0[PAD(4, 12)];
-    int limits_19f4[16][6];       // +0x19F4
-    int f1b74;                    // +0x1B74
-    int f1b78[5];                 // +0x1B78
-    int f1b8c[16][0xb4];          // +0x1B8C
-    int diplomacy_488c[16][16];            // +0x488C
-    int f4c8c[16];                // +0x4C8C
-    int f4ccc;                    // +0x4CCC
-    int pad_4cd0;
-    int f4cd4;                    // +0x4CD4
-    int f4cd8[16][20];            // +0x4CD8
-    int f51d8[3];                 // +0x51D8
-    int f51e4[16];                // +0x51E4
-    int f5224;                    // +0x5224
-    int f5228;                    // +0x5228
-    int f522c;                    // +0x522C
-    int f5230[16];                // +0x5230
-    int f5270[16][30];            // +0x5270
-    int f59f0[16];                // +0x59F0
-    int f5a30[16][30];            // +0x5A30
-    int f61b0[16];                // +0x61B0
-    int f61f0;                    // +0x61F0
-    int f61f4;                    // +0x61F4
+    C_vt62C47C_5C0BB0(int fd, PTRINT a2);
+#include "sim/tribe_scenario_fields.inc"
     void Init_5C1480();
 };
 
@@ -191,7 +143,7 @@ C_vt62C47C_5C0AA0::C_vt62C47C_5C0AA0(PTRINT a1) : T4CD4D0Base(a1)
     f5228 = 900;
     f522c = 9000;
     f4ccc = 0;
-    f4cd4 = 0;
+    f_4cd4 = 0;
     int i;
     for (i = 0; i < 3; i++)
         f51d8[i] = 0;
@@ -223,7 +175,7 @@ void TRIBE_Scenario::Dtor_5C0BA0()
 }
 
 MATCH_FUNC(0x5C0BB0)
-C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
+C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, PTRINT a2) : T4CD4D0Base(fd, a2)
 {
     int tmp = 0;
     int i;
@@ -234,18 +186,18 @@ C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
     f5228 = 900;
     f522c = 9000;
     f4ccc = 0;
-    f4cd4 = 0;
-    if (version_18ec <= 1.13f) {
+    f_4cd4 = 0;
+    if (ver_18ec <= 1.13f) {
         for (i = 0; i < 16; i++)
-            sub_4BE980(fd, names_0d[i], 0x100);
+            sub_4BE980(fd, rows_0d[i], 0x100);
     }
-    if (version_18ec > 1.13f) {
+    if (ver_18ec > 1.13f) {
         for (i = 0; i < 16; i++) {
             sub_4BE980(fd, &limits_19f4[i][0], 4);
             sub_4BE980(fd, &limits_19f4[i][1], 4);
             sub_4BE980(fd, &limits_19f4[i][2], 4);
             sub_4BE980(fd, &limits_19f4[i][3], 4);
-            if (version_18ec >= 1.17f) {
+            if (ver_18ec >= 1.17f) {
                 sub_4BE980(fd, &limits_19f4[i][4], 4);
                 sub_4BE980(fd, &limits_19f4[i][5], 4);
             } else {
@@ -255,21 +207,21 @@ C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
         }
     } else {
         for (i = 0; i < 16; i++) {
-            sub_4BE980(fd, &f19b0[i], 4);
+            sub_4BE980(fd, &a_19b0[i], 4);
             sub_4BE980(fd, &limits_19f4[i][0], 4);
             sub_4BE980(fd, &limits_19f4[i][1], 4);
             sub_4BE980(fd, &limits_19f4[i][2], 4);
             sub_4BE980(fd, &limits_19f4[i][3], 4);
-            sub_4BE980(fd, &flag_1930[i], 4);
-            sub_4BE980(fd, &id_1970[i], 4);
-            sub_4BE980(fd, &kind_18f0[i], 4);
+            sub_4BE980(fd, &a_1930[i], 4);
+            sub_4BE980(fd, &a_1970[i], 4);
+            sub_4BE980(fd, &a_18f0[i], 4);
         }
     }
-    if (version_18ec > 1.02f)
+    if (ver_18ec > 1.02f)
         sub_4BE980(fd, &tmp, 4);
     sub_4BE980(fd, &f1b74, 0x18);
     sub_4BE980(fd, &f4ccc, 4);
-    if (version_18ec >= 1.13f) {
+    if (ver_18ec >= 1.13f) {
         sub_4BE980(fd, &f5224, 4);
         sub_4BE980(fd, &f5228, 4);
         sub_4BE980(fd, &f522c, 4);
@@ -280,27 +232,27 @@ C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
     }
     sub_4BE980(fd, diplomacy_488c, 0x400);
     for (i = 0; i < 16; i++)
-        sub_4BE980(fd, f1b8c[i], 0x2d0);
-    if (version_18ec > 1.02f)
+        sub_4BE980(fd, &f1b8c[i * 0xb4], 0x2d0);
+    if (ver_18ec > 1.02f)
         sub_4BE980(fd, &tmp, 4);
-    if (version_18ec == 1.01f) {
+    if (ver_18ec == 1.01f) {
         for (i = 0; i < 16; i++)
             sub_4BE980(fd, f4c8c, 0x40);
     }
-    if (version_18ec >= 1.02f)
+    if (ver_18ec >= 1.02f)
         sub_4BE980(fd, f4c8c, 0x40);
-    if (version_18ec >= 1.18f) {
+    if (ver_18ec >= 1.18f) {
         sub_4BE980(fd, f5230, 0x40);
         sub_4BE980(fd, f5270, 0x780);
         sub_4BE980(fd, f59f0, 0x40);
         sub_4BE980(fd, f5a30, 0x780);
         sub_4BE980(fd, f61b0, 0x40);
         sub_4BE980(fd, f4cd8, 0x500);
-    } else if (version_18ec > 1.03f) {
+    } else if (ver_18ec > 1.03f) {
         sub_4BE980(fd, f5270, 0x500);
     }
-    if (version_18ec > 1.04f) {
-        if (version_18ec < 1.12f) {
+    if (ver_18ec > 1.04f) {
+        if (ver_18ec < 1.12f) {
             sub_4BE980(fd, f51d8, 4);
             f51d8[1] = 0;
             f51d8[2] = 0;
@@ -308,18 +260,18 @@ C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
             sub_4BE980(fd, f51d8, 0xc);
         }
     }
-    if (version_18ec > 1.05f)
+    if (ver_18ec > 1.05f)
         sub_4BE980(fd, f51e4, 0x40);
-    if (version_18ec > 1.02f)
+    if (ver_18ec > 1.02f)
         sub_4BE980(fd, &tmp, 4);
-    if (version_18ec >= 1.19f) {
+    if (ver_18ec >= 1.19f) {
         sub_4BE980(fd, &f61f0, 4);
         sub_4BE980(fd, &f61f4, 4);
     } else {
         f61f0 = -1;
         f61f4 = -1;
     }
-    f1b74 = b_0c;
+    f1b74 = flag_0c;
 }
 
 MATCH_FUNC(0x5C1080)
@@ -369,20 +321,20 @@ void TRIBE_Scenario::Init_5C1270()
         int* l = limits_19f4[i];
         for (int j = 0; j < 6; j++)
             l[j] = 0;
-        f19b0[i] = 0;
+        a_19b0[i] = 0;
         l[0] = 100;
         l[1] = 200;
         l[2] = 200;
         l[3] = 200;
         l[4] = 100;
         l[5] = 0;
-        flag_1930[i] = 0;
-        id_1970[i] = i + 1;
-        kind_18f0[i] = 4;
+        a_1930[i] = 0;
+        a_1970[i] = i + 1;
+        a_18f0[i] = 4;
         f4c8c[i] = 0;
         f51e4[i] = 0;
     }
-    flag_1930[0] = 1;
+    a_1930[0] = 1;
 }
 
 // 0x5C12F0 — clear the per-player id tables to -1.
@@ -417,7 +369,7 @@ int TRIBE_Scenario::Set_5C1360(int value)
 MATCH_FUNC(0x5C1390)
 int S5CGetBulk::Get_5C1390()
 {
-    return *(int*)((char*)this + OFF(TRIBE_Scenario, 0x4ccc, 20096));
+    return f4ccc;
 }
 
 MATCH_FUNC(0x5C13A0)
@@ -425,37 +377,37 @@ void TRIBE_Scenario::M_5C13A0(int v)
 {
     this->f5224 = v;
     if (v != 4)
-        this->f_c = 1;
+        this->flag_0c = 1;
 }
 
 MATCH_FUNC(0x5C13C0)
 int S5CGetBulk::Get_5C13C0()
 {
-    return *(int*)((char*)this + OFF(TRIBE_Scenario, 0x5224, 21464));
+    return f5224;
 }
 
 MATCH_FUNC(0x5C13D0)
 void S5CSetBulk::SetInt_5C13D0(int v)
 {
-    *(int*)((char*)this + OFF(TRIBE_Scenario, 0x5228, 21468)) = v;
+    f5228 = v;
 }
 
 MATCH_FUNC(0x5C13E0)
 int S5CGetBulk::Get_5C13E0()
 {
-    return *(int*)((char*)this + OFF(TRIBE_Scenario, 0x5228, 21468));
+    return f5228;
 }
 
 MATCH_FUNC(0x5C13F0)
 void S5CSetBulk::SetInt_5C13F0(int v)
 {
-    *(int*)((char*)this + OFF(TRIBE_Scenario, 0x522c, 21472)) = v;
+    f522c = v;
 }
 
 MATCH_FUNC(0x5C1400)
 int S5CGetBulk::Get_5C1400()
 {
-    return *(int*)((char*)this + OFF(TRIBE_Scenario, 0x522c, 21472));
+    return f522c;
 }
 
 MATCH_FUNC(0x5C1410)
@@ -466,7 +418,7 @@ int C_cluster_4CED80::Set_5C1410(int value)
         result = 0;
     else if (result > 0x10)
         result = 0xf;
-    return this->field_4CD4 = result;
+    return this->f_4cd4 = result;
 }
 
 // 0x5C1440 — reset the 0xB40-entry table at +0x1B8C.
@@ -487,7 +439,7 @@ MATCH_FUNC(0x5C1480)
 void TRIBE_Scenario::Init_5C1480()
 {
     for (int i = 0; i < 0x100; ++i)
-        ((int*)this)[(0x488c / 4) + i] = 3;
+        diplomacy_488c[0][i] = 3;
 }
 
 // 0x5C14A0 — set the +0x488C 16x16 relation cell (values 0/1/3 only).
@@ -506,35 +458,35 @@ int TRIBE_Scenario::GetDiplomacy_5C14E0(int a2, int a3)
     if (a2 < 0 || a2 >= 0x10 || a3 < 0 || a3 >= 0x10)
         return -1;
     else
-        return ((int*)((char*)this + OFF(RGE_Scenario, 0x488c, 19008)))[16 * a2 + a3];
+        return diplomacy_488c[a2][a3];
 }
 
 MATCH_FUNC(0x5C1510)
 void TRIBE_Scenario::Set_5C1510(int index, int value)
 {
     if (index >= 0 && index < 0x10)
-        *(int*)((char*)this + OFF(RGE_Scenario, 0x19f4, 7080) + index * 24) = value;
+        limits_19f4[index][0] = value;
 }
 
 MATCH_FUNC(0x5C1530)
 void TRIBE_Scenario::Set_5C1530(int index, int value)
 {
     if (index >= 0 && index < 0x10)
-        *(int*)((char*)this + OFF(RGE_Scenario, 0x19f8, 7084) + index * 24) = value;
+        limits_19f4[index][1] = value;
 }
 
 MATCH_FUNC(0x5C1550)
 void TRIBE_Scenario::Set_5C1550(int index, int value)
 {
     if (index >= 0 && index < 0x10)
-        *(int*)((char*)this + OFF(RGE_Scenario, 0x19fc, 7088) + index * 24) = value;
+        limits_19f4[index][2] = value;
 }
 
 MATCH_FUNC(0x5C1570)
 void TRIBE_Scenario::Set_5C1570(int index, int value)
 {
     if (index >= 0 && index < 0x10)
-        *(int*)((char*)this + OFF(RGE_Scenario, 0x1a00, 7092) + index * 24) = value;
+        limits_19f4[index][3] = value;
 }
 
 // 0x5C1590 — set the +0x1B74 flag to 0/1 and mirror it into the +0x0C byte
@@ -554,31 +506,31 @@ void TRIBE_Scenario::SetFlag_5C1590(int on)
 MATCH_FUNC(0x5C15C0)
 void S5CSetBulk::SetInt_5C15C0(int v)
 {
-    *(int*)((char*)this + OFF(TRIBE_Scenario, 0x1b78, 7468)) = v;
+    f1b78[0] = v;
 }
 
 MATCH_FUNC(0x5C15D0)
 void S5CSetBulk::SetInt_5C15D0(int v)
 {
-    *(int*)((char*)this + OFF(TRIBE_Scenario, 0x1b7c, 7472)) = v;
+    f1b78[1] = v;
 }
 
 MATCH_FUNC(0x5C15E0)
 void S5CSetBulk::SetInt_5C15E0(int v)
 {
-    *(int*)((char*)this + OFF(TRIBE_Scenario, 0x1b80, 7476)) = v;
+    f1b78[2] = v;
 }
 
 MATCH_FUNC(0x5C15F0)
 void S5CSetBulk::SetInt_5C15F0(int v)
 {
-    *(int*)((char*)this + OFF(TRIBE_Scenario, 0x1b84, 7480)) = v;
+    f1b78[3] = v;
 }
 
 MATCH_FUNC(0x5C1600)
 void S5CSetBulk::SetInt_5C1600(int v)
 {
-    *(int*)((char*)this + OFF(TRIBE_Scenario, 0x1b88, 7484)) = v;
+    f1b78[4] = v;
 }
 
 // 0x5C1610 / 0x5C1810 / 0x5C1830 — per-player setters on the +0x4C8C /
@@ -694,7 +646,7 @@ int TRIBE_Scenario::Get_5C1910(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
-    return *(int*)((char*)this + OFF(RGE_Scenario, 0x1a08, 7100) + index * 24);
+    return limits_19f4[index][5];
 }
 
 MATCH_FUNC(0x5C1930)
@@ -702,7 +654,7 @@ int TRIBE_Scenario::Get_5C1930(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
-    return *(int*)((char*)this + OFF(RGE_Scenario, 0x1a04, 7096) + index * 24);
+    return limits_19f4[index][4];
 }
 
 MATCH_FUNC(0x5C1950)
@@ -710,7 +662,7 @@ int TRIBE_Scenario::Get_5C1950(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
-    return *(int*)((char*)this + OFF(RGE_Scenario, 0x19f4, 7080) + index * 24);
+    return limits_19f4[index][0];
 }
 
 MATCH_FUNC(0x5C1970)
@@ -718,7 +670,7 @@ int TRIBE_Scenario::Get_5C1970(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
-    return *(int*)((char*)this + OFF(RGE_Scenario, 0x19f8, 7084) + index * 24);
+    return limits_19f4[index][1];
 }
 
 MATCH_FUNC(0x5C1990)
@@ -726,7 +678,7 @@ int TRIBE_Scenario::Get_5C1990(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
-    return *(int*)((char*)this + OFF(RGE_Scenario, 0x19fc, 7088) + index * 24);
+    return limits_19f4[index][2];
 }
 
 MATCH_FUNC(0x5C19B0)
@@ -734,49 +686,49 @@ int TRIBE_Scenario::Get_5C19B0(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
-    return *(int*)((char*)this + OFF(RGE_Scenario, 0x1a00, 7092) + index * 24);
+    return limits_19f4[index][3];
 }
 
 MATCH_FUNC(0x5C19D0)
 int S5CGetBulk::Get_5C19D0()
 {
-    return *(int*)((char*)this + OFF(TRIBE_Scenario, 0x1b74, 7464));
+    return f1b74;
 }
 
 MATCH_FUNC(0x5C19E0)
 int S5CGetBulk::Get_5C19E0()
 {
-    return *(int*)((char*)this + OFF(TRIBE_Scenario, 0x1b7c, 7472));
+    return f1b78[1];
 }
 
 MATCH_FUNC(0x5C19F0)
 int S5CGetBulk::Get_5C19F0()
 {
-    return *(int*)((char*)this + OFF(TRIBE_Scenario, 0x1b84, 7480));
+    return f1b78[3];
 }
 
 MATCH_FUNC(0x5C1A00)
 int C_cluster_4CED80::Get_5C1A00(int a2)
 {
-    return this->records[180 * this->field_4CD4 + 15 * a2];
+    return conds_1b8c[f_4cd4][a2].type_20;
 }
 
 MATCH_FUNC(0x5C1A20)
 int TRIBE_Scenario::Get_5C1A20(int index)
 {
-    return *(int*)((char*)this + OFF(RGE_Scenario, 0x4c8c, 20032) + index * 4);
+    return f4c8c[index];
 }
 
 MATCH_FUNC(0x5C1A30)
 int TRIBE_Scenario::Get_5C1A30(int index)
 {
-    return *(int*)((char*)this + OFF(RGE_Scenario, 0x51d8, 21388) + index * 4);
+    return f51d8[index];
 }
 
 MATCH_FUNC(0x5C1A40)
 int TRIBE_Scenario::Get_5C1A40(int index)
 {
-    return *(int*)((char*)this + OFF(RGE_Scenario, 0x51e4, 21400) + index * 4);
+    return f51e4[index];
 }
 
 MATCH_FUNC(0x5C1A50)

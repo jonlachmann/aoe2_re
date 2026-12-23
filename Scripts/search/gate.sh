@@ -7,6 +7,7 @@ set -euo pipefail
 [ $# -ge 2 ] || { echo "usage: gate.sh MIRROR Source/x.cpp..."; exit 2; }
 fail() { echo "GATE FAIL: $*"; exit 1; }
 "$(dirname "$0")/mkmirror.sh" "$1"; cd "$1"; shift
+e=$(find Source -name '*.[ch]pp' -empty); [ -z "$e" ] || fail "empty source (someone writing it?): $e"
 L=build/gate; mkdir -p $L; PY=./venv/bin/python
 for f in "$@"; do [ -f "$f" ] || fail "no such file: $f"; done
 count() { # the [n/N] line of a match.py log: print it, succeed only if n = N
@@ -28,7 +29,7 @@ vc6() {
 }
 native() {
   for f in "$@"; do
-    clang++ -x c++ -std=c++98 -w -O2 -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
+    clang++ -x c++ -std=c++98 -w -O2 -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type -Wno-address-of-temporary \
       -fno-stack-protector -ISource -ISource/lifted -ISource/host -ISource/ui -ISource/game -ISource/gfx \
       -ISource/sim -ISource/app -ISource/crt -ISource/engine-late -c "$f" -o /dev/null \
       > $L/native.log 2>&1 || fail "native $f: $(head -3 $L/native.log)"

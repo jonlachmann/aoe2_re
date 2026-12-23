@@ -27,9 +27,9 @@ public:
                  int font, int a9, int a10, int a11);
     int M_4A3D40(void* parent, TPanel** out, int id, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
-    char pad_00[0xdc];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x7e4 - 0xe0];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt625A6C_4FFC10 : public TScr4FFC10 {
 public:
@@ -38,7 +38,6 @@ public:
     TPanel* panel_7e8;        // +0x7E8
     TPanel* x_btn_7ec;        // +0x7EC
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4FFC10)
 C_vt625A6C_4FFC10::C_vt625A6C_4FFC10() : TScr4FFC10("Multiplayer Wait Screen")
 {
@@ -60,7 +59,6 @@ C_vt625A6C_4FFC10::C_vt625A6C_4FFC10() : TScr4FFC10("Multiplayer Wait Screen")
         x_btn_7ec->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     }
 }
-#endif
 
 
 class Td4ffd70 {
@@ -85,7 +83,8 @@ public:
     virtual void vslot_00(int a1);
     ~B4FFD70();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt625A6C_4FFD70 : public B4FFD70 {
 public:
@@ -95,14 +94,12 @@ public:
     void* panel_7e8;              // +0x7E8
     void* x_btn_7ec;              // +0x7EC
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4FFD70)
 C_vt625A6C_4FFD70::~C_vt625A6C_4FFD70()
 {
     Destroy_4A2120(&text_7e4);
     Destroy_4A2120(&x_btn_7ec);
 }
-#endif
 
 // sub_4FFDE0 (VA 0x4FFDE0) - member: forwards (arg, 0) through virtual slot
 // 0xfc of the object at +0x7e4.

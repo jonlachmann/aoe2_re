@@ -315,8 +315,9 @@ extern void* g_unit_log_file_7408e4;
 
 // 0x52BDB0 — test the unit's terrain sound at (a, b); the sound handle is
 // created on first use and cached in field_70.
+#include "engine-late/ZonePt.hpp"
 class T627094SoundEntry { public: char M_5EC090(int a, int b); char M_5EB8B0(char z, int zone);
-    int Find_5EC0F0(int a, int x, int y, int b, int c); int Nearest_5EC270(int a, int b, PTRINT c, int d, int e, int f); };
+    int Find_5EC0F0(int zone, ZonePt p, int r, int* out); int Nearest_5EC270(ZonePt p, PTRINT out, int za, int zb, int r); };
 class T627094Sounds {
 public:
     T627094SoundEntry* M_5EC5D0(PTRINT entry, int n, int* out);
@@ -3333,9 +3334,7 @@ void RGE_Static_Object::Log_52BCA0(char* fmt, ...)
             return;
         ((Fn627094Printf3)sub_5FD58E)(g_unit_log_file_7408e4, "WORLD TIME: %ld\n", owner_0c->world_8c->world_time_10);
     }
-    va_list ap;
-    va_start(ap, fmt);
-    vsprintf_5FD11E(buf, fmt, ap);
+    VSPRINTF(buf, fmt);
     if (strlen(buf) != 0 && owner_0c && owner_0c->world_8c)
         ((Fn627094Printf5)sub_5FD58E)(g_unit_log_file_7408e4, "UNIT #%5d (U=%ld): %s\n", id_04, owner_0c->world_8c->world_time_10, buf);
     else
@@ -3406,8 +3405,9 @@ char RGE_Static_Object::Sound_52BEA0()
 MATCH_FUNC(0x52BF20)
 int RGE_Static_Object::Sound_52BF20(int a, int b)
 {
-    int x = (int)world_x_38;
-    int y = (int)world_y_3c;
+    ZonePt p;
+    p.x = (int)world_x_38;
+    p.y = (int)world_y_3c;
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
         PTRINT entry = ((PTRINT*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
@@ -3416,12 +3416,12 @@ int RGE_Static_Object::Sound_52BF20(int a, int b)
     } else
         e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC6E0(sound_id_70);
     if (e)
-        return e->Find_5EC0F0(a, x, y, b, 0);
+        return e->Find_5EC0F0(a, p, b, 0);
     return 0;
 }
 
 MATCH_FUNC(0x52BFB0)
-int RGE_Static_Object::Sound_52BFB0(int a, int b, PTRINT c, int d, int f, int g)
+int RGE_Static_Object::Sound_52BFB0(ZonePt p, PTRINT c, int d, int f, int g)
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
@@ -3431,7 +3431,7 @@ int RGE_Static_Object::Sound_52BFB0(int a, int b, PTRINT c, int d, int f, int g)
     } else
         e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC6E0(sound_id_70);
     if (e)
-        return e->Nearest_5EC270(a, b, c, d, f, g);
+        return e->Nearest_5EC270(p, c, d, f, g);
     return 0;
 }
 

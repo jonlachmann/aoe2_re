@@ -72,7 +72,7 @@ struct TZoneNode {                            // queue node from the +0x528 pool
 };
 
 class TZoneMap;
-struct ZonePt { int x, y; };   // tile, passed by value (its parameter homes are never reused)
+#include "engine-late/ZonePt.hpp"
 class TZoneMapData {
 public:
     bool Pop_5EB310(TZoneNode** head, TZoneNode** tail, int* a, int* b);

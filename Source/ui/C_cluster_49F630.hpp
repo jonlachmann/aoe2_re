@@ -47,7 +47,7 @@ class TPanelSystem {
 public:
     PTRINT field_00;                 // +0x00 vtable 0x621F64 (see above)
     PTRINT capturePanel_04;                 // +0x04 mouse-capture panel (0x48F970 get, 0x5BE8D0 set)
-    int field_08;                 // +0x08 panel slot (0x47D9F0 get)
+    PTRINT field_08;                 // +0x08 panel slot (0x47D9F0 get)
     PTRINT focusPanel_0c;                 // +0x0C panel slot (0x47DA00 get; 0x49F8E0 mirror of +0x10)
     PTRINT current_10;               // +0x10 current panel (0x49F620 accessor)
     S49FA50Node* head_14;         // +0x14 circular list sentinel head (0x49F9F0)

@@ -116,7 +116,7 @@ public:
     void LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
                         class RGE_Sound** sounds, char* a9); // 0x5E3B50 (slot +0x28)
     char LoadEntry_5E3DE0(int fd, short id, char flag); // 0x5E3DE0 (slot +0x30)
-    void Init6C_5E41F0(int a1, int a2);  // 0x5E41F0 (slot +0x110)
+    void Init6C_5E41F0(int a1, PTRINT a2);  // 0x5E41F0 (slot +0x110)
     void Init6C_5E4250(RGE_Game_World* w);         // 0x5E4250 (slot +0x10C)
     void LoadMap_5E42B0(int fd, int a2); // 0x5E42B0 (slot +0x4C)
     void Load58_5E4320(int fd);          // 0x5E4320 (slot +0x50)

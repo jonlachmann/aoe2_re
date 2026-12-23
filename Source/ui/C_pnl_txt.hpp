@@ -55,7 +55,7 @@ public:
     void M_4BBA00(int v);
     void M_4BBA60(int v);
     // bodies in ui/C_pnl_inp.cpp:
-    void SetScrollbar_4BA530(class S5C07A0* src, int a2);   // 0x4BA530 bind the +0x148 value source
+    void SetScrollbar_4BA530(TPanel* src, int a2);   // 0x4BA530 bind the +0x148 value source
     void MeasureRow_4BCBC0(PTRINT dc, short a2, short a3, void* a4, PTRINT a5, int a6);   // 0x4BCBC0 (body on TInputPanel, same signature)
     void M_4BD680(int v);         // 0x4BD680 set +0x178, redraw
     int GetTextRect_4BD6A0(PTRINT a1);         // 0x4BD6A0 draw through the +0x20 area's DC

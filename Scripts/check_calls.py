@@ -195,7 +195,7 @@ def main():
     read = lambda va, n: pe.get_data(va - base, n)
     cpps = [os.path.abspath(f) for f in a.files] or M.all_marked()
     bad = checked = unnamed = funcs_n = 0
-    seen = collections.defaultdict(set)
+    seen, wip_seen = collections.defaultdict(set), collections.defaultdict(set)
     for cpp in cpps:
         obj = os.path.join(M.OUT, os.path.splitext(os.path.relpath(cpp, M.ROOT))[0] + ".obj")
         if not os.path.exists(obj):
@@ -203,7 +203,7 @@ def main():
         objs = coff(obj)
         plain = {n: (c, set()) for n, (c, _) in objs.items()}
         for kind, va in M.markers(cpp):
-            if kind == "WIP" and not a.wip:
+            if kind == "WIP" and not (a.wip or a.targets):
                 continue
             sym = M.find_symbol(plain, va)
             if not isinstance(sym, str) or va not in cat:
@@ -224,9 +224,11 @@ def main():
                 if not wants or va in wants:     # no address, or a local helper named after this caller
                     unnamed += 1
                     if not wants or tgt.startswith(("??0", "??1")):
+                        got = (va + off + 4 + struct.unpack_from("<i", orig, off)[0]) & 0xFFFFFFFF
                         if rtype == 0x14 and kind == "MATCH":
-                            got = (va + off + 4 + struct.unpack_from("<i", orig, off)[0]) & 0xFFFFFFFF
                             seen[tgt].add(thunk_to(read, got) or got)
+                        elif rtype == 0x14 and off and orig[off - 1] == 0xE8:
+                            wip_seen[tgt].add(thunk_to(read, got) or got)
                     continue
                 if tgt.startswith(("??0", "??1")) and rtype == 0x14 and kind == "MATCH":
                     got = (va + off + 4 + struct.unpack_from("<i", orig, off)[0]) & 0xFFFFFFFF
@@ -255,6 +257,8 @@ def main():
     print(f"{funcs_n} functions, {checked} named relocations checked, {unnamed} unnamed skipped, "
           f"{bad} MATCH mismatches")
     if a.targets:
+        # a WIP function of the right size tells the target of a name no matched one calls
+        seen.update({t: v for t, v in wip_seen.items() if t not in seen and v <= set(cat)})
         write_targets(seen)
     sys.exit(1 if bad else 0)
 

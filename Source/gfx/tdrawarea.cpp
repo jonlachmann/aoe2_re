@@ -288,7 +288,7 @@ int TDrawArea::Attach_45FB60(PTRINT a1, int a2, int a3, int a4, int a5)
         Wnd_4 = DrawSystem_0->pad_04[0];
         if (ListNode_AC == 0)
         {
-            void* p = calloc_5F8FF0(1, sizeof(DANode));
+            void* p = calloc_5F8FF0(1, sizeof(TDrawNode));
             ListNode_AC = (DANode*)p;
             if (p == 0)
                 return 0;
