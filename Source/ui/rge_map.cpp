@@ -105,35 +105,17 @@ extern int g_scroll_y_772220;
 // it by two, remove pinches (0x47DD60), raise/level tiles whose higher
 // diagonal neighbours are not joined along an edge, until neither that nor
 // a smoothing pass (0x47DA10) changes anything; then refresh the area.
-// WIP: 6 instructions differ (was 8; permute: dead pad-local groups at
-// function/row-loop/if(f) kept for gain; two neutral paren removals omitted).
-// Left: the `changed = 0` store matches with a single store at the loop top
-// (a second one after the += 2 moved it behind the param spills); the
-// `this` reload before the row loop (ours before edi, original after), and
-// the se test / sw store use inc/dec edx where the original builds the index
-// with lea eax,[edx+-1] (w stays in edx). Tried (short)(1 + w), permute.
-// W5-04: short dl/dr locals, (short)(w + -1), -ul/-ur: no change (lea vs inc stays).
-// blk-near 2026-12-18: 4 tries + cached guided_search (no improvement), best blk 6 (baseline), no drop.
-// Tried pointer form (t + (short)(w+1))->elev (6), outer row loop as while (6), inner tile loop as while (6),
-// nested if splitting x < width - 1 from elev test (6).
-// close-wave 2026-12-18: pickdiff -l: the w+1 temp of the se test and the w-1 temp of the sw store
-// take a copy hint (`pref edx`, the dying w load) in ours; the orig's lea eax means no hint there.
-// Spellings of the index all normalise (1 + w, w + (short)1, (int)/(unsigned) casts, w - -1, 1u: 6);
-// e < t[..].elev 8; (unsigned short)(w + 1) gives the lea eax (blk 5) but zero-extends: not taken.
-// 2026-12-21 wave 4: the pads act on C2's heap layout (cross-jump join/pred order in jumps.sh), not on
-// the symbol count: any 3 dead `int padN = 0` anywhere give 6, fewer 8; enum SymPad 0..30, renames of
-// any length, blank lines, real named locals (b = e, row, dl/dr), flag-init forms: no effect.
-// 2026-12-21 wave 5: pads removed; dl/dr named next to ul/up/ur (as the matched 0x47DD60): 4. Left: the
-// reload order of the spilled y0 (edi) and this (ebx) at the row-loop head and before the final call.
-// Then the width read of the first x1 clamp through an inline accessor fixes the row-loop head (4 -> 2;
-// accx/sitegreedy: every other width/height/elev site neutral or worse). Left: the reload order before the
-// Smooth call (orig x0 esi, x1 edi, this ebx, y0 ebp; ours y0 second).
-// 2026-12-22 wave 7: sched.sh puts the four reloads in one window at equal priority (20) in IL order
-// x0, y0, x1, this (symbol order); the original's x0, x1, this, y0 is our ralog colour order, so its
-// reloads look like split pieces made in colour order. SymPad 0..70 flat; whatif forcing of any of
-// the four ranges (even at its own priority) gives 200+; y declared at function scope, `int y = y0;`
-// before the loop, `!= 0` spellings of the do-while test, the 11 sweep tools: no change (2).
-static inline int Wd47E0D0(RGE_Map* p) { return p->width; }
+static inline void ClampRect_47E0D0(RGE_Map* m, int& x0, int& y0, int& x1, int& y1)
+{
+    if (x0 < 0)
+        x0 = 0;
+    if (y0 < 0)
+        y0 = 0;
+    if (x1 >= m->width)
+        x1 = m->width - 1;
+    if (y1 >= m->height)
+        y1 = m->height - 1;
+}
 
 
 // 0x47F7A0 — rotate the copied block (+0x8EF8) by 90 degrees (cw or ccw):
@@ -1796,20 +1778,9 @@ void RGE_Map::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
     } while (changed);
 }
 
-// 2026-12-22 wave 9 (2): an inline Smooth wrapper (one more $T), `!= 0` tests, for(;;) exits with break/continue
-// (3 forms), armswap/ifswap: all 2; prioscan (wave 8 and 9): no colour-order fix.
-// 2026-12-23 wave 11 (2): the post-loop reloads are x0,x1,this,y0 in the original (y0's split piece last), ours x0,y0,x1,this:
-// y0's last-pass prio is 135 against this 137, x1 144. exitsearch, statement moves (157) and named-local pairs (900): 2.
-// 2026-12-23 wave 11 (2): joint search over clamps, loop and declaration forms, about 3000 bodies: nothing below 2.
-// 2026-12-23 wave 12, J (2): about 12000 joint bodies (clamp forms, accessors, flag types, loop scopes, zeroing order), no gain. Left:
-// the four reloads after the row loop come out in live-range heap order (x0, y0, x1, this); the original has y0 after this, so
-// it creates or frees another number of live ranges earlier. Parameter types agree with all callees and callers.
-// 2026-12-23 wave 12, L (2): only live-range ids are left: with y0's free-list id forced below this's in C2 the function is exact. Needed: one
-// more folded or coalesced web with an id below h's, before the row loop. The Wd47E0D0 accessor only shifts these ids too (any inline
-// call with a parameter does 4 -> 2), so it is no evidence. Clamp helpers (1852), reads through inlines (about 3000, sets of 1-8): 2.
-// 2026-12-23 wave 12, BB (2): about 9800 more bodies (clamp and grow helpers, h as int before its first test, limits as locals): none
-// of them (same frame) gives the original's reload order.
-WIP_FUNC(0x47E0D0)
+// The clamp is an inline helper called at both places, and one of the four uses of the w - 1 / w + 1 offsets is written out (any one
+// of them does it). Both leave no code; they decide the order of the reloads after the row loop. One without the other: blk 2.
+MATCH_FUNC(0x47E0D0)
 void RGE_Map::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {
     short w = (short)width;
@@ -1819,28 +1790,14 @@ void RGE_Map::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
     short dl = w - 1;
     short dr = w + 1;
     char changed;
-    if (x0 < 0)
-        x0 = 0;
-    if (y0 < 0)
-        y0 = 0;
-    if (x1 >= Wd47E0D0(this))
-        x1 = width - 1;
-    if (y1 >= height)
-        y1 = height - 1;
+    ClampRect_47E0D0(this, x0, y0, x1, y1);
     do {
         changed = 0;
         x0 -= 2;
         y0 -= 2;
         x1 += 2;
         y1 += 2;
-        if (x0 < 0)
-            x0 = 0;
-        if (y0 < 0)
-            y0 = 0;
-        if (x1 >= width)
-            x1 = width - 1;
-        if (y1 >= height)
-            y1 = height - 1;
+        ClampRect_47E0D0(this, x0, y0, x1, y1);
         Pinch_47DD60(x0, y0, x1, y1, h);
         for (int y = y0; y <= y1; y++) {
             M6213Tile* t = &rows[y][x0];
@@ -1864,7 +1821,7 @@ void RGE_Map::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
                     if (x < width - 1 && t[ur].elev > e) ne = 1;
                 }
                 if (y < height - 1) {
-                    if (x > 0 && t[dl].elev > e) sw = 1;
+                    if (x > 0 && t[(short)(w - 1)].elev > e) sw = 1;
                     if (x < width - 1 && t[dr].elev > e) se = 1;
                 }
                 char f = 0;
