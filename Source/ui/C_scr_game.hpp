@@ -18,19 +18,15 @@ struct SRec1224;
 class SGOverlay_11A0 { public: void SelectTool_4CD0F0(int a1, int a2); };   // C_vt623C5C
 
 struct SGPlayer {
-#ifndef MATCHED_NATIVE
     VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9)
     virtual void s28(); virtual void s29();
-    virtual char V_A8(int* out0, int* out1, int a, int b, int c, int d, char e, int f); // +0xA8
-#else
-    char vptr_00[4];              // guest layout: no native vptr
-#endif
+    virtual char V_A8(PTRINT* out0, int* out1, int a, int b, int c, int d, char e, int f); // +0xA8
     void ToggleTownBell_5A3EE0();              // 0x5A3EE0
     void BackToWork_5A3E00();              // 0x5A3E00
     char pad_04[0x74 - 4];
     void** objs_74;               // +0x74 object pointer array indexed by entry word
     struct SGObjList* list_78;    // +0x78 owned objects (0x4E0A40)
-    char pad_7c[0x9c - 0x7c];
+    char pad_7c[PAD(0x9c - 0x7c, 64)];
     int f9c;                      // +0x9C interface loaded
     char pad_a0;
     unsigned char civ_a1;         // +0xA1 interface style (1..3)
@@ -40,13 +36,14 @@ struct SGPlayer {
              char pad_1c[0x10c - 0x1c]; float f10c;
              char pad_110[0x148 - 0x110]; float f148;
              char pad_14c[0x17c - 0x14c]; float f17c; }* attr_a8; // +0xA8
-    char pad_ac[0x155 - 0xac];
+    char pad_ac[PAD(0x155 - 0xac, 173)];
     unsigned char b155;           // +0x155 interface set
-    char pad_156[0x158 - 0x156];
+    char pad_156[PAD(0x158 - 0x156, 2)];
     struct { int f0; int id_4; }* color_158; // +0x158 player colour (+4 = colour index, 0x4E1060)
-    char pad_15c[0x1a4 - 0x15c];
+    char pad_15c[PAD(0x1a4 - 0x15c, 80)];
     PTRINT id_1a4;                   // +0x1A4
-    struct SGSelObj* grp_1a8[41]; // +0x1A8 selected objects
+    struct SGSelObj* grp_1a8[40]; // +0x1A8 selected objects
+    char pad_248[4];
     int val_24c;                  // +0x24C selection count
     char pad_250[0x102c - 0x250];
     class TB5Tech* tech_102c;     // +0x102C tech tree (0x4E6C30)
@@ -82,19 +79,19 @@ struct SRec1224 {
 
 // Objects fetched through SGPlayer::objs_74 by 0x4E68A0.
 struct SEntry68A0 {
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 24)];
     short f_c;                    // +0xC
     short f_e;                    // +0xE
     short id_10;                  // +0x10
-    char pad_12[0x5a - 0x12];
+    char pad_12[PAD(0x5a - 0x12, 108)];
     unsigned char b5a;            // +0x5A
     char pad_5b[0x97 - 0x5b];
     unsigned char type_97;        // +0x97
-    char pad_98[0xac - 0x98];
+    char pad_98[PAD(0xac - 0x98, 28)];
     int f_ac;                     // +0xAC
-    char pad_b0[0x182 - 0xb0];
+    char pad_b0[PAD(0x182 - 0xb0, 266)];
     unsigned char id_182;         // +0x182
-    char pad_183[0x1c2 - 0x183];
+    char pad_183[PAD(0x1c2 - 0x183, 79)];
     short f1c2;                   // +0x1C2
 };
 
@@ -131,10 +128,7 @@ class SGObj { public: char Stance_4AD440(int index); char pad[PAD(0x84, 152)]; S
     char pad_a3[PAD(0x154 - 0xa3, 189)]; char b154; char pad_155[PAD(0x158 - 0x155, 3)];
     struct { int f0; int id_4; }* color_158;   // +0x158 player colour (+4 = colour index)
     char pad_15c[PAD(0xa1c - 0x15c, 2412)]; short sa1c; char pad_a1e[PAD(0x166c - 0xa1e, 3170)]; float f166c; float f1670; };
-struct SGGameData { char pad[PAD(0x8ea8, 36920)]; short count_8ea8; char pad_8eaa[PAD(0x8ecd - 0x8eaa, 47)]; unsigned char b8ecd; unsigned char b8ece; };
 class SGCiv { public: char* Name_520030(); };
-// Player records at SGGameData+0 (stride 0x1A0), used by 0x4E1E10.
-struct SGPlyRec { char pad[0x8c]; char active_8c; char pad_8d[0xb0 - 0x8d]; SGCiv* civ_b0; char pad_b4[0xd9 - 0xb4]; unsigned char terr_d9; char pad_da[0x1a0 - 0xda]; };
 
 class SGObjMgr {
 public:
@@ -152,29 +146,24 @@ public:
 };
 // The player's selected object as 0x4DF6B0 reads it.
 struct SGSelMaster {
-#ifndef MATCHED_NATIVE
     VS4(s0) VS4(s1) VS4(s2)
     virtual void V_30(int a);     // +0x30
-#else
-    char vptr_00[4];              // guest layout: no native vptr
-#endif
     char type_4;                  // +0x04
-    char pad_05[0x10 - 0x05];
+    char pad_05[PAD(0x10 - 0x05, 19)];
     short id_10;                  // +0x10 (0x54 = market, 0x4E1850)
     char pad_12[0x16 - 0x12];
     short id_16;                  // +0x16 class (0x4E4CE0)
-    char pad_18[0x30 - 0x18];
+    char pad_18[PAD(0x30 - 0x18, 44)];
     unsigned char b30;            // +0x30 (0x4E6C30)
-    char pad_31[0x97 - 0x31];
+    char pad_31[PAD(0x97 - 0x31, 118)];
     unsigned char type_97;        // +0x97
-    char pad_98[0x200 - 0x98];
+    char pad_98[PAD(0x200 - 0x98, 448)];
     char b200;                    // +0x200
 };
-struct SGOrder { char pad[0x169]; unsigned char stance_169; };  // 0x52BDA0 record
+struct SGOrder { char pad[PAD(0x169, 397)]; unsigned char stance_169; };  // 0x52BDA0 record
 struct SGSelObj;
 struct SGSelList { SGSelObj** items; int count; };
 struct SGSelObj {
-#ifndef MATCHED_NATIVE
     VS4(s00) VS4(s01) VS4(s02) VS4(s03) VS4(s04) VS4(s05) VS4(s06) VS4(s07) VS4(s08) VS4(s09)
     VS4(s10) VS4(s11) VS4(s12) VS4(s13) VS4(s14) VS4(s15) VS4(s16) VS4(s17) VS4(s18) VS4(s19)
     VS4(s20) VS4(s21) VS4(s22) VS4(s23) VS4(s24) VS4(s25) VS4(s26) VS4(s27) VS4(s28) VS4(s29)
@@ -185,25 +174,22 @@ struct SGSelObj {
     virtual int V_2D8();          // +0x2D8
     VS4(u00) VS4(u01) VS4(u02) VS4(u03) VS4(u04) VS4(u05) VS4(u06) VS4(u07) VS4(u08)
     virtual void V_36C(short* a, short* b, short* c, int d, int e);  // +0x36C
-#else
-    void* vptr;
-#endif
     SGOrder* M_52BDA0();          // 0x52BDA0
     int HasGroup_52C040();               // 0x52C040
     int f4;                       // +0x04
     SGSelMaster* master_8;        // +0x08
     void* owner_c;                // +0x0C
-    char pad_10[0x24 - 0x10];
+    char pad_10[PAD(0x24 - 0x10, 40)];
     struct SGSelList* list_24;  // +0x24 {items, count}
     char pad_28[0x48 - 0x28];
     unsigned char b48;            // +0x48 state (0x4E6C30)
-    char pad_49[0x184 - 0x49];
+    char pad_49[PAD(0x184 - 0x49, 415)];
     unsigned char b184;           // +0x184
-    char pad_185[0x1dc - 0x185];
+    char pad_185[PAD(0x1dc - 0x185, 127)];
     struct { short type; short count; }* queue_1dc;  // +0x1DC (0x4E6C30)
     char pad_1e0[0x1e2 - 0x1e0];
     short queue_n_1e2;            // +0x1E2
-    char pad_1e4[0x1fc - 0x1e4];
+    char pad_1e4[PAD(0x1fc - 0x1e4, 28)];
     int f1fc;                     // +0x1FC
     int f200;                     // +0x200
     int f204;                     // +0x204
@@ -223,7 +209,7 @@ public:
     char pad_1c[0x24 - 0x1c];
     float speed_24;               // +0x24 game speed (0x4E3140)
     char pad_28[PAD(0x34 - 0x28, 16)];
-    SGGameData* data_34;          // +0x34
+    class RGE_Map* data_34;       // +0x34
     char pad_38[PAD(0x48 - 0x38, 32)];
     short count_48;               // +0x48
     char pad_4a[0x4c - 0x4a];
@@ -283,7 +269,6 @@ public:
     void SelectRadio_4AF870();
     void Clear_4B2AD0();
     void AddText_4B2910(PTRINT a, int b);
-    int M_4B28B0(int a);
     void SetWorld_5D40C0(void* p);
     void SetPlayer_4441C0(void* p);
     void SetPlayer_5A70E0(void* p);
@@ -302,14 +287,10 @@ public:
     unsigned char Get_5A7940();
     char* Get_4A2060();           // 0x4A2060 panel name (+0x1C)
     int M_4B2A90();               // 0x4B2A90 (the +0x1124 list)
-    char pad_04[0x38 - 4];
+    char pad_04[PAD(0x38 - 4, 68)];
     int f38;                      // +0x38
-    char pad_3c[0x6c - 0x3c];
+    char pad_3c[PAD(0x6c - 0x3c, 92)];
     int active_6c;                      // +0x6C active
-    char pad_70[0xf8 - 0x70];
-    void* child_f8;               // +0xF8 child panel
-    void* field_fc;               // +0xFC
-    TListPanel* row_owner_100;              // +0x100 row owner
 };
 
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
@@ -498,179 +479,19 @@ public:
     short SetupButton_4DFF50(PTRINT a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, PTRINT a10, PTRINT a11, int a12);
     void M_4E8570();
 
-    int f_7e4;  // +0x7E4
-    int f_7e8;  // +0x7E8
-    int f_7ec;  // +0x7EC
-    int f_7f0[5];  // +0x7F0
-    int f_804[5];  // +0x804
-    char pad_818[0x14];
-    int mode_82c;                 // +0x82C map mode (0x4E34C0)
-    int arr_830[250];             // +0x830 reset table (1000 bytes)
-    int field_c18;                // +0xC18
-    int arr_c1c[250];             // +0xC1C reset table (1000 bytes)
-    int field_1004;               // +0x1004
-    TShape* shape_1008;     // +0x1008 background shape (0x4E1AC0)
-    TShape* shape_100c;     // +0x100C
-    char pad_1010[0x1014 - 0x1010];
-    TShape* shape_1014;     // +0x1014
-    TShape* shape_1018;     // +0x1018
-    TShape* shape_101c;                // +0x101C
-    TShape* research_shape_1020;                    // +0x1020 research button shape (0x4E6C30)
-    TShape* train_shape_1024;                    // +0x1024 train button shape
-    int arr_1028[6];              // +0x1028 (0x4E68A0 button index table)
-    TShape* btn_bg_shape_1040;                    // +0x1040 button background shape
-    TShape* flashShape_1044;       // +0x1044 (0x4E6480 button value)
-    char pad_1048[0x104c - 0x1048];
-    TShape* shape_104c;                // +0x104C (0x4E4CE0 button shape)
-    TShape* shape_1050;     // +0x1050 overlay shape (0x4E1AC0)
-    TShape* shape_1054;     // +0x1054 ovl2.shp score-row icons (0x4E03B0)
-    TShape* shape_1058;     // +0x1058 button shapes for 800 wide
-    TShape* shape_105c;     // +0x105C 1024
-    TShape* shape_1060;     // +0x1060 1280
-    SGPnl* view_1064;         // +0x1064
-    SGPnl* map_1068;          // +0x1068
-    SGPnl* pnl_106c;          // +0x106C
-    SGPnl* pnl_1070;          // +0x1070
-    TRIBE_Panel_Button* btn_1074[29];  // +0x1074
-    TRIBE_Panel_Button* pnl_10e8;      // +0x10E8
-    SGPnl* pnl_10ec;          // +0x10EC
-    TRIBE_Panel_Button* pnl_10f0;      // +0x10F0
-    TRIBE_Panel_Button* pnl_10f4;
-    TRIBE_Panel_Button* pnl_10f8;
-    TRIBE_Panel_Button* pnl_10fc;
-    TRIBE_Panel_Button* pnl_1100;
-    TRIBE_Panel_Button* pnl_1104;
-    char pad_1108_2[0x4];
-    TShape *shape_110c;  // +0x110C aka f_110c
-    int f_1110;  // +0x1110
-    char pad_1114[0x4];
-    SGPnl* pnl_1118;          // +0x1118
-    SGPnl* pnl_111c;          // +0x111C
-    SGPnl* pnl_1120;          // +0x1120
-    TRIBE_Panel_Button* pnl_1124;      // +0x1124
-    SGPnl* pnl_1128;          // +0x1128
-    char pad_112c[0x1130 - 0x112c];
-    SGPnl* pnl_1130;          // +0x1130
-    SGPnl* pnl_1134;          // +0x1134
-    SGPnl* pnl_1138;          // +0x1138 (0x4E84C0)
-    SGPnl* pnl_113c[10];      // +0x113C player score rows (0x4E0110)
-    SGPnl* pnl_1164;
-    SGPnl* pnl_1168;
-    SGPnl* pnl_116c;
-    SGPnl* pnl_1170;
-    SGPnl* pnl_1174;
-    SGPnl* pnl_1178;
-    SGPnl* chat_117c[8];          // +0x117C chat lines (0x4E82B0)
-    int chat_n_119c;              // +0x119C chat line count
-    SGOverlay_11A0* ovl_11a0;     // +0x11A0 (0x4DF1A0)
-    SGPnl* pnl_11a4;          // +0x11A4 (0x4DF830 age/attr label)
-    SGPnl* pnl_11a8;          // +0x11A8
-    SGPnl* pnl_11ac;          // +0x11AC (0x4E30C0)
-    union {
-        SGPnl* rows_11b0[15];     // +0x11B0 unit-count rows, filled from [14] down (0x4E0A40)
-        struct { char pad_11b0[0x11e8 - 0x11b0]; int f11e8; };  // +0x11E8
-    };
-    char pad_11ec[0x11f4 - 0x11ec];
-    SGPnl* pnl_11f4[3];       // +0x11F4
-    SGGame* game_1200;        // +0x1200
-    unsigned interval_1204;       // +0x1204
-    unsigned last_1208;           // +0x1208
-    unsigned interval_120c;       // +0x120C
-    unsigned last_1210;           // +0x1210
-    PTRINT player_1214;              // +0x1214
-    short val_1218;               // +0x1218
-    char pad_121a[0x121c - 0x121a];
-    SRec1224* records_121c;              // +0x121C record list (0x4E6C30)
-    SRec1224* records_1220;              // +0x1220 record list (0x4DCBF0)
-    SRec1224* records_1224;              // +0x1224 record list (0x4E68A0)
-    char pad_1228[0x122c - 0x1228];
-    short count_122c;             // +0x122C
-    short count_122e;             // +0x122E (+0x1220 count)
-    short count_1230;             // +0x1230 (+0x121C count)
-    short f_1232;  // +0x1232
-    short f_1234;  // +0x1234
-    char pad_1236[0x92];
-    unsigned interval_12c8;       // +0x12C8 terrain-music check interval
-    unsigned last_12cc;           // +0x12CC
-    int playing_12d0;             // +0x12D0
-    unsigned start_12d4;          // +0x12D4
-    int tip_x_12d8;               // +0x12D8
-    int tip_y_12dc;               // +0x12DC
-    unsigned tip_time_12e0;       // +0x12E0
-    int tip_shown_12e4;           // +0x12E4
-    void* help_obj_12e8;          // +0x12E8 panel under the cursor
-    int help_12ec;                // +0x12EC
-    int help_12f0;                // +0x12F0
-    int help_mode_12f4;           // +0x12F4
-    int help_id_12f8;             // +0x12F8
-    int help_12fc;                // +0x12FC
-    int help_page_1300;           // +0x1300
-    int help_1304;                // +0x1304
-    char help_text_1308[0x400];   // +0x1308
-    int f1708;                    // +0x1708
-    int civ_170c;                 // +0x170C interface style in use
-    int width_1710;               // +0x1710 screen width it was built for
-    unsigned time_1714;           // +0x1714
-    int pending_1718;             // +0x1718
-    int chat_shown_171c;          // +0x171C chat lines in use (0x4DC860)
-    unsigned interval_1720;       // +0x1720
-    unsigned last_1724;           // +0x1724
-    int f_1728;  // +0x1728
-    unsigned long f_172c;  // +0x172C
-    int f1730;                    // +0x1730
-    int mapmode_1734;             // +0x1734 (0x4E34C0)
-    int f_1738;  // +0x1738
-    int f_173c;  // +0x173C
-    int f_1740;  // +0x1740
-    int f_1744;  // +0x1744
-    int f_1748;  // +0x1748
-    int f_174c;  // +0x174C
-    int f_1750;  // +0x1750
-    int f_1754;  // +0x1754
-    int f_1758;  // +0x1758
-    int cheat_len_175c;           // +0x175C typed cheat length (0x4DCBF0)
-    char cheat_1760[0x34];        // +0x1760 typed cheat text
-    int f1794;                    // +0x1794
-    unsigned interval_1798;       // +0x1798
-    unsigned last_179c;           // +0x179C
-    int f17a0;                    // +0x17A0
-    int over_17a4;                // +0x17A4
-    int won_17a8;                 // +0x17A8
-    SGSound* sound_17ac;      // +0x17AC
-    unsigned time_17b0;           // +0x17B0 last speed change (0x4E3140)
-    unsigned time_17b4;           // +0x17B4 last 0x4E3850 run
-    char f17b8;                   // +0x17B8 (0x4DB730: run 0x4E6430)
-    char pad_17b9[0x17bc - 0x17b9];
-    unsigned last_toggle_17bc;               // +0x17BC last 0x4E6430 toggle
-    unsigned flash_17c0;          // +0x17C0 last button flash (0x4E6480)
-    PTRINT f17c4;                    // +0x17C4
-    int chat_end_17c8;            // +0x17C8 scrolled to the end (0x4E82B0)
-    int chat_reset_17cc;          // +0x17CC
-    char pad_17d0[0x17d4 - 0x17d0];
-    int chat_last_17d4;           // +0x17D4 newest chat line
-    int f_17d8;  // +0x17D8
-    int f_17dc;  // +0x17DC
-    int chat_pos_17e0;            // +0x17E0 first shown chat line
-    unsigned char chat_jump_17e4; // +0x17E4
-    char pad_17E5[0x3];
-    int f_17e8;  // +0x17E8
-    int last_idle_vill_17ec;                    // +0x17EC last idle villager id (0x4E7A80)
-    int last_idle_mil_17f0;                    // +0x17F0 last idle military id (0x4E7CA0)
-    int f_17f4;  // +0x17F4
-    char f_17f8;  // +0x17F8
-    unsigned char field_17f9;   // +0x17F9
-    unsigned char field_17fa;   // +0x17FA
-    char pad_17FB[0x1];
-    int f_17fc;  // +0x17FC
-    unsigned long f_1800;  // +0x1800
-    int track_1804;               // +0x1804 terrain music track id
-    int f_1808;  // +0x1808
-    unsigned char f_180c;  // +0x180C
-    unsigned char f_180d;  // +0x180D
-    unsigned char f_180e;  // +0x180E
-    char pad_180F[0x5];
-    int f1814;                    // +0x1814
-    int f1818;                    // +0x1818
+#define GS_VIEW SGPnl
+#define GS_MAP SGPnl
+#define GS_PNL SGPnl
+#define GS_BTN TRIBE_Panel_Button
+#define GS_BTN_10EC SGPnl
+#define GS_PNL_1124 TRIBE_Panel_Button
+#define GS_TIM SGPnl
+#define GS_OVL SGOverlay_11A0
+#define GS_TXT SGPnl
+#define GS_WORLD SGGame
+#define GS_SOUND SGSound
+#define GS_MSG SGPnl
+#include "ui/game_screen_fields.inc"
     TRIBE_Screen_Game* D_4D9AF0(int flags);   // 0x4D9AF0 scalar deleting dtor
     void RefreshHelp_4DA260();    // re-apply the button help strings
     void Hook_4DA4A0(int a1);
