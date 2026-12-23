@@ -4240,3 +4240,29 @@ More from agent B's second pool (0x48D580, 0x48D680, 0x5680B0, 0x4915B0, 0x44A44
 - (agent D, round 2) For joint searches, compile 16 candidate files per cl.exe run (`match.compile_tus` with `out_dir`) and
   score each obj: most of a single match.py run is wine startup. Print the best result, not the end of the log: a match
   sat unread for an hour here.
+- (agent E: xaudio_kernels, diam_map, tribe_player, tu_591BC0, scr_multim, rge_victory_conditions, tribe_building_object, ...)
+  **Which constructor stores belong to a member decides their order (0x52C930, 0x52CB90, 0x52CD90, 2 -> 0 each).** Stores
+  of an inline-constructed member go through the member's address; C2 cannot tell them from the stores through `this`
+  and chains the two groups in the scheduler. Print the priorities with `sched.sh`: a plain store that ties with, or
+  beats, a later `xor reg,reg` is in the wrong group. The original had the fields *before* the odd store in a member
+  (+0x214..+0x238, init list), not the odd store itself, which five waves of sub-object splits had tried.
+- Drop the pointer, index and count locals together (0x5D1B90/0x5D1C80/0x5D1D70, 5/5/3 -> 0; 0x445270, 41 -> 0):
+  `player->attributes[item->attr]` and `world->player_count` at each use. Every single removal ties or is worse.
+- A status flag set in the arm and tested after the `if` or loop, as an extra block that C2 threads away late:
+  0x594C40, 0x5C42D0, 0x43A0C0, 0x593D50 (-> 0) and 0x5DF370 (25 -> 10, replaces the `(elapsed = 0, 1)` comma trick).
+- `if (fade >= 100) { field = 2; level = fade; } else level = fade;`: the assignment in both arms, not once after
+  them (0x501F70, 85 -> 0). The same value assigned again in the other switch arms raises its priority (0x550600, 50 -> 0).
+- A call result in its own int before the test gives the extra vptr copy (0x46FA60, 11 -> 0); `sel ? sel : other` with the
+  member read twice, for both text picks at once, not `t = sel; if (!t) t = other;` (0x4AFAC0, 21 -> 0).
+- Counters: one variable for several loops was right in 0x593D50 and wrong in 0x59BC60; put it in the grid.
+- Cross-jumps over many `Call(); return 0;` exits: search return / break / shared exit for all sites together (0x403A40, 8 -> 0
+  after 275 compiles; 0x404850, 12 -> 5).
+- Check that a grid starts from the checkout body: a mirror that still holds the previous run's last variant makes the
+  replacement a no-op, and every option then scores the same number.
+- A search hit that is illegal can still name the cause. 0x4BA6E0 (4 -> 0): the joint search's 3 allocated each node twice
+  (rejected), but showed that the rest falls into place once `tail` is not a copy of `nn`; the legal form of that,
+  `tail->next = New(); .. tail = tail->next;` with `tail = head` *after* the head stores, matches. Each half alone was 8 or 4.
+- x87 corner blocks (0x532030, 101 -> 40): write the points out plainly in corner order with the world position in locals.
+  Which reads are locals and which are members decides what C2 merges: equal values stay separate when spelled differently.
+- A second `if (t)` after `if (t) d = ..; else d = ..;` keeps d in its home and is threaded away (0x46C770, 40 -> 0,
+  together with early `return 0` guards and the slot array in a local; the joint grid from the 24 body hit after 67 compiles).
