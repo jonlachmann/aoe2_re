@@ -55,13 +55,6 @@ public:
     virtual void V_1C(); virtual void V_20(); virtual void V_24();
     virtual unsigned char Test_28(PTRINT id);
 };
-struct C_vt61DA40_UpdOwner {
-    char pad_00[PAD(0x18, 48)];
-    PTRINT id_18;
-    PTRINT id_1c;
-    PTRINT field_20;
-};
-
 class C_vt61DA40_Upd {
 public:
     virtual void V_00(); virtual void V_04(); virtual void V_08(); virtual void V_0C();
@@ -510,7 +503,7 @@ int RGE_Animated_Object::Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a
     if (!sprite_list_18) {
         sprite_list_18 = (C_vt61DA40_UpdTgt*)((RGE_Static_Object*)this)->NewSprite_238();
         sprite_10 = 0;
-        ((RGE_Static_Object*)this)->SetGraphic_52A380(((PTRINT)((RGE_Animated_Object*)master_08)->sprite_list_18));
+        ((RGE_Static_Object*)this)->SetGraphic_52A380((PTRINT)master_08->standing_graphic_18);
     }
     return 1;
 }
@@ -536,22 +529,22 @@ unsigned char RGE_Animated_Object::Update_41A2C0()
         }
         break;
     case 3:
-        if (master_08->field_20 == 0)
+        if (master_08->dying_graphic_20 == 0)
             ((C_vt61DA40_Upd*)this)->SetState_64(5);
         else
             ((C_vt61DA40_Upd*)this)->SetState_64(4);
         break;
     }
     sprite_list_18->Set_08(((RGE_Player*)owner_0c)->world_8c->delta_sec_a8, field_a4);
-    if (master_08->id_1c) {
-        if ((PTRINT)sprite_10 == master_08->id_18) {
+    if (master_08->standing_graphic2_1c) {
+        if ((PTRINT)sprite_10 == (PTRINT)master_08->standing_graphic_18) {
             if (sprite_list_18->Test_28((PTRINT)sprite_10) && rand_5FCA45() > 0x3fff) {
-                ((C_vt61DA40_Upd*)this)->Target_40(master_08->id_1c);
+                ((C_vt61DA40_Upd*)this)->Target_40((PTRINT)master_08->standing_graphic2_1c);
                 return r;
             }
-        } else if ((PTRINT)sprite_10 == master_08->id_1c) {
+        } else if ((PTRINT)sprite_10 == (PTRINT)master_08->standing_graphic2_1c) {
             if (sprite_list_18->Test_28((PTRINT)sprite_10) && rand_5FCA45() > 0x3fff)
-                ((C_vt61DA40_Upd*)this)->Target_40(master_08->id_18);
+                ((C_vt61DA40_Upd*)this)->Target_40((PTRINT)master_08->standing_graphic_18);
         }
     }
     return r;

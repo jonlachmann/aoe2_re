@@ -59,6 +59,14 @@ static void PrintPlayers(RGE_Game_World* w)
             printf(" %g", p->attrs[k]);
         printf("\n");
     }
+    if (Env("AOE_TEST_VIEW", 0) && w->player_count_48 > 1) {   // where the human player's objects stand
+        S622368List* l = w->players_4c[1]->list_78;
+        for (int i = 0; i < l->count; i++) {
+            RGE_Static_Object* o = (RGE_Static_Object*)l->items[i];
+            printf("world test:   object %d state %d at %g %g %g, %s a tile\n", o->master_08->id_10, o->object_state_48,
+                   o->world_x_38, o->world_y_3c, o->world_z_40, o->tile_1c ? "on" : "without");
+        }
+    }
 }
 
 // the two views as the game screen makes them (0x4D70C0) and places them at 800 x 600 (0x4DA9A0)
