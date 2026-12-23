@@ -1219,11 +1219,12 @@ void __cdecl Append_4BAF80(char** out, char* s)
 
 // 2026-12-23 wave 12 (97 -> 43): the unit part is under its own `if (mode != 1)`. The tech paths then skip it, `o`
 // is not threaded any more and stays in esi, and every register and frame slot matches up to 0x4BB46B.
-// Left, only cross-jumping and block order: the original has the add-run code in the "b" arm with "i" jumping back
-// to it (ours moves it behind "i"), one shared "<invalid tag>" tail per register (attack/range/garrison go on into
-// the "<unknown tag>" one; hp/piercearmor) and no merge of the hp / piercearmor sprintf tails. `inTag = 0` in each
-// arm gives the shared invalid tails but merges the sprintf ones (84..96); own copies of the add-run code put `cur`
-// into ebx instead of `style` (194); `continue`, inline helpers, goto per case: no gain (~3000 bodies).
+// 2026-12-23 wave 12, agent I (43 -> 17): a `for` over src, and the "armor" <invalid tag> arm and the <unknown tag>
+// arm clear inTag and `continue` themselves. That keeps the hp / piercearmor sprintf tails apart and gives the shared
+// invalid tails. Left: the add-run code sits after "i" (original: in "b", right after `style = 1`), and the "attack"
+// invalid arm does not run on into the <unknown tag> one. Only a separate copy of the add-run code in each arm
+// puts it in "b", but then `cur` (prio -190) outranks `style` for ebx (144..157). Case order in the two
+// switches (random sample of ~2000 with the other choices): no effect on it.
 WIP_FUNC(0x4BAFB0)
 int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {
@@ -1347,8 +1348,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     head->pos = 0;
     head->style = 0;
     head->next = 0;
-    char* p = src;
-    while (*p != 0) {
+    for (char* p = src; *p != 0; p = mbsinc_5FF5E6(p)) {
         if (*p == '<') {
             for (i = 0; i < 0x80; i++)
                 ((int*)tag)[i] = 0;
@@ -1434,6 +1434,8 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                     Append_4BAF80(&out, num);
                 } else {
                     Append_4BAF80(&out, "<invalid tag>");
+                    inTag = 0;
+                    continue;
                 }
             } else if (mbsicmp_5FF828(tag, "piercearmor") == 0) {
                 if (mode == 0 && obj != 0) {
@@ -1480,6 +1482,8 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 cur = cur->next;
             } else if (mbsicmp_5FF828(tag, "i") != 0) {
                 Append_4BAF80(&out, "<unknown tag>");
+                inTag = 0;
+                continue;
             } else {
                 switch (style) {
                 case 0:
@@ -1505,7 +1509,6 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
             if (mbslen_5FF6C5(tag) < 0xfe)
                 mbsncat_5FD66E(tag, p, inTag);
         }
-        p = mbsinc_5FF5E6(p);
     }
     if (head->next == 0) {
         free_5F90B0(head);
