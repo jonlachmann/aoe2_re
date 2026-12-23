@@ -19,12 +19,13 @@ struct List55FA40 {
     int AddUnique_568000(int v);
     int* At_56F940(int i);
     // Inlined form of 0x56F940.
-    int& Ref(int i)
+    int* At(int i)
     {
         if (i > cap - 1)
             Grow(i + 1);
-        return data[i];
+        return &data[i];
     }
+    int& Ref(int i) { return *At(i); }
     void Remove(int v)
     {
         int i = 0;
@@ -37,13 +38,13 @@ struct List55FA40 {
                 count = 0;
         }
     }
-    int Contains(int v)
+    int Contains(const int& v)   // as 0x567FC0
     {
         for (int k = 0; k < count && k < cap; k++)
             if (data[k] == v) return 1;
         return 0;
     }
-    void Grow(int n)
+    void Resize(int n)
     {
         int nc;
         if (n < cap)
@@ -58,6 +59,7 @@ struct List55FA40 {
         data = p;
         cap = nc;
     }
+    void Grow(int n) { Resize(n); }
     void AddInline(int v)
     {
         if (Contains(v)) return;
