@@ -782,7 +782,9 @@ void TRIBE_Screen_Multimedia::BuildCustom_501EB0()
 
 #ifndef MATCHED_NATIVE
 // wave 6 2026-12-21 (blk 86 -> 85): the first SelectObject's DC as a named argument local (D5 argloc.py).
-WIP_FUNC(0x501F70)
+// 2026-12-23 wave 11: MATCH (blk 85 -> 0): `level` set in both arms of the last loop's >= 100 test (the copy after the
+// compare), and the wave 6 DC local dropped again.
+MATCH_FUNC(0x501F70)
 void TRIBE_Screen_Multimedia::DrawSequence_501F70()
 {
     T501EB0Node* node;
@@ -825,8 +827,7 @@ void TRIBE_Screen_Multimedia::DrawSequence_501F70()
                         default: font = 0xf; break;
                         }
                         void* fh = *(void**)g_game_6645c4->Font_41F6A0(font);
-                        void* dc = render_area_20->DC_38;
-                        void* old = SelectObject(dc, fh);
+                        void* old = SelectObject(render_area_20->DC_38, fh);
                         SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
                         DrawTextA(render_area_20->DC_38, (const char*)d->text_28, -1, r, 0x10);
                         SelectObject(render_area_20->DC_38, old);
@@ -942,9 +943,12 @@ void TRIBE_Screen_Multimedia::DrawSequence_501F70()
                 field_b60[2] = x1;
             if (field_b60[3] == -1 || y1 > field_b60[3])
                 field_b60[3] = y1;
-            if (d->fade_34 >= 100)
+            if (d->fade_34 >= 100) {
                 d->field_08 = 2;
-            level = d->fade_34;
+                level = d->fade_34;
+            } else {
+                level = d->fade_34;
+            }
         }
     }
     if (level >= 100) {
