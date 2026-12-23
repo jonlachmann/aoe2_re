@@ -3780,6 +3780,10 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
 // this set. The a84[1] arm's `if (sel == 0) sel = 8; else sel--;` gives 156 but turns 0x51A2E0's spill reloads round.
 // `(float)world_eb4->scn_6c->view_y_61f4` without AcVY is the original's fild, but shifts the eax / ecx / edx rotation
 // (166). Case 3's layout: 15 spellings of the name test, all the same.
+// 2026-12-23 wave 12, second agent (159, unchanged): case 3's order in the original (name loop, code 3/4 arm, `sel--` arm, all
+// after the `sel = 8` jump) fits a layout with the code 3/4 arm first, as `if (code != 0) {3/4 arm} else {..}` gives,
+// whose [code 0 .. `sel = 8`] run was then moved up. That form alone has 230 instead of 308 different instructions
+// with [esp+X] masked, but blk 161 to 164. About 1300 bodies (name test x arm order x loop form) never moved the run.
 WIP_FUNC(0x50A8A0)
 int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
 {

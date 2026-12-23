@@ -859,6 +859,8 @@ void RGE_Unit_Group::M_488900()
 // 2026-12-23 wave 12 (126): the lone d2.z copy needs an inline that changes its z parameter (`z *= z`). A float z gives no
 // copy, a Vector3 by value gives the original's frame (0x1bc) and the int copy, but copies x and y too. 5000 bodies,
 // statement orders included. Lower blk (112, 117) only by sharing d2.z * d2.z, which the original computes again.
+// 2026-12-23 wave 12, second agent (126, unchanged): 393 more magnitude inlines (13 bodies x 7 parameter kinds, alone and at
+// all four sites): 125 with 38 instead of 28 really different instructions, so not taken.
 WIP_FUNC(0x488930)
 int RGE_Unit_Group::M_488930(int a, int b)
 {

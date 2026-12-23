@@ -2835,6 +2835,9 @@ static inline int Top_455D00(TribeTechHelpScreen* s, int i, int cur)
 // loop). Setting both t and b before the loop's break gives the original's
 // lea before `t < 0`, but then loses the ebp copy of the start index; no body
 // had both.
+// 2026-12-23 wave 12 (12, unchanged): written blind, same logic as below. About 10000 bodies. A helper returning a found
+// flag gives the original's zero register, but the lower scores (10) dropped the `t < 0` test. `hi = 0` first has the
+// original's block structure (two -1 arms) at 21.
 WIP_FUNC(0x455D00)
 void TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -4074,6 +4077,10 @@ void TribeTechHelpScreen::DrawLines_458120()
 // gives 280. The connectors use x + w / 2 and x + w / 2 + 1 as plain expressions: a centre named before the arms
 // gives edi / ebx but a different body. Line and frame helpers, next/item instead of old/item, operand orders: worse
 // or no effect (~6500 bodies).
+// 2026-12-23 wave 12 (398, unchanged): written blind, same logic as below. The original recomputes x - 2, x - 1 and
+// x + w + 2 at each FillRect but keeps y - 2 and bottom + 1 in slots. Every form with x as a named variable, struct
+// member, array element, reference or inline parameter shares them; only x as a sum of two named parts recomputes
+// (section 2), and the parts then take registers. About 6000 bodies, best 396 (noise).
 WIP_FUNC(0x458960)
 void TribeTechHelpScreen::DrawHighlight_458960()
 {
@@ -4437,6 +4444,9 @@ done:
 // helpers, hit-test helpers and every order of x0 / y0 / x1 / y1: ~10000
 // bodies, best 68 (y1 declared before x0, y flag zeroed before the cell test,
 // y tested first in loop 1), which is not nearer to the original's layout.
+// 2026-12-23 wave 12 (75, unchanged): the row return does include the rows base ([esp+14] after four pops is [esp+24]).
+// In the original ebp only holds split temps and loop 2's row pointer is coloured before x0 / y0 (eax, loop 1's in
+// edx). About 1700 more bodies (point by struct or pointer, range and point-in-box inlines): nothing below 75.
 WIP_FUNC(0x4596A0)
 int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 {

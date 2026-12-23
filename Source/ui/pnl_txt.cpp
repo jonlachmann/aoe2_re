@@ -935,6 +935,8 @@ int TInputPanel::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
 // (`xor esi,esi` lives on to the a2 test). prioscan: hdc coloured last gives 39. ~9000 more bodies (declaration
 // order, zero order, exits, separate `i` for the second loop, dllimport GDI calls): nothing below 53.
 extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
+// 2026-12-23 wave 12 (53, unchanged): 1587 joint bodies (measure and break-test inlines, font select, dbcs, hdc and
+// walk-back loop forms): nothing below 53.
 WIP_FUNC(0x4BA810)
 int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
 {
