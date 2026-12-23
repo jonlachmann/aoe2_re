@@ -1126,6 +1126,9 @@ void RGE_RMM_Script_Module::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 // 2026-12-22 wave 8 (97 -> 88): case 6 as `if (if_depth > 0) {dec..} else error` (the original falls
 // into the `dec eax` path and jumps to the shared error print; cases 4/5 keep the error arm first, as in
 // the original). Left: cmd's colour (ralog prio -38 still takes ebp; the #2 web has w=1, never a register).
+// 2026-12-23 wave 10 (88 -> 69): one `return 1` for the remark block and the rest: the remark switch's
+// cases `break` and everything after it is the block's `else` (A10's gotoinl3 found it as the final
+// `return 1` jumping into the remark block's own `return 1`; the returns-in-cases form scores the same).
 WIP_FUNC(0x4C7900)
 char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
 {
@@ -1171,181 +1174,181 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
         switch (cmd->id_68) {
         case 0x45:
             remark_depth_28860++;
-            return 1;
+            break;
         case 0x46:
             remark_depth_28860--;
-            return 1;
-        }
-        return 1;
-    }
-
-    if (if_state_28868[if_depth_289f8] == 2) {
-        switch (cmd->id_68) {
-        case 9:
-            if (random_depth_2ef90 <= 0) {
-                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching start_random command");
-            } else {
-                sub_4378C0(g_rms_log_73fe44, "%s", text);
-                random_depth_2ef90--;
-            }
             break;
-        case 8:
-            if (random_depth_2ef90 <= 0) {
-                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching start_random command");
-            } else if (random_state_2f124[random_depth_2ef90] == 1) {
-                if (random_pct_2ef94[random_depth_2ef90] <= arg_int_2f7dc[0]) {
-                    sub_4378C0(g_rms_log_73fe44, "%s", text);
-                    random_state_2f124[random_depth_2ef90] = 2;
+        }
+    } else {
+
+        if (if_state_28868[if_depth_289f8] == 2) {
+            switch (cmd->id_68) {
+            case 9:
+                if (random_depth_2ef90 <= 0) {
+                    sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching start_random command");
                 } else {
-                    random_pct_2ef94[random_depth_2ef90] -= arg_int_2f7dc[0];
+                    sub_4378C0(g_rms_log_73fe44, "%s", text);
+                    random_depth_2ef90--;
                 }
-            } else {
-                random_state_2f124[random_depth_2ef90] = 3;
+                break;
+            case 8:
+                if (random_depth_2ef90 <= 0) {
+                    sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching start_random command");
+                } else if (random_state_2f124[random_depth_2ef90] == 1) {
+                    if (random_pct_2ef94[random_depth_2ef90] <= arg_int_2f7dc[0]) {
+                        sub_4378C0(g_rms_log_73fe44, "%s", text);
+                        random_state_2f124[random_depth_2ef90] = 2;
+                    } else {
+                        random_pct_2ef94[random_depth_2ef90] -= arg_int_2f7dc[0];
+                    }
+                } else {
+                    random_state_2f124[random_depth_2ef90] = 3;
+                }
+                break;
+            case 7:
+                random_depth_2ef90++;
+                random_pct_2ef94[random_depth_2ef90] = rand_5FCA45() * 100 / 32767;
+                random_state_2f124[random_depth_2ef90] = 1;
+                break;
             }
-            break;
-        case 7:
-            random_depth_2ef90++;
-            random_pct_2ef94[random_depth_2ef90] = rand_5FCA45() * 100 / 32767;
-            random_state_2f124[random_depth_2ef90] = 1;
-            break;
         }
-    }
 
-    int state = if_state_28868[if_depth_289f8];
-    char skipping = state != 2;
-    if (random_depth_2ef90 <= 0 || random_state_2f124[random_depth_2ef90] == 2) {
-        switch (cmd->id_68) {
-        case 3:
-            if_depth_289f8++;
-            if (skipping)
-                if_state_28868[if_depth_289f8] = 3;
-            else if (arg_cmd_2f97c[0] != 0)
-                if_state_28868[if_depth_289f8] = 2;
-            else
-                if_state_28868[if_depth_289f8] = 1;
-            break;
-        case 4:
-            if (if_depth_289f8 <= 0) {
-                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
-            } else if (state == 1) {
-                if (arg_cmd_2f97c[0] != 0) {
+        int state = if_state_28868[if_depth_289f8];
+        char skipping = state != 2;
+        if (random_depth_2ef90 <= 0 || random_state_2f124[random_depth_2ef90] == 2) {
+            switch (cmd->id_68) {
+            case 3:
+                if_depth_289f8++;
+                if (skipping)
+                    if_state_28868[if_depth_289f8] = 3;
+                else if (arg_cmd_2f97c[0] != 0)
+                    if_state_28868[if_depth_289f8] = 2;
+                else
+                    if_state_28868[if_depth_289f8] = 1;
+                break;
+            case 4:
+                if (if_depth_289f8 <= 0) {
+                    sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
+                } else if (state == 1) {
+                    if (arg_cmd_2f97c[0] != 0) {
+                        sub_4378C0(g_rms_log_73fe44, "%s", text);
+                        if_state_28868[if_depth_289f8] = 2;
+                    }
+                } else {
+                    if_state_28868[if_depth_289f8] = 3;
+                }
+                break;
+            case 5:
+                if (if_depth_289f8 <= 0) {
+                    sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
+                } else if (state == 1) {
                     sub_4378C0(g_rms_log_73fe44, "%s", text);
                     if_state_28868[if_depth_289f8] = 2;
+                } else {
+                    if_state_28868[if_depth_289f8] = 3;
                 }
-            } else {
-                if_state_28868[if_depth_289f8] = 3;
+                break;
+            case 6:
+                if (if_depth_289f8 > 0) {
+                    if_depth_289f8--;
+                    if (if_state_28868[if_depth_289f8] == 2)
+                        sub_4378C0(g_rms_log_73fe44, "%s", text);
+                } else {
+                    sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
+                }
+                break;
             }
-            break;
-        case 5:
-            if (if_depth_289f8 <= 0) {
-                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
-            } else if (state == 1) {
-                sub_4378C0(g_rms_log_73fe44, "%s", text);
-                if_state_28868[if_depth_289f8] = 2;
-            } else {
-                if_state_28868[if_depth_289f8] = 3;
-            }
-            break;
-        case 6:
-            if (if_depth_289f8 > 0) {
-                if_depth_289f8--;
-                if (if_state_28868[if_depth_289f8] == 2)
-                    sub_4378C0(g_rms_log_73fe44, "%s", text);
-            } else {
-                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
-            }
-            break;
         }
-    }
 
-    if (if_state_28868[if_depth_289f8] != 2)
-        return 1;
-    if (random_depth_2ef90 > 0 && random_state_2f124[random_depth_2ef90] != 2)
-        return 1;
+        if (if_state_28868[if_depth_289f8] != 2)
+            return 1;
+        if (random_depth_2ef90 > 0 && random_state_2f124[random_depth_2ef90] != 2)
+            return 1;
 
-    switch (cmd->id_68) {
-    case 0:
-        DefineLabel_4C7540(arg_str_2f7ec[0], 1, 0, 0, 0, 0, 0);
-        return 1;
-    case 2:
-        DefineLabel_4C7540(arg_str_2f7ec[0], 2, arg_int_2f7dc[1], 0, 0, 0, 0);
-        return 1;
-    case 0x45:
-        remark_depth_28860++;
-        return 1;
-    case 0x46:
-        sub_4378C0(g_rms_log_73fe44, "ERROR: end remark without begining remark");
-        return 1;
-    case 10:
-        ParseText_4C6E50(arg_str_2f7ec[0], 0);
-        return 1;
-    case 0x5c:
-        sub_5FCE14(path, (char*)"%s%s", g_game_6645c4->progInfo_24->dir_187b, arg_str_2f7ec[0]);
-        LoadScript_4C6DE0(arg_int_2f7dc[1], arg_str_2f7ec[0]);
-        return 1;
-    case 0x0b:
-    case 0x11:
-    case 0x22:
-    case 0x2a:
-    case 0x2f:
-    case 0x3e:
-    case 0x4f:
-        SetFrame_4C81C0(cmd->id_68);
-        return 1;
-    case 0x43:
-        if (in_brace_28864 == 0) {
-            in_brace_28864 = 1;
+        switch (cmd->id_68) {
+        case 0:
+            DefineLabel_4C7540(arg_str_2f7ec[0], 1, 0, 0, 0, 0, 0);
             return 1;
-        }
-        sub_4378C0(g_rms_log_73fe44, "ERROR: Braces can not be nested.");
-        return 1;
-    case 0x44:
-        if (in_brace_28864 != 0) {
-            in_brace_28864 = 0;
+        case 2:
+            DefineLabel_4C7540(arg_str_2f7ec[0], 2, arg_int_2f7dc[1], 0, 0, 0, 0);
             return 1;
-        }
-        sub_4378C0(g_rms_log_73fe44, "ERROR: Close Brace with no matching open brace.");
-        return 1;
-    case 0x5a:
-        g_game_6645c4->M_5BAEC0(arg_cmd_2f97c[0]->id_68);
-        return 1;
-    case 1:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-        break;
-    default:
-        switch (frame_2885c) {
+        case 0x45:
+            remark_depth_28860++;
+            break;
+        case 0x46:
+            sub_4378C0(g_rms_log_73fe44, "ERROR: end remark without begining remark");
+            return 1;
+        case 10:
+            ParseText_4C6E50(arg_str_2f7ec[0], 0);
+            return 1;
+        case 0x5c:
+            sub_5FCE14(path, (char*)"%s%s", g_game_6645c4->progInfo_24->dir_187b, arg_str_2f7ec[0]);
+            LoadScript_4C6DE0(arg_int_2f7dc[1], arg_str_2f7ec[0]);
+            return 1;
         case 0x0b:
-            ((RmsVt6239A8*)this)->Cmd10(cmd);
-            return 1;
         case 0x11:
-            ((RmsVt6239A8*)this)->Cmd14(cmd);
-            return 1;
         case 0x22:
-            ((RmsVt6239A8*)this)->Cmd1c(cmd);
-            return 1;
         case 0x2a:
-            ((RmsVt6239A8*)this)->Cmd18(cmd);
-            return 1;
         case 0x2f:
-            ((RmsVt6239A8*)this)->Cmd20(cmd);
-            return 1;
         case 0x3e:
-            ((RmsVt6239A8*)this)->Cmd24(cmd);
-            return 1;
         case 0x4f:
-            ((RmsVt6239A8*)this)->Cmd28(cmd);
+            SetFrame_4C81C0(cmd->id_68);
             return 1;
+        case 0x43:
+            if (in_brace_28864 == 0) {
+                in_brace_28864 = 1;
+                return 1;
+            }
+            sub_4378C0(g_rms_log_73fe44, "ERROR: Braces can not be nested.");
+            return 1;
+        case 0x44:
+            if (in_brace_28864 != 0) {
+                in_brace_28864 = 0;
+                return 1;
+            }
+            sub_4378C0(g_rms_log_73fe44, "ERROR: Close Brace with no matching open brace.");
+            return 1;
+        case 0x5a:
+            g_game_6645c4->M_5BAEC0(arg_cmd_2f97c[0]->id_68);
+            return 1;
+        case 1:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            break;
         default:
-            sub_4378C0(g_rms_log_73fe44, "ERROR: Command is not valid in this frame of referance.");
+            switch (frame_2885c) {
+            case 0x0b:
+                ((RmsVt6239A8*)this)->Cmd10(cmd);
+                return 1;
+            case 0x11:
+                ((RmsVt6239A8*)this)->Cmd14(cmd);
+                return 1;
+            case 0x22:
+                ((RmsVt6239A8*)this)->Cmd1c(cmd);
+                return 1;
+            case 0x2a:
+                ((RmsVt6239A8*)this)->Cmd18(cmd);
+                return 1;
+            case 0x2f:
+                ((RmsVt6239A8*)this)->Cmd20(cmd);
+                return 1;
+            case 0x3e:
+                ((RmsVt6239A8*)this)->Cmd24(cmd);
+                return 1;
+            case 0x4f:
+                ((RmsVt6239A8*)this)->Cmd28(cmd);
+                return 1;
+            default:
+                sub_4378C0(g_rms_log_73fe44, "ERROR: Command is not valid in this frame of referance.");
+                break;
+            }
             break;
         }
-        break;
     }
     return 1;
 }
