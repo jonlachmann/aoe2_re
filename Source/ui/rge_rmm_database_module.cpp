@@ -556,7 +556,6 @@ void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count,
 // blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 12 (baseline), no drop.
 // Tried wrapping team j loop in if (dist[i] > 0) with win declared inside (114), and guarding win = dist[i]
 // with if (dist[i] > 0) before the loop (118); both reshuffled frame slots across the function.
-#ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_vt622368.hpp"
 // W12: permute.py 15 rounds from the current form: flat (12).
@@ -765,7 +764,6 @@ void RGE_RMM_Database_Module::InitLands_4C1910(int a1)
         land_44[k].y_0c = team[k];
     }
 }
-#endif // MATCHED_NATIVE
 
 // 0x4C2050 — slot +0x0C: copy the selected map type's terrain records into
 // +0x147C (amount = percentage x terrain area / 100) and one placement point

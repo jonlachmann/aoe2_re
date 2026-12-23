@@ -74,6 +74,14 @@ else
   echo "PE alias TU: FAILED (see $B/matched_pe_aliases.err)"
   head -5 "$B/matched_pe_aliases.err"
 fi
+# The statically linked CRT functions the game calls by address name, on the host's libc.
+if "$CC" -std=c++98 -w -O2 -I"$R/Source" \
+    -c "$R/Source/host/matched_crt.cpp" -o "$B/matched_crt.o" 2>"$B/matched_crt.err"; then
+  echo "native CRT TU compiled"
+else
+  echo "native CRT TU: FAILED (see $B/matched_crt.err)"
+  head -5 "$B/matched_crt.err"
+fi
 if "$CC" -std=c++98 -w -O2 -I"$R/Source" -I"$R/Source/host" \
     -c "$R/Source/host/matched_guest_image.cpp" -o "$B/matched_guest_image.o" \
     2>"$B/matched_guest_image.err"; then
@@ -270,13 +278,7 @@ for o in objs:
         s = l.strip()
         if s:
             und.add(s)
-allow = {"_bzero", "_free", "_malloc", "_calloc", "_memcpy", "_memset", "_memset_pattern16",
-         "_strcmp", "_strcpy", "_strlen", "_fopen", "_fread", "_fclose",
-         "__Unwind_Resume", "__gxx_personality_v0", "___gxx_personality_v0",
-         "___chkstk_darwin",
-         # C++ runtime allocations must come from libc++abi, never a 0-returning
-         # stub: runtime/static initializers allocate through operator new.
-         "__Znwm", "__Znwj", "__Znaj", "__ZdlPv", "__ZdlPvm", "__ZdaPv", "__ZdaPvm"}
+allow = {w for l in open(root + "/Scripts/host_symbols.txt") if not l.startswith("#") for w in l.split()}
 extern = sorted(s for s in und if not s.startswith("_g_") and s not in defined)
 funs = [s for s in extern if s not in allow and s != "_gTab_741758"]
 data = [s for s in extern if s == "_gTab_741758"]

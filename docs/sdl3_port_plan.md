@@ -16,7 +16,9 @@ This replaces the approach in `docs/agent_plan.md` (2026-11-23), which planned t
 - **The source is complete in a functional sense already.** Every game function has a body in `Source/`. WIPs are meant to be logic-identical and differ only in codegen. So the port does not have to wait for the last 76 matches. It only needs the logic to be right.
 - **A native probe build exists** (`Scripts/build_matched.sh`), but it doesn't run the game:
   - About 2,900 `#ifndef MATCHED_NATIVE` guards hide local views and declarations from it.
-  - About 2,240 missing symbols are filled with stubs that return 0 (2026-12-23). Most already have a real body under another name; `Scripts/stub_map.py` lists each stub with its definition.
+  - About 2,175 missing symbols are filled with stubs that return 0 (2026-12-23). Most already have a real body under another name; `Scripts/stub_map.py` lists each stub with its definition.
+  - C library calls go to the host: `Source/host/matched_crt.cpp` for the game's statically linked CRT, `Scripts/host_symbols.txt` for direct libc / C++ runtime names. File functions and `vsprintf` are still stubs (reasons in the file header).
+  - About 360 stubs have a matched body that `#ifndef MATCHED_NATIVE` switches off. Few can simply be switched on: destructors and constructors use per-file stand-in base classes and original vtable addresses (they need the real class hierarchy), others keep pointers in `int` (Phase 3), call Windows / DirectPlay (platform phase) or are x86 assembly.
   - A guest-pointer layer (`GPTR`, `ADDR`) keeps 32-bit layouts on a 64-bit host in a few places.
 - **The lifted game is a working oracle.** `Source/lifted` on win32hle (SDL2-compat on SDL3) boots on macOS and plays Random Map. It is native code we can instrument, which makes it the cheapest reference to diff a port against.
 - **The platform seams have engine names now:**

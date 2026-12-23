@@ -72,7 +72,7 @@ void* __cdecl sub_5F8EE0(void* p, int a1, int a2)
 }
 void* __cdecl calloc_5F8FF0(unsigned int a1, unsigned int a2)
 {
-    return malloc((size_t)a1 * (unsigned)a2);
+    return calloc(a1, a2);
 }
 void __stdcall sub_5FA280(void* p)
 {

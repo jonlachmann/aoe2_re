@@ -642,7 +642,6 @@ out2:
 // 0x4D5340 — the campaign name may not be the reserved "cam" (any case);
 // complain with string 0x2BD7 and fail, else succeed (empty name fails
 // silently).
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D5340)
 int TRIBE_Screen_Campaign_Editor::M_4D5340()
 {
@@ -657,4 +656,3 @@ int TRIBE_Screen_Campaign_Editor::M_4D5340()
     }
     return 0;
 }
-#endif

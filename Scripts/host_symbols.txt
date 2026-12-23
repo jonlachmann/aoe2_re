@@ -1,0 +1,15 @@
+# Symbols the native build takes from the host's C / C++ runtime. Read by build_matched.sh and
+# stub_map.py; any other undefined symbol gets a stub that returns 0, so a libc function
+# missing here silently answers 0. Mach-O spelling (one more leading underscore than C).
+# Not here: rand (the game's own generator, Source/host/matched_crt.cpp) and Windows API
+# names the host happens to export too (GetCurrentThread).
+_abort _acosf _asctime_r _atan _atan2f _bzero _calloc _fclose _fopen _fread _free _localtime
+_malloc _memcpy _memmove _memset _memset_pattern16 _mktime _sprintf _strcasecmp _strcat _strchr
+_strcmp _strcpy _strlen _strncasecmp _strncat _strncmp _strncpy _strstr _strtok _tan _time
+_timegm _toupper _vsprintf
+___chkstk_darwin ___sincos_stret ___sincosf_stret
+# C++ runtime: allocation and exceptions must never be a stub
+__Znwm __Znwj __Znam __Znaj __ZdlPv __ZdlPvm __ZdaPv __ZdaPvm
+__Unwind_Resume __gxx_personality_v0 ___gxx_personality_v0 __ZSt9terminatev
+___cxa_begin_catch ___cxa_call_unexpected ___cxa_guard_abort ___cxa_guard_acquire ___cxa_guard_release
+__ZTVN10__cxxabiv117__class_type_infoE __ZTVN10__cxxabiv120__si_class_type_infoE

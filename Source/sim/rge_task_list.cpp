@@ -92,7 +92,6 @@ void RGE_Task_List::Save_58A2B0(int fd)
 }
 #endif
 
-#ifndef MATCHED_NATIVE
 // 0x58A2F0 — delete every record, free the table, clear the count.
 MATCH_FUNC(0x58A2F0)
 void RGE_Task_List::Free_58A2F0()
@@ -109,7 +108,6 @@ void RGE_Task_List::Free_58A2F0()
     }
     count_08 = 0;
 }
-#endif
 
 MATCH_FUNC(0x58A350)
 void* RGE_Task_List::MakeTask_58A350(short mode, int arg)
@@ -224,4 +222,9 @@ int RGE_Task_List::Accepts_58A5E0(RGE_Task* r, RGE_Action_Object* who, RGE_Actio
     }
     return who != obj;
 }
+#endif
+
+#ifdef MATCHED_NATIVE
+// 0x4378C0 is one shared empty body in the original.
+RGE_Task::~RGE_Task() {}
 #endif

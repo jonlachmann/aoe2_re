@@ -52,10 +52,10 @@ CFLAGS = ["-x", "c++", "-std=c++98", "-DMATCHED_NATIVE", "-fms-extensions",
 INCLUDES = ["Source"] + ["Source/" + d for d in
                          ("lifted", "host", "ui", "game", "gfx", "sim", "app", "crt", "engine-late")]
 # symbols build_matched.sh leaves to the system libraries
-ALLOW = set("""_bzero _free _malloc _calloc _memcpy _memset _memset_pattern16 _strcmp _strcpy _strlen
-_fopen _fread _fclose __Unwind_Resume __gxx_personality_v0 ___gxx_personality_v0 ___chkstk_darwin
-__Znwm __Znwj __Znaj __ZdlPv __ZdlPvm __ZdaPv __ZdaPvm""".split())
+with open(os.path.join(ROOT, "Scripts", "host_symbols.txt")) as f:
+    ALLOW = {w for line in f if not line.startswith("#") for w in line.split()}
 PE_ALIASES = "Source/host/matched_pe_aliases.cpp"
+NATIVE_CRT = "Source/host/matched_crt.cpp"
 KINDS = ("view", "signature", "hidden", "member", "no_body", "import")
 
 
@@ -239,7 +239,7 @@ def main():
     fmap = json.load(open(os.path.join(ROOT, "data", "function_map.json")))
     body_file = {int(r["address"], 16): r["file"] for r in fmap if r.get("file")}
     sources = sorted({r["file"] for r in fmap if r.get("state") in ("matched", "wip") and r.get("file")})
-    tus = sources + [PE_ALIASES]
+    tus = sources + [PE_ALIASES, NATIVE_CRT]
 
     failed = {}
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as ex:
@@ -286,6 +286,8 @@ def main():
         e["users"] = sorted(users[s])
         seen = set().union(*(includes.get(u, set()) for u in users[s]))
         e["cold"] = not (users[s] | (where[e["class"]] & seen)) & hot.keys()
+        if e["kind"] == "hidden" and e["body"] in hot:   # the fix is an edit to the body's own file
+            e["cold"] = False
         entries.append(e)
         if e["kind"] not in ("view", "signature"):
             continue
