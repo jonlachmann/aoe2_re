@@ -3243,6 +3243,13 @@ int C_cluster_55FA40::Upgrade_5612F0(int id)
 // written in three arms (tc / fixed / tgt; the copies cross-jump but count as slot references). Left: this (0x20)
 // and best/i/dy (0x1c) swap frame slots, bestX/bestY too (a quicksort of the slots by reference count reproduces ours; the
 // original has one reference less on this and on blocked), and inner's 0 is stored before the first cat test.
+// 2026-12-23 wave 11, second pass (56 -> 53): the second save sets state_10c before best_118; x is set before best in the
+// fresh branch and after it in the resumed one. Left, two things. (1) Slots: a simulation of the slot sort needs one
+// reference less on blocked and one less on this (or +1 on two others). The final code already has all other references;
+// the surplus pair is the reload of blocked / this on both exits of the 0xff scan, merged later, so the original's scan
+// has one reloading exit. 40 loop / test / type / inline-helper forms keep both. (2) inner: the original stores 0 before
+// the first cat test, as `int inner = 0; if (..) inner = 1;` does, but here that puts 0 in ecx through the best == -1
+// exit (122 slot-blind lines); dropping either state_10c = 0 store there removes it, and a single store moves this (460).
 WIP_FUNC(0x561340)
 Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, float rad, char* name,
                                           int lo, int hi, int cx, int cy, Place55FA40* st,
@@ -3454,14 +3461,14 @@ fail0:
             rnd = 0;
         bestX = -1;
         bestY = -1;
-        best = -1;
         x = st->box_138[0][0];
+        best = -1;
     } else {
         rnd = st->rnd_120;
         bestX = st->bestX_110;
         bestY = st->bestY_114;
-        x = st->x_11c;
         best = st->best_118;
+        x = st->x_11c;
     }
     if (st->step_158 != 8) {
         int lo2[2];
@@ -3500,8 +3507,8 @@ fail0:
                 st->a2_108 = a2;
                 st->bestX_110 = bestX;
                 st->bestY_114 = bestY;
-                st->best_118 = best;
                 st->state_10c = 1;
+                st->best_118 = best;
                 st->x_11c = x;
                 st->rnd_120 = rnd;
                 st->u_124 = (int)u;
