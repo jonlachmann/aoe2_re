@@ -119,33 +119,26 @@ struct S49D460Pt {
     S49D460Pt(float ax, float ay) { x = ax; y = ay; }
 };
 
-int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2);   // defined below
 // Sedgewick ccw: +1 counter-clockwise, -1 clockwise, collinear cases by
-// projection. The same body exists as an inline copy (CcwInline) that VC6
-// expanded at the first two sites of Hit_49D7E0.
-int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2);
-inline int CcwInline_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
-{
-    float dx1 = p1.x - p0.x;
-    float dy1 = p1.y - p0.y;
-    float dx2 = p2.x - p0.x;
-    float dy2 = p2.y - p0.y;
-    if (dx1 * dy2 > dy1 * dx2)
-        return 1;
-    if (dx1 * dy2 < dy1 * dx2)
-        return -1;
-    if (dx1 * dx2 < 0.0f || dy1 * dy2 < 0.0f)
-        return -1;
-    if (dx1 * dx1 + dy1 * dy1 < dx2 * dx2 + dy2 * dy2)
-        return 1;
-    return 0;
-}
+// projection. Inline: VC6 expands the first two of the four calls in
+// Hit_49D7E0 and runs out of inline budget for the other two.
+int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2);   // defined below
 
 // Segment a1-a2 crosses segment b1-b2 (Sedgewick intersect).
 inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt b1)
 {
-    return CcwInline_49D690(a1, a2, b1) * CcwInline_49D690(a1, a2, b2) <= 0.0f &&
+    return Ccw_49D690(a1, a2, b1) * Ccw_49D690(a1, a2, b2) <= 0.0f &&
            Ccw_49D690(b1, b2, a2) * Ccw_49D690(b1, b2, a1) <= 0.0f;
+}
+
+// Same body as 0x49CEE0. VC6 expands it in Hit_49D7E0; the four calls in 0x49CB40 stay calls,
+// and an inline 0x49CEE0 is expanded there too.
+inline void IntersectInline_49CEE0(float x1, float y1, float x2, float y2,
+                              float x3, float y3, float x4, float y4, float* ox, float* oy)
+{
+    double t = ((y1 - y3) * (x4 - x3) - (x1 - x3) * (y4 - y3)) / ((x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3));
+    *ox = (float)((x2 - x1) * t + x1);
+    *oy = (float)((y2 - y1) * t + y1);
 }
 
 extern TObDrawList* g_draw_list_7407b0;
@@ -1231,19 +1224,15 @@ void RGE_Object_Manager::Edge_49CB40(float x0, float y0, float x1, float y1, int
 
 // 0x49CEE0 — intersection of the line (x1,y1)-(x2,y2) with the line
 // (x3,y3)-(x4,y4), written to *ox/*oy (no parallel check).
-// t is a double: it stays on the x87 stack through both non-destructive uses
-// (fld mem; fmul st(1)) and is popped at the end.
+// The differences are written out: with named locals this function matches
+// too, but its inline copy in 0x49D7E0 does not.
 MATCH_FUNC(0x49CEE0)
 void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
                               float x3, float y3, float x4, float y4, float* ox, float* oy)
 {
-    float dx34 = x4 - x3;
-    float dy34 = y4 - y3;
-    float dx12 = x2 - x1;
-    float dy12 = y2 - y1;
-    double t = ((y1 - y3) * dx34 - (x1 - x3) * dy34) / (dx12 * dy34 - dy12 * dx34);
-    *ox = (float)(dx12 * t + x1);
-    *oy = (float)(dy12 * t + y1);
+    double t = ((y1 - y3) * (x4 - x3) - (x1 - x3) * (y4 - y3)) / ((x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3));
+    *ox = (float)((x2 - x1) * t + x1);
+    *oy = (float)((y2 - y1) * t + y1);
 }
 
 // 0x49CF60 — grid pick: sets the global pick rect (0x66E820..0x66E83C) from
@@ -1425,7 +1414,7 @@ char RGE_Object_Manager::Collect_49D460(int row, int a2, int* n, TObNode** out, 
 }
 
 MATCH_FUNC(0x49D690)
-int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
+inline int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
 {
     float dx1 = p1.x - p0.x;
     float dy1 = p1.y - p0.y;
@@ -1459,38 +1448,9 @@ char RGE_Object_Manager::AddHit_49D770(TObNode* it, TObPoint* p)
 // Does segment (x1,y1)-(x2,y2) cross the pick line 0x66E830..0x66E83C? When
 // flag_1E8 is set, also records the crossing point of the item's line
 // (v_20[0..3]) with the pick line via AddHit_49D770.
-// WIP: everything but the crossing-point block matches; there the original
-// keeps ix/iy/dx/gdx/gdy in memory (dead arg slots) and only dy/t on the x87
-// stack, VC6 enregisters more of them here. b12: ix/iy are int-mov copies
-// (iy first) into the x1/y1 arg slots; a Pt struct copy reproduces the
-// memory copy but at new slots (51 lines); num/den temps, decl order, an
-// inline float/Pt helper didn't help.
-// w2: assigning ix/iy/dx/dy/gdx/gdy to the dead params x1/y1/x2/y2 instead of
-// locals compiles byte-identically to the locals version (no change).
-// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W10: `double t` (as in 0x49CEE0, which this block is: Intersect(pick line,
-// item line)) fixes the t tail (55 -> 52). An inline copy of 0x49CEE0 called
-// here gives the same 52; the open part is ix/iy/dx/gdx/gdy living in dead
-// arg homes (int-copied ix/iy) in the original. Parenthesised operands: no change.
-// WIP: 31 instructions differ (was 36; permute: re-read it->v_20 fields directly and reordered dy/gdx declarations). Left: ix/iy/dx/gdx/gdy memory homes (dead arg slots).
-// blk-near 2026-12-18: 1 try + cached guided_search (no improvement), best blk 22 (baseline), no drop.
-// Tried splitting dx/gdx/dy/gdy declarations without initializers then separate assignments (22); guided_search 22 -> 22.
-// 2026-12-21: the original's memory copies of v_20[1]/v_20[0] (int movs into the dead x1/y1
-// homes) are CSE temps, i.e. the inlined Intersect body with x3/y3 bound to the item point. An
-// inline float-param Isect copy keeps them on the x87 stack instead (30); an S49D460Pt-param
-// inline pushes CcwInline over the inline budget (out-of-line Ccw calls, 243); all-inline
-// expression form: 23.
-// 2026-12-22 wave 9 (22): `inline` on Intersect_49CEE0 (called here) inlines its other callers too (0x49CEE0 loses
-// its symbol, 0x49CB40 breaks) and scores 30; ix/iy float locals before dx/dy: 27..33 (kept on the x87 stack).
-// 2026-12-23 wave 11 (22): the original loads y4/x4 and then int-copies y3/x3, like right-to-left arguments of an
-// inlined call. Joint search over that helper (float, point, pointer and mixed parameters, orders), about 3000 bodies: 25 at best.
-// 2026-12-23 wave 12 (22): listing read again, same logic and plain form as here. 1886 joint variants of the crossing block
-// (copies of y3/x3, getters, order, t and its parts): 22. One inline getter in the block already pushes the first
-// Ccw pair out of line (227), so the inline budget is used up at this point.
-// 2026-12-23 wave 12, J (22): inline budget: the original fits four equal Ccw copies in SegsCross plus exactly one more inline site at the
-// top level, an inlined Intersect_49CEE0 (no ctor arguments or getters there). Left: it loads y4, x4 on the x87 stack first and
-// copies y3, x3 as integers to the dead argument slots; about 7000 variants, none starts with `fld y4; fld x4`.
-WIP_FUNC(0x49D7E0)
+// The crossing point is 0x49CEE0 inlined, with its differences written out: only then do x3 / y3 and
+// x4 - x3 go through float memory (rounded) as in the original.
+MATCH_FUNC(0x49D7E0)
 char RGE_Object_Manager::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it)
 {
 #ifndef MATCHED_NATIVE
@@ -1501,13 +1461,8 @@ char RGE_Object_Manager::Hit_49D7E0(float x1, float y1, float x2, float y2, TObN
                                 S49D460Pt(x2, y2), S49D460Pt(x1, y1));
     if (hit) {
         if (this->flag_1E8) {
-            float dx = it->v_20[2] - it->v_20[0];
-            float gdx = g_seg_x1_66E838 - g_seg_x0_66E830;
-            float dy = it->v_20[3] - it->v_20[1];
-            float gdy = g_seg_y1_66E83C - g_seg_y0_66E834;
-            double t = ((g_seg_y0_66E834 - it->v_20[1]) * dx - (g_seg_x0_66E830 - it->v_20[0]) * dy) / (gdx * dy - gdy * dx);
-            p.x = (float)(gdx * t + g_seg_x0_66E830);
-            p.y = (float)(gdy * t + g_seg_y0_66E834);
+            IntersectInline_49CEE0(g_seg_x0_66E830, g_seg_y0_66E834, g_seg_x1_66E838, g_seg_y1_66E83C,
+                                   it->v_20[0], it->v_20[1], it->v_20[2], it->v_20[3], &p.x, &p.y);
             this->AddHit_49D770(it, (TObPoint*)&p);
         }
     }
