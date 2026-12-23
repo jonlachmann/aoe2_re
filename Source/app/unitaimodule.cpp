@@ -2905,6 +2905,8 @@ out:
 // 2026-12-23 wave 12 (213): a blind rewrite gives 262 at best, so this body stays. Left: the
 // frame is 0x2c for 0x30, and `n` ranks below short temps while AddUnique stays inlined; getters use up the inline
 // budget and send AddUnique out of line. Register priorities alone do not help (batch what-if: no gain).
+// 2026-12-23 wave 12 (213 -> 223, bug fix): the 7 arguments after the position go to 0x413810 (it pops 0x28 bytes), not to slot
+// +0x23C, which takes none. The machine code was right by accident (same pushes), the C++ passed 0x413810 only a point.
 WIP_FUNC(0x417A40)
 int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
 {
@@ -2951,9 +2953,12 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
         if (self->unit_04->owner_0c->Get_48F970() == 1 && self->order_28 == 0x2C1 && obj->owner_0c->player_id != 0)
             break;
         caller = n->caller_0;
-        if (self->field_18c == -1)
-            self->field_18c = self->F_413810(tgt != 0 ? tgt->Pos_23C(0, 0, 0, &caller, 1, 1, 0)
-                                                      : self->unit_04->Pos_23C(0, 0, 0, &caller, 1, 1, 0));
+        if (self->field_18c == -1) {
+            if (tgt != 0)
+                self->field_18c = PickTarget_413810(((RGE_Action_Object*)tgt)->Position_407CB0(), 0, 0, 0, &caller, 1, 1, 0);
+            else
+                self->field_18c = PickTarget_413810(unit_04->Position_407CB0(), 0, 0, 0, &caller, 1, 1, 0);
+        }
         if (self->field_18c == -1 && self->target_34 == -1 && self->order_28 == -1 && self->field_30 == -1) {
             if (self->unit_04->V_118() < 0.0000001f)
                 break;
@@ -3227,7 +3232,7 @@ int UnitAIModule::F_418880_418880(int a)
         V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
         return 5;
     }
-    int id = ((S418930AI*)this)->F_413810(((S418930Obj*)unit_04)->Pos_23C(0, 1, 1, 0, 0, 1, 0));
+    int id = PickTarget_413810(unit_04->Position_407CB0(), 0, 1, 1, 0, 0, 1, 0);
     if (id != -1 && Attack_58(id, 1) == 1)
         return 6;
     return 5;
@@ -3441,10 +3446,20 @@ int UnitAIModule::Order_418930()
     else
         self->V_20(self->unit_04->x_38, self->unit_04->y_38, 1);
     int id;
+#ifdef MATCHED_NATIVE
+    // the 7 arguments belong to 0x413810 (ret 0x28), not to slot +0x23C, which takes none (0x407CB0). VC6 emits the same
+    // pushes for the view below; the right spelling misses the bytes by a register rotation (16 instructions).
+    UnitAIModule* ai = (UnitAIModule*)self;
+    if (obj != 0)
+        id = ai->PickTarget_413810(((RGE_Action_Object*)obj)->Position_407CB0(), 8.0f, 0, 1, 0, 0, flag, flag2);
+    else
+        id = ai->PickTarget_413810(ai->unit_04->Position_407CB0(), 0, 0, 1, 0, 0, 1, 0);
+#else
     if (obj != 0)
         id = self->F_413810(obj->Pos_23C(8.0f, 0, 1, 0, 0, flag, flag2));
     else
         id = self->F_413810(self->unit_04->Pos_23C(0, 0, 1, 0, 0, 1, 0));
+#endif
     if (id == -1 || id == self->target_34 || self->V_58(id, 1) != 1)
         return 9;
     return 10;
