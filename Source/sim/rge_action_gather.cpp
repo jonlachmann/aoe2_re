@@ -77,7 +77,7 @@ public:
 extern char g_vt_61C8E4f;
 
 extern void __stdcall sub_4098D0(void* a1);
-extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 #ifndef MATCHED_NATIVE
 // Type-5 (gather) action view used by its slots 0x403FC0 / 0x405440.

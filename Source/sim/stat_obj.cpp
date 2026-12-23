@@ -208,7 +208,7 @@ public:
 
 // 0x529B90 — save: owner/type/target/link ids, the position and state
 // fields, the +0x5C id list and the sprite record (0x41A630).
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 struct Target529B90 { char pad_00[0x72]; short id_72; };
 #include "sim/C_vt627094.hpp"   // folded: Link529B90, T52A460Self, T52B9C0Obj
 #include "app/C_vt61DDB0.hpp"

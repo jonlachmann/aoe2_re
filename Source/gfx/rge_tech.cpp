@@ -68,7 +68,7 @@ extern void __cdecl sub_499BA0(char* s);
 
 // 0x4628C0 — write the tech count and each tech's name (sic: always tech
 // 0's, as 0x462500 reads it), effect count and effects.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // ---- from Source/gfx/C_cluster_462B50.cpp
 // C_cluster_462B50 — bodies moved out of free_gfx.cpp by owner evidence

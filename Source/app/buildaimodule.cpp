@@ -116,7 +116,7 @@ public:
 // (count, and per entry its name and every field through its getters).
 #ifndef MATCHED_NATIVE
 #include "C_vt61D324.hpp"
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 class N40AB40 : public C_vt61D324 {
 public:
     int Get_48F970();

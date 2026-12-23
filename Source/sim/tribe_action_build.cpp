@@ -174,7 +174,7 @@ C_vt62819C_53D9F0::~C_vt62819C_53D9F0()
 // 0x53DA60 — helper call then three-argument call on the subobject at +0x40
 // (save hook; the identical body is shared by the vtables of several
 // actions, this copy sits in the 0x62819C range).
-extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 MATCH_FUNC(0x53DA60)
 void TRIBE_Action_Build::Save_53DA60(int a1)

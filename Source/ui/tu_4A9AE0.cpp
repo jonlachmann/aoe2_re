@@ -23,7 +23,7 @@ extern void __cdecl sub_446840(void* a1, PTRINT a2, int a3, int a4);
 
 // 0x4A9D00 — save counterpart of 0x4A9B30: mode, width, height, sign word,
 // then the 0x428-byte header/palette and the rows when the size is positive.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // 0x4A9F30 — blit the whole bitmap to dst at (x, y) through the software
 // blitters: 0x445AC0 when the +0x0C detail record exists, else 0x445850.

@@ -48,7 +48,7 @@ extern float g_save_version_6611fc;
 // the base load 0x476350 on the parent part, then stream the three 6-byte
 // entries at +0x16C, the word at +0x17E, the float at +0x194 and the byte at
 // +0x198 through cdecl 0x4BEBD0(a1, dst, size).
-extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x5983B0 — copy the type-70 combat block from src after the base copy 0x475B10.
 MATCH_FUNC(0x5983B0)

@@ -404,7 +404,7 @@ extern char g_vt_621028;
 
 #include "ui/C_vt621028.hpp"
 
-extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x4771A0 — type-50 write 0x476350, then the byte at +0x16d.
 

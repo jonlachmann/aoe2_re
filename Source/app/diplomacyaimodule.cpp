@@ -32,7 +32,7 @@ public:
 #endif
 
 // 0x40CC70 — slot +0x3C: write the ten +0xF4 / +0x11C / +0x144 entries.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 
 // 0x40D320 — player record p (1..count-1) answers its slot +0x1C for this
 // player's number.

@@ -299,7 +299,7 @@ echo "guest globals defined: $GN; globals-linkable objects: $(echo "$GLINK" | wc
 # shellcheck disable=SC2086
 EXTRA2=$(probe_extra "$R/Scripts/matched_probe.cpp" glob --globals $GLINK)
 # shellcheck disable=SC2086
-if "$CC" -std=c++98 -w -O2 -Wl,-no_pie -I"$R/Source" \
+if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
     "$B/matched_globals.o" "$B/matched_guest_image.o" $GLINK $EXTRA2 "$R/Scripts/matched_probe.cpp" -o "$B/probe_globals" \
     2>"$B/link_globals.err"; then
   "$B/probe_globals"
@@ -320,7 +320,7 @@ done
 # shellcheck disable=SC2086
 EXTRA4=$(probe_extra "$R/Scripts/matched_probe_globals.cpp" gexec --globals $GEXEC)
 # shellcheck disable=SC2086
-if "$CC" -std=c++98 -w -O2 -Wl,-no_pie -I"$R/Source" \
+if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
     "$B/matched_globals.o" "$B/matched_guest_image.o" $GEXEC $EXTRA4 "$R/Scripts/matched_probe_globals.cpp" \
     -o "$B/probe_globals_exec" 2>"$B/link_globals_exec.err"; then
   "$B/probe_globals_exec"
@@ -348,7 +348,7 @@ for o in $OBJ; do
   case "$o" in */matched_guest_sync.o) ;; *) ALLOBJ="$ALLOBJ $o" ;; esac
 done
 # shellcheck disable=SC2086
-if "$CC" -std=c++98 -w -O2 -Wl,-no_pie -I"$R/Source" \
+if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
     $ALLOBJ \
     "$R/Scripts/matched_probe_globals.cpp" -lz $SDL_LIBS -o "$B/probe_all" 2>"$B/link_all.err"; then
   "$B/probe_all"

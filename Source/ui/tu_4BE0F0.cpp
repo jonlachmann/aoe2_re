@@ -503,7 +503,7 @@ int __cdecl sub_4BEBA0(void* buf, int n)
 }
 
 MATCH_FUNC(0x4BEBD0)
-void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n)
+void __cdecl sub_4BEBD0(int fd, void* buf, int n)
 {
     if (g_io_check_off_6539ac == 0)
     {

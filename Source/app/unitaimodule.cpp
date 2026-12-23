@@ -211,7 +211,7 @@ public:
 // scalar state, the order (+0x18) and notify (+0x24) lists, the +0x9C ids,
 // the path list (0x4A7370) when present, the +0x60 memory ring and the +0x19C
 // event pairs.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int len);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int len);
 
 // 0x412530 — load the unit AI from fd (0x4BE980 reads), the
 // mirror of 0x412080 with data-version gates: the scalar state, the order and

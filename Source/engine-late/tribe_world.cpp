@@ -72,7 +72,7 @@ extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, char* s);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* s);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b, int* c, int* d,
                                  int* e, int* g, int* h);
-void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T5CC840Player, TTribeLoadedPlayer, Fg5CCPlayer

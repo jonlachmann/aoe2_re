@@ -18,7 +18,7 @@
 #include "ui/C_cluster_49B030.hpp"
 extern float g_flt_100_61d990;          // 0.0f
 extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // Types used by 0x5A0F60.
 struct T5A0F60Proto {

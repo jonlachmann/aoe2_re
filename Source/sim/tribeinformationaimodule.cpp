@@ -236,7 +236,7 @@ public:
 #ifndef MATCHED_NATIVE
 int __cdecl sub_4BE7E0(PTRINT a1, int a2, int a3);           // open
 int __cdecl sub_4BE860(int a1);                           // close
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n); // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write
 struct ListD55FA40 : List55FA40 {       // id list with the inline dtor (out-of-line copy 0x40B4C0)
     ~ListD55FA40()
     {
@@ -381,7 +381,7 @@ public:
 
 #include "sim/S55SetBulk.hpp"
 
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n); // write (also declared above, inside #ifndef MATCHED_NATIVE)
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write (also declared above, inside #ifndef MATCHED_NATIVE)
 
 // 0x55E710 — find a free spot for object id: walk a square spiral (random
 // first direction) out from (x, y) over grid cells that are 0xFF (or 2 for

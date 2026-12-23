@@ -306,7 +306,7 @@ class Load6C533170 { public: virtual void v0(); virtual void v1(); virtual void 
 
 // 0x533570 — save (TRIBE_Combat_Object slot +0x30): base 0x434B20, then the +0x170..
 // state; the +0x195 own-master flag saves the master, +0x6C AI saves itself.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 class SaveV08 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void Save(int fd); };
 class SaveV6C { public: virtual void v0(); virtual void Save(int fd); };
 

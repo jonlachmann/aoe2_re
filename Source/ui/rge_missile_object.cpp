@@ -155,7 +155,7 @@ void __cdecl sub_487BD0()
 // 0x487BE0 — save: base save 0x434B20, +0x170, the target id, the private-
 // master flag and, when set, the master record itself (its slot +0x18).
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 class T487BE0Master {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

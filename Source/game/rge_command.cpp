@@ -263,7 +263,7 @@ struct TCmd02 {                   // kind 2 command: header + unit ids
     int ids_14[1];                // +0x14
 };
 
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);    // read
 extern float g_save_version_6611fc;                                       // save-file version
 

@@ -31,7 +31,7 @@ public:
 // 0x5478B0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628D40f;
 
-extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 #include "app/C_vt61CAB4.hpp"
 

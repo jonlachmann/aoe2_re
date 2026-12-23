@@ -134,7 +134,7 @@ void C_cluster_469D80::Update_469E90()
     speed_20 = best + best;
 }
 
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x469F30)
 void C_cluster_469D80::Save_469F30(int fd)
 {

@@ -23,7 +23,7 @@ class BuildNodeVt { public: virtual void Delete(int flags); };
 class N40C770 { public: int GetX_47DA00(); void Set_43A090(int v); };
 // Folded getters the save/load bodies call on build-list nodes.
 class N40BD60 { public: int Get_48F970(); int Get_47D9F0(); int GetX_47DA00(); int Get_40A310(); };
-extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 
 class Td40bce0 {
 public:

@@ -13,7 +13,7 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 extern float g_save_version_6611fc;                                      // data file version
 void __cdecl sub_4BE980(int fd, void* p, int n);           // read
 
-void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);           // write
+void __cdecl sub_4BEBD0(int fd, void* p, int n);           // write
 
 // ---- from Source/sim/C_cluster_5942E0.cpp
 #include "C_cluster_5942E0.hpp"

@@ -300,7 +300,7 @@ public:
 
 // 0x45D7A0 — save: base save 0x41A3B0, the target id (or -1 - owner when
 // gone), colour bytes, type id, owner, (7.06+) mask and the radius.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // ---- from Source/app/C_vt61DA40.cpp

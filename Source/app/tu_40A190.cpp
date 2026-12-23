@@ -40,7 +40,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 // (count, and per entry its name and every field through its getters).
 #ifndef MATCHED_NATIVE
 #include "C_vt61D324.hpp"
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 #endif
 
 // 0x40B060 — log the plan name and every build-list entry (two formats by

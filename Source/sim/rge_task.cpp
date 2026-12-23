@@ -49,7 +49,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n);
 #include "sim/S589AF0.hpp"
 
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
-void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // 0x589AF0 — record constructor: kind 1, id, everything else cleared (-1 ids).
 MATCH_FUNC(0x589AF0)

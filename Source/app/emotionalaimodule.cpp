@@ -77,7 +77,7 @@ void EmotionalAIModule::Dtor_40D640()
 }
 
 // 0x40D660 — slot +0x3C: write the six emotion levels.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 MATCH_FUNC(0x40D660)
 int EmotionalAIModule::Save_40D660(int fd)
 {

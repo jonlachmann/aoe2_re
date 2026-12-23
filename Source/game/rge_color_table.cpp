@@ -36,7 +36,7 @@ typedef int (__cdecl *Fscanf8Fn_423380)(void* f, const char* fmt, int* a, int* b
                                         int* d, int* e, int* g, int* h, int* k);
 
 // 0x4235F0 — write the nine dwords +0x04, +0x0C..+0x28 (rge_write 0x4BEBD0).
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // ---- functions of the source files the moved code calls
 void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target, int percent, int a5, int a6);   // defined in Source/game/C_vt61E15C.cpp

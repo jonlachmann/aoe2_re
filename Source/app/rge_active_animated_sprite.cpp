@@ -44,7 +44,7 @@ public:
 #endif
 
 // 0x41B250 — save: the base sprite (0x41ADD0), then the animation state.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 #undef G41B020
 

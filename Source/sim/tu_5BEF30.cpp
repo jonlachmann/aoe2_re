@@ -129,7 +129,7 @@ public:
     void Adjust_5BEC40(int removed);
     void Save_5BDFB0(int fd);
 };
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);    // write
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
 #define OWNER_5BF470 ((S5BFCC0*)owner_3c)
 #define COND_5BF470(i) ((T5BF470Cond*)(int*)array_18[i])
 #define EFF_5BF470(i) ((T5BF470Eff*)(int*)array_28[i])

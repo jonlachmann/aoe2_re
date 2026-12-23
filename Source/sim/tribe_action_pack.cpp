@@ -190,7 +190,7 @@ C_vt628E24_5482B0::~C_vt628E24_5482B0()
 // 0x548400 — vtable +0x14 save: base 0x4098D0, then +0x40 / +0x44 (1) / +0x2C.
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 #define V548440_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 class K548440 {                   // +0x1C8 attachments

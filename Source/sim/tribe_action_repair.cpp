@@ -11,7 +11,7 @@ public:
 };
 
 // 0x53DA60 — helper call then three-argument call on the subobject at +0x40.
-extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 
 // 0x548810 — helper then appends at +0x40 (size 1) and +0x44 (size 4).

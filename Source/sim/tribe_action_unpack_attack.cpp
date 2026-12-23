@@ -139,7 +139,7 @@ C_vt629294_54C110::~C_vt629294_54C110()
 // +0x48 / +0x2C.
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x54C1A0)
 void TRIBE_Action_Unpack_Attack::Save_54C1A0(int file)
 {

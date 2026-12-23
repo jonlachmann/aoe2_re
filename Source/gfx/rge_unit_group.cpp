@@ -436,7 +436,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n);
 // 0x46E8B0 — vtable slot +0xA0: save the group (the 0x46ECF0 layout at the
 // newest version). The responder list is guarded by the +0xE8 count, as in
 // the original.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // Unit slot +0x1BC (RGE_Action_Object::Path_48D820) with its range passed as float.
 // local view kept: the owner declares that slot with int parameters.

@@ -187,16 +187,16 @@ int C4BD3E0::M_4BD3E0()
 #include "ui/S47D9F0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
 
-int TPanelSystem::GetCapturePanel_48F970()
+PTRINT TPanelSystem::GetCapturePanel_48F970()
 { return capturePanel_04; }
 
-int TPanelSystem::Get_47D9F0()
+PTRINT TPanelSystem::Get_47D9F0()
 { return field_08; }
 
-int TPanelSystem::GetFocusPanel_47DA00()
+PTRINT TPanelSystem::GetFocusPanel_47DA00()
 { return focusPanel_0c; }
 
-int T4A5C10Panels::M_49FE60()
+PTRINT T4A5C10Panels::M_49FE60()
 { ((TPanelSystem*)this)->TPanelSystem::M_49FE60(); return 0; }
 
 int S48F970Get::Get_48F970()
@@ -238,16 +238,16 @@ int T4364F0::Other_4364F0(int a1, int a2)
 int T567BD0::Get_567BD0(int a1)
 { return ((S567BD0*)this)->S567BD0::Get_567BD0(a1); }
 
-void S4AF2E0::SetSound_4AF860(int a1)
+void S4AF2E0::SetSound_4AF860(PTRINT a1)
 { ((TButtonPanel*)this)->TButtonPanel::SetSound_4AF860(a1); }
 
 int T567BC0::Get_567BC0(int a1)
 { return ((S567BC0*)this)->S567BC0::Get_567BC0(a1); }
 
-int T49F650Key::Get_4A2060()
+PTRINT T49F650Key::Get_4A2060()
 { return ((TPanel*)this)->Get_4A2060(); }
 
-int TPnlInpParent49F620::GetY_49F620()
+PTRINT TPnlInpParent49F620::GetY_49F620()
 { return ((TPanel*)this)->y_10; }
 
 void T4A08C0::Other_4A08C0(int a1)

@@ -28,7 +28,7 @@ extern "C" unsigned int __cdecl strlen(const char* s);
 
 // 0x58FB0F — write the table in the 0x58F260 layout (name last, with its
 // length + 1 as a short).
-void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // ---- from Source/sim/C_vt62B5A0.cpp
 #include "C_vt62B5A0.hpp"
@@ -41,7 +41,7 @@ void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 extern float g_flt_100_61d990;          // 0.0f
 #include "globals.hpp"
 extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 

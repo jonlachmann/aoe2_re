@@ -142,7 +142,7 @@ TRIBE_Action_Hunt* TRIBE_Action_Hunt::Init_5433C0(int a1, RGE_Task* a2, float a3
 // (2 bytes) / +0x50 / +0x54 / +0x48.
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x543420)
 void TRIBE_Action_Hunt::Save_543420(int file)
 {

@@ -76,7 +76,7 @@ public:
 // else code 3.
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 
 // 0x54B2B0 — vtable +0x5C SetState: 3 plays 0x202 and sets the 0x54BDE0
 // task; 2 idles (targets cleared, point -1); 11 / 4 queue a 0x44 move to

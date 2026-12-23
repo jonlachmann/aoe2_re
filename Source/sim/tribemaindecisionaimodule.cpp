@@ -639,7 +639,7 @@ public:
 #undef player_f0
 #include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0
 class T55D920 { public: void Save_55D920(int fd); };
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 MATCH_FUNC(0x56B990)
 int TribeMainDecisionAIModule::Save_56B990(int fd)
 {

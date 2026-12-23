@@ -21,7 +21,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 // 0x41ADD0 — save: kind byte, the graphic's id (+0x72, -1 without one), the
 // draw offset, frame and owner-only flag.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 struct G41ADD0 { char pad_00[0x72]; short id_72; };
 
 // ---- from Source/app/C_vt61DDB0.cpp

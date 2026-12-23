@@ -382,7 +382,7 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);
 #include "game/S43F8C0.hpp"
 
 // 0x55A460 — save the rule-engine globals and fact tables.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 
 // 0x59F980 / 0x59FA60 — the per-player combat and rule-list checks. 59F980
 // forwards to Can_59F7F0(id,0,f,b,0,0), then applies (amount * f) as a

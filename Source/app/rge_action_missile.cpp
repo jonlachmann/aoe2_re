@@ -15,7 +15,7 @@ class Td406600 {
 public:
     void Other_406600();
 };
-extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 extern void __stdcall sub_4098D0(void* a1);
 // 0x407300 — clear six 4-byte sub-fields through sub_4BEBD0.

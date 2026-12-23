@@ -81,7 +81,7 @@ static inline RGE_Game_World* W573CC0() { return g_game_6645c4->world_41C; }
 #include "ui/C_vt621200.hpp"   // folded: T575660Type, S574CA0Type
 
 // 0x573F60 — save the module state to fd (mirror of the 0x571B70 load ctor).
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);    // write
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
 
 static inline void SetGroupTile(T629C5CGroup* g, float x, float y, float z)
 {

@@ -121,7 +121,7 @@ public:
 // loaded), the three name tables, then per player the .ai/.cty/.per files
 // (read from the game's +0x24 directory into +0x13EC/+0x142C/+0x146C), their
 // sizes and data, the +0x13DC flags and a trailing -99.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int sub_5FCE14(char* dst, const char* fmt, ...);
 extern "C" int __cdecl sub_5FDCD4(char* path, int flags);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4

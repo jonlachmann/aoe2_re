@@ -16,7 +16,7 @@ public:
 // Scalar deleting destructor wrappers.
 
 // 0x53DA60 — helper call then three-argument call on the subobject at +0x40.
-extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x596C50 — helper call then three-argument call on the subobject at +0x1c2.
 #include "sim/C_vt62B198.hpp"

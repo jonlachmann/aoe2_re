@@ -131,7 +131,7 @@ void __cdecl Hook_4378C0_2Arg(void* a1, PTRINT a2)
 #include "C_cluster_465B10.hpp"       // TFormTable
 
 // 0x4659D0 — write the header dwords, the table and the two trailing dwords.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // 0x465A20 — read count/+4, rebuild the table (0x465940, default 0x100
 // slots), read it back and the version-gated trailing dwords.

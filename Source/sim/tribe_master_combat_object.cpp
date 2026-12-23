@@ -92,7 +92,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n);
 // the base load 0x476350 on the parent part, then stream the three 6-byte
 // entries at +0x16C, the word at +0x17E, the float at +0x194 and the byte at
 // +0x198 through cdecl 0x4BEBD0(a1, dst, size).
-extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // ---- from Source/sim/S7CE0.cpp
 // Type-70 (0x46, creatable) master record copy/load pair (TRIBE_Master_Combat_Object, formerly

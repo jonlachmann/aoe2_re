@@ -12,7 +12,7 @@
 #include "crt/crt_callees.hpp"
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 extern float g_save_version_6611fc;                                      // save-file version
 
 // authoritative class/struct views now in C_vt621ECC.hpp

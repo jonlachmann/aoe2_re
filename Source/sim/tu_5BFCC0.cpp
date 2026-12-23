@@ -109,7 +109,7 @@ void S5BFCC0::Free_5BFE70()
 }
 
 // 0x5BFF00 — save: version 1.6, the +0x04 flag, the triggers and the order.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);    // write
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BFF00)
 void S5BFCC0::Save_5BFF00(int fd)

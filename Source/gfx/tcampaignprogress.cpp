@@ -111,7 +111,7 @@ void TCampaignProgress::Free_462F00()
 }
 
 // 0x462F30 — log and write the record to fd (the 0x462C10 layout).
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);
 extern PTRINT g_debug_log_669558;
 MATCH_FUNC(0x462F30)

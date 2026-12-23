@@ -73,7 +73,7 @@ TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(int a1, PTRINT a2, f
 // 0x540D90 — vtable +0x14 save: base 0x4098D0, then the per-player flags.
 #ifndef MATCHED_NATIVE
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x540D90)
 void TRIBE_Action_Discovery::Save_540D90(int file)
 {

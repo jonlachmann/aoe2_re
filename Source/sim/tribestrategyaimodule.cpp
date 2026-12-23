@@ -186,7 +186,7 @@ typedef int (__cdecl *Sprintf10_629B74)(char*, char*, char*, char*, int, char*, 
 typedef int (__cdecl *Sprintf8_629B74)(char*, char*, char*, char*, int, char*, char*, char*);
 // 0x56EF40 — save: the module fields, the strategy name (length + bytes) and
 // the three strategic-number lists (count, then each entry).
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 static inline int& Ref_56EF40(List55FA40& l, int i)
 {
     if (i > l.cap - 1)

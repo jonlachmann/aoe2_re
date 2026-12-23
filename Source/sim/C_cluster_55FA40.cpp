@@ -55,7 +55,7 @@ extern char g_ai_load_buf_741fa0[];
 #ifndef MATCHED_NATIVE
 int __cdecl sub_4BE7E0(PTRINT a1, int a2, int a3);           // open
 int __cdecl sub_4BE860(int a1);                           // close
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n); // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 #endif
 
@@ -86,7 +86,7 @@ static inline RGE_Game_World* W55D580() { return g_game_6645c4->world_41C; }
 
 #include "sim/S55SetBulk.hpp"
 
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n); // write (also declared above, inside #ifndef MATCHED_NATIVE)
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write (also declared above, inside #ifndef MATCHED_NATIVE)
 
 // 0x55E710 — find a free spot for object id: walk a square spiral (random
 // first direction) out from (x, y) over grid cells that are 0xFF (or 2 for

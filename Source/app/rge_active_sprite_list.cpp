@@ -37,7 +37,7 @@ void RGE_Active_Sprite_List::Dtor_41A460()
 // 0x41A480 — load: read a flag byte and hand it to slot +0x30 until that
 // returns 0, then reverse the list (records were prepended).
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x41A480)
 void RGE_Active_Sprite_List::Load_41A480(int fd, int a2)
 {

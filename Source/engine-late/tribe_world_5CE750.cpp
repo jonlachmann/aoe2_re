@@ -19,7 +19,7 @@
 
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
 extern float g_flt_1_62c984, g_flt_0_01_62c988, g_flt_0_2_62c98c, g_flt_99_99_62c990, g_flt_1_62c9bc, g_flt_1_62c9c0, g_flt_1_3_62c9c4, g_flt_1_62c9c8;
-void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T5CC840Player, TTribeLoadedPlayer, Fg5CCPlayer

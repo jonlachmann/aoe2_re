@@ -89,7 +89,7 @@ extern signed char g_link_nibble_653108[];
 
 // 0x47D220 — save the footprint extents: counts, the extent table and each
 // extent's edge-tile pair list (count + pairs).
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 
 // 0x47D410 — tile-space point (x, y) to screen: clamp into the map, take
 // the tile and the in-tile fraction, interpolate the height offset from the

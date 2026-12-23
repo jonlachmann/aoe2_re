@@ -223,7 +223,7 @@ void RGE_Sprite::Link_525610(RGE_Sprite** sprites)
 
 // 0x525670 — save the record (the layout 0x525080 loads): palette refs are
 // written as their +0x0C ids (-1 none).
-void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);     // write n bytes to fd
+void __cdecl sub_4BEBD0(int fd, void* p, int n);     // write n bytes to fd
 MATCH_FUNC(0x525670)
 void RGE_Sprite::Save_525670(int fd)
 {

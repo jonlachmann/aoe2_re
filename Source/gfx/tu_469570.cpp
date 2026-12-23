@@ -6,7 +6,7 @@
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, fabs)
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 // 0x469570 — init: zero count, the sentinel node and the lengths; the

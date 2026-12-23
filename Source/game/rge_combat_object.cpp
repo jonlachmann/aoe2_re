@@ -174,7 +174,7 @@ public:
 #endif
 
 // 0x434B20 — save: base record (0x407FD0), then the +0x16D.. state.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
 // 0x4349F0 — load (base 0x407ED0): clear the sprite slots and visibility,
 // then read the +0x16D.. state by save version.

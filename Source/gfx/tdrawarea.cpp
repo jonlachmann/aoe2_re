@@ -171,7 +171,7 @@ struct DABmpFile { unsigned short bfType; unsigned int bfSize; unsigned short r1
 
 // 0x462090 — save the translucency tables (version 1.0f, then 20x256 rows).
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);    // rge open (write)
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);          // rge write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);          // rge write
 extern void __cdecl sub_4BE860(int fd);                            // rge close
 
 // 0x462110 — load the translucency tables from `name` (remembered at +0x104).

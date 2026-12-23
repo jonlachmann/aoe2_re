@@ -77,7 +77,7 @@ void S538660::Free_5387B0()
 // (count, then key/id/+0x0C/+0x10/+0x14 (a byte before 9.35)/time), the
 // counters and per-resource tables, marker.
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n); // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write
 extern float g_save_version_6611fc;                                      // data file version
 extern char g_save_marker_0b_655f90;
 extern char g_save_marker_16_655f91;

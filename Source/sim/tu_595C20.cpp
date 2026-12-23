@@ -84,7 +84,7 @@ struct T595C20Player { char pad_00[0x78]; T595C20Objs* objs_78; };
 
 // 0x595E70 — save: the three header fields, then each 0x30 record of the
 // +0x08 block with its two unit references as owner player ids (-1 none).
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 struct T595E70Owner { char pad_00[0x9c]; short id_9c; };
 struct T595E70Unit { char pad_00[0xc]; T595E70Owner* owner_c; };
 

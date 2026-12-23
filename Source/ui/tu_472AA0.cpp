@@ -35,7 +35,7 @@ public:
 // (ignored), the row count, then per row its cell count and 12-byte cells.
 // `count` lands in the dead fd home (edi holds fd).
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
 
 // ---- from Source/ui/C_vt620B74.cpp

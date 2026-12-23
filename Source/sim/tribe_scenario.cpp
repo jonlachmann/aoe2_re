@@ -37,7 +37,7 @@ struct T5C21F0Attr { char pad_00[0xc0]; float f_c0; };
 
 // 0x5C1080 — save: refresh the totals (0x5C2100), the base save, then the
 // per-player limit rows, the -99 marker and the tables in file order.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 #include "sim/S5CGetBulk.hpp"
 

@@ -6,7 +6,7 @@
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
 // 0x56C410 — constructor: module base (name 0x64D460, id 0x3EF), no AI
 // player yet, count resources.

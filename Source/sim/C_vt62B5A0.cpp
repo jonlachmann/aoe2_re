@@ -12,7 +12,7 @@
 
 extern float g_flt_100_61d990;          // 0.0f
 extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 
@@ -77,7 +77,7 @@ extern char g_save_marker_0b_65ca24;              // save section marker
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
 
 // 0x59D800 — save: base (0x408650, folded empty) then six attributes.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // 0x59DAC0 — base 0x4AB660, then map every other player's diplomacy
 // 0x59D890 — load: the base player load 0x4AB2C0, the version-dependent

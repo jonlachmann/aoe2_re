@@ -99,7 +99,7 @@ void RGE_Sound::Free_51FCB0()
 
 // 0x51FD20 — write the record to fd (header, then each item's name, resource,
 // probability and filters).
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* data, int size);
+extern void __cdecl sub_4BEBD0(int fd, void* data, int size);
 MATCH_FUNC(0x51FD20)
 void RGE_Sound::Save_51FD20(int fd)
 {

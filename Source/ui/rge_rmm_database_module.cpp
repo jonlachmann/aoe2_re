@@ -329,7 +329,7 @@ void RGE_RMM_Database_Module::Destroy_4C1160()
 // W9-6 (opdump5): base temp 0xC5 (&maps_571c, hash 0x4007) vs SR offset
 // 0xF6 (0x3D80); needs temp id 0 mod 4 (0xC4/0xC8). Reading the pointer as
 // `*(S6237E0Map**)(&map_count_5718 + 1)` is canonicalised to the same temp.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 // WIP: 9 instructions differ (was 14; permute: declared b3 before b2). Left: record-address register roles (base temp vs SR offset).
 // wave 4 2026-12-21: MATCH like 0x4C0F90: no record local (`&maps_571c[i].n_30` per block), the
 // permuter's b3-before-b2 undone (field order h, b1, b2, b3).

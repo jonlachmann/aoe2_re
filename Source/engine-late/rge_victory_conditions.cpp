@@ -157,7 +157,7 @@ void RGE_Victory_Conditions::Reset_5D03A0()
 // The pid/o24/o28 locals are function-scope: their address, taken by the
 // writes of the previous iteration, then aliases n->obj_28, so VC6 reloads it
 // after the o28 store like the original (block-scope locals: no reload).
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x5D03F0)
 void RGE_Victory_Conditions::Save_5D03F0(int fd)
 {

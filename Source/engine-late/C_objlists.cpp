@@ -6,7 +6,7 @@
 #include "crt/crt_callees.hpp"
 #include "engine-late/C_objlists.hpp"
 
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
 // 0x5DD520 / 0x5DD5F0 — per-player visible-object lists: walk the tiles of a
 // point list and append every flagged object (id + its float position as two

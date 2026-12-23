@@ -160,7 +160,7 @@ C_vt628368_53F590::~C_vt628368_53F590()
 // 0x53F5E0 — vtable +0x14 save: base 0x4098D0, then +0x40..+0x5C.
 #ifndef MATCHED_NATIVE
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x53F5E0)
 void TRIBE_Action_Convert::Save_53F5E0(int file)
 {

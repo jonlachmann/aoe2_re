@@ -46,7 +46,7 @@ public:
 };
 
 // 0x4BEBD0 — stream read helper (stream, dst, size).
-extern void __cdecl sub_4BEBD0(PTRINT stream, void* dst, int size);
+extern void __cdecl sub_4BEBD0(int stream, void* dst, int size);
 extern unsigned char g_save_marker_0b_6536d4;
 extern unsigned char g_save_marker_16_6536d5;
 extern unsigned char g_save_marker_21_6536d6;

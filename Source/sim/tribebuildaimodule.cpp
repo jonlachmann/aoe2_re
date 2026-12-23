@@ -7,7 +7,7 @@
 
 // 0x54FE70 — vtable +0x3C save: base 0x40AB40, then the 600-int table at
 // +0x5C4 and the two words after it. Always 1.
-extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 
 // 0x54FDB0 — load ctor (a1, file): base 0x40A5E0, vptr 0x6295D8, then read
 // the 600-int table at +0x5C4 and the two words after it.

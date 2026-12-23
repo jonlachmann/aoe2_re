@@ -394,7 +394,7 @@ class TRIBE_Combat_Object;
 
 // 0x41A3B0 — helper call then three-argument call on the subobject at +0xa4.
 #include "sim/C_vt627094.hpp"
-extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 #pragma intrinsic(memset, strcpy)
 

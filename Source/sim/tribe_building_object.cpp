@@ -556,7 +556,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 
 // 0x533570 — save (TRIBE_Combat_Object slot +0x30): base 0x434B20, then the +0x170..
 // state; the +0x195 own-master flag saves the master, +0x6C AI saves itself.
-extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
 #include "sim/Act627428.hpp"   // Act627428
 
