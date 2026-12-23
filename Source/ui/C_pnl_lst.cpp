@@ -2,7 +2,6 @@
 #include "C_pnl_lst.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_pnl_txt.hpp"
-#include "C_cluster_4BAE20.hpp"
 #include "C_cluster_4AF360.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
@@ -12,9 +11,7 @@ extern "C" int __stdcall sub_4BCF50(int v);
 // 0x4F4Dxx loader. It shares the row geometry offsets with TListPanel but keeps
 // a different +0x100/+0x168 layout (pointer and dword).
 #include "ui/C_pnl_txt.hpp"
-#include "ui/C_cluster_4B8B20.hpp"
-#include "ui/S4BD5A0.hpp"
-#include "ui/S4BD5E0.hpp"
+#include "ui/C_pnl_scbr.hpp"
 // TDropDownPanel authoritative class lives in ui/C_vt6258F8.hpp now: its row
 // bodies here use the class's fields and matched method signatures.
 #include "ui/C_vt6258F8.hpp"
@@ -43,6 +40,9 @@ public:
 // 0x4B1390 children: text panel (0x1A8, ctor 0x4B9F70), button (0x2D8, ctor
 // 0x4B2C00(owner)), list panel (0x1CC, ctor 0x4B5950), scroll bar (0x1C8,
 // ctor 0x4B8730).
+#include "ui/C_vt6258F8.hpp"
+#include "ui/C_pnl_scbr.hpp"
+#include "ui/C_pnl_lst.hpp"
 class T4B1390Txt {
 public:
     T4B1390Txt();
@@ -50,14 +50,14 @@ public:
                      int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                      unsigned char a14, int a15, PTRINT a16);
     void SetAlign_4BB9E0(int a1, int a2);
-    char pad_00[0x1a8];
+    char pad_00[sizeof(TTextPanel)];
 };
 class T4B1390Btn {
 public:
     T4B1390Btn(void* owner);
     int Setup_4AF2E0(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7,
                      PTRINT a8, int a9, int a10);
-    char pad_00[0x2d8];
+    char pad_00[sizeof(TButtonPanel) + sizeof(void*)];
 };
 class T4B1390Lst {
 public:
@@ -74,7 +74,7 @@ public:
     void SetInt_4B5A00(int a1);
     void M_4BCE70(int a1);
     void SetScrollbar_4BA530(void* a1, int a2);
-    char pad_04[0x1cc - 4];
+    char pad_04[sizeof(TListPanel) - sizeof(void*)];
 };
 class T4B1390Scb {
 public:
@@ -88,7 +88,7 @@ public:
     int Setup_4B88B0(void* a1, void* a2, int a3, int a4, int a5, int a6,
                      char* a7, char* a8, char* a9, char* a10, int a11, int a12,
                      void* a13, int a14, int a15);
-    char pad_04[0x1c8 - 4];
+    char pad_04[sizeof(TScrollBarPanel) - sizeof(void*)];
 };
 #include "globals.hpp"
 
@@ -257,9 +257,7 @@ public:
     int field_19c;                // +0x19C
 };
 
-#include "ui/C_cluster_4BD5A0.hpp"
 
-#include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
 
 class Tc4BD430 {
 public:
@@ -270,12 +268,6 @@ public:
 // (slot +0x114, highlighted when focused/held/+0x1C8 and the row is the
 // selection), then a two-pixel separator (colour +0x1C4) under every empty
 // row when +0x1C0 is set, the border (0x4BC560) and the selection frame.
-
-// S4BSetBulk: ui/C_pnl_lst.hpp
-
-// S4BGetBulk: ui/C_pnl_lst.hpp
-
-// S4BCE50: ui/C_pnl_lst.hpp
 
 // 0x4BCED0 — select the first line whose text (node +0x00) equals a1 (inline
 // strcmp; the +0x104 selection stays when none does), then refresh (0x4BBD30).
@@ -292,7 +284,6 @@ extern int __stdcall sub_4BCEB0(__int16 a1);
 // buffers.
 #include "ui/T51E7F0Entry.hpp"
 
-#include "ui/C_cluster_4B8B20.hpp"
 
 #undef S16
 #undef I32
@@ -327,7 +318,6 @@ public:
 
 #include "ui/Tc4BD7A0.hpp"
 
-#include "ui/C_pnl_lst_pnl_txt_shared.hpp"   // TLstNode
 #include "vtable.h"
 
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
@@ -701,7 +691,7 @@ void TDropDownPanel::M_4B1E00(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
             ((C_cluster_4AF360*)button_fc)->SetShape_4AF4D0(0, 0, -1);
     }
     if (scrollbar_104 != 0)
-        ((S4B8C30*)scrollbar_104)->SetFrames_4B8C30(a1, a3, a4, a5, a6);
+        scrollbar_104->SetFrames_4B8C30(a1, a3, a4, a5, a6);
 }
 
 // 0x4B1E60 — set the drop-down state (+0x108): 1 = closed (text + button
@@ -944,7 +934,6 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
     drop_state_108 = v;
 }
 
-// S4BCE40: ui/C_pnl_lst.hpp
 // 0x4B26F0 / 0x4B29F0 / 0x4B2A50 — zero-argument forwarders through the
 // +0x100 child pointer, zero when the child is absent.
 MATCH_FUNC(0x4B26F0)
@@ -1006,7 +995,7 @@ MATCH_FUNC(0x4B27F0)
 void TDropDownPanel::M_4B27F0(int v)
 {
     if (list_100 != 0)
-        list_100->bulkAdd_174 = v;
+        list_100->sorted_174 = v;
 }
 
 // 0x4B2810 — store the row base word at +0x10C, then when the +0x100 owner is
@@ -1056,7 +1045,7 @@ MATCH_FUNC(0x4B2940)
 int TDropDownPanel::AddString_4B2940(int a1, int a2)
 {
     if (list_100 != 0)
-        return ((C_cluster_4BAE20*)list_100)->AppendLineId_4BCFE0(a1, a2);
+        return ((TListPanel*)list_100)->AppendLineId_4BCFE0(a1, a2);
     return 0;
 }
 
@@ -1185,7 +1174,7 @@ void TDropDownPanel::SetHighlight_4B2AF0(PTRINT v)
 MATCH_FUNC(0x4BD710)
 void TListPanel::SetLineColors_4BD710(int row, int a1, int a2, int a3, int a4)
 {
-    TLstNode* n = (TLstNode*)lines_f8;
+    TTextLine* n = lines_f8;
     int i = 0;
     for (; n; n = n->next_24, i++)
     {

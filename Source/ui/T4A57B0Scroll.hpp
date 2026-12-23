@@ -5,6 +5,7 @@
 // (ui/C_TRIBE_Screen_Options.cpp creates both).
 #pragma once
 #include "ptrint.h"
+#include "ui/C_pnl_scbr.hpp"
 
 class T4A5480Scroll {
 public:
@@ -14,12 +15,9 @@ public:
                      int a14, int a15);
     void SetFrames_4B8C30(PTRINT shape, int a2, int a3, int a4, int a5);
     void SetBevel_4B8C70(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    char pad_00[0xdc];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x100 - 0xe0];
-    int field_100;                // +0x100
-    int field_104;                // +0x104
-    char pad_108[0x1c8 - 0x108];
+    PTRINT field_00;
+#include "ui/tpanel_fields.inc"
+    char pad_f8[sizeof(TScrollBarPanel) - sizeof(TPanel)];
 };
 class T4A57B0Scroll : public T4A5480Scroll {
 public:

@@ -51,4 +51,6 @@ public:
     void M_4B6C30(int a, int b, int c);              // +0x324/+0x328/+0x32C
     void GetRect_4B75E0(int* out);
     void SetText_4B7EE0(int a1, int a2, int a3);
+    int Get_4B7830();             // +0x300
+    void SetInt_4B7840(int v);
 };

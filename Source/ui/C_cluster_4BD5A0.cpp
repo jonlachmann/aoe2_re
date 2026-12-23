@@ -1,23 +1,9 @@
 #include "ptrint.h"
-#include "C_cluster_4BD5A0.hpp"
+#include "ui/C_pnl_lst.hpp"
 
-// 0x4BD560 — walk the +0xF8 node chain for index a1 and return its +0x04 slot
-// value; when absent, clear the first byte of the 0x73E354 fallback and return
-// its address.
-extern char g_str_empty_73e354[];
-
-// 0x4BD5A0 — sign-extend the word at +0x104 and pass it to 0x4BD5B0.
-extern int __stdcall sub_4BD5B0(PTRINT a1);
-#include "ui/S4BD5A0.hpp"
-
-// 0x4BD5E0 — jump through the vtable slot at +0x120.
-struct VT4BD5E0 {
-    char pad_00[0x120];
-    void (__stdcall *slot_120)();
-};
-#include "ui/S4BD5E0.hpp"
+// 0x4BD5E0 — empty the list: tail jump to slot +0x120.
 MATCH_FUNC(0x4BD5E0)
-void S4BD5E0::Clear_4BD5E0()
+void TListPanel::Clear_4BD5E0()
 {
-    ((VT4BD5E0*)*(void**)this)->slot_120();
+    ClearLines_120();
 }

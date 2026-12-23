@@ -218,7 +218,7 @@ C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game
     if (!CreateList_4A5230(this, &list_7f4, 0x46, 0x127, 0x1f4, 0x87, 0xb))
         return;
     list_7f4->active_88 = 0;
-    ((S4BBA00*)list_7f4)->M_4BBA60(0);
+    ((TTextPanel*)list_7f4)->M_4BBA60(0);
     if (!M_4A3D40(this, &btn_7fc, 0xfa1, 0, 0x5a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
     if (!M_4A3D40(this, &btn_804, 0x24c9, 0, 0xfa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))

@@ -100,7 +100,7 @@ extern void sub_4B9600();
 #include "ui/T4A57B0Scroll.hpp"
 
 // ---- from Source/ui/C_cluster_4B8B20.cpp
-#include "C_cluster_4B8B20.hpp"
+#include "ui/C_pnl_scbr.hpp"
 
 // ---- from Source/ui/C_vt622F54.cpp
 // TScreenPanel — panel_ez screen base with vtable 0x622F54 (87 slots): ctor
@@ -129,7 +129,7 @@ TScrollBarPanel* TScrollBarPanel::Init_4B8730()
     field_118 = 0;
     field_11c = 0;
     field_120 = 0;
-    field_124 = 0;
+    thumbSize_124 = 0;
     thumbY_128 = 0;
     thumbMinY_12c = 0;
     thumbMaxY_130 = 0;
@@ -185,15 +185,15 @@ void S4B88A0::M_4B88A0()
 // +0x124 slot pair, the +0xF8/+0xFC range pair, then dispatch the seven
 // plus-zero arguments to the +0x00 base initialiser 0x4A0460.
 MATCH_FUNC(0x4B88B0)
-int TPicturePanel::Setup_4B88B0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
+int TScrollBarPanel::Setup_4B88B0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
                         PTRINT a7, PTRINT a8, PTRINT a9, PTRINT a10, int a11, int a12,
                         PTRINT a13, int a14, int a15)
 {
-    mode_1b8 = a15;
+    orientation_1b8 = a15;
     field_120 = a11;
-    field_124 = a12;
-    fileName_f8 = a13;
-    field_fc = a14;
+    thumbSize_124 = a12;
+    target_f8 = a13;
+    range_fc = a14;
     Setup_4A0460(a1, a2, a3, a4, a5, a6, 0);
     return 1;
 }
@@ -205,10 +205,10 @@ int TPicturePanel::Setup_4B88B0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, in
 // original tail-calls it in both branches and returns nothing). The statement
 // order inside each branch was found by search against VC6's scheduler.
 MATCH_FUNC(0x4B8910)
-void C_vt6230B0::Layout_4B8910(int a2, int a3, int a4, int a5)
+void TScrollBarPanel::Layout_4B8910(int a2, int a3, int a4, int a5)
 {
-    ((TRIBE_Screen_Options*)this)->SetPosSize_4A0630(a2, a3, a4, a5);
-    if (rect_mode_1b8 == 1)
+    SetPosSize_4A0630(a2, a3, a4, a5);
+    if (orientation_1b8 == 1)
     {
         int v6 = y_10;
         int v8 = v6 + 2;
@@ -216,79 +216,79 @@ void C_vt6230B0::Layout_4B8910(int a2, int a3, int a4, int a5)
         int v9 = v7 + v6 - 5;
         int v10 = x_0c;
         int v12 = v10 + 2;
-        field_174 = v9;
+        upRect_168[3] = v9;
         int v11 = width_14 - v7;
-        field_168 = v12;
+        upRect_168[0] = v12;
         int v13 = v10 + v11 + 2;
         int v14 = v12 + v7 - 5;
-        field_16c = v8;
-        field_170 = v14;
-        field_178 = v13;
-        field_184 = v9;
-        field_17c = v8;
-        field_180 = v13 + v7 - 5;
-        field_194 = v9;
-        field_1a4 = v9;
-        field_1b4 = v9;
-        field_18c = v8;
-        field_19c = v8;
-        field_1ac = v8;
-        field_13c = v14 + 1;
-        field_140 = v13 - v7 + 4;
-        field_138 = v14 + 1;
+        upRect_168[1] = v8;
+        upRect_168[2] = v14;
+        downRect_178[0] = v13;
+        downRect_178[3] = v9;
+        downRect_178[1] = v8;
+        downRect_178[2] = v13 + v7 - 5;
+        thumbRect_188[3] = v9;
+        pageUpRect_198[3] = v9;
+        pageDownRect_1a8[3] = v9;
+        thumbRect_188[1] = v8;
+        pageUpRect_198[1] = v8;
+        pageDownRect_1a8[1] = v8;
+        thumbMinX_13c = v14 + 1;
+        thumbMaxX_140 = v13 - v7 + 4;
+        thumbX_138 = v14 + 1;
     }
     else
     {
         int v17 = y_10;
         int v19 = x_0c + 2;
-        field_168 = v19;
+        upRect_168[0] = v19;
         int v20 = v17 + 2;
         int v16 = width_14;
         int v23 = v16 + v19 - 5;
-        field_16c = v20;
+        upRect_168[1] = v20;
         int v18 = height_18 - v16;
-        field_170 = v23;
-        field_178 = v19;
+        upRect_168[2] = v23;
+        downRect_178[0] = v19;
         int v21 = v17 + v18 + 2;
         int v22 = v16 + v20 - 5;
-        field_188 = v19;
-        field_174 = v22;
-        field_180 = v23;
-        field_17c = v21;
-        field_184 = v21 + v16 - 5;
-        rect0_left_198 = v19;
-        rect1_left_1a8 = v19;
-        field_190 = v23;
-        field_1a0 = v23;
-        field_1b0 = v23;
-        field_12c = v22 + 1;
-        field_128 = v22 + 1;
-        field_130 = v21 - v16 + 4;
+        thumbRect_188[0] = v19;
+        upRect_168[3] = v22;
+        downRect_178[2] = v23;
+        downRect_178[1] = v21;
+        downRect_178[3] = v21 + v16 - 5;
+        pageUpRect_198[0] = v19;
+        pageDownRect_1a8[0] = v19;
+        thumbRect_188[2] = v23;
+        pageUpRect_198[2] = v23;
+        pageDownRect_1a8[2] = v23;
+        thumbMinY_12c = v22 + 1;
+        thumbY_128 = v22 + 1;
+        thumbMaxY_130 = v21 - v16 + 4;
     }
-    FixPictureRects_4B8A80();
+    UpdateGeometry_4B8A80();
 }
 
 // 0x4B8A80 — recompute the display geometry slots from the current +0x1B8 mode
 // (1 uses +0x138/+0x18/+0x170/+0x178, otherwise +0x128/+0x14/+0x174/+0x17C).
 MATCH_FUNC(0x4B8A80)
-void TPicturePanel::UpdateGeometry_4B8A80()
+void TScrollBarPanel::UpdateGeometry_4B8A80()
 {
-    if (mode_1b8 == 1)
+    if (orientation_1b8 == 1)
     {
-        field_188 = field_138;
-        field_190 = height_18 + field_138 - 5;
-        field_198 = field_170 + 1;
-        field_1a0 = field_138 - 1;
-        field_1a8 = field_190 + 1;
-        field_1b0 = field_178 - 1;
+        thumbRect_188[0] = thumbX_138;
+        thumbRect_188[2] = height_18 + thumbX_138 - 5;
+        pageUpRect_198[0] = upRect_168[2] + 1;
+        pageUpRect_198[2] = thumbX_138 - 1;
+        pageDownRect_1a8[0] = thumbRect_188[2] + 1;
+        pageDownRect_1a8[2] = downRect_178[0] - 1;
         return;
     }
-    field_18c = field_128;
-    field_194 = width_14 + field_128 - 5;
-    field_19c = field_174 + 1;
-    field_1a4 = field_128 - 1;
-    field_1ac = field_194 + 1;
-    field_1b4 = field_17c - 1;
+    thumbRect_188[1] = thumbY_128;
+    thumbRect_188[3] = width_14 + thumbY_128 - 5;
+    pageUpRect_198[1] = upRect_168[3] + 1;
+    pageUpRect_198[3] = thumbY_128 - 1;
+    pageDownRect_1a8[1] = thumbRect_188[3] + 1;
+    pageDownRect_1a8[3] = downRect_178[1] - 1;
 }
 
 // 0x4B8B20 — one-argument position setter. Store the input at +0x108, then:
@@ -299,7 +299,7 @@ void TPicturePanel::UpdateGeometry_4B8A80()
 // +0x128 the same way with the +0x130/+0x12C span, and clamp it into
 // [+0x12C, +0x130]. Finally run 0x4B8A80 and dispatch slot 8 (+0x20) with 1.
 MATCH_FUNC(0x4B8B20)
-void C_cluster_4B8B20::SetPos_4B8B20(int a1)
+void TScrollBarPanel::SetPos_4B8B20(int a1)
 {
     position_108 = a1;
     if (orientation_1b8 == 1)
@@ -334,15 +334,14 @@ void C_cluster_4B8B20::SetPos_4B8B20(int a1)
 }
 
 MATCH_FUNC(0x4B8C10)
-void C_cluster_4B8B20::SetRange_4B8C10(int a1, int a2)
+void TScrollBarPanel::SetRange_4B8C10(int a1, int a2)
 {
     range_fc = a1;
     this->SetPos_4B8B20(a2);
 }
 
-// S4B8C30: ui/C_cluster_4B8B20.hpp
 MATCH_FUNC(0x4B8C30)
-void S4B8C30::SetFrames_4B8C30(PTRINT a, int b, int c, int d, int e)
+void TScrollBarPanel::SetFrames_4B8C30(PTRINT a, int b, int c, int d, int e)
 {
     *(int*)((char*)this + 0x10c) = a;
     *(int*)((char*)this + 0x110) = b;
@@ -352,7 +351,7 @@ void S4B8C30::SetFrames_4B8C30(PTRINT a, int b, int c, int d, int e)
 }
 
 MATCH_FUNC(0x4B8C70)
-void C_cluster_4B8B20::SetBevel_4B8C70(int a, unsigned char b, unsigned char c,
+void TScrollBarPanel::SetBevel_4B8C70(int a, unsigned char b, unsigned char c,
                           unsigned char d, unsigned char e, unsigned char f,
                           unsigned char g)
 {
@@ -595,7 +594,7 @@ int TScrollBarPanel::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
                     thumbX_138 = thumbMinX_13c;
                 else if (thumbX_138 > thumbMaxX_140)
                     thumbX_138 = thumbMaxX_140;
-                ((TPicturePanel*)this)->UpdateGeometry_4B8A80();
+                UpdateGeometry_4B8A80();
                 SetRedraw_20(1);
                 int v;
                 if (thumbMinX_13c == thumbMaxX_140)
@@ -629,7 +628,7 @@ int TScrollBarPanel::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
                     thumbY_128 = thumbMinY_12c;
                 else if (thumbY_128 > thumbMaxY_130)
                     thumbY_128 = thumbMaxY_130;
-                ((TPicturePanel*)this)->UpdateGeometry_4B8A80();
+                UpdateGeometry_4B8A80();
                 SetRedraw_20(1);
                 int v;
                 if (thumbMinY_12c == thumbMaxY_130)

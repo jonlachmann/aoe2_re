@@ -119,7 +119,7 @@ extern double __cdecl CpuSpeed_4BD830();
 // sub-panel controls, set the scroll-speed / sound / music sliders from the
 // game settings, attach the help strings, refresh the player list
 // (0x4EF0D0) and link the five-control tab ring.
-#include "ui/C_cluster_4B8B20.hpp"
+#include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 
 // 0x4EEFC0 — mode 9 sub-panel: hide the title/+0x9A0/+0x8F4, show +0x8D0,

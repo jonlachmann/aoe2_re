@@ -414,7 +414,7 @@ void TRIBE_Screen_Save_Game::Fill_5053C0()
     char buf[260];
     T5053C0Find fd;
     list_7ec->Clear_4BD5E0();
-    list_7ec->bulkAdd_174 = 1;
+    list_7ec->sorted_174 = 1;
     if (!is_scenario_a08) {
         ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.gam", g_game_6645c4->progInfo_24->dir_b3a);
         h = findfirst_5FEB15(buf, &fd);

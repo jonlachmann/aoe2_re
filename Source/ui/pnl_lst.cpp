@@ -13,7 +13,6 @@
 // ---- from Source/ui/C_pnl_lst.cpp
 #include "C_pnl_lst.hpp"
 #include "ui/C_pnl_txt.hpp"
-#include "C_cluster_4BAE20.hpp"
 #include "C_cluster_4AF360.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
@@ -23,28 +22,18 @@ extern "C" int __stdcall sub_4BCF50(int v);
 // 0x4F4Dxx loader. It shares the row geometry offsets with TListPanel but keeps
 // a different +0x100/+0x168 layout (pointer and dword).
 #include "ui/C_pnl_txt.hpp"
-#include "ui/C_cluster_4B8B20.hpp"
-#include "ui/S4BD5A0.hpp"
-#include "ui/S4BD5E0.hpp"
+#include "ui/C_pnl_scbr.hpp"
 // TDropDownPanel authoritative class lives in ui/C_vt6258F8.hpp now: its row
 // bodies here use the class's fields and matched method signatures.
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-#include "ui/C_cluster_4BD5A0.hpp"
 
-#include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
 
 // 0x4B6330 — draw (slot +0x30): background (0x4BC360), the visible rows
 // (slot +0x114, highlighted when focused/held/+0x1C8 and the row is the
 // selection), then a two-pixel separator (colour +0x1C4) under every empty
 // row when +0x1C0 is set, the border (0x4BC560) and the selection frame.
-
-// S4BSetBulk: ui/C_pnl_lst.hpp
-
-// S4BGetBulk: ui/C_pnl_lst.hpp
-
-// S4BCE50: ui/C_pnl_lst.hpp
 
 #include "ui/C_pnl_lst.hpp"
 
@@ -60,7 +49,6 @@ public:
 // buffers.
 #include "ui/T51E7F0Entry.hpp"
 
-#include "ui/C_cluster_4B8B20.hpp"
 
 #undef S16
 #undef I32
@@ -97,25 +85,25 @@ extern "C" int __cdecl toupper(int c);
 // +0x1BC flags to 1, then return this. Matching needs the first 1-store ahead
 // of the zero stores (VC6 then keeps 1 in ecx while 0 stays in eax).
 MATCH_FUNC(0x4B5950)
-C_cluster_443970* C_cluster_443970::Ctor_4B5950()
+TListPanel* TListPanel::Ctor_4B5950()
 {
     this->Hook_4B9F70();
-    field_1bc = 1;
+    drawHighlight_1bc = 1;
     SET_VTABLE(this, 622B50);
-    field_c4 = 0;
-    field_1ac = 0;
-    field_1b4 = 0;
-    field_1b8 = 0;
-    field_1a8 = 0;
+    move_tolerance_c4 = 0;
+    lastTick_1ac = 0;
+    autoScrollUp_1b4 = 0;
+    autoScrollDown_1b8 = 0;
+    timerGate_1a8 = 0;
     field_1c0 = 0;
-    field_1c4 = 0;
-    field_1c8 = 0;
-    field_f2 = 4;
-    field_188 = 1;
-    field_1b0 = 0x32;
-    field_80 = 1;
-    field_19c = 1;
-    field_198 = 1;
+    separatorColor_1c4 = 0;
+    alwaysHighlight_1c8 = 0;
+    panel_type_f2 = 4;
+    bevelType_188 = 1;
+    tickInterval_1b0 = 0x32;
+    handle_mouse_80 = 1;
+    mode_19c = 1;
+    borderWidth_198 = 1;
     return this;
 }
 
@@ -137,9 +125,9 @@ void TListPanel::Destroy_4B59F0()
 }
 
 MATCH_FUNC(0x4B5A00)
-void S4BSetBulk::SetInt_4B5A00(int v)
+void TListPanel::SetInt_4B5A00(int v)
 {
-    *(int*)((char*)this + 0x1a8) = v;
+    timerGate_1a8 = v;
 }
 
 // 0x4B5A10 — set the +0x19C display mode from the seven-case argument, forward
@@ -403,10 +391,10 @@ int TListPanel::Char_4B5F60(int ch, int count)
 {
     int up = toupper(ch);
     int i = 0;
-    PTRINT n;
-    for (n = lines_f8; n; n = *(int*)(n + 0x24), i++)
+    TTextLine* n;
+    for (n = lines_f8; n; n = n->next_24, i++)
     {
-        if (i > curLine_104 && toupper(**(char**)n) == up)
+        if (i > curLine_104 && toupper(*n->text_0) == up)
         {
             if (i < topLine_100 || i > bottomLine_102)
             {
@@ -423,7 +411,7 @@ int TListPanel::Char_4B5F60(int ch, int count)
     i = 0;
     for (n = lines_f8; n; )
     {
-        if (toupper(**(char**)n) == up)
+        if (toupper(*n->text_0) == up)
         {
             if (i < topLine_100 || i > bottomLine_102)
             {
@@ -437,7 +425,7 @@ int TListPanel::Char_4B5F60(int ch, int count)
         i++;
         if (i >= curLine_104)
             return 0;
-        n = *(int*)(n + 0x24);
+        n = n->next_24;
     }
     return 0;
 }
@@ -648,15 +636,15 @@ void TListPanel::DrawHighlightBar_4B6560()
 }
 
 MATCH_FUNC(0x4B67D0)
-void S4BSetBulk::SetInt_4B67D0(int v)
+void TListPanel::SetInt_4B67D0(int v)
 {
-    *(int*)((char*)this + 0x1bc) = v;
+    drawHighlight_1bc = v;
 }
 
 MATCH_FUNC(0x4B67E0)
-int S4BGetBulk::Get_4B67E0()
+int TListPanel::Get_4B67E0()
 {
-    return *(int*)((char*)this + 0x1bc);
+    return drawHighlight_1bc;
 }
 
 // 0x4B67F0 — focus (slot +0xD0): base focus, then tell the parent (code 1)
@@ -684,7 +672,7 @@ void TListPanel::SetSeparator_4B6860(int a, unsigned char b)
 }
 
 MATCH_FUNC(0x4B6880)
-void S4BSetBulk::SetInt_4B6880(int v)
+void TListPanel::SetInt_4B6880(int v)
 {
-    *(int*)((char*)this + 0x1c8) = v;
+    alwaysHighlight_1c8 = v;
 }

@@ -170,7 +170,7 @@ void TRIBE_Panel_Inven::M_5A6AA0(int a1, int a2)
 {
     this->text_color_128 = a1;
     this->shadow_color_12c = a2;
-    ((VT5A6AA0*)*(void**)this)->slot_20(1);
+    ((TPanel*)this)->SetRedraw_20(1);
 }
 
 #ifndef MATCHED_NATIVE

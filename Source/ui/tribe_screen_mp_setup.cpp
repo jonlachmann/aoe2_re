@@ -680,7 +680,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x320, 0x258);
     Make_4A4830(this, &title_7f8, g_str_empty_662BE0, 0x186, 0x1fa, 0x189, 0x5e, 0xb, 0, 0, 1);
-    ((TEasy_Panel*)this)->Redraw_4A66F0((class S4BBA00*)title_7f8);
+    ((TEasy_Panel*)this)->Redraw_4A66F0((class TTextPanel*)title_7f8);
     SetInt_4A6500(title_7f8);
     if (g_game_6645c4->Get9AA_4217C0()) {
         if (!M_4A4570(this, &panel_7fc, 0x25ce, 0x64, 0xd, 0x258, 0x25, 1, 1, 0, 0))
@@ -795,7 +795,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
             return;
         color_label_900[i]->SetAlign_4BB9E0(0, 0);
         color_label_900[i]->SetActive_14(0);
-        ((TEasy_Panel*)this)->Redraw_4A66F0((class S4BBA00*)color_label_900[i]);
+        ((TEasy_Panel*)this)->Redraw_4A66F0((class TTextPanel*)color_label_900[i]);
         if (!M_4A3D40(this, &team_btn_980[i], 0x25b0, 0, 0x1c9, y, 0x1e, 0x18, 0xb, 0, 1))
             return;
         ((TEasy_Panel*)this)->SetHelp_4A6520((TPanel*)team_btn_980[i], 0x7603, -1);
@@ -815,10 +815,10 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
             return;
         name_label_840[i]->SetAlign_4BB9E0(0, 1);
         if (g_game_6645c4->Get9AA_4217C0())
-            ((TEasy_Panel*)this)->Redraw_4A66F0((class S4BBA00*)name_label_840[i]);
+            ((TEasy_Panel*)this)->Redraw_4A66F0((class TTextPanel*)name_label_840[i]);
         if (!M_4A4830(this, &ai_list_860[i], g_str_empty_662BE0, 0xc1, y + 3, 0x1c, 0x16, 6, 0, 0, 0))
             return;
-        ((TEasy_Panel*)this)->Redraw_4A66F0((class S4BBA00*)ai_list_860[i]);
+        ((TEasy_Panel*)this)->Redraw_4A66F0((class TTextPanel*)ai_list_860[i]);
         if (!M_4A4830(this, &civ_label_880[i], g_str_empty_662BE0, 0x106, y, 0x64, 0x18, 0xb, 0, 0, 0))
             return;
         civ_label_880[i]->SetAlign_4BB9E0(0, 1);
@@ -867,7 +867,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         ((TEasy_Panel*)this)->SetHelp_4A6520((TPanel*)chat_input_a00, 0x75fe, -1);
         chat_a08->slot_67(3, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3],
                            bevel_328[4], bevel_328[5]);
-        ((TEasy_Panel*)this)->Redraw_4A66F0((class S4BBA00*)chat_a08);
+        ((TEasy_Panel*)this)->Redraw_4A66F0((class TTextPanel*)chat_a08);
         ((TEasy_Panel*)this)->SetHelp_4A6520((TPanel*)chat_a08, 0x75fd, -1);
         chat_a08->Clear_4BD5E0();
     }

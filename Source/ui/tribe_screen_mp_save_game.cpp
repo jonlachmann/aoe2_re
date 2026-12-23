@@ -205,7 +205,7 @@ void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
     T5002D0Find fd;
     R439840Hdr hdr;
     game_list_7ec->Clear_4BD5E0();
-    game_list_7ec->bulkAdd_174 = 1;
+    game_list_7ec->sorted_174 = 1;
     if (g_game_6645c4->GetB44_421730())
         ((Sprintf3_5002D0)sub_5FCE14)(buf, "%s%s", "c:\\", "*.mgs");
     else

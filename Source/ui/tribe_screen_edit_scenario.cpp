@@ -175,7 +175,7 @@ void TRIBE_Screen_Edit_Scenario::Fill_51BEE0()
     char buf[260];
     T51BEE0Find fd;
     list_7ec->Clear_4BD5E0();
-    list_7ec->bulkAdd_174 = 1;
+    list_7ec->sorted_174 = 1;
     ((Sprintf2_51BEE0)sub_5FCE14)(buf, "%s*.scn", g_game_6645c4->progInfo_24->dir_d44);
     h = findfirst_5FEB15(buf, &fd);
     if (h != -1)

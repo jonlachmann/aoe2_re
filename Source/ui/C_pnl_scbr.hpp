@@ -23,7 +23,7 @@ public:
     int field_118;     // +0x118
     int field_11c;     // +0x11C
     int field_120;     // +0x120
-    int field_124;     // +0x124
+    int thumbSize_124; // +0x124
     int thumbY_128;     // +0x128
     int thumbMinY_12c;     // +0x12C
     int thumbMaxY_130;     // +0x130
@@ -42,16 +42,25 @@ public:
     int lastTick_15c;               // +0x15C last tick
     int firstDelay_160;               // +0x160 first interval
     int repeatDelay_164;               // +0x164 second interval
-    char upRect_168[0x10];          // +0x168 rectangle block
-    char downRect_178[0x10];          // +0x178 rectangle block
-    char thumbRect_188[0x10];          // +0x188 rectangle block
-    char pageUpRect_198[0x10];          // +0x198 rectangle block
-    char pageDownRect_1a8[0x10];          // +0x1A8 rectangle block
+    int upRect_168[4];   // l, t, r, b         // +0x168 rectangle block
+    int downRect_178[4];   // l, t, r, b         // +0x178 rectangle block
+    int thumbRect_188[4];   // l, t, r, b         // +0x188 rectangle block
+    int pageUpRect_198[4];   // l, t, r, b         // +0x198 rectangle block
+    int pageDownRect_1a8[4];   // l, t, r, b         // +0x1A8 rectangle block
     int orientation_1b8;               // +0x1B8 orientation mode
     int bevelStyle_1bc;               // +0x1BC
     unsigned char bevelColor0_1c0, bevelColor1_1c1, bevelColor2_1c2, bevelColor3_1c3, bevelColor4_1c4, bevelColor5_1c5;  // +0x1C0..+0x1C5
 
     TScrollBarPanel* Init_4B8730();
+    int Setup_4B88B0(PTRINT area, PTRINT parent, int x, int y, int w, int h, PTRINT a7,
+                     PTRINT a8, PTRINT a9, PTRINT a10, int btn_w, int btn_h, PTRINT target,
+                     int range, int orientation);
+    void Layout_4B8910(int x, int y, int w, int h);   // rectangles of all the parts
+    void UpdateGeometry_4B8A80();             // the thumb and page rectangles
+    void SetRange_4B8C10(int range, int pos);
+    void SetFrames_4B8C30(PTRINT shape, int b, int c, int d, int e);
+    void SetBevel_4B8C70(int style, unsigned char b, unsigned char c, unsigned char d,
+                         unsigned char e, unsigned char f, unsigned char g);
     void Scroll_4B93B0(int a1, int a2);       // unresolved callee at 0x4B93B0
     int Tick_4B8CC0();                      // slot 19 override
     void Draw_4B9470();                     // draw

@@ -377,7 +377,7 @@ extern double __cdecl CpuSpeed_4BD830();
 // sub-panel controls, set the scroll-speed / sound / music sliders from the
 // game settings, attach the help strings, refresh the player list
 // (0x4EF0D0) and link the five-control tab ring.
-#include "ui/C_cluster_4B8B20.hpp"
+#include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 
 // 0x4EEFC0 — mode 9 sub-panel: hide the title/+0x9A0/+0x8F4, show +0x8D0,
@@ -2061,7 +2061,7 @@ void TRIBE_Screen_Main_Menu::FillNameList_4EF0D0()
     }
     EnableRowButton_4F22F0(change_name_btn_998, 0);
     EnableRowButton_4F22F0(delete_name_btn_99c, 0);
-    list_988->bulkAdd_174 = 1;
+    list_988->sorted_174 = 1;
     int i;
     for (i = 0; i < n; i++)
         list_988->AddLine_4BCF90((PTRINT)names[i], i, 0);

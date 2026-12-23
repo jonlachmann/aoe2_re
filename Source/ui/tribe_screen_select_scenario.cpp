@@ -439,7 +439,7 @@ void TRIBE_Screen_Select_Scenario::Fill_51CD10()
     char buf[260];
     T51CD10Find fd;
     scenario_list_800->Clear_4BD5E0();
-    scenario_list_800->bulkAdd_174 = 1;
+    scenario_list_800->sorted_174 = 1;
     ((Sprintf2_51CD10)sub_5FCE14)(buf, "%s*.scn", g_game_6645c4->progInfo_24->dir_d44);
     h = findfirst_5FEB15(buf, &fd);
     if (h != -1)

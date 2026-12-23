@@ -500,7 +500,6 @@ public:
 // ---- from Source/ui/C_pnl_lst.cpp
 #include "C_pnl_lst.hpp"
 #include "ui/C_pnl_txt.hpp"
-#include "C_cluster_4BAE20.hpp"
 #include "C_cluster_4AF360.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
@@ -508,23 +507,13 @@ public:
 // 0x4F4Dxx loader. It shares the row geometry offsets with TListPanel but keeps
 // a different +0x100/+0x168 layout (pointer and dword).
 #include "ui/C_pnl_txt.hpp"
-#include "ui/C_cluster_4B8B20.hpp"
-#include "ui/S4BD5A0.hpp"
-#include "ui/S4BD5E0.hpp"
+#include "ui/C_pnl_scbr.hpp"
 // TDropDownPanel authoritative class lives in ui/C_vt6258F8.hpp now: its row
 // bodies here use the class's fields and matched method signatures.
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-#include "ui/C_cluster_4BD5A0.hpp"
 
-#include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
-
-// S4BSetBulk: ui/C_pnl_lst.hpp
-
-// S4BGetBulk: ui/C_pnl_lst.hpp
-
-// S4BCE50: ui/C_pnl_lst.hpp
 
 #include "ui/C_pnl_lst.hpp"
 
@@ -534,7 +523,6 @@ public:
 // buffers.
 #include "ui/T51E7F0Entry.hpp"
 
-#include "ui/C_cluster_4B8B20.hpp"
 
 #undef S16
 #undef I32
@@ -907,7 +895,7 @@ int TPanel::Setup_4A0460(PTRINT a1, PTRINT a2, int a3, int a4, int a5,
 // insert after/before the anchor by the mode, then fix head/tail when the new
 // node is either end.
 MATCH_FUNC(0x4A0530)
-void TPanel::M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3)
+void TPanel::Insert_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3)
 {
     if (a2 == 0)
     {
@@ -949,7 +937,7 @@ void TPanel::M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3)
 }
 
 MATCH_FUNC(0x4A05D0)
-void TPanel::M_4A05D0(T4A2280Node* node)
+void TPanel::Unlink_4A05D0(T4A2280Node* node)
 {
     if (node == (first_child_58))
         (first_child_58) = node->next_8;

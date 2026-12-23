@@ -655,15 +655,15 @@ void C_cluster_4B7720::ShowQueued_4B77B0()
 }
 
 MATCH_FUNC(0x4B7830)
-int S4BGetBulk::Get_4B7830()
+int TMessagePanel::Get_4B7830()
 {
-    return *(int*)((char*)this + 0x300);
+    return field_300;
 }
 
 MATCH_FUNC(0x4B7840)
-void S4BSetBulk::SetInt_4B7840(int v)
+void TMessagePanel::SetInt_4B7840(int v)
 {
-    *(int*)((char*)this + 0x300) = v;
+    field_300 = v;
 }
 
 #define A4B7850 ((TDrawArea*)drawArea_334)

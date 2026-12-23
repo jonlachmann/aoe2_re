@@ -183,7 +183,7 @@ extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 // sub-panel controls, set the scroll-speed / sound / music sliders from the
 // game settings, attach the help strings, refresh the player list
 // (0x4EF0D0) and link the five-control tab ring.
-#include "ui/C_cluster_4B8B20.hpp"
+#include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 
 // 0x4EF0D0 — in mode 7 refill the +0x988 list with the names 0x464E10

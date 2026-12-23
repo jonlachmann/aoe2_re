@@ -300,7 +300,7 @@ void TRIBE_Screen_Campaign_Editor::FillScenarios_4D4710()
     long h;
     int len;
 
-    scenario_list_7f8->bulkAdd_174 = 1;
+    scenario_list_7f8->sorted_174 = 1;
     scenario_list_7f8->Clear_4BD5E0();
     sub_5FCE14(buf, "%s*.scn", g_game_6645c4->progInfo_24->dir_d44);
     h = findfirst_5FEB15(buf, &fd);

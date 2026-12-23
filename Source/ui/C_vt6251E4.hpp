@@ -172,7 +172,7 @@ public:
     typedef T6251Ctl Ctl;
     typedef T6251Btn Btn;
     typedef T6251Ctl Pic;
-    typedef class C_cluster_4B8B20 Slider;
+    typedef class TScrollBarPanel Slider;
     typedef class TListPanel List;
     typedef class T6251Join9F4 Join;
     typedef T4EE340Svcs Services;

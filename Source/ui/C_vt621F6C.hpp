@@ -107,7 +107,7 @@ public:
 
     void Hook_4A0270();           // the base ctor 0x4A0270 called as a plain method
     int Setup_4A0460(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7);
-    T4A2280Node* Insert_4A0530(T4A2280Node* node, T4A2280Node* at, int after);
+    void Insert_4A0530(T4A2280Node* node, T4A2280Node* at, int after);
     void Unlink_4A05D0(T4A2280Node* node);
     void SetPosSize_4A0630(int a1, int a2, int a3, int a4);
     void SetColor_4A0780(unsigned char v);
@@ -160,8 +160,6 @@ public:
     void Get_4A22F0(int* out);
     int QueryPoint_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8); // slot +0xF0
     TPanel* D_4A0250(int flags);   // 0x4A0250 scalar deleting dtor
-    void M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3);
-    void M_4A05D0(T4A2280Node* node);
     PTRINT Get_4A2060();   // moved from S4A2060 (rename.py)
 };
 
@@ -178,63 +176,11 @@ public:
 // +0xF8 to +0x1A4, then installs the TTextPanel vtable 0x623318 at +0.
 // The reconstruction class carries the ctor address in its name so the VC6
 // constructor symbol is byte-comparable.
+class TTextLine;
+class TShape;
 class C_pnl_txt_4B9F70 : public C_vt621F6C_4A0270 {
 public:
-    PTRINT lines_f8;                  // +0xF8
-    short lineCount_fc;                // +0xFC
-    short visibleLines_fe;                // +0xFE
-    short topLine_100;               // +0x100
-    short bottomLine_102;               // +0x102
-    short curLine_104;               // +0x104
-    short field_106;               // +0x106
-    PTRINT font_108;                 // +0x108
-    int field_10c;                 // +0x10C
-    int field_110;                 // +0x110
-    int field_114;                 // +0x114
-    PTRINT field_118;                 // +0x118
-    int lineHeight_11c;                 // +0x11C
-    int field_120;                 // +0x120
-    int field_124;                 // +0x124
-    int field_128;                 // +0x128 default 7
-    int field_12c;                 // +0x12C
-    int field_130;                 // +0x130 default 2
-    int field_134;                 // +0x134 default 2
-    int textColor_138;                 // +0x138 default 0xFFFFFF
-    int shadowColor_13c;                 // +0x13C
-    int field_140;                 // +0x140 default 0xFFFF
-    int field_144;                 // +0x144
-    PTRINT scrollbar_148;                 // +0x148
-    int field_14c;                 // +0x14C
-    short field_150;               // +0x150
-    int field_154;                 // +0x154
-    int field_158;                 // +0x158
-    PTRINT bgShape_15c;                 // +0x15C
-    short bgTileW_160;               // +0x160
-    short bgTileH_162;               // +0x162
-    int bgMode_164;                 // +0x164
-    unsigned char fillColor_168;       // +0x168 default 0xFF
-    char pad_169[0x16c - 0x169];
-    int field_16c;                 // +0x16C
-    unsigned char frameColor_170;       // +0x170
-    char pad_171[0x174 - 0x171];
-    int field_174;                 // +0x174
-    int field_178;                 // +0x178
-    int field_17c;                 // +0x17C
-    PTRINT field_180;                 // +0x180
-    int field_184;                 // +0x184
-    int bevelType_188;                 // +0x188
-    unsigned char bevelColor0_18c;       // +0x18C
-    unsigned char bevelColor1_18d;       // +0x18D
-    unsigned char bevelColor2_18e;       // +0x18E
-    unsigned char bevelColor3_18f;       // +0x18F
-    unsigned char bevelColor4_190;       // +0x190
-    unsigned char bevelColor5_191;       // +0x191
-    char pad_192[0x194 - 0x192];
-    PTRINT gdiObject_194;                 // +0x194
-    int borderWidth_198;                 // +0x198
-    int field_19c;                 // +0x19C
-    char pad_1a0[0x1a4 - 0x1a0];
-    int field_1a4;                 // +0x1A4
+#include "ui/ttext_panel_fields.inc"
 
     C_pnl_txt_4B9F70();
 };

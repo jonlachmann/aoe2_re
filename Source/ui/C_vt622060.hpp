@@ -21,24 +21,7 @@ public:
 };
 
 // Button object created by 0x4A3DE0: 0x2D4 bytes, ctor 0x4AF0E0.
-class T4A3DE0Button {
-public:
-    char pad_00[0xdc];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x2d4 - 0xe0];
-    T4A3DE0Button();              // 0x4AF0E0
-    int Setup_4AF2E0(TDrawArea* area, PTRINT parent, int x, int y, int w, int h,
-                 int a7, PTRINT font, int a9, int id);
-    void Sound_4B0EA0(int sound);
-    void Setup_4AF3A0(PTRINT text, int c0, int c1, int c2, int a5, int a6);
-    void SetText_4AF510_4AF510(int a1, PTRINT text2);
-    void SetBevel_4AF930(int n, int c0, int c1, int c2, int c3, int c4, int c5);
-    void SetTextColors_4AF800(int index, int a, int b);
-    void SetHiTextColors_4AF830(int index, int a, int b);
-    void SetMultiState_4AF490(int a1);        // used by 0x4A4010
-    void SetInt_5AED50(int a1);        // used by 0x4A4010/0x4A4270
-    void SetShape_4AF4D0(int index, PTRINT shape, int frame); // used by 0x4A4010/0x4A4270
-};
+class T4A3DE0Button;             // ui/T4A3DE0Button.hpp
 
 // Text panel created by 0x4A4600 (0x1A8 bytes, ctor 0x4B9F70) and list panel
 // created by 0x4A5230 (0x1CC bytes, ctor 0x4B5950).
@@ -110,8 +93,8 @@ public:
     int M_4A6290(char a1, int a2, int a3);
     int M_4A6360(class T4A6360Panel* a1, PTRINT a2, int a3, PTRINT a4);
     int M_4A6570(int a1, int a2, int a3, int a4);
-    void ApplyTextColors_4A66A0(class S4BBA00* a1);   // apply text colours/style to a text panel
-    void Redraw_4A66F0(class S4BBA00* a1);   // apply the +0x330 colour pair, style 2
+    void ApplyTextColors_4A66A0(class TTextPanel* a1);   // apply text colours/style to a text panel
+    void Redraw_4A66F0(class TTextPanel* a1);   // apply the +0x330 colour pair, style 2
     int M_4A55F0(void* out, void* list, int w);   // slot +0x13C create *out (scroll bar of list, width w) + 0x4BA530 attach
     int M_4A6730(TPanel* parent, class TRIBE_Panel_Timeline** out, int a3, int a4,
                  int a5, int a6, int c7, int c8, int c9, int c10, int a11,

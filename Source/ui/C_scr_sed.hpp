@@ -10,7 +10,6 @@
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_cluster_4A6040.hpp"
-#include "ui/C_cluster_4BD5A0.hpp"
 
 // 0x66-byte name/id record of the +0xAD8 table (0x5152D0).
 struct TSedRec { char name[100]; short id_64; };
@@ -198,7 +197,7 @@ public:
     TPanel* panel_c44;        // +0xC44 text
     TPanel* panel_c48;        // +0xC48 label
     TPanel* panel_c4c;        // +0xC4C label
-    C_cluster_4BD5A0* panel_c50;  // +0xC50 list
+    TListPanel* panel_c50;  // +0xC50 list
     TPanel* panel_c54;        // +0xC54 list scroll bar
     TListPanel* list_c58;         // +0xC58 list
     TPanel* panel_c5c;        // +0xC5C list scroll bar

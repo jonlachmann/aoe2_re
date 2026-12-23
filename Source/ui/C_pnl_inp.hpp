@@ -12,28 +12,7 @@
 class TInputPanel;
 class C_cluster_520720;         // sim/C_cluster_520720.hpp (sound)
 
-// Indexed node chain reached from TInputPanel::lines_f8 (0x4BD4B0). Each node
-// holds the result at +0x00 and the successor at +0x24.
-class T4BD5F0Chain {
-public:
-    char pad_00[8];
-    T4BD5F0Chain* next_8;         // +0x08
-};
-
-class T4BD4B0Node {
-public:
-    char* field_0;                // +0x00 output A
-    void* field_4;                // +0x04 output A2
-    char pad_08[0xc - 8];
-    void* field_c;                // +0x0C output B
-    unsigned char field_10;       // +0x10 optional geometry flag
-    char pad_11[0x14 - 0x11];
-    int field_14;                 // +0x14
-    int field_18;                 // +0x18
-    int field_1c;                 // +0x1C
-    int field_20;                 // +0x20
-    T4BD4B0Node* next_24;         // +0x24
-};
+#include "ui/text_line.hpp"
 
 // Subobject at [TInputPanel+0x148] used by 0x4BBCE0; it dispatches +0x14 (slot 5).
 
@@ -54,56 +33,7 @@ public:
     virtual void ClearLines_120();       // slot +0x120 (index 72)
     virtual void SetText_124(int v);  // slot +0x124 (index 73, 0x4B5190)
 
-    T4BD4B0Node* lines_f8;        // +0xF8 head of the indexed node chain
-    short capacity_fc;               // +0xFC capacity
-    char pad_fe[0x100 - 0xfe];    // +0xFE..+0x100
-    union {
-        char* field_100;          // +0x100 text buffer (pnl_edit-region view)
-        struct {
-            short topLine_100;     // +0x100 first visible line (pnl_txt view)
-            short bottomLine_102;     // +0x102 last visible line
-        };
-    };
-    union {
-        int field_104;            // +0x104 text length (pnl_edit-region view)
-        struct {
-            short caretLine_104;     // +0x104 caret line (pnl_txt view)
-            short caretColumn_106;     // +0x106 caret column
-        };
-    };
-    PTRINT font_108;                // +0x108 font
-    int f_10c;  // +0x10C
-    char pad_110[0x10];
-    int f_120;  // +0x120
-    int f_124;  // +0x124
-    int f_128;  // +0x128
-    int f_12c;  // +0x12C
-    int f_130;  // +0x130
-    int f_134;  // +0x134
-    int f_138;  // +0x138
-    int f_13c;  // +0x13C
-    int f_140;  // +0x140
-    int f_144;  // +0x144
-    TPanel* scrollbar_148;        // +0x148 subobject dispatched by 0x4BBCE0
-    int field_14c;                // +0x14C gate
-    int text_flag_150;                // +0x150 text flag
-    char pad_154[0x158 - 0x154];  // +0x154..+0x158
-    int array_158[9];             // +0x158..+0x17B, int table
-    short array_17c[4];           // +0x17C..+0x183, short table
-    int field_184;                // +0x184
-    int bevelType_188;                // +0x188
-    unsigned char bevelColor0_18c;      // +0x18C
-    unsigned char bevelColor1_18d;      // +0x18D
-    unsigned char bevelColor2_18e;      // +0x18E
-    unsigned char bevelColor3_18f;      // +0x18F
-    unsigned char bevelColor4_190;      // +0x190
-    unsigned char bevelColor5_191;      // +0x191
-    char pad_192[0x194 - 0x192];  // +0x192..+0x194
-    PTRINT field_194;                // +0x194
-    int borderWidth_198;                // +0x198
-    int field_19c;                // +0x19C
-    char pad_1A0[0x4];
-    int f_1a4;  // +0x1A4
+#include "ui/ttext_panel_fields.inc"
     unsigned char setup_flag_1a8;      // +0x1A8 input setup flag (0x4B46C0 a15)
     char pad_1a9[0x1ac - 0x1a9];
     unsigned int blinkInterval_1ac;       // +0x1AC caret blink interval (ms)
@@ -138,7 +68,6 @@ public:
     void GetLineInfo_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5, unsigned char flag);
     void SetInt_4B4600(int v);
     void UpdateScroll_4BBD30(int a1);
-    void SetText_4B3160(char* a2);
     void SetBevel_4BBC20(int a1, char a2, char a3, char a4, char a5, char a6, char a7);
     void ClearLines_4BD5F0();
     void SetTextArrayFwd_4BAF60(int a, int b, int c, int d);
@@ -146,8 +75,7 @@ public:
     void SetMarkupTextId_4BAF10(int a1, int a2, int a3);
     PTRINT ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode);
     int LeftDown_4BCE20(int a, int b, int c, int d);
-    PTRINT SetCapacity_4B36D0(int a2);
-    int InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5);   // slot +0x118: insert row
+    int InsertLine_4BD030(int index, char* text, char* text2, int a4, TTextRun* runs);   // slot +0x118: insert row
     int Setup_4B46C0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                      int a8, int a9, PTRINT a10, int a11, int a12, int a13, int a14,
                      unsigned char a15, short maxlen, C_cluster_520720* sound,

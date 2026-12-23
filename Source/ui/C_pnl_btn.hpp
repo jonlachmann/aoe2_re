@@ -113,4 +113,6 @@ public:
     void SetBevel_4AF930(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);
     int GetNotifyId1_4AFA00();
     int GetNotifyId2_4AFA10();
+    int SetTextId_4AF720_4AF720(__int16 index, int stringId);
+    int SetText_4AF510_4AF510(__int16 index, char* text);
 };

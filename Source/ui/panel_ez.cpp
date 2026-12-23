@@ -490,6 +490,12 @@ struct T4A3DE0Color {
 // +0xDC error flag and returns 0.
 extern char g_str_empty_653680[];           // 0x653680
 
+#include "ui/T4A3DE0Button.hpp"
+#include "ui/C_pnl_txt.hpp"
+#include "ui/C_pnl_lst.hpp"
+#include "ui/C_pnl_inp.hpp"
+#include "ui/C_pnl_edit.hpp"
+#include "ui/C_vt6258F8.hpp"   // TDropDownPanel
 // 0x1A8-byte text panel (ctor 0x4B9F70).
 class T4A4600Txt {
 public:
@@ -572,9 +578,8 @@ public:
     void M_4BBA40(int a1);
     void M_4BBAA0(int a1, int a2);
     void Scroll_4BBF20(int a1, int a2, int a3);
-    char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0x1a8 - 0xe0];
+#include "ui/tpanel_fields.inc"
+#include "ui/ttext_panel_fields.inc"
 };
 
 // 0x1CC-byte list panel (ctor 0x4B5950).
@@ -585,7 +590,7 @@ public:
                      int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                      int a14, int a15, char** a16, int a17);
     short MoveSelection_4B60B0(int a1, short a2, int a3);
-    char pad_1a8[0x1cc - 0x1a8];
+    char pad_1a8[sizeof(TListPanel) - sizeof(TTextPanel)];
 };
 
 // 0x1D8-byte text-derived panel created by 0x4A4B20 (ctor 0x4B4570).
@@ -595,7 +600,7 @@ public:
     int Setup_4B46C0(void* a1, PTRINT a2, int x, int y, int w, int h, int f0,
                      int f1, int f2, PTRINT a10, int a11, int a12, int a13,
                      int a14, int a15, int a16, PTRINT a17, int a18, int a19);
-    char pad_1a8[0x1d8 - 0x1a8];
+    char pad_1a8[sizeof(TInputPanel) - sizeof(TTextPanel)];
 };
 
 // 0x1C-byte shape entry (ctor 0x51E7F0, dtor 0x51EAE0); +0x14 = loaded.
@@ -619,9 +624,9 @@ public:
     void M_408050(int a1, int a2);
     void M_409CB0(PTRINT a1, int a2, unsigned char a3);
     void M_4B3830(int a1, int a2, int a3);
-    char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0x174 - 0xe0];
+    PTRINT field_00;
+#include "ui/tpanel_fields.inc"
+    char pad_f8[sizeof(TEditPanel) - sizeof(TPanel)];
 };
 
 // 0x170-byte drop-down list panel (vtable 0x622744, ctor 0x4B1230); its +0xF8
@@ -639,13 +644,12 @@ public:
     void SetTextColors_4B1AB0(int a1, int a2);
     void Clear_4B2AD0();
     void M_4A1E50(int a1, int a2);
-    char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0xf8 - 0xe0];
+    PTRINT field_00;
+#include "ui/tpanel_fields.inc"
     T4A4600Txt* field_f8;         // +0xF8 text child
-    char pad_fc[0x100 - 0xfc];
+    TPanel* button_fc;
     T4A4600Txt* field_100;        // +0x100 list child
-    char pad_104[0x170 - 0x104];
+    char pad_104[sizeof(TDropDownPanel) - sizeof(TPanel) - 3 * sizeof(void*)];
 };
 
 // 0x1C8-byte scrollbar panel (ctor 0x4B8730) and its 0x1D0-byte siblings
@@ -1811,7 +1815,7 @@ int TEasy_Panel::CreateText_4A4600(PTRINT a1, T4A4600Txt** out, int a3, int x,
     int sh = height_18 * h / design_h_FC;
     int fonts[4];
     *out = new T4A4600Txt;
-    if (*out != 0 && (*out)->field_dc == 0)
+    if (*out != 0 && (*out)->error_dc == 0)
     {
         int m4 = 0;
         int m8 = 0;
@@ -1892,7 +1896,7 @@ int TEasy_Panel::M_4A4890(PTRINT a1, T4A4600Txt** out, int a3, int a4, int x,
     int sh = height_18 * h / design_h_FC;
     int fonts[4];
     *out = new T4A4600Txt;
-    if (*out != 0 && (*out)->field_dc == 0)
+    if (*out != 0 && (*out)->error_dc == 0)
     {
         int m4 = 0;
         int m8 = 0;
@@ -1967,7 +1971,7 @@ int TEasy_Panel::CreateInput_4A4B20(PTRINT a1, T4A4B20Txt** out, int a3, int a4,
     int sw = width_14 * w / design_w_F8;
     int sh = height_18 * h / design_h_FC;
     *out = new T4A4B20Txt;
-    if (*out != 0 && (*out)->field_dc == 0)
+    if (*out != 0 && (*out)->error_dc == 0)
     {
         T4A3DE0Color* f;
         if (font >= 0)
@@ -2006,7 +2010,7 @@ int TEasy_Panel::CreateEdit_4A4CE0(PTRINT a1, T4A4CE0Edit** out, PTRINT a3,
     int sy = height_18 * y / design_h_FC;
     int sw = width_14 * w / design_w_F8;
     *out = new T4A4CE0Edit;
-    if (*out != 0 && (*out)->field_dc == 0)
+    if (*out != 0 && (*out)->error_dc == 0)
     {
         T4A3DE0Color* f;
         if (font >= 0)
@@ -2069,7 +2073,7 @@ int TEasy_Panel::CreateDropDown_4A4ED0(PTRINT a1, T4A4ED0Drop** out, int a3, int
     if (error_dc == 0)
     {
         *out = new T4A4ED0Drop;
-        if (*out != 0 && (*out)->field_dc == 0)
+        if (*out != 0 && (*out)->error_dc == 0)
         {
             T4A3DE0Color* f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(font);
             if ((*out)->Setup_4B1390(render_area_20, a1, f->c0, f->c1, f->c2, 0, 0,
@@ -2138,7 +2142,7 @@ int TEasy_Panel::CreateList_4A5230(PTRINT a1, T4A5230Lst** out, int x, int y,
     if (error_dc == 0)
     {
         *out = new T4A5230Lst;
-        if (*out != 0 && (*out)->field_dc == 0)
+        if (*out != 0 && (*out)->error_dc == 0)
         {
             T4A3DE0Color* f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(font);
             if ((*out)->Setup_4BA390(render_area_20, a1, sx, sy, sw, sh, f->c0,
@@ -2583,7 +2587,7 @@ int TEasy_Panel::M_4A6570(int a1, int a2, int a3, int a4)
 // 0x4A66A0 — apply the +0x348/+0x34C text colours and the +0x350 style to a
 // text panel.
 MATCH_FUNC(0x4A66A0)
-void TEasy_Panel::ApplyTextColors_4A66A0(S4BBA00* a1)
+void TEasy_Panel::ApplyTextColors_4A66A0(TTextPanel* a1)
 {
     if (!a1)
         return;
@@ -2594,7 +2598,7 @@ void TEasy_Panel::ApplyTextColors_4A66A0(S4BBA00* a1)
 
 // 0x4A66F0 — apply the +0x330/+0x334 pair and two flags to a subobject.
 MATCH_FUNC(0x4A66F0)
-void TEasy_Panel::Redraw_4A66F0(S4BBA00* a1)
+void TEasy_Panel::Redraw_4A66F0(TTextPanel* a1)
 {
     if (!a1)
         return;

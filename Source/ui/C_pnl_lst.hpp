@@ -10,8 +10,9 @@
 #include "ui/C_vt621F6C.hpp"
 
 class TShape;
+#include "ui/text_line.hpp"
 
-class C_cluster_4B8B20;
+class TScrollBarPanel;
 // vtable 0x622B50 (was C_pnl_lst)
 class TListPanel : public TPanel {
 public:
@@ -24,56 +25,12 @@ public:
     virtual void SetBevel_10C(int mode, int c0, int c1, int c2, int c3, int c4, int c5);  // slot +0x10C colours
     virtual void slot_68();  // slot +0x110
     virtual void DrawRow_114(PTRINT dc, int a2, short row, int flag);  // slot +0x114 draw row
-    virtual int InsertLine_118(int index, PTRINT text, PTRINT a3, int a4, int a5);  // slot +0x118 insert line
+    virtual int InsertLine_118(int index, PTRINT text, PTRINT a3, int a4, PTRINT runs);  // slot +0x118 insert line
     virtual unsigned char* GetLineText_11C(int a1);  // slot +0x11C
     virtual void ClearLines_120();  // slot +0x120
 
-    PTRINT lines_f8;                 // +0xF8 node chain head
-    short lineCount_fc;               // +0xFC clamp bound
-    short visibleLines_fe;               // +0xFE
-    short topLine_100;              // +0x100
-    short bottomLine_102;              // +0x102
-    short curLine_104;              // +0x104
-    char pad_106[0x108 - 0x106];  // +0x106..+0x108
-    PTRINT font_108;                // +0x108 font (0x4D6B20)
-    char pad_10c[0x11c - 0x10c];  // +0x10C..+0x11C
-    int lineHeight_11c;                // +0x11C line height (0x4D6C00)
-    char pad_120[0x138 - 0x120];  // +0x120..+0x138
-    int textColor_138;                // +0x138 text colour (0x4D6B20)
-    int shadowColor_13c;                // +0x13C shadow colour
-    char pad_140_2[0x8];
-    C_cluster_4B8B20 *f_148;  // +0x148
-    int f_14c;  // +0x14C
-    short field_150;              // +0x150
-    char pad_152[0x154 - 0x152];  // +0x152..+0x154
-    int field_154;                // +0x154
-    int row_height_158;                // +0x158 (int: 0x4B5DD0/0x4B6330 read it as the row height, 0x4BBD30 stores it)
-    TShape* bgShape_15c;    // +0x15C background shape (0x4BBAE0; pnl_txt's field)
-    short bgTileW_160;            // +0x160 shape tile width
-    short bgTileH_162;            // +0x162 shape tile height
+#include "ui/ttext_panel_fields.inc"
     enum { kNames_158_0, kNames_158_1 };   // keeps the C1 name count of the old +0x158..+0x160 byte views
-    int bgMode_164;                // +0x164
-    unsigned char fillColor_168;      // +0x168
-    char pad_169[0x16c - 0x169];  // +0x169..+0x16C
-    int field_16c;                // +0x16C
-    unsigned char frameColor_170;      // +0x170
-    char pad_171[0x174 - 0x171];  // +0x171..+0x174
-    int bulkAdd_174;                // +0x174 bulk-add (no redraw) flag
-    char pad_178_2[0x4];
-    int f_17c;  // +0x17C
-    PTRINT f_180;  // +0x180
-    int f_184;  // +0x184
-    int bevelType_188;                // +0x188
-    unsigned char bevelColor0_18c;      // +0x18C
-    unsigned char bevelColor1_18d;      // +0x18D
-    unsigned char bevelColor2_18e;      // +0x18E
-    unsigned char bevelColor3_18f;      // +0x18F
-    unsigned char bevelColor4_190;      // +0x190
-    unsigned char bevelColor5_191;      // +0x191
-    char pad_192[0x198 - 0x192];  // +0x192..+0x198
-    int borderWidth_198;                // +0x198 active flag
-    int mode_19c;                // +0x19C mode
-    char pad_1a0[0x1a8 - 0x1a0];  // +0x1A0..+0x1A8
     int timerGate_1a8;                // +0x1A8 gate
     int lastTick_1ac;                // +0x1AC last tick
     int tickInterval_1b0;                // +0x1B0 tick interval
@@ -154,52 +111,19 @@ public:
     void Focus_4B67F0(int on);    // slot +0xD0
     int Char_4B5F60(int ch, int count); // slot +0x5C
     void Draw_4B6330();           // slot +0x30
+    TListPanel* Ctor_4B5950();
+    void Hook_4B9F70();           // the TTextPanel constructor
     TListPanel* D_4B59D0(int flags);   // 0x4B59D0 scalar deleting dtor
     void Destroy_4B59F0();
     void SetSeparator_4B6860(int a, unsigned char b);
-};
-
-// 0x4BCE40 view (body in ui/C_pnl_lst.cpp).
-class S4BCE40 {
-public:
-    char pad_00[0xfc];
-    int GetLineCount_4BCE40();
-};
-
-// 0x4BCE50 view (body in ui/C_pnl_lst.cpp).
-class S4BCE50 {
-public:
-    char pad_00[0xfe];
     int GetVisibleLines_4BCE50();
-};
-
-// 0x4BCE90 view (body in ui/C_pnl_lst.cpp).
-class S4BCE90 {
-public:
-    char pad_00[0x102];
-    void Set_4BCE90(unsigned short v);
-};
-
-// 0x4BCEA0 view (body in ui/C_pnl_lst.cpp).
-class S4BCEA0 {
-public:
-    char pad_00[0x100];
-    void Set_4BCEA0(unsigned short v);
-};
-
-// S4BGetBulk - accessor views (bodies in ui/C_pnl_lst.cpp and ui/C_cluster_4B7720.cpp).
-class S4BGetBulk {
-public:
-    int Get_4B67E0();
-    int Get_4B7830();
-};
-
-// S4BSetBulk - accessor views (bodies in ui/C_pnl_lst.cpp and ui/C_cluster_4B7720.cpp).
-class S4BSetBulk {
-public:
-    void SetInt_4B4600(int v);
+    void Set_4BCE90(unsigned short v);   // last visible line
+    void Set_4BCEA0(unsigned short v);   // first visible line
+    PTRINT GetLineText2_4BD560(int index);
+    int AppendLineId_4BCFE0(int id, int value);
+    void Other_4A2140(PTRINT id, char* out, int size);
     void SetInt_4B5A00(int v);
     void SetInt_4B67D0(int v);
+    int Get_4B67E0();
     void SetInt_4B6880(int v);
-    void SetInt_4B7840(int v);
 };

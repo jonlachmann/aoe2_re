@@ -384,7 +384,7 @@ void S4AF3E0::SetTextPos_4AF3E0(int a1, int a2)
 {
     this->textX_1ec = a1;
     this->textY_1f0 = a2;
-    ((VT4AF3E0*)*(void**)this)->slot_20(1);
+    ((TPanel*)this)->SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4AF400)
@@ -442,17 +442,17 @@ void C_cluster_4AF360::SetShape_4AF4D0(short index, PTRINT value, short flag)
 MATCH_FUNC(0x4AF510)
 #pragma intrinsic(strlen)
 #pragma intrinsic(strcpy)
-int TPicturePanel::SetText_4AF510_4AF510(__int16 a2, char* Source)
+int TButtonPanel::SetText_4AF510_4AF510(__int16 a2, char* Source)
 {
-    if (((int*)this)[a2 + 105])
+    if (text1_1a4[a2])
     {
-        free_5F90B0((void*)((int*)this)[a2 + 105]);
-        ((int*)this)[a2 + 105] = 0;
+        free_5F90B0(text1_1a4[a2]);
+        text1_1a4[a2] = 0;
     }
-    if (((int*)this)[a2 + 114])
+    if (text2_1c8[a2])
     {
-        free_5F90B0((void*)((int*)this)[a2 + 114]);
-        ((int*)this)[a2 + 114] = 0;
+        free_5F90B0(text2_1c8[a2]);
+        text2_1c8[a2] = 0;
     }
     if (Source != 0 && *Source != 0)
     {
@@ -465,16 +465,16 @@ int TPicturePanel::SetText_4AF510_4AF510(__int16 a2, char* Source)
             v6 = (__int16)strlen(Source);
         size_t v7 = v6;
         char* v8 = (char*)calloc_5F8FF0(v6 + 1, 1);
-        ((int*)this)[a2 + 105] = (PTRINT)v8;
+        text1_1a4[a2] = v8;
         if (v8 != 0)
         {
             strncpy_5FCB40(v8, Source, (int)v7);
-            ((char*)((int*)this)[a2 + 105])[v7] = 0;
+            text1_1a4[a2][v7] = 0;
             if (v5 != 0)
             {
                 char* v9 = v5 + 1;
                 char* v10 = (char*)calloc_5F8FF0(strlen(v9) + 1, 1);
-                ((int*)this)[a2 + 114] = (PTRINT)v10;
+                text2_1c8[a2] = v10;
                 if (v10 != 0)
                     strcpy(v10, v9);
             }
@@ -522,7 +522,7 @@ void TButtonPanel::SetText2_4AF620(short index, char* a2, char* a3)
 // 0x4AF720 — set state a1's text from string-table id stringId: look it up
 // into a 256-byte buffer through 0x4A2140, then hand it to 0x4AF510.
 MATCH_FUNC(0x4AF720)
-int TPicturePanel::SetTextId_4AF720_4AF720(__int16 a1, int stringId)
+int TButtonPanel::SetTextId_4AF720_4AF720(__int16 a1, int stringId)
 {
     char buf[256];
     Hook_4A2140(stringId, buf, 256);

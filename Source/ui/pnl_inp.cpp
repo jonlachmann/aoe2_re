@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_pnl_inp.cpp
 #include "ptrint.h"
+#include "vtable.h"
 #include "C_pnl_inp.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -35,11 +36,11 @@ public:
     unsigned int blinkInterval_1ac;       // +0x1AC
     int editTime_1b0;                // +0x1B0
     int edited_1b4;                // +0x1B4
-    int fullSound_1b8;                // +0x1B8
-    int inputMode_1bc;                // +0x1BC
-    int text_1c0;                // +0x1C0
-    int textA_1c4;                // +0x1C4
-    int textB_1c8;                // +0x1C8
+    C_cluster_520720* fullSound_1b8;                // +0x1B8
+    PTRINT inputMode_1bc;                // +0x1BC
+    char* text_1c0;                // +0x1C0
+    char* textA_1c4;                // +0x1C4
+    char* textB_1c8;                // +0x1C8
     short textLen_1cc;              // +0x1CC
     short maxLen_1ce;              // +0x1CE
     int insertMode_1d0;                // +0x1D0
@@ -120,7 +121,6 @@ typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
 // name (TPanelSystem::GetCurrentPanel_49F620). View TPnlInpParent49F620 in
 // ui/C_pnl_inp_views.hpp; host/matched_pe_aliases.cpp forwards it to the matched body.
 
-#include "ui/C_cluster_4BAE20.hpp"
 
 extern int g_wrap_time_sum_73F360;
 extern int g_wrap_time_73F35C;
@@ -139,7 +139,6 @@ extern int g_wrap_time_73F35C;
 // ---- from Source/ui/C_pnl_lst.cpp
 #include "C_pnl_lst.hpp"
 #include "ui/C_pnl_txt.hpp"
-#include "C_cluster_4BAE20.hpp"
 #include "C_cluster_4AF360.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
@@ -147,23 +146,13 @@ extern int g_wrap_time_73F35C;
 // 0x4F4Dxx loader. It shares the row geometry offsets with TListPanel but keeps
 // a different +0x100/+0x168 layout (pointer and dword).
 #include "ui/C_pnl_txt.hpp"
-#include "ui/C_cluster_4B8B20.hpp"
-#include "ui/S4BD5A0.hpp"
-#include "ui/S4BD5E0.hpp"
+#include "ui/C_pnl_scbr.hpp"
 // TDropDownPanel authoritative class lives in ui/C_vt6258F8.hpp now: its row
 // bodies here use the class's fields and matched method signatures.
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-#include "ui/C_cluster_4BD5A0.hpp"
 
-#include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
-
-// S4BSetBulk: ui/C_pnl_lst.hpp
-
-// S4BGetBulk: ui/C_pnl_lst.hpp
-
-// S4BCE50: ui/C_pnl_lst.hpp
 
 #include "ui/C_pnl_lst.hpp"
 
@@ -173,7 +162,6 @@ extern int g_wrap_time_73F35C;
 // buffers.
 #include "ui/T51E7F0Entry.hpp"
 
-#include "ui/C_cluster_4B8B20.hpp"
 
 #undef S16
 #undef I32
@@ -213,7 +201,7 @@ C_pnl_inp_4B4570::C_pnl_inp_4B4570()
     textLen_1cc = 0;
     maxLen_1ce = 0;
     caret_1d4 = 0;
-    this->field_00 = 0x622A28;
+    SET_VTABLE(this, 622A28);
     panel_type_f2 = 7;
     field_124 = 5;
 }
@@ -435,139 +423,139 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
     switch (key)
     {
     case 0x25:
-        if (capacity_fc < 1)
+        if (lineCount_fc < 1)
             return 1;
-        if (caretColumn_106 > 0)
-            caretColumn_106--;
+        if (field_106 > 0)
+            field_106--;
         else
         {
-            if (caretLine_104 <= 0)
+            if (curLine_104 <= 0)
                 return 1;
-            caretLine_104--;
-            caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+            curLine_104--;
+            field_106 = mbslen_5FF6C5(GetLineText_11C(curLine_104));
         }
         CaretFromLine_4B56F0();
         SetRedraw_20(1);
         return 1;
     case 0x27:
     {
-        if (capacity_fc < 1)
+        if (lineCount_fc < 1)
             return 1;
-        short col = caretColumn_106;
-        if (col < (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+        short col = field_106;
+        if (col < (short)mbslen_5FF6C5(GetLineText_11C(curLine_104)))
         {
-            caretColumn_106 = col + 1;
+            field_106 = col + 1;
             CaretFromLine_4B56F0();
             SetRedraw_20(1);
         }
-        else if (caretLine_104 < capacity_fc - 1)
+        else if (curLine_104 < lineCount_fc - 1)
         {
-            caretLine_104++;
-            caretColumn_106 = 0;
+            curLine_104++;
+            field_106 = 0;
             CaretFromLine_4B56F0();
             SetRedraw_20(1);
         }
         return 1;
     }
     case 0x26:
-        if (capacity_fc < 1)
+        if (lineCount_fc < 1)
             return 1;
-        if (caretLine_104 <= 0)
+        if (curLine_104 <= 0)
             return 1;
-        caretLine_104--;
-        if (caretColumn_106 > (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
-            caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+        curLine_104--;
+        if (field_106 > (short)mbslen_5FF6C5(GetLineText_11C(curLine_104)))
+            field_106 = mbslen_5FF6C5(GetLineText_11C(curLine_104));
         CaretFromLine_4B56F0();
         SetRedraw_20(1);
         return 1;
     case 0x28:
-        if (capacity_fc < 1)
+        if (lineCount_fc < 1)
             return 1;
-        if (caretLine_104 >= capacity_fc - 1)
+        if (curLine_104 >= lineCount_fc - 1)
             return 1;
-        caretLine_104++;
-        if (caretColumn_106 > (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
-            caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+        curLine_104++;
+        if (field_106 > (short)mbslen_5FF6C5(GetLineText_11C(curLine_104)))
+            field_106 = mbslen_5FF6C5(GetLineText_11C(curLine_104));
         CaretFromLine_4B56F0();
         SetRedraw_20(1);
         return 1;
     case 0x24:
-        if (capacity_fc < 1)
+        if (lineCount_fc < 1)
             return 1;
         if (ctrl)
         {
-            if (caretColumn_106 == 0 && caretLine_104 == 0)
+            if (field_106 == 0 && curLine_104 == 0)
                 return 1;
-            caretColumn_106 = 0;
-            caretLine_104 = 0;
+            field_106 = 0;
+            curLine_104 = 0;
             CaretFromLine_4B56F0();
             SetRedraw_20(1);
             return 1;
         }
-        if (caretColumn_106 == 0)
+        if (field_106 == 0)
             return 1;
-        caretColumn_106 = 0;
+        field_106 = 0;
         SetRedraw_20(1);
         CaretFromLine_4B56F0();
         return 1;
     case 0x23:
-        if (capacity_fc < 1)
+        if (lineCount_fc < 1)
             return 1;
         if (ctrl)
         {
-            if (caretLine_104 == capacity_fc - 1
-                && caretColumn_106 == (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+            if (curLine_104 == lineCount_fc - 1
+                && field_106 == (short)mbslen_5FF6C5(GetLineText_11C(curLine_104)))
                 return 1;
-            caretLine_104 = capacity_fc - 1;
-            caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+            curLine_104 = lineCount_fc - 1;
+            field_106 = mbslen_5FF6C5(GetLineText_11C(curLine_104));
             SetRedraw_20(1);
             CaretFromLine_4B56F0();
             return 1;
         }
-        if (caretColumn_106 == (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+        if (field_106 == (short)mbslen_5FF6C5(GetLineText_11C(curLine_104)))
             return 1;
-        caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+        field_106 = mbslen_5FF6C5(GetLineText_11C(curLine_104));
         SetRedraw_20(1);
         CaretFromLine_4B56F0();
         return 1;
     case 0x21:
     {
-        if (capacity_fc < 1)
+        if (lineCount_fc < 1)
             return 1;
-        short cur = caretLine_104;
+        short cur = curLine_104;
         if (cur <= 0)
             return 1;
         short top = topLine_100;
         if (cur < top || cur > bottomLine_102)
-            caretLine_104 = top;
-        if (caretLine_104 == top)
+            curLine_104 = top;
+        if (curLine_104 == top)
         {
             Scroll_4BBF20(5, 0, 1);
             top = topLine_100;
         }
-        caretLine_104 = top;
-        if (caretColumn_106 > (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
-            caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+        curLine_104 = top;
+        if (field_106 > (short)mbslen_5FF6C5(GetLineText_11C(curLine_104)))
+            field_106 = mbslen_5FF6C5(GetLineText_11C(curLine_104));
         CaretFromLine_4B56F0();
         SetRedraw_20(1);
         return 1;
     }
     case 0x22:
-        if (capacity_fc < 1)
+        if (lineCount_fc < 1)
             return 1;
-        if (caretLine_104 < capacity_fc - 1)
+        if (curLine_104 < lineCount_fc - 1)
         {
-            if (caretLine_104 < topLine_100 || caretLine_104 > bottomLine_102)
-                caretLine_104 = bottomLine_102;
+            if (curLine_104 < topLine_100 || curLine_104 > bottomLine_102)
+                curLine_104 = bottomLine_102;
             short bot = bottomLine_102;
-            if (caretLine_104 == bot)
+            if (curLine_104 == bot)
             {
                 Scroll_4BBF20(4, 0, 1);
                 bot = bottomLine_102;
             }
-            caretLine_104 = bot;
-            if (caretColumn_106 > (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
-                caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+            curLine_104 = bot;
+            if (field_106 > (short)mbslen_5FF6C5(GetLineText_11C(curLine_104)))
+                field_106 = mbslen_5FF6C5(GetLineText_11C(curLine_104));
             CaretFromLine_4B56F0();
             SetRedraw_20(1);
         }
@@ -622,7 +610,7 @@ void TInputPanel::Draw_4B5040()
     int rect[4];
     ((TTextPanel*)this)->draw_4BC260();
     if (render_area_20 && visible_70 && active_6c && have_focus_78 && edited_1b4
-        && caretLine_104 >= topLine_100 && caretLine_104 <= bottomLine_102)
+        && curLine_104 >= topLine_100 && curLine_104 <= bottomLine_102)
     {
         BeginDraw_28(0);
         PTRINT dc = render_area_20->GetDC_45FE50("pnl_inp::draw");
@@ -630,7 +618,7 @@ void TInputPanel::Draw_4B5040()
         {
             int (__stdcall *fn)(void*, int) = g_iat_SelectObject_61C038;
             int old = fn((void*)dc, (PTRINT)&font_108);
-            MeasureRow_4BCBC0(dc, caretLine_104 - topLine_100, caretLine_104, rect, (PTRINT)&w, 0);
+            MeasureRow_4BCBC0(dc, curLine_104 - topLine_100, curLine_104, rect, (PTRINT)&w, 0);
             fn((void*)dc, old);
             render_area_20->ReleaseDC_45FEA0("pnl_inp::draw");
             if (render_area_20->Lock_45FD90("pnl_inp::draw", 1))
@@ -666,12 +654,12 @@ void TInputPanel::SetText_4B5190(char* text)
         short len = mbslen_5FF6C5(text_1c0);
         textLen_1cc = len;
         caret_1d4 = 0;
-        caretLine_104 = 0;
-        caretColumn_106 = 0;
+        curLine_104 = 0;
+        field_106 = 0;
         if (inputMode_1bc != 7 && len > 0)
         {
             caret_1d4 = len;
-            caretColumn_106 = len;
+            field_106 = len;
         }
         ResyncLines_4B5690();
     }
@@ -899,34 +887,34 @@ void TListPanel::ResyncLines_4B5690()
 MATCH_FUNC(0x4B56F0)
 void TInputPanel::CaretFromLine_4B56F0()
 {
-    T4BD4B0Node* n = lines_f8;
+    TTextLine* n = lines_f8;
     caret_1d4 = 0;
-    for (short i = 0; n && i < caretLine_104; i++)
+    for (short i = 0; n && i < curLine_104; i++)
     {
-        caret_1d4 += mbslen_5FF6C5(n->field_0);
+        caret_1d4 += mbslen_5FF6C5(n->text_0);
         n = n->next_24;
     }
-    short col = caretColumn_106;
+    short col = field_106;
     caret_1d4 += col;
     short pos = caret_1d4;
     if (col > 0 && pos > 0 && text_1c0[pos - 1] == '\n')
     {
         caret_1d4 = pos - 1;
-        caretColumn_106 = col - 1;
+        field_106 = col - 1;
     }
-    col = caretColumn_106;
+    col = field_106;
     if (col > 0)
     {
         pos = caret_1d4;
         if (pos > 0 && text_1c0[pos - 1] == '\r')
         {
             caret_1d4 = pos - 1;
-            caretColumn_106 = col - 1;
+            field_106 = col - 1;
         }
     }
-    while (caretLine_104 < topLine_100)
+    while (curLine_104 < topLine_100)
         Scroll_4BBF20(3, 1, 1);
-    while (caretLine_104 > bottomLine_102)
+    while (curLine_104 > bottomLine_102)
         Scroll_4BBF20(2, 1, 1);
 }
 
@@ -937,32 +925,32 @@ void TInputPanel::CaretFromLine_4B56F0()
 MATCH_FUNC(0x4B5810)
 void TInputPanel::LineFromCaret_4B5810()
 {
-    caretLine_104 = 0;
-    caretColumn_106 = 0;
+    curLine_104 = 0;
+    field_106 = 0;
     short total = 0;
-    T4BD4B0Node* n = lines_f8;
-    while (n && caretLine_104 != capacity_fc - 1)
+    TTextLine* n = lines_f8;
+    while (n && curLine_104 != lineCount_fc - 1)
     {
-        short len = mbslen_5FF6C5(n->field_0);
+        short len = mbslen_5FF6C5(n->text_0);
         if (len + total > caret_1d4)
             break;
         total += len;
-        caretLine_104++;
+        curLine_104++;
         n = n->next_24;
     }
-    caretColumn_106 = caret_1d4 - total;
-    if (caretColumn_106 > 0 && caret_1d4 > 0 && text_1c0[caret_1d4 - 1] == '\n')
+    field_106 = caret_1d4 - total;
+    if (field_106 > 0 && caret_1d4 > 0 && text_1c0[caret_1d4 - 1] == '\n')
     {
         caret_1d4--;
-        caretColumn_106--;
+        field_106--;
     }
-    if (caretColumn_106 > 0 && caret_1d4 > 0 && text_1c0[caret_1d4 - 1] == '\r')
+    if (field_106 > 0 && caret_1d4 > 0 && text_1c0[caret_1d4 - 1] == '\r')
     {
         caret_1d4--;
-        caretColumn_106--;
+        field_106--;
     }
-    while (caretLine_104 < topLine_100)
+    while (curLine_104 < topLine_100)
         Scroll_4BBF20(3, 1, 1);
-    while (caretLine_104 > bottomLine_102)
+    while (curLine_104 > bottomLine_102)
         Scroll_4BBF20(2, 1, 1);
 }

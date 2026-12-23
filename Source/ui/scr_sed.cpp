@@ -10,18 +10,11 @@
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#include "ui/S4BD5E0.hpp"
-#include "ui/C_cluster_4BD5A0.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_vt621F6C.hpp"
-// S4BCE50: see ui/C_pnl_lst.hpp
-#include "ui/S4BD400.hpp"
-// S4BCEA0: see ui/C_pnl_lst.hpp
-// S4BCE90: see ui/C_pnl_lst.hpp
 #include "ui/S5C07A0.hpp"
 class T516List { public: void SetColors_4BD710(int row, int a, int b, int c, int d); };
 class T516Entry { public: char Check_5BFC40(); };
-#include "ui/C_cluster_4BAE20.hpp"
 #include "sim/C_vt627094.hpp"
 #include <string.h>
 
@@ -6115,7 +6108,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
         return;
     if (!MakeLabel_5063B0(this, &panel_d54, 0x29db))
         return;
-    ((S4BB9E0*)panel_d54)->SetAlign_4BB9E0(0, 0);
+    ((TTextPanel*)panel_d54)->SetAlign_4BB9E0(0, 0);
     if (!MakeList_507100(this, &list_d4c, &panel_d50))
         return;
     list_d4c->SetHelp_4A21B0(0x77f6, -1);
@@ -6137,8 +6130,8 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     button_d68->SetHelp_4A21B0(0x77fb, -1);
     if (!MakeLabel_5063B0(this, &panel_d74, 0x29dc))
         return;
-    ((S4BB9E0*)panel_d74)->SetAlign_4BB9E0(0, 0);
-    ((S4BB9E0*)panel_d74)->SetAlign_4BB9E0(0, 0);
+    ((TTextPanel*)panel_d74)->SetAlign_4BB9E0(0, 0);
+    ((TTextPanel*)panel_d74)->SetAlign_4BB9E0(0, 0);
     if (!MakeList_507100(this, &list_d6c, &panel_d70))
         return;
     list_d6c->SetHelp_4A21B0(0x77fc, -1);
@@ -6430,7 +6423,7 @@ void TRIBE_Screen_Sed::Layout_511830()
     if (tab_8d8 == 4) {
         list_ad0->SetPositioning_18(7, 0, 6, 0, 0, 250, 250, 0, 0, 0, button_940, 0, field_b14[0]);
         below = list_ad0;
-        vis = ((S4BCE50*)below)->GetVisibleLines_4BCE50();
+        vis = ((TListPanel*)below)->GetVisibleLines_4BCE50();
         if (list_ad0->GetLineCount_4BCE40() > vis) {
             list_ad0->SetPositioning_18(7, 0, 6, 0, 1, 230, 230, 0, 0, 0, button_940, 0, field_b14[0]);
             panel_ad4->SetPositioning_18(7, 1, 1, 1, 0, 20, 20, 0, 0, list_ad0, button_940, 0, field_b14[0]);
@@ -6444,7 +6437,7 @@ void TRIBE_Screen_Sed::Layout_511830()
         half = list_d4c->GetHeight_5C05A0();
         button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, list_d4c, panel_d54, 0, button_d68);
         button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half / 2, half / 2, list_d4c, button_d64, 0, button_d5c);
-        if (list_d4c->GetLineCount_4BCE40() > ((S4BCE50*)list_d4c)->GetVisibleLines_4BCE50()) {
+        if (list_d4c->GetLineCount_4BCE40() > ((TListPanel*)list_d4c)->GetVisibleLines_4BCE50()) {
             list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, (h - 66) / 3, 0, panel_d54, 0, 0);
             panel_d50->SetPositioning_18(7, 1, 0, 1, 0, 20, 20, 100, (h - 66) / 3, list_d4c, panel_d54, 0, 0);
             button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, panel_d50, panel_d54, 0, button_d68);
@@ -6458,7 +6451,7 @@ void TRIBE_Screen_Sed::Layout_511830()
         int half2 = list_d6c->GetHeight_5C05A0();
         button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, list_d6c, panel_d74, 0, button_d7c);
         button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half2 / 2, half2 / 2, list_d6c, button_d78, 0, button_d80);
-        if (list_d6c->GetLineCount_4BCE40() > ((S4BCE50*)list_d6c)->GetVisibleLines_4BCE50()) {
+        if (list_d6c->GetLineCount_4BCE40() > ((TListPanel*)list_d6c)->GetVisibleLines_4BCE50()) {
             list_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, panel_d74, 0, button_d80);
             panel_d70->SetPositioning_18(7, 1, 0, 1, 1, 20, 20, 100, h, list_d6c, panel_d74, 0, button_d80);
             button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, panel_d70, panel_d74, 0, button_d7c);
@@ -7448,17 +7441,17 @@ int TRIBE_Screen_Sed::Fill_514FE0(int kind, int player)
     {
     case 3:
         world_eb4->scn_6c->Clear3_5C1720(player);
-        for (i = 0; i < ((S4BCE40*)panel_c50)->GetLineCount_4BCE40(); i++)
+        for (i = 0; i < ((TListPanel*)panel_c50)->GetLineCount_4BCE40(); i++)
             world_eb4->scn_6c->Add3_5C1630(player, panel_c50->GetLineValue_4BD5B0(i));
         break;
     case 2:
         world_eb4->scn_6c->Clear2_5C1770(player);
-        for (i = 0; i < ((S4BCE40*)panel_c50)->GetLineCount_4BCE40(); i++)
+        for (i = 0; i < ((TListPanel*)panel_c50)->GetLineCount_4BCE40(); i++)
             world_eb4->scn_6c->Add2_5C1680(player, panel_c50->GetLineValue_4BD5B0(i));
         break;
     case 1:
         world_eb4->scn_6c->Clear1_5C17C0(player);
-        for (i = 0; i < ((S4BCE40*)panel_c50)->GetLineCount_4BCE40(); i++)
+        for (i = 0; i < ((TListPanel*)panel_c50)->GetLineCount_4BCE40(); i++)
             world_eb4->scn_6c->Add1_5C16D0(player, panel_c50->GetLineValue_4BD5B0(i));
         break;
     }
@@ -7772,28 +7765,28 @@ void TRIBE_Screen_Sed::FillList_515F40(int mode)
     switch (mode)
     {
     case 1:
-        list_9f0->bulkAdd_174 = 1;
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x297d, 0);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x297e, 6);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x297f, 0xa);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2980, 1);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2995, 0x18);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2981, 0xd);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2982, 0x14);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2984, 0x13);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2983, 4);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2985, 0x16);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2994, 0x17);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2990, 0xc);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2991, 9);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2992, 0xb);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2993, 3);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2996, 0x19);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2998, 0xe);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x2999, 0x12);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x299a, 5);
+        list_9f0->sorted_174 = 1;
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x297d, 0);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x297e, 6);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x297f, 0xa);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2980, 1);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2995, 0x18);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2981, 0xd);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2982, 0x14);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2984, 0x13);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2983, 4);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2985, 0x16);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2994, 0x17);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2990, 0xc);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2991, 9);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2992, 0xb);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2993, 3);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2996, 0x19);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2998, 0xe);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x2999, 0x12);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x299a, 5);
         list_9f0->SetCurLine_4BCEB0(0);
-        list_9f0->bulkAdd_174 = 0;
+        list_9f0->sorted_174 = 0;
         break;
     case 2:
         M_506270(name, 0x2987, 0x32);
@@ -7811,8 +7804,8 @@ void TRIBE_Screen_Sed::FillList_515F40(int mode)
         drop_down_panel_a14->SelectByValue_4B2810(0);
         break;
     case 5:
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x29d1, 0x46);
-        ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x29d2, 0x50);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x29d1, 0x46);
+        ((TListPanel*)list_9f0)->AppendLineId_4BCFE0(0x29d2, 0x50);
         list_9f0->SetCurLine_4BCEB0(0);
         list_9f0->SetHelp_4A21B0(0x7749, -1);
         break;
@@ -7866,7 +7859,7 @@ int TRIBE_Screen_Sed::M_5162E0(int sel)
         return 0;
     n = W5162E0()->trig_298->Count_5C05A0();
     if (n < 1)
-        ((C_cluster_4BAE20*)list_d4c)->AppendLineId_4BCFE0(0x2775, -1);
+        ((TListPanel*)list_d4c)->AppendLineId_4BCFE0(0x2775, -1);
     else
     {
         int* ids = (int*)((S5C07A0*)W5162E0()->trig_298)->Get_5C07A0();
@@ -7889,7 +7882,7 @@ int TRIBE_Screen_Sed::M_5162E0(int sel)
             }
         }
     }
-    vis = ((S4BCE50*)list_d4c)->GetVisibleLines_4BCE50();
+    vis = ((TListPanel*)list_d4c)->GetVisibleLines_4BCE50();
     cnt = list_d4c->GetLineCount_4BCE40();
     idx = list_d4c->FindValue_4BD400(sel);
     if (idx >= 0)
@@ -7899,20 +7892,20 @@ int TRIBE_Screen_Sed::M_5162E0(int sel)
             if (first <= idx && idx <= last)
             {
                 list_d4c->SetCurLine_4BCEB0(idx);
-                ((S4BCEA0*)list_d4c)->Set_4BCEA0(first);
-                ((S4BCE90*)list_d4c)->Set_4BCE90(last);
+                ((TListPanel*)list_d4c)->Set_4BCEA0(first);
+                ((TListPanel*)list_d4c)->Set_4BCE90(last);
                 list_d4c->SetRedraw_20(2);
             }
             else
             {
-                ((S4BCEA0*)list_d4c)->Set_4BCEA0(0);
+                ((TListPanel*)list_d4c)->Set_4BCEA0(0);
                 int vm1 = vis - 1;
-                ((S4BCE90*)list_d4c)->Set_4BCE90(vm1);
+                ((TListPanel*)list_d4c)->Set_4BCE90(vm1);
                 list_d4c->SetCurLine_4BCEB0(idx);
                 if (idx > vm1)
                 {
-                    ((S4BCEA0*)list_d4c)->Set_4BCEA0(idx - vis + 1);
-                    ((S4BCE90*)list_d4c)->Set_4BCE90(idx);
+                    ((TListPanel*)list_d4c)->Set_4BCEA0(idx - vis + 1);
+                    ((TListPanel*)list_d4c)->Set_4BCE90(idx);
                 }
                 list_d4c->SetRedraw_20(2);
             }
@@ -9685,7 +9678,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
 // SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
+enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

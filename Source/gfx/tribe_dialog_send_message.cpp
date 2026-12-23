@@ -248,7 +248,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     Scroll_4A55F0(&field_8c4, taunts_8c0, 0x14);
     taunts_8c0->Clear_4BD5E0();
     y += 0x5a;
-    taunts_8c0->bulkAdd_174 = 1;
+    taunts_8c0->sorted_174 = 1;
     sprintf(name, "%s*.mp3", g_game_6645c4->progInfo_24->dir_1776);
     long h = _findfirst(name, &fd);
     if (h != -1) {

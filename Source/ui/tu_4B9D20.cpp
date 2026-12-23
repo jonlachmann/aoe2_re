@@ -61,10 +61,6 @@ public:
 #include "gfx/C_cluster_443970.hpp"
 
 // 0x4B9E20 — run the base initializer, install the vtable, and return this.
-class T4B9D20 {
-public:
-    void Init_4B9D20();
-};
 
 // 0x5C5330 — constructor of the 0x62C7CC main view (a TRIBE_Main_View game view):
 // base ctor 0x5DEF00 (EH-protected), vtable 0x62C7CC, then the 0x5C53B0 reset.
@@ -113,7 +109,7 @@ void S4B9D70::M_4B9D70()
 // inserted at positions 8, 9, 11, 13 and 15; on success store the +0x100/
 // +0x104 pair from the middle arguments and return 1, otherwise return 0.
 MATCH_FUNC(0x4B9D80)
-int TPicturePanel::Setup14_4B9D80(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
+int C_vt6230B0::Setup14_4B9D80(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
                         PTRINT a7, PTRINT a8, int a9, int a10, int a11, int a12,
                         int a13, int a14)
 {
@@ -121,8 +117,8 @@ int TPicturePanel::Setup14_4B9D80(PTRINT a1, PTRINT a2, int a3, int a4, int a5, 
     field_1cc = a14;
     if (Setup_4B88B0(a1, a2, a3, a4, a5, a6, a7, 0, 0, a8, 0, a9, 0, a10, 0) == 0)
         return 0;
-    field_100 = a11;
-    field_104 = a12;
+    lineStep_100 = a11;
+    pageStep_104 = a12;
     return 1;
 }
 
@@ -133,11 +129,11 @@ void C_vt6230B0::SetPos_4B9E00(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x4B9E20)
-PTRINT C_cluster_443970::Ctor_4B9E20()
+C_vt6231A4* C_vt6231A4::Ctor_4B9E20()
 {
-    ((T4B9D20*)this)->Init_4B9D20();
+    Init_4B9D20();
     SET_VTABLE(this, 6231A4);
-    return (PTRINT)this;
+    return this;
 }
 
 MATCH_FUNC(0x4B9E40)
@@ -163,11 +159,11 @@ int T4A57B0Scroll::Setup_4B9E70(void* a1, PTRINT a2, int x, int y, int w, int h,
 {
     field_1c8 = a13;
     field_1cc = a14;
-    if (((TPicturePanel*)this)->Setup_4B88B0((PTRINT)a1, a2, x, y, w, h, a7, 0, 0, a8, 0,
+    if (((TScrollBarPanel*)this)->Setup_4B88B0((PTRINT)a1, a2, x, y, w, h, a7, 0, 0, a8, 0,
                                      a9, 0, a10, 1) == 0)
         return 0;
-    field_100 = a11;
-    field_104 = a12;
+    ((TScrollBarPanel*)this)->lineStep_100 = a11;
+    ((TScrollBarPanel*)this)->pageStep_104 = a12;
     return 1;
 }
 
@@ -178,15 +174,15 @@ MATCH_FUNC(0x4B9EF0)
 void C_vt6231A4::SetPos_4B9EF0(int a1, int a2, int a3, int a4)
 {
     Layout_4B8910(a1, a2, a3, a4);
-    field_168 = x_0c;
-    field_170 = x_0c;
+    upRect_168[0] = x_0c;
+    upRect_168[2] = x_0c;
     int r = width_14 + x_0c - 1;
-    field_178 = r;
-    field_180 = r;
-    field_13c = x_0c + 1;
-    field_140 = r - height_18 + 2;
-    field_138 = x_0c + 1;
-    FixPictureRects_4B8A80();
+    downRect_178[0] = r;
+    downRect_178[2] = r;
+    thumbMinX_13c = x_0c + 1;
+    thumbMaxX_140 = r - height_18 + 2;
+    thumbX_138 = x_0c + 1;
+    UpdateGeometry_4B8A80();
 }
 
 MATCH_FUNC(0x4B9F60)

@@ -187,7 +187,7 @@ void TRIBE_Screen_Load_Saved_Game::Fill_4EAF20()
     long h;
     int n;
     list_7ec->Clear_4BD5E0();
-    list_7ec->bulkAdd_174 = 1;
+    list_7ec->sorted_174 = 1;
     ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.gam", g_game_6645c4->progInfo_24->dir_b3a);
     h = findfirst_5FEB15(name, &fd);
     if (h != -1) {

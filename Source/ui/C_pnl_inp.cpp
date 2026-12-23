@@ -80,7 +80,6 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 // name (TPanelSystem::GetCurrentPanel_49F620). View TPnlInpParent49F620 in
 // ui/C_pnl_inp_views.hpp; host/matched_pe_aliases.cpp forwards it to the matched body.
 
-#include "ui/C_cluster_4BAE20.hpp"
 
 extern int g_wrap_time_sum_73F360;
 extern int g_wrap_time_73F35C;
@@ -103,27 +102,27 @@ void TInputPanel::ClearLines_4BD5F0()
 {
     if (lines_f8 != 0)
     {
-        T4BD4B0Node* n = lines_f8;
+        TTextLine* n = lines_f8;
         while (n != 0)
         {
-            if (n->field_0 != 0)
-                free_5F90B0(n->field_0);
-            if (n->field_4 != 0)
-                free_5F90B0(n->field_4);
-            while (n->field_c != 0)
+            if (n->text_0 != 0)
+                free_5F90B0(n->text_0);
+            if (n->text2_4 != 0)
+                free_5F90B0(n->text2_4);
+            while (n->runs_c != 0)
             {
-                T4BD5F0Chain* c = (T4BD5F0Chain*)n->field_c;
-                void* next = c->next_8;
-                free_5F90B0(n->field_c);
-                n->field_c = next;
+                TTextRun* c = n->runs_c;
+                TTextRun* next = c->next_8;
+                free_5F90B0(n->runs_c);
+                n->runs_c = next;
             }
-            T4BD4B0Node* old = n;
+            TTextLine* old = n;
             n = n->next_24;
             free_5F90B0(old);
         }
         lines_f8 = 0;
     }
-    capacity_fc = 0;
+    lineCount_fc = 0;
     UpdateScroll_4BBD30(1);
     SetRedraw_20(1);
 }

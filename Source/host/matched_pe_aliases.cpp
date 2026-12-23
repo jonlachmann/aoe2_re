@@ -67,7 +67,6 @@ public:
 
 #include "app/S4060A0.hpp"
 
-#include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
 
 
 void sub_58A7E0();
@@ -262,8 +261,6 @@ unsigned char T4060A0::Other_4060A0()
 float TRIBE_Building_Object::Sub_48E2D0()
 { return this->RGE_Action_Object::GetSpeed_48E2D0(); }
 
-int Tc4BD400::Other_4BD400(int a1)
-{ return ((S4BD400*)this)->S4BD400::FindValue_4BD400(a1); }
 
 void T474CE0::Other_474CE0(int a1)
 { ((Sb474CE0*)this)->M_474CE0(a1); }

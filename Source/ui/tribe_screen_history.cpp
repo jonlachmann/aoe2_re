@@ -24,8 +24,7 @@
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_pnl_btn.hpp"
-#include "ui/C_cluster_4B8B20.hpp"
-#include "ui/C_cluster_4BAE20.hpp"
+#include "ui/C_pnl_scbr.hpp"
 extern char g_vt_624E2C;
 #include "globals.hpp"
 class TScr4EA260 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
@@ -112,15 +111,15 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     ApplyTextColors_4A66A0(topic_list_7e4);
     ((TTextPanel*)topic_list_7e4)->SetBevel_10C(0, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3],
                                  bevel_328[4], bevel_328[5]);
-    ((S4BSetBulk*)topic_list_7e4)->SetInt_4B67D0(0);
+    ((TListPanel*)topic_list_7e4)->SetInt_4B67D0(0);
     ((TTextPanel*)topic_list_7e4)->M_4BBAA0(0, 0x15cad7);
-    ((S4BBA00*)topic_list_7e4)->M_4BBA60(3);
+    ((TTextPanel*)topic_list_7e4)->M_4BBA60(3);
     topic_list_7e4->SetSeparator_4B6860(1, 0);
-    ((S4BSetBulk*)topic_list_7e4)->SetInt_4B6880(1);
+    ((TListPanel*)topic_list_7e4)->SetInt_4B6880(1);
     topic_list_7e4->Clear_4BD5E0();
     int n = atoi_5FD067(GetString_4A2180(0x4f56));
     for (i = 0; i < n; i++)
-        ((C_cluster_4BAE20*)topic_list_7e4)->AppendLineId_4BCFE0(i + 0x4f57, i);
+        ((TListPanel*)topic_list_7e4)->AppendLineId_4BCFE0(i + 0x4f57, i);
     picture_7f8 = new T4EA260Pic();
     if (!picture_7f8)
         return;
@@ -153,10 +152,10 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     panel_804->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     TShape* shape = new TShape("btn_hist.slp", 0xc5b5);
     if (shape) {
-        ((C_cluster_4B8B20*)panel_7e8)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
-        ((S4B8C30*)panel_7e8)->SetFrames_4B8C30((PTRINT)shape, 0, 1, 3, 6);
-        ((C_cluster_4B8B20*)panel_7f4)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
-        ((S4B8C30*)panel_7f4)->SetFrames_4B8C30((PTRINT)shape, 5, 1, 3, 6);
+        ((TScrollBarPanel*)panel_7e8)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
+        ((TScrollBarPanel*)panel_7e8)->SetFrames_4B8C30((PTRINT)shape, 0, 1, 3, 6);
+        ((TScrollBarPanel*)panel_7f4)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
+        ((TScrollBarPanel*)panel_7f4)->SetFrames_4B8C30((PTRINT)shape, 5, 1, 3, 6);
     }
     SetCurrChild_4A1DD0(text_7f0);
     Notify_4EA870(topic_list_7e4, 2, 0, 0);

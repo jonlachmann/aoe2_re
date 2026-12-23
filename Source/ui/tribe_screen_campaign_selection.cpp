@@ -352,7 +352,7 @@ void TRIBE_Screen_Campaign_Selection::FillPlayers_4D5C20()
     n = PROF6244B8->GetPlayers(&names, &sel);
     if (n != 0)
     {
-        player_list_7fc->bulkAdd_174 = 1;
+        player_list_7fc->sorted_174 = 1;
         for (i = 0; i < n; i++)
         {
             if (strncmp_5FF7F0(names[i], "cam", 3) != 0 || strlen(names[i]) != 4)

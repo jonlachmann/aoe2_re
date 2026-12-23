@@ -57,6 +57,7 @@ public:
     int FilterChar_4B3DB0(PTRINT ch);
     TEditPanel* Init_4B2D50();
     void SetText_4B3160(char* text);    // set text 0x4B3160
+    PTRINT SetCapacity_4B36D0(int a2);   // 0x4B36D0 new text buffer
     int Setup_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
                  short maxlen, char* text, int style, int a11);
     int SetPosition_4B3580(int a2, int a3, int a4, int a5);   // static-text window geometry

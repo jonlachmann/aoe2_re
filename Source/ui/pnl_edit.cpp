@@ -229,7 +229,6 @@ typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
 // name (TPanelSystem::GetCurrentPanel_49F620). View TPnlInpParent49F620 in
 // ui/C_pnl_inp_views.hpp; host/matched_pe_aliases.cpp forwards it to the matched body.
 
-#include "ui/C_cluster_4BAE20.hpp"
 
 extern int g_wrap_time_sum_73F360;
 extern int g_wrap_time_73F35C;
@@ -419,24 +418,24 @@ void* __stdcall sub_4B3120(PTRINT a1, int a2, PTRINT a3, int a4)
 // clears the first byte and length. Then notify 61C318(+0xF8, buffer), clear
 // +0x150 and always dispatch slot +0x20 with 1.
 MATCH_FUNC(0x4B3160)
-void TInputPanel::SetText_4B3160(char* a2)
+void TEditPanel::SetText_4B3160(char* a2)
 {
-    if (lines_f8 != 0)
+    if (hwnd_f8 != 0)
     {
         if (a2 != 0)
         {
-            memset(field_100, 0, capacity_fc);
-            strncpy_5FCB40(field_100, a2, capacity_fc - 1);
-            field_100[capacity_fc - 1] = 0;
-            field_104 = strlen(field_100);
+            memset(text_100, 0, maxLen_fc);
+            strncpy_5FCB40(text_100, a2, maxLen_fc - 1);
+            text_100[maxLen_fc - 1] = 0;
+            textLen_104 = strlen(text_100);
         }
         else
         {
-            *field_100 = 0;
-            field_104 = 0;
+            *text_100 = 0;
+            textLen_104 = 0;
         }
-        g_iat_SetWindowTextA_61C318((PTRINT)lines_f8, field_100);
-        text_flag_150 = 0;
+        g_iat_SetWindowTextA_61C318((PTRINT)hwnd_f8, text_100);
+        field_150 = 0;
     }
     SetRedraw_20(1);
 }
@@ -603,19 +602,19 @@ void TEditPanel::Hide_4B3690(int a1)
 // a2 capacity at +0xFC, write a terminator at the new buffer start, clear the
 // +0x104 measured length, and return 1.
 MATCH_FUNC(0x4B36D0)
-PTRINT TInputPanel::SetCapacity_4B36D0(int a2)
+PTRINT TEditPanel::SetCapacity_4B36D0(int a2)
 {
     if (a2 <= 0)
         return 0;
-    free_5F90B0(field_100);
-    field_100 = 0;
+    free_5F90B0(text_100);
+    text_100 = 0;
     char* result = (char*)calloc_5F8FF0(a2 + 2, 1);
-    field_100 = result;
+    text_100 = result;
     if (result == 0)
         return (PTRINT)result;
-    capacity_fc = (short)a2;
+    maxLen_fc = (short)a2;
     *result = 0;
-    field_104 = 0;
+    textLen_104 = 0;
     return 1;
 }
 

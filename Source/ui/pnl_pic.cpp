@@ -184,7 +184,7 @@ extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 // sub-panel controls, set the scroll-speed / sound / music sliders from the
 // game settings, attach the help strings, refresh the player list
 // (0x4EF0D0) and link the five-control tab ring.
-#include "ui/C_cluster_4B8B20.hpp"
+#include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 
 // 0x4EF0D0 — in mode 7 refill the +0x988 list with the names 0x464E10
@@ -250,17 +250,6 @@ public:
 // Field view of the picture's setter state (T6251Pic keeps raw padding, see above).
 // Notes: the a5/a6 defaults are overwritten in place, and the two out values of
 // 51EB40 are function-scope locals (inner-scope or &a7 forms change the slots).
-struct T6251PicF {
-    char pad_00[0xf8];
-    char name_f8[0x104];          // +0xF8
-    int field_1fc;                // +0x1FC
-    int field_200;                // +0x200
-    int field_204;                // +0x204
-    int field_208;                // +0x208
-    int field_20c;                // +0x20C
-    char* field_210;              // +0x210
-    T51EB40* field_214;           // +0x214
-};
 
 extern double g_cpu_speed_73fac0;
 extern char g_cpu_speed_done_73fac8;
@@ -335,14 +324,14 @@ TPicturePanel* TPicturePanel::Init_4B7F20()
     field_204 = 1;
     field_200 = 0;
     ownsPicture_208 = 0;
-    field_20c = 0;
+    shape_valid_20c = 0;
     picture_210 = 0;
     shape_214 = 0;
     handle_mouse_80 = 0;
-    ((unsigned char*)this)[0xf8] = 0;
+    fileName_f8[0] = 0;
     frame_218 = 0;
     animate_21c = 0;
-    field_220 = 0;
+    first_frame_220 = 0;
     frameCount_224 = 0;
     frameDelay_228 = 0;
     lastTick_22c = 0;
@@ -383,31 +372,31 @@ MATCH_FUNC(0x4B8040)
 int T6251Pic::Setup_4B8040(PTRINT a1, void* a2, int a3, int a4, int a5, int a6,
                        char* a7, int a8, int a9, int a10)
 {
-    T6251PicF* f = (T6251PicF*)this;
+    TPicturePanel* f = (TPicturePanel*)this;
     int w;
     int h;
     if (a7 != 0)
     {
-        strcpy(f->name_f8, a7);
-        f->name_f8[strlen(a7)] = 0;
+        strcpy(f->fileName_f8, a7);
+        f->fileName_f8[strlen(a7)] = 0;
     }
     else
-        f->name_f8[0] = 0;
-    f->field_1fc = a8;
+        f->fileName_f8[0] = 0;
+    f->resId_1fc = a8;
     f->field_200 = a9;
     f->field_204 = a10;
     if ((a9 != 0 || a10 != 0) && ((T4B81C0*)this)->M_4B81C0() != 0)
     {
         if (f->field_200 != 0)
         {
-            if (f->field_20c == 0)
+            if (f->shape_valid_20c == 0)
             {
-                a5 = *(int*)(f->field_210 + 0x14);
-                a6 = *(int*)(f->field_210 + 0x18);
+                a5 = f->picture_210->width_14;
+                a6 = f->picture_210->height_18;
             }
             else
             {
-                f->field_214->Size_51EB40(0, &w, &h);
+                ((T51EB40*)f->shape_214)->Size_51EB40(0, &w, &h);
                 a5 = w;
                 a6 = h;
             }
@@ -428,7 +417,7 @@ void T4A5920Ctl::M_4B8160(PTRINT a1, int a2)
 {
     FreePicture_4B83D0();
     shape_valid_20c = 1;
-    shape_214 = (T4A5920Shape*)a1;
+    shape_214 = (TShape*)a1;
     resId_1fc = a2;
     ownsPicture_208 = 0;
     SetRedraw_20(1);
@@ -448,16 +437,16 @@ int TPicturePanel::LoadPicture_4B81C0()
 {
     char buf[80];
     FreePicture_4B83D0();
-    if (resId_1fc != -1 && *(char*)&fileName_f8 != 0)
+    if (resId_1fc != -1 && fileName_f8[0] != 0)
     {
-        if (strstr_5FCC80((char*)&fileName_f8, ".slp") != 0)
+        if (strstr_5FCC80(fileName_f8, ".slp") != 0)
         {
-            sub_5FCE14(buf, "%s", (char*)&fileName_f8);
+            sub_5FCE14(buf, "%s", fileName_f8);
             shape_214 = new TShape(buf, resId_1fc);
         }
         else
         {
-            sub_5FCE14(buf, "%s.shp", (char*)&fileName_f8);
+            sub_5FCE14(buf, "%s.shp", fileName_f8);
             shape_214 = new TShape(buf, resId_1fc);
         }
     }
@@ -467,20 +456,20 @@ int TPicturePanel::LoadPicture_4B81C0()
         return 0;
     if (shape_214->valid_14 != 0)
     {
-        field_20c = 1;
+        shape_valid_20c = 1;
         ownsPicture_208 = 1;
         return 1;
     }
     delete shape_214;
     shape_214 = 0;
-    sub_5FCE14(buf, "%s.bmp", (char*)&fileName_f8);
+    sub_5FCE14(buf, "%s.bmp", fileName_f8);
     T4B81C0Bitmap* bmp = new T4B81C0Bitmap(buf, -1, 0, 0, 0);
     picture_210 = (C_cluster_4A9AE0*)bmp;
     if (bmp == 0)
         return 0;
     if (bmp->buffer_00 != 0)
     {
-        field_20c = 0;
+        shape_valid_20c = 0;
         ownsPicture_208 = 1;
         return 1;
     }
@@ -549,7 +538,7 @@ void T4A5920Ctl::M_4B84A0(int a1, int a2, int a3)
 MATCH_FUNC(0x4B84F0)
 void TPicturePanel::M_4B84F0(PTRINT v)
 {
-    shape_238 = v;
+    shape_238 = (TShape*)v;
     SetRedraw_20(1);
 }
 
@@ -600,19 +589,19 @@ void TPicturePanel::Draw_4B8580()
                 render_area_20->FillRect_461490(x_0c, y_10, x_0c + width_14 - 1,
                                           y_10 + height_18 - 1, field_23d);
             }
-            if (field_20c == 0)
+            if (shape_valid_20c == 0)
             {
                 if (picture_210)
                     picture_210->Draw_4A9F30(render_area_20,
                         x_0c + field_230, y_10 + field_234, 0, 0);
             }
-            else if (field_20c == 1)
+            else if (shape_valid_20c == 1)
             {
                 if (shape_214)
                     shape_214->Draw_51EFF0(render_area_20, x_0c + field_230,
                                            y_10 + field_234, frame_218, 0);
             }
-            else if (field_20c == 2)
+            else if (shape_valid_20c == 2)
             {
                 if (field_240)
                     ((RGE_Sprite*)field_240)->Draw_525D20(0, frame_218,

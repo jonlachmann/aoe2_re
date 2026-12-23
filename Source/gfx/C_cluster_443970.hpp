@@ -36,8 +36,5 @@ public:
     int arr_94C[10];              // +0x94C
     int field_974;                // +0x974
 
-    void Hook_4B9F70();
-    C_cluster_443970* Ctor_4B5950();
     void Reset_5C53B0();
-    PTRINT Ctor_4B9E20();
 };

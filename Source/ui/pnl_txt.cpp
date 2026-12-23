@@ -185,32 +185,19 @@ struct T4BB930Rec {
 #endif
 
 // 0x4BB9E0 — store two arguments then vtable call with constant one.
-struct VT4BB9E0 {
-    char pad_00[0x20];
-    void (__stdcall *slot_20)(int a1);
-};
 
 // Family at 0x4BBA00: two setters that store adjacent fields +0x128/+0x12c and
 // then call virtual slot 0x20 with 1.
 // S4BBA00: ui/C_pnl_txt.hpp
 
 // 0x4BBA80 — store two arguments then vtable call with constant one.
-struct VT4BBA80 {
-    char pad_00[0x20];
-    void (__stdcall *slot_20)(int a1);
-};
 
 // 0x4BBAA0 — store two arguments then vtable call with constant one.
-struct VT4BBAA0 {
-    char pad_00[0x20];
-    void (__stdcall *slot_20)(int a1);
-};
 
 // ---- from Source/ui/C_pnl_lst.cpp
 #include "C_pnl_lst.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_pnl_txt.hpp"
-#include "C_cluster_4BAE20.hpp"
 #include "C_cluster_4AF360.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
@@ -218,17 +205,13 @@ struct VT4BBAA0 {
 // 0x4F4Dxx loader. It shares the row geometry offsets with TListPanel but keeps
 // a different +0x100/+0x168 layout (pointer and dword).
 #include "ui/C_pnl_txt.hpp"
-#include "ui/C_cluster_4B8B20.hpp"
-#include "ui/S4BD5A0.hpp"
-#include "ui/S4BD5E0.hpp"
+#include "ui/C_pnl_scbr.hpp"
 // TDropDownPanel authoritative class lives in ui/C_vt6258F8.hpp now: its row
 // bodies here use the class's fields and matched method signatures.
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-#include "ui/C_cluster_4BD5A0.hpp"
 
-#include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
 
 // 0x4B6330 — draw (slot +0x30): background (0x4BC360), the visible rows
 // (slot +0x114, highlighted when focused/held/+0x1C8 and the row is the
@@ -256,7 +239,6 @@ extern int __stdcall sub_4BCEB0(__int16 a1);
 // buffers.
 #include "ui/T51E7F0Entry.hpp"
 
-#include "ui/C_cluster_4B8B20.hpp"
 class T4BBDSlot {
 public:
     virtual void Vt_00();
@@ -299,7 +281,6 @@ struct R4BBAE0 { int l, t, r, b; };
 
 #include "ui/Tc4BD7A0.hpp"
 
-#include "ui/C_pnl_lst_pnl_txt_shared.hpp"   // TLstNode
 
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.
@@ -348,11 +329,6 @@ extern void* __cdecl New_5F8F60_inp(unsigned int n);
 // unit/tech values (mode 1: tech costs by id; else the player's object id) and
 // turning <b>/<i> into a 12-byte style-run list {pos, style, next}. Returns the
 // list head, or 0 when no style run was added.
-struct T4BAFB0Run {
-    int pos;
-    int style;
-    T4BAFB0Run* next;
-};
 struct T4BAFB0Obj {
     char pad_00[4];
     char type_04;
@@ -419,7 +395,6 @@ typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
 // clamped to the original .r, and allocate it through 0x61C088 into +0x194.
 struct R4BA410 { int l, t, r, b; };
 
-#include "ui/C_cluster_4BAE20.hpp"
 
 // 0x4BA810 — pnl_txt::word_wrap_append (Hook_ name kept for the existing
 // callers). Time the whole call into 0x73F35C (0x73F360 accumulates the 0x4BA6E0
@@ -472,11 +447,6 @@ extern int g_wrap_time_73F35C;
 // ebx, x spilled to the a1 slot; ours the reverse) and the prologue keeps this
 // in ebx (orig ebp). A single x (no inner copy) fixes the prologue but breaks the
 // slot order.
-struct T4BC750Run {
-    int end_0;                    // +0x00 last character index of the run
-    int font_4;                   // +0x04 font table index (+0x108)
-    T4BC750Run* next_8;           // +0x08
-};
 struct R4BC750 { int l, t, r, b; };
 
 // 0x4BD030 — slot +0x118: insert a row. Allocate a 0x28-byte node, copy the
@@ -488,15 +458,6 @@ struct R4BC750 { int l, t, r, b; };
 // Returns 0 when an allocation fails (freeing what was taken), else 1.
 // The sorted walk restarts from field_f8 (a reload VC6 CSEs) so the loop keeps
 // its own null test; the tail/index walks are top-tested `while (1)` loops.
-struct T4BD030Node {
-    char* text_0;                 // +0x00
-    char* text_4;                 // +0x04
-    int value_8;                  // +0x08
-    PTRINT value_c;                  // +0x0C
-    unsigned char flag_10;        // +0x10
-    char pad_11[0x24 - 0x11];
-    T4BD030Node* next_24;         // +0x24
-};
 
 
 #undef I32
@@ -505,7 +466,6 @@ struct T4BD030Node {
 #pragma function(memset)
 
 // ---- from Source/ui/C_cluster_4BAE20.cpp
-#include "C_cluster_4BAE20.hpp"
 
 // 0x4BD260 deliberately returns the residual eax of its last call, so VC6's
 // "must return a value" check is disabled for that body.
@@ -515,30 +475,21 @@ extern "C" PTRINT __stdcall sub_4A2140(PTRINT a1, char* a2, int a3);
 
 // Local thiscall alias for the stdcall 0x4A2140 body: the original caller sets
 // ecx to this object, so the wrapper keeps that this-edge visible.
-void C_cluster_4BAE20::Other_4A2140(PTRINT a1, char* a2, int a3)
+void TListPanel::Other_4A2140(PTRINT a1, char* a2, int a3)
 {
     sub_4A2140(a1, a2, a3);
 }
 
 // ---- from Source/ui/C_cluster_4BD5A0.cpp
-#include "C_cluster_4BD5A0.hpp"
 
 // 0x4BD560 — walk the +0xF8 node chain for index a1 and return its +0x04 slot
 // value; when absent, clear the first byte of the 0x73E354 fallback and return
 // its address.
 extern char g_str_empty_73e354[];
-struct T4BD560Node {
-    PTRINT field_00;
-    int field_04;                 // +0x04 returned slot
-    char pad_08[0x24 - 0x08];
-    T4BD560Node* next;            // +0x24
-};
 
 // 0x4BD5A0 — sign-extend the word at +0x104 and pass it to 0x4BD5B0.
 extern int __stdcall sub_4BD5B0(PTRINT a1);
-#include "ui/S4BD5A0.hpp"
 
-#include "ui/S4BD5E0.hpp"
 #include "vtable.h"
 
 // 0x4B9F70 — TTextPanel constructor. Call the base ctor at 0x4A0270 (installing
@@ -571,14 +522,14 @@ C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
     field_14c = 0;
     field_150 = 0;
     field_154 = 0;
-    field_158 = 0;
+    row_height_158 = 0;
     bgShape_15c = 0;
     bgTileW_160 = 0;
     bgTileH_162 = 0;
     bgMode_164 = 0;
     field_16c = 0;
     frameColor_170 = 0;
-    field_174 = 0;
+    sorted_174 = 0;
     field_178 = 0;
     field_17c = 0;
     field_180 = 0;
@@ -592,7 +543,7 @@ C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
     bevelColor5_191 = 0;
     gdiObject_194 = 0;
     borderWidth_198 = 0;
-    field_19c = 0;
+    mode_19c = 0;
     field_1a4 = 0;
     handle_mouse_80 = 0;
     font_108 = 0;
@@ -713,7 +664,7 @@ MATCH_FUNC(0x4BA410)
 void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
 {
     SetPosSize_4A0630(a1, a2, a3, a4);
-    *(int*)((char*)this + 0x17c) = this->width_14;
+    field_17c = this->width_14;
     if (field_14c != 0 && scrollbar_148 != 0)
     {
         scrollbar_148->SetActive_14(0);
@@ -732,25 +683,25 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
             d0c = this->x_0c;
             d10 = this->y_10;
         }
-        int base = *(int*)((char*)this + 0x180);
-        scrollbar_148->SetFixedPos_1C(*(int*)((char*)this + 0x17c) - base + d0c, d10, base,
+        int base = field_180;
+        scrollbar_148->SetFixedPos_1C(field_17c - base + d0c, d10, base,
                           this->height_18);
     }
     UpdateScroll_4BBD30(1);
-    if (this->array_158[8] != 0)
+    if (this->field_178 != 0)
     {
-        if (this->field_194 != 0)
+        if (this->gdiObject_194 != 0)
         {
-            g_iat_DeleteObject_61C098((void*)this->field_194);
-            this->field_194 = 0;
+            g_iat_DeleteObject_61C098((void*)this->gdiObject_194);
+            this->gdiObject_194 = 0;
         }
         if (this->visible_70 != 0)
         {
             R4BA410 r = *(R4BA410*)((char*)this + 0x24);
-            r.r = this->rect_l_90 + this->array_158[8] - 0xa;
+            r.r = this->rect_l_90 + this->field_178 - 0xa;
             if (r.r > this->clip_rect_24[2])
                 r.r = this->clip_rect_24[2];
-            this->field_194 = g_iat_CreateRectRgn_61C088(r.l, r.t, r.r, r.b);
+            this->gdiObject_194 = g_iat_CreateRectRgn_61C088(r.l, r.t, r.r, r.b);
         }
     }
 }
@@ -760,7 +711,7 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x4BA530)
 void TTextPanel::SetScrollbar_4BA530(S5C07A0* a1, int a2)
 {
-    scrollbar_148 = a1;
+    scrollbar_148 = (TPanel*)a1;
     field_14c = a2;
     if (a1)
     {
@@ -803,18 +754,18 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
     ClearLines_120();
     if (a1 == 0)
     {
-        if (*(short*)((char*)this + 0x150) == 0)
+        if (field_150 == 0)
             return;
-        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)g_str_empty_662BE0, 0, 0);
+        ((TListPanel*)this)->AddLine_4BCF90((PTRINT)g_str_empty_662BE0, 0, 0);
         return;
     }
     if (*a1 == 0)
     {
-        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)g_str_empty_662BE0, 0, 0);
+        ((TListPanel*)this)->AddLine_4BCF90((PTRINT)g_str_empty_662BE0, 0, 0);
         return;
     }
-    if (this->f_12c == 0 &&
-        this->f_124 != 6)
+    if (this->field_12c == 0 &&
+        this->field_124 != 6)
     {
         // while (1) + if (!nl) break keeps the top-tested loop with the
         // jmp back; for (;;)/while ((nl = ...)) rotate it into a guarded
@@ -827,10 +778,10 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
             short n = (short)(nl - a1);
             strncpy_5FCB40(buf, a1, n);
             buf[n] = 0;
-            ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)buf, 0, 0);
+            ((TListPanel*)this)->AddLine_4BCF90((PTRINT)buf, 0, 0);
             a1 = nl + 1;
         }
-        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)a1, 0, (PTRINT)a2);
+        ((TListPanel*)this)->AddLine_4BCF90((PTRINT)a1, 0, (PTRINT)a2);
         return;
     }
     WordWrapAppend_4BA810(a1, a2, 0);
@@ -842,7 +793,7 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
     }
 }
 
-// 0x4BA6E0 — slice the a2 style-run list (T4BAFB0Run) to the n-character line
+// 0x4BA6E0 — slice the a2 style-run list (TTextRun) to the n-character line
 // at offset: copy the last run at or before offset and every later run that
 // starts before offset + n - 1, rebased to the line. Returns the new list.
 // The guard arms set `ok`, tested after them (threaded after layout).
@@ -851,19 +802,19 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
 MATCH_FUNC(0x4BA6E0)
 PTRINT TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, PTRINT a2, int offset)
 {
-    T4BAFB0Run* src = (T4BAFB0Run*)a2;
+    TTextRun* src = (TTextRun*)a2;
     if (src != 0)
     {
         int end = n + offset - 1;
-        T4BAFB0Run* head = (T4BAFB0Run*)New_5F8F60_inp(0xc);
+        TTextRun* head = (TTextRun*)New_5F8F60_inp(sizeof(TTextRun));
         if (head != 0)
         {
-            T4BAFB0Run* prev = 0;
-            T4BAFB0Run* p = src;
-            while (p != 0 && p->pos <= offset)
+            TTextRun* prev = 0;
+            TTextRun* p = src;
+            while (p != 0 && p->end_0 <= offset)
             {
                 prev = p;
-                p = p->next;
+                p = p->next_8;
             }
             int ok;
             if (p == 0)
@@ -881,24 +832,24 @@ PTRINT TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, PTRINT a2,
             }
             else
             {
-                if (p->pos > offset) { if (prev == 0) ok = 0; else ok = 1; }
+                if (p->end_0 > offset) { if (prev == 0) ok = 0; else ok = 1; }
                 else { if (prev == 0) ok = 0; else ok = 1; }
             copy:
                 if (ok)
                 {
-                    head->pos = prev->pos - offset;
-                    head->style = prev->style;
-                    head->next = 0;
-                    T4BAFB0Run* tail = head;
-                    for (T4BAFB0Run* q = prev->next; q != 0 && q->pos < end; q = q->next)
+                    head->end_0 = prev->end_0 - offset;
+                    head->font_4 = prev->font_4;
+                    head->next_8 = 0;
+                    TTextRun* tail = head;
+                    for (TTextRun* q = prev->next_8; q != 0 && q->end_0 < end; q = q->next_8)
                     {
-                        tail->next = (T4BAFB0Run*)New_5F8F60_inp(0xc);
-                        if (tail->next == 0)
+                        tail->next_8 = (TTextRun*)New_5F8F60_inp(sizeof(TTextRun));
+                        if (tail->next_8 == 0)
                             return 0;
-                        tail = tail->next;
-                        tail->pos = q->pos - offset;
-                        tail->style = q->style;
-                        tail->next = 0;
+                        tail = tail->next_8;
+                        tail->end_0 = q->end_0 - offset;
+                        tail->font_4 = q->font_4;
+                        tail->next_8 = 0;
                     }
                 }
                 else
@@ -950,27 +901,27 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
         return 1;
     }
     int width;
-    if (I32(0x14c))
-        width = I32(0x17c) - I32(0x180) - 10;
+    if (field_14c)
+        width = field_17c - field_180 - 10;
     else
-        width = I32(0x14) - 10;
+        width = width_14 - 10;
     char ownDC = 0;
-    PTRINT hdc = ((TDrawArea*)I32(0x20))->GetDC_45FE50("pnl_txt::word_wrap_append");
+    PTRINT hdc = ((TDrawArea*)render_area_20)->GetDC_45FE50("pnl_txt::word_wrap_append");
     if (hdc == 0) {
         hdc = (PTRINT)g_iat_GetDC_61C2B0(0);
         if (hdc == 0)
             return 0;
         ownDC = 1;
     }
-    int oldFont = SelectObject(hdc, I32(0x108));
+    int oldFont = SelectObject(hdc, font_108);
     T4BA810Metrics tm;
     g_iat_GetTextMetricsA_61C0A0(hdc, &tm);
     int dbcs = tm.charset == 0x80;
     if (a2) {
-        if (I32(0x1a4))
-            SelectObject(hdc, I32(0x10c));
+        if (field_1a4)
+            SelectObject(hdc, field_10c);
         else
-            SelectObject(hdc, I32(0x108));
+            SelectObject(hdc, font_108);
     }
     char* s = a1;
     int size[2];
@@ -1100,10 +1051,10 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
         PTRINT r = SliceStyleRuns_4BA6E0(a1, s, k, (PTRINT)a2, offset);
         g_wrap_time_sum_73F360 += (int)timeGetTime() - t;
         if (a3) {
-            ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (PTRINT)buf, 0, r);
+            ((TListPanel*)this)->InsertLineText_4BD000(cnt, (PTRINT)buf, 0, r);
             cnt++;
         } else
-            ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)buf, 0, r);
+            ((TListPanel*)this)->AddLine_4BCF90((PTRINT)buf, 0, r);
         s = mbsninc_5FD7A5(s, k);
         offset += k;
         if (cr) {
@@ -1120,14 +1071,14 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     PTRINT r = SliceStyleRuns_4BA6E0(a1, s, n, (PTRINT)a2, offset);
     g_wrap_time_sum_73F360 += (int)timeGetTime() - t;
     if (a3)
-        ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (PTRINT)s, 0, r);
+        ((TListPanel*)this)->InsertLineText_4BD000(cnt, (PTRINT)s, 0, r);
     else
-        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)s, 0, r);
+        ((TListPanel*)this)->AddLine_4BCF90((PTRINT)s, 0, r);
     SelectObject(hdc, oldFont);
     if (ownDC)
         g_iat_ReleaseDC_61C2B4(0, (void*)hdc);
     else
-        ((TDrawArea*)I32(0x20))->ReleaseDC_45FEA0("pnl_txt::word_wrap_append");
+        ((TDrawArea*)render_area_20)->ReleaseDC_45FEA0("pnl_txt::word_wrap_append");
     g_wrap_time_73F35C = (int)timeGetTime() - t0;
     return 1;
 }
@@ -1231,11 +1182,11 @@ PTRINT TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     T4BAFB0Obj* obj;
     short wood;
     short food;
-    T4BAFB0Run* head;
+    TTextRun* head;
     short type[3];
     short stone;
     short gold;
-    T4BAFB0Run* cur;
+    TTextRun* cur;
     char tag[0x200];
     char num[0x1000];
     int inTag;
@@ -1338,14 +1289,14 @@ PTRINT TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     out = dst;
     inTag = 0;
     *out = 0;
-    head = (T4BAFB0Run*)New_5F8F60_inp(12);
+    head = (TTextRun*)New_5F8F60_inp(sizeof(TTextRun));
     if (head == 0)
         return 0;
     style = 0;
     cur = head;
-    head->pos = 0;
-    head->style = 0;
-    head->next = 0;
+    head->end_0 = 0;
+    head->font_4 = 0;
+    head->next_8 = 0;
     for (char* p = src; *p != 0; p = mbsinc_5FF5E6(p)) {
         if (*p == '<') {
             for (i = 0; i < 0x80; i++)
@@ -1471,13 +1422,13 @@ PTRINT TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                     break;
                 }
             addRun:
-                cur->next = (T4BAFB0Run*)New_5F8F60_inp(12);
-                if (cur->next == 0)
+                cur->next_8 = (TTextRun*)New_5F8F60_inp(sizeof(TTextRun));
+                if (cur->next_8 == 0)
                     return 0;
-                cur->next->pos = mbslen_5FF6C5(dst) - 1;
-                cur->next->style = style;
-                cur->next->next = 0;
-                cur = cur->next;
+                cur->next_8->end_0 = mbslen_5FF6C5(dst) - 1;
+                cur->next_8->font_4 = style;
+                cur->next_8->next_8 = 0;
+                cur = cur->next_8;
             } else if (mbsicmp_5FF828(tag, "i") != 0) {
                 Append_4BAF80(&out, "<unknown tag>");
                 inTag = 0;
@@ -1508,7 +1459,7 @@ PTRINT TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 mbsncat_5FD66E(tag, p, inTag);
         }
     }
-    if (head->next == 0) {
+    if (head->next_8 == 0) {
         free_5F90B0(head);
         head = 0;
     }
@@ -1554,47 +1505,47 @@ void TTextPanel::SetFont_4BB990(int* a1, PTRINT a2, PTRINT a3)
 
 // S4BB9E0: ui/C_pnl_txt.hpp
 MATCH_FUNC(0x4BB9E0)
-void S4BB9E0::SetAlign_4BB9E0(int a1, int a2)
+void TTextPanel::SetAlign_4BB9E0(int a1, int a2)
 {
     this->field_120 = a1;
     this->field_124 = a2;
-    ((VT4BB9E0*)*(void**)this)->slot_20(1);
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4BBA00)
-void S4BBA00::M_4BBA00(int v)
+void TTextPanel::M_4BBA00(int v)
 {
     field_128 = v;
-    Vat_20(1);
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4BBA20)
-void S4BBA00::M_4BBA20(int v)
+void TTextPanel::M_4BBA20(int v)
 {
     field_12c = v;
-    Vat_20(1);
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4BBA40)
-void S4BBA00::M_4BBA40(int v)
+void TTextPanel::M_4BBA40(int v)
 {
     field_130 = v;
-    Vat_20(1);
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4BBA60)
-void S4BBA00::M_4BBA60(int v)
+void TTextPanel::M_4BBA60(int v)
 {
     field_134 = v;
-    Vat_20(1);
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4BBA80)
-void S4BBA00::SetTextColors_4BBA80(int a1, int a2)
+void TTextPanel::SetTextColors_4BBA80(int a1, int a2)
 {
     textColor_138 = a1;
     shadowColor_13c = a2;
-    ((VT4BBA80*)*(void**)this)->slot_20(1);
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4BBAA0)
@@ -1602,11 +1553,11 @@ void TTextPanel::M_4BBAA0(int a1, int a2)
 {
     this->field_140 = a1;
     this->field_144 = a2;
-    ((VT4BBAA0*)*(void**)this)->slot_20(1);
+    SetRedraw_20(1);
 }
 
 MATCH_FUNC(0x4BBAC0)
-void S4BBA00::SetBackground_4BBAC0(int a, unsigned char b)
+void TTextPanel::SetBackground_4BBAC0(int a, unsigned char b)
 {
     bgMode_164 = a;
     fillColor_168 = b;
@@ -1722,66 +1673,66 @@ int TListPanel::UpdateScroll_4BBD30(int v)
 {
 #define S16(o) (*(short*)((char*)this + o))
 #define I32(o) (*(int*)((char*)this + o))
-    int v3 = I32(0x11c);
+    int v3 = lineHeight_11c;
     int v4 = v3 + 2;
-    I32(0x158) = v4;
+    row_height_158 = v4;
     if (v3 == 0)
-        S16(0xfe) = 1;
+        visibleLines_fe = 1;
     else
     {
-        int v5 = I32(0x19c);
+        int v5 = mode_19c;
         if (v5 == 0)
-            S16(0xfe) = (short)((I32(0x18) - 2 * I32(0x198)) / v4);
+            visibleLines_fe = (short)((height_18 - 2 * borderWidth_198) / v4);
         else
-            S16(0xfe) = (short)((I32(0x18) - 2 * I32(0x198)) / (v4 + 2 * v5 - 1));
+            visibleLines_fe = (short)((height_18 - 2 * borderWidth_198) / (v4 + 2 * v5 - 1));
     }
-    if (S16(0xfe) < 1)
-        S16(0xfe) = 1;
-    short v6 = S16(0xfc);
-    if (S16(0x100) >= v6)
-        S16(0x100) = v6 - 1;
-    short v7 = S16(0xfe);
-    if (v6 - S16(0x100) < v7)
-        S16(0x100) = v6 - v7;
-    if (S16(0x100) < 0)
-        S16(0x100) = 0;
-    short v10 = S16(0x100);
-    S16(0x102) = v10 + v7 - 1;
-    if (S16(0x102) < 0)
-        S16(0x102) = 0;
-    if (S16(0x102) >= v6)
-        S16(0x102) = v6 - 1;
-    if (S16(0x104) < 0)
-        S16(0x104) = 0;
-    if (S16(0x104) >= v6)
-        S16(0x104) = v6 - 1;
-    if (I32(0x148))
+    if (visibleLines_fe < 1)
+        visibleLines_fe = 1;
+    short v6 = lineCount_fc;
+    if (topLine_100 >= v6)
+        topLine_100 = v6 - 1;
+    short v7 = visibleLines_fe;
+    if (v6 - topLine_100 < v7)
+        topLine_100 = v6 - v7;
+    if (topLine_100 < 0)
+        topLine_100 = 0;
+    short v10 = topLine_100;
+    bottomLine_102 = v10 + v7 - 1;
+    if (bottomLine_102 < 0)
+        bottomLine_102 = 0;
+    if (bottomLine_102 >= v6)
+        bottomLine_102 = v6 - 1;
+    if (curLine_104 < 0)
+        curLine_104 = 0;
+    if (curLine_104 >= v6)
+        curLine_104 = v6 - 1;
+    if (scrollbar_148)
     {
         if (v != 0)
-            ((C_cluster_4B8B20*)I32(0x148))->SetRange_4B8C10(v6 - v7 + 1, v10);
-        if (I32(0x14c))
+            ((TScrollBarPanel*)scrollbar_148)->SetRange_4B8C10(v6 - v7 + 1, v10);
+        if (field_14c)
         {
-            if (S16(0xfc) > S16(0xfe))
+            if (lineCount_fc > visibleLines_fe)
             {
-                if (!I32(0x184))
+                if (!field_184)
                 {
-                    SetPosSize_4A0630(I32(0xc), I32(0x10), I32(0x17c) - I32(0x180), I32(0x18));
-                    I32(0x184) = 1;
-                    if (I32(0x6c))
-                        ((T4BBDSlot*)I32(0x148))->Vt_05(1);
+                    SetPosSize_4A0630(x_0c, y_10, field_17c - field_180, height_18);
+                    field_184 = 1;
+                    if (active_6c)
+                        ((T4BBDSlot*)scrollbar_148)->Vt_05(1);
                 }
             }
-            else if (I32(0x184))
+            else if (field_184)
             {
-                SetPosSize_4A0630(I32(0xc), I32(0x10), I32(0x17c), I32(0x18));
-                I32(0x184) = 0;
-                if (I32(0x6c))
-                    ((T4BBDSlot*)I32(0x148))->Vt_05(0);
+                SetPosSize_4A0630(x_0c, y_10, field_17c, height_18);
+                field_184 = 0;
+                if (active_6c)
+                    ((T4BBDSlot*)scrollbar_148)->Vt_05(0);
             }
         }
     }
-    I32(0x154) = I32(0x14);
-    return I32(0x154);
+    field_154 = width_14;
+    return field_154;
 }
 
 // 0x4BBF20 — switch on the low byte of the first argument to adjust the
@@ -2091,16 +2042,16 @@ void TInputPanel::DrawRow_4BC750(PTRINT dc, int a2, short row, unsigned char fla
     int style;
     int size[2];
     if (flag) {
-        c1 = I32(0x140);
-        c2 = I32(0x144);
-        style = I32(0x134);
+        c1 = field_140;
+        c2 = field_144;
+        style = field_134;
     } else {
-        c1 = I32(0x138);
-        c2 = I32(0x13c);
-        style = I32(0x130);
+        c1 = textColor_138;
+        c2 = shadowColor_13c;
+        style = field_130;
     }
     char* str1;
-    T4BC750Run* runs;
+    TTextRun* runs;
     GetLineInfo_4BD4E0(row, &str1, &runs, &c1, &c2, flag);
     char* str2 = GetLineText2_4BD560(row);
     if (str1 == 0 && str2 == 0)
@@ -2110,18 +2061,18 @@ void TInputPanel::DrawRow_4BC750(PTRINT dc, int a2, short row, unsigned char fla
     R4BC750 pt;
     MeasureRow_4BCBC0(dc, a2, row, &pt, 0, 0);
     int x = pt.l;
-    if (I32(0x124) != 0 && I32(0x124) != 6)
+    if (field_124 != 0 && field_124 != 6)
         x += 5;
-    int x2 = x + I32(0x178);
+    int x2 = x + field_178;
     int y = pt.t;
-    if (I32(0x194) != 0)
-        SelectClipRgn((void*)dc, (void*)I32(0x194));
+    if (gdiObject_194 != 0)
+        SelectClipRgn((void*)dc, (void*)gdiObject_194);
     if (str1 != 0) {
         int off = 0;
         char* p = str1;
-        T4BC750Run* run = 0;
+        TTextRun* run = 0;
         if (runs != 0) {
-            SelectObject(dc, I32(0x108 + runs->font_4 * 4));
+            SelectObject(dc, (&font_108)[runs->font_4]);
             run = runs->next_8;
         }
         char simple = 0;
@@ -2175,20 +2126,20 @@ void TInputPanel::DrawRow_4BC750(PTRINT dc, int a2, short row, unsigned char fla
             GetTextExtentPoint32A((void*)dc, start, p - start, size);
             x += size[0];
             if (run != 0) {
-                SelectObject(dc, I32(0x108 + run->font_4 * 4));
+                SelectObject(dc, (&font_108)[run->font_4]);
                 run = run->next_8;
             }
         }
     }
-    if (I32(0x128) != 7) {
+    if (field_128 != 7) {
         MeasureRow_4BCBC0(dc, a2, row, &pt, 0, 1);
         x2 = pt.l;
-        if (I32(0x128) != 0 && I32(0x128) != 6)
+        if (field_128 != 0 && field_128 != 6)
             x2 += 5;
     }
     if (str2 != 0) {
-        if (I32(0x194) != 0)
-            SelectClipRgn((void*)dc, (void*)I32(0x8c));
+        if (gdiObject_194 != 0)
+            SelectClipRgn((void*)dc, (void*)clip_rgn_8c);
         switch (style) {
         case 0:
             SetTextColor((void*)dc, c1);
@@ -2240,19 +2191,19 @@ void TInputPanel::MeasureRow_4BCBC0(PTRINT dc, short a2, short row, void* rect, 
     int h;
     int size[2];
     char buf[256];
-    mode = (char)a6 ? I32(0x128) : I32(0x124);
+    mode = (char)a6 ? field_128 : field_124;
     str = (char)a6 ? GetLineText2_4BD560(row) : GetLineText_11C(row);
     if (str != 0)
     {
-        if (*(short*)((char*)this + 0x106) != 0)
+        if (field_106 != 0)
         {
             short n = mbslen_5FF6C5(str);
-            if (*(short*)((char*)this + 0x106) > n)
+            if (field_106 > n)
                 g_iat_GetTextExtentPoint32A_61C080(dc, str, (short)strlen(str), size);
             else
             {
                 memset(buf, 0, sizeof(buf));
-                mbsncpy_5FF645(buf, str, *(short*)((char*)this + 0x106));
+                mbsncpy_5FF645(buf, str, field_106);
                 g_iat_GetTextExtentPoint32A_61C080(dc, str, (short)strlen(buf), size);
             }
             w1 = size[0];
@@ -2273,41 +2224,41 @@ void TInputPanel::MeasureRow_4BCBC0(PTRINT dc, short a2, short row, void* rect, 
     switch (mode)
     {
     case 1:
-        x = I32(0x198) + I32(0xc);
+        x = borderWidth_198 + x_0c;
         break;
     case 2:
-        x = I32(0x14) - I32(0x198) + I32(0xc) - w2 - 7;
+        x = width_14 - borderWidth_198 + x_0c - w2 - 7;
         break;
     case 5:
-        x = I32(0x198) + I32(0xc);
-        if (w1 + 1 >= I32(0x14))
-            x += I32(0x14) - w1 - 2;
+        x = borderWidth_198 + x_0c;
+        if (w1 + 1 >= width_14)
+            x += width_14 - w1 - 2;
         break;
     default:
-        x = I32(0x14) / 2 - w2 / 2 + I32(0xc);
+        x = width_14 / 2 - w2 / 2 + x_0c;
         break;
     }
-    if (I32(0x19c) == 0)
-        h = I32(0x158);
+    if (mode_19c == 0)
+        h = row_height_158;
     else
-        h = I32(0x158) + I32(0x19c) * 2 - 1;
-    switch (I32(0x120))
+        h = row_height_158 + mode_19c * 2 - 1;
+    switch (field_120)
     {
     case 3:
-        y = (short)a2 * h + I32(0x198) + I32(0x10) + I32(0x19c);
+        y = (short)a2 * h + borderWidth_198 + y_10 + mode_19c;
         break;
     case 4:
-        y = I32(0x18) - (capacity_fc - (short)a2) * h - I32(0x198) + I32(0x10) - I32(0x19c) - 1;
+        y = height_18 - (lineCount_fc - (short)a2) * h - borderWidth_198 + y_10 - mode_19c - 1;
         break;
     default:
-        y = (short)a2 * h - capacity_fc * h / 2 + I32(0x18) / 2 + I32(0x10);
+        y = (short)a2 * h - lineCount_fc * h / 2 + height_18 / 2 + y_10;
         break;
     }
     R4BC750* r = (R4BC750*)rect;
     r->l = x;
     r->t = y;
     r->r = x + w2 - 1;
-    r->b = I32(0x158) + y;
+    r->b = row_height_158 + y;
     if (a5)
         *(int*)a5 = w1;
 }
@@ -2324,15 +2275,15 @@ int TInputPanel::LeftDown_4BCE20(int a, int b, int c, int d)
 }
 
 MATCH_FUNC(0x4BCE40)
-int S4BCE40::GetLineCount_4BCE40()
+int TListPanel::GetLineCount_4BCE40()
 {
-    return *(short*)((char*)this + 0xfc);
+    return lineCount_fc;
 }
 
 MATCH_FUNC(0x4BCE50)
-int S4BCE50::GetVisibleLines_4BCE50()
+int TListPanel::GetVisibleLines_4BCE50()
 {
-    return *(short*)((char*)this + 0xfe);
+    return visibleLines_fe;
 }
 
 // 0x4BCE60 — sign-extended read of the +0x104 row word.
@@ -2359,16 +2310,16 @@ PTRINT TListPanel::GetCurLineValueThunk_4BCE80()
 #pragma intrinsic(strcmp)
 // S4BCE90: ui/C_pnl_lst.hpp
 MATCH_FUNC(0x4BCE90)
-void S4BCE90::Set_4BCE90(unsigned short v)
+void TListPanel::Set_4BCE90(unsigned short v)
 {
-    *(unsigned short*)((char*)this + 0x102) = v;
+    bottomLine_102 = v;
 }
 
 // S4BCEA0: ui/C_pnl_lst.hpp
 MATCH_FUNC(0x4BCEA0)
-void S4BCEA0::Set_4BCEA0(unsigned short v)
+void TListPanel::Set_4BCEA0(unsigned short v)
 {
-    *(unsigned short*)((char*)this + 0x100) = v;
+    topLine_100 = v;
 }
 
 MATCH_FUNC(0x4BCEB0)
@@ -2383,9 +2334,9 @@ void TListPanel::SelectByText_4BCED0(PTRINT a1)
 {
     int sel = curLine_104;
     int i = 0;
-    for (PTRINT n = lines_f8; n; n = *(int*)(n + 0x24), i++)
+    for (TTextLine* n = lines_f8; n; n = n->next_24, i++)
     {
-        if (strcmp(*(char**)n, (char*)a1) == 0)
+        if (strcmp(n->text_0, (char*)a1) == 0)
         {
             sel = i;
             break;
@@ -2406,9 +2357,9 @@ MATCH_FUNC(0x4BCF50)
 int TListPanel::FindValueIndex_4BCF50(int a2)
 {
     int i = 0;
-    for (PTRINT n = lines_f8; n; n = *(int*)(n + 0x24), i++)
+    for (TTextLine* n = lines_f8; n; n = n->next_24, i++)
     {
-        if (*(int*)(n + 8) == a2)
+        if (n->value_8 == a2)
         {
             SetCurLine_4BCEB0((short)i);
             return i;
@@ -2419,7 +2370,7 @@ int TListPanel::FindValueIndex_4BCF50(int a2)
 
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x4BCF90)
-void C_cluster_4BAE20::AddLine_4BCF90(PTRINT a1, int a2, PTRINT a3)
+void TListPanel::AddLine_4BCF90(PTRINT a1, int a2, PTRINT a3)
 {
     InsertLineText_4BD000(lineCount_fc, a1, a2, a3);
 }
@@ -2436,25 +2387,25 @@ int TListPanel::AppendLine_4BCFB0(PTRINT text, PTRINT a2, int a3)
 // 0x4BCFE0 — re-seat the +0xFC row word as the capture id and pass the pair
 // through 0x4BD260 with the zero mode.
 MATCH_FUNC(0x4BCFE0)
-int C_cluster_4BAE20::AppendLineId_4BCFE0(int a1, int a2)
+int TListPanel::AppendLineId_4BCFE0(int a1, int a2)
 {
     return InsertLineId_4BD260(lineCount_fc, a1, a2, 0);
 }
 
 MATCH_FUNC(0x4BD000)
-void C_cluster_4BAE20::InsertLineText_4BD000(int a, PTRINT b, int c, PTRINT d)
+int TListPanel::InsertLineText_4BD000(int a, PTRINT b, int c, PTRINT d)
 {
-    InsertLine_118(a, b, 0, c, d);
+    return InsertLine_118(a, b, 0, c, d);
 }
 
 MATCH_FUNC(0x4BD030)
-int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5)
+int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, TTextRun* runs)
 {
-    T4BD030Node* node = (T4BD030Node*)calloc_5F8FF0(1, 0x28);
+    TTextLine* node = (TTextLine*)calloc_5F8FF0(1, sizeof(TTextLine));
     if (node == 0)
         return 0;
-    if (*(short*)&text_flag_150 != 0)
-        node->text_0 = (char*)calloc_5F8FF0(*(short*)&text_flag_150 + 1, 1);
+    if (field_150 != 0)
+        node->text_0 = (char*)calloc_5F8FF0(field_150 + 1, 1);
     else if (text == 0)
         node->text_0 = (char*)calloc_5F8FF0(1, 1);
     else
@@ -2466,8 +2417,8 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
     }
     if (text2 != 0)
     {
-        node->text_4 = (char*)calloc_5F8FF0(strlen(text2) + 1, 1);
-        if (node->text_4 == 0)
+        node->text2_4 = (char*)calloc_5F8FF0(strlen(text2) + 1, 1);
+        if (node->text2_4 == 0)
         {
             free_5F90B0(node->text_0);
             free_5F90B0(node);
@@ -2476,26 +2427,26 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
     }
     if (text == 0)
         *node->text_0 = 0;
-    else if (*(short*)&text_flag_150 != 0)
+    else if (field_150 != 0)
     {
-        strncpy_5FCB40(node->text_0, text, *(short*)&text_flag_150);
-        node->text_0[*(short*)&text_flag_150] = 0;
+        strncpy_5FCB40(node->text_0, text, field_150);
+        node->text_0[field_150] = 0;
     }
     else
         strcpy(node->text_0, text);
     if (text2 != 0)
-        strcpy(node->text_4, text2);
+        strcpy(node->text2_4, text2);
     node->value_8 = a4;
     node->next_24 = 0;
-    node->value_c = a5;
-    node->flag_10 = 0;
-    T4BD030Node* p = (T4BD030Node*)lines_f8;
+    node->runs_c = runs;
+    node->colored_10 = 0;
+    TTextLine* p = lines_f8;
     if (p == 0)
-        lines_f8 = (T4BD4B0Node*)node;
-    else if (I32(0x174) != 0)
+        lines_f8 = node;
+    else if (sorted_174 != 0)
     {
-        T4BD030Node* prev = 0;
-        for (p = (T4BD030Node*)lines_f8; p; prev = p, p = p->next_24)
+        TTextLine* prev = 0;
+        for (p = lines_f8; p; prev = p, p = p->next_24)
         {
             if (CompareStringA(0x400, 1, node->text_0, -1, p->text_0, -1) == 1)
             {
@@ -2503,7 +2454,7 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
                 if (prev)
                     prev->next_24 = node;
                 else
-                    lines_f8 = (T4BD4B0Node*)node;
+                    lines_f8 = node;
                 break;
             }
         }
@@ -2513,13 +2464,13 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
     else if (index == 0)
     {
         node->next_24 = p;
-        lines_f8 = (T4BD4B0Node*)node;
+        lines_f8 = node;
     }
-    else if (index >= capacity_fc)
+    else if (index >= lineCount_fc)
     {
         while (1)
         {
-            T4BD030Node* n = p->next_24;
+            TTextLine* n = p->next_24;
             if (n == 0)
                 break;
             p = n;
@@ -2539,7 +2490,7 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
         node->next_24 = p->next_24;
         p->next_24 = node;
     }
-    capacity_fc++;
+    lineCount_fc++;
     UpdateScroll_4BBD30(1);
     SetRedraw_20(1);
     return 1;
@@ -2548,7 +2499,7 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
 // 0x4BD260 — capture a 0x100-byte string for string id a2, then feed that
 // buffer to slot +0x118 (via 0x4BD000) under row a1 with the pair a3/a4.
 MATCH_FUNC(0x4BD260)
-int C_cluster_4BAE20::InsertLineId_4BD260(int a1, int a2, int a3, int a4)
+int TListPanel::InsertLineId_4BD260(int a1, int a2, int a3, int a4)
 {
     char buffer[0x100];
     Other_4A2140(a2, buffer, 0x100);
@@ -2562,15 +2513,15 @@ int C_cluster_4BAE20::InsertLineId_4BD260(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x4BD2B0)
 int TListPanel::ReplaceLine_4BD2B0(int index, PTRINT text, PTRINT a3, int a4)
 {
-    int saved = bulkAdd_174;
-    bulkAdd_174 = 0;
+    int saved = sorted_174;
+    sorted_174 = 0;
     if (InsertLine_118(index, text, a3, a4, 0) == 0)
     {
-        bulkAdd_174 = saved;
+        sorted_174 = saved;
         return 0;
     }
     RemoveLine_4BD310(index + 1);
-    bulkAdd_174 = saved;
+    sorted_174 = saved;
     return 1;
 }
 
@@ -2579,17 +2530,17 @@ int TListPanel::ReplaceLine_4BD2B0(int index, PTRINT text, PTRINT a3, int a4)
 MATCH_FUNC(0x4BD310)
 int TListPanel::RemoveLine_4BD310(int index)
 {
-    TLstNode* n;
+    TTextLine* n;
     if (index < 0 || index > lineCount_fc - 1)
         return 0;
     if (index == 0)
     {
-        n = (TLstNode*)lines_f8;
-        lines_f8 = (PTRINT)n->next_24;
+        n = lines_f8;
+        lines_f8 = n->next_24;
     }
     else
     {
-        TLstNode* p = (TLstNode*)lines_f8;
+        TTextLine* p = lines_f8;
         int i = 0;
         while (1)
         {
@@ -2603,10 +2554,10 @@ int TListPanel::RemoveLine_4BD310(int index)
     }
     if (n == 0)
         return 0;
-    if (n->text_00)
-        free_5F90B0(n->text_00);
-    if (n->text_04)
-        free_5F90B0(n->text_04);
+    if (n->text_0)
+        free_5F90B0(n->text_0);
+    if (n->text2_4)
+        free_5F90B0(n->text2_4);
     free_5F90B0(n);
     lineCount_fc--;
     if (lineCount_fc == 0)
@@ -2628,14 +2579,14 @@ int TListPanel::GetSelection_4BD3E0()
 }
 
 MATCH_FUNC(0x4BD400)
-int S4BD400::FindValue_4BD400(int v)
+int TListPanel::FindValue_4BD400(int v)
 {
-    char* n = list_f8;
+    TTextLine* n = lines_f8;
     int i = 0;
     while (n != 0) {
-        if (*(int*)(n + 8) == v)
+        if (n->value_8 == v)
             return i;
-        n = *(char**)(n + 0x24);
+        n = n->next_24;
         i++;
     }
     return -1;
@@ -2647,9 +2598,9 @@ MATCH_FUNC(0x4BD430)
 int TListPanel::FindText_4BD430(char* text)
 {
     int i = 0;
-    for (TLstNode* n = (TLstNode*)lines_f8; n; n = n->next_24, i++)
+    for (TTextLine* n = lines_f8; n; n = n->next_24, i++)
     {
-        if (strcmp(n->text_00, text) == 0)
+        if (strcmp(n->text_0, text) == 0)
             return i;
     }
     return -1;
@@ -2668,10 +2619,10 @@ MATCH_FUNC(0x4BD4B0)
 char* TInputPanel::GetLineText_4BD4B0(int index)
 {
     int i = 0;
-    for (T4BD4B0Node* node = lines_f8; node; node = node->next_24)
+    for (TTextLine* node = lines_f8; node; node = node->next_24)
     {
         if (i == index)
-            return node->field_0;
+            return node->text_0;
         i++;
     }
     g_str_empty_73e355 = 0;
@@ -2688,23 +2639,23 @@ void TInputPanel::GetLineInfo_4BD4E0(int index, void* a2, void* a3, int* a4, int
     *(void**)a2 = 0;
     *(void**)a3 = 0;
     int i = 0;
-    for (T4BD4B0Node* node = lines_f8; node; node = node->next_24)
+    for (TTextLine* node = lines_f8; node; node = node->next_24)
     {
         if (i == index)
         {
-            *(void**)a2 = node->field_0;
-            *(void**)a3 = node->field_c;
-            if (node->field_10 != 0 && a4 != 0 && a5 != 0)
+            *(void**)a2 = node->text_0;
+            *(void**)a3 = node->runs_c;
+            if (node->colored_10 != 0 && a4 != 0 && a5 != 0)
             {
                 if (flag != 0)
                 {
-                    *a4 = node->field_1c;
-                    *a5 = node->field_20;
+                    *a4 = node->color_1c;
+                    *a5 = node->color_20;
                 }
                 else
                 {
-                    *a4 = node->field_14;
-                    *a5 = node->field_18;
+                    *a4 = node->color_14;
+                    *a5 = node->color_18;
                 }
             }
         }
@@ -2713,27 +2664,27 @@ void TInputPanel::GetLineInfo_4BD4E0(int index, void* a2, void* a3, int* a4, int
 }
 
 MATCH_FUNC(0x4BD560)
-PTRINT C_cluster_4BD5A0::GetLineText2_4BD560(int a1)
+PTRINT TListPanel::GetLineText2_4BD560(int a1)
 {
     int i = 0;
-    for (T4BD560Node* n = (*(T4BD560Node **)&list_F8); n; n = n->next, i++)
+    for (TTextLine* n = lines_f8; n; n = n->next_24, i++)
         if (i == a1)
-            return n->field_04;
+            return (PTRINT)n->text2_4;
     g_str_empty_73e354[0] = 0;
     return (PTRINT)g_str_empty_73e354;
 }
 
 MATCH_FUNC(0x4BD5A0)
-int S4BD5A0::GetSelectedValue_4BD5A0()
+int TListPanel::GetSelectedValue_4BD5A0()
 {
-    return sub_4BD5B0(*(__int16*)((char*)this + 0x104));
+    return sub_4BD5B0(curLine_104);
 }
 
 MATCH_FUNC(0x4BD5B0)
-int C_cluster_4BD5A0::GetLineValue_4BD5B0(PTRINT idx)
+int TListPanel::GetLineValue_4BD5B0(PTRINT idx)
 {
     int i = 0;
-    for (N4BD5B0* n = list_F8; n; n = n->next_24) {
+    for (TTextLine* n = lines_f8; n; n = n->next_24) {
         if (i == idx)
             return n->value_8;
         i++;
