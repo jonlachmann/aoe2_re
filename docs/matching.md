@@ -4109,3 +4109,21 @@ force over which variable each loop uses or the order of independent increments.
   assigned later, and the inner null test of an inlined delete (0x4AB660, 3 -> 0) matched only in combination: each
   alone is equal or worse. Agent C's joint grid is the tool for this; 10-14 groups of 2-6 spellings took 20-150
   compiles per match here.
+- (agent B: tribetacticalaimodule, tpnl_obj, tribe_combat_object, tribe_map, tu_4834F0, tribe_screen_mp_setup_load, ...)
+  Joint whole-body grids closed 0x599E60 (16), 0x4C2B50 (19), 0x484BE0 (5), 0x4858E0 (29), 0x59B0E0 (6), 0x5350A0 (5),
+  0x525D20 (9) and 0x4F3B70 (49), all -> 0, most within 100 variants. All had resisted thousands of one-axis variants.
+- **The original re-reads a receiver after a nested argument call: use a plain member receiver (0x4F3B70, 49 -> 0).**
+  For `((T*)this)->ctl[i]->V14(game->F(i))` C1 duplicates the receiver: one load for the vtable before the call, one
+  for ecx after it. Through an inline (`Base()->ctl[i]`) it is a temp, kept in a callee-saved register across the call,
+  which takes the register of `this`. Sign: `mov ebp,[ecx]` / call / `mov ecx,[mem]` again / `call [ebp+N]`.
+- **Compare the return type with the sibling function (0x525D20, 9 -> 0).** "Falls off the end, returns garbage" was
+  `char f() { int i; ... i = 1; return i; }`; as `int` the same body scored 38 and had been rejected.
+- **Loop control on the byte offset (0x4858E0, 29 -> 0):** `cmp edx,0x48` with the array base re-read from its slot is
+  `for (int off = 8; off < 0x48; off += 8)` with a separate bit index. Index loops fold the base into a pointer.
+- A flag set in both arms and one `if (flag) {..}` around the rest, not `continue` in each arm (0x59B0E0). The threaded
+  jumps look the same either way; the difference showed only as a stack reload elsewhere.
+- **`mov ebp,eax; mov [slot],eax` is a homed CSE temp of repeated member reads, not a named local** (0x546CC0, 5 -> 0).
+- An int from an inline getter used in a float expression is stored to its fild temp at the use, a member or local int
+  at its load (0x575F30, 2 -> 0). Setter/getter inlines also move rr picks (0x5782D0, 0x5AAD10).
+- Exits: sample `break` / `return` jointly over all exits, together with the arm shapes (0x53ECA0, 0x543ED0).
+- Start from the form whose structure is right, not from the best score: 0x5BEC70 went 15 -> 37 -> 0.
