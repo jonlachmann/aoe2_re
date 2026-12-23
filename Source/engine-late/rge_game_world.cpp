@@ -3563,19 +3563,13 @@ char RGE_Game_World::SaveFile_5E7290(char* name)
     return 0;
 }
 
-// WIP: full size, frame and flow match; left: the two write loops load the
-// master type byte into cl where ours uses al (one byte each, 6 lines). Tried
-// t/m locals, char/int t, continue-style filters, permute (38 lines best).
-// W4-15: inline Keep() helper, m + uchar t, `!(t == 0x50 && placed)`: no gain.
-// W7-9: ralog: the type byte is a temp with no preference, tie -> eax (orig
-// cl); m/t/int/char/switch/continue/operand-order forms: 44..158 lines.
-// W8: ralog again: both write-loop type temps colour eax with no terms; no new lever. Park.
-// Wave close-0 (11 -> 6): items before num in the second count loop too (the
-// permuter's num-first order there loaded +8 before +4). Left: only the two
-// write loops' type byte (orig cl, ours al; the temp has no colour terms).
-// 2026-12-23 wave 11, 6: one/inverted/goto conditions, splits, loop-guard flips: no gain. Left: type byte in cl (ours al) in the two write loops.
-// 2026-12-23 wave 11 (6): joint grid (546 compiles): nothing below 6.
-WIP_FUNC(0x5E7330)
+// 0x5E7330: save the per-player object state: the player count, slot +0x60 of every player, then per player the number
+// of saved objects and position / id / master / hp / attribute / link of each (both object lists).
+// 2026-12-23 wave 12 (6 -> 0): the two write loops test the type against 0x19 twice, with the last test read through
+// the object again. C2 threads the second compare away, but the master pointer stays live in eax behind the
+// type load, so the type byte goes to cl. Which of the equal spellings the source had cannot be read from the
+// binary (one `if` with the doubled test, or a `continue` in front of it).
+MATCH_FUNC(0x5E7330)
 void RGE_Game_World::Save_5E7330(int fd, char* name)
 {
     int n = player_count_48;
@@ -3620,7 +3614,8 @@ void RGE_Game_World::Save_5E7330(int fd, char* name)
         for (k = 0; k < num; k++) {
             T5E7330Obj* o = items[k];
             RGE_Master_Static_Object* m = o->master_8;
-            if (m->type_04 != 0x19 && (m->type_04 != 0x50 || o->placed_1c4 == 0)) {
+            if (m->type_04 != 0x19 && m->type_04 != 0x19
+                && (o->master_8->type_04 != 0x50 || o->placed_1c4 == 0)) {
                 short attr;
                 int none;
                 sub_4BEBD0(fd, &o->x_38, 4);
@@ -3651,7 +3646,8 @@ void RGE_Game_World::Save_5E7330(int fd, char* name)
         for (k = 0; k < num; k++) {
             T5E7330Obj* o = items[k];
             RGE_Master_Static_Object* m = o->master_8;
-            if (m->type_04 != 0x19 && (m->type_04 != 0x50 || o->placed_1c4 == 0)) {
+            if (m->type_04 != 0x19 && m->type_04 != 0x19
+                && (o->master_8->type_04 != 0x50 || o->placed_1c4 == 0)) {
                 short attr;
                 int none;
                 sub_4BEBD0(fd, &o->x_38, 4);
