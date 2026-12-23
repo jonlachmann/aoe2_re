@@ -4071,7 +4071,6 @@ void TribeTechHelpScreen::DrawLines_458120()
 // gives edi / ebx but a different body. Line and frame helpers, next/item instead of old/item, operand orders: worse
 // or no effect (~6500 bodies).
 WIP_FUNC(0x458960)
-
 void TribeTechHelpScreen::DrawHighlight_458960()
 {
     if (!fe40 || !fe44 || fe44->f284 < 0 || fe44->f280 < 0)
