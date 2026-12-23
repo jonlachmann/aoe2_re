@@ -928,25 +928,12 @@ int TInputPanel::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
 #define I32(o) (*(int*)((char*)this + o))
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W3-H ralog: p web 1/2 (prio 200) is coloured before s (191) and takes esi;
-// s then gets ebp. The orig needs s first (s=esi, p=edi): raise s or cut p's
-// web-1 weight by ~10 (ebx carries +600 from ownDC's only-ebx term).
-// wave 6 2026-12-21 (blk 196 -> 106): the "too long" width sentinel `width + 1` as one named local of the
-// measuring block (C5 namesub2.py; any one of the three later sites alone also 106, the first alone 196).
-// The j-loop as `while (1) { if (!(j < n)) break; ..}` gives 108 alone and 112 together with it.
-// Left: the frame slots of this/hdc and the hdc register (ebx vs ebp), `sub eax,0xa` for the width - 10
-// (ours `add eax,-0xa`), and the original caches SelectObject in esi (a dllimport call); a local
-// `__declspec(dllimport) SelectObject` for the three calls here gives that but 134.
-// 2026-12-22 wave 7 (106): `width -= 10` gives the original's `sub eax,0xa` but spills the pre-sub value (141); a local
-// dllimport SelectObject gives the original's `call esi` but hdc/zero swap ebp/ebx (134; with offset/cnt
-// declared later 119); I32 -> named fields: byte-identical. retshape's 105 flips a break (logic): rejected.
-// 2026-12-23 wave 11 (106 -> 102, logic fix): the first mbscat after the copy tests `cr` ([esp+0x34]), not hasCR; the
-// break-class test is one flat chain (`k1 == 0 && k2 == 0`, `k1 == 2 && ..`, `k1 == 1 && ..`, `k1 == 0 && (k2 == 2 ||
-// k2 == 1)`), which puts the last test's block behind the k1 == 1 one as in the original. Left: slots, hdc ebx/ebp,
-// the cached SelectObject (with this body a dllimport prototype gives 129).
-// 2026-12-23 wave 11 (102 -> 98): SelectObject through a dllimport prototype (cached in esi as in the original), one call
-// with a ternary font, mbslen after the zero stores. Joint grid (1107 compiles): nothing below 98.
+// 2026-12-23 wave 12 (98 -> 53), rewritten from the assembly: the newline exit of the first loop is written out at
+// both tests (the compiler merges them), the walk back has its own cursor `q`, `width + 1` is spelled out at every
+// measurement and the -10 sits in both arms. Frame slots match now.
+// Left: hdc and `j` are in ebp and the cached SelectObject in esi in the original; ours has ebx, ebx and ebp
+// (`xor esi,esi` lives on to the a2 test). prioscan: hdc coloured last gives 39. ~9000 more bodies (declaration
+// order, zero order, exits, separate `i` for the second loop, dllimport GDI calls): nothing below 53.
 extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 WIP_FUNC(0x4BA810)
 int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
@@ -955,21 +942,22 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     int offset = 0;
     int cnt = 0;
     g_wrap_time_sum_73F360 = 0;
-    if (a1 == 0)
-    {
+    if (a1 == 0) {
         g_wrap_time_73F35C = (int)timeGetTime() - t0;
         return 1;
     }
-    if (*a1 == 0)
-    {
+    if (*a1 == 0) {
         g_wrap_time_73F35C = (int)timeGetTime() - t0;
         return 1;
     }
-    int width = (I32(0x14c) ? I32(0x17c) - I32(0x180) : I32(0x14)) - 10;
+    int width;
+    if (I32(0x14c))
+        width = I32(0x17c) - I32(0x180) - 10;
+    else
+        width = I32(0x14) - 10;
     char ownDC = 0;
     int hdc = ((TDrawArea*)I32(0x20))->GetDC_45FE50("pnl_txt::word_wrap_append");
-    if (hdc == 0)
-    {
+    if (hdc == 0) {
         hdc = (int)g_iat_GetDC_61C2B0(0);
         if (hdc == 0)
             return 0;
@@ -979,9 +967,11 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     T4BA810Metrics tm;
     g_iat_GetTextMetricsA_61C0A0(hdc, &tm);
     int dbcs = tm.charset == 0x80;
-    if (a2)
-    {
-        SelectObject(hdc, I32(0x1a4) ? I32(0x10c) : I32(0x108));
+    if (a2) {
+        if (I32(0x1a4))
+            SelectObject(hdc, I32(0x10c));
+        else
+            SelectObject(hdc, I32(0x108));
     }
     char* s = a1;
     int size[2];
@@ -994,112 +984,107 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     short len;
     short j;
     char* prev;
-    while (1)
-    {
+    char* p;
+    char* q;
+    while (1) {
         i = 0;
         nl = 0;
         cr = 0;
         hasCR = 0;
         n = mbslen_5FF6C5(s);
-        char* p = s;
-        if (*s == '\n')
-        {
+        p = s;
+        if (*p == '\n') {
             n = 0;
             nl = 1;
             goto copy;
         }
         {
-        int limit = width + 1;
-        i = 1;
-        len = mbsinc_5FF5E6(s) - s;
-        if (len > 0x100)
-            size[0] = limit;
-        else
-            g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
-        prev = 0;
-        while (i <= n && size[0] >= 0 && size[0] < width)
-        {
-            if (*p == '\n')
-                goto found_nl;
-            if (*p == '\r')
-                hasCR = 1;
-            prev = p;
-            p = mbsinc_5FF5E6(p);
-            i++;
-            if (*p == '\n')
-                goto found_nl;
-            if (*p == '\r')
-                hasCR = 1;
-            len = mbsinc_5FF5E6(p) - s;
+            i = 1;
+            len = mbsinc_5FF5E6(s) - s;
             if (len > 0x100)
-                size[0] = limit;
+                size[0] = width + 1;
             else
                 g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
-        }
-        len = strlen(s);
-        if (len > 0x100)
-            size[0] = limit;
-        else
-            g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
-        if (size[0] >= 0 && size[0] <= width)
-            break;
-        i = 1;
-        p = s;
-        j = 1;
-        while (j < n)
-        {
-            len = mbsinc_5FF5E6(p) - s;
-            if (len > 0x100)
-                size[0] = limit;
-            else
-                g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
-            if (size[0] < 0 || size[0] > width)
-                break;
-            i = j - 1;
-            p = mbsinc_5FF5E6(p);
-            j++;
-        }
-        if (j > 1)
-        {
-            n = j;
-            do
-            {
-                char* next = p;
-                p = mbsdec_5FF5FD(s, p);
-                n--;
-                if (dbcs)
-                {
-                    int k1 = CharClass_4BA580(p);
-                    int k2 = CharClass_4BA580(next);
-                    if (k1 == 0 && k2 == 0)
-                    {
-                        if (ismbcspace_5FD716((unsigned char)*p))
-                            goto copy;
+            prev = 0;
+            while (i <= n && size[0] >= 0 && size[0] < width) {
+                if (*p == '\n') {
+                    nl = 1;
+                    n = --i;
+                    if (prev != 0 && *prev == '\r') {
+                        cr = 1;
+                        n = --i;
                     }
-                    else if (k1 == 2 && (k2 == k1 || k2 == 0))
-                        goto copy;
-                    else if (k1 == 1 && (k2 == k1 || k2 == 0))
-                        goto copy;
-                    else if (k1 == 0 && (k2 == 2 || k2 == 1))
-                        goto copy;
-                }
-                else if (ismbcspace_5FD716((unsigned char)*p))
                     goto copy;
-            } while (n > 1);
+                }
+                if (*p == '\r')
+                    hasCR = 1;
+                prev = p;
+                p = mbsinc_5FF5E6(p);
+                i++;
+                if (*p == '\n') {
+                    nl = 1;
+                    n = --i;
+                    if (prev != 0 && *prev == '\r') {
+                        cr = 1;
+                        n = --i;
+                    }
+                    goto copy;
+                }
+                if (*p == '\r')
+                    hasCR = 1;
+                len = mbsinc_5FF5E6(p) - s;
+                if (len > 0x100)
+                    size[0] = width + 1;
+                else
+                    g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
+            }
+            len = strlen(s);
+            if (len > 0x100)
+                size[0] = width + 1;
+            else
+                g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
+            if (size[0] >= 0 && size[0] <= width)
+                break;
+            p = s;
+            i = 1;
+            for (j = 1; j < n; j++) {
+                len = mbsinc_5FF5E6(p) - s;
+                if (len > 0x100)
+                    size[0] = width + 1;
+                else
+                    g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
+                if (size[0] < 0 || size[0] > width)
+                    break;
+                i = j - 1;
+                p = mbsinc_5FF5E6(p);
+            }
+            q = p;
+            if (j > 1) {
+                n = j;
+                do {
+                    char* next = q;
+                    q = mbsdec_5FF5FD(s, q);
+                    n--;
+                    if (dbcs) {
+                        int k1 = CharClass_4BA580(q);
+                        int k2 = CharClass_4BA580(next);
+                        if (k1 == 0 && k2 == 0) {
+                            if (ismbcspace_5FD716((unsigned char)*q))
+                                goto copy;
+                        } else if (k1 == 2 && (k2 == k1 || k2 == 0))
+                            goto copy;
+                        else if (k1 == 1 && (k2 == k1 || k2 == 0))
+                            goto copy;
+                        else if (k1 == 0 && (k2 == 2 || k2 == 1))
+                            goto copy;
+                    } else if (ismbcspace_5FD716((unsigned char)*q))
+                        goto copy;
+                } while (n > 1);
+            }
+            n = i;
+            goto copy;
         }
-        n = i;
-        goto copy;
-found_nl:
-        nl = 1;
-        n = --i;
-        if (prev != 0 && *prev == '\r')
-        {
-            cr = 1;
-            n = --i;
-        }
-        }
-copy:
-        {
+    copy: {
         int k = n;
         memset(buf, 0, sizeof(buf));
         mbsncpy_5FF645(buf, s, k);
@@ -1107,42 +1092,30 @@ copy:
             mbscat_5FF710(buf, g_str_x_64DB20);
         if (nl)
             mbscat_5FF710(buf, g_str_x_64DB20);
-        if (hasCR)
-        {
-            char* q = buf;
-            if (*q != 0)
-            {
-                do
-                {
-                    if (*q == '\r')
-                        *q = ' ';
-                    q = mbsinc_5FF5E6(q);
-                } while (*q != 0);
-            }
+        if (hasCR) {
+            for (char* c = buf; *c != 0; c = mbsinc_5FF5E6(c))
+                if (*c == '\r')
+                    *c = ' ';
         }
         int t = (int)timeGetTime();
         int r = SliceStyleRuns_4BA6E0(a1, s, k, (int)a2, offset);
         g_wrap_time_sum_73F360 += (int)timeGetTime() - t;
-        if (a3)
-        {
+        if (a3) {
             ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (int)buf, 0, r);
             cnt++;
-        }
-        else
+        } else
             ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)buf, 0, r);
         s = mbsninc_5FD7A5(s, k);
         offset += k;
-        if (cr)
-        {
+        if (cr) {
             s = mbsinc_5FF5E6(s);
             offset++;
         }
-        if (nl)
-        {
+        if (nl) {
             s = mbsinc_5FF5E6(s);
             offset++;
         }
-        }
+    }
     }
     int t = (int)timeGetTime();
     int r = SliceStyleRuns_4BA6E0(a1, s, n, (int)a2, offset);
