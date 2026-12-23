@@ -236,12 +236,9 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int
 // row-span mask: a mask without clear pixels goes straight to 0x445850;
 // otherwise pixels equal to `transp` are skipped and, unflipped, only each
 // row's opaque span is copied (memcpy when 1:1 and the span is solid).
-// WIP: 944 vs 941 B, logic/layout right; register roles and param-home reuse
-// differ (orig d in edi, w in esi as table counter, masked loop sp=esi,
-// s=ecx, rows in its own slot and fy in mask's home; ours d=esi). The shared
-// byte `c` reproduces the store/reload/`and 0xff` compare. permute: 206->191.
-// WIP: 132 instructions differ (was 139; permute: swapped d += x and acc = sx, swapped d += dstride and fy += ys, field pointer fp1; cleaned/inlined fp1 to sp->first). Left: register/scheduling differences.
-WIP_FUNC(0x445AC0)
+// 2026-12-23 (wave 11, 132 -> 0): d/s forms of 0x445850, the masked loop's source row as a local and the
+// span read as rows[sr].x at every use (a `sp` pointer: 2).
+MATCH_FUNC(0x445AC0)
 extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, int x, int y,
                                    int w, int h, int sbmp, unsigned char* sbits, Mask446090* mask,
                                    int sx, int sy, int sw, int sh, int doclip, int flipx, int flipy,
@@ -270,22 +267,19 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, 
     int xinv = (w << 8) / sw;
     unsigned char* d;
     if (ddir == 1)
-        d = (unsigned char*)(dstride * y);
+        d = dbits + dstride * y + x;
     else
-        d = (unsigned char*)((dheight - y - 1) * dstride);
-    d += (int)dbits;
-    int acc = sx;
-    d += x;
+        d = dbits + (dheight - y - 1) * dstride + x;
     int i;
     if (!flipx) {
-        for (i = 0; i < w; i++) {
+        int acc = sx;
+        for (i = 0; i < w; i++, acc += xs) {
             g_blit_src_x_66a9a4[i] = acc >> 8;
-            acc += xs;
         }
     } else {
-        for (i = w - 1; i > -1; i--) {
+        int acc = sx;
+        for (i = w - 1; i > -1; i--, acc += xs) {
             g_blit_src_x_66a9a4[i] = acc >> 8;
-            acc += xs;
         }
     }
     int row;
@@ -293,27 +287,22 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, 
     unsigned char c;
     Span446090* rows;
     if (!flipx && mask && (rows = mask->rows) != 0) {
-        dstride *= ddir;
         fy = sy << 8;
+        dstride *= ddir;
         for (row = 0; row < h; row++) {
-            int srow;
+            int sr = fy >> 8;
+            unsigned char* s;
             if (sdir == 1)
-                srow = fy >> 8;
+                s = sbits + sr * sstride + sx;
             else
-                srow = sheight - (fy >> 8) - 1;
-            Span446090* sp = &rows[fy >> 8];
-            unsigned char* s = sbits + srow * sstride + sx;
-            if (!sp->empty) {
-                int a;
-                if (sp->first < sx)
-                    a = 0;
-                else
-                    a = (sp->first - sx) * xinv >> 8;
-                int b = (sp->last - sx + 1) * xinv >> 8;
+                s = sbits + (sheight - sr - 1) * sstride + sx;
+            if (!rows[sr].empty) {
+                int a = rows[sr].first < sx ? 0 : (rows[sr].first - sx) * xinv >> 8;
+                int b = (rows[sr].last - sx + 1) * xinv >> 8;
                 if (b > w)
                     b = w;
                 if (b > a) {
-                    if (xinv == 256 && sp->solid)
+                    if (xinv == 256 && rows[sr].solid)
                         memcpy_5FE400(d + a, s + a, b - a);
                     else
                         for (i = a; i < b; i++) {
@@ -323,27 +312,26 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, 
                         }
                 }
             }
-            fy += ys;
             d += dstride;
+            fy += ys;
         }
         return;
     }
-    dstride *= ddir;
     fy = sy << 8;
+    dstride *= ddir;
     for (row = 0; row < h; row++) {
-        int srow;
+        unsigned char* s;
         if (sdir == 1)
-            srow = fy >> 8;
+            s = sbits + (fy >> 8) * sstride + sx;
         else
-            srow = sheight - (fy >> 8) - 1;
-        unsigned char* s = sbits + srow * sstride + sx;
+            s = sbits + (sheight - (fy >> 8) - 1) * sstride + sx;
         for (i = 0; i < w; i++) {
             c = s[g_blit_src_x_66a9a4[i]];
             if (c != transp)
                 d[i] = c;
         }
-        fy += ys;
         d += dstride;
+        fy += ys;
     }
 }
 #endif
@@ -445,49 +433,34 @@ int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4)
 // 0x446090 — scan an 8-bit image (header bmp, pixels bits) row by row into
 // out->rows; the spans are dropped again when no pixel is 0. Returns
 // out->any_clear, or 1 when the allocation fails.
-// WIP: register roles only (orig esi=empty edi=first ebx=width reloaded per
-// row and reused for solid, ebp=row*16; ours ebp=empty esi=first edi=width).
-// permute --climb 8: 71 -> 60 lines by decl moves only (not applied).
-// W8 ralog: ours keeps `any` in registers and gives empty ebp at prio 0; the
-// original spills any ([esp+0x14]) and width (reloaded per row into ebx, then
-// ebx = solid), empty esi, first edi, ebp = row*16. Not retried. Park.
-// WIP: 34 instructions differ (was 49; permute: declaration reorder, field pointer fp1 = &out->rows, commutative operands, swapped first/last stores and empty/first assignment). Left: register roles only (orig esi=empty edi=first ebx=width reloaded per row and reused for solid, ebp=row*16; ours ebp=empty esi=first edi=width).
-// blk-near 2026-12-18: 6 tries + cached guided_search (no improvement), best blk 34 (baseline), no drop.
-// Tried remove fp1 direct stores (34), move width before malloc (36), move width before malloc + any=0 after failure (35),
-// expand else-if any nested (34), declare any top + assign after failure (39), rewrite row loop as while (34); guided_search 34 -> 34.
-// 2026-12-20: scripted 2^5 (width before/after malloc, any = 0 before/after, store order, fp1, ternary):
-// best 34 (this form); `empty = 0; first = x;` (the original's order) 47..52. ralog: first/empty tie at prio
-// 52 and last (46) comes after them; the original needs last coloured first (edx).
-// 2026-12-21 wave 6 (34): bmp as void*/int*/char* parameter with the width read through it: 34 (the width
-// load stays hoisted above the malloc call; the original loads it after the null test).
-// 2026-12-22 wave 7 (34): column check: match.py's LEFT column is the original. The original loads the
-// width BEFORE malloc (`mov ebx,[esi+4]` stored to its slot) and stores any = 0 after the null test from
-// esi (any's own register, used again at the height <= 0 exit); ours (width after the test) registers the
-// zero in ebp for any = 0, the null test and the row*16 IV. Width first + any = 0 after the test: 35/39;
-// a TBmpInfoHdr* bmp parameter: 34. The notes above had the columns swapped.
-WIP_FUNC(0x446090)
+// 2026-12-23 (wave 11, 34 -> 0): row pointer in full per direction arm, width read before the malloc and
+// any = 0 after the null test, `empty = 0` before `first = x`, span stores straight through out->rows[row].
+MATCH_FUNC(0x446090)
 int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
 {
     unsigned int stride;
     int height;
     int dir;
     sub_446050(bmp, &stride, &height, &dir);
-    int any = 0;
+    int width = *(int*)(4 + bmp);
     out->rows = (Span446090*)malloc_5F8F80(16 * height);
     if (!out->rows)
         return 1;
-    int width = *(int*)(4 + bmp);
+    int any = 0;
     for (int row = 0; row < height; row++) {
-        Span446090** fp1 = &out->rows;
-        unsigned char* p = bits + (dir == 1 ? row : height - row - 1) * stride;
+        unsigned char* p;
+        if (dir == 1)
+            p = bits + row * stride;
+        else
+            p = bits + (height - row - 1) * stride;
         int empty = 1;
         int first = width;
         int x;
         for (x = 0; x < width; x++) {
             if (p[x]) {
                 if (empty) {
-                    first = x;
                     empty = 0;
+                    first = x;
                 }
             } else if (!any)
                 any = 1;
@@ -504,10 +477,10 @@ int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
                     solid = 0;
                     break;
                 }
-        (*fp1)[row].empty = empty;
-        (*fp1)[row].solid = solid;
-        (*fp1)[row].last = last;
-        (*fp1)[row].first = first;
+        out->rows[row].empty = empty;
+        out->rows[row].solid = solid;
+        out->rows[row].first = first;
+        out->rows[row].last = last;
     }
     out->any_clear = any;
     if (!any)
