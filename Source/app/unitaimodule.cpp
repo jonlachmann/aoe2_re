@@ -1664,6 +1664,10 @@ int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp,
 // reuse but fld-before-fild (58); master/float locals, cur==t, cur->master_08,
 // nesting, (float) cast all 56.
 enum { kSymPad415160_0, kSymPad415160_1, kSymPad415160_2, kSymPad415160_3, kSymPad415160_4, kSymPad415160_5, kSymPad415160_6, kSymPad415160_7, kSymPad415160_8, kSymPad415160_9, kSymPad415160_10, kSymPad415160_11, kSymPad415160_12, kSymPad415160_13, kSymPad415160_14, kSymPad415160_15, kSymPad415160_16, kSymPad415160_17, kSymPad415160_18, kSymPad415160_19 };
+// 2026-12-23 wave 11 (56 -> 52): cur->master_08 in the second range test. Left: the original spills `o` (frame 4
+// bytes larger) because its second range test loads t into eax and converts the distance byte through edx (one rr
+// pick more). Joint searches (550 variants: tests nested / || / else-if, dist locals, phase switch, loop forms,
+// declaration order): nothing below 52.
 WIP_FUNC(0x415160)
 int UnitAIModule::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 {
@@ -1705,7 +1709,7 @@ int UnitAIModule::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
             {
                 if (unit_04 == cur && r->dist_4 > unit_04->master_08->line_of_sight_2c + 5.0f)
                     goto done;
-                if (t == cur && r->dist_4 > t->master_08->line_of_sight_2c + 10.0f)
+                if (t == cur && r->dist_4 > cur->master_08->line_of_sight_2c + 10.0f)
                     goto done;
                 if (unit_04->object_state_48 >= 2 &&
                     (maxv == -1 || (phase != 0 && phase != 2) || o->worker_num_4f < maxv))
@@ -2893,6 +2897,8 @@ out:
 // Sweeps (unname7, swap2, sinkinc, initx, tails, unname, argloc, posret, guardmerge, copysub, scopex,
 // accgreedy 209, declmoveg 165 = load moved before AddUnique/a test, not the binary's order; contwrap,
 // ifswap, xshape): nothing faithful.
+// 2026-12-23 wave 11 (213): joint search, 400 variants over 19 spots (default arm position, ternaries, flags as if,
+// id/act locals, tmp1 inline): nothing below 213.
 WIP_FUNC(0x417A40)
 int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
 {
@@ -3682,6 +3688,9 @@ int UnitAIModule::CurrentPath_419820()
 // 2026-12-21 wave 3: n - 1 spellings mixed per call (n - 1u, (unsigned)n - 1, n - (char)1,
 // ~0 + n, n - 1L), an inline Last(list, n) helper at 1..3 sites, without the z parens: 21..41.
 // The parens are against the binary (orig pushes z as an int copy) but score better (21 vs 37).
+// 2026-12-23 wave 11 (21 -> 10, joint search over 26 argument forms x parens on each GetAt): n = count - 1 as the
+// local gives the original's registers and load order. Left: the original computes the -1 at each push (lea, lea,
+// dec).
 WIP_FUNC(0x419850)
 int UnitAIModule::ReplayPath_419850()
 {
@@ -3691,9 +3700,8 @@ int UnitAIModule::ReplayPath_419850()
     for (int i = 0; i < path_180->count_0c; i++)
         unit_04->AddWaypoint_48E370(path_180->GetAt_4A6EE0(i).x, path_180->GetAt_4A6EE0(i).z,
                        path_180->GetAt_4A6EE0(i).y);
-    int n = path_180->count_0c;
-    unit_04->AttackPoint_407C30(path_180->GetAt_4A6EE0(n - 1).x, (path_180->GetAt_4A6EE0(n - 1).z),
-                   path_180->GetAt_4A6EE0(n - 1).y, 0, 1, 0);
+    int n = path_180->count_0c - 1;
+    unit_04->AttackPoint_407C30(path_180->GetAt_4A6EE0(n).x, path_180->GetAt_4A6EE0(n).z, (path_180->GetAt_4A6EE0(n).y), 0, 1, 0);
     order_28 = 0x2c7;
     action_30 = 0x263;
     field_140 = 0;
