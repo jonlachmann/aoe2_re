@@ -794,7 +794,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     }
     s->btn_1c6c->SetHelp_4A21B0(0x4e85, -1);
     s->btn_1c6c->SetActive_14(1);
-    ((S4A1E50*)s->btn_1c6c)->M_4A1E50(1, 0);
+    ((TPanel*)s->btn_1c6c)->M_4A1E50(1, 0);
     b = s->btn_1c6c;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
@@ -807,7 +807,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         goto fail_8;
     }
     s->btn_1c70->SetActive_14(1);
-    ((S4A1E50*)s->btn_1c70)->M_4A1E50(1, 0);
+    ((TPanel*)s->btn_1c70)->M_4A1E50(1, 0);
     x = s->GetWidth_5C07A0() - 0xdc;
     y = s->GetHeight_5C05A0() - 0x16;
     if (!s->CreateButton_4A3DE0((PTRINT)s, (T4A3DE0Button**)&s->btn_1c74, (PTRINT)"->", 0, x, y, 0x32, 0x14, 9, 0, 0)) {
@@ -815,7 +815,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         goto fail_9;
     }
     s->btn_1c74->SetActive_14(1);
-    ((S4A1E50*)s->btn_1c74)->M_4A1E50(1, 0);
+    ((TPanel*)s->btn_1c74)->M_4A1E50(1, 0);
 
     s->area_82c = da = new TDrawArea("Close Button Main", 1);
     if (!da) {
@@ -863,7 +863,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
                 return;
             }
             s->txt_1c80[i][j]->SetActive_14(0);
-            ((S4A1E50*)s->txt_1c80[i][j])->M_4A1E50(1, 0);
+            ((TPanel*)s->txt_1c80[i][j])->M_4A1E50(1, 0);
             s->txt_1c80[i][j]->SetTextColors_4BBA80(0, 0);
             s->txt_1c80[i][j]->M_4BBA40(0);
             if (!s->Text_4A4570(s, &s->txt_1ca8[i][j], 0, 2, 2, 0x96, 0x19, 0xb, 1, 0, 1)) {
@@ -871,7 +871,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
                 return;
             }
             s->txt_1ca8[i][j]->SetActive_14(0);
-            ((S4A1E50*)s->txt_1ca8[i][j])->M_4A1E50(1, 0);
+            ((TPanel*)s->txt_1ca8[i][j])->M_4A1E50(1, 0);
             s->txt_1ca8[i][j]->SetTextColors_4BBA80(0, 0);
             s->txt_1ca8[i][j]->M_4BBA40(0);
         }
@@ -897,7 +897,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
             return;
         }
         s->txt_1cd8[i]->SetActive_14(0);
-        ((S4A1E50*)s->txt_1cd8[i])->M_4A1E50(1, 0);
+        ((TPanel*)s->txt_1cd8[i])->M_4A1E50(1, 0);
         s->txt_1cd8[i]->M_4BBA40(0);
         s->txt_1cd8[i]->SetTextColors_4BBA80(0, 0);
     }
@@ -911,7 +911,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
             return;
         }
         s->txt_1ce8[i]->SetActive_14(0);
-        ((S4A1E50*)s->txt_1ce8[i])->M_4A1E50(1, 0);
+        ((TPanel*)s->txt_1ce8[i])->M_4A1E50(1, 0);
         s->txt_1ce8[i]->M_4BBA40(0);
         s->txt_1ce8[i]->SetTextColors_4BBA80(0, 0);
     }
@@ -924,7 +924,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     }
     ((TTextPanel*)s->text_1c78)->SetActive_14(0);
     ((TTextPanel*)s->text_1c78)->SetTextColors_4BBA80(0, 0);
-    ((S4A1E50*)s->text_1c78)->M_4A1E50(1, 0);
+    ((TPanel*)s->text_1c78)->M_4A1E50(1, 0);
     ((TTextPanel*)s->text_1c78)->M_4BBA40(0);
     if (!s->Text_4A4570(s, &s->txt_1cd0, 0, 2, 0x14, 0xc8, 0x19, 0xa, 0, 0, 1)) {
         s->error_dc = 1;
@@ -932,7 +932,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     }
     s->txt_1cd0->SetActive_14(0);
     s->txt_1cd0->SetTextColors_4BBA80(0, 0);
-    ((S4A1E50*)s->txt_1cd0)->M_4A1E50(1, 0);
+    ((TPanel*)s->txt_1cd0)->M_4A1E50(1, 0);
     s->txt_1cd0->M_4BBA40(0);
     s->txt_1cd0->SetTextId_F8(0x4e9d);
     if (!s->CreateDropDown_4A4ED0((PTRINT)s, (T4A4ED0Drop**)&s->civs_1cd4, 0xe6, 0, 2, 0x14, 0xc8, 0x19, 0xa)) {
@@ -942,7 +942,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     pc = (TDropDownPanel**)&s->civs_1cd4;
     (*pc)->SetActive_14(1);
     (*pc)->M_4B27F0(1);
-    ((S4A1E50*)*pc)->M_4A1E50(1, 1);
+    ((TPanel*)*pc)->M_4A1E50(1, 1);
     ((TTextPanel*)(*pc)->list_100)->SetTextColors_4BBA80(0, 0);
     ((TTextPanel*)(*pc)->list_100)->M_4BBA40(0);
     (*pc)->text_f8->SetTextColors_4BBA80(0, 0);
@@ -980,7 +980,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     pp = (TribePopUpHelp**)&s->popup_1c7c;
     (*pp)->SetActive_14(0);
     s->fe40 = 0;
-    ((S4A1E50*)*pp)->M_4A1E50(1, 0);
+    ((TPanel*)*pp)->M_4A1E50(1, 0);
     (*pp)->SetColor_10((unsigned char)s->color_1cf0[13]);
     (*pp)->SetColor_45AF40(0, 0xe7e7);
     { TribePopUpHelp* p = *pp; p->fill_bg_f4 = 1; }

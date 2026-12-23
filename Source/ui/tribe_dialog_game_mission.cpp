@@ -470,7 +470,7 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
                 ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67A0();
                 SetHelp_4A6520(panel_button_828[i], 0, 0x23);
             }
-            ((S4A1E50*)panel_button_828[i])->M_4A1E50(1, 1);
+            ((TPanel*)panel_button_828[i])->M_4A1E50(1, 1);
             if (camp == 3)
                 ((TRIBE_Panel_Button*)panel_button_828[i])->SetInt_5AED50(7);
         }

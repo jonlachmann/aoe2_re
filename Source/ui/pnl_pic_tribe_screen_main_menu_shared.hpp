@@ -2,6 +2,9 @@
 // one definition, included where each file had its first copy).
 #pragma once
 #include "ptrint.h"
+#include "ui/C_pnl_pic.hpp"
+#include "ui/C_pnl_lst.hpp"
+#include "sim/C_tpnl_btn.hpp"
 
 // Child panel interface used by the screen (vtable slots used here only).
 class T6251Panel {
@@ -88,12 +91,9 @@ public:
     void M_5A67B0(int a1);
     void M_5A6830(int a1);
 
-    char pad_04[0xdc - 4];
-    int error_dc;                 // +0xDC
-    char pad_e0[0x174 - 0xe0];
-    int field_174;                // +0x174
+#include "ui/tpanel_fields.inc"
 
-    void Set174(int v) { field_174 = v; }
+    void Set174(int v) { ((TListPanel*)this)->sorted_174 = v; }
 };
 
 // 0x244-byte picture (ctor 0x4B7F20). The name buffer and resource/flags the
@@ -107,5 +107,5 @@ public:
                  int a8, int a9, int a10);
     int GetX_47DA00();
     int Get_5C07A0();
-    char pad_178[0x244 - 0x178];
+    char pad_f8[sizeof(TPicturePanel) - sizeof(TPanel)];
 };

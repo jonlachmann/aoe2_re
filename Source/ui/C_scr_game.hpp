@@ -515,14 +515,14 @@ public:
     char pad_1010[0x1014 - 0x1010];
     TShape* shape_1014;     // +0x1014
     TShape* shape_1018;     // +0x1018
-    int f101c;                    // +0x101C
-    int research_shape_1020;                    // +0x1020 research button shape (0x4E6C30)
-    int train_shape_1024;                    // +0x1024 train button shape
+    TShape* shape_101c;                // +0x101C
+    TShape* research_shape_1020;                    // +0x1020 research button shape (0x4E6C30)
+    TShape* train_shape_1024;                    // +0x1024 train button shape
     int arr_1028[6];              // +0x1028 (0x4E68A0 button index table)
-    PTRINT btn_bg_shape_1040;                    // +0x1040 button background shape
+    TShape* btn_bg_shape_1040;                    // +0x1040 button background shape
     TShape* flashShape_1044;       // +0x1044 (0x4E6480 button value)
     char pad_1048[0x104c - 0x1048];
-    int f104c;                    // +0x104C (0x4E4CE0 button shape)
+    TShape* shape_104c;                // +0x104C (0x4E4CE0 button shape)
     TShape* shape_1050;     // +0x1050 overlay shape (0x4E1AC0)
     TShape* shape_1054;     // +0x1054 ovl2.shp score-row icons (0x4E03B0)
     TShape* shape_1058;     // +0x1058 button shapes for 800 wide
@@ -680,7 +680,7 @@ public:
     void M_4DC7B0(PTRINT a1, int a2);
     PTRINT Get_4E8530();
     PTRINT Get_4E8540();
-    int Get_4E8550();
+    PTRINT Get_4E8550();
     void SetInt_4E8610(int v);
     int Get_4E8270(int index);
     void Set_4E8290(unsigned char a, unsigned char b);

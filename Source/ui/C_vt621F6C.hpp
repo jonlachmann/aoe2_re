@@ -100,9 +100,11 @@ public:
     virtual int AllOk_E4();                                           // +0xE4 all children ok (0x4A22A0)
     virtual void slot_58();
     virtual void slot_59();
-    virtual void QueryPoint_F0();
+    virtual int QueryPoint_F0(int x, int y, int* a, int* b, int* mode, int* page, char* buf, int len);   // +0xF0 what the help line shows for a point
 
 #include "ui/tpanel_fields.inc"
+
+    void M_4A1E50(int mode, short pos);   // z order: 0 at pos, 1 on top, 2 at the bottom
     // sizeof == 0xF8
 
     void Hook_4A0270();           // the base ctor 0x4A0270 called as a plain method
@@ -211,16 +213,6 @@ public:
 #include "ui/teasy_panel_fields.inc"
 
     C_vt622060_4A2370(char* a1);
-};
-
-// S4A1E50 - per-function view of the panel base (body in ui/C_vt621F6C.cpp).
-class S4A1E50 {
-public:
-    char pad_00[0x40];
-    void* parent_40;               // +0x40 subobject
-    char pad_44[0xe0 - 0x44];
-    int z_order_e0;                 // +0xE0 mapped value
-    void M_4A1E50(int a1, short a2);
 };
 
 // S4A2100 - per-function view of the panel base (body in ui/C_vt621F6C.cpp).

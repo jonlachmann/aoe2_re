@@ -285,7 +285,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     ((T4CFC10Graph*)panel_c90)->SetMarkerShapeX_5AE260("AchDecal.slp", 0xc64e);
     ((T4CFC10Graph*)panel_c90)->SetBackgroundShape_5ADF80("tml_bck.slp", 0xc64b);
     panel_c90->SetActive_14(0);
-    ((S4A1E50*)panel_c90)->M_4A1E50(1, 0);
+    ((TPanel*)panel_c90)->M_4A1E50(1, 0);
     if (!Text_4A4570(this, &panel_c94, 0, 0x21, 0x26, 0x2d4, 0x1c1, 0x1d, 0, 0, 0)) {
         error_dc = 1;
         return;
@@ -308,7 +308,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         field_ab0[i]->SetText_104(i + 0x268f, 0, 0);
         field_ab0[i]->SetHelp_4A21B0(i + 0xa4ec, -1);
         field_ab0[i]->SetAlign_4BB9E0(0, 0);
-        ((S4A1E50*)field_ab0[i])->M_4A1E50(1, 0);
+        ((TPanel*)field_ab0[i])->M_4A1E50(1, 0);
         field_ab0[i]->SetActive_14(1);
     }
     sound_id_c80 = 1;
@@ -448,9 +448,9 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         col_headers_bd0[i]->SetActive_14(1);
         col_headers_bd0[i]->SetHelp_4A21B0(-1, -1);
     }
-    ((S4A1E50*)field_ac8)->M_4A1E50(1, 0);
+    ((TPanel*)field_ac8)->M_4A1E50(1, 0);
     if (panel_acc)
-        ((S4A1E50*)panel_acc)->M_4A1E50(1, 0);
+        ((TPanel*)panel_acc)->M_4A1E50(1, 0);
     list[0] = field_ac8;
     n = 1;
     if (panel_acc) {

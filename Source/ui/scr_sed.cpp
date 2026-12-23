@@ -5706,11 +5706,11 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     if (!MakeList_507100(this, &list_ad0, &panel_ad4))
         return;
     list_ad0->SetHelp_4A21B0(0x775f, -1);
-    ((S4A1E50*)list_ad0)->M_4A1E50(1, 0);
+    ((TPanel*)list_ad0)->M_4A1E50(1, 0);
     if (!MakeList_507100(ctl_parent_914, &list_ae0, &panel_aec))
         return;
     list_ae0->SetHelp_4A21B0(0x775f, -1);
-    ((S4A1E50*)list_ae0)->M_4A1E50(2, 0);
+    ((TPanel*)list_ae0)->M_4A1E50(2, 0);
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_adc, 0x277d))
         return;
     if (!MakeButton_506290(ctl_parent_914, &panel_ae4, 0, 1))
@@ -5782,18 +5782,18 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
         return;
     }
     unit_panel_b40->SetActive_14(0);
-    ((S4A1E50*)unit_panel_b40)->M_4A1E50(2, 0);
-    ((S4A1E50*)drop_down_panel_aa4)->M_4A1E50(1, 0);
+    ((TPanel*)unit_panel_b40)->M_4A1E50(2, 0);
+    ((TPanel*)drop_down_panel_aa4)->M_4A1E50(1, 0);
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_a24, 0x2864))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_a80, 0x2815))
         return;
-    ((S4A1E50*)panel_a80)->M_4A1E50(1, 0);
+    ((TPanel*)panel_a80)->M_4A1E50(1, 0);
     if (!MakeDropDown_5064B0(ctl_parent_914, &drop_down_panel_a30))
         return;
     drop_down_panel_a30->SetHelp_4A21B0(0x7756, -1);
     M_513700(0);
-    ((S4A1E50*)drop_down_panel_a30)->M_4A1E50(1, 0);
+    ((TPanel*)drop_down_panel_a30)->M_4A1E50(1, 0);
     if (!MakeDropDown_5064B0(ctl_parent_914, &drop_down_panel_a28))
         return;
     drop_down_panel_a28->SetHelp_4A21B0(0x774a, -1);
@@ -6112,7 +6112,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     if (!MakeList_507100(this, &list_d4c, &panel_d50))
         return;
     list_d4c->SetHelp_4A21B0(0x77f6, -1);
-    ((S4A1E50*)list_d4c)->M_4A1E50(1, 0);
+    ((TPanel*)list_d4c)->M_4A1E50(1, 0);
     if (!MakeButton_506290(this, &button_d58, 0x29d5, 0))
         return;
     button_d58->SetHelp_4A21B0(0x77f7, -1);
@@ -6135,7 +6135,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     if (!MakeList_507100(this, &list_d6c, &panel_d70))
         return;
     list_d6c->SetHelp_4A21B0(0x77fc, -1);
-    ((S4A1E50*)list_d6c)->M_4A1E50(1, 0);
+    ((TPanel*)list_d6c)->M_4A1E50(1, 0);
     if (!M_5062E0(this, &button_d78, "^", 0, 0, 0))
         return;
     button_d78->SetHelp_4A21B0(0x77fd, -1);
@@ -9678,7 +9678,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
 // SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
+enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

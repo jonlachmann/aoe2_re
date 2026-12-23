@@ -58,7 +58,7 @@ extern unsigned char g_64d4ac;
 class T6251Button : public T6251Panel {
 public:
     T6251Button(PTRINT a1, void* a2, PTRINT a3, int a4, int a5, int a6, void* a7);
-    char pad_178[0x624 - 0x178];
+    char pad_f8[sizeof(TRIBE_Panel_Button) - sizeof(TPanel)];
 };
 
 // Callees of the picture setter, matched elsewhere and called on this object.

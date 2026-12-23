@@ -7,52 +7,23 @@
 
 extern char* __stdcall sub_4A2180(int id);           // string-table lookup (0x66E848)
 
-#if !defined(MATCHED_NATIVE)
 // draw_5A6030 dereferences 32-bit guest pointers and calls GDI directly; it is
 // compiled only for VC6 matching. The native matched build keeps its previous
 // behaviour (no definition; the slot stays with the guest image).
 // Draw surface: +0x38 (field_38) is the cached GDI DC.
 #include "gfx/TDrawArea.hpp"
 
-// Parent panel: slot 13 (+0x34) redraws a rect.
-class C_tpnl_btn_parent {
-public:
-    virtual void Delete_00();
-    virtual void Setup_04();
-    virtual void slot_02();
-    virtual void SetPosSize_0C();
-    virtual void slot_04();
-    virtual void SetActive_14();
-    virtual void SetPositioning_18();
-    virtual void slot_07();
-    virtual void SetRedraw_20();
-    virtual void slot_09();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void Draw_30();
-    virtual void DrawBackground_34(int* rect);
-    char pad_04[0x1068 - 0x04];
-    TRIBE_Panel_Button* field_1068;   // +0x1068 sub-panel hit-tested first
-};
-
-// Shape (SLP) drawer: 0x51EFF0 draws frame `frame` at (x, y) with a color.
-class C_tpnl_btn_shape {
-public:
-    char pad_00[0x0c];
-    int field_c;              // +0x0C color table
-    int Draw_51EFF0(TDrawArea* area, int x, PTRINT y, int frame, int color);
-    char HitTest_51EC30(int x, int y, int frame, int a4, int a5, int a6);
-};
-
+#include "ui/C_scr_game.hpp"
 // Base-class draw (pnl_btn::draw), called non-virtually.
 #include "ui/C_pnl_btn.hpp"
 
 // Game object g_game_6645c4: +0x149C focus panel; 0x41F840 returns the current
 // player record (+0x158 its color shape).
 #include "sim/C_vt62C1E0.hpp"
+#include "game/C_vt61E15C.hpp"   // RGE_Color_Table
 struct S5A6030Player {
     char pad_00[0x158];
-    C_tpnl_btn_shape* field_158;
+    RGE_Color_Table* color_table_158;
 };
 
 #include "globals.hpp"
@@ -69,14 +40,13 @@ void __cdecl sub_619780(int a1, int a2, int a3, int a4);
 void __cdecl sub_619860(int a1);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
+// The constructor's own view: it stores the vtable by hand, and its class names keep the base
+// constructor's and destructor's symbols apart from the real classes.
 class C_pnl_btn_5A5C50base {
 public:
     PTRINT field_00;                  // +0x00 vtable
-    char pad_04[0xdc - 0x04];
-    int field_dc;                  // +0xDC
-    char pad_e0[0x19c - 0xe0];
-    int field_19c;                 // +0x19C
-    char pad_1a0[0x2d4 - 0x1a0];
+#include "ui/tpanel_fields.inc"
+#include "ui/tbutton_panel_fields.inc"
     C_pnl_btn_5A5C50base();        // 0x4AF0E0
     ~C_pnl_btn_5A5C50base();
     int M_4AF2E0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, PTRINT a8, int a9, int a10);
@@ -85,39 +55,10 @@ public:
 
 class C_tpnl_btn_5A5C50 : public C_pnl_btn_5A5C50base {
 public:
-    unsigned char field_2d4;       // +0x2D4
-    char pad_2d5[3];
-    int count_mode_2d8;                 // +0x2D8
-    int count_2dc;                 // +0x2DC
-    char pad_2e0[4];
-    unsigned char field_2e4;       // +0x2E4
-    char pad_2e5[3];
-    PTRINT bg_shape_2e8;                 // +0x2E8
-    int player_color_2ec;                 // +0x2EC
-    int running_total_2f0;                 // +0x2F0
-    unsigned char text_2f4;       // +0x2F4
-    char pad_2f5[0x3f4 - 0x2f5];
-    int field_3f4;                 // +0x3F4
-    int field_3f8;                 // +0x3F8
-    unsigned char name_3fc;       // +0x3FC
-    char pad_3fd[0x5fc - 0x3fd];
-    unsigned char enabled_5fc;       // +0x5FC
-    unsigned char field_5fd;       // +0x5FD
-    unsigned char reset_5fe;       // +0x5FE
-    char pad_5ff;
-    int base_frame_600;                 // +0x600
-    int field_604;                 // +0x604
-    int tick_count_608;                 // +0x608
-    int elapsed_threshold_60c;                 // +0x60C
-    int last_time_610;                 // +0x610
-    int field_614;                 // +0x614
-    int field_618;                 // +0x618
-    int field_61c;                 // +0x61C
-    int running_total_620;                 // +0x620
+#include "ui/tribe_panel_button_fields.inc"
     C_tpnl_btn_5A5C50(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, PTRINT a7);
 };
 
-#endif // !MATCHED_NATIVE
 
 #include "sim/S5AGetBulk.hpp"
 #include "vtable.h"
@@ -125,7 +66,6 @@ public:
 // 0x5A6830 — state setter on the object with a vtable at +0: update the two
 // +0x600/+0x2F0 targets together, reset +0x38, then notify slot +0x20.
 
-#if (!defined(MATCHED_NATIVE))
 // 0x5A5C50 — tpnl_btn constructor: pnl_btn base ctor 0x4AF0E0, zero the
 // tpnl fields, a7 -> background shape +0x2E8, vtable 0x62B970, then the
 // 0x4AF2E0 init (failure sets +0xDC) and the 0x4AF7D0 triple a4..a6. The
@@ -137,8 +77,8 @@ C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(PTRINT a1, PTRINT a2, PTRINT a3, int a4, in
     field_2e4 = 0;
     player_color_2ec = 0;
     running_total_2f0 = 0;
-    text_2f4 = 0;
-    name_3fc = 0;
+    text_2f4[0] = 0;
+    name_3fc[0] = 0;
     field_3f4 = 0;
     field_19c = 0;
     field_2d4 = 0;
@@ -155,20 +95,18 @@ C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(PTRINT a1, PTRINT a2, PTRINT a3, int a4, in
     last_time_610 = 0;
     field_618 = 0;
     field_61c = 0;
-    bg_shape_2e8 = a7;
+    bg_shape_2e8 = (TShape*)a7;
     SET_VTABLE(this, 62B970);
     elapsed_threshold_60c = 100;
     running_total_620 = -1;
     if (!M_4AF2E0(a1, a2, 0, 0, 0, 0, 1, a3, 1, -1))
     {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     SetFont_4AF7D0(a4, a5, a6);
 }
-#endif
 
-#if (!defined(MATCHED_NATIVE))
 // 0x5A5D90 — set the button text from a string-table id: null or -1 uses the
 // 0x662BE0 global, otherwise the +0x2F97C-style lookup 0x4A2180(id).
 MATCH_FUNC(0x5A5D90)
@@ -179,9 +117,7 @@ void TRIBE_Panel_Button::SetTextId_5A5D90(int id)
     else
         SetText_5A5DD0(g_str_empty_662BE0);
 }
-#endif
 
-#if (!defined(MATCHED_NATIVE))
 // 0x5A5DD0 — set the +0x2F4 text buffer: null clears its first byte; else
 // copy 0x100 bytes through strncpy and force the last byte (+0x3F3) to zero.
 MATCH_FUNC(0x5A5DD0)
@@ -195,9 +131,7 @@ void TRIBE_Panel_Button::SetText_5A5DD0(char* text)
     strncpy_5FCB40(text_2f4, text, 0x100);
     text_2f4[0xff] = 0;
 }
-#endif
 
-#if (!defined(MATCHED_NATIVE))
 // 0x5A5E10 — set the +0x3FC name buffer: null clears its first byte; else
 // copy 0x200 bytes through strncpy and force the last byte (+0x5FB) to zero.
 MATCH_FUNC(0x5A5E10)
@@ -211,9 +145,7 @@ void TRIBE_Panel_Button::SetName_5A5E10(char* name)
     strncpy_5FCB40(name_3fc, name, 0x200);
     zero_5fb = 0;
 }
-#endif
 
-#if (!defined(MATCHED_NATIVE))
 // 0x5A5E50 — mouse-down hit test. Mode 100 defers to pnl_btn 0x4B0BA0; else
 // the +0xCC test, then (unless +0x19C) the background-shape pixel test, which
 // arms the +0x5FE animation on a hit.
@@ -221,21 +153,19 @@ MATCH_FUNC(0x5A5E50)
 int TRIBE_Panel_Button::MouseHit_5A5E50(int x, int y)
 {
     if (field_2e4 == 100)
-        return ((TButtonPanel*)this)->HitTest_4B0BA0(x, y);
-    if (!HitTest_CC(x, y))
+        return HitTest_4B0BA0(x, y);
+    if (!Contains_CC(x, y))
         return 0;
     if (field_19c == 0 && bg_shape_2e8 != 0 && running_total_2f0 != -1)
     {
-        if (bg_shape_2e8->HitTest_51EC30(x - x_0c, y - y_10, running_total_2f0, 0, 0, 1))
+        if (bg_shape_2e8->Hit_51EC30(x - x_0c, y - y_10, running_total_2f0, 0, 0, 1))
             reset_5fe = 1;
         else
             return 0;
     }
     return 1;
 }
-#endif
 
-#if (!defined(MATCHED_NATIVE))
 // 0x5A5EF0 — hover test: on a hit (rect and background-shape pixel) step the
 // frame to base+1 (unless the +0x1068 sub-panel of the parent claims it);
 // otherwise restore the base frame.
@@ -245,9 +175,9 @@ int TRIBE_Panel_Button::HoverHit_5A5EF0(int x, int y)
     if (Contains_4A1D10(x, y))
     {
         if (bg_shape_2e8 == 0 || running_total_2f0 == -1 || !Contains_4A1D10(x, y)
-            || bg_shape_2e8->HitTest_51EC30(x - x_0c, y - y_10, running_total_2f0, 0, 0, 1))
+            || bg_shape_2e8->Hit_51EC30(x - x_0c, y - y_10, running_total_2f0, 0, 0, 1))
         {
-            if (field_2d4 && parent_40->field_1068 && parent_40->field_1068->HitTest_CC(x, y))
+            if (field_2d4 && ((TRIBE_Screen_Game*)parent_40)->map_1068 && ((TPanel*)((TRIBE_Screen_Game*)parent_40)->map_1068)->Contains_CC(x, y))
                 return 0;
             if (enabled_5fc && !reset_5fe)
                 SetFrame_5A6870(base_frame_600 + 1);
@@ -269,25 +199,15 @@ int TRIBE_Panel_Button::HoverHit_5A5EF0(int x, int y)
     }
     return 0;
 }
-#endif
 
 #undef SelectObject_61C06C
-#if ((!defined(MATCHED_NATIVE)))
 #define SelectObject_61C06C SelectObject
-#endif
 #undef SetBkMode_61C074
-#if ((!defined(MATCHED_NATIVE)))
 #define SetBkMode_61C074 SetBkMode
-#endif
 #undef SetTextColor_61C07C
-#if ((!defined(MATCHED_NATIVE)))
 #define SetTextColor_61C07C SetTextColor
-#endif
 #undef TextOutA_61C078
-#if ((!defined(MATCHED_NATIVE)))
 #define TextOutA_61C078 TextOutA
-#endif
-#if (!defined(MATCHED_NATIVE))
 // 0x5A6030 — slot 12 (tpnl_btn::draw). Mode 100 defers to pnl_btn::draw.
 // Otherwise (surface/+0x70/+0x6C gates) draw the background shape +0x2E8
 // (with a drop-shadow pass when this is the focus panel), the state picture
@@ -313,7 +233,7 @@ void TRIBE_Panel_Button::draw_5A6030()
 {
     if (field_2e4 == 100)
     {
-        ((TButtonPanel*)this)->draw_4AFAC0();
+        draw_4AFAC0();
         return;
     }
     if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
@@ -322,16 +242,16 @@ void TRIBE_Panel_Button::draw_5A6030()
         return;
     }
     if (drawMode_14c != 7 && parent_40 != 0)
-        parent_40->DrawBackground_34(&rect_left_24);
-    slot_010(0);
+        parent_40->DrawBackground_34(clip_rect_24);
+    BeginDraw_28(0);
     if (bg_shape_2e8 != 0 && running_total_2f0 != -1 && render_area_20->Lock_45FD90("tpnl_btn::draw", 1))
     {
-        if (parent_40 == (C_tpnl_btn_parent*)g_game_6645c4->screen_game_149c)
+        if (parent_40 == (TPanel*)g_game_6645c4->screen_game_149c)
         {
             bg_shape_2e8->Draw_51EFF0(render_area_20, x_0c - 14, y_10 - 14, running_total_2f0 + (isDown_204 != 0), 0);
             render_area_20->SetClipBounds_460740(x_0c, y_10, x_0c + 0x25, y_10 + 0x25);
             bg_shape_2e8->Draw_51EFF0(render_area_20, x_0c, y_10, running_total_2f0 + (isDown_204 != 0), 0);
-            render_area_20->SetClipRect_460660(&rect_left_24);
+            render_area_20->SetClipRect_460660(clip_rect_24);
         }
         else
         {
@@ -341,12 +261,12 @@ void TRIBE_Panel_Button::draw_5A6030()
     }
     else
     {
-        parent_40->DrawBackground_34(&rect_left_24);
+        parent_40->DrawBackground_34(clip_rect_24);
     }
     int idx = 0;
     if (curState_202 > 0 && shapeFrames_17c[curState_202] >= 0)
         idx = curState_202;
-    if (shapes_158 != 0 && shapeFrames_17c[idx] >= 0)
+    if (shapes_158[0] != 0 && shapeFrames_17c[idx] >= 0)
     {
         if (render_area_20->Lock_45FD90("tpnl_btn::draw3", 1))
         {
@@ -357,27 +277,27 @@ void TRIBE_Panel_Button::draw_5A6030()
             {
                 x = x_0c + 2;
                 y = y_10 + 2;
-                render_area_20->SetClipBounds_460740(rect_left_24 + 2, rect_top_28 + 2, rect_right_2c - 2, rect_bottom_30 - 2);
+                render_area_20->SetClipBounds_460740(clip_rect_24[0] + 2, clip_rect_24[1] + 2, clip_rect_24[2] - 2, clip_rect_24[3] - 2);
             }
             else
             {
                 x = x_0c + 3;
                 y = y_10 + 3;
-                render_area_20->SetClipBounds_460740(rect_left_24 + 3, rect_top_28 + 3, rect_right_2c - 2, rect_bottom_30 - 3);
+                render_area_20->SetClipBounds_460740(clip_rect_24[0] + 3, clip_rect_24[1] + 3, clip_rect_24[2] - 2, clip_rect_24[3] - 3);
             }
             if (disabled_2c8 != 0 || field_3f8 != 0)
             {
                 g_shape_draw_flags_74079c = 1;
                 sub_619780(0xff00ff, 0, 0xff00ff00, 0);
             }
-            if (((S5A6030Player*)g_game_6645c4->CurrentPlayer_41F840())->field_158 != 0)
+            if (((S5A6030Player*)g_game_6645c4->CurrentPlayer_41F840())->color_table_158 != 0)
             {
-                sub_619860(((S5A6030Player*)g_game_6645c4->CurrentPlayer_41F840())->field_158->field_c);
-                shapes_158->Draw_51EFF0(render_area_20, x, y, frame, player_color_2ec);
+                sub_619860(((S5A6030Player*)g_game_6645c4->CurrentPlayer_41F840())->color_table_158->f_0C);
+                shapes_158[0]->Draw_51EFF0(render_area_20, x, y, frame, player_color_2ec);
             }
             else
             {
-                shapes_158->Draw_51EFF0(render_area_20, x, y, frame, 0);
+                shapes_158[0]->Draw_51EFF0(render_area_20, x, y, frame, 0);
             }
             if (disabled_2c8 != 0 || field_3f8 != 0)
                 g_shape_draw_flags_74079c = 0;
@@ -386,7 +306,7 @@ void TRIBE_Panel_Button::draw_5A6030()
     }
     else if (text1_1a4[0] != 0 && *text1_1a4[0] != 0 && render_area_20->GetDC_45FE50("tpnl_btn::draw"))
     {
-        SelectObject_61C06C(render_area_20->DC_38, font_8c);
+        SelectObject_61C06C(render_area_20->DC_38, clip_rgn_8c);
         SetBkMode_61C074(render_area_20->DC_38, 1);
         SetTextColor_61C07C(render_area_20->DC_38, 0xffffff);
         if (text2_1c8[0] != 0 && *text2_1c8[0] != 0)
@@ -404,7 +324,7 @@ void TRIBE_Panel_Button::draw_5A6030()
     if (count_mode_2d8 != 0 && (count_2dc > 0 || count_mode_2d8 != 2) && render_area_20->GetDC_45FE50("tpnl_btn::draw2"))
     {
         char buf[12];
-        SelectObject_61C06C(render_area_20->DC_38, font_8c);
+        SelectObject_61C06C(render_area_20->DC_38, clip_rgn_8c);
         SetBkMode_61C074(render_area_20->DC_38, 1);
         sub_5FCE14(buf, "%d", count_2dc);
         SetTextColor_61C07C(render_area_20->DC_38, 0);
@@ -417,9 +337,8 @@ void TRIBE_Panel_Button::draw_5A6030()
         SelectObject_61C06C(render_area_20->DC_38, 0);
         render_area_20->ReleaseDC_45FEA0("tpnl_inv::draw2");
     }
-    slot_011();
+    EndDraw_2C();
 }
-#endif
 
 // 0x5A6680 — periodic button update: bail unless both +0x5FC and +0x5FE are
 // set, compare the elapsed timestamp against +0x60C, roll the +0x608 counter
@@ -523,10 +442,8 @@ void TRIBE_Panel_Button::SetDragFrame_5A67D0(int a1)
 MATCH_FUNC(0x5A6810)
 void TRIBE_Panel_Button::ToggleFocus_5A6810(int a1)
 {
-#ifndef MATCHED_NATIVE
-    ((TribePopUpHelp*)this)->SetFocus_4A1E20(a1);
+    Focus_4A1E20(a1);
     SetDragFrame_5A67D0(have_focus_78);
-#endif
 }
 
 MATCH_FUNC(0x5A6830)

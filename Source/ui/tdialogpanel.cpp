@@ -110,7 +110,7 @@ int TDialogPanel::Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,
         prev_focus_7e8 = parent_40->curr_child_3c;
         parent_40->SetCurrChild_4A1DD0(this);
     }
-    ((S4A1E50*)this)->M_4A1E50(1, 0);
+    M_4A1E50(1, 0);
     g_panel_system_66ea48.SetFocusPanel_49F850((PTRINT)this);
     return 1;
 }
@@ -136,7 +136,7 @@ int TDialogPanel::Setup_4B10C0(TDrawArea* area, TPanel* owner, int w, int h,
         return 0;
     }
     SetColor_10(*(unsigned char*)&a5);
-    ((S4A1E50*)this)->M_4A1E50(1, 0);
+    M_4A1E50(1, 0);
     g_panel_system_66ea48.SetFocusPanel_49F850((PTRINT)this);
     if (parent_40) {
         prev_focus_7e8 = parent_40->curr_child_3c;

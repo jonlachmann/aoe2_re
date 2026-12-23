@@ -190,7 +190,7 @@ C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
         return;
     x_btn_978->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     M_4E8EA0();
-    ((S4A1E50*)panel_984)->M_4A1E50(1, 0);
+    ((TPanel*)panel_984)->M_4A1E50(1, 0);
     list[0] = (TPanel*)main_menu_btn_974;
     M_4A1FF0(list, 1);
     SetCurrChild_4A1DD0((TPanel*)main_menu_btn_974);

@@ -36,7 +36,6 @@
 extern void (*g_pfn_61c320)();
 #include "ui/C_TRIBE_Screen_Options.hpp"
 
-// S4A1E50: ui/C_vt621F6C.hpp
 
 // 0x4A2060 — panel name pointer (+0x1C).
 #include "ui/C_vt621F6C_views.hpp"   // S4A2060 / T4A5C10Panels

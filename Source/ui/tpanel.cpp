@@ -52,7 +52,6 @@ class T4A1EA0 {
 public:
     void SetChildOrder_4A1EA0(void* a1, int a2, short a3);
 };
-// S4A1E50: ui/C_vt621F6C.hpp
 
 // 0x4A2060 — panel name pointer (+0x1C).
 #include "ui/C_vt621F6C_views.hpp"   // S4A2060 / T4A5C10Panels
@@ -1898,11 +1897,11 @@ void TribePopUpHelp::SetFocus_4A1E20(int v)
 }
 
 MATCH_FUNC(0x4A1E50)
-void S4A1E50::M_4A1E50(int a1, short a2)
+void TPanel::M_4A1E50(int a1, short a2)
 {
     if (parent_40)
     {
-        ((T4A1EA0*)parent_40)->SetChildOrder_4A1EA0(this, a1, a2);
+        parent_40->SetChildOrder_4A1EA0(this, a1, a2);
         return;
     }
     int sel = a1 & 0xff;
