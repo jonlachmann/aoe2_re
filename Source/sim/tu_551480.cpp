@@ -1877,9 +1877,9 @@ int Fact_556240(int which)
 {
     switch (which) {
     case 0: return g_ej_741f60->f1324;
-    case 1: return g_ej_741f60->f1328;
+    case 3: return g_ej_741f60->f1328;
     case 2: return g_ej_741f60->f132c;
-    case 3: return g_ej_741f60->f1330;
+    case 1: return g_ej_741f60->f1330;
     }
     return 0;
 }

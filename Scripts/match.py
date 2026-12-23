@@ -855,6 +855,10 @@ def check(cpp, catalog, diff, only=None, status=None):
         # to the original byte there (byte switch-index tables, e.g. 0x5BAD80),
         # so appended real instructions still fail.
         same, nd, _, _, body = analyze(ours, masked, va, catalog)
+        # relocations into the function itself (switch tables): a wrong target is a case label on the wrong block
+        wrong = [o for o, t in full[sym][2] if t is not None and o + 4 <= len(orig)
+                 and struct.unpack_from("<I", orig, o)[0] != (va + t) & 0xffffffff] if same else []
+        same = same and not wrong
         bk = None if same else blk_of(va, size, ours, masked, full[sym][2])
         st = "OK" if same else "FAIL!" if kind == "MATCH" else "differs"
         if status is not None and kind == "WIP":
@@ -865,6 +869,8 @@ def check(cpp, catalog, diff, only=None, status=None):
             print(f"{kind}_FUNC 0x{va:X} {sym}: {st}"
                   + ("" if same else f"  (ours {len(ours)} bytes, original {size}, {nd} instructions differ"
                      + (f", blk {bk['blk']}" if bk else "") + ")"))
+            if wrong:
+                print(f"    {len(wrong)} switch-table entries point to another block, first at +0x{wrong[0]:x}")
             if not same and diff and show:
                 if BLK_DIFF and bk:
                     show_blk_diff(bk)

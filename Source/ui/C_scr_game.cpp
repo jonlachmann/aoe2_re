@@ -424,18 +424,6 @@ static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_16
 // 0x4DE050 - game-screen command dispatcher (button / hotkey command cmd with
 // arguments a, b). With g_commands_enabled_6542c0 clear only the map, score, speed, chat and
 // menu commands run. Command 168 news the 0x820-byte 0x58EA60 record.
-// logic-check 2026-12-17: callee flags are false positives; 0x58EA60 x1 is
-// the same single `new SGRec820(this)` call ours makes (our ctor symbol has no
-// address in its name so triage leaves it unresolved); 0x4E34C0 4/5 is tail
-// merging of the else-switch case-24 into the first switch's call.
-// WIP (full size, 89 byte misses, all from one cross-jump): the original's
-// second-switch case 24 computes its two args and jumps into the first
-// switch's case-24 `mov ecx,esi; call 0x4E34C0` + epilogue (at +0x37A); SP5
-// keeps that tail separate (+0x11 bytes), which shifts every later jump. Tried:
-// moving case 24 within the second switch, `!f214`, shared locals + goto.
-// W11 jumps.sh -v: the two case-24 blocks (L2824, L2991) are compared in pass 22
-// with all 11 IL kinds equal, yet no @K (n=2 call+epilogue merges elsewhere in
-// this function do happen); the operand mismatch is not visible in the log.
 // local view kept: 0x58EA60 has no class header yet (also T5B9430Rec in sim).
 class SGRec820 {
 public:
@@ -3097,13 +3085,12 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, PTRINT b)
     return M_4A6360(who, code, a, b);
 }
 
-// 2026-12-23 wave 11 round 2 (7): joint grid of the case 24 spellings and a search (1171 different bodies): 7.
-// 2026-12-23 wave 12 (7): about 3000 bodies (case 24 through inlines, duplicate arms with dead tests, random return <->
-// break in both switches, each return through one exit): 7 at best, none merges the second case 24 into the first.
-// Left: what makes the first case 24's jump total large enough (docs/c2_tools.md, cost rule: over 20 bytes).
-// 2026-12-23 wave 12 round 3 (7): return / break and `== 0` / `!` / `?:` in either case 24, and six kinds of function in front of
-// this one (FPO, naked, inline asm, frame pointer, EH): 7.
-WIP_FUNC(0x4DE050)
+// 2026-12-23 wave 12, agent RR: MATCH. Command 149 stands directly behind command 24 in the second switch too. Then the tail comparison of
+// 149 runs back through the `return` in front of it into both copies of 24, so 24's call and 149 are merged in one step (24 alone, 7 bytes,
+// is below C2's limit of 20). Not shown by the binary: where the first switch has command 6 (its body merges into the second switch's from
+// here or from the end) and where 112, 120 and 122 are. Those three have a jump table entry of their own that goes to the exit, so they
+// `return` instead of using the default.
+MATCH_FUNC(0x4DE050)
 void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
 {
     if (g_commands_enabled_6542c0) {
@@ -3113,6 +3100,7 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
         case 3: M_4E2A30(); return;
         case 4: M_4378C0(); return;
         case 5: M_4E3CD0(); return;
+        case 6: M_4E4080(); return;
         case 7: M_4E4030(); return;
         case 8: M_4E32D0(); return;
         case 9: M_4E3F10(); return;
@@ -3210,6 +3198,7 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
         case 10: M_4E6A90(); return;
         case 116: M_4E6680(); return;
         case 115: M_4E68A0(); return;
+        case 112: case 120: case 122: return;
         case 123:
             if (g_game_6645c4->Hook_41F660(0) == 0) {
                 pnl_1164->M_4B6C60(1, GetString_4A2180(0xc14), 0xf3, 0, 0, 0, 0, -1, 0, -1);
@@ -3299,7 +3288,6 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
         case 121:
             M_4E6C30();
             return;
-        case 6: M_4E4080(); return;
         }
     } else {
         switch (cmd) {
@@ -3312,8 +3300,8 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
         case 14: M_4E2F90(); return;
         case 15: M_4E36B0(); return;
         case 24: Map_4E34C0(game_1200->map_shown_214 == 0, mode_82c); return;
-        case 32: SetMapMode_4E3620(0); return;
         case 149: TechTree_4E80B0(); return;
+        case 32: SetMapMode_4E3620(0); return;
         case 168:
             if (g_game_6645c4->Get9A9_4217B0() == 1)
                 g_game_6645c4->Hook_41F730(1, 1);

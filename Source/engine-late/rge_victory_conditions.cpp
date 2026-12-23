@@ -325,11 +325,11 @@ void RGE_Victory_Conditions::Update_5D07A0(ScoreItem5C30C0* it)
     case 0: UpdateAttr_5D19D0(it); return;
     case 1: UpdateCat1_5D1AC0(it); return;
     case 2: UpdateCat2_5D1B90(it); return;
-    case 3: UpdateCat3_5D1C80(it); return;
-    case 4: UpdateMost_5D1D70(it); return;
-    case 5: UpdateRatio_5D1E60(it); return;
-    case 6: UpdateDiff_5D1A30(it); return;
-    case 7: return;
+    case 5: UpdateCat3_5D1C80(it); return;
+    case 3: UpdateMost_5D1D70(it); return;
+    case 4: UpdateRatio_5D1E60(it); return;
+    case 7: UpdateDiff_5D1A30(it); return;
+    case 6: return;
     }
 }
 
