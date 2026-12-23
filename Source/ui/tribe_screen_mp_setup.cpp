@@ -1805,20 +1805,9 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
 }
 #endif
 
-// W11-2: team loop as `switch (state) { case 2/4 }` (either case order): 196, the
-// state-2 arm stays inline (orig puts it after the 2nd civ loop).
-// WIP: blk 67 -> 66 via normalized team arm (st==2 first, else if st==4) and guided on 66 no gain (79 instr differ, was 78; permute: split second loop i into i_s1, negated/swap state arms, swapped teams++/used store; cleaned parens). Left: remaining register/scheduling differences.
-// wave 5 2026-12-21 (blk 66 -> 5): the permuter's split `i_s1` copy of the 2nd civ loop counter removed
-// (plain `for (i = 0; ..)`, 66 -> 7) and `teams++` before the used[] store in the state-2 arm (5).
-// Left: the original lays the state-2 arm out of line after the 2nd civ loop (`cmp eax,2; je`, and a
-// `jmp` after that loop's `mov ebp,[teams]`); ours keeps it inline. `st != 2` / `st == 4` first /
-// `continue` / switch forms: 7..24.
-// 2026-12-23 wave 10 (5, analysis): IL dump (c2.py raw ildump + B10 tools/rpo.py): the RPO+loop-sink order at
-// 107659c0 already has fail2 right after loop2 (jmp over it), as in the original; FlowOpts then moves our fail2
-// below the next ret. The original also has arm2 there, which needs `je arm2` in the IL: `if (st != 2) {if (st
-// == 4) teams++;} else {arm2}` gives the je but lays arm2 before the latch (12); `else ;`, gotos, braces,
-// switch, arm continue/split forms: 5..67. tailcopy/tailsw2/guided_search: nothing.
-WIP_FUNC(0x4F8000)
+// The team count tests `st == 2 || st == 4` first (like the drop-down loop above), then splits on 2:
+// that puts the state-2 arm out of line after the next loop.
+MATCH_FUNC(0x4F8000)
 int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
 {
     int used[8];
@@ -1897,13 +1886,15 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
         teams = 0;
         for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
             st = g_comm_handler_664520->PlayerState_42D580(i + 1);
-            if (st == 2) {
-                if (!used[g_game_6645c4->Get_5BAFF0(i) - 1]) {
+            if (st == 2 || st == 4) {
+                if (st == 2) {
+                    if (!used[g_game_6645c4->Get_5BAFF0(i) - 1]) {
+                        teams++;
+                        used[g_game_6645c4->Get_5BAFF0(i) - 1] = 1;
+                    }
+                } else
                     teams++;
-                    used[g_game_6645c4->Get_5BAFF0(i) - 1] = 1;
-                }
-            } else if (st == 4)
-                teams++;
+            }
         }
         if (g_game_6645c4->Get928_421760()) {
             for (i = 0; i < 8; i++) {
