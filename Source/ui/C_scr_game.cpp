@@ -5927,7 +5927,6 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
 // takes ebx for the whole function (original: ebx = 1, edi = 0 from the 0x4E4510 test on).
 // wave 7 2026-12-22 (164 -> 79, E5 accgreedy): the M_52C040 test reads player_1214 through an inline
 // accessor (ebx = 1 / edi = 0 webs now the original's).
-static inline int Sel_4E4CE0(TRIBE_Screen_Game* p) { return p->player_1214; }
 // 2026-12-23 wave 10 (79): the original's i lives in edi (the #0 register: `inc edi`) and val_24c is reloaded at the
 // latch; ours CSEs the guard's val_24c load into edx for the do-while, the pointer takes edi and i is spilled
 // (`mov [esp+0x2c],edi` at i = 0). for/while forms of the loop 81, i = 0 at the guard 210, at the top 164.
@@ -5936,16 +5935,23 @@ static inline int Sel_4E4CE0(TRIBE_Screen_Game* p) { return p->player_1214; }
 // 2026-12-23 wave 11 round 2 (79 -> 65): the M_4ADC10(3) result goes into the scan loop's i (one register for both), rec filled
 // f10, fc, f14, f8, the entry flags declared ok36, ok33, special, allMil, has36. The scan loop as an inline helper: 210+.
 // Left: i still spilled in the scan loop, val_24c kept in edx there.
+// 2026-12-23 wave 12 (65 -> 47): rewritten from the control flow of the original: `if (f3) {3 buttons} if (!f3 && f9) {..}
+// if (!f3 && f9) {show, return} if (f9) goto done; if (!f3 && f7) ..`, f3 its own variable, the scan loop with a hit flag and
+// i = 0 after the 0x134D button (that loop now matches: i in edi, val_24c reloaded). Left: the original tests f3 before f9 in
+// `if (!f3 && f9)` after the second button group. Written so, all blocks are in the original's places but ebx and ebp swap for
+// the whole function (blk 196): ralog gives player 14 there against the scan pointer's 17, with f9 first 18 (and the early tail merge
+// moves the f7 loop). Player needs +4; 60 spellings (block shapes, named locals, accessors) leave the 14 unchanged.
 WIP_FUNC(0x4E4CE0)
 void TRIBE_Screen_Game::M_4E4CE0()
 {
-#ifndef MATCHED_NATIVE
+    #ifndef MATCHED_NATIVE
     char text2[0x200];
     char text[0x200];
     SRec1224 rec;
     SGPlayer* player = (SGPlayer*)g_game_6645c4->CurrentPlayer_41F840();
     ResetButtons_4DF9A0();
-    if (!player || !player_1214) {
+    if (!player || !player_1214)
+    {
         f17c4 = 0;
         goto done;
     }
@@ -5954,29 +5960,35 @@ void TRIBE_Screen_Game::M_4E4CE0()
     f17c4 = 1;
     if (g_game_6645c4->gameMode_1D8 == 5)
         goto done;
-    if (g_game_6645c4->game_state_1DC) {
+    if (g_game_6645c4->game_state_1DC)
+    {
         Button_4DFF50(f101c, 0xe, 0, 0x89, 0, 0x132f, -1, 0, 0, 0, 0, 0);
         ShowButtons_4DFA20();
         return;
     }
     unsigned char kind;
     kind = player->CommonClass_4ADCB0();
-    if (((SGSelObj*)player_1214)->owner_c != player) {
+    if (((SGSelObj*)player_1214)->owner_c != player)
+    {
         if (kind != 10 && kind != 2)
             goto done;
         if (((SGSelObj*)player_1214)->master_8->b200 && ((SGSelObj*)player_1214)->V_218() > 0
-            && ((SGSelObj*)player_1214)->list_24) {
-            for (int j = 0; j < ((SGSelObj*)player_1214)->list_24->count; j++) {
-                if (((SGSelObj*)player_1214)->list_24->items[j]->owner_c == player) {
+        && ((SGSelObj*)player_1214)->list_24)
+        {
+            for (int j = 0; j < ((SGSelObj*)player_1214)->list_24->count; j++)
+            {
+                if (((SGSelObj*)player_1214)->list_24->items[j]->owner_c == player)
+                {
                     Button_4DFF50(f101c, 9, 2, 0x4d, player->f9c, 0xa036, -1, 0, 0, 0, 0, 0);
                     break;
                 }
             }
         }
         if (((SGSelObj*)player_1214)->master_8->id_16 != 0x27
-            || ((SGPlayer*)((SGSelObj*)player_1214)->owner_c)->f9c != player->f9c)
-            goto done;
-        if (((SGSelObj*)player_1214)->V_2D8() == 0) {
+        || ((SGPlayer*)((SGSelObj*)player_1214)->owner_c)->f9c != player->f9c)
+        goto done;
+        if (((SGSelObj*)player_1214)->V_2D8() == 0)
+        {
             Button_4DFF50(f101c, 0, 0x2f, 0x9d, 0, 0xa090, -1, 0, 0, 0, 0, 0);
             ShowButtons_4DFA20();
             return;
@@ -5985,32 +5997,35 @@ void TRIBE_Screen_Game::M_4E4CE0()
         ShowButtons_4DFA20();
         return;
     }
+    int f11, f16, f7, f9, f3;
     int nb;
     nb = 0;
-    switch (kind) {
-    case 2:
-    case 10:
-        M_4E6C30();
-        return;
-    case 6:
-        if (((SGSelObj*)player_1214)->master_8->id_16 != 0x35) {
-            if (player->attr_a8->f10c > 0.0f)
-                Button_4DFF50(f101c, nb++, 0xe, 0x1d, 0, 0x133d, -1, 0, 0, 0, 0, 0);
-            Button_4DFF50(f101c, nb++, 0xf, 0x1c, 0, 0x133c, -1, 0, 0, 0, 0, 0);
-        }
-        break;
-    case 8:
-        if (((SGSelObj*)player_1214)->master_8->id_16 == 0x2b)
-            Button_4DFF50(f101c, nb++, 0x10, 0x9f, 0, 0xa092, -1, 0, 0, 0, 0, 0);
-        break;
+    switch (kind)
+    {
+        case 2:
+        case 10:
+            M_4E6C30();
+            return;
+        case 6:
+            if (((SGSelObj*)player_1214)->master_8->id_16 != 0x35)
+            {
+                if (player->attr_a8->f10c > 0.0f)
+                    Button_4DFF50(f101c, nb++, 0xe, 0x1d, 0, 0x133d, -1, 0, 0, 0, 0, 0);
+                Button_4DFF50(f101c, nb++, 0xf, 0x1c, 0, 0x133c, -1, 0, 0, 0, 0, 0);
+            }
+            break;
+        case 8:
+            if (((SGSelObj*)player_1214)->master_8->id_16 == 0x2b)
+                Button_4DFF50(f101c, nb++, 0x10, 0x9f, 0, 0xa092, -1, 0, 0, 0, 0, 0);
+            break;
     }
     int i;
     if (M_4E4510())
         Button_4DFF50(f101c, 9, 3, 5, 0, 0x1329, -1, 0, 0, 0, 0, 0);
-    i = 0;
-    if (((SGSelObj*)Sel_4E4CE0(this))->HasGroup_52C040())
+    if (((SGSelObj*)player_1214)->HasGroup_52C040())
         Button_4DFF50(f101c, 0xe, 0x27, 0x3b, 0, 0xa02e, -1, 0, 0, 0, 0, 0);
-    if (f1814 && kind != 1) {
+    if (f1814 && kind != 1)
+    {
         Button_4DFF50(f101c, 3, 0x3b, 0x31, 0, 0x134d, -1, 0, 0, 0, 0, 0);
         TRIBE_Panel_Button* b = btn_1074[3];
         b->hotkey_2a8 = 0;
@@ -6018,81 +6033,91 @@ void TRIBE_Screen_Game::M_4E4CE0()
         b->hotkeyCtrl_2b0 = 0;
         b->hotkeyAlt_2b4 = 0;
     }
-        if (i < player->val_24c) {
-            do {
-                if (player->grp_1a8[i]) {
-                    switch (player->grp_1a8[i]->master_8->id_16) {
-                    case 0: case 4: case 6: case 12: case 18: case 36: case 43: case 44: case 45:
-                    case 46: case 47: case 50: case 56: case 57: case 59:
-                        if (player->grp_1a8[i]->master_8->id_10 != 0x2bc) {
-                            Button_4DFF50(f104c, 4, 0xe, 0x7b, 0, 0xa06c, -1, 0, 0, 0, 0, 0);
-                            goto built;
-                        }
-                    }
-                }
-            } while (++i < player->val_24c);
-        }
-built:
     i = 0;
-    int f9;
+    for (; i < player->val_24c; i++)
+    {
+        int hit = 0;
+        if (player->grp_1a8[i])
+        {
+            switch (player->grp_1a8[i]->master_8->id_16)
+            {
+                case 0: case 4: case 6: case 12: case 18: case 36: case 43: case 44: case 45:
+                case 46: case 47: case 50: case 56: case 57: case 59:
+                    if (player->grp_1a8[i]->master_8->id_10 != 0x2bc)
+                    {
+                        hit = 1;
+                    }
+                    break;
+            }
+        }
+        if (hit)
+        {
+            Button_4DFF50(f104c, 4, 0xe, 0x7b, 0, 0xa06c, -1, 0, 0, 0, 0, 0);
+            break;
+        }
+    }
+    f3 = 0;
     f9 = player->M_4ADC10(9);
-    int f7;
     f7 = player->M_4ADC10(7);
-    int f16;
     f16 = player->HasId16_4ADBC0(0x16);
-    int f11;
     f11 = player->HasId_4ADB70(0x11);
-    if (((SGSelObj*)player_1214)->HasGroup_52C040() == 0) {
-        i = player->M_4ADC10(3);
-        if (i) {
+    if (((SGSelObj*)player_1214)->HasGroup_52C040() == 0)
+    {
+        f3 = player->M_4ADC10(3);
+        if (f3)
+        {
             Button_4DFF50(f101c, 0, 0x1e, 0x74, 0, 0xa065, -1, 0, 0, 0, 0, 0);
             if (!(player->attr_a8->f148 > 0.0f))
                 Button_4DFF50(f101c, 1, 0x1f, 0x73, 0, 0xa066, -1, 0, 0, 0, 0, 0);
             Button_4DFF50(f101c, 2, 0x1c, 0x1f, 0, 0x133f, -1, 0, 0, 0, 0, 0);
-        post:
-            if (f9)
-                goto done;
-            if (!i && f7) {
-                for (int j = 0; j < player->val_24c; j++) {
-                    SGSelObj* o = player->grp_1a8[j];
-                    if (o && o->master_8->type_97 == 7 && o->V_218() > 0) {
-                        Button_4DFF50(f101c, nb, 0x11, 7, 0, 0x132b, -1, 0, 0, 0, 0, 0);
-                        ShowButtons_4DFA20();
-                        return;
-                    }
+        }
+        if (!f3 && f9)
+        {
+            SEntry68A0* p = ((SEntry68A0**)player->objs_74)[0xc7];
+            if (p && p->b5a)
+            {
+                short v12, v10, v2c, v2e, v1a, v22;
+                player->GetCost_59E300(p->id_10, 0, &v12, &v10, &v2c, &v2e, &v1a, &v22, 1.0f);
+                rec.idx_4 = p->id_10;
+                rec.f6 = -1;
+                rec.f8 = v12;
+                rec.fc = v10;
+                rec.f10 = v2c;
+                rec.f14 = v2e;
+                rec.f18 = v1a;
+                rec.f1c = v22;
+                rec.f20 = -1;
+                rec.f24 = -1;
+                rec.f0 = 0;
+                g_game_6645c4->GetString_41C920(p->f_c, text, 0x200);
+                M_4DFA70(text2, &rec, 0x13, p->f_e);
+                Button_4DFF50(f101c, nb++, 0x21, 0x13, p->id_10, p->f_e + 20000, 0, p->f_ac, 0,
+                text, text2, 0);
+            }
+        }
+        if (f9 && !f3)
+        {
+            ShowButtons_4DFA20();
+            return;
+        }
+        if (f9)
+            goto done;
+        if (!f3 && f7)
+        {
+            for (int j = 0; j < player->val_24c; j++)
+            {
+                SGSelObj* o = player->grp_1a8[j];
+                if (o && o->master_8->type_97 == 7 && o->V_218() > 0)
+                {
+                    Button_4DFF50(f101c, nb, 0x11, 7, 0, 0x132b, -1, 0, 0, 0, 0, 0);
+                    ShowButtons_4DFA20();
+                    return;
                 }
             }
-        } else {
-            if (f9) {
-                SEntry68A0* p = ((SEntry68A0**)player->objs_74)[0xc7];
-                if (p && p->b5a) {
-                    short v12, v10, v2c, v2e, v1a, v22;
-                    player->GetCost_59E300(p->id_10, 0, &v12, &v10, &v2c, &v2e, &v1a, &v22, 1.0f);
-                    rec.idx_4 = p->id_10;
-                    rec.f10 = v2c;
-                    rec.fc = v10;
-                    rec.f14 = v2e;
-                    rec.f8 = v12;
-                    rec.f18 = v1a;
-                    rec.f1c = v22;
-                    rec.f0 = 0;
-                    rec.f6 = -1;
-                    rec.f20 = -1;
-                    rec.f24 = -1;
-                    g_game_6645c4->GetString_41C920(p->f_c, text, 0x200);
-                    M_4DFA70(text2, &rec, 0x13, p->f_e);
-                    Button_4DFF50(f101c, nb++, 0x21, 0x13, p->id_10, p->f_e + 20000, 0, p->f_ac, 0,
-                                  text, text2, 0);
-                }
-            }
-            if (!i && f9) {
-                ShowButtons_4DFA20();
-                return;
-            }
-            goto post;
         }
     }
-    if (player->M_4ADC10(4)) {
+    if (player->M_4ADC10(4))
+    {
         int has33 = 0;
         int ok36 = 0;
         int ok33 = 0;
@@ -6100,57 +6125,76 @@ built:
         int allMil = 1;
         int has36 = 0;
         int king = ((SGSelObj*)player_1214)->master_8->id_10 == 0x1b2;
-        for (int n = 0; n < player->val_24c; n++) {
+        for (int n = 0; n < player->val_24c; n++)
+        {
             SGSelObj* o = player->grp_1a8[n];
-            if (o) {
+            if (o)
+            {
                 short c = o->master_8->id_16;
-                if (c == 0x36) {
+                if (c == 0x36)
+                {
                     has36 = 1;
-                    if (!ok36) {
+                    if (!ok36)
+                    {
                         short a1, a2, a3;
                         o->V_36C(&a1, &a2, &a3, 0, 0);
                         if (a1 != 0x7c && a1 != 0x7d)
                             ok36 = 1;
                     }
-                } else if (c == 0x33) {
+                }
+                else if (c == 0x33)
+                {
                     has33 = 1;
-                    if (!ok33) {
+                    if (!ok33)
+                    {
                         short b1, b2, b3;
                         o->V_36C(&b1, &b2, &b3, 0, 0);
                         if (b1 != 0x7c && b1 != 0x7d)
                             ok33 = 1;
                     }
-                } else
+                }
+                else
                     allMil = 0;
-                switch (o->master_8->id_10) {
-                case 36: case 236: case 280: case 420: case 550: case 588:
-                    special = 1;
+                switch (o->master_8->id_10)
+                {
+                    case 36: case 236: case 280: case 420: case 550: case 588:
+                        special = 1;
                 }
             }
         }
-        if (f1814 && !king) {
+        if (f1814 && !king)
+        {
             unsigned char cur = 0;
             unsigned char ok = 0;
             int flag = 0;
-            if (((SGSelObj*)player_1214)->M_52BDA0()) {
+            if (((SGSelObj*)player_1214)->M_52BDA0())
+            {
                 cur = 0xff;
                 ok = 1;
-                for (int k = 0; k < player->val_24c; k++) {
+                for (int k = 0; k < player->val_24c; k++)
+                {
                     SGSelObj* o = player->grp_1a8[k];
-                    if (o && o->M_52BDA0() && o->master_8->type_97 == 4) {
+                    if (o && o->M_52BDA0() && o->master_8->type_97 == 4)
+                    {
                         unsigned char st = o->M_52BDA0()->stance_169;
                         int f = 0;
                         short c = o->master_8->id_16;
                         if (c == 0x36 || c == 0x33)
                             f = 1;
-                        if (cur == 0xff) {
+                        if (cur == 0xff)
+                        {
                             cur = st;
                             flag = f;
-                        } else if (st != cur) {
-                            if (flag && st != 3 && cur != 3) {
+                        }
+                        else if (st != cur)
+                        {
+                            if (flag && st != 3 && cur != 3)
+                            {
                                 cur = st;
                                 flag = 0;
-                            } else if (!f || st == 3 || cur == 3) {
+                            }
+                            else if (!f || st == 3 || cur == 3)
+                            {
                                 ok = 0;
                                 break;
                             }
@@ -6158,10 +6202,12 @@ built:
                     }
                 }
             }
-            if (allMil && (has36 || has33)) {
+            if (allMil && (has36 || has33))
+            {
                 Button_4DFF50(f101c, 5, (ok && cur == 0) ? 0x35 : 9, 0x21, 0, 0x1345, -1, 0, 0, 0, 0, 0);
                 Button_4DFF50(f101c, 6, (ok && cur == 3) ? 0x36 : 0x32, 0x23, 0, 0x1347, -1, 0, 0, 0, 0, 0);
-                for (int m = 0; m < 2; m++) {
+                for (int m = 0; m < 2; m++)
+                {
                     btn_1074[5 + m]->field_2e4 = 100;
                     btn_1074[5 + m]->SetInt_5AED50(8);
                     btn_1074[5 + m]->bg_shape_2e8 = 0;
@@ -6170,16 +6216,20 @@ built:
                 btn_1074[5]->SetShape_4AF4D0(1, f101c, 0x35);
                 btn_1074[6]->SetShape_4AF4D0(0, f101c, 0x32);
                 btn_1074[6]->SetShape_4AF4D0(1, f101c, 0x36);
-                if (ok) {
+                if (ok)
+                {
                     if (cur == 0 || cur == 1 || cur == 2) ((SGPnl*)btn_1074[5])->V_F4(1);
                     else if (cur == 3) ((SGPnl*)btn_1074[6])->V_F4(1);
                 }
-            } else {
+            }
+            else
+            {
                 Button_4DFF50(f101c, 5, (ok && cur == 0) ? 0x35 : 9, 0x21, 0, 0x1345, -1, 0, 0, 0, 0, 0);
                 Button_4DFF50(f101c, 6, (ok && cur == 1) ? 0x34 : 0xa, 0x22, 0, 0x1346, -1, 0, 0, 0, 0, 0);
                 Button_4DFF50(f101c, 7, (ok && cur == 2) ? 0x33 : 0xb, 0x16, 0, 0x133a, -1, 0, 0, 0, 0, 0);
                 Button_4DFF50(f101c, 8, (ok && cur == 3) ? 0x36 : 0x32, 0x23, 0, 0x1347, -1, 0, 0, 0, 0, 0);
-                for (int m = 0; m < 4; m++) {
+                for (int m = 0; m < 4; m++)
+                {
                     btn_1074[5 + m]->field_2e4 = 100;
                     btn_1074[5 + m]->SetInt_5AED50(8);
                     btn_1074[5 + m]->bg_shape_2e8 = 0;
@@ -6192,7 +6242,8 @@ built:
                 btn_1074[7]->SetShape_4AF4D0(1, f101c, 0x33);
                 btn_1074[8]->SetShape_4AF4D0(0, f101c, 0x32);
                 btn_1074[8]->SetShape_4AF4D0(1, f101c, 0x36);
-                if (ok) {
+                if (ok)
+                {
                     if (cur == 0) ((SGPnl*)btn_1074[5])->V_F4(1);
                     else if (cur == 1) ((SGPnl*)btn_1074[6])->V_F4(1);
                     else if (cur == 2) ((SGPnl*)btn_1074[7])->V_F4(1);
@@ -6200,31 +6251,42 @@ built:
                 }
             }
         }
-        if (!i) {
-            if (has36 || has33) {
-                if (ok36) {
+        if (!f3)
+        {
+            if (has36 || has33)
+            {
+                if (ok36)
+                {
                     Button_4DFF50(f101c, 2, 0x3c, 0x17, 0, 0x133b, -1, 0, 0, 0, 0, 0);
                     Button_4DFF50(f101c, 1, 0xc, 0x6e, 0, 0xa05f, -1, 0, 0, 0, 0, 0);
                 }
                 if (ok33)
                     Button_4DFF50(f101c, 0, 0xd, 0x6f, 0, 0xa060, -1, 0, 0, 0, 0, 0);
-            } else if (special) {
+            }
+            else if (special)
+            {
                 Button_4DFF50(f101c, nb, 0x3c, 0x17, 0, 0x133b, -1, 0, 0, 0, 0, 0);
-            } else {
+            }
+            else
+            {
                 if (!f1814)
                     goto done;
-                if (!king) {
+                if (!king)
+                {
                     Button_4DFF50(f101c, 0, 6, 0x26, 0, 0x134a, -1, 0, 0, 0, 0, 0);
-                    if (((SGSelObj*)player_1214)->HasGroup_52C040() == 0) {
+                    if (((SGSelObj*)player_1214)->HasGroup_52C040() == 0)
+                    {
                         Button_4DFF50(f101c, 1, 7, 0x24, 0, 0x1348, -1, 0, 0, 0, 0, 0);
                         Button_4DFF50(f101c, 2, 8, 0x25, 0, 0x1349, -1, 0, 0, 0, 0, 0);
                     }
                 }
             }
         }
-    } else if (player->M_4ADC10(6) == 0)
+    }
+    else if (player->M_4ADC10(6) == 0)
         goto done;
-    if (f1814 && player->val_24c > 1 && !f16 && !f9 && !f7 && !f11) {
+    if (f1814 && player->val_24c > 1 && !f16 && !f9 && !f7 && !f11)
+    {
         Button_4DFF50(f101c, 0xa, 0x28, 0x55, 0, 0xa03d, -1, 0, 0, 0, 0, 0);
         Button_4DFF50(f101c, 0xb, 0x2b, 0x54, 0, 0xa03c, -1, 0, 0, 0, 0, 0);
         Button_4DFF50(f101c, 0xc, 0x3f, 0x56, 0, 0xa03e, -1, 0, 0, 0, 0, 0);
@@ -6238,17 +6300,20 @@ built:
         btn_1074[13]->SetShape_4AF4D0(0, f101c, 0x3e);
         btn_1074[13]->SetShape_4AF4D0(1, f101c, 0x43);
         int form = sub_4654F0((RGE_Static_Object**)player->grp_1a8, player->val_24c);
-        if (form == 4) {
+        if (form == 4)
+        {
             ((SGPnl*)btn_1074[11])->V_F4(1);
             ShowButtons_4DFA20();
             return;
         }
-        if (form == 7) {
+        if (form == 7)
+        {
             ((SGPnl*)btn_1074[12])->V_F4(1);
             ShowButtons_4DFA20();
             return;
         }
-        if (form == 8) {
+        if (form == 8)
+        {
             ((SGPnl*)btn_1074[13])->V_F4(1);
             ShowButtons_4DFA20();
             return;
@@ -6257,9 +6322,9 @@ built:
         ShowButtons_4DFA20();
         return;
     }
-done:
+    done:
     ShowButtons_4DFA20();
-#endif
+    #endif
 }
 
 // 0x4E5E40 — commands 0x4D/0x4E on a selected type-0x50 object with
