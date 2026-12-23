@@ -15,5 +15,5 @@ public:
     void SetState_5463D0(unsigned char s);   // slot +0x5C
     char Update_5464C0();                    // slot +0x28
     int Work_546720(RGE_Action_Object* t, float x, float y, float z);  // slots +0x30/+0x34
-    int Get_5477D0();
+    PTRINT Get_5477D0();
 };

@@ -20,7 +20,7 @@ public:
     void SetState_53E9B0(unsigned char s);       // slot +0x5C
     PTRINT M_53F020();
     PTRINT M_53F040();
-    int Get_53F060();
+    PTRINT Get_53F060();
     int Stop_53F070();                              // slot +0x2C
     int MoveTo_53F0B0(RGE_Action_Object* o, float x, float y, float z);   // slot +0x30
     int Work_53F150(RGE_Action_Object* o, float x, float y, float z);   // slot +0x34

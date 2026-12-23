@@ -26,7 +26,7 @@ public:
     short code_04;                // +0x04
     short pad_06;
     void* unit_08;                // +0x08
-    char pad_0c[0x20 - 0x0c];
+    char pad_0c[PAD(0x20 - 0x0c, 32)];
     float x_20, y_24, z_28;       // +0x20
     char pad_2c[PAD(4, 4)];
     void* type_30;                // +0x30

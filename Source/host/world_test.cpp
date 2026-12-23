@@ -109,6 +109,7 @@ static void Run()
     PrintPlayers(w);
     if (g->Hook_41F660(1))   // the game screen ends the start pause
         g->M_41F710();
+    w->game_speed_24 *= Env("AOE_TEST_SPEED", 1);
     int n = 0;
     for (t = timeGetTime(); timeGetTime() - t < (unsigned)seconds * 1000; n++) {
         w->Update_0d0();

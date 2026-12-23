@@ -604,7 +604,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 class T58BA90Screen {
 public:
     T58BA90Screen(char* name, char* a, PTRINT b, int c, int d);   // 0x51CFE0
-    char pad_00[PAD(0x840, 2200)];
+    char pad_00[PAD(0x840, 2600)];
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T58BA90World
 MATCH_FUNC(0x58BA90)
@@ -890,9 +890,9 @@ void TRIBE_Command::DoWork_58C3C0(unsigned char* c)
 extern T43EB70 g_unit_grouper_665660;          // unit grouping helper
 extern T6670AC g_order_group_ids_6670ac;
 extern int g_group_order_stamp_669554;              // group order stamp
-class T62AAE0XAct548220 { public: T62AAE0XAct548220(T62AAE0XObj* o, int a); char pad[0x48]; };
-class T62AAE0XAct54C060 { public: T62AAE0XAct54C060(T62AAE0XObj* o, T62AAE0XObj* t, float x, float y, int a); char pad[0x4c]; };
-class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char pad[0x44]; };
+class T62AAE0XAct548220 { public: T62AAE0XAct548220(T62AAE0XObj* o, int a); char pad[PAD(0x48, 112)]; };
+class T62AAE0XAct54C060 { public: T62AAE0XAct54C060(T62AAE0XObj* o, T62AAE0XObj* t, float x, float y, int a); char pad[PAD(0x4c, 112)]; };
+class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char pad[PAD(0x44, 104)]; };
 // Remaining diff: register allocation from the top: the original keeps n in
 // ebx up to the 0x43ECC0 call and starts the group loop counter there; ours
 // spills n after the kind-6 check and hoists `i = 0` into ebx as a zero

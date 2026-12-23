@@ -518,7 +518,7 @@ public:
 class T5377F0Act {
 public:
     T5377F0Act(TRIBE_Building_Object* unit, void* target);
-    char pad_00[0x40];
+    char pad_00[PAD(0x40, 104)];
 };
 struct M5377F0 { char pad_00[PAD(0x1b0, 544)]; unsigned char kind_1b0; };
 

@@ -234,7 +234,7 @@ struct S59B780Tile {        // 0x1C bytes
 // store it at +0x8EE4.
 class TNew599820 {
 public:
-    char pad_00[PAD(0x5720, 22320)];          // guest object size 0x5720
+    char pad_00[PAD(0x5720, 22352)];          // guest object size 0x5720
     TNew599820(int a1);
 };
 
@@ -242,7 +242,7 @@ public:
 // arguments pushed a1,a4,a3,a2) and store it at +0x8EE4.
 class TNew599880 {
 public:
-    char pad_00[PAD(0x5720, 22320)];          // guest object size 0x5720
+    char pad_00[PAD(0x5720, 22352)];          // guest object size 0x5720
     TNew599880(PTRINT p2, PTRINT p3, PTRINT p4, PTRINT p1);
 };
 #undef T59AC20
