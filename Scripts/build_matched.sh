@@ -48,7 +48,7 @@ ir() {
     -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
     -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
     -I"$R/Source/engine-late" \
-    ${SDL3:+-I"$SDL3/include"} \
+    ${SDL3:+-I"$SDL3/include" -I"$SDL3/include/freetype2"} \
     -S -emit-llvm -Xclang -disable-llvm-passes "$1" -o "$2"
 }
 SH
@@ -121,12 +121,13 @@ done
 PLATFORM=""; SDL_LIBS=""
 rm -f "$B"/platform_*.o "$B"/platform_*.ll
 for d in "${SDL3:-}" /opt/homebrew /usr/local /usr; do
-  [ -n "$d" ] && [ -f "$d/include/SDL3/SDL.h" ] && { SDL3=$d; PLATFORM="window video"; break; }
+  [ -n "$d" ] && [ -f "$d/include/SDL3/SDL.h" ] && { SDL3=$d; PLATFORM="window video text"; break; }
 done
 if [ -n "$PLATFORM" ]; then
-  SDL_LIBS="-L$SDL3/lib -lSDL3 -Wl,-rpath,$SDL3/lib"
+  SDL_LIBS="-L$SDL3/lib -lSDL3 -lfreetype -Wl,-rpath,$SDL3/lib"
+  FT_INC="-I$SDL3/include/freetype2"
   for n in $PLATFORM; do
-    if "$CC" -std=c++98 -w -O2 $SEM -I"$R/Source" -I"$SDL3/include" \
+    if "$CC" -std=c++98 -w -O2 $SEM -I"$R/Source" -I"$SDL3/include" $FT_INC \
         -c "$R/Source/platform/$n.cpp" -o "$B/platform_$n.o" 2>"$B/platform_$n.err"; then
       echo "platform $n compiled"
     else

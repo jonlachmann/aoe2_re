@@ -190,9 +190,20 @@ static long GetClipper(Surface* s, void** out)
 }
 static long SetClipper(Surface* s, void* c) { s->clipper = c; return 0; }
 static long SetPalette(Surface*, void*) { return 0; }   // there is one palette
-// Text (GDI) needs a font renderer: until then an area gets no DC and its callers draw none.
-static long SurfaceGetDC(Surface*, int*) { return 1; }
-static long SurfaceReleaseDC(Surface*, int) { return 0; }
+static long SurfaceGetDC(Surface* s, int* dc)
+{
+    PlatformBits b = { s->bits, s->w, s->h, s->pitch };
+    *dc = PlatformOpenDC(b);
+    return 0;
+}
+static long SurfaceReleaseDC(Surface* s, int dc)
+{
+    PlatformCloseDC(dc);
+    if (s == g_primary)
+        Changed();
+    return 0;
+}
+const unsigned char* PlatformPalette() { return &g_palette[0].r; }
 
 static void* g_surface_vt[33];
 
@@ -352,8 +363,9 @@ extern "C" int DeleteObject(int h)
     if (Colour* c = Palette(h)) {
         free(c);
         g_gdi_palettes[h - 0x5000] = 0;
+        return 1;
     }
-    return 1;
+    return PlatformDeleteObject(h);
 }
 extern "C" void* SelectPalette(int, int, int) { return 0; }
 extern "C" unsigned RealizePalette(int) { return 0; }

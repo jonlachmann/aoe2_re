@@ -1243,12 +1243,10 @@ extern void __cdecl Hook_41EA60Ctor(void* p, char* a1);
 // Byte-exact. The SIB operand order of the three table stores ([off+base])
 // depends on the calloc call reading the +0x208 count field rather than a
 // literal 0x24, even though the pushed constants are identical.
-#ifndef MATCHED_NATIVE
 #include "gfx/TDrawArea.hpp"
 struct TFontEntry41E { int font; int aveWidth; int height; };
 extern "C" __declspec(dllimport) int __stdcall SelectObject(PTRINT dc, PTRINT obj);
 extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(PTRINT dc, TTextMetric41E* tm);
-#endif
 
 // 0x420D10 — window child/scroll init. WIP success contract.
 // 0x45EDE0's owner object, shared with Source/gfx/free_gfx.cpp: only the two
@@ -3521,9 +3519,6 @@ int RGE_Base_Game::LoadSounds_41E5D0()
 MATCH_FUNC(0x41E760)
 int RGE_Base_Game::SetupFonts_41E760()
 {
-#ifdef MATCHED_NATIVE
-    return 1;
-#else
     short i;
     TTextMetric41E tm;
     this->fontCount_208 = 0x24;
@@ -3591,7 +3586,6 @@ int RGE_Base_Game::SetupFonts_41E760()
     }
     (((TDrawArea*)this->drawArea_6C))->ReleaseDC_45FEA0(g_str_basegame_setup_fonts_64D8C0);
     return 1;
-#endif
 }
 
 // 0x41EA60 (slot +0xB0) — allocate the 0x7E4 dialog through `new` from the

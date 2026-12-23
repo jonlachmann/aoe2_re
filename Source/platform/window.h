@@ -10,3 +10,10 @@ void PlatformSize(int* w, int* h);
 void PlatformPresent();             // show what changed (video.cpp)
 void PlatformRepaint();             // the window lost its picture: show it again
 void PlatformVideoClosed();         // the renderer is going away
+
+// text.cpp draws on a surface's pixels through a GDI device context
+struct PlatformBits { unsigned char* bits; int w, h, pitch; };
+int PlatformOpenDC(const PlatformBits& s);
+void PlatformCloseDC(int dc);
+bool PlatformDeleteObject(int h);   // a font, pen or region; false if the handle is not one
+const unsigned char* PlatformPalette();   // 256 r, g, b, flags

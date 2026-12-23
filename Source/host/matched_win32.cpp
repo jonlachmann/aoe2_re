@@ -346,3 +346,10 @@ extern "C" int MessageBoxA(int, const char* text, const char* caption, unsigned)
     fprintf(stderr, "native: message box \"%s\": %s\n", caption ? caption : "", text ? text : "");
     return 1;
 }
+extern "C" int MulDiv(int a, int b, int c)   // rounded to nearest, away from zero at half
+{
+    if (!c)
+        return -1;
+    long long p = (long long)a * b, h = (c < 0 ? -(long long)c : c) / 2;
+    return (int)((p < 0 ? p - h : p + h) / c);
+}

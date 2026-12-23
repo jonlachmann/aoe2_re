@@ -41,13 +41,11 @@ public:
     int Setup_4B9B60(PTRINT a1, PTRINT a2, int a3, int a4);
 };
 
-#ifndef MATCHED_NATIVE
 struct TTextMetric41E {
     int height, ascent, descent, intLeading, extLeading, aveWidth, maxWidth,
         weight, overhang, aspX, aspY;
     char first, last, def, brk, italic, under, strike, pitch, charset;
 };
-#endif
 
 class T422340Screen {
 public:
