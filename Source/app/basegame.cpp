@@ -648,7 +648,6 @@ extern "C" int __stdcall Hook_473AE0(int a1, PTRINT a2, char* a3, int a4);   // 
 // 0x41C330 — base game destructor body: save the options to the registry,
 // close the profile log, delete the owned subsystems, restore the screen-saver
 // settings, close the help window and free the DLL / sound tables.
-#ifndef MATCHED_NATIVE
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 class T41C330Del { public: virtual void Del(int flags); };
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
@@ -683,7 +682,7 @@ public:
     short nsnd_78;                // +0x78
     char pad_7a[0x7c - 0x7a];
     T41C330Snd** snd_7c;          // +0x7C
-    char pad_80[0x1b0 - 0x80];
+    char pad_80[PAD(0x1b0 - 0x80, 328)];
     TCommunications_Handler* comm_1b0;        // +0x1B0
     char pad_1b4[0x1c8 - 0x1b4];
     T41C330Del* obj_1c8;          // +0x1C8
@@ -693,9 +692,9 @@ public:
     int mode_1d8;                 // +0x1D8
     char pad_1dc[0x1e8 - 0x1dc];
     T41C330Mouse* mouse_1e8;      // +0x1E8
-    char pad_1ec[0x208 - 0x1ec];
+    char pad_1ec[PAD(0x208 - 0x1ec, 40)];
     short nrec_208;               // +0x208
-    char pad_20a[0x20c - 0x20a];
+    char pad_20a[PAD(0x20c - 0x20a, 6)];
     PTRINT rec_20c;                  // +0x20C 12-byte records {obj, ?, ?}
     char pad_210[0x41c - 0x210];
     RGE_Game_World* world_41c;      // +0x41C
@@ -713,10 +712,7 @@ public:
     void Dtor_41C330();
 };
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
-#endif
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
-#ifndef MATCHED_NATIVE
-#endif
 
 // 0x41CC10 — build an object from a saved file: name under the game
 // directory (config +0xD44), or (a2) from the profile list's current entry;
@@ -2129,7 +2125,6 @@ int RGE_Base_Game::Setup_41BC80()
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 // The +0x20C record loop reads the table through `rp`, a named field pointer
 // declared after mode_1d8: its symbol id (7) makes C2 put the table base first,
 // the original [base+off] SIB order (docs/matching.md, "SIB base/index order").
@@ -2139,7 +2134,7 @@ void V41C330::Dtor_41C330()
     V41C330* v = this;
     char help[0x100];
     char name[260];
-    v->vtbl = (void*)0x61df78;
+    SET_VTABLE(v, 61DF78);
     if (v->map_68)
         v->reg_1d4->WriteInt_4BDF50(1, "Screen Size", v->cfg_24->width_8f4);
     v->reg_1d4->WriteInt_4BDF50(1, "Graphics Detail Level", v->cfg_24->field_8f8);
@@ -2299,7 +2294,6 @@ void V41C330::Dtor_41C330()
         free_5F90B0(v->snd_7c);
     }
 }
-#endif
 
 MATCH_FUNC(0x41C7A0)
 void RGE_Base_Game::Clear_41C7A0()
@@ -3838,13 +3832,13 @@ void RGE_Base_Game::M_41F7F0(TMousePt41F780* pt)
 MATCH_FUNC(0x41F840)
 T41F840Player* RGE_Base_Game::CurrentPlayer_41F840()
 {
-    PTRINT v1 = ((PTRINT)this->world_41C);
-    if (v1) {
-        short count = *(short*)(v1 + 0x48);
+    RGE_Game_World* w = world_41C;
+    if (w) {
+        short count = w->player_count_48;
         if (count >= 1) {
-            short index = *(short*)(v1 + 0x94);
+            short index = w->curr_player_94;
             if (index < count && index >= 0)
-                return *(T41F840Player**)(*(int*)(v1 + 0x4c) + 4 * index);
+                return (T41F840Player*)w->players_4c[index];
         }
     }
     return 0;

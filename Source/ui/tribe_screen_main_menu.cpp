@@ -461,18 +461,14 @@ public:
     virtual long __stdcall FlipToGDISurface_28();
 };
 struct T4F0480Sys {
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 48)];
     T4F0480DD* dd;                // +0x18
-    char pad_1c[0x3c - 0x1c];
+    char pad_1c[PAD(0x3c - 0x1c, 44)];
     unsigned char field_3c;
     unsigned char field_3d;
 };
 struct T4F0480Area {
     T4F0480Sys* sys;
-};
-struct T4F0480Ctl {
-    char pad_00[0x6c];
-    int field_6c;
 };
 
 class T4F0480MP { public: T4F0480MP(); char pad[sizeof(TRIBE_Screen_MP_Setup)]; };          // 0x4F4920
@@ -2595,7 +2591,7 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
         SCREENS->DestroyPanel_49F960("Main Menu");
         break;
     case 7:
-        if (((T4F0480Ctl*)service_list_9e8)->field_6c && !field_c25 && !field_c1c)
+        if (service_list_9e8->active_6c && !field_c25 && !field_c1c)
             HostService_4F1010();
         break;
     case 8:
@@ -2704,6 +2700,10 @@ void TRIBE_Screen_Main_Menu::FillServiceList_4F0D70()
                 sel = i;
         }
     }
+#ifdef MATCHED_NATIVE
+    if (count == 0)   // no DirectPlay: "No multiplayer connections are available.", which selects nothing
+        ((T4F0D70List*)service_list_9e8)->SetText_4BCFE0(0x2592, -1);
+#endif
     if (sel != -1)
     {
         ((T4F0D70List*)service_list_9e8)->SetCurLine_4BCEB0(((T4F0D70List*)service_list_9e8)->FindValue_4BD400(sel));

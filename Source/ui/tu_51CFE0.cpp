@@ -25,9 +25,8 @@ public:
     int M_4A4570(void* parent, P51CFE0** out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
     void Destroy_4A2120(void* slot);
-    char pad_04[0xdc - 4];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0x7e4 - 0xe0];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt62694C_51CFE0 : public B51CFE0 {
 public:

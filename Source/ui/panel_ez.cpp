@@ -334,7 +334,7 @@ public:
     virtual void SetText_FC(char* text, int a2);           // +0xFC
     virtual void s64();
     virtual void SetStringId_104(int id, int a2, int a3);  // +0x104
-    char pad_04[0x6c - 4];
+    char pad_04[PAD(0x6c - 4, 164)];
     int field_6c;                 // +0x6C
 };
 

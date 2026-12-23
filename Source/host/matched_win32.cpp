@@ -330,6 +330,7 @@ extern "C" unsigned long GetCurrentDirectoryA(unsigned long n, char* out)
 // ---- one instance at a time, screen saver: nothing to do
 extern "C" int CreateMutexA(int, int, int) { g_last_error = 0; return 1; }
 extern "C" int ReleaseMutex(int) { return 1; }
+extern "C" void* FindWindowA(const char*, const char*) { return 0; }   // no help program
 extern "C" int SystemParametersInfoA(unsigned action, unsigned, void* out, unsigned)
 {
     if ((action == 0x10 || action == 0x53) && out)   // is a screen saver on?

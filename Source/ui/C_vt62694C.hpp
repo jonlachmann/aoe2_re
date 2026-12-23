@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "ui/C_vt622060.hpp"   // TEasy_Panel
 
 #include "ui/C_TribePopUpHelp.hpp"   // folded: T4A1160, T4A1440
 
@@ -26,7 +27,8 @@ public:
     virtual void slot_81(); virtual void slot_82(); virtual void slot_83();
     virtual void slot_84(); virtual void slot_85();
     virtual void SetChildRect_158(TTextPanel* child, int x, int y, int w, int h);       // +0x158
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
     TTextPanel* text_7e4;          // +0x7E4
     TPanel* rows_7e8[20];     // +0x7E8
     char pad_838[0x840 - 0x838];  // +0x838: sizeof 0x840 (new(0x840) before the ctors 0x51CFE0/0x51D140 in 0x58BA90, 0x5B17D0, 0x5B4420)

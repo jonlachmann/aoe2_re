@@ -130,8 +130,8 @@ char* mbsninc_5FD7A5(const char* s, int n)
     return (char*)s;
 }
 
-// white space as in the C locale; a two-byte character is none
-int __cdecl ismbcspace_5FD716(unsigned int c) { return c == ' ' || (c >= 9 && c <= 13); }
+// white space as in the C locale; 0x8140 is the double-byte space
+int __cdecl ismbcspace_5FD716(unsigned int c) { return c == ' ' || (c >= 9 && c <= 13) || c == 0x8140; }
 
 char* mbschr_5FF4EC(const char* s, unsigned int c)
 {

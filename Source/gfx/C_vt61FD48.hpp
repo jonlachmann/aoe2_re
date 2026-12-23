@@ -28,21 +28,21 @@ public:
     TButtonPanel* checkA_844[8];     // +0x844
     TButtonPanel* checkB_864[8];     // +0x864
     TButtonPanel* to_884[4];         // +0x884 recipient radio buttons (allies, enemies, all, custom)
-    char pad_894[0x898 - 0x894];
+    void* panel_894;            // +0x894
     TButtonPanel* toggle_898;        // +0x898 rows/chat toggle button
     int no_icons_89c;                // +0x89C (no icons when set)
     char pad_8a0[0x8a4 - 0x8a0];
     TEditPanel* edit_8a4;         // +0x8A4 message edit line
-    char pad_8a8[0x8ac - 0x8a8];
+    void* panel_8a8;            // +0x8A8
     TListPanel* chat_8ac;          // +0x8AC chat history
     TPanel* send_8b0;         // +0x8B0 send button
     TPanel* cancel_8b4;       // +0x8B4 cancel button
     TPanel* busy_8b8;         // +0x8B8 (shows the busy cursor, 0x4A61E0)
-    char pad_8bc[0x8c0 - 0x8bc];
+    void* panel_8bc;            // +0x8BC
     TListPanel* taunts_8c0;        // +0x8C0 taunt list
-    char pad_8c4[0x8c8 - 0x8c4];
+    void* panel_8c4;            // +0x8C4
     T44EBB0Shape* shape_8c8;      // +0x8C8 civ icon shape
-    char pad_8cc[0x8d0 - 0x8cc];
+    TShape* shape_8cc;              // +0x8CC
     int players_8d0[8];           // +0x8D0 player id per row (0 = empty)
     int row_y_8f0;                // +0x8F0 row y offset
     int chat_top_8f4;                // +0x8F4 chat top

@@ -1021,25 +1021,6 @@ void __cdecl Hook_41E5D0Ctor(void* p, PTRINT a1, char* a2, int a3)
     ((C_cluster_520720*)p)->M_520720(a1, (PTRINT)(size_t)a2, a3);
 }
 
-// 0x41EA60 — post-screen init. WIP success contract.
-// 0x4B9B30 constructs the 0x7E4 dialog object and installs vtable 0x622F54; its
-// real body is matched in Source/ui/free_ui.cpp, so the stub ctor below only
-// keeps the VC6 EH frame by calling an external hook (the hook is empty here).
-extern void __cdecl Hook_41EA60Ctor(void* p, char* a1);
-T41EA60Dialog::T41EA60Dialog(char* a1)
-{
-    Hook_41EA60Ctor(this, a1);
-}
-void __cdecl Hook_41EA60Ctor(void* p, char* a1)
-{
-    (void)p; (void)a1;
-}
-int T41EA60Dialog::Setup_4B9B60(PTRINT a1, PTRINT a2, int a3, int a4)
-{
-    (void)a1; (void)a2; (void)a3; (void)a4;
-    return 1;
-}
-
 // Minimal shapes of the shared owner classes whose matched methods are called
 // from 0x41EA60: the 0x49F770 registration manager (the 0x422420 +0x420
 // marker is RGE_Base_Game::Mark_422420).
