@@ -523,25 +523,9 @@ TRIBE_Master_Building_Object* TRIBE_Master_Building_Object::Clone_596F50()
 }
 #endif
 
-// WIP (240 diff lines): frame/register layout. The original keeps the frame
-// in ebx and `this` in ebp (saved at [esp+0x20]), reuses the dead frame
-// param's home as the part-offset induction variable and a1's for -h; ours
-// spills the frame and gets a 0x24 frame. Same shape as base 0x47AC40 (WIP).
-// W9-4: ralog: this prio 43 (ebx) beats f 32, so f lives in memory and the
-// frame param's home can't be reused; `f = frame - 1` arm, no s local in the
-// loop: unchanged (233). Original also spills this around the part loop.
-// WIP: 154 instructions differ (was 183; permute: if_negate_swap f branch, --f pre, inlined h=radius_y_38 reads, reordered nh/nw decls; cleaned blank line and formatting/parens). Left: register/scheduling differences.
-// logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x14 vs ours 0x24)
-// slots 2026-12-18: frame fixed (0x14): the outline shorts x0..y3 in their own
-// block let n/save/i share their slots, frame home reused for the part offset
-// (153 -> 147). Left: f must outrank this (orig f ebx, this ebp split around the
-// part-loop call; ralog f 34 vs this 79); f-form variants, float w/h locals: no gain.
-// 2026-12-21 (wave 6, 147 -> 130): the Draw x written `p->dx_8 + sx` at both argument slots (no x local;
-// greedy unname sweep).
-// 2026-12-23 (wave 11, 130 -> 74): no spr/s sprite locals, x and y named, w/h loaded first with -w/-h written
-// inline at the calls: the whole outline tail now matches. Left: f (ralog prio 32)
-// must be coloured before this (43); f forms, frame reuse, inline outline helper, sprite reference: no change.
-WIP_FUNC(0x596FC0)
+// 2026-12-23 wave 11 (130 -> 0): p->dx_8 read into a local before the draw key is stored; that extra live value lifts f over
+// this in the colouring order.
+MATCH_FUNC(0x596FC0)
 void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
                              int outline, unsigned char color)
 {
@@ -568,9 +552,10 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
                 int dy = p->dy_a;
                 if (!dy)
                     continue;
+                int dx = p->dx_8;
                 g_shape_draw_key_7407a0 = save + dy;
-                int x = p->dx_8 + sx;
                 int y = dy + sy;
+                int x = dx + sx;
                 p->sprite_4->Draw_525D20(f, a6, x, y, x, y, pal, area, 10);
             }
             g_shape_draw_key_7407a0 = save;
