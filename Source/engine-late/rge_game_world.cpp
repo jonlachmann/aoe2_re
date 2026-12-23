@@ -836,12 +836,6 @@ extern int g_664540;
 // TranslateMessageA + DispatchMessageA; idle path drives the +0xD0 slot, the
 // message path the +0xCC slot, and WM_QUIT clears the 0x6645C8 latch. It
 // returns the MSG wParam left in the block.
-// Native/guest behaviour for the +0x1B0 subobject's aliveness probe.
-int T41B0::IsPaused_42D210()
-{
-    return 1;
-}
-
 // 0x41CF70 (slot +0x04) — the menu message pump. The original reads the
 // 0x61C2DC/0x61C2E0 dispatch/translate slots into ebp/edi, keeps a seven-dword
 // message block in the local frame, handles the 0x664544 hold byte and the
