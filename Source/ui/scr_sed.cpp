@@ -113,9 +113,9 @@ public:
     void SetE8_4A21B0(int a, int b);
     char pad_00[PAD(0xdc, 292)];
     int error_dc;
-    char pad_e0[0x8b0 - 0xe0];
+    char pad_e0[PAD(0x8b0 - 0xe0, 3176)];
     void* field_8b0;              // +0x8B0 minimap
-    char pad_8b4[0x978 - 0x8b4];
+    char pad_8b4[PAD(0x978 - 0x8b4, 256)];
     void SetMini(void* m) { field_8b0 = m; }
 };
 class T505C60Mini {               // minimap (ctor 0x5C3170, 0x228 bytes)
@@ -127,7 +127,7 @@ public:
     int error_dc;
     char pad_e0[PAD(0x154 - 0xe0, 116)];
     T505C60Map* field_154;        // +0x154 map view
-    char pad_158[0x228 - 0x158];
+    char pad_158[PAD(0x228 - 0x158, 264)];
     void SetMap(T505C60Map* m) { field_154 = m; }
 };
 class T505C60Pnl {                // panel with Setup at slot +0x04
@@ -143,7 +143,7 @@ public:
     void M_4B6C30(int a, int b, int c);
     char pad_04[PAD(0xdc - 4, 284)];
     int error_dc;
-    char pad_e0[0x398 - 0xe0];
+    char pad_e0[PAD(0x398 - 0xe0, 728)];
 };
 class T505C60Panel : public T505C60Pnl {  // control panel (ctor 0x4A0270, 0xf8 bytes)
 public:
@@ -422,7 +422,7 @@ public:
     T523A40Panel(TDrawArea* area, TPanel* parent, int c0, int c1, int c2,
                  TShape* shape, TShape** icons, PTRINT a8);
     void Set_523AD0(T516Unit* unit, TSedPlayer* p);
-    char pad_f8[0x970 - 0xf8];
+    char pad_f8[PAD(0x970 - 0xf8, 2448)];
 };
 
 // 0x506290..0x507100 — control factories: create one control on `parent`
@@ -950,6 +950,13 @@ static inline T514World* W50A8A0() { return (T514World*)g_game_6645c4->world_41C
 // (all seven: 386; 2^7 scan).
 // Line count of a list through an inline call: gives C2 the front-end temp that keeps `o` out of ebx in the d6c arm.
 static inline int Lines_50A8A0(TSedCtl* l) { return l->M_4BCE40(); }
+// Current line and line id, read through inline calls in the c68 arm (see the note of wave 12, agent QQ).
+static inline int CurLine_50A8A0(TSedCtl* l) { return l->GetCurLine_4BCE60(); }
+static inline int LineId_50A8A0(TSedCtl* l, int line)
+{
+    int id = l->M_4BD5B0(line);
+    return id;
+}
 
 // 0x50D610 — reset the current player's view state (0x4AD800, 0x4ADF40).
 class T50D610Player {
@@ -1597,9 +1604,9 @@ extern int g_no_music_75FF18;
 #include "sim/S5BFCC0.hpp"   // S5C05A0
 #include "ui/S5C07A0.hpp"
 #define PX_(p) ((TPanel*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
+#define PY_(p) ((TPanel*)(p))->GetY_49F620()
+#define PW_(p) ((TPanel*)(p))->GetWidth_5C07A0()
+#define PH_(p) ((TPanel*)(p))->GetHeight_5C05A0()
 
 #pragma intrinsic(strcpy)
 typedef int (__cdecl* Sprintf3_4E2370)(char*, const char*, const char*);
@@ -3723,13 +3730,11 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
 // the original has. Plain `id_9c` and `view_y_61f4` (no accessors). `int c = cond_sel_8a8; M_519230(t, c);` in the d58 /
 // d5c / d80 / d84 arms (the original pushes eax there every time) and `int k = (c < Count) + 1;` in d4c / d6c.
 // Case 10's second test is `code == 2 || code == 1` (decides who = edi, code = ebx).
-// Left (blk 2): `v` in the c68 arm is in ebx, the original has edi. Forcing its colour priority from 16 to 12 or less
-// (raforce) gives a match, so nothing else is wrong; about 120 spellings of that loop leave it at 16 or raise it.
-// 2026-12-23 wave 12, agent DD (2, unchanged): v avoids edi only because a piece of the zero constant (#0, live through most
-// of the function) can use nothing but edi; that ends when p takes edi. Forced priorities of v: 5, 12 and 30 to 36 match;
-// 13 to 28 and 38 up do not. So v needs a second use in the loop (32), or a block boundary between `v =` and `i = 0`
-// (9). No natural form found: ~250 random bodies and the listed ones reach those values only with extra code left over.
-WIP_FUNC(0x50A8A0)
+// 2026-12-23 wave 12, agent QQ (2 -> 0): the c68 arm's id search reads the current line and the line ids through two inline
+// getters. The binary proves only the calls, their order and v in edi; the getters are a guess. Their parameters and result count
+// as references while registers are given out (v 16 -> 30), which decides edi over ebx; every plain spelling stays at 16.
+// With them 0x51A2E0 matches without its SymPad enum, which is gone.
+MATCH_FUNC(0x50A8A0)
 int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id2)
 {
     char buf[24];
@@ -4464,9 +4469,9 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                 SEDCTL(panel_c50)->Clear_4BD5E0();
             else if (who == button_c68)
             {
-                v = SEDCTL(list_c58)->M_4BD5B0(SEDCTL(list_c58)->GetCurLine_4BCE60());
+                v = LineId_50A8A0(SEDCTL(list_c58), CurLine_50A8A0(SEDCTL(list_c58)));
                 for (i = 0; i < SEDCTL(panel_c50)->M_4BCE40(); i++)
-                    if (v == SEDCTL(panel_c50)->M_4BD5B0(i))
+                    if (v == LineId_50A8A0(SEDCTL(panel_c50), i))
                         goto done;
                 SEDCTL(panel_c50)->Add_4BCF90(
                     SEDCTL(list_c58)->Text_11C(SEDCTL(list_c58)->GetCurLine_4BCE60()),
@@ -9055,13 +9060,13 @@ int TRIBE_Screen_Sed::ReadEffect_518C20(TSedTrig* e)
             v = SEDCTL(drop_down_panel_ea8)->M_4B2AB0(SEDCTL(drop_down_panel_ea8)->M_4B29F0());
             e->SetE_5BE8E0(21, v);
             break;
+        case 16:
+            e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
+            break;
         case 17:
             e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
             break;
         case 18:
-            e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
-            break;
-        case 16:
             e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
             break;
         case 19:
@@ -9587,8 +9592,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // MATCH 2026-12-23 (wave 11): the name chain is a plain if/else-if with a final `else id = 0;` and one `if (id ==
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
-// SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
+enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

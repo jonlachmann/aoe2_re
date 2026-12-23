@@ -452,7 +452,7 @@ class Player55F1B0 { public: char pad_00[PAD(0xf0, 256)]; Types55F1B0* f0f0; Rec
 class Node55F200 {
 public:
     Node55F200(float x, float y, float z, float a4, float a5, float a6, int type, char* name);
-    char pad_00[0x80];
+    char pad_00[PAD(0x80, 144)];
 };
 class Unit55F200 {
 public:

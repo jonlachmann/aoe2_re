@@ -16,7 +16,7 @@ public:
     void SetRect_522FF0(int l, PTRINT t, int r, PTRINT b);
     void ClipSpan_5230F0(int l, int r, PTRINT y);
     void Line_5235A0(int x0, int y0, int x1, int y1);
-    void Span_5234B0(int a1, PTRINT a2, int a3, int a4, int a5);
+    void Span_5234B0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     void Line_523700(PTRINT a1, int x, int y);
     void Over_523750(PTRINT a1, int x, int y);
     void Merge_5239A0(V5D_Clip* a, V5D_Clip* b);

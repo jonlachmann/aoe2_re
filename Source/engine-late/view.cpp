@@ -252,13 +252,6 @@ extern int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px,
 // 9 = slot +0x108 drag. 7/8/edge warp the cursor back (ClientToScreen +
 // SetCursorPos) once it is 8 px from +0xC8/+0xCC. Returns 1 (and redraws)
 // when the view centre moved.
-// WIP (1664 B, size matches; 319 diff lines): (1) block layout: the original
-// places the view-centre compare right after case 6 (case 8 jumps back into
-// it) and gives the default arm its own copy at the end; ours has one copy at
-// the end. Per-case copies are not cross-jumped (VC6 interleaves case 6's
-// stores with the world load), goto labels move the block after case 8.
-// (2) drag_x (+0x170) read at entry stays in edx until the default edge test
-// in the original; ours spills it (frame 0x28 vs 0x24).
 struct ViewPOINT { int x; int y; };
 extern "C" int __cdecl abs(int);
 #include "app/C_vt61DDB0.hpp"
@@ -349,8 +342,6 @@ extern "C" void __cdecl sub_61B1E0(PTRINT a1, int a2, int a3, int a4, int a5, in
 #include "engine-late/V5D_AnimNode.hpp"
 #include "engine-late/V5D_Objs.hpp"
 #include "engine-late/V5D_Game.hpp"
-#include "engine-late/V5D_Obj.hpp"
-#include "engine-late/V5D_ObjNode.hpp"
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/V5D_Pick.hpp"
@@ -2754,7 +2745,8 @@ int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* 
     int max_y = 0;
     ViewObject* prev = 0;
     ViewObject* best = 0;
-    int ra, rb;
+    int ra;
+    struct S4AF060Pair* rb;
     unsigned char result;
     short i;
 
@@ -3352,11 +3344,11 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
         }
     }
 
-    V5D_ObjNode* on;
-    for (on = this->f58; on; on = on->next) {
-        V5D_Obj* o = on->obj;
-        if (o->f6c && o->f38) {
-            o->GetRect_C8(&rc);
+    T4A2280Node* on;
+    for (on = this->first_child_58; on; on = on->next_8) {
+        TPanel* o = on->panel_0;
+        if (o->active_6c && o->need_redraw_38) {
+            o->GetRect_C8((int*)&rc);
             int l = rc.left - dx;
             int t = rc.top - dy;
             int rr = rc.right - dx;
@@ -3365,7 +3357,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                 l = 0;
             if (t < 0)
                 t = 0;
-            V5D_Node* nn = this->draw_list_34c->Add_5DC8F0(3, b, l, t, rr, b, 0, 0, 0, 0, 0x1e, o->fe4, 0);
+            V5D_Node* nn = this->draw_list_34c->Add_5DC8F0(3, b, l, t, rr, b, 0, 0, 0, 0, 0x1e, o->field_e4, 0);
             if (nn) {
                 V5D_Node* tail = this->draw_list_34c->f60[30];
                 if (!tail)
@@ -3674,20 +3666,14 @@ int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char e
     return (&span_set)[r];
 }
 
-// 2026-12-23 wave 12 (blk 254 -> 122 -> 92): blind rewrite. No behaviour difference between the old body and the original.
-// The four dead stores to [ebp-0x2c] (no volatile any more) are one variable tested through an inline helper whose arms
-// all return 0: the tests go only after register allocation, as in 0x4C56B0. Helper, name and `cnt = 1` are a guess, only
-// the four values are in the binary. The edge byte is widened to an int before the 0xff test (`int m`), which gives the
-// mask loop and the blend calls; the phase is a local computed before `if (found)`.
+// 2026-12-23 wave 12 (254 -> 0). What the code needs, beyond the plain reading:
+// - Elevation cases 1..4 and 9..12 are written out separately; C2 merges them after register allocation, but the copies count for
+//   the priority of `kind`. With them the plain dedupe loop is exact.
+// - `frame` is one variable for the blend part and the elevation part (first reference before `src`: `[edx+eax]`).
+// - The four dead stores to [ebp-0x2c] are four separate values, here the parameter of an inline helper whose arms all return 0;
+//   the tests go only after register allocation, as in 0x4C56B0. One variable for all four gets another frame slot. The helper
+//   and its name are a guess: only the four values are in the binary.
 // `stack` is not initialised: with no neighbour of a higher priority the original also reads two unset entries.
-// Left:
-// - The dedupe loop. The original keeps `cnt` in edx inside the inner loop, &out[cnt - 1] in memory, and counts cnt down
-//   before j. Written that way (`out[j] = out[cnt - 1]; cnt--; j--;`), or with cnt-- before j-- in each arm, `cnt` takes
-//   edx for all of part 2 and `kind` loses ebx (blk 262 and up). With `j--` in both arms the rest of part 2 is exact.
-//   10,000 combinations of loop, test and tail spellings give nothing between the two.
-// - bt: the original loads the int and masks it (`mov ebx,[eax]; and ebx,0xff`); `stack[best] & 0xff` gives that code
-//   but costs the registers of part 2.
-// - One operand order (`[edx+eax]`) where the data offset is read, and the order of the stack slots.
 static inline int OffMap_5D8B30(int v)
 {
     if (v != 0) {
@@ -3698,7 +3684,7 @@ static inline int OffMap_5D8B30(int v)
     return 0;
 }
 
-WIP_FUNC(0x5D8B30)
+MATCH_FUNC(0x5D8B30)
 int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
                                  unsigned char vis, int fog, int lit)
 {
@@ -3706,6 +3692,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
     unsigned char* out[16];
     int stack[10];
     int cnt;
+    int frame;
     unsigned char flags = tile->ba;
     int drawn = 0;
     TShape* shape = 0;
@@ -3745,6 +3732,10 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             } else
                 heights[k] = 0;
         }
+#ifdef MATCHED_NATIVE
+        if (n < 1)      // no higher neighbour left: the original reads unset stack entries here; blend with itself
+            stack[0] = stack[1] = (prio << 8) + t;
+#endif
         if (n < 1)
             n = 2 - n;
         for (int i = 0; i < n; i++) {
@@ -3757,7 +3748,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                 }
             }
             int bits = 0;
-            int bt = (unsigned char)stack[best];
+            int bt = stack[best] & 0xff;
             for (int k = 0; k < 8; k++) {
                 int nx = g_terrain_neighbours_65e4d8[k].dx + c;
                 int ny = g_terrain_neighbours_65e4d8[k].dy + r;
@@ -3779,7 +3770,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                 af = 0;
             }
             TShape* b = map->terrains[bt].pic;
-            int bf = Frame_5DA280(bt, 0, c, r);
+            frame = Frame_5DA280(bt, 0, c, r);
             int mode = g_terrain_blend_table_65e474[map->terrains[t].btype][map->terrains[bt].btype];
             int found = 0;
             for (int e = 0; e < 4; e++) {
@@ -3791,15 +3782,14 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             }
             int phase = (r + c) & 3;
             if (found)
-                Blend_5D3320(shape, 0, a, af, b, bf, bits, mode, phase);
+                Blend_5D3320(shape, 0, a, af, b, frame, bits, mode, phase);
             else
-                Blend_5D3170(shape, 0, a, af, b, bf, bits, mode, phase);
+                Blend_5D3170(shape, 0, a, af, b, frame, bits, mode, phase);
             stack[best] = 0x7fffffff;
         }
     }
     if (tile->terrain && !tile->pic) {
         TShape* src = shape;
-        int frame;
         if (!src) {
             src = map->terrains[terrain].pic;
             frame = Frame_5DA280(terrain, 0, c, r);
@@ -3811,19 +3801,14 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
         cnt = 0;
         if (g_terrain_draw_mode_65e3c0 >= 2) {
             if (tile->terrain) {
-                int v;
-                v = r + g_terrain_height_offsets_65e3ec[tile->terrain].b;
-                if (OffMap_5D8B30(v))
-                    cnt = 1;
-                v = c + g_terrain_height_offsets_65e3ec[tile->terrain].a;
-                if (OffMap_5D8B30(v))
-                    cnt = 1;
-                v = r - g_terrain_height_offsets_65e3ec[tile->terrain].b;
-                if (OffMap_5D8B30(v))
-                    cnt = 1;
-                v = c - g_terrain_height_offsets_65e3ec[tile->terrain].a;
-                if (OffMap_5D8B30(v))
-                    cnt = 1;
+                if (OffMap_5D8B30(r + g_terrain_height_offsets_65e3ec[tile->terrain].b))
+                    return 0;
+                if (OffMap_5D8B30(c + g_terrain_height_offsets_65e3ec[tile->terrain].a))
+                    return 0;
+                if (OffMap_5D8B30(r - g_terrain_height_offsets_65e3ec[tile->terrain].b))
+                    return 0;
+                if (OffMap_5D8B30(c - g_terrain_height_offsets_65e3ec[tile->terrain].a))
+                    return 0;
             }
             for (int k = 0; k < 8; k++) {
                 int nx = g_terrain_neighbours_65e4d8[k].dx + c;
@@ -3835,29 +3820,80 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             }
             switch (tile->terrain) {
                 case 0:
-                INT3
-                break;
-                case 5: kind = 0; Elev_5DB780(heights, out, &cnt); break;
-                case 6: kind = 0; Elev_5DB920(heights, out, &cnt); break;
-                case 7: kind = 1; Elev_5DBAD0(heights, out, &cnt); break;
-                case 8: kind = 1; Elev_5DBC70(heights, out, &cnt); break;
-                case 1: case 9: kind = 2; Elev_5DB280(heights, out, &cnt); break;
-                case 2: case 10: kind = 2; Elev_5DB400(heights, out, &cnt); break;
-                case 3: case 11: kind = 0; Elev_5DB580(heights, out, &cnt); break;
-                case 4: case 12: kind = 1; Elev_5DB680(heights, out, &cnt); break;
-                case 13: kind = 3; Elev_5DBDF0(heights, out, &cnt); break;
-                case 14: kind = 3; Elev_5DBF90(heights, out, &cnt); break;
-                case 15: kind = 1; Elev_5DC0F0(heights, out, &cnt); break;
-                case 16: kind = 0; Elev_5DC270(heights, out, &cnt); break;
+                    INT3
+                    break;
+                case 1:
+                    kind = 2;
+                    Elev_5DB280(heights, out, &cnt);
+                    break;
+                case 2:
+                    kind = 2;
+                    Elev_5DB400(heights, out, &cnt);
+                    break;
+                case 3:
+                    kind = 0;
+                    Elev_5DB580(heights, out, &cnt);
+                    break;
+                case 4:
+                    kind = 1;
+                    Elev_5DB680(heights, out, &cnt);
+                    break;
+                case 5:
+                    kind = 0;
+                    Elev_5DB780(heights, out, &cnt);
+                    break;
+                case 6:
+                    kind = 0;
+                    Elev_5DB920(heights, out, &cnt);
+                    break;
+                case 7:
+                    kind = 1;
+                    Elev_5DBAD0(heights, out, &cnt);
+                    break;
+                case 8:
+                    kind = 1;
+                    Elev_5DBC70(heights, out, &cnt);
+                    break;
+                case 9:
+                    kind = 2;
+                    Elev_5DB280(heights, out, &cnt);
+                    break;
+                case 10:
+                    kind = 2;
+                    Elev_5DB400(heights, out, &cnt);
+                    break;
+                case 11:
+                    kind = 0;
+                    Elev_5DB580(heights, out, &cnt);
+                    break;
+                case 12:
+                    kind = 1;
+                    Elev_5DB680(heights, out, &cnt);
+                    break;
+                case 13:
+                    kind = 3;
+                    Elev_5DBDF0(heights, out, &cnt);
+                    break;
+                case 14:
+                    kind = 3;
+                    Elev_5DBF90(heights, out, &cnt);
+                    break;
+                case 15:
+                    kind = 1;
+                    Elev_5DC0F0(heights, out, &cnt);
+                    break;
+                case 16:
+                    kind = 0;
+                    Elev_5DC270(heights, out, &cnt);
+                    break;
             }
             for (int i = 0; i < cnt - 1; i++) {
                 for (int j = i + 1; j < cnt; j++) {
                     if (out[i] == out[j]) {
                         if (j < cnt - 1)
-                            out[j--] = out[cnt - 1];
-                        else
-                            j--;
+                            out[j] = out[cnt - 1];
                         cnt--;
+                        j--;
                     }
                 }
             }
@@ -3879,14 +3915,14 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             flags |= 0x81;
     }
     TShape* pic = tile->pic;
-    int frame;
+    int pic_frame;
     if (!pic) {
         pic = map->terrains[terrain].pic;
-        frame = Frame_5DA280(terrain, tile->terrain, c, r);
+        pic_frame = Frame_5DA280(terrain, tile->terrain, c, r);
     } else
-        frame = 0;
-    if (pic && frame != -1) {
-        DrawShape_5D9410(x, y, pic, frame, vis, flags, fog, lit);
+        pic_frame = 0;
+    if (pic && pic_frame != -1) {
+        DrawShape_5D9410(x, y, pic, pic_frame, vis, flags, fog, lit);
         drawn = 1;
     }
     if (map->drop_tile_cache_9038)
@@ -4106,33 +4142,10 @@ int RGE_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, i
 // the best level (then highest prio) is kept. Hits go into four prio-sorted
 // lists (nodes from the +0x310 pools, 64 per level), then are flattened into
 // 0x771F08[64]; returns the count (64 when full).
-// Remaining diff: the 16 list/pool-clear stores use one zero register (edx)
-// that VC6 keeps live into the object loop (`cmp esi,edx` instead of
-// `test esi,esi`); the original clears with two zero registers (ecx for
-// head/spare, edx for tail/hit_used) and no zero across the loop. Moving
-// `x -= clip_left` above the clears fixes the loop but not the split.
-// Also tried (no change): chained `spare[k] = tail[k] = 0`, a `ViewHit* nil`
-// local for the pointer clears; a k-loop clear stays a loop (worse).
-// Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// blk-near 2026-12-18: 13 tries + cached guided_search (no improvement), best blk 37 (baseline), no drop.
-// Tried clears grouped (41), interleaved per level (46), x before clears (66), x between clear groups (37), split count init (37),
-// swap count/found_level decl (39), scoped zero local (37), flatten direct count (44), hu pointer local (37), hoist count_s1 decl (37),
-// layers pointer local (37), hoist count_s1 init (37), return count_s1 directly (37); guided_search 37 -> 37.
-// 2026-12-23 (wave 11, 37 -> 2): the clears are four `for (k = 1; k <= 4; k++) a[k] = 0;` loops (C2 unrolls each like
-// a memset, one zero register per pair) in the order spare, tail, head, hit_used, after x -= rect_l_90; count without
-// a copy. Left: the layer loop's exit reloads `this` before count (the original count first).
-// 2026-12-23 wave 11 (2): joint search over 14 spots and 10 more in pairs (loop counters, exits, guards): 2.
-// 2026-12-23 wave 11, second pass (2): joint search (286 variants: declaration order, count / found_level init, guards, loop
-// forms, pool addressing, count++ forms): 2.
-// 2026-12-23 wave 12, J (2): about 10000 joint bodies, no gain; queued-shape +0x14 / +0x18 as int x / y (as 0x5DC6D0 stores them): 2.
-// Left: the reloads at the layer loop's exit come out in live-range heap order (row, lo, this, count; original count, this), so
-// the original has another number of live ranges earlier. Ablation flips it from many unrelated statements.
-// 2026-12-23 wave 12, L (2): only live-range ids are left: with `this`'s web given the next free id (31 for 19) in C2 the function is exact.
-// Needed: one web more, or one freed id less, before the split round that makes this / count. Extra symbols at any statement
-// and reads through inlines (sets of 1-8): 2.
-// 2026-12-23 wave 12, BB (2): about 35000 more bodies (unlink / insert / find / new node / clamp / rect tests as inlines, exits, clear
-// loops): 2. `k <= 4` in the id search gives the original's reload order but compares with 4; the original has `cmp edx,5`.
-WIP_FUNC(0x5D9B00)
+// 2026-12-23 wave 12, LL (2 -> 0): the new node's pool counter is used through a pointer (`int* up = &hit_used[level]`), as the list
+// head is through `p`. Same instructions, but C2 numbers its live ranges differently, which decides the order of the reloads at
+// the layer loop's exit (count before `this`).
+MATCH_FUNC(0x5D9B00)
 int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {
     int found_level = 0;
@@ -4247,11 +4260,12 @@ int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level,
                 spare[level] = n->next;
             else
             {
-                int used = hit_used[level];
+                int* up = &hit_used[level];
+                int used = *up;
                 if (used == 64)
                     continue;
                 n = &hit_pool[level][used];
-                hit_used[level] = used + 1;
+                *up = used + 1;
             }
             n->id = id;
             n->level = (short)level;
@@ -4588,22 +4602,20 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
     return result;
 }
 
-// 2026-12-23 wave 12, FF (17, one allocator priority left): no slot pointer any more. The source is right down to one priority: with drag_x's live
-// range forced to 13..15 (it has 5; edge has 15), or the world pointer's piece forced to 4 or less (it has 12), VC6 gives the original byte for
-// byte. What did it:
+// 2026-12-23 wave 12, FF: what brought the body from 77 to 17:
 //  - the default arm stands before case 8 (any place before it): its `return 0` then merges into the switch join's (the last `jne` goes back to 0x5DA913);
 //  - the whole body sits in `if (x != drag_x || y != drag_y) { .. } return 0;`: the entry keeps its own `return 0` copy;
-//  - the cursor warps set pt.x before pt.y: down_y_cc is live when down_x_c8 gets its register, which is the round-robin step that was missing.
-// Left: world's piece (entry to the first scroll) is coloured before drag_x and takes edx. Priority = sum over blocks of N * refs * 2, N = ranges
-// referenced in the block, constants included; drag_x needs +8 (e.g. one more reference in the first edge block) or world -8 (e.g. one reference less
-// at the entry, or a block border between the vx / vy reads and the switch). About 6000 combinations of code-neutral spellings leave 5 / 12.
-// Older results: a `ViewWorld** pw = &world` slot pointer in the default arm gave 11, but nothing in the binary stands for it.
-WIP_FUNC(0x5DA7F0)
+//  - the cursor warps set pt.x before pt.y: down_y_cc is live when down_x_c8 gets its register.
+// 2026-12-23 wave 12, OO (17 -> 0): the view centre at the entry is read through a reference to the world pointer (as in 0x488930). That read is
+// a value of its own, so the default arm's first scroll loads the pointer again and drag_x keeps edx. An inline helper with the pointer as a
+// reference parameter gives the same code; a reference to the object, to the floats, or a pointer copy does not.
+MATCH_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
     if (x != drag_x_170 || y != drag_y_174) {
-        float vx = world->view_x;
-        float vy = world->view_y;
+        ViewWorld*& w = world;
+        float vx = w->view_x;
+        float vy = w->view_y;
         int d;
         ViewPick pick;
         ViewPOINT pt;
@@ -4678,7 +4690,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             if (edge) {
                 if (abs(y - down_y_cc) > 8 || abs(x - down_x_c8) > 8) {
                     pt.x = down_x_c8;
-                pt.y = down_y_cc;
+                    pt.y = down_y_cc;
                     ClientToScreen(render_area_20->Wnd_4, &pt);
                     SetCursorPos(pt.x, pt.y);
                     drag_x_170 = down_x_c8;

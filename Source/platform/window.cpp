@@ -632,11 +632,20 @@ static void Pump()
     Script();
     if (g_on_idle)
         g_on_idle();
-    // for automated runs: AOE_QUIT_AFTER=SECONDS closes the window as its close button would
+    // for automated runs: AOE_QUIT_AFTER=SECONDS closes the window as its close button would. During a
+    // game that only asks whether to quit: a second later the window goes without an answer.
     static const char* quit = SDL_getenv("AOE_QUIT_AFTER");
-    if (quit && g_main && SDL_GetTicks() >= SDL_strtod(quit, 0) * 1000) {
-        quit = 0;
-        Post(g_main, WM_CLOSE, 0, 0);
+    static double quit_at = quit ? SDL_strtod(quit, 0) * 1000 : 0;
+    static int quit_step = quit ? 1 : 0;
+    if (quit_step && g_main && SDL_GetTicks() >= quit_at) {
+        if (quit_step == 1) {
+            Post(g_main, WM_CLOSE, 0, 0);
+            quit_at = (double)SDL_GetTicks() + 1000;
+            quit_step = 2;
+        } else {
+            quit_step = 0;
+            DestroyWindow(g_main);
+        }
     }
     SDL_Event e;
     while (SDL_PollEvent(&e))

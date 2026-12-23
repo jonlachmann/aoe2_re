@@ -103,7 +103,7 @@ class T54B2B0Move3 {
 public:
     T54B2B0Move3(RGE_Action_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 #undef T54B2B0_P8
 #undef T54B2B0_P4

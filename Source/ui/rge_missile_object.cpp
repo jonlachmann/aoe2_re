@@ -55,7 +55,7 @@ RGE_Missile_Object* RGE_Missile_Object::D_487950(int flags)
 class T487AA0Master {           // type-60 master record, load ctor 0x476BB0
 public:
     T487AA0Master(int fd, void* t2, void* t3, int load);
-    char body_[0x178];
+    char body_[PAD(0x178, 488)];
 };
 struct T487AA0Tables { char pad_00[PAD(0x3c, 80)]; void* t3c; char pad_40[4]; void* t44; };
 struct T487AA0Owner { char pad_00[PAD(0x8c, 168)]; T487AA0Tables* tables_8c; };

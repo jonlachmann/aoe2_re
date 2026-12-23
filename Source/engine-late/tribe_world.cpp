@@ -45,7 +45,7 @@ class TGaiaPlayer {                                                             
 public:
     TGaiaPlayer(TRIBE_World* w, TWorldEntry* e, int id, char* name, int a5);
     TGaiaPlayer(int fd, TRIBE_World* w, short id);  // 0x5A40D0
-    char pad_00[PAD(0x1ed8, 8184)];
+    char pad_00[PAD(0x1ed8, 8224)];
 };
 class TTribePlayer {                                                                                // 0x59C600
 public:
@@ -684,7 +684,7 @@ extern unsigned char g_75ff35;
 extern int g_notified_d_75fe04[9];
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
 extern int g_have_codec_75ff44, g_65d3e4, g_low_memory_664538;
-extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // animation-name registry
+extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // writes a DRS entry to a file
 
 #ifdef _MSC_VER
 #pragma intrinsic(memset, strcpy)     // these bodies inline memset/strcpy
@@ -1452,7 +1452,7 @@ void TRIBE_World::InitScripts_5C9A50()
 MATCH_FUNC(0x5C9B20)
 void TRIBE_World::Checksum_5C9B20(char* name)
 {
-    void* f = fopen_5FCE01(name, "rb");
+    void* f = fopen_5FCE01(name, "r");
     if (f) {
         unsigned sum = 0;
         unsigned v = 0;
@@ -1464,11 +1464,11 @@ void TRIBE_World::Checksum_5C9B20(char* name)
 }
 
 #pragma intrinsic(memset)
-// 0x5C9B90 — scene helper: register 27 animation-name records through the
-// cdecl 0x4BE650(name, id, tag) writer. VC6 batches the three-argument pops
+// 0x5C9B90 — unpack the 27 AI scripts of the random map player from gamedata.drs
+// ('bina' 0xEA61..0xEA7B) to the data load folder, where the rule parser opens them. VC6 batches the three-argument pops
 // across groups of six calls (0x48) and the final three (0x24).
 MATCH_FUNC(0x5C9B90)
-void T5BB_Scene::RegisterAnims_5C9B90()
+void T5BB_Scene::UnpackScripts_5C9B90()
 {
     sub_4BE650(0x62696e61, 0xea61, g_str_data_load_ai_petersen_rules_65E1B4);
     sub_4BE650(0x62696e61, 0xea62, g_str_data_load_petersen_deathmatc_65E190);
@@ -1500,13 +1500,13 @@ void T5BB_Scene::RegisterAnims_5C9B90()
 }
 
 // 0x5C9DC0 — scene 0x41C hook helper: reset the 0x556D50 dynamic state, run
-// RegisterAnims_5C9B90 (0x5C9B90), then for players 1..count_48 call the 0x48F970
+// UnpackScripts_5C9B90 (0x5C9B90), then for players 1..count_48 call the 0x48F970
 // presence getter and, when it answers nonzero, M_5A19A0 (+0x1068 refresh).
 MATCH_FUNC(0x5C9DC0)
 void T5BB_Scene::ResetScripts_5C9DC0()
 {
     sub_556D50(0, 0, 0);
-    RegisterAnims_5C9B90();
+    UnpackScripts_5C9B90();
     for (int i = 1; i < count_48; i++)
     {
         if (players_4c[i]->Get_48F970() != 0)
@@ -2241,7 +2241,7 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
     if (script_1f8)
         ((T5BB_Scene*)this)->ResetScripts_5C9DC0();
     else if (me)
-        ((T5BB_Scene*)this)->RegisterAnims_5C9B90();
+        ((T5BB_Scene*)this)->UnpackScripts_5C9B90();
     sprintf_5FCE14(spec, "data\\load\\*.per");
     long h = findfirst_5FEB15(spec, &fd);
     int n = 0;

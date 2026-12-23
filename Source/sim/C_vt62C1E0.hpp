@@ -220,8 +220,8 @@ public:
     RGE_Game_World* NewWorld_5B2C60(); // 0x5B2C60 slot +0xC8 override (new 0x2A8 world)
     void Set_5B2CC0(int a, int b); // 0x5B2CC0 slot +0x10 override
     char* Text_5B2F20(int kind, int id, int a3, char* buf, int len); // slot +0x28 override
-    int Get_5B4240();            // 0x5B4240 slot +0x2C override
-    int Get_5B4290();            // 0x5B4290 slot +0x30 override
+    PTRINT Get_5B4240();            // 0x5B4240 slot +0x2C override
+    PTRINT Get_5B4290();            // 0x5B4290 slot +0x30 override
     void M_5B4420(char* text, char* name, int a3, int a4);
     int QuickSave_5B9240();
     void M_5B44D0(int id, char* name, int a3, int a4); // string id -> 0x5B4420

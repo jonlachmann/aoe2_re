@@ -41,14 +41,14 @@ struct S52C470Spr {
     short count_60;               // +0x60
 };
 
-struct C_vt61DA40_UpdOwner;
+class RGE_Master_Static_Object;
 class C_vt61DA40_UpdTgt;
 // vtable 0x61DA40 (was C_vt61DA40)
 class RGE_Animated_Object {
 public:
     void* f_0;  // +0x0 vptr (0x61DA40 family vtable: 265 vcalls through it)
     float f_4;  // +0x4
-    C_vt61DA40_UpdOwner* master_08;               // +0x08 master object (generic pointer in 0x52C610/0x41A060)
+    RGE_Master_Static_Object* master_08;               // +0x08 master object (generic pointer in 0x52C610/0x41A060)
     void* owner_0c;               // +0x0C owner player
     S52C470Spr* sprite_10;         // +0x10 current graphic (facing count at +0x60)
     char pad_14[4];

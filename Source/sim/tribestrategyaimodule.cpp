@@ -25,9 +25,11 @@ typedef int (__cdecl *Sprintf4_629B74)(char*, char*, char*, char*);
 // zeroed shorts/ints at +0x734..+0x73C. Returns this.
 //
 // The EH frame has no state stores: the unwind map holds only the base dtor
-// and the first two lists (states 0..2), i.e. the front end opened states for
-// a dead call in each list's inline ctor that the optimizer then dropped, and
-// the 0x56C630 member ctor is nothrow. Guest-only (base/member ctors carry no
+// and the first two lists (states 0..2): each list's inline ctor takes an initial
+// size, 0 by default, so the optimizer drops its `new` and the state stores but not
+// the states. The home slot of `this` in the funclets ([ebp-0x34]) counts the inlined
+// temporaries: it needs the size ctor and four plain ints at +0x2FC. The 0x56C630
+// member ctor is nothrow. Guest-only (base/member ctors carry no
 // address in their names).
 #include "globals.hpp"
 class B56DEA0 {                  // 0x61D6C8 base module: ctor 0x411980, dtor 0x4119D0
@@ -37,9 +39,8 @@ public:
     void* vtbl_00;
     char pad_04[PAD(0xf0 - 4, 248)];
 };
-struct I4_56DEA0 { int v[4]; I4_56DEA0() { v[0] = -1; v[1] = -1; v[2] = -1; v[3] = -1; } };
 struct L56DEA0 : List55FA40 {
-    L56DEA0() { if (0) free_5F90B0((void*)0); data = 0; count = 0; limit = 0; cap = 0; }
+    L56DEA0(int n = 0) { data = 0; count = 0; limit = 0; cap = 0; if (n > 0) { data = new int[n]; cap = n; } }
     ~L56DEA0();                    // 0x40B4C0
 };
 struct S56DEA0 {
@@ -54,7 +55,10 @@ public:
     char name_f8[0x101];           // +0xF8
     char file_1f9[0x101];          // +0x1F9
     char pad_2fa[2];
-    I4_56DEA0 f2fc;                // +0x2FC
+    int f2fc;                      // +0x2FC
+    int f300;                      // +0x300
+    int f304;                      // +0x304
+    int f308;                      // +0x308
     float f30c[3];                 // +0x30C
     int f318;                      // +0x318
     float f31c[3];                 // +0x31C
@@ -466,7 +470,7 @@ extern List55FA40 g_find_list_751a18;
 
 MATCH_FUNC(0x56DEA0)
 C_vt629B74_56DEA0::C_vt629B74_56DEA0(int a1, int a2)
-    : B56DEA0(a1, a2), ai_f0(0), f0f4(-1), f32c(-1), f330(-1), f334(0)
+    : B56DEA0(a1, a2), ai_f0(0), f0f4(-1), f2fc(-1), f300(-1), f304(-1), f308(-1), f32c(-1), f330(-1), f334(0)
 {
     f30c[0] = -1.0f;
     f30c[1] = -1.0f;

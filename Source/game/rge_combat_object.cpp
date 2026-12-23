@@ -240,7 +240,7 @@ public:
     T401170Task(RGE_Combat_Object* o, RGE_Combat_Object* target, PTRINT a, PTRINT b, int c,
                 float r, float r2, short w, short w2);
     ~T401170Task();
-    char body[0x68];
+    char body[PAD(0x68, 160)];
 };
 
 // 0x4360A0 — move to (x, y, z) (task 0x4012F0, 0x68 bytes) unless the
@@ -251,7 +251,7 @@ public:
     T4012F0Task(RGE_Combat_Object* o, float x, float y, float z, int a, int b, int c,
                 float r, float r2, short w, short w2);
     ~T4012F0Task();
-    char body[0x68];
+    char body[PAD(0x68, 160)];
 };
 
 // 0x436240 — attack unit `id` (task 0x407460, 0x44 bytes) unless that is
@@ -487,19 +487,19 @@ extern float g_save_version_6611fc;                                         // s
 class RGE_Action_Object;
 struct T62A544Unit;
 #define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-AI535EE0(C_vt62A628_588330, PAD(0x1a0, 464), C_vt62A628_588330(PTRINT a, int b))
-AI535EE0(C_vt62A0C0_584C90, PAD(0x1a0, 464), C_vt62A0C0_584C90(PTRINT a, int b))
-AI535EE0(C_vt62A1AC_585DE0, PAD(0x1a0, 464), C_vt62A1AC_585DE0(PTRINT a, int b))
+AI535EE0(C_vt62A628_588330, PAD(0x1a0, 472), C_vt62A628_588330(PTRINT a, int b))
+AI535EE0(C_vt62A0C0_584C90, PAD(0x1a0, 472), C_vt62A0C0_584C90(PTRINT a, int b))
+AI535EE0(C_vt62A1AC_585DE0, PAD(0x1a0, 472), C_vt62A1AC_585DE0(PTRINT a, int b))
 AI535EE0(C_vt629E10_583FA0, PAD(0x1ac, 480), C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
 AI535EE0(C_vt629EF4_584580, PAD(0x1ac, 480), C_vt629EF4_584580(RGE_Action_Object* unit, int b))
 AI535EE0(C_vt629FD8_584870, PAD(0x1a4, 472), C_vt629FD8_584870(PTRINT a, int b))
-AI535EE0(C_vt62A460_587300, PAD(0x1a0, 464), C_vt62A460_587300(PTRINT a, int b))
-AI535EE0(C_vt62A298_586A00, PAD(0x1a0, 464), C_vt62A298_586A00(PTRINT a, int b))
-AI535EE0(C_vt62A37C_586FC0, PAD(0x1a0, 464), C_vt62A37C_586FC0(PTRINT a, int b))
-AI535EE0(C_vt62A70C_5888D0, PAD(0x1a0, 464), C_vt62A70C_5888D0(PTRINT a, int b))
-AI535EE0(C_vt62A8D8_589520, PAD(0x1a0, 464), C_vt62A8D8_589520(PTRINT a, int b))
-AI535EE0(C_vt62A544_5876D0, PAD(0x1a0, 464), C_vt62A544_5876D0(T62A544Unit* unit, int b))
-AI535EE0(C_vt62A7F0_588CF0, PAD(0x1a0, 464), C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
+AI535EE0(C_vt62A460_587300, PAD(0x1a0, 472), C_vt62A460_587300(PTRINT a, int b))
+AI535EE0(C_vt62A298_586A00, PAD(0x1a0, 472), C_vt62A298_586A00(PTRINT a, int b))
+AI535EE0(C_vt62A37C_586FC0, PAD(0x1a0, 472), C_vt62A37C_586FC0(PTRINT a, int b))
+AI535EE0(C_vt62A70C_5888D0, PAD(0x1a0, 472), C_vt62A70C_5888D0(PTRINT a, int b))
+AI535EE0(C_vt62A8D8_589520, PAD(0x1a0, 472), C_vt62A8D8_589520(PTRINT a, int b))
+AI535EE0(C_vt62A544_5876D0, PAD(0x1a0, 472), C_vt62A544_5876D0(T62A544Unit* unit, int b))
+AI535EE0(C_vt62A7F0_588CF0, PAD(0x1a0, 472), C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: VDTOR(Del535EE0); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 
@@ -1103,7 +1103,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, PTRINT a4)
     float pz = t->f154 + world_z_40;
     float h = t->f38;
     float w = t->f34;
-    float r = (float)sqrt((w * w) + h * h) + t->f134 + 0.5f;
+    float r = (float)sqrt((w * w) + h * h) + t->f134 + 6.0f;
     T435170Proj* p = ((T435170Proto**)owner_0c->masters_74)[k]->Make_1C(owner_0c, px, py, pz);
     RGE_Map* map = owner_0c->world_8c->map_34;
     if (y >= 0.0f && x >= 0.0f && map->width > x && map->height > y)
@@ -1463,11 +1463,11 @@ int RGE_Combat_Object::UseUnit_435EB0(int id, int a2)
     if (master_08->cls_16 == 4) {
         PTRINT p;
         if (master_08->task_swap_group_10C == 1) {
-            p = (PTRINT)owner_0c->masters_74[0x14c / 4];
+            p = ((PTRINT*)owner_0c->masters_74)[83];
             if (p)
                 SetType_05C(p);
         } else {
-            p = (PTRINT)owner_0c->masters_74[0x494 / 4];
+            p = ((PTRINT*)owner_0c->masters_74)[293];
             if (p)
                 SetType_05C(p);
         }

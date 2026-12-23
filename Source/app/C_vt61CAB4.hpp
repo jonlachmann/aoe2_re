@@ -65,8 +65,8 @@ public:
 };
 
 class T4029C0 : public TObj405B70 { public: T4029C0(TGame405B70*, TKey405B70*, float, float, float); char pad_[PAD(0x40 - 4, 100)]; };
-class T401170 : public TObj405B70 { public: T401170(TGame405B70*, TSrc405B70*, PTRINT, PTRINT, int, float, int, short, short); char pad_[PAD(0x68 - 4, 152)]; };
-class T4012F0 : public TObj405B70 { public: T4012F0(TGame405B70*, float, float, float, int, int, int, int, int, short, short); char pad_[PAD(0x68 - 4, 152)]; };
+class T401170 : public TObj405B70 { public: T401170(TGame405B70*, TSrc405B70*, PTRINT, PTRINT, int, float, int, short, short); char pad_[PAD(0x68 - 4, 156)]; };
+class T4012F0 : public TObj405B70 { public: T4012F0(TGame405B70*, float, float, float, int, int, int, int, int, short, short); char pad_[PAD(0x68 - 4, 156)]; };
 class T4039E0 : public TObj405B70 { public: T4039E0(TGame405B70*, TKey405B70*, float, float, float); char pad_[PAD(0x40 - 4, 100)]; };
 class T403DE0 : public TObj405B70 { public: T403DE0(TGame405B70*, TKey405B70*, TSrc405B70*); char pad_[PAD(0x54 - 4, 132)]; };
 class T403EF0 : public TObj405B70 { public: T403EF0(TGame405B70*, TKey405B70*, float, float, float); char pad_[PAD(0x54 - 4, 116)]; };

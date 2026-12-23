@@ -78,7 +78,8 @@ struct A40A5E0 {
     int a_04;
     int b_08;
     int c_0c;
-    A40A5E0() : p_00(0), a_04(0), b_08(0), c_0c(0) {}
+    // the size ctor's dropped `new` leaves the unwind entry of the list at +0xF0 (0x40A480)
+    A40A5E0(int n = 0) : p_00(0), a_04(0), b_08(0), c_0c(0) { if (n > 0) { p_00 = new int[n]; c_0c = n; } }
     ~A40A5E0()
     {
         if (p_00) {

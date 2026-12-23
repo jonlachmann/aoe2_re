@@ -200,7 +200,7 @@ void TRIBE_Panel_Time::SetPlayer_5AC660(int mode, int index)
 MATCH_FUNC(0x5AC760)
 int S5AGetBulk::Get_5AC760()
 {
-    return *(int*)((char*)this + 0x104);
+    return *(int*)((char*)this + OFF(TRIBE_Panel_Time, 0x104, 336));
 }
 
 #include "gfx/TDrawArea.hpp"

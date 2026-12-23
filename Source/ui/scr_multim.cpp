@@ -371,7 +371,7 @@ TRIBE_Screen_Multimedia* TRIBE_Screen_Multimedia::D_501100(int flags)
 // C1 symbol-counter pad (docs/matching.md "0x556D50 and the C1 symbol
 // counter"): 26 enumerators (1-3, 11 and 22-30 match) keep the cd/name spill reloads after the CD strcpy swap.
 // Retune after a change to the shared game-object headers.
-enum SymPad_501120 { kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3, kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7, kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11, kSymPad501120_12, kSymPad501120_13, kSymPad501120_14, kSymPad501120_15, kSymPad501120_16, kSymPad501120_17, kSymPad501120_18 };
+enum SymPad_501120 { kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3, kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7, kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11, kSymPad501120_12, kSymPad501120_13, kSymPad501120_14, kSymPad501120_15 };
 MATCH_FUNC(0x501120)
 C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     : B500940("Custom Multimedia Screen")

@@ -190,6 +190,7 @@ extern unsigned char g_color_fill_65e3c8;
 extern int g_group_update_unit_652bb8;
 extern int g_scan_count_66e3f4;
 extern float g_flt_quarter_pi_620b10;
+extern float g_path_leg_threshold_653268;
 void Scan_48BAF0(RGE_Action_Object* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
                  char draw, float scale);
 static inline float Z46B270(const Vector3& v) { return v.z; }
@@ -978,7 +979,7 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
             Vector3 d2;
             d2 = path->At_4A6EE0(ORD->field_18) - POS;
             float dist2 = ((Vec488930&)d2).MagnitudeXZ();
-            if (ORD->kind_0c == 2 && g_use_quadtree_path_64d4e0 == 1 && dist2 > 5.0f) {
+            if (ORD->kind_0c == 2 && g_use_quadtree_path_64d4e0 == 1 && dist2 > g_path_leg_threshold_653268) {
                 C_cluster_483790* pf = ((TUGObj74_46FE80*)World()->obj_74)->Find_487370(nearest_B8->master_08);
                 if (pf) {
                     float tr = 0;

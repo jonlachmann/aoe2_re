@@ -64,7 +64,7 @@ struct SGPlayer {
 
 // Records at this->f1224 (stride 0x28) used by 0x4E68A0.
 struct SRec1224 {
-    int f0;                       // +0x0
+    char* name_0;                 // +0x0 internal name
     short idx_4;                  // +0x4 index into SGPlayer::objs_74
     short f6;                     // +0x6
     short f8;                     // +0x8
@@ -221,7 +221,7 @@ public:
     char pad_74[PAD(0x94 - 0x74, 44)];
     short cur_94;                 // +0x94
     char pad_96[PAD(0x1f4 - 0x96, 442)];
-    struct { struct { int f0; char pad_04[0x2c - 4]; short w2c; char pad_2e[0x44 - 0x2e]; }* recs; }*
+    struct { struct { char* name_0; char pad_04[0x2c - 4]; short w2c; char pad_2e[PAD(0x44 - 0x2e, 22)]; }* recs; }*
         tech_1f4;                 // +0x1F4 tech records (0x4E6C30)
     char pad_1f8[PAD(0x200 - 0x1f8, 16)];
     int f200;                     // +0x200 (0x4E0110)

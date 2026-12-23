@@ -76,11 +76,14 @@ inline void EachRec(Op op, PTRINT fd, void* recs, int n, const char* f, bool loa
 #define WRITE_RECS(fn, fd, p, n, size, f) EachRec(fn, fd, p, n, f, false)
 #define READ_PTRS(fn, fd, p, n) ReadPtrs(fn, fd, p, n)
 #define WRITE_PTRS(fn, fd, p, n) WritePtrs(fn, fd, p, n)
+// READ_INT: a 32-bit number of a file into a pointer-sized variable (an object id until the object is looked up)
+#define READ_INT(fn, fd, v) do { int n_; fn(fd, &n_, 4); (v) = n_; } while (0)
 #else
 #define READ_RECS(fn, fd, p, n, size, f) fn(fd, p, (n) * (size))
 #define WRITE_RECS(fn, fd, p, n, size, f) fn(fd, p, (n) * (size))
 #define READ_PTRS(fn, fd, p, n) fn(fd, p, (n) * 4)
 #define WRITE_PTRS(fn, fd, p, n) fn(fd, p, (n) * 4)
+#define READ_INT(fn, fd, v) fn(fd, &(v), 4)
 #endif
 
 // The debug-build checks that the original kept: `__asm int 3`; and its one `nop` statement.

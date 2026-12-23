@@ -911,9 +911,6 @@ extern int g_664540;
 // host-installed trampoline arrays.
 // MATCH (VC6 branch): real user32 dllimports (VC6 caches Translate/Dispatch in
 // edi/ebp), a typed 7-field MSG, and one natural if / else-if / else loop.
-// NOTE: in a standalone one-function scratch TU this exact body cross-jumps the
-// two Translate/Dispatch tails (240 vs 243 bytes); it only matches in this TU
-// (presumably the in-TU T41B0::M_42D210 body / TU context), so keep it here.
 struct TMsg41CF70 {
     void* hwnd;
     unsigned message;
@@ -1996,7 +1993,7 @@ int RGE_Base_Game::Setup_41BC80()
     this->OnSize_420D10((PTRINT)(PTRINT)this->hwnd_28, 0, 0, 0);
     this->window_active_2C = 1;
     ShowWindow(this->hwnd_28, 5);
-    UpdateWindow(this->hwnd_28);
+    SetFocus(this->hwnd_28);
     M_41F8B0();
     this->timer_id_64 = SetTimer(this->hwnd_28, 1, 0x32, 0);
     v = ((AppView*)this)->M_409A10();

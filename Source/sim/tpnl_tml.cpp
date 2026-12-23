@@ -557,16 +557,12 @@ int TRIBE_Panel_Timeline::SetBackgroundShape_5ADF80(char* name, int a2)
         w_158 = 0;
         h_15a = 0;
     }
-    if (name != 0 && *name != 0 && strcmpi_5FF460(name, ".") != 0) {
+    if (name != 0 && *name != 0 && strcmpi_5FF460(name, "none") != 0) {
         char buf[0x104];
-#ifdef MATCHED_NATIVE
-        sub_5FCE14(buf, "%s", name);   // the original's second format reads an argument it does not pass
-#else
         if (strchr_5FEE50(name, '.') == 0)
-            sub_5FCE14(buf, "%s", name);
+            sub_5FCE14(buf, "%s.shp", name);
         else
-            sub_5FCE14(buf, "%s.%s", name);
-#endif
+            sub_5FCE14(buf, "%s", name);
         shape_154 = new TShape(buf, a2);
     } else if (a2 != -1) {
         shape_154 = new TShape("", a2);
@@ -633,16 +629,12 @@ int TRIBE_Panel_Timeline::SetMarkerShapeX_5AE260(char* name, int a2)
         w_160 = 0;
         h_162 = 0;
     }
-    if (name != 0 && *name != 0 && strcmpi_5FF460(name, ".") != 0) {
+    if (name != 0 && *name != 0 && strcmpi_5FF460(name, "none") != 0) {
         char buf[0x104];
-#ifdef MATCHED_NATIVE
-        sub_5FCE14(buf, "%s", name);   // the original's second format reads an argument it does not pass
-#else
         if (strchr_5FEE50(name, '.') == 0)
-            sub_5FCE14(buf, "%s", name);
+            sub_5FCE14(buf, "%s.shp", name);
         else
-            sub_5FCE14(buf, "%s.%s", name);
-#endif
+            sub_5FCE14(buf, "%s", name);
         shape_15c = new TShape(buf, a2);
     } else if (a2 != -1) {
         shape_15c = new TShape("", a2);
@@ -719,41 +711,41 @@ void TRIBE_Panel_Timeline::DrawBorder_5AE520()
     TPanel* b = this;
     if (frameMode_180 == 0)
         return;
-    if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_frame", 1))
+    if (!b->render_area_20->Lock_45FD90("tpnl_tml::draw_border", 1))
         return;
     switch (frameMode_180) {
     case 1:
         b->render_area_20->FrameRect_461130(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, frameColor_178);
-        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::draw_border");
         return;
     case 2:
         b->render_area_20->Bevel2_461590(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_189, bevel_184);
-        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::draw_border");
         return;
     case 3:
         b->render_area_20->Bevel4_461640(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_189, bevel_188, bevel_185, bevel_184);
-        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::draw_border");
         return;
     case 4:
         b->render_area_20->Bevel6_461760(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_189, bevel_188, bevel_187,
                                    bevel_186, bevel_185, bevel_184);
-        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::draw_border");
         return;
     case 5:
         b->render_area_20->Bevel2_461590(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_184, bevel_189);
-        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::draw_border");
         return;
     case 6:
         b->render_area_20->Bevel4_461640(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_184, bevel_185, bevel_188, bevel_189);
-        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::draw_border");
         return;
     case 7:
         b->render_area_20->Bevel6_461760(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_184, bevel_185, bevel_186,
                                    bevel_187, bevel_188, bevel_189);
-        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::draw_border");
         return;
     default:
-        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::draw_border");
         return;
     }
 }
@@ -833,7 +825,7 @@ void TRIBE_Panel_Timeline::DrawBackground_5AEAA0()
 {
     TPanel* b = this;
     if (shape_154 != 0) {
-        if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_background_shape", 1))
+        if (!b->render_area_20->Lock_45FD90("tpnl_tml::draw_background", 1))
             return;
         int cols;
         if ((short)w_158 >= b->width_14)
@@ -857,16 +849,16 @@ void TRIBE_Panel_Timeline::DrawBackground_5AEAA0()
                                        b->y_10 + row * (short)h_15a, 0, 0);
             }
         }
-        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_background_shape");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::draw_background");
         return;
     }
     if (fillColor_16c != 0) {
-        if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_background_fill", 1))
+        if (!b->render_area_20->Lock_45FD90("tpnl_tml::draw_background2", 1))
             return;
         b->render_area_20->FillRect_461490(b->x_0c, b->y_10,
                                      b->x_0c + b->width_14 - 1,
                                      b->y_10 + b->height_18 - 1, field_170);
-        b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_background_fill");
+        b->render_area_20->Unlock_45FE10("tpnl_tml::draw_background2");
         return;
     }
     if (parent_40 != 0) {
@@ -1110,6 +1102,10 @@ void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 // arm, second position variable, casts: only `y ? y : y` gives 0. `(short)y + hi` gives 1 (movsx): y must arrive as a conversion-like temp.
 // 2026-12-23 wave 12, agent II (4): a blind draft and a grid over its structure (3427 bodies) end in this same body. 48 neutral edits
 // (locals, inline helpers, spellings) alone and in ~2950 random sets of 2 to 10: the `mov edx,[y]; add edx,edi` form never appears.
+// 2026-12-23 wave 12, agent NN (4): y, hi and bottom_198 through references, pointers, small structs and reference-taking helpers
+// (about 60 forms), a height helper with 1 to 3 returns, y += hi per arm, whole sums, splitx: 4 or worse. The y temp needs a value
+// selected by a test that C2 removes late; of 28 conditions only y against 0 goes away without code (a helper with
+// `if (v == 0) return 0; return v;` gives 0 too). Nothing in the binary shows such a test, so it is not used.
 WIP_FUNC(0x5AF320)
 int TRIBE_Panel_Timeline::ColumnBars_5AF320(int col, int x)
 {

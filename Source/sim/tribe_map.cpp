@@ -56,7 +56,7 @@ public:
     T5995D0Rms(char* name, int id);   // 0x4CBD40
     VDTOR(T5995D0Rms);
     virtual void Run_04();
-    char pad_04[0x2f98c - 4];
+    char pad_04[PAD(0x2f98c - 4, 195040)];
 };
 class T5995D0Self {
 public:
@@ -817,7 +817,7 @@ PTRINT TRIBE_Map::M_59A0C0(int ax, int ay, TRect r)
     return 0;
 }
 
-// 0x59A240 — move-to step for direction dir (0 east,1 west,2 south,3 north):
+// 0x59A240 — move-to step for direction dir (0 x+1, 1 y+1, 2 x-1, 3 y-1):
 // bump/guard the cell coordinate against width/height, find the tile object at
 // (x,y), assign its +0x9190 tuple (599FD0 returns it by value) to rect, add a
 // 3x3 footprint around the object's float +0x38/+0x3c position to the current
@@ -832,17 +832,17 @@ void TRIBE_Map::Step_59A240(int x, int y, int dir)
         if (++x >= this->width)
             return;
         break;
-    case 1:
+    case 2:
         if (x <= 0)
             return;
         --x;
         break;
-    case 2:
+    case 3:
         if (y <= 0)
             return;
         --y;
         break;
-    case 3:
+    case 1:
         if (++y >= this->height)
             return;
         break;

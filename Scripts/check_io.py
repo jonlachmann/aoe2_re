@@ -3,7 +3,8 @@
 
 The file formats are the memory of the 32-bit game: `read(fd, recs, n * 16)`. If the struct holds a
 pointer it is larger natively, and everything read into it is shifted. For every call of the read and
-write functions with a length above 4, clang gives sizeof the thing pointed to in both builds.
+write functions with a length of 4 or more, clang gives sizeof the thing pointed to in both builds.
+That also finds 4-byte reads into a pointer-sized variable, whose upper half then stays unset.
 Fix with READ_RECS / WRITE_RECS or READ_PTRS / WRITE_PTRS (Source/ptrint.h).
 
   check_io.py            # exit 1 if any are left
@@ -49,7 +50,7 @@ def check(p):
     s = open(p, encoding="latin1").read()
     t, at = [], 0
     for a, b, buf, n in calls(s):
-        if re.fullmatch(r"[1-4]", n) or a < at:
+        if re.fullmatch(r"[1-3]", n) or a < at:
             continue
         t += [s[at:a], "(Sz<sizeof(*(%s)), __LINE__>::f(), %s)" % (buf.replace("\n", " "), s[a:b])]
         at = b
@@ -66,7 +67,12 @@ def check(p):
     x, y = ({l: sorted(n for k, n in z if k == l) for l, _ in z} for z in size)
     lines = s.split("\n")
     return ["%s:%d: %s -> %s bytes: %s" % (os.path.relpath(p, V.R), l, x.get(l), y[l], lines[l - 1].strip()[:110])
-            for l in sorted(y) if l in x and x[l] != y[l]]
+            for l in sorted(y) if l in x and x[l] != y[l] and not harmless(lines[l - 1], y[l])]
+
+
+def harmless(line, size):
+    """4 bytes out of a pointer-sized variable, or the first 4 of an object: only reading 4 bytes INTO such a variable leaves half of it unset"""
+    return re.search(r", 4\)", line) and (size != [8] or not re.search(r"4BE980|Read_4BEEB0", line))
 
 
 def main():

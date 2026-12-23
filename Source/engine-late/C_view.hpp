@@ -114,7 +114,7 @@ struct ViewMapVt {
 #include "engine-late/C_visgrid.hpp"   // folded: Map55E640, S62AMap, ScoreExplore5C30C0, T5DDB50Target, T628FE4Vis, TB5Obj88, ViewVisMap
 
 struct ViewRectSrc {
-    void Get_4AF0B0(int* a, int* b);
+    void Get_4AF0B0(struct S4AF060Pair** data, int* count);
 };
 
 struct ViewWorld {

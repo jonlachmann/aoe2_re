@@ -2,7 +2,7 @@
 // it sets up a small random map with one human and one computer player as the setup screen
 // would, starts it, runs world updates for that long, prints what can be checked and exits.
 // AOE_TEST_VIEW=1 shows the game screen instead of running the updates and ending the program,
-// AOE_TEST_VIEW=2 only its map view and minimap, on top of the main menu.
+// AOE_TEST_VIEW=2 only its map view and minimap, on a screen without the panels.
 // AOE_TEST_SEED=N makes the run repeatable: the clock only moves with the updates (and a little with each
 // reading of it), so N decides the map and all random numbers. AOE_TEST_SPEED multiplies the game speed.
 // AOE_TEST_UNITS=N lists the units of the computer players every N seconds with their actions.
@@ -32,6 +32,7 @@
 #include "engine-late/C_view.hpp"
 #include "gfx/C_diam_map_rge.hpp"
 #include "game/C_vt61E9CC.hpp"
+#include "ui/C_vt622F54.hpp"
 
 extern void (*g_on_idle)();      // platform/window.cpp
 
@@ -73,6 +74,14 @@ static void PrintPlayers(RGE_Game_World* w)
         for (int k = 0; k < w->player_count_48; k++)
             printf(" %d", p->diplomacy[k]);
         printf("\n");
+    }
+    if (Env("AOE_TEST_VIEW", 0) && w->player_count_48 > 1) {   // where the human player's objects stand
+        S622368List* l = w->players_4c[1]->list_78;
+        for (int i = 0; i < l->count; i++) {
+            RGE_Static_Object* o = (RGE_Static_Object*)l->items[i];
+            printf("world test:   object %d state %d at %g %g %g, %s a tile\n", o->master_08->id_10, o->object_state_48,
+                   o->world_x_38, o->world_y_3c, o->world_z_40, o->tile_1c ? "on" : "without");
+        }
     }
 }
 
@@ -150,15 +159,21 @@ public:
     G4D70Map();
     char room[2 * 0x228];
 };
+class TScr4D70 {
+public:
+    TScr4D70(char* name);
+    char room[2 * 0x978];
+};
 static void ShowViews(TRIBE_Game* g)
 {
-    TPanel* menu = (TPanel*)g_panel_system_66ea48.FindPanel_49F630(g_str_main_menu_652338);
+    TPanel* screen = (TPanel*)new TScr4D70("Game Screen");
+    ((TScreenPanel*)screen)->Setup_4B9B60((PTRINT)g->drawArea_6C, (PTRINT)"game.sin", 0xc388, 1);
     RGE_View* view = (RGE_View*)new G4D70View();
-    view->Setup_5D2410((PTRINT)menu->render_area_20, (PTRINT)menu, 0, 0, 0, 0, 0, 1, "Main View");
+    view->Setup_5D2410((PTRINT)screen->render_area_20, (PTRINT)screen, 0, 0, 0, 0, 0, 1, "Main View");
     view->SetTable_5D4000((ViewObjTable*)g->world_41C);
     view->SetWorld_5D40C0((ViewWorld*)g->CurrentPlayer_41F840());
     RGE_Diamond_Map* map = (RGE_Diamond_Map*)new G4D70Map();
-    ((C_vt61E9CC*)map)->Setup_443B00((PTRINT)menu->render_area_20, (PTRINT)menu, 0, 0, 0, 0, 0, 0, (PTRINT)g->mapSaveArea_10A0);
+    ((C_vt61E9CC*)map)->Setup_443B00((PTRINT)screen->render_area_20, (PTRINT)screen, 0, 0, 0, 0, 0, 0, (PTRINT)g->mapSaveArea_10A0);
     map->SetWorld_443D90(g->world_41C);
     map->SetPlayer_4441C0((DiamMapPlayer*)g->CurrentPlayer_41F840());
     map->sel_154 = (DiamMapSel*)view;
@@ -167,6 +182,8 @@ static void ShowViews(TRIBE_Game* g)
     map->LoadMask_443B50("map800.bmp", 0xc4eb);
     ((TPanel*)view)->SetRedraw_20(1);
     ((TPanel*)map)->SetRedraw_20(1);
+    g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+    g_panel_system_66ea48.DestroyPanel_49F960(g_str_main_menu_652338);
 }
 
 static void Run()
@@ -228,7 +245,7 @@ static void Run()
     printf("world test: map and players made in %u ms\n", timeGetTime() - t);
     PrintPlayers(w);
     PrintMap(w);
-    if (Env("AOE_TEST_VIEW", 0) == 2) {   // go on with the map view and the minimap over the main menu
+    if (Env("AOE_TEST_VIEW", 0) == 2) {   // go on with the map view and the minimap alone
         ShowViews(g);
         fflush(stdout);
         return;
@@ -237,6 +254,10 @@ static void Run()
         printf("world test: game screen %d\n", g->M_5B9430());
         fflush(stdout);
         return;
+    }
+    if (!g->M_5B9430()) {   // lost units and messages are reported to the game screen
+        printf("world test: no game screen\n");
+        _Exit(1);
     }
     if (g->Hook_41F660(1))   // the game screen ends the start pause
         g->M_41F710();

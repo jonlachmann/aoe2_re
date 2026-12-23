@@ -326,7 +326,7 @@ extern int g_notified_d_75fe04[9];
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
 extern int g_have_codec_75ff44, g_65d3e4, g_low_memory_664538;
 extern "C" void __cdecl sub_4BE0F0(char* a1, char* a2, char* a3, int a4);    // registry write
-extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // animation-name registry
+extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // writes a DRS entry to a file
 extern "C" int __stdcall ICInfo_5ECE38(int fccType, int fccHandler, void* info); // MSVFW32 thunk
 
 #ifdef _MSC_VER

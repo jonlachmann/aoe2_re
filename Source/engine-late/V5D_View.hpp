@@ -9,7 +9,7 @@
 #include "engine-late/V5D_List.hpp"
 #include "engine-late/V5D_Map.hpp"
 #include "engine-late/V5D_Node.hpp"
-#include "engine-late/V5D_ObjNode.hpp"
+#include "ui/C_vt621F6C.hpp"   // TPanel
 #include "engine-late/V5D_Pair.hpp"
 #include "engine-late/V5D_Pic.hpp"
 #include "engine-late/V5D_Pick.hpp"
@@ -32,7 +32,7 @@ public:
     char pad_04[PAD(0x1c, 40)];
     V5D_DrawArea* render_area_20;            // +0x20
     char pad_24[PAD(0x34, 80)];
-    V5D_ObjNode* f58;             // +0x58
+    T4A2280Node* first_child_58;            // +0x58
     char pad_5c[PAD(0x1c, 40)];
     int f78;                      // +0x78
     char pad_7c[PAD(0x14, 28)];

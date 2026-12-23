@@ -164,6 +164,7 @@ int TAIRuleEngine::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out,
 
 #pragma function(memset)
 // Open `name` (resolved through fn_F70) and parse top-level forms until EOF.
+extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
 MATCH_FUNC(0x40EF50)
 int TAIRuleEngine::Load_40EF50(const char* name)
 {

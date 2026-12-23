@@ -136,7 +136,7 @@ void C_cluster_45DAB0::Update_45DB50()
             while (bits) {
                 if ((bits & 1) == 1 && p != game_00->player_id) {
                     RGE_Player* pl = game_00->world_8c->players_4c[p];
-                    ((TrkView45DB*)pl->masters_74[0x3cc / 4])->Notify_64(pl, objs_0c[i]->x_38, objs_0c[i]->y_3c, objs_0c[i]->z_40, objs_0c[i]);
+                    ((TrkView45DB**)pl->masters_74)[243]->Notify_64(pl, objs_0c[i]->x_38, objs_0c[i]->y_3c, objs_0c[i]->z_40, objs_0c[i]);
                     if (game_00->world_8c->players_4c[p]->Get_48F970())
                         game_00->world_8c->players_4c[p]->Notify_4AE900(-1, p, 0x20d, objs_0c[i]->id_04, 0, 0);
                 }

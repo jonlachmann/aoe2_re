@@ -2115,24 +2115,14 @@ int RGE_Action_Object::Follow_48F980()
 #define CLS48(o) (((RGE_Master_Static_Object*)(o)->master_08)->cls_16)
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)
 #define P48 ((C_cluster_4A6990*)path_108)
-// 2026-12-23 wave 12 (362 -> 213): rewritten blind from the listing; the older permuter body is gone. The path node, the point
-// list, the world clock and the target's class are read through inline getters (a member read is re-loaded, a getter value
-// is kept), the Vector3 locals are declared first and then assigned. Logic corrected against the listing: `planned` is
-// not cleared before the short path search (its old value counts again when 0x4A7720 fails).
-// Left: `target` lives in memory over the two garrison loops in the original (loop index in ebx, world in edi); here it keeps ebx
-// and the index gets edi. Forcing its priority under 64 gives 206, so the rest is not that alone: the original takes
-// the world before M_407C60 is called, and the exits with a constant result are laid out in another order.
-// 2026-12-23 wave 12 (213 -> 203): correctness check by differential execution (original code against ours, stubbed calls)
-// found a wrong store: when flag bit 2 is set the original clears `left` (0x48FE4A: [esp+0x1c] with two pushes pending
-// is [esp+0x14]), so the unit counts as arrived; the body cleared `target` instead. No other difference found.
-// 2026-12-23 wave 12, agent Z (203 -> 158, unmatched instructions 92 -> 51): the tail (forward vector, turn, speed
-// update) stands behind the while (1), the loop body ends in a break; one test for the 4AB200 / tries >= 3 exit; the
-// garrison loops read the world before the M_407C60 call; ids and the state-4 `next` are plain reads.
-// 2026-12-23 wave 12, agent EE (158 -> 149): the two loops over the scan hits each declare their own index. With that and
-// `target` forced to a priority of 60 every instruction, register and stack slot is the original's (blk 0), so only that
-// priority is open. Its pieces have 132 (first two garrison loops, need <= 72) and 92 (third loop, need <= 79); each loop
-// body adds 80 = two references (vtable load and `this`) * N 5 * weight 4. One reference per loop body would give 52 and
-// 52. No spelling of the virtual call found that counts once (copies, references, inline members, casts all fold back).
+// Walks the unit along its path nodes; plans a new stretch when the node's state is 2.
+// 2026-12-23 wave 12 (362 -> 0; UU: 149 -> 0). The last step was the order of two arms: after planning, the failure exits stand
+// first (count <= 1 or no length) and the use of the new path second. The other order gives the same instructions and the
+// same layout, but C2 then cuts `target` into other pieces and gives them the wrong registers.
+// - Bytes: the garrison loops read the world before the id call and keep it in a saved register; the store of `target` stands
+//   before its null test; bit 2 clears `left` (0x48FE4A), not `target`; the two loops over the scan hits have an index each.
+// - Guess: the small inline getters below (a field read is loaded again, a getter's value is kept), and `else` after the failure
+//   arm, which always leaves (without `else` the code is the same).
 static inline int Count48F990(T48EAE0Pts* p) { return p->count_0c; }
 static inline int Link48F990(C_cluster_4A6990* p) { return p->field_08; }
 static inline int Mode48F990(C_cluster_4A6990* p) { return p->field_0c; }
@@ -2149,7 +2139,7 @@ static inline float RadiusX48F990(RGE_Action_Object* o)
 static inline float LengthXZ48F990(const Vector3& v) { return (float)sqrt(v.x * v.x + v.z * v.z); }
 static inline float GetZ48F990(const Vector3& v) { return v.z; }
 static inline short Class48F990(RGE_Action_Object* t) { return ((RGE_Master_Static_Object*)t->master_08)->cls_16; }
-WIP_FUNC(0x48F990)
+MATCH_FUNC(0x48F990)
 int RGE_Action_Object::FollowPath_48F990()
 {
     if (IsMode_52C620(2))
@@ -2494,35 +2484,7 @@ int RGE_Action_Object::FollowPath_48F990()
                     }
                 }
             }
-            if (Count48F990(res) > 1 && !(Length48F990(res) < 1e-7f)) {
-                P48->state_1c = 0;
-                P48->field_2c = 10;
-                if (Mode48F990(P48) == 2 && quadUsed == 1) {
-                    np->M_4A6AC0((S4A6Child*)res, P48->range_20, P48->field_24);
-                    if (planned == 1)
-                        np->M_4A6B50((PTRINT)P48, 1);
-                    else
-                        np->M_4A6B50((PTRINT)P48, 2);
-                    np->field_0c = 1;
-                    pts = res;
-                    np->field_20 = P48->field_20;
-                    np->field_24 = P48->field_24;
-                    path_108 = (T48EAE0Path*)np;
-                    if (g_use_short_path_64d4dc == 1 || g_use_tile_search_64d4e4 == 1)
-                        continue;
-                } else {
-                    np->M_4A6B10((S4A6Child*)res);
-                    if (planned == 1)
-                        np->M_4A6B50((PTRINT)P48, 1);
-                    else
-                        np->M_4A6B50((PTRINT)P48, 2);
-                    np->field_0c = 0;
-                    pts = res;
-                    np->field_20 = P48->field_20;
-                    np->field_24 = P48->field_24;
-                    path_108 = (T48EAE0Path*)np;
-                }
-            } else {
+            if (Count48F990(res) <= 1 || Length48F990(res) < 1e-7f) {
                 delete np;
                 W48()->RemovePath_5EAD90((class TWorldPath*)res);
                 Dist_52B510(pts->GetAt_4A6EE0(P48->step_18 - 1).x, pts->GetAt_4A6EE0(P48->step_18 - 1).z, 0.0f);
@@ -2559,6 +2521,34 @@ int RGE_Action_Object::FollowPath_48F990()
                 P48->M_4A6B70();
                 Stop_48F830();
                 return 1;
+            } else {
+                P48->state_1c = 0;
+                P48->field_2c = 10;
+                if (Mode48F990(P48) == 2 && quadUsed == 1) {
+                    np->M_4A6AC0((S4A6Child*)res, P48->range_20, P48->field_24);
+                    if (planned == 1)
+                        np->M_4A6B50((PTRINT)P48, 1);
+                    else
+                        np->M_4A6B50((PTRINT)P48, 2);
+                    np->field_0c = 1;
+                    pts = res;
+                    np->field_20 = P48->field_20;
+                    np->field_24 = P48->field_24;
+                    path_108 = (T48EAE0Path*)np;
+                    if (g_use_short_path_64d4dc == 1 || g_use_tile_search_64d4e4 == 1)
+                        continue;
+                } else {
+                    np->M_4A6B10((S4A6Child*)res);
+                    if (planned == 1)
+                        np->M_4A6B50((PTRINT)P48, 1);
+                    else
+                        np->M_4A6B50((PTRINT)P48, 2);
+                    np->field_0c = 0;
+                    pts = res;
+                    np->field_20 = P48->field_20;
+                    np->field_24 = P48->field_24;
+                    path_108 = (T48EAE0Path*)np;
+                }
             }
         }
         Vector3 gap;

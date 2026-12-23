@@ -62,7 +62,7 @@ public:
     T628FE4Move(T628FE4Obj* unit, float x, float y, float z, float range, PTRINT a6);  // 0x4073F0
     T628FE4Move(T628FE4Obj* unit, T628FE4Obj* target, float range, PTRINT a4);        // 0x407460
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 class T628FE4Obj {
 public:

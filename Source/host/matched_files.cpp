@@ -461,6 +461,12 @@ extern "C" int CloseHandle(void* h)
     return 0;
 }
 
+// the 16-bit style file calls: the handle is the descriptor (OFSTRUCT is not filled in)
+extern "C" int OpenFile(const char* name, void*, unsigned) { return Open(name, 0); }
+extern "C" long _hread(int fd, void* buf, long n) { return read(fd, buf, n); }
+extern "C" int _lclose(int fd) { return close(fd) == 0 ? 0 : -1; }
+extern "C" long _llseek(int fd, long at, int origin) { return lseek(fd, at, origin); }
+
 // read-only file mappings: a second descriptor, as the caller closes the file first
 extern "C" void* CreateFileMappingA(void* file, void*, unsigned long, unsigned long, unsigned long, const char*)
 {

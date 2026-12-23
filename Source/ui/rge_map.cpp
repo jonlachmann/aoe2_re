@@ -196,7 +196,7 @@ public:
     TGen47FC30(PTRINT a1, int a2);   // 0x4C5540
     VDTOR(TGen47FC30);
     virtual void Run_04();
-    char pad_04[0x2f98c - 4];
+    char pad_04[PAD(0x2f98c - 4, 195040)];
 };
 
 // Guest vtable of the +0x8EE4 land generator (RGE_RMM_Database_Module has no C++ vptr).
@@ -341,7 +341,7 @@ public:
     int x_f8;                   // +0xF8
     int y_fc;                   // +0xFC
     char pad_100[PAD(0x39c - 0x100, 864)];
-    int res_39c[17];            // +0x39C
+    PTRINT res_39c[17];         // +0x39C
     int W_5C07A0();
     int H_5C05A0();
 };
@@ -3574,7 +3574,7 @@ void RGE_Map::InitShapes_482D90(int* res)
     if (preload_9038) {
         cache_903c = 0;
         for (int k = 0; k < 17; k++)
-            shapes_9114[k] = (TShape*)new M6213Shape(res_9034[0xe7 + k]);
+            shapes_9114[k] = (TShape*)new M6213Shape(((M6213View*)res_9034)->res_39c[k]);
     } else {
         cache_903c = (M6213CNode*)operator new(cap_9040 * sizeof(M6213CNode));
         memset(cache_903c, 0, cap_9040 * sizeof(M6213CNode));

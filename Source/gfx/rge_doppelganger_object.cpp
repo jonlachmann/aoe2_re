@@ -417,12 +417,12 @@ C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, PTRINT a2, int a3)
     if (a3)
         self->Load_45D520(fd, a2);
     PTRINT v;
-    sub_4BE980(fd, &v, 4);
+    READ_INT(sub_4BE980, fd, v);
     self->target_a8 = (T6205D0Target*)v;
     self->group_c8 = -1;
     sub_4BE980(fd, &self->minimap_mode_c4, 1);
     sub_4BE980(fd, &self->color_c5, 4);
-    sub_4BE980(fd, &v, 4);
+    READ_INT(sub_4BE980, fd, v);
     self->type_b0 = (TRIBE_Master_Building_Object*)v;
     sub_4BE980(fd, &self->owner_b4, 4);
     if (g_save_version_6611fc >= 7.06f)

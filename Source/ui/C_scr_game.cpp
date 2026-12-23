@@ -86,7 +86,7 @@ public:
 class G4D70Msg : public G4D70Pnl {                                             // 0x4B6890
 public:
     G4D70Msg(int a1, int a2, int a3);
-    char pad_e0[PAD(0x390 - 0xe0, 704)];
+    char pad_e0[PAD(0x390 - 0xe0, 712)];
     G4D70Msg* f_390;              // +0x390 radio partners
     G4D70Msg* f_394;              // +0x394
 };
@@ -424,18 +424,6 @@ static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_16
 // 0x4DE050 - game-screen command dispatcher (button / hotkey command cmd with
 // arguments a, b). With g_commands_enabled_6542c0 clear only the map, score, speed, chat and
 // menu commands run. Command 168 news the 0x820-byte 0x58EA60 record.
-// logic-check 2026-12-17: callee flags are false positives; 0x58EA60 x1 is
-// the same single `new SGRec820(this)` call ours makes (our ctor symbol has no
-// address in its name so triage leaves it unresolved); 0x4E34C0 4/5 is tail
-// merging of the else-switch case-24 into the first switch's call.
-// WIP (full size, 89 byte misses, all from one cross-jump): the original's
-// second-switch case 24 computes its two args and jumps into the first
-// switch's case-24 `mov ecx,esi; call 0x4E34C0` + epilogue (at +0x37A); SP5
-// keeps that tail separate (+0x11 bytes), which shifts every later jump. Tried:
-// moving case 24 within the second switch, `!f214`, shared locals + goto.
-// W11 jumps.sh -v: the two case-24 blocks (L2824, L2991) are compared in pass 22
-// with all 11 IL kinds equal, yet no @K (n=2 call+epilogue merges elsewhere in
-// this function do happen); the operand mismatch is not visible in the log.
 // local view kept: 0x58EA60 has no class header yet (also T5B9430Rec in sim).
 class SGRec820 {
 public:
@@ -469,8 +457,8 @@ extern PTRINT g_game_sound_id_740680;
 // 0x4DFA70 — button label: the object's name (string `id`) followed by its
 // cost "(food: n  wood: n  stone: n)" from the three type/amount pairs of the
 // cost record (type -1 or > 3 = unused). Returns `out`.
-struct SGCost3 {                  // three resource cost slots at +0x8
-    char pad_00[8];
+struct SGCost3 {                  // three resource cost slots at +0x8 of an SRec1224
+    char pad_00[PAD(8, 12)];
     struct { short type; float amount; } c[3];
 };
 
@@ -685,10 +673,10 @@ extern int g_no_music_75FF18;
 #include "ui/C_cluster_47DA00.hpp"
 #include "sim/S5BFCC0.hpp"   // S5C05A0
 #include "ui/S5C07A0.hpp"
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
+#define PX_(p) ((TPanel*)(p))->GetX_47DA00()
+#define PY_(p) ((TPanel*)(p))->GetY_49F620()
+#define PW_(p) ((TPanel*)(p))->GetWidth_5C07A0()
+#define PH_(p) ((TPanel*)(p))->GetHeight_5C05A0()
 
 #pragma intrinsic(strcpy)
 typedef int (__cdecl* Sprintf3_4E2370)(char*, const char*, const char*);
@@ -1138,16 +1126,16 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     f1814 = mode;
     f1818 = 1;
     hk = (PTRINT)g_game_6645c4->drawArea_6C;
-    if (!M_4B9B60(hk, "game.sin", 0xc388, 1))
+    if (!M_4B9B60(hk, "scr6", 0xc388, 1))
         goto fail;
 
-    train_shape_1024 = new TShape("btn_civ.shp", 0xc62a);
+    train_shape_1024 = new TShape("ico_unit.shp", 0xc62a);
     if (!train_shape_1024 || !train_shape_1024->valid_14)
         goto fail;
-    research_shape_1020 = new TShape("btn_res.shp", 0xc629);
+    research_shape_1020 = new TShape("btntech.shp", 0xc629);
     if (!research_shape_1020 || !research_shape_1020->valid_14)
         goto fail;
-    shape_101c = new TShape("btn_frm.shp", 0xc621);
+    shape_101c = new TShape("btncmd.shp", 0xc621);
     if (!shape_101c || !shape_101c->valid_14)
         goto fail;
     for (i = 1; i <= 4; i++)
@@ -1158,43 +1146,43 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
             goto fail;
     }
     arr_1028[0] = arr_1028[1];
-    btn_bg_shape_1040 = new TShape("btnunit.shp", 0xc63f);
+    btn_bg_shape_1040 = new TShape("btngame.shp", 0xc63f);
     if (!btn_bg_shape_1040 || !btn_bg_shape_1040->valid_14)
         goto fail;
-    flashShape_1044 = new TShape("btngame.shp", 0xc641);
+    flashShape_1044 = new TShape("btngame2.shp", 0xc641);
     if (!flashShape_1044 || !flashShape_1044->valid_14)
         goto fail;
-    shape_1048 = new TShape("btnmisc.shp", 0xc640);
+    shape_1048 = new TShape("ico_game.shp", 0xc640);
     if (!shape_1048 || !shape_1048->valid_14)
         goto fail;
-    shape_104c = new TShape("btnwrk.shp", 0xc738);
+    shape_104c = new TShape("mcursors.shp", 0xc738);
     if (!shape_104c || !shape_104c->valid_14)
         goto fail;
-    shape_1050 = new TShape("ovl1.shp", 0xcf12);
+    shape_1050 = new TShape("meet.shp", 0xcf12);
     if (shape_1050 && !*(volatile unsigned char*)&shape_1050->valid_14)
     {
         delete shape_1050;
         shape_1050 = 0;
     }
-    shape_1054 = new TShape("ovl2.shp", 0xcf13);
+    shape_1054 = new TShape("ico_misc.shp", 0xcf13);
     if (shape_1054 && !*(volatile unsigned char*)&shape_1054->valid_14)
     {
         delete shape_1054;
         shape_1054 = 0;
     }
-    shape_1058 = new TShape("a1.shp", 0xc664);
+    shape_1058 = new TShape("icomap_b.slp", 0xc664);
     if (!shape_1058 || !shape_1058->valid_14)
         goto fail;
-    shape_105c = new TShape("a2.shp", 0xc665);
+    shape_105c = new TShape("icomap_c.slp", 0xc665);
     if (!shape_105c || !shape_105c->valid_14)
         goto fail;
-    shape_1060 = new TShape("a3.shp", 0xc666);
+    shape_1060 = new TShape("icomap_d.slp", 0xc666);
     if (!shape_1060 || !shape_1060->valid_14)
         goto fail;
     view_1064 = new G4D70View();
     if (!view_1064 || view_1064->Error())
         goto fail;
-    if (!view_1064->Setup_5D2410(render_area_20, this, 0, 0, 0, 0, 0, 1, "Main View"))
+    if (!view_1064->Setup_5D2410(render_area_20, this, 0, 0, 0, 0, 0, 1, "bordline"))
     {
         error_dc = 1;
         return;
@@ -1432,7 +1420,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     {
         pnl_1130->SetTextColors_4BBA80(0xffffff, 0);
         pnl_1130->SetBackground_4BBAC0(3, 0);
-        pnl_1130->SetBackgroundShape_4BBAE0("timeline.shp", 0xc3e6);
+        pnl_1130->SetBackgroundShape_4BBAE0("rollback.slp", 0xc3e6);
         col[0] = *(int*)g_game_6645c4->Font_41F6A0(0xa);
         col[1] = *(int*)g_game_6645c4->Font_41F6A0(0x11);
         col[2] = *(int*)g_game_6645c4->Font_41F6A0(0x12);
@@ -1579,7 +1567,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     ovl_11a0->Show_14(0);
     for (i = 0; i < 29; i++)
         btn_1074[i]->M_4A1E50(1, 0);
-    shape_110c = new TShape("btnmenu.shp", 0xcf10);
+    shape_110c = new TShape("RECOBUTT.SLP", 0xcf10);
     pal = (int*)g_game_6645c4->Font_41F6A0(0xb);
     hk = g_game_6645c4->Sound_41F6E0(0);
     pnl_10e8 = new G4D70Btn(render_area_20, this, hk, pal[0], pal[1], pal[2], btn_bg_shape_1040);
@@ -1734,6 +1722,7 @@ TRIBE_Screen_Game* TRIBE_Screen_Game::D_4D9AF0(int flags)
 MATCH_FUNC(0x4D9B10)
 C_scr_game_4D9B10::~C_scr_game_4D9B10()
 {
+    DTOR_VTABLE(this, 624914);
     int i;
 
     if (g_game_sound_id_740680) {
@@ -1775,36 +1764,36 @@ C_scr_game_4D9B10::~C_scr_game_4D9B10()
     if (records_1224) { free_5F90B0(records_1224); records_1224 = 0; }
     if (rec_1228) { free_5F90B0(rec_1228); rec_1228 = 0; }
     for (i = 0; i < 8; i++) {
-        if (chat_117c[i]) { delete chat_117c[i]; chat_117c[i] = 0; }
+        if (chat_117c[i]) { VDELETE(chat_117c[i]); chat_117c[i] = 0; }
     }
     for (i = 0; i < 29; i++) {
-        if (btn_1074[i]) { delete btn_1074[i]; btn_1074[i] = 0; }
+        if (btn_1074[i]) { VDELETE(btn_1074[i]); btn_1074[i] = 0; }
     }
-    if (pnl_11ac) { delete pnl_11ac; pnl_11ac = 0; }
-    if (pnl_11a4) { delete pnl_11a4; pnl_11a4 = 0; }
+    if (pnl_11ac) { VDELETE(pnl_11ac); pnl_11ac = 0; }
+    if (pnl_11a4) { VDELETE(pnl_11a4); pnl_11a4 = 0; }
     for (i = 0; i < 15; i++) {
-        if (rows_11b0[i]) { delete rows_11b0[i]; rows_11b0[i] = 0; }
+        if (rows_11b0[i]) { VDELETE(rows_11b0[i]); rows_11b0[i] = 0; }
     }
-    if (pnl_106c) { delete pnl_106c; pnl_106c = 0; }
-    if (pnl_1070) { delete pnl_1070; pnl_1070 = 0; }
-    if (pnl_1134) { delete pnl_1134; pnl_1134 = 0; }
-    if (pnl_1130) { delete pnl_1130; pnl_1130 = 0; }
-    if (pnl_1128) { delete pnl_1128; pnl_1128 = 0; }
+    if (pnl_106c) { VDELETE(pnl_106c); pnl_106c = 0; }
+    if (pnl_1070) { VDELETE(pnl_1070); pnl_1070 = 0; }
+    if (pnl_1134) { VDELETE(pnl_1134); pnl_1134 = 0; }
+    if (pnl_1130) { VDELETE(pnl_1130); pnl_1130 = 0; }
+    if (pnl_1128) { VDELETE(pnl_1128); pnl_1128 = 0; }
     for (i = 0; i < 3; i++) {
-        if (pnl_11f4[i]) { delete pnl_11f4[i]; pnl_11f4[i] = 0; }
+        if (pnl_11f4[i]) { VDELETE(pnl_11f4[i]); pnl_11f4[i] = 0; }
     }
-    if (pnl_1138) { delete pnl_1138; pnl_1138 = 0; }
+    if (pnl_1138) { VDELETE(pnl_1138); pnl_1138 = 0; }
     for (i = 0; i < 10; i++) {
-        if (pnl_113c[i]) { delete pnl_113c[i]; pnl_113c[i] = 0; }
+        if (pnl_113c[i]) { VDELETE(pnl_113c[i]); pnl_113c[i] = 0; }
     }
-    if (pnl_1178) { delete pnl_1178; pnl_1178 = 0; }
-    if (pnl_1174) { delete pnl_1174; pnl_1174 = 0; }
-    if (pnl_1170) { delete pnl_1170; pnl_1170 = 0; }
-    if (pnl_116c) { delete pnl_116c; pnl_116c = 0; }
-    if (pnl_1168) { delete pnl_1168; pnl_1168 = 0; }
-    if (pnl_1164) { delete pnl_1164; pnl_1164 = 0; }
-    if (ovl_11a0) { delete ovl_11a0; ovl_11a0 = 0; }
-    if (pnl_11a8) { delete pnl_11a8; pnl_11a8 = 0; }
+    if (pnl_1178) { VDELETE(pnl_1178); pnl_1178 = 0; }
+    if (pnl_1174) { VDELETE(pnl_1174); pnl_1174 = 0; }
+    if (pnl_1170) { VDELETE(pnl_1170); pnl_1170 = 0; }
+    if (pnl_116c) { VDELETE(pnl_116c); pnl_116c = 0; }
+    if (pnl_1168) { VDELETE(pnl_1168); pnl_1168 = 0; }
+    if (pnl_1164) { VDELETE(pnl_1164); pnl_1164 = 0; }
+    if (ovl_11a0) { VDELETE(ovl_11a0); ovl_11a0 = 0; }
+    if (pnl_11a8) { VDELETE(pnl_11a8); pnl_11a8 = 0; }
     if (pnl_1108) Destroy_4A2120(&pnl_1108);
     delete shape_110c;
     if (pnl_1118) Destroy_4A2120(&pnl_1118);
@@ -1819,8 +1808,8 @@ C_scr_game_4D9B10::~C_scr_game_4D9B10()
     if (pnl_10fc) Destroy_4A2120(&pnl_10fc);
     if (pnl_1100) Destroy_4A2120(&pnl_1100);
     if (pnl_1104) Destroy_4A2120(&pnl_1104);
-    if (view_1064) { delete view_1064; view_1064 = 0; }
-    if (map_1068) { delete map_1068; map_1068 = 0; }
+    if (view_1064) { VDELETE(view_1064); view_1064 = 0; }
+    if (map_1068) { VDELETE(map_1068); map_1068 = 0; }
 }
 
 // 0x4DA260 — re-apply the command buttons' help strings (after a language or
@@ -3097,13 +3086,12 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, PTRINT b)
     return M_4A6360(who, code, a, b);
 }
 
-// 2026-12-23 wave 11 round 2 (7): joint grid of the case 24 spellings and a search (1171 different bodies): 7.
-// 2026-12-23 wave 12 (7): about 3000 bodies (case 24 through inlines, duplicate arms with dead tests, random return <->
-// break in both switches, each return through one exit): 7 at best, none merges the second case 24 into the first.
-// Left: what makes the first case 24's jump total large enough (docs/c2_tools.md, cost rule: over 20 bytes).
-// 2026-12-23 wave 12 round 3 (7): return / break and `== 0` / `!` / `?:` in either case 24, and six kinds of function in front of
-// this one (FPO, naked, inline asm, frame pointer, EH): 7.
-WIP_FUNC(0x4DE050)
+// 2026-12-23 wave 12, agent RR: MATCH. Command 149 stands directly behind command 24 in the second switch too. Then the tail comparison of
+// 149 runs back through the `return` in front of it into both copies of 24, so 24's call and 149 are merged in one step (24 alone, 7 bytes,
+// is below C2's limit of 20). Not shown by the binary: where the first switch has command 6 (its body merges into the second switch's from
+// here or from the end) and where 112, 120 and 122 are. Those three have a jump table entry of their own that goes to the exit, so they
+// `return` instead of using the default.
+MATCH_FUNC(0x4DE050)
 void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
 {
     if (g_commands_enabled_6542c0) {
@@ -3113,6 +3101,7 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
         case 3: M_4E2A30(); return;
         case 4: M_4378C0(); return;
         case 5: M_4E3CD0(); return;
+        case 6: M_4E4080(); return;
         case 7: M_4E4030(); return;
         case 8: M_4E32D0(); return;
         case 9: M_4E3F10(); return;
@@ -3210,6 +3199,7 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
         case 10: M_4E6A90(); return;
         case 116: M_4E6680(); return;
         case 115: M_4E68A0(); return;
+        case 112: case 120: case 122: return;
         case 123:
             if (g_game_6645c4->Hook_41F660(0) == 0) {
                 pnl_1164->M_4B6C60(1, GetString_4A2180(0xc14), 0xf3, 0, 0, 0, 0, -1, 0, -1);
@@ -3299,7 +3289,6 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
         case 121:
             M_4E6C30();
             return;
-        case 6: M_4E4080(); return;
         }
     } else {
         switch (cmd) {
@@ -3312,8 +3301,8 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, PTRINT a, int b)
         case 14: M_4E2F90(); return;
         case 15: M_4E36B0(); return;
         case 24: Map_4E34C0(game_1200->map_shown_214 == 0, mode_82c); return;
-        case 32: SetMapMode_4E3620(0); return;
         case 149: TechTree_4E80B0(); return;
+        case 32: SetMapMode_4E3620(0); return;
         case 168:
             if (g_game_6645c4->Get9A9_4217B0() == 1)
                 g_game_6645c4->Hook_41F730(1, 1);
@@ -4305,7 +4294,7 @@ void TRIBE_Screen_Game::Draw_4E1AC0()
         TRect saved = *(TRect*)self->clip_rect_24;
         self->BeginDraw_28(0);
         if (pnl_106c && self->render_area_20->Lock_45FD90("scr_game::draw", 1)) {
-            TRect r = *(TRect*)((char*)pnl_106c + 0x90);
+            TRect r = *(TRect*)((char*)pnl_106c + OFF(TPanel, 0x90, 216));
             self->render_area_20->FillRect_461490(r.left, r.top, r.right, r.bottom, 0x74);
             self->render_area_20->Unlock_45FE10("scr_game::draw");
             if (self->clip_rect_24[1] < r.bottom)
@@ -5756,7 +5745,7 @@ void TRIBE_Screen_Game::M_4E4CE0()
                 short v12, v10, v2c, v2e, v1a, v22;
                 player->GetCost_59E300(p->id_10, 0, &v12, &v10, &v2c, &v2e, &v1a, &v22, 1.0f);
                 rec.idx_4 = p->id_10;
-                rec.f0 = 0;
+                rec.name_0 = 0;
                 rec.f6 = -1;
                 rec.f8 = v12;
                 rec.fc = v10;
@@ -6469,13 +6458,13 @@ void TRIBE_Screen_Game::M_4E6C30()
                         player->tech_102c->M_5903AB(t) != 1) {
                         if (records_121c)
                             free_5F90B0(records_121c);
-                        records_121c = (SRec1224*)calloc_5F8FF0(1, 0x28);
+                        records_121c = (SRec1224*)calloc_5F8FF0(1, sizeof(SRec1224));
                         if (records_121c) {
                             short k0, a0, k1, a1, k2, a2;
                             count_1230 = 1;
                             player->tech_102c->Costs_59088F(t, &k0, &a0, &k1, &a1, &k2, &a2);
                             records_121c->idx_4 = t;
-                            records_121c->f0 = game_1200->tech_1f4->recs[t].f0;
+                            records_121c->name_0 = game_1200->tech_1f4->recs[t].name_0;
                             records_121c->f6 = game_1200->tech_1f4->recs[t].w2c;
                             records_121c->f8 = k0;
                             records_121c->fc = a0;

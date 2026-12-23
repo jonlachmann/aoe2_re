@@ -87,7 +87,7 @@ public:
 };
 class T53CD90Action4 {
 public:
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
     T53CD90Action4(RGE_Static_Object* unit, float x, float y, float z, int a5, PTRINT a6);
 };
 

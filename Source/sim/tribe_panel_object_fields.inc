@@ -5,9 +5,9 @@
     int field_100;                // +0x100
     class TShape* health_shp_104; // +0x104 "health.shp"
     class TShape* itemicon_shp_108; // +0x108 "itemicon.shp"
-    PTRINT field_10c;                // +0x10C button shape (0x523B10 draws unit icons from it)
-    PTRINT field_110;                // +0x110
-    PTRINT shape_114;                // +0x114
+    class TShape* field_10c;         // +0x10C button shape (0x523B10 draws unit icons from it)
+    class TShape** field_110;        // +0x110 one shape per player colour
+    class TShape* shape_114;         // +0x114 button frames
     class TShape* sundial_shp_118; // +0x118 "sundial.shp"
     class TShape* unithalo_shp_11c; // +0x11C "unithalo.shp"
     S5ABD60Rec rec[0x29]; // 0x120, 0x29 records of 0x2C bytes
