@@ -210,10 +210,10 @@ extern int g_77407c;
 extern PTRINT g_774000;
 extern PTRINT g_774004;
 extern PTRINT g_774008;
-extern PTRINT g_774080;
-extern PTRINT g_774084;
-extern PTRINT g_774088;
-extern PTRINT g_77408c;
+extern int g_774080;
+extern int g_774084;
+extern int g_774088;
+extern int g_77408c;
 
 // 0x5FB470 — heap-init wrapper: forwards one stack argument plus fixed
 // constants to the __fastcall heap initializer at 0x5FB490 (callee stores cx

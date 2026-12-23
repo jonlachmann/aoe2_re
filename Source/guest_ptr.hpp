@@ -5,14 +5,13 @@
 // keep their guest offsets; reads go through ADDR(). Use it for pointer fields
 // of objects the native host builds with the guest layout (raw-offset ctors).
 #pragma once
-#include "ptrint.h"
 
 #ifdef MATCHED_NATIVE
 #include "matched_mem.h"
 
 template <class T>
 struct GuestPtr32 {
-    UPTRINT va;
+    unsigned int va;
     T* get() const { return (T*)ADDR(va); }
     T* operator->() const { return get(); }
     operator T*() const { return get(); }

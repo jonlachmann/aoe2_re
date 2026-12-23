@@ -26,8 +26,8 @@ extern PTRINT g_77401C;                  // shade table
 extern int g_774040;                     // player colour now, four times
 extern int g_774060, g_774064, g_774068, g_77406c;   // stipple: bits kept, per screen row & 3
 extern int g_774070, g_774074, g_774078, g_77407c;   // stipple: bits added
-extern PTRINT g_774080, g_774084;           // first and last screen row to draw
-extern PTRINT g_774088, g_77408c;           // first and last screen column
+extern int g_774080, g_774084;           // first and last screen row to draw
+extern int g_774088, g_77408c;           // first and last screen column
 
 struct BlitSpan { BlitSpan* next; BlitSpan* prev; int left, right; };
 struct BlitMask { int width_00, height_04, count_08; int (**rows_0c)[2]; };   // TShape::Cache_51F360
@@ -209,12 +209,12 @@ void Asm_619980(int a, int b)
 }
 
 // 0x619A00: a horizontal line from x0 to x1, both included
-void Asm_619A00(PTRINT x0, PTRINT x1, int y, int colour)
+void Asm_619A00(int x0, int x1, int y, int colour)
 {
     if (y < g_774080 || y > g_774084)
         return;
     if (x0 > x1) {
-        PTRINT t = x0;
+        int t = x0;
         x0 = x1;
         x1 = t;
     }
@@ -224,13 +224,13 @@ void Asm_619A00(PTRINT x0, PTRINT x1, int y, int colour)
         x1 = g_77408c;
     unsigned char* row = ((unsigned char**)g_774000)[y];
     for (const BlitSpan* s = ((BlitSpan**)g_774004)[y]; s; s = s->next)
-        for (PTRINT x = x0 > s->left ? x0 : s->left; x <= x1 && x <= s->right; x++)
+        for (int x = x0 > s->left ? x0 : s->left; x <= x1 && x <= s->right; x++)
             row[x] = (unsigned char)colour;
 }
 
 // the screen row of sprite row i, or -1 above the clip top. A sprite that starts above it continues at screen
 // row 0, not at the clip top: every caller's top is 0.
-static PTRINT Row0(PTRINT y, int i)
+static int Row0(int y, int i)
 {
     if (y + i < g_774080)
         return -1;
@@ -239,7 +239,7 @@ static PTRINT Row0(PTRINT y, int i)
 
 // 0x619BC0: a sprite frame. outline: per row the empty columns left and right (8000: empty row).
 // flags: 1 stippled, 2 mirrored
-void Asm_619BC0(void* data, int x, PTRINT y, int w, int h, int cmds, int outline, int flags)
+void Asm_619BC0(void* data, int x, int y, int w, int h, int cmds, int outline, int flags)
 {
     const unsigned char* base = (const unsigned char*)data;
     const int* start = (const int*)(base + cmds);
@@ -254,7 +254,7 @@ void Asm_619BC0(void* data, int x, PTRINT y, int w, int h, int cmds, int outline
     b.add = 0;
     b.player = g_774040;
     for (int i = 0; i < h; i++) {
-        PTRINT sy = Row0(y, i);
+        int sy = Row0(y, i);
         if (sy < 0)
             continue;
         if (y + i > g_774084)
@@ -264,7 +264,7 @@ void Asm_619BC0(void* data, int x, PTRINT y, int w, int h, int cmds, int outline
             continue;
         g_774040 = b.colour = g_player_58;
         if (b.stipple) {
-            PTRINT k = sy & 3;
+            int k = sy & 3;
             b.keep = k == 0 ? g_774060 : k == 1 ? g_774064 : k == 2 ? g_774068 : g_77406c;
             b.add = k == 0 ? g_774070 : k == 1 ? g_774074 : k == 2 ? g_774078 : g_77407c;
             b.player = (b.colour & b.keep) | b.add;
@@ -303,7 +303,7 @@ void Asm_61B1E0(void* data, int x, int y, int w, int h, int cmds, int outline, i
     Blit b;
     b.dir = mirror ? -1 : 1;
     for (int i = 0; i < h; i++) {
-        PTRINT sy = Row0(y, i);
+        int sy = Row0(y, i);
         if (sy < 0 || sy < g_mask_y_a8)
             continue;
         if (y + i > g_774084 || sy > g_mask_y_a8 + g_mask_a0->height_04 - 1)
