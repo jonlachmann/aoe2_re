@@ -2116,22 +2116,13 @@ void TTextPanel::DrawBorder_4BC560()
     render_area_20->Unlock_45FE10("pnl_txt::draw_border");
 }
 
+extern "C" __declspec(dllimport) int __stdcall SetTextColor(void* dc, int color);
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
 #ifndef MATCHED_NATIVE
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W3-H ralog (277 diff lines): dc esi (452), p ebp (290), cnt edi, x ebx
-// (136), `this` split piece ebx (127), y ebp (76): ebx is the "only" choice
-// of a dozen low-prio neighbours (+26200), so x/this/y order decides it.
-// WIP: 208 instructions differ (was 210; permute: swapped len2/style decls, moved run=0 declaration earlier, pre/post --n, comm swap 0==str2, parens y+1; rejected candidate that moved x2=pt.l before MeasureRow_4BCBC0 (reads stale pt.l), restored order; cleaned y paren). Left: register/scheduling differences.
-// big-WIP 2026-12-17 (no change, 208): the original has one x (x0 in the dc home,
-// [esp+0x5C]; `simple` in the flag home; y in ebx); single x gives the right slots
-// for x but x0 (prio 140) still beats y (131) for ebx: 298, permuter 280. Colour
-// pass, not rr (pickwhatif finds no single shift).
-// wave 6 2026-12-21 (blk 112 -> 108): the character-skip loop with its exit test at the top of an
-// endless `while (1)` (A5 loopx.py; `for (;;)` with the same test stays at 112).
-// 2026-12-23 wave 11, 108: single-x, flag and loop variants, `||`/`&&` splits, loop-guard flips: best 108.
-// 2026-12-23 wave 11 (108): joint grid (616 compiles): 106 at best, and only with an int len2, which contradicts the original's
-// movsx word; not applied. Left: the original has y in ebx and x in dc's param home (ours: x prio 137, y 128).
-WIP_FUNC(0x4BC750)
+// 0x4BC750 - draw one row: the text of column 1 run by run (each run has its own font), then column 2. `style`
+// 0..3 is plain, shadow, inverse shadow, outline. The GDI calls are dllimport ones: an import address is a constant
+// for the compiler and counts as a live range, a call through a g_iat_ variable does not (y / x order in ebx).
+MATCH_FUNC(0x4BC750)
 void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
 {
     int c1;
@@ -2139,14 +2130,11 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
     short len2 = 0;
     int style;
     int size[2];
-    if (flag)
-    {
+    if (flag) {
         c1 = I32(0x140);
         c2 = I32(0x144);
         style = I32(0x134);
-    }
-    else
-    {
+    } else {
         c1 = I32(0x138);
         c2 = I32(0x13c);
         style = I32(0x130);
@@ -2161,125 +2149,111 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
         len2 = strlen(str2);
     R4BC750 pt;
     MeasureRow_4BCBC0(dc, a2, row, &pt, 0, 0);
-    int x0 = pt.l;
+    int x = pt.l;
     if (I32(0x124) != 0 && I32(0x124) != 6)
-        x0 += 5;
-    int x2 = I32(0x178) + x0;
+        x += 5;
+    int x2 = x + I32(0x178);
     int y = pt.t;
     if (I32(0x194) != 0)
-        g_iat_SelectClipRgn_61C06C(dc, I32(0x194));
-    if (str1 != 0)
-    {
+        SelectClipRgn((void*)dc, (void*)I32(0x194));
+    if (str1 != 0) {
+        int off = 0;
         char* p = str1;
         T4BC750Run* run = 0;
-        int x = x0;
-        int off = 0;
-        if (runs != 0)
-        {
-            g_iat_SelectObject_61C038((void*)dc, I32(0x108 + runs->font_4 * 4));
+        if (runs != 0) {
+            SelectObject(dc, I32(0x108 + runs->font_4 * 4));
             run = runs->next_8;
         }
         char simple = 0;
-        while (1)
-        {
+        while (1) {
             int n;
             int cnt;
-            if (run == 0)
-            {
+            if (run == 0) {
                 n = mbslen_5FF6C5(p);
-                simple = 1;
                 cnt = strlen(p);
-            }
-            else
-            {
+                simple = 1;
+            } else {
                 n = run->end_0 - off + 1;
                 char* q = p;
                 for (int k = n; k != 0; k--)
                     q = mbsinc_5FF5E6(q);
                 cnt = q - p + 1;
             }
-            switch (style)
-            {
+            switch (style) {
             case 0:
-                g_iat_SetTextColor_61C07C(dc, c1);
-                g_iat_TextOutA_61C078(dc, x, y, p, cnt);
+                SetTextColor((void*)dc, c1);
+                TextOutA((void*)dc, x, y, p, cnt);
                 break;
             case 1:
-                g_iat_SetTextColor_61C07C(dc, c1);
-                g_iat_TextOutA_61C078(dc, x - 1, y + 1, p, cnt);
-                g_iat_SetTextColor_61C07C(dc, c2);
-                g_iat_TextOutA_61C078(dc, x, y, p, cnt);
+                SetTextColor((void*)dc, c1);
+                TextOutA((void*)dc, x - 1, y + 1, p, cnt);
+                SetTextColor((void*)dc, c2);
+                TextOutA((void*)dc, x, y, p, cnt);
                 break;
             case 2:
-                g_iat_SetTextColor_61C07C(dc, c2);
-                g_iat_TextOutA_61C078(dc, x - 1, y + 1, p, cnt);
-                g_iat_SetTextColor_61C07C(dc, c1);
-                g_iat_TextOutA_61C078(dc, x, y, p, cnt);
+                SetTextColor((void*)dc, c2);
+                TextOutA((void*)dc, x - 1, y + 1, p, cnt);
+                SetTextColor((void*)dc, c1);
+                TextOutA((void*)dc, x, y, p, cnt);
                 break;
             case 3:
-                g_iat_SetTextColor_61C07C(dc, c2);
-                g_iat_TextOutA_61C078(dc, x - 1, y + 1, p, cnt);
-                g_iat_TextOutA_61C078(dc, x + 1, y - 1, p, cnt);
-                g_iat_SetTextColor_61C07C(dc, c1);
-                g_iat_TextOutA_61C078(dc, x, y, p, cnt);
+                SetTextColor((void*)dc, c2);
+                TextOutA((void*)dc, x - 1, y + 1, p, cnt);
+                TextOutA((void*)dc, x + 1, y - 1, p, cnt);
+                SetTextColor((void*)dc, c1);
+                TextOutA((void*)dc, x, y, p, cnt);
                 break;
             }
             if (simple)
                 break;
             off += n;
             char* start = p;
-            while (1)
-            {
-                if (n == 0)
-                    break;
+            while (n) {
                 p = mbsinc_5FF5E6(p);
-                --n;
+                n--;
             }
-            g_iat_GetTextExtentPoint32A_61C080(dc, start, p - start, size);
+            GetTextExtentPoint32A((void*)dc, start, p - start, size);
             x += size[0];
-            if (run != 0)
-            {
-                g_iat_SelectObject_61C038((void*)dc, I32(0x108 + run->font_4 * 4));
+            if (run != 0) {
+                SelectObject(dc, I32(0x108 + run->font_4 * 4));
                 run = run->next_8;
             }
         }
     }
-    if (I32(0x128) != 7)
-    {
+    if (I32(0x128) != 7) {
         MeasureRow_4BCBC0(dc, a2, row, &pt, 0, 1);
         x2 = pt.l;
         if (I32(0x128) != 0 && I32(0x128) != 6)
             x2 += 5;
     }
-    if (0 == str2)
-        return;
-    if (I32(0x194) != 0)
-        g_iat_SelectClipRgn_61C06C(dc, I32(0x8c));
-    switch (style)
-    {
-    case 0:
-        g_iat_SetTextColor_61C07C(dc, c1);
-        g_iat_TextOutA_61C078(dc, x2, y, str2, len2);
-        break;
-    case 1:
-        g_iat_SetTextColor_61C07C(dc, c1);
-        g_iat_TextOutA_61C078(dc, x2 - 1, y + 1, str2, len2);
-        g_iat_SetTextColor_61C07C(dc, c2);
-        g_iat_TextOutA_61C078(dc, x2, y, str2, len2);
-        break;
-    case 2:
-        g_iat_SetTextColor_61C07C(dc, c2);
-        g_iat_TextOutA_61C078(dc, x2 - 1, y + 1, str2, len2);
-        g_iat_SetTextColor_61C07C(dc, c1);
-        g_iat_TextOutA_61C078(dc, x2, y, str2, len2);
-        break;
-    case 3:
-        g_iat_SetTextColor_61C07C(dc, c2);
-        g_iat_TextOutA_61C078(dc, x2 - 1, y + 1, str2, len2);
-        g_iat_TextOutA_61C078(dc, x2 + 1, y - 1, str2, len2);
-        g_iat_SetTextColor_61C07C(dc, c1);
-        g_iat_TextOutA_61C078(dc, x2, y, str2, len2);
-        break;
+    if (str2 != 0) {
+        if (I32(0x194) != 0)
+            SelectClipRgn((void*)dc, (void*)I32(0x8c));
+        switch (style) {
+        case 0:
+            SetTextColor((void*)dc, c1);
+            TextOutA((void*)dc, x2, y, str2, len2);
+            break;
+        case 1:
+            SetTextColor((void*)dc, c1);
+            TextOutA((void*)dc, x2 - 1, y + 1, str2, len2);
+            SetTextColor((void*)dc, c2);
+            TextOutA((void*)dc, x2, y, str2, len2);
+            break;
+        case 2:
+            SetTextColor((void*)dc, c2);
+            TextOutA((void*)dc, x2 - 1, y + 1, str2, len2);
+            SetTextColor((void*)dc, c1);
+            TextOutA((void*)dc, x2, y, str2, len2);
+            break;
+        case 3:
+            SetTextColor((void*)dc, c2);
+            TextOutA((void*)dc, x2 - 1, y + 1, str2, len2);
+            TextOutA((void*)dc, x2 + 1, y - 1, str2, len2);
+            SetTextColor((void*)dc, c1);
+            TextOutA((void*)dc, x2, y, str2, len2);
+            break;
+        }
     }
 }
 #endif
