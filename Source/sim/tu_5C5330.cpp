@@ -156,8 +156,6 @@ extern int g_game_sound_id_740680;
 // accessors (accessor sweep + cross product of the x/y/z sites): 204 -> 131; the selection read of
 // the alt2 Find_130 through a world accessor (greedy accessor search): 131 -> 122. Left: the sound-3 tails
 // still cross-jump into more copies than the original's three; 0x64's Pick failure as an else arm.
-static inline float X_5C56B0(RGE_Action_Object* o) { return o->world_x_38; }
-static inline float Y_5C56B0(RGE_Action_Object* o) { return o->world_y_3c; }
 #endif
 
 // 0x5C66F0 — slot 41 (double click): on screen 0, pick an own unit or building
@@ -741,23 +739,12 @@ int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
 }
 
 #ifndef MATCHED_NATIVE
-// 2026-12-21 (wave 6, 122 -> 96): no `sel` local in case 0x6f: `world_10c->f1a4` read at the test, the
-// type switch and the first Find_130 (greedy unname sweep; the later Finds already read it so).
-// wave 7 2026-12-22 (96 -> 85): case 0x6f's `if (!obj) { Hits_114 scan } else if (building) obj = ..`
-// (the original lays the hit-scan inline and the building redirect out of line, `jne`). Left: the
-// type switch's `case 0xc` shares the default body in the original (one 0x128 block; `case 0xc:
-// default:` gives that but rotates the rr picks from case 0x64 on: 99); case 0x64's Pick-fail path
-// jumps into the shared PlaySound(3) tail (pickdiff: the original makes one more pick there); goto
-// forms of that path: 106..181.
-// 2026-12-23 wave 10 (85): the gather-point arm's `pick.x = X_5C56B0(obj)` copies are fld/fstp in ours, two
-// integer movs (two rr picks) in the original; direct `obj->world_x_38` reads give the movs but shift the whole
-// rr phase (154; E5's accgreedy from there: 111). The `!obj && Pick != 0x33` fail tail jumps into the
-// PlaySound(3) block's slot_004 tail in the original; ours keeps it inline (jumps.sh: L1102 merges n=1, the
-// copies' registers differ); the guard written first (`if (!obj && Pick(..) != 0x33) {slot_004; return 1;}`)
-// is normalised (same bytes).
-// 2026-12-23 wave 11 (85 -> 76): Find_130's world argument read plainly (accessor dropped). Copies of case 0x64's
-// fail path, status/nested forms of case 0x6f, direct x/y reads: 91 and up. Left: one more rr pick on the 0x64 fail path.
-// 2026-12-23 wave 11 (76): joint grid over the whole body (1130 compiles): nothing below 76.
+// 2026-12-23 wave 12 (76 -> 36): plain rewrite: case 0x6f's moving target copies its position, clears obj and goes on as a
+// ground point (no gotos); the alt2 search is inside the alt1 one; `case 0xc` stands between 0x68 and 0x65 (its body merges
+// with the default's, the hidden rr pick); case 0x64 as `if (Pick == 0x33) .. else ..`. The rr phase is right everywhere.
+// Left: case 0x64's tail. The original's three exits share case 0x6f's `slot_004(0, 0); return 1` (0x5c64b3), so the source
+// is probably one slot_004 after the if/else; written so, the constant 0 no longer gets ebp (189). With one slot_004 per exit
+// it does (ralog: #0 w=1, just enough), but the pick-fail exit then merges with 0x65's tail (jumps.sh: L1128, n=11).
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
@@ -784,32 +771,33 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
-            if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) != 0x33) {
+            if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                Snap_5E2690(&pick);
+                for (int i = 0; i < world_10c->count_24c; i++) {
+                    obj = world_10c->sel_1a8[i];
+                    if (obj && ((RGE_Master_Combat_Object*)obj->master_08)->type_04 >= 0x46 && obj->AI_52BDA0()) {
+                        RGE_Master_Combat_Object* t = ((RGE_Master_Combat_Object*)obj->master_08);
+                        float dist = obj->Dist_52B510(pick.x, pick.y, 0);
+                        if (dist < t->min_range_158) {
+                            g_game_6645c4->slot_017(0xbfb, world_10c->id_9c);
+                            break;
+                        }
+                        if (dist > t->max_range_134 && (float)obj->GetSpeed_48E2D0() == 0.0f) {
+                            g_game_6645c4->slot_017(0xbfc, world_10c->id_9c);
+                            break;
+                        }
+                    }
+                }
+                if (world_10c->Cmd_59F030(pick.x, pick.y)) {
+                    Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                    g_game_6645c4->slot_004(0, 0);
+                    return 1;
+                }
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
                 g_game_6645c4->slot_004(0, 0);
                 return 1;
             }
-            Snap_5E2690(&pick);
-            for (int i = 0; i < world_10c->count_24c; i++) {
-                obj = world_10c->sel_1a8[i];
-                if (obj && ((RGE_Master_Combat_Object*)obj->master_08)->type_04 >= 0x46 && obj->AI_52BDA0()) {
-                    RGE_Master_Combat_Object* t = ((RGE_Master_Combat_Object*)obj->master_08);
-                    float dist = obj->Dist_52B510(pick.x, pick.y, 0);
-                    if (dist < t->min_range_158) {
-                        g_game_6645c4->slot_017(0xbfb, world_10c->id_9c);
-                        break;
-                    }
-                    if (dist > t->max_range_134 && (float)obj->GetSpeed_48E2D0() == 0.0f) {
-                        g_game_6645c4->slot_017(0xbfc, world_10c->id_9c);
-                        break;
-                    }
-                }
-            }
-            float tmp1 = pick.x;
-            if (world_10c->Cmd_59F030(pick.x, pick.y))
-                Mark_5E2760(0xb91, tmp1, pick.y, 0, -1, 1);
-            else
-                g_game_6645c4->PlaySound_4222C0(3, 0, 0);
+            g_game_6645c4->PlaySound_4222C0(3, 0, 0);
             g_game_6645c4->slot_004(0, 0);
         }
         return 1;
@@ -1031,19 +1019,20 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     alt2 = world_10c->types_74[0x11];
                     break;
                 case 0x68: t = world_10c->types_74[0x7d]; break;
+                case 0xc: t = world_10c->types_74[0x4a]; break;
                 case 0x65: t = world_10c->types_74[0x1c0]; break;
                 case 0x57: t = world_10c->types_74[4]; break;
                 case 0x31: t = world_10c->types_74[0x23]; break;
                 case 0x52: t = world_10c->types_74[8]; break;
                 case 0x54: t = world_10c->types_74[0x80]; break;
-                case 0xc: t = world_10c->types_74[0x4a]; break;
                 default: t = world_10c->types_74[0x4a]; break;
                 }
                 obj = Find_130(x, y, &hit, -1, 0, t, world_10c->f1a4, 1);
-                if (!obj && alt1)
+                if (!obj && alt1) {
                     obj = Find_130(x, y, &hit, -1, 0, alt1, world_10c->f1a4, 1);
-                if (!obj && alt2)
-                    obj = Find_130(x, y, &hit, -1, 0, alt2, world_10c->f1a4, 1);
+                    if (!obj && alt2)
+                        obj = Find_130(x, y, &hit, -1, 0, alt2, world_10c->f1a4, 1);
+                }
                 if (!obj) {
                     int cnt = Hits_114(x, y, 10, 0x1e, 0xf, 4, 1);
                     if (cnt > 0) {
@@ -1064,47 +1053,42 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 } else if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->host_1c4)
                     obj = ((TRIBE_Building_Object*)obj)->host_1c4;
                 if (obj || Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
+                    Snap_5E2690(&pick);
                     void* objs;
                     int n;
-                    Snap_5E2690(&pick);
                     if (((C_vt622368_VT*)world_10c)->GetSelected_A8(&objs, &n, 3, -1, -1, -1, 0, 0)) {
+                        if (obj && hit && (float)obj->GetSpeed_48E2D0() > 0.0f) {
+                            pick.x = obj->world_x_38;
+                            pick.y = obj->world_y_3c;
+                            obj = 0;
+                        }
                         if (obj) {
-                            if (!hit || (float)obj->GetSpeed_48E2D0() <= 0.0f)
-                                goto special;
-                            pick.x = X_5C56B0(obj);
-                            pick.y = Y_5C56B0(obj);
+                            if (g_game_6645c4->field_1E0 == 1 && obj->selected_36 & 1) {
+                                ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
+                                if (g_game_sound_id_740680)
+                                    ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_game_sound_id_740680, 0);
+                            } else {
+                                ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, obj->id_04, obj->world_x_38, obj->world_y_3c);
+                                Flash_5D3AA0(obj->id_04, 0x5dc, 2, 2);
+                                if (g_game_sound_id_740680) {
+                                    ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_game_sound_id_740680, obj->world_x_38, obj->world_y_3c, obj->world_z_40);
+                                    ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_game_sound_id_740680, 1);
+                                }
+                            }
+                        } else {
+                            ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, -1, pick.x, pick.y);
+                            Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
+                            if (g_game_sound_id_740680) {
+                                ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_game_sound_id_740680, pick.x, pick.y, -1.0f);
+                                ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_game_sound_id_740680, 1);
+                            }
                         }
-                        ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, -1, pick.x, pick.y);
-                        Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
-                        if (g_game_sound_id_740680) {
-                            ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_game_sound_id_740680, pick.x, pick.y, -1.0f);
-                            ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_game_sound_id_740680, 1);
-                        }
-                    common:
                         g_game_6645c4->PlaySound_4222C0(0x1a, 0, 0);
                         SetRedraw(1);
                     } else
                         g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-                    g_game_6645c4->slot_004(0, 0);
-                    return 1;
-                special:
-                    if (g_game_6645c4->field_1E0 == 1 && obj->selected_36 & 1) {
-                        ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
-                        if (g_game_sound_id_740680)
-                            ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_game_sound_id_740680, 0);
-                    } else {
-                        ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, obj->id_04, obj->world_x_38, obj->world_y_3c);
-                        Flash_5D3AA0(obj->id_04, 0x5dc, 2, 2);
-                        if (g_game_sound_id_740680) {
-                            ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_game_sound_id_740680, obj->world_x_38, obj->world_y_3c,
-                                                           obj->world_z_40);
-                            ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_game_sound_id_740680, 1);
-                        }
-                    }
-                    goto common;
                 }
                 g_game_6645c4->slot_004(0, 0);
-                return 1;
             }
         }
         return 1;
