@@ -273,6 +273,10 @@ void TRIBE_Screen_MP_Setup_Load::ShowSavedSettings_4F3830()
 // nested call), so the real lever is elsewhere; left: st in ebp+spill, p/slot roles, the arm itself.
 // 2026-12-22 wave 8 (71): inline wrappers for the two st==2 call results (Cd/Nm, `$T` ranges) give the
 // same 71 and the same arg-first order as the named cd/nm; `TRIBE_Game* g = g_game_6645c4;` copies fold (152).
+// 2026-12-23 wave 11 (71 -> 49): no `p` local (i + 1 at each use), the used/else order of the drop-list chain and
+// two SelectByValue calls. Left: the st == 2 arm. The original evaluates `cd_label[i]->SetActive_14(g->M_421860(i))`
+// and the SetTextLines call as nested arguments (receiver vtable in ebp first); written that way the two receiver
+// temps outrank i + 1 and slot in the allocator (126). Inline getters on the player record: no change.
 WIP_FUNC(0x4F3B70)
 void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
 {
@@ -280,14 +284,13 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
     if (!saved_loaded_da4)
         return;
     for (int i = 0; i < 8; i++) {
-        int p = i + 1;
         if (!saved_loaded_da4)
             return;
-        int slot = g_comm_handler_664520->M_4323F0((char*)&hdr_ddc, p);
+        int slot = g_comm_handler_664520->M_4323F0((char*)&hdr_ddc, (i + 1));
         if (slot == 14 || slot < 0 || slot > 8)
             return;
-        int st = g_comm_handler_664520->PlayerState_42D580(p);
-        int mine = g_comm_handler_664520->GetMe_42D470() == p;
+        int st = g_comm_handler_664520->PlayerState_42D580(i + 1);
+        int mine = g_comm_handler_664520->GetMe_42D470() == i + 1;
         if (st == 2) {
             ((TPanel*)pics_dbc[i])->SetActive_14(0);
             int cd = g_game_6645c4->M_421860(i);
@@ -299,7 +302,7 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
             Base()->percent_940[i]->SetPercent_5AC1C0(0);
             Base()->cd_label_8c0[i]->SetActive_14(0);
             Base()->field_8e0[i]->SetActive_14(0);
-            if (hdr_ddc.players_5c4[p].type_04 == 3 || hdr_ddc.players_5c4[p].type_04 == 4)
+            if (hdr_ddc.players_5c4[i + 1].type_04 == 3 || hdr_ddc.players_5c4[i + 1].type_04 == 4)
                 st = 4;
         }
         int colour;
@@ -341,7 +344,7 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
         Base()->team_btn_980[i]->SetDisabled_4AF980(1);
         Base()->team_btn_980[i]->SetState_F4(team);
         int c;
-        if (st == 2 && !g_comm_handler_664520->IsReady_42F5C0(p))
+        if (st == 2 && !g_comm_handler_664520->IsReady_42F5C0(i + 1))
             c = 0xff;
         else
             c = 0xff00;
@@ -349,28 +352,33 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
         Base()->name_label_840[i]->SetTextColors_4BBA80(c, 0);
         Base()->player_drop_9a0[i]->Clear_4B2AD0();
         if (st == 2) {
-            Base()->player_drop_9a0[i]->AddText_4B2910(g_comm_handler_664520->PlayerName_42DB70(p), st);
+            Base()->player_drop_9a0[i]->AddText_4B2910(g_comm_handler_664520->PlayerName_42DB70(i + 1), st);
             Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
-        } else if (!REC.used_00) {
-            Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
-        } else if (REC.type_04 == 2 || REC.type_04 == 4) {
-            ((Sprintf2_4F3B70)sub_5FCE14)(buf, REC.name_10);
-            Base()->player_drop_9a0[i]->AddText_4B2910(buf, 0);
-        } else if (REC.type_04 == 3) {
-            ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
-            Base()->player_drop_9a0[i]->AddText_4B2910(buf, 4);
+        } else if (REC.used_00) {
+            if (REC.type_04 == 2 || REC.type_04 == 4) {
+                ((Sprintf2_4F3B70)sub_5FCE14)(buf, REC.name_10);
+                Base()->player_drop_9a0[i]->AddText_4B2910(buf, 0);
+            } else if (REC.type_04 == 3) {
+                ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
+                Base()->player_drop_9a0[i]->AddText_4B2910(buf, 4);
+            } else {
+                ((TPanel*)pics_dbc[i])->SetActive_14(1);
+                ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
+                Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
+                Base()->player_drop_9a0[i]->AddText_4B2910(buf, 0);
+            }
         } else {
-            ((TPanel*)pics_dbc[i])->SetActive_14(1);
-            ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
             Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
-            Base()->player_drop_9a0[i]->AddText_4B2910(buf, 0);
         }
-        Base()->player_drop_9a0[i]->SelectByValue_4B2810(Base()->player_drop_9a0[i]->M_4B2A10(REC.type_04 == 3 ? 4 : st));
+        if (REC.type_04 == 3)
+            Base()->player_drop_9a0[i]->SelectByValue_4B2810(Base()->player_drop_9a0[i]->M_4B2A10(4));
+        else
+            Base()->player_drop_9a0[i]->SelectByValue_4B2810(Base()->player_drop_9a0[i]->M_4B2A10(st));
         int ready = 0;
         if (REC.used_00) {
             ((Log4_4F3B70)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "fillPlayers: headerIndex is valid - %d", slot);
             if (st == 2) {
-                if (g_comm_handler_664520->IsReady_42F5C0(p))
+                if (g_comm_handler_664520->IsReady_42F5C0(i + 1))
                     c = 0xff00;
                 else
                     c = 0xff;
