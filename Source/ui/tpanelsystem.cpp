@@ -152,6 +152,13 @@ public:
     void SetIndex_5BE8D0(int a1); // shared 0x5BE8D0 setter
 };
 
+// Folded 0x5BE8D0 setter of +0x04. Under VC6 the bodies only have to stay out of line at
+// the call sites (a plain store would be inlined); natively they store the class's own member.
+#ifdef MATCHED_NATIVE
+void T49F650Key::SetIndex_5BE8D0(int index) { *(int*)&((TPanel*)this)->prev_panel_04 = index; }
+void T49FB00Obj::SetIndex_5BE8D0(int index) { *(int*)&((TPanel*)this)->prev_panel_04 = index; }
+void TPanelSystem::SetCapturePanel_5BE8D0(int index) { capturePanel_04 = index; }
+#else
 void T49F650Key::SetIndex_5BE8D0(int index)
 {
     SetIndex_5BE8D0(index);
@@ -164,6 +171,7 @@ void TPanelSystem::SetCapturePanel_5BE8D0(int index)
 {
     SetCapturePanel_5BE8D0(index);
 }
+#endif
 
 // 0x49FF20 — when the +0xACC handle is live, clear it, enumerate into the
 // third element of a seven-int local block, then loop transforming the block

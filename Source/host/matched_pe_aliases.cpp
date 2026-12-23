@@ -58,6 +58,7 @@ public:
 #include "sim/S567BC0.hpp"          // S567BC0 / S567BD0
 
 #include "ui/C_pnl_btn.hpp"
+#include "ui/C_pnl_lst.hpp"           // TListPanel
 
 
 #include "ui/C_vt621F6C_views.hpp"     // S4A2060 / T4A5C10Panels
@@ -93,10 +94,6 @@ public:
 
 #include "ui/C_pnl_inp_views.hpp"       // T4BD6A0Registry / TPnlInpParent49F620
 
-class T464290 {
-public:
-    int Other_464290();
-};
 
 #include "ui/S4ACC84.hpp"
 
@@ -109,10 +106,6 @@ public:
     int M_4BD3E0();
 };
 
-class T463260 {
-public:
-    int Other_463260();
-};
 
 
 
@@ -148,54 +141,45 @@ public:
 };
 
 int T5BFBF0::Other_5BFBF0()
-{ return this->Other_5BFBF0(); }
+{ return ((S5BFBF0*)this)->S5BFBF0::Get_5BFBF0(); }
 
 void S4AF3A0::SetTextPos_4AF3E0(int a1, int a2)
-{ this->SetTextPos_4AF3E0(a1, a2); }
+{ ((S4AF3E0*)this)->S4AF3E0::SetTextPos_4AF3E0(a1, a2); }
 
 void T4B88A0::Other_4B88A0()
-{ this->Other_4B88A0(); }
+{ ((S4B88A0*)this)->S4B88A0::M_4B88A0(); }
 
 void T474CB0::Other_474CB0(int a1)
-{ this->Other_474CB0(a1); }
+{ ((Sb474CB0*)this)->Sb474CB0::M_474CB0(a1); }
 
 
 void T4A1CD0_49F770::Other_4A1CD0()
-{ this->Other_4A1CD0(); }
+{ ((TPanel*)this)->TPanel::Hook_4A1CD0(); }
 
 void S4AF2E0::SetNotifyIds_4AF4B0(short a1, int a2, int a3)
-{ this->SetNotifyIds_4AF4B0(a1, a2, a3); }
+{ ((S4AF4B0*)this)->S4AF4B0::SetNotifyIds_4AF4B0(a1, a2, a3); }
 
 void T4A1CD0::Other_4A1CD0()
-{ this->Other_4A1CD0(); }
+{ ((TPanel*)this)->TPanel::Hook_4A1CD0(); }
 
 
 void* T4BD6A0Registry::GetDC_45FE50(const char* who)
 { return (void*)(size_t)(unsigned int)((TDrawArea*)this)->GetDC_45FE50(who); }
 
-int T464290::Other_464290()
-{ return this->Other_464290(); }
-
 void T4BD6A0Registry::ReleaseDC_45FEA0(const char* who)
-{ this->ReleaseDC_45FEA0(who); }
+{ ((TDrawArea*)this)->TDrawArea::ReleaseDC_45FEA0(who); }
 
 bool S4ACC84::Check_5D17D0()
-{ return this->Check_5D17D0(); }
+{ return ((RGE_Victory_Conditions*)this)->RGE_Victory_Conditions::Check_5D17D0(); }
 
 void Ta474CB0::Other_474CB0(int a1)
-{ this->Other_474CB0(a1); }
+{ ((Sb474CB0*)this)->Sb474CB0::M_474CB0(a1); }
 
 void Td410890::Other_410890()
-{ this->Other_410890(); }
-
-bool T464D90::Other_464D90(int a1)
-{ return this->Other_464D90(a1); }
+{ ((S410890*)this)->S410890::M_410890(); }
 
 int C4BD3E0::M_4BD3E0()
-{ return this->M_4BD3E0(); }
-
-int T463260::Other_463260()
-{ return this->Other_463260(); }
+{ return ((TListPanel*)this)->TListPanel::GetSelection_4BD3E0(); }
 
 // Panel system 0x66EA48 (ui/C_cluster_49F630.hpp): folded accessors whose
 // matched bodies live under other class names, and 0x4A5C10's int-returning
@@ -204,16 +188,16 @@ int T463260::Other_463260()
 #include "ui/C_cluster_47DA00.hpp"
 
 int TPanelSystem::GetCapturePanel_48F970()
-{ return ((RGE_Action_Object*)this)->RGE_Action_Object::GetId_48F970(); }
+{ return capturePanel_04; }
 
 int TPanelSystem::Get_47D9F0()
-{ return this->Get_47D9F0(); }
+{ return field_08; }
 
 int TPanelSystem::GetFocusPanel_47DA00()
-{ return this->GetFocusPanel_47DA00(); }
+{ return focusPanel_0c; }
 
 int T4A5C10Panels::M_49FE60()
-{ this->M_49FE60(); return 0; }
+{ ((TPanelSystem*)this)->TPanelSystem::M_49FE60(); return 0; }
 
 int S48F970Get::Get_48F970()
 { return ((RGE_Action_Object*)this)->RGE_Action_Object::GetId_48F970(); }
@@ -222,55 +206,55 @@ void S408650Nop::M_408650(int a1)
 { ((RGE_Action_Object*)this)->RGE_Action_Object::M_408650(a1); }
 
 void T4A0C10::Other_4A0C10(int a1)
-{ this->Other_4A0C10(a1); }
+{ ((S4A0C10*)this)->S4A0C10::M_4A0C10(a1); }
 
 void S58A780::M_58A7F0(int a1)
-{ this->M_58A7F0(a1); }
+{ ((S58SetBulk*)this)->S58SetBulk::SetInt_58A7F0(a1); }
 
 void Td474250::Other_474250()
-{ this->Other_474250(); }
+{ ((S474250*)this)->S474250::M_474250(); }
 
 void Ta477C60::Other_477C60(int a1)
-{ this->Other_477C60(a1); }
+{ ((Sb477C60*)this)->Sb477C60::M_477C60(a1); }
 
 int T579640::Get_579640(int a1)
-{ return this->Get_579640(a1); }
+{ return ((S579640*)this)->S579640::Get_579640(a1); }
 
 void S4AF3A0::SetFont_4AF7D0(int a1, int a2, int a3)
-{ this->SetFont_4AF7D0(a1, a2, a3); }
+{ ((S4AF7D0*)this)->S4AF7D0::SetFont_4AF7D0(a1, a2, a3); }
 
 char* T43FAB0::Other_43FAB0()
 { return (char*)((S43FAB0*)this)->Self_43FAB0(); }
 
 void T4B9D70::Other_4B9D70()
-{ this->Other_4B9D70(); }
+{ ((S4B9D70*)this)->S4B9D70::M_4B9D70(); }
 
 int T48F970::Other_48F970()
 { return ((RGE_Action_Object*)this)->RGE_Action_Object::GetId_48F970(); }
 
 int T4364F0::Other_4364F0(int a1, int a2)
-{ return this->Other_4364F0(a1, a2); }
+{ return ((TRIBE_Screen_Options*)this)->TRIBE_Screen_Options::Nop_4364F0(a1, a2); }
 
 int T567BD0::Get_567BD0(int a1)
-{ return this->Get_567BD0(a1); }
+{ return ((S567BD0*)this)->S567BD0::Get_567BD0(a1); }
 
 void S4AF2E0::SetSound_4AF860(int a1)
-{ this->SetSound_4AF860(a1); }
+{ ((TButtonPanel*)this)->TButtonPanel::SetSound_4AF860(a1); }
 
 int T567BC0::Get_567BC0(int a1)
-{ return this->Get_567BC0(a1); }
+{ return ((S567BC0*)this)->S567BC0::Get_567BC0(a1); }
 
 int T49F650Key::Get_4A2060()
 { return ((TPanel*)this)->Get_4A2060(); }
 
 int TPnlInpParent49F620::GetY_49F620()
-{ return this->GetY_49F620(); }
+{ return ((TPanel*)this)->y_10; }
 
 void T4A08C0::Other_4A08C0(int a1)
-{ this->Other_4A08C0(a1); }
+{ ((TPanel*)this)->TPanel::Hook_4A08C0(a1); }
 
 void Td410840::Other_410840()
-{ this->Other_410840(); }
+{ ((S410840*)this)->S410840::M_410840(); }
 
 unsigned char T4060A0::Other_4060A0()
 { return ((S4060A0*)this)->Check_4060A0(); }
@@ -279,7 +263,7 @@ float TRIBE_Building_Object::Sub_48E2D0()
 { return this->RGE_Action_Object::GetSpeed_48E2D0(); }
 
 int Tc4BD400::Other_4BD400(int a1)
-{ return this->Other_4BD400(a1); }
+{ return ((S4BD400*)this)->S4BD400::FindValue_4BD400(a1); }
 
 void T474CE0::Other_474CE0(int a1)
 { ((Sb474CE0*)this)->M_474CE0(a1); }
