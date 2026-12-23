@@ -718,7 +718,6 @@ extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 
 #ifndef MATCHED_NATIVE
 #endif
 
-#ifndef MATCHED_NATIVE
 // 0x41CC10 — build an object from a saved file: name under the game
 // directory (config +0xD44), or (a2) from the profile list's current entry;
 // skip the version dword and let slot +0x38 read the rest.
@@ -740,9 +739,7 @@ public:
 // version dword and the size-prefixed header block, read one dword and let
 // slot +0x3C read the rest.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x41CCC0 — save through a temporary object from slot +0x34 (world +0x6C):
 // its slot +0x08 writes to fd and it is deleted; without one write a 0 dword.
 extern void __cdecl sub_4BE950(int fd, void* buf, int n);
@@ -753,15 +750,14 @@ public:
     virtual void Save_08(int fd);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x41CD20 / 0x41CD80 / 0x41CDE0 — factory slots: `new` the 0x14-byte
 // 0x4CD320 / 0x4CD260 objects and the 0x19F4-byte 0x4CD5C0 object from a1.
-class T4CD320 { public: char pad_00[0x14]; T4CD320(int a1); };
-class T4CD260 { public: char pad_00[0x14]; T4CD260(PTRINT a1); };
-class T4CD5C0 { public: char pad_00[0x19f4]; T4CD5C0(int a1, int a2); };
-#endif
+#include "ui/C_vt623E50.hpp"
+#include "ui/C_vt623E5C.hpp"
+class T4CD320 { public: char pad_00[sizeof(RGE_Scenario_Header)]; T4CD320(int a1); };
+class T4CD260 { public: char pad_00[sizeof(RGE_Scenario_Header)]; T4CD260(PTRINT a1); };
+class T4CD5C0 { public: char pad_00[sizeof(RGE_Scenario)]; T4CD5C0(int a1, PTRINT a2); };
 
 // Family at 0x41CE50: three forwards on the pointer field at +0x1c. Null gives
 // -1 (M_41CE50) or 0 (M_41CE60); the arg-taking variant just forwards.
@@ -963,11 +959,9 @@ public:
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 
-#ifndef MATCHED_NATIVE
 // 0x4221E0 — build the temporary 0x41CC10(a1, 0) object, read its +0x0C
 // value and delete it (0 when none was built).
-class T4221E0Obj { public: virtual void Delete(int flags); char pad_04[8]; int field_0c; };
-#endif
+class T4221E0Obj { public: virtual void Delete(int flags); int pad_04[2]; int field_0c; };
 
 // sub_422440 (VA 0x422440, 0x15 bytes) - member getter: dword at
 // [+0x1b0]->+0x10e0, or -1 when null.
@@ -2451,7 +2445,6 @@ char* RGE_Base_Game::GetMessageText_41C970(int kind, int id, int a3, char* buf, 
     return buf;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41CB00)
 T41CB00Saved* RGE_Base_Game::LoadGame_41CB00(char* name, int a2)
 {
@@ -2486,9 +2479,7 @@ T41CB00Saved* RGE_Base_Game::LoadGame_41CB00(char* name, int a2)
     sub_4BE860(fd);
     return r;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41CC10)
 void* RGE_Base_Game::M_41CC10(char* name, int a2)
 {
@@ -2510,9 +2501,7 @@ void* RGE_Base_Game::M_41CC10(char* name, int a2)
     sub_4BE860(fd);
     return r;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41CCC0)
 void RGE_Base_Game::Save_41CCC0(int fd)
 {
@@ -2526,31 +2515,24 @@ void RGE_Base_Game::Save_41CCC0(int fd)
     int zero = 0;
     sub_4BE950(fd, &zero, 4);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41CD20)
 T4CD320* RGE_Base_Game::Make_41CD20(int a1)
 {
     return new T4CD320(a1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41CD80)
 T4CD260* RGE_Base_Game::Make_41CD80(PTRINT a1)
 {
     return new T4CD260(a1);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41CDE0)
 T4CD5C0* RGE_Base_Game::Make_41CDE0(int a1)
 {
     return new T4CD5C0(a1, 0);
 }
-#endif
 
 MATCH_FUNC(0x41CE50)
 int RGE_Base_Game::M_41CE50()
@@ -5325,7 +5307,6 @@ bool RGE_Base_Game::M_422180(const char* a1)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4221E0)
 int RGE_Base_Game::M_4221E0(char* name)
 {
@@ -5336,7 +5317,6 @@ int RGE_Base_Game::M_4221E0(char* name)
     o->Delete(1);
     return v;
 }
-#endif
 
 MATCH_FUNC(0x422210)
 int RGE_Base_Game::Get_422210(PTRINT index)

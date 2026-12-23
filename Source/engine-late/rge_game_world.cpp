@@ -382,11 +382,12 @@ public:
     char pad_00[0xc];
 };
 
+#include "ui/C_vt623E5C.hpp"
 class TWorld6CNew {                           // 0x19F4-byte +0x6C object
 public:
     TWorld6CNew(void* w);                     // 0x4CD4D0
-    TWorld6CNew(int a1, int a2);              // 0x4CD5C0
-    char pad_00[0x19f4];
+    TWorld6CNew(int a1, PTRINT a2);              // 0x4CD5C0
+    char pad_00[sizeof(RGE_Scenario)];
 };
 #include "gfx/C_vt62094C.hpp"   // RGE_Tech
 class TWorld58New { public: TWorld58New(int fd); char pad_00[sizeof(RGE_Tech)]; };          // 0x462500
@@ -2037,7 +2038,7 @@ void RGE_Game_World::LoadSprites_5E4110(int fd)
 
 // 0x5E41F0 — slot +0x110: the +0x6C object (0x4CD5C0).
 MATCH_FUNC(0x5E41F0)
-void RGE_Game_World::Init6C_5E41F0(int a1, int a2)
+void RGE_Game_World::Init6C_5E41F0(int a1, PTRINT a2)
 {
     obj_6c = (T5E5CF0Obj6C*)new TWorld6CNew(a1, a2);
 }

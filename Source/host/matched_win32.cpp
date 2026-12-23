@@ -296,6 +296,14 @@ extern "C" int LoadStringA(int module, unsigned id, char* out, int n)
 // ---- strings and folders
 extern "C" int IsDBCSLeadByte(u8) { return 0; }
 
+// 1, 2 or 3 for less, equal, greater; the game sorts list rows with it, lengths -1 and case ignored
+extern "C" int CompareStringA(unsigned, unsigned flags, const char* a, int, const char* b, int)
+{
+    int c = flags & 1 ? strcasecmp(a, b) : strcoll(a, b);
+    return c < 0 ? 1 : c > 0 ? 3 : 2;
+}
+extern "C" unsigned GetCaretBlinkTime() { return 530; }
+
 extern "C" char* CharUpperA(char* s)
 {
     if ((size_t)s < 0x10000) {   // a single character

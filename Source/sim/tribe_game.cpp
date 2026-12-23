@@ -105,9 +105,12 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 
 // 0x5B42F0 / 0x5B4350 / 0x5B43B0 — slot +0x38 / +0x34 / +0x3C overrides: new
 // the tribe-specific objects (ctors 0x5C09E0, 0x5C0950, 0x5C0BB0(a, 0)).
-class C_New5C09E0 { public: C_New5C09E0(int a1); char pad[0x1c]; };
-class C_New5C0950 { public: C_New5C0950(PTRINT a1); char pad[0x1c]; };
-class C_New5C0BB0 { public: C_New5C0BB0(int a1, int a2); char pad[0x61f8]; };
+#include "sim/C_vt62C470.hpp"
+#include "ui/C_vt623E5C.hpp"
+#include "sim/C_vt62C47C.hpp"
+class C_New5C09E0 { public: C_New5C09E0(int a1); char pad[sizeof(TRIBE_Scenario_Header)]; };
+class C_New5C0950 { public: C_New5C0950(PTRINT a1); char pad[sizeof(TRIBE_Scenario_Header)]; };
+class C_New5C0BB0 { public: C_New5C0BB0(int a1, PTRINT a2); char pad[sizeof(TRIBE_Scenario)]; };
 
 // 0x5B4420 — show the "Status Screen" with text: reuse the registered one
 // (0x51D400) or create it (0x51CFE0, "scr2", 0xC384), then activate it.
@@ -542,15 +545,13 @@ public:
 // weak no-op stub for Hook_5B4B10 from Scripts/matched_stubs.cpp.
 class T5B4B10View { public: void Clear_45E8F0(); void SetPalette_45F5C0(PTRINT a1); };   // [this+0x68]
 #include "app/T5B4B10Obj.hpp"   // T5B4B10Obj
-class T5B4B10Scen {                                                       // [+0x41C]+0x6C
+class T5B4B10Scen : public RGE_Scenario {                                                       // [+0x41C]+0x6C
 public:
-    char pad_00[0x19f0];
-    int field_19f0;                // +0x19F0
     char* M_4CE690();
     char* GetStr_4CFA00(int a1);
 };
 class T4CFC10 { public: char pad_00[sizeof(TRIBE_Screen_Achievements)]; T4CFC10(char* title, int mode); void PlayMusic_4D3970(); };
-class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, int a3); };
+class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, void* a3); };
 class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
 class T4E91A0 { public: char pad_00[sizeof(TRIBE_Dialog_Game_Mission)]; T4E91A0(PTRINT a1, int a2, int a3, int a4); };
 
@@ -2254,7 +2255,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
             M_5B9430();
             break;
         }
-        new T51E060(name, 0, ((T5B4B10Scen*)world_41C->obj_6c)->field_19f0);
+        new T51E060(name, 0, ((T5B4B10Scen*)world_41C->obj_6c)->obj_19f0);
         g_panel_system_66ea48.SetCurrentPanel_49F770("Mission Dialog", 0);
         break;
     }
@@ -3296,7 +3297,7 @@ fail:
     SetName_5B2EE0(0);
     if (a1 != 0)
         return M_5B9430();
-    StartMovie_5B4590(3, (char*)(((PTRINT)world_41C->obj_6c) + 0x156c));
+    StartMovie_5B4590(3, ((RGE_Scenario*)world_41C->obj_6c)->str_156c);
     return 1;
 }
 #pragma function(strcpy)
@@ -3623,9 +3624,9 @@ void TRIBE_Game::QuitGame_5B8800()
             g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
             M_421F40();
             if (CurrentPlayer_41F840()->field_a2 == 1)
-                StartMovie_5B4590(4, (char*)(((PTRINT)world_41C->obj_6c) + 0x164c));
+                StartMovie_5B4590(4, ((RGE_Scenario*)world_41C->obj_6c)->str_164c);
             else
-                StartMovie_5B4590(4, (char*)(((PTRINT)world_41C->obj_6c) + 0x172c));
+                StartMovie_5B4590(4, ((RGE_Scenario*)world_41C->obj_6c)->str_172c);
         }
     }
 }

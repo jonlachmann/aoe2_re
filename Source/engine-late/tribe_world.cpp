@@ -23,11 +23,12 @@ public:
     char pad_00[0xb980];
 };
 class TTribeSim { public: TTribeSim(TRIBE_World* w, PTRINT a2); char pad_00[0x25c4]; };              // 0x58AA50
+#include "sim/C_vt62C47C.hpp"
 class TTribe6C {                                                                                    // 0x5C0AA0
 public:
     TTribe6C(PTRINT fd);
-    TTribe6C(int a1, int a2);     // 0x5C0BB0
-    char pad_00[0x61f8];
+    TTribe6C(int a1, PTRINT a2);     // 0x5C0BB0
+    char pad_00[sizeof(TRIBE_Scenario)];
 };
 class TTribe58 { public: TTribe58(int fd); char pad_00[0xc]; };                                     // 0x595A90
 class T5C8FF0Obj {                                                                                  // 0x58F260
@@ -77,7 +78,6 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T5CC840Player, TTribeLoadedPlayer, Fg5CCPlayer
-struct TTribe6CView { char pad_00[0x1050]; char* scenario_1050; };  // obj_6c +0x1050
 
 // 0x5C85D0 — tribe world constructor: base world ctor 0x5E28B0, vtable
 // 0x62C9CC, default rates (rdata 0x62C984..) and limits. Written as a
@@ -1046,7 +1046,7 @@ void TRIBE_World::WriteStatus_5C88A0(void* f, int full)
         time_5FD3A5(&t);
         fprintf_5FD58E(f, "AI Log file for Game Started %s", asctime_5FD16F(localtime_5FD245(&t)));
         fprintf_5FD58E(f, "Number Players:          %d\n", player_count_48 - 1);
-        char* scen = ((TTribe6CView*)obj_6c)->scenario_1050;
+        char* scen = ((TRIBE_Scenario*)obj_6c)->str_1050;
         if (scen && strlen(scen)) {
             fprintf_5FD58E(f, "Scenario:                %s\n", scen);
             return;
@@ -1164,16 +1164,16 @@ void TRIBE_World::LoadSim_5C8E70(int fd, PTRINT a2)
 
 // 0x5C8ED0 — slot +0x110: the +0x6C object (0x5C0BB0).
 MATCH_FUNC(0x5C8ED0)
-void TRIBE_World::Load6C_5C8ED0(int a1, int a2)
+void TRIBE_World::Load6C_5C8ED0(int a1, PTRINT a2)
 {
     obj_6c = (T5E5CF0Obj6C*)new TTribe6C(a1, a2);
 }
 
 // 0x5C8F30 — slot +0x10C: the +0x6C object (0x5C0AA0).
 MATCH_FUNC(0x5C8F30)
-void TRIBE_World::Load6C_5C8F30(int fd)
+void TRIBE_World::Load6C_5C8F30(PTRINT world)
 {
-    obj_6c = (T5E5CF0Obj6C*)new TTribe6C(fd);
+    obj_6c = (T5E5CF0Obj6C*)new TTribe6C(world);
 }
 
 // 0x5C8F90 — slot +0x50: the +0x58 object (0x595A90).

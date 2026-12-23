@@ -1,4 +1,5 @@
 #include "ptrint.h"
+#include "vtable.h"
 #include "C_tpnl_per.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -11,26 +12,24 @@
 // carries the panel-base ctor/dtor (0x4A0270/0x4A03B0) for the EH frame.
 class B5AC0F0 {
 public:
+    virtual void Delete_00(int a1);
     B5AC0F0();                     // 0x4A0270
     ~B5AC0F0();                    // 0x4A03B0
+#include "ui/tpanel_fields.inc"
 };
 class C_tpnl_per_5AC0F0 : public B5AC0F0 {
 public:
     C_tpnl_per_5AC0F0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7);
-    PTRINT vptr_00;                   // +0x00 (written as a literal)
-    char pad_04[0xdc - 4];
-    int field_dc;                  // +0xDC
-    char pad_e0[0xf8 - 0xe0];
     int pct_f8;                  // +0xF8
     int full_width_fc;                  // +0xFC
 };
 MATCH_FUNC(0x5AC0F0)
 C_tpnl_per_5AC0F0::C_tpnl_per_5AC0F0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7)
 {
-    vptr_00 = 0x62BD70;
+    SET_VTABLE(this, 62BD70);
     full_width_fc = a5;
     if (((TPanel*)this)->Setup_4A0460(a1, a2, a3, a4, a5, a6, a7) == 0)
-        field_dc = 1;
+        error_dc = 1;
     else
         pct_f8 = 0;
 }

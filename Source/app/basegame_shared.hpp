@@ -24,7 +24,7 @@ public:
     T5B9430Game();
     char pad_04[PAD(0xd8, 284)];
     int construct_failed_dc;                 // +0xDC nonzero = construction failed
-    char pad_e0[0x181c - 0xe0];
+    char pad_e0[PAD(0x181c - 0xe0, 2 * (0x181c - 0xe0))];
 };
 
 struct T5BA220Nib { unsigned char lo : 4; unsigned char hi : 4; };

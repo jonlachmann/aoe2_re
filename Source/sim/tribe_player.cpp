@@ -6,6 +6,7 @@
 #include "vtable.h"
 #include "ptrint.h"
 #include "C_vt62B5A0.hpp"
+#include "sim/C_vt62C47C.hpp"   // TRIBE_Scenario
 #include "ui/C_mouseptr.hpp"
 #include "globals.hpp"
 #include "game/C_cluster_422A40.hpp"
@@ -3095,11 +3096,11 @@ void TRIBE_Player::Start_59FD70()
     }
     if (player_id == 1 && g_game_6645c4->Get9A9_4217B0()
         && (g_game_6645c4->Get928_421760() || g_game_6645c4->Get9D4_421780())) {
-        TB5Scen* sc = ((TB5Scen*)world_8c->obj_6c);
+        TRIBE_Scenario* sc = ((TRIBE_Scenario*)world_8c->obj_6c);
         if (sc) {
-            int sx = sc->x_61f0;
+            int sx = sc->f61f0;
             if (sx != -1)
-                SetPos_4ACA30((float)sx, (float)sc->y_61f4, 0);
+                SetPos_4ACA30((float)sx, (float)sc->f61f4, 0);
         }
     }
 }
@@ -3533,9 +3534,9 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
             view_1068->plan_3818.SetNames_56F350(0, path, g_game_6645c4->M_5BB060(player_id - 1));
         } else if (rules && strcmp(rules, none) != 0) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", rules);
-            TB5Scen* sc = ((TB5Scen*)g_game_6645c4->world_41C->obj_6c);
+            TRIBE_Scenario* sc = ((TRIBE_Scenario*)g_game_6645c4->world_41C->obj_6c);
             if (sc) {
-                ((FnSpr5A13A0_3)sprintf_5FCE14)(rname, "%s", sc->aiNames_1398[player_id]);
+                ((FnSpr5A13A0_3)sprintf_5FCE14)(rname, "%s", sc->str_139c[player_id - 1]);
                 ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, rname);
             }
             if (strcmp(rname, g_str_empty_662BE0) != 0)
@@ -3571,7 +3572,7 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
                 view_1068->dipl_1348.Set_40CFB0(i, 1);
         }
         view_1068->diff_1498.SetPersonality_40D690(a4);
-        char* file = ((TB5Scen*)world_8c->obj_6c)->aiFile_1050;
+        char* file = ((TRIBE_Scenario*)world_8c->obj_6c)->str_1050;
         if (file && strlen(file))
             view_1068->obj_1658.Learn_565670(file);
     }
@@ -3963,6 +3964,8 @@ void TRIBE_Player::Flags_5A2640()
 // 2026-12-23 wave 12, agent L (2): only live-range ids are left: with `this`'s third piece given the next free id (2 for 19) in C2 the
 // function is exact. Needed: one freed id less, or one web more, before that piece in the second split round. Reads through inlines (sets
 // of 1-8) and literal / local types, about 4700 bodies: 2.
+// 2026-12-23 wave 12, BB (2): about 7000 more bodies (inlines per use, tests, tails). `short mode` gives the original's reload order but
+// loads 16 bits; the original loads the dword. base before mode also gives it, with other loads at the entry.
 WIP_FUNC(0x5A2800)
 int TRIBE_Player::GetHelp_5A2800(int a1, PTRINT a2, int a3, int a4, int a5, int* cursor, int* help)
 {

@@ -448,7 +448,7 @@ public:
     int highlight_id_354;                     // +0x354 highlighted object id
     char pad_358[0x360 - 0x358];
     int f360;                     // +0x360
-    char pad_364[0x368 - 0x364];
+    class TMessagePanel* message_364;   // +0x364 the game screen's message line (set by 0x4D70C0)
     struct ViewAnimNode* anims_368; // +0x368 animation overlay list
     struct ViewFlash* flash_36c;  // +0x36C flash records (0x5D3AA0)
     int num_flash_370;            // +0x370
