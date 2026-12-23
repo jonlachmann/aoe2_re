@@ -238,6 +238,8 @@ void C_vt62B024::Save_595E70(int fd)
 // 2026-12-23 wave 12 (7): written blind first, same logic. 750 pairs of scan and event loop forms, single `field_10 = t`. Nearest
 // (39, 26 masked): plain for scan, then `int go = 1; if (pick) do { if (start > t) go = 0; else {..} } while (pick && go);`:
 // this in ebx, zero in edi and the scan as in the original, but `go` stays in memory and the epilogue is doubled.
+// 2026-12-23 wave 12, agent K (7): with both loops as plain `for` and a tail that is more than a store (`if (field_10 != t) ..`, a
+// compare the original lacks, or a float copy) the layout is exact with one exit (39 / 32); this/#0 stay swapped. 15000 bodies.
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {

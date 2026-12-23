@@ -1204,6 +1204,8 @@ void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 // 2026-12-23 wave 11 (4): joint search over 14 groups of spellings, about 2500 bodies: nothing below 4.
 // 2026-12-23 wave 12 (4): written blind first, same logic. 156 clip forms (13 tests, 6 clamps, inside or after the n > 0 arm)
 // and redundant tests in every condition: nothing below 4.
+// 2026-12-23 wave 12, agent K (4): 3900 clip bodies. A second operand in the clip test gives the y reload, but as a test the
+// original does not have.
 WIP_FUNC(0x5AF320)
 int TRIBE_Panel_Timeline::ColumnBars_5AF320(int col, int x)
 {

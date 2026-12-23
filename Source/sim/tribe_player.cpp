@@ -4030,6 +4030,8 @@ void TRIBE_Player::Flags_5A2640()
 // back edge reloads cls (ebp) before this (edi); the original reloads this first.
 // 2026-12-23 wave 12 (2): joint grid of 1700 bodies (lookup as inline helpers, table/stance selection, loop tail, self per
 // region, declaration orders) and redundant tests in most conditions: always 2.
+// 2026-12-23 wave 12, agent K (2): 6300 bodies. Ablation: removing almost any one live range (`kind = 7;` for one) flips the
+// reload order to the original's, so it is a count, not a place; neutral rewrites all give one and the same code.
 WIP_FUNC(0x5A2800)
 int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help)
 {
