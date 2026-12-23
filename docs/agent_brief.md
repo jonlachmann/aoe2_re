@@ -11,6 +11,7 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
   Add `--func 0xADDR` to see only that function (plus any MATCH you broke), `--asm` for the VC6 listing in build/vc6/.
 - `./venv/bin/python Scripts/lookup.py 0xADDR` = real start/fragment, size, owner, marker, last diff, parked note (data/parked.json). Its docstring has the data-file shapes.
 - `./venv/bin/python Scripts/check_calls.py <file.cpp>` after match.py: 0 MATCH mismatches (call targets/globals).
+- `./venv/bin/python Scripts/check_args.py <file.cpp>` after match.py: 0 argument mismatches (right bytes, arguments written on the wrong call).
 - Near misses: the patched-C2 logs, `Scripts/c2/{ralog,prio,jumps,inl,sched}.sh <file.cpp> <0xADDR>` (docs/c2_tools.md).
 - Lifted C for a readable start: `grep -n "sub_00ADDR" Source/lifted/*.c`.
 - Native compile check for every touched TU (and TUs including a header you changed):
