@@ -3269,13 +3269,15 @@ void TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
 // 2026-12-22 wave 9 (2): cwgreedy/ifswap/armswap/sinkinc/initx/guardmerge/posret/typesw, unname7/namesub2/
 // argloc/swapadj/scopex/declmoveg/compound: no change.
 // 2026-12-23 wave 11 (2): whole-body form search (cs.py, docs/matching.md wave 11), 98 forms: best 2.
-WIP_FUNC(0x456840)
+// 2026-12-23 wave 12 (2 -> MATCH): the constant is the left factor (`6.0f * res_scale_dd8` in one expression) and the
+// record pointer comes before the sum. The guard's byte load was never a split question: C2 splits `cmp byte [eax],0`
+// in both builds and folds the pair back when the scheduler leaves it adjacent; ours had the fmul in between.
+MATCH_FUNC(0x456840)
 void TribeTechHelpScreen::M_456840()
 {
     float scale = (res_scale_dd8);
     int idx = 0;
-    float step = res_scale_dd8;
-    step *= g_flt_6_61e690;
+    float step = 6.0f * res_scale_dd8;
     double y = g_flt_0_61c584;
     for (; idx < tech_80c->count_0; idx++) {
         float base = step + scale + y;
