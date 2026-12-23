@@ -3309,7 +3309,7 @@ void TRIBE_Screen_MP_Setup::SetTabRing_4FC3B0()
         list[0] = start_btn_ac8;
         list[1] = cancel_btn_ad4;
         list[2] = settings_btn_a10;
-        slot54_4A1FF0(list, 3);
+        SetTabRing_4A1FF0(list, 3);
         SetCurrChild_4A1DD0(start_btn_ac8);
         return;
     }
@@ -3318,13 +3318,13 @@ void TRIBE_Screen_MP_Setup::SetTabRing_4FC3B0()
         list[1] = start_btn_ac8;
         list[2] = cancel_btn_ad4;
         list[3] = settings_btn_a10;
-        slot54_4A1FF0(list, 4);
+        SetTabRing_4A1FF0(list, 4);
         SetCurrChild_4A1DD0(chat_input_a00);
         return;
     }
     list[1] = ready_btn_adc;
     list[2] = cancel_btn_ad4;
-    slot54_4A1FF0(list, 3);
+    SetTabRing_4A1FF0(list, 3);
     SetCurrChild_4A1DD0(chat_input_a00);
 }
 

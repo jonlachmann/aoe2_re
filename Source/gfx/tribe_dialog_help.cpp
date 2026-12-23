@@ -121,7 +121,7 @@ void TRIBE_Dialog_Help::Setup_44B500(TPanel* parent, char* back, PTRINT text, in
         list[1] = help_910;
         n = 2;
     }
-    slot54_4A1FF0(list, n);
+    SetTabRing_4A1FF0(list, n);
 }
 
 #ifndef MATCHED_NATIVE

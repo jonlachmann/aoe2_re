@@ -1010,7 +1010,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         tab[n++] = s->btn_1c74;
     if (s->civs_1cd4 && n < 9)
         tab[n++] = (TPanel*)s->civs_1cd4;
-    s->TPanel::slot54_4A1FF0(tab, n);
+    s->TPanel::SetTabRing_4A1FF0(tab, n);
     if (s->player_814) {
         s->fe10 = s->player_814->view_x_168;
         s->fe14 = s->player_814->view_y_16c;

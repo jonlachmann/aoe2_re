@@ -43,7 +43,7 @@ public:
     int M_4A55F0(void* out, void* list, int w);
     int CreateEdit_4A4CE0(void* parent, void* out, char* a3, int a4, int a5, int x, int y, int w,
                           int h, int font, int a11, int a12, int a13);
-    void slot54_4A1FF0(TPanel** list, short n);
+    void SetTabRing_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0x800];
 };
@@ -131,7 +131,7 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(TPanel* parent)
     ring[0] = edit_804;
     ring[1] = ok_818;
     ring[2] = cancel_81c;
-    slot54_4A1FF0(ring, 3);
+    SetTabRing_4A1FF0(ring, 3);
     SetCurrChild_4A1DD0(edit_804);
 }
 #endif

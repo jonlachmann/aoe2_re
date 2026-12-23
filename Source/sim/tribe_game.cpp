@@ -426,27 +426,17 @@ extern "C" int __stdcall ICInfo_5ECE38(int fccType, int fccHandler, void* info);
 #pragma intrinsic(memset, strcpy)     // these bodies inline memset/strcpy
 #endif
 
-#ifdef MATCHED_NATIVE
-#else
-#endif
-class Td5b1190 {
-public:
-    void Other_5b1190();
-};
-
 // 0x5B1190 — TRIBE_Game destructor: save the two registry toggles
 // ("Advanced Buttons" +0x1C8C, "One Click Garrisoning" +0x1C90), destroy the
 // +0x204 and 0x75FDD0 windows, unregister every screen/dialog panel, drop the
 // five DRS archives and the +0x10A4 object, then the base dtor 0x41C330.
 // Written as a real C++ dtor of a view whose base dtor is the external
 // 0x41C330 so VC6 emits the EH frame (state 0 = base subobject).
-#ifndef MATCHED_NATIVE
 void __cdecl sub_4BE300(char* name);
 class CvAppBase_41C330 { public: virtual void DeletingDtor_000(); ~CvAppBase_41C330(); };   // 0x41C330 base dtor
 // local view kept: the +0x10A4 object's deleting-dtor slot (T5B1CD0Field comes later in the TU)
 class T5B1190Obj { public: virtual void Vt_00(int flag); };
 class CvApp_5B1190 : public CvAppBase_41C330 { public: ~CvApp_5B1190(); };
-#endif
 
 // 0x5B1560 — unregister every dialog/screen panel from the 0x66EA48 panel
 // list (0x49F960 by name); a1 also drops the game screens and clears +0x149C.
@@ -1096,13 +1086,12 @@ CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
 MATCH_FUNC(0x5B1170)
 TRIBE_Game* TRIBE_Game::D_5B1170(int flags)
 {
-    ((Td5b1190*)this)->Other_5b1190();
+    ((CvApp_5B1190*)this)->CvApp_5B1190::~CvApp_5B1190();
     if (flags & 1)
         free_5F90B0(this);
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B1190)
 CvApp_5B1190::~CvApp_5B1190()
 {
@@ -1174,7 +1163,6 @@ CvApp_5B1190::~CvApp_5B1190()
     if (self->hotkeys_10A4)
         ((T5B1190Obj*)self->hotkeys_10A4)->Vt_00(1);
 }
-#endif
 
 MATCH_FUNC(0x5B1560)
 void TRIBE_Game::UnregisterPanels_5B1560(int a1)

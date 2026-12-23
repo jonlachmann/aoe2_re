@@ -56,11 +56,8 @@ public:
     char b_13d;                 // +0x13d
     char b_13e;                 // +0x13e
 
-    // Real ctors (guest-only); their bodies are the Init_ forms below.
-    TPlayerProfile(int fd, char** tables, int count, int version);
-    TPlayerProfile(char* name, int id, char** tables, int count);
-    TPlayerProfile* Init_463320(int fd, int a2, int a3, int version);
-    TPlayerProfile* Init_463AC0(char* name, int a2, int a3, int a4);
+    TPlayerProfile(int fd, char** tables, int count, int version);   // 0x463320 read from a file
+    TPlayerProfile(char* name, int id, char** tables, int count);    // 0x463AC0 new
     void Free_463D60();
     void Save_463DF0(int fd);
     void SetCampaigns_464240(PTRINT a1, int a2);

@@ -7,6 +7,7 @@
 // - Handles are small numbers, because the game keeps many in an int. Parameters that hold one
 //   are `int` here: callers pass int or void*, and only the low half is sure to be set.
 // - WM_PAINT and WM_TIMER are made when the queue is empty, as on Windows.
+#include <stdio.h>
 #include <string.h>
 #include <deque>
 #include <vector>
@@ -560,8 +561,43 @@ static void Take(SDL_Event& e)
     }
 }
 
+// For automated runs: AOE_INPUT="3 click 370,110; 5 right 400,300; 6 move 10,10; 7 key 27; 8 shot FILE.bmp"
+// does each step that many seconds after the start, in order.
+static void Script()
+{
+    static const char* at = SDL_getenv("AOE_INPUT");
+    if (!at || !g_main)
+        return;
+    char verb[16], arg[512];
+    double when;
+    int x = 0, y = 0;
+    while (sscanf(at, " %lf %15s %511[^;]", &when, verb, arg) == 3 && SDL_GetTicks() >= when * 1000) {
+        sscanf(arg, "%d,%d", &x, &y);
+        if (!strcmp(verb, "shot")) {
+            PlatformShot(arg);
+        } else if (!strcmp(verb, "key")) {
+            Post(KeyWindow(), WM_KEYDOWN, x, 1 | x << 16);
+            Post(KeyWindow(), WM_CHAR, x, 1 | x << 16);
+            Post(KeyWindow(), WM_KEYUP, x, 1 | x << 16 | (int)0xc0000000);
+        } else {
+            MouseAt((float)x, (float)y);
+            PostMouse(WM_MOUSEMOVE, 0);
+            if (strcmp(verb, "move")) {
+                bool right = !strcmp(verb, "right");
+                PostMouse(right ? WM_RBUTTONDOWN : WM_LBUTTONDOWN, right ? 2 : 1);
+                PostMouse((right ? WM_RBUTTONDOWN : WM_LBUTTONDOWN) + 1, 0);
+            }
+        }
+        at = strchr(at, ';');
+        if (!at)
+            return;
+        at++;
+    }
+}
+
 static void Pump()
 {
+    Script();
     // for automated runs: AOE_QUIT_AFTER=SECONDS closes the window as its close button would
     static const char* quit = SDL_getenv("AOE_QUIT_AFTER");
     if (quit && g_main && SDL_GetTicks() >= SDL_strtod(quit, 0) * 1000) {

@@ -451,7 +451,7 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
         tab[n++] = s->btn_998;
     if (s->btn_99c)
         tab[n++] = s->btn_99c;
-    s->TPanel::slot54_4A1FF0(tab, n);
+    s->TPanel::SetTabRing_4A1FF0(tab, n);
     s->SetInt_4A38F0(0);
 }
 #endif

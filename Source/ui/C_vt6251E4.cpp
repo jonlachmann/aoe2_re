@@ -151,7 +151,7 @@ extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
 
 static inline int Usable_4EF220(T6251Ctl* c)
 {
-    return c->active_6c && !c->f_2c8;
+    return c->active_6c && !((TButtonPanel*)c)->disabled_2c8;
 }
 
 #endif

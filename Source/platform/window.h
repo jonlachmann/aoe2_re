@@ -8,6 +8,7 @@ void PlatformSetMode(int w, int h); // the game's resolution: what its window's 
 void PlatformSize(int* w, int* h);
 
 void PlatformPresent();             // show what changed (video.cpp)
+void PlatformShot(const char* file); // save the picture as it is now
 void PlatformRepaint();             // the window lost its picture: show it again
 void PlatformVideoClosed();         // the renderer is going away
 

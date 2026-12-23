@@ -2897,7 +2897,7 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
                 list[1] = panel_da0;
                 list[2] = panel_dc4;
                 list[3] = panel_d98;
-                slot54_4A1FF0(list, 4);
+                SetTabRing_4A1FF0(list, 4);
                 panel_e34->SetTabLinks_D4(0, 0);
                 M_5162E0(-1);
                 trig_sel_8a4 = list_d4c->GetSelection_4BD3E0();
@@ -5854,7 +5854,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     tab[3] = edit_a54[3];
     tab[4] = panel_a74;
     tab[5] = panel_a98;
-    slot54_4A1FF0(tab, 6);
+    SetTabRing_4A1FF0(tab, 6);
     if (!MakeCheckButton_513970(ctl_parent_914, &button_b48))
         return;
     button_b48->SetHelp_4A21B0(0x7768, -1);
@@ -5899,7 +5899,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     panel_b84->SetHelp_4A21B0(0x776e, -1);
     tab[0] = panel_b80;
     tab[1] = panel_b84;
-    slot54_4A1FF0(tab, 2);
+    SetTabRing_4A1FF0(tab, 2);
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_b88, 0x10ec))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_b8c, 0x10e1))
@@ -5991,7 +5991,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
         field_bc4[i]->SetRadioGroup_4AF400(field_bc4, 5);
     tab[0] = panel_bc0;
     tab[1] = panel_bf0;
-    slot54_4A1FF0(tab, 2);
+    SetTabRing_4A1FF0(tab, 2);
     if (!MakeLabel_5063B0(ctl_parent_914, &labels_bf8[0], 0x2af9))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &labels_bf8[1], 0x2afa))
@@ -6378,7 +6378,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     tab4[1] = panel_da0;
     tab4[2] = panel_dc4;
     tab4[3] = panel_d98;
-    slot54_4A1FF0(tab4, 4);
+    SetTabRing_4A1FF0(tab4, 4);
     panel_e34->SetTabLinks_D4(0, 0);
 #endif
 }
