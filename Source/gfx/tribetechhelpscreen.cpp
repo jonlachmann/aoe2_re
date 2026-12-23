@@ -4175,48 +4175,47 @@ void TribeTechHelpScreen::DrawHighlight_458960()
 // state 3 adds the researched overlay frame 6) or, without the shape, a box
 // filled with the +0x200 colour; then the unit/building/button icon
 // (frame +0x10) at the icon offset (+0xE60, +0xE64).
-// WIP: same block layout; the +0x1FC switch needs separate case bodies for
-// its jump table. Register allocation differs from the start: the original
-// re-reads the first-tested +0x284 (ours keeps it in ebp) and spills the icon
-// offsets/bottom differently (see 0x459310).
-// WIP: 57 instructions differ (was 107; permute: inlined iy = fe64 reads, reordered pic/ix/y declarations; cleaned blank line). Left: register/scheduling differences.
-// logic-check 2026-12-16: imm 0x10 = codegen: the frame size (ours sub/add esp,0x10, original 0x14)
-// blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 57);
-// added iy local (66), moved ix decl earlier (63), moved y/b before clip test (108).
-// 2026-12-21 wave 5 (57 -> 51): `step = k;` before the colour in the +0x200 switch cases.
-// 2026-12-21 wave 6 (51 -> 45): the icon y `fe64 + y` named once (`int py`, namesub2) before the
-// +0x1FC switch; the original reads +0xE64 early too (before the clip test, into a frame slot).
-// An early `iy = fe64` (60), y before the clip test (97..107), px = ix + x as well (70): worse.
-// wave 7 2026-12-22 (45 -> 43): `int ix = fe60;` right before the clip test (greedy declaration move).
-// The original-order prologue (ix, iy, x0, x, y0, y, r, b, then the clip test; Draw with ix + x, iy + y)
-// makes f284 an enregistered web (ebp from the entry test) and scores 59..103.
-WIP_FUNC(0x459090)
+// Every local is zeroed at its declaration, each kind arm reads all four of w/h/ix/iy and each arm
+// of the +0x200 switch sets step (0 too): that gives step the register and leaves sel in the frame.
+MATCH_FUNC(0x459090)
 void TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 {
     if (cell.f284 < 0 || cell.f280 < 0)
         return;
-    int w;
-    int h;
+    int x = 0;
+    int y = 0;
+    int w = 0;
+    int h = 0;
+    int ix = 0;
+    int iy = 0;
+    int r = 0;
+    int b = 0;
+    int sel = 0;
+    int step;
+    TShape* pic;
     if (cell.kind_204 == 1) {
         w = fe4c;
         h = fe48;
+        ix = fe60;
+        iy = fe64;
     } else if (cell.kind_204 == 3) {
         w = fe54;
         h = fe50;
+        ix = fe60;
+        iy = fe64;
     } else {
         w = fe54;
         h = fe50;
+        ix = fe60;
+        iy = fe64;
     }
-    TShape* pic;
-    int x0 = fee4 + fdc0;
-    int x = x0 + cell.f280;
-    int y0 = fee8 + fdc4;
-    int r = x0 + w + cell.f280;
-    int b = y0 + h + cell.f284;
-    int ix = fe60;
+    x = fee4 + fdc0 + cell.f280;
+    y = fee8 + fdc4 + cell.f284;
+    r = fee4 + fdc0 + w + cell.f280;
+    b = fee8 + fdc4 + h + cell.f284;
+    step = 0;
     if (r < 0 || x >= width_14)
         return;
-    int y = cell.f284 + y0;
     if (cell.kind_204 == 1) {
         if (cell.id_8 == 0x9b)
             pic = shp_1c4c;
@@ -4230,8 +4229,6 @@ void TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
         pic = shp_1c4c;
     else
         pic = shp_1c50;
-    int py = fe64 + y;
-    int sel;
     switch (cell.f1fc) {
     case 2:
         sel = 1;
@@ -4249,7 +4246,6 @@ void TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
         sel = 0;
         break;
     }
-    int step = 0;
     unsigned char c;
     switch (cell.f200) {
     case 2:
@@ -4265,25 +4261,28 @@ void TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
         c = (unsigned char)color_1d64[7];
         break;
     case 5:
+        step = 0;
         c = (unsigned char)color_1d64[8];
         break;
     case 6:
+        step = 0;
         c = (unsigned char)color_1d64[9];
         break;
     default:
+        step = 0;
         c = 0;
         break;
     }
     if (shp_1c58) {
         shp_1c58->Draw_51EFF0(render_area_20, x, y, sel + step * 2, 0);
         if (pic && cell.f10 >= 0)
-            pic->Draw_51EFF0(render_area_20, ix + x, py, cell.f10, 0);
+            pic->Draw_51EFF0(render_area_20, x + ix, y + iy, cell.f10, 0);
         if (cell.f1fc == 3)
             shp_1c58->Draw_51EFF0(render_area_20, x, y, 6, 0);
     } else {
         render_area_20->FillRect_461490(x, y, r, b, c);
         if (pic && cell.f10 >= 0)
-            pic->Draw_51EFF0(render_area_20, ix + x, py, cell.f10, 0);
+            pic->Draw_51EFF0(render_area_20, x + ix, y + iy, cell.f10, 0);
     }
 }
 
