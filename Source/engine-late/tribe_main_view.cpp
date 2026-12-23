@@ -570,6 +570,9 @@ int TRIBE_Main_View::Update_5DF020()
 // removed (scratch) it is 10; any one function before it (even `int f() { return 0; }`) brings the sink
 // back (25). 0x5DF040 placed right before it as the TU's first function matches, and 0x5DF370 is 25 again,
 // so the two cannot both get first-function state in one TU.
+// 2026-12-23 wave 11 (25 -> 10): the not-scrolling test through a flag tested after it (threaded away late) keeps
+// `elapsed` above the branch without the comma trick, TU position no longer matters. Left: o in esi copied to ecx for the
+// first Move (ours the condition's temp), child_8b0 in ebp (ours ecx). 9 forms of the child_8b0 tail, 7 of o: 10..41.
 WIP_FUNC(0x5DF370)
 int E5DF_KView::KeyScroll_5DF370()
 {
@@ -616,7 +619,10 @@ int E5DF_KView::KeyScroll_5DF370()
                 unsigned long now = timeGetTime();
                 unsigned long elapsed = now - this->last_8c4;
                 float step;
-                if (!this->scrolling_8c8 && (elapsed = 0, 1)) {
+                int starting = 0;
+                if (!this->scrolling_8c8)
+                    starting = 1;
+                if (starting) {
                     step = 1.0f;
                     this->scrolling_8c8 = 1;
                 } else {
