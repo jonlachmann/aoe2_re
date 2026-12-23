@@ -141,17 +141,11 @@ void TRIBE_RMM_Script_Module::DefineCommands_4CBD90()
     }
 }
 
-// WIP (56 diff lines, every one inside the first loop; the rest only shifts
-// by 4): the original keeps top_24 in ebx (`bottom - top + (-2b)` into ecx)
-// and reloads left_20/base for `left + base` (spilled to [esp+0x24]); ours
-// CSEs left_20 into ebx and computes `(-2b - top) + bottom` in eax. In
-// ralog the left_20 CSE (prio 54) beats the top_24 one (40). Not moved by:
-// expression spellings/shared vs own vs inline locals (324 combos), compare
-// operand order, a land pointer local, players++ position, declaration
-// order, SymPad 0..63. The `int full = half + half` local is what keeps the
-// original's `add eax,eax; imul ecx,eax` for the ring start (the folded
-// `rand * (2*half)` otherwise becomes `imul; shl`).
-WIP_FUNC(0x4CBFC0)
+// The left/top edges are read into locals only after the first extent, which
+// leaves base_size_10 alone to be reloaded. The `int full = half + half` local
+// keeps the original's `add eax,eax; imul ecx,eax` for the ring start (the
+// folded `rand * (2*half)` otherwise becomes `imul; shl`).
+MATCH_FUNC(0x4CBFC0)
 char TRIBE_RMM_Script_Module::PlaceLands_4CBFC0()
 {
     int order[8];
@@ -179,13 +173,15 @@ char TRIBE_RMM_Script_Module::PlaceLands_4CBFC0()
             int c = land_27414[i].right_28 - land_27414[i].left_20 - 2 * land_27414[i].base_size_10;
             if (c < minX)
                 minX = c;
+            int l = land_27414[i].left_20;
+            int t = land_27414[i].top_24;
             c = land_27414[i].bottom_2c - land_27414[i].top_24 - 2 * land_27414[i].base_size_10;
             if (c < minY)
                 minY = c;
-            c = land_27414[i].left_20 + land_27414[i].base_size_10;
+            c = l + land_27414[i].base_size_10;
             if (c > left)
                 left = c;
-            c = land_27414[i].base_size_10 + land_27414[i].top_24;
+            c = t + land_27414[i].base_size_10;
             if (c > top)
                 top = c;
         }
