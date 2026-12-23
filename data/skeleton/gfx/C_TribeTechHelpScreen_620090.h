@@ -98,7 +98,7 @@ public:
     virtual void slot_085();  // slot +0x154: sub_4A6730 [matched] — Source/ui/panel_ez.cpp
     virtual void slot_086();  // slot +0x158: sub_4A5BB0 [matched] — Source/ui/panel_ez.cpp
     void method_000();  // sub_4511A0 [matched]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp
-    void method_001();  // sub_4598F0 [wip]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp
+    void method_001();  // sub_4598F0 [matched]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp
     void method_002();  // sub_4596A0 [wip]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp
     void method_003();  // sub_451BA0 [matched]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp
     void method_004();  // sub_459400 [matched]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp

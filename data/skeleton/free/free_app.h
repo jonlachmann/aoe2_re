@@ -236,7 +236,7 @@ void sub_419190();  // size 103, calls 0, matched, module app
 void sub_419200();  // size 271, calls 2, matched, module app
 void sub_419810();  // size 14, calls 0, matched, module app
 void sub_419820();  // size 38, calls 0, matched, module app
-void sub_419850();  // size 261, calls 1, wip, module app
+void sub_419850();  // size 261, calls 1, matched, module app
 void sub_419960();  // size 32, calls 0, matched, module app
 void sub_419980();  // size 53, calls 2, matched, module app
 void sub_4199C0();  // size 340, calls 5, matched, module app

@@ -1,8 +1,8 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 797 matched, 22 left to match (19 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 798 matched, 21 left to match (18 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (22)
+## Left to match (21)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -27,9 +27,8 @@
 | 733 | `sub_56E5E0` | 12 | WIP | 5_start_game_to_match | TribeStrategyAIModule::Update_56E5E0 |
 | 849 | `sub_4851C0` | 2 | WIP | 5_start_game_to_match | C_cluster_483790::Corner_4851C0 |
 | 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | TribeTacticalAIModule::Locate_5806B0 |
-| 878 | `sub_4845F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 
-## Matched (797)
+## Matched (798)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -829,6 +828,7 @@
 | 875 | `sub_436690` | 1 | MATCH | 5_start_game_to_match | RGE_Combat_Object::OrderExplore_436690 |
 | 876 | `sub_4039E0` | 1 | MATCH | 5_start_game_to_match | RGE_Action_Explore::Init_4039E0 |
 | 877 | `sub_403A20` | 1 | MATCH | 5_start_game_to_match | RGE_Action_Explore::M_403A20 |
+| 878 | `sub_4845F0` | 3 | MATCH | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 | 879 | `sub_48BD90` | 1 | MATCH | 5_start_game_to_match | Smooth_48BD90 |
 
 ## CRT / library (61)

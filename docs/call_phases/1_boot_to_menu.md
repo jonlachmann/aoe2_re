@@ -1,16 +1,15 @@
 # 1_boot_to_menu
 
-815 functions called (815 first seen in this phase): 614 matched, 3 left to match (3 of them WIP), 198 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+815 functions called (815 first seen in this phase): 615 matched, 2 left to match (2 of them WIP), 198 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (3)
+## Left to match (2)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
-| 455 | `sub_439030` | 1 | WIP | 1_boot_to_menu | TSavedGameList::Scan_439030 |
 | 606 | `sub_4BA810` | 18 | WIP | 1_boot_to_menu | TInputPanel::WordWrapAppend_4BA810 |
 | 752 | `sub_4BC750` | 26 | WIP | 1_boot_to_menu | TInputPanel::DrawRow_4BC750 |
 
-## Matched (614)
+## Matched (615)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -300,6 +299,7 @@
 | 452 | `sub_408650` | 3 | MATCH | 1_boot_to_menu | RGE_Action_Object::M_408650 |
 | 453 | `sub_438ED0` | 1 | MATCH | 1_boot_to_menu | C_cluster_438ED0::M_438ED0 |
 | 454 | `sub_439950` | 1 | MATCH | 1_boot_to_menu | C_cluster_438ED0::M_439950 |
+| 455 | `sub_439030` | 1 | MATCH | 1_boot_to_menu | TSavedGameList::Scan_439030 |
 | 456 | `sub_438F10` | 1 | MATCH | 1_boot_to_menu | TSavedGameList::M_438F10 |
 | 457 | `sub_421730` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::GetB44_421730 |
 | 458 | `sub_439610` | 1 | MATCH | 1_boot_to_menu | TSavedGameList::Dir_439610 |

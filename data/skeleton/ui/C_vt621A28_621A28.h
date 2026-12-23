@@ -156,7 +156,7 @@ public:
     virtual void slot_146();  // slot +0x248: sub_407B80 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_147();  // slot +0x24C: sub_407C40 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_148();  // slot +0x250: sub_48EEB0 [matched] — Source/app/rge_moving_object.cpp
-    virtual void slot_149();  // slot +0x254: sub_48EFC0 [wip] — Source/app/rge_moving_object.cpp
+    virtual void slot_149();  // slot +0x254: sub_48EFC0 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_150();  // slot +0x258: sub_48F170 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_151();  // slot +0x25C: sub_48F190 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_152();  // slot +0x260: sub_48F230 [matched] — Source/app/rge_moving_object.cpp

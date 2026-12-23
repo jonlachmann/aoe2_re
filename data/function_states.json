@@ -7046,7 +7046,7 @@
   "size": 261,
   "is_thunk": false,
   "module": "app",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/app/unitaimodule.cpp"
   ],
@@ -12446,7 +12446,7 @@
   "size": 2724,
   "is_thunk": false,
   "module": "game",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/game/Com_hand.cpp"
   ],
@@ -13906,7 +13906,7 @@
   "size": 964,
   "is_thunk": false,
   "module": "game",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/game/Com_hand.cpp"
   ],
@@ -16464,7 +16464,7 @@
   "size": 873,
   "is_thunk": false,
   "module": "game",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/game/tcommspeedcontrol.cpp"
   ],
@@ -21130,7 +21130,7 @@
   "size": 512,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/tribetechhelpscreen.cpp"
   ],
@@ -25869,7 +25869,7 @@
   "size": 1976,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/rge_unit_group.cpp"
   ],
@@ -29882,7 +29882,7 @@
   "size": 652,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/tu_4834F0.cpp"
   ],
@@ -32017,7 +32017,7 @@
   "size": 417,
   "is_thunk": false,
   "module": "app",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/app/rge_moving_object.cpp"
   ],
@@ -44727,7 +44727,7 @@
   "size": 687,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/rge_rmm_cliff_generator.cpp"
   ],
@@ -45665,7 +45665,7 @@
   "size": 1969,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/rge_rmm_script_module.cpp"
   ],
@@ -50607,7 +50607,7 @@
   "size": 844,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/tribe_screen_main_menu.cpp"
   ],
@@ -56922,7 +56922,7 @@
   "size": 428,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/stat_obj.cpp"
   ],
@@ -58322,7 +58322,7 @@
   "size": 2893,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribe_building_object.cpp"
   ],
@@ -66133,6 +66133,7 @@
    "Source/sim/C_cluster_55FA40.hpp",
    "Source/sim/C_cluster_55FA40_tu_5680B0_shared.hpp",
    "Source/sim/C_cluster_55FA40_tu_5680B0_shared2.hpp",
+   "Source/sim/XY55FA40.hpp",
    "Source/sim/tribeinformationaimodule.cpp"
   ],
   "ncalls_out": 3,
@@ -66778,7 +66779,7 @@
   "size": 1141,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribeinformationaimodule.cpp"
   ],
@@ -67278,7 +67279,7 @@
   "size": 3611,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tu_5680B0.cpp"
   ],
@@ -77072,7 +77073,7 @@
   "size": 382,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tpnl_obj.cpp"
   ],

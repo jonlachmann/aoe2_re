@@ -7,5 +7,5 @@
 class C_cluster_438F10 {
 public:
     void method_000();  // sub_438F10 [matched] — Source/game/tcommspeedcontrol.cpp
-    void method_001();  // sub_439030 [wip] — Source/game/tcommspeedcontrol.cpp
+    void method_001();  // sub_439030 [matched] — Source/game/tcommspeedcontrol.cpp
 };

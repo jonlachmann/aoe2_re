@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2236 matched, 42 left to match (37 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2240 matched, 38 left to match (33 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (42)
+## Left to match (38)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -10,10 +10,8 @@
 | 36 | `sub_4BA810` | 6 | WIP | 1_boot_to_menu | TInputPanel::WordWrapAppend_4BA810 |
 | 149 | `sub_4BC750` | 53 | WIP | 1_boot_to_menu | TInputPanel::DrawRow_4BC750 |
 | 833 | `sub_4C56B0` | 1 | WIP | 5_start_game_to_match | RGE_RMM_Script_Module::Generate_4C56B0 |
-| 858 | `sub_4C7900` | 1176 | WIP | 5_start_game_to_match | RGE_RMM_Script_Module::ParseCommand_4C7900 |
 | 908 | `sub_4C3110` | 12441 | WIP | 5_start_game_to_match | RmLand_4C3110::Check_4C3110 |
 | 924 | `sub_47E0D0` | 7 | WIP | 5_start_game_to_match | RGE_Map::Settle_47E0D0 |
-| 930 | `sub_4C0380` | 1 | WIP | 5_start_game_to_match | RGE_RMM_Cliff_Generator::BuildGrid_4C0380 |
 | 1026 | `sub_480C20` | 20736 | WIP | 5_start_game_to_match | RGE_Map::PlaceUnits_480C20 |
 | 1027 | `sub_47A080` | 5902 | WIP | 5_start_game_to_match | RGE_Master_Moving_Object::CheckPlacement_47A080 |
 | 1262 | `sub_566500` | 87 | WIP | 5_start_game_to_match | C_cluster_55FA40::RecordBuilding_566500 |
@@ -24,14 +22,12 @@
 | 1606 | `sub_4CCAB3` | 1 |  | 5_start_game_to_match |  |
 | 1681 | `sub_4E4CE0` | 2 | WIP | 5_start_game_to_match | TRIBE_Screen_Game::M_4E4CE0 |
 | 1760 | `sub_5D8B30` | 356 | WIP | 5_start_game_to_match | RGE_View::DrawTerrain_5D8B30 |
-| 1889 | `sub_5A7950` | 2 | WIP | 5_start_game_to_match | TRIBE_Panel_Object::Draw_5A7950 |
 | 1898 | `sub_5B9F0F` | 1 |  | 5_start_game_to_match |  |
 | 1914 | `sub_426EED` | 12045 |  | 5_start_game_to_match |  |
 | 1924 | `sub_595FC0` | 242 | WIP | 5_start_game_to_match | C_vt62B024::Update_595FC0 |
 | 1936 | `sub_56E5E0` | 26 | WIP | 5_start_game_to_match | TribeStrategyAIModule::Update_56E5E0 |
 | 2131 | `sub_561340` | 2 | WIP | 5_start_game_to_match | C_cluster_55FA40::Place_561340 |
 | 2136 | `sub_5633D0` | 2 | WIP | 5_start_game_to_match | C_cluster_55FA40::Paint_5633D0 |
-| 2153 | `sub_4845F0` | 173 | WIP | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 | 2154 | `sub_4851C0` | 40 | WIP | 5_start_game_to_match | C_cluster_483790::Corner_4851C0 |
 | 2188 | `sub_5D9B00` | 12001 | WIP | 5_start_game_to_match | RGE_View::Hits_5D9B00 |
 | 2197 | `sub_5A2800` | 12001 | WIP | 5_start_game_to_match | TRIBE_Player::GetHelp_5A2800 |
@@ -49,7 +45,7 @@
 | 2490 | `sub_48CC70` | 22 | WIP | 5_start_game_to_match | RGE_Action_Object::Turn_48CC70 |
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | TRIBE_Building_Object::LineOfSight_536450 |
 
-## Matched (2236)
+## Matched (2240)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -753,6 +749,7 @@
 | 855 | `sub_4C70E0` | 1328 | MATCH | 5_start_game_to_match | RGE_RMM_Script_Module::ReadLabel_4C70E0 |
 | 856 | `sub_4C70C0` | 2103 | MATCH | 5_start_game_to_match | RGE_RMM_Script_Module::ReadWord_4C70C0 |
 | 857 | `sub_4C7870` | 2100 | MATCH | 5_start_game_to_match | RGE_RMM_Script_Module::FindCommand_4C7870 |
+| 858 | `sub_4C7900` | 1176 | MATCH | 5_start_game_to_match | RGE_RMM_Script_Module::ParseCommand_4C7900 |
 | 859 | `sub_4C7220` | 2 | MATCH | 5_start_game_to_match | RGE_RMM_Script_Module::ReadString_4C7220 |
 | 860 | `sub_4C7190` | 482 | MATCH | 5_start_game_to_match | RGE_RMM_Script_Module::ReadInt_4C7190 |
 | 861 | `sub_4C7420` | 90 | MATCH | 5_start_game_to_match | RGE_RMM_Script_Module::ReadName_4C7420 |
@@ -821,6 +818,7 @@
 | 927 | `sub_4817A0` | 7 | MATCH | 5_start_game_to_match | RGE_Map::Elevate_4817A0 |
 | 928 | `sub_481DA0` | 145152 | MATCH | 5_start_game_to_match | RGE_Map::Slope_481DA0 |
 | 929 | `sub_4C0330` | 1 | MATCH | 5_start_game_to_match | RGE_RMM_Cliff_Generator::Generate_4C0330 |
+| 930 | `sub_4C0380` | 1 | MATCH | 5_start_game_to_match | RGE_RMM_Cliff_Generator::BuildGrid_4C0380 |
 | 931 | `sub_4C09F0` | 973 | MATCH | 5_start_game_to_match | RGE_RMM_Cliff_Generator::ClearArea_4C09F0 |
 | 932 | `sub_4C0630` | 7 | MATCH | 5_start_game_to_match | RGE_RMM_Cliff_Generator::PlaceCliff_4C0630 |
 | 933 | `sub_4C0910` | 70 | MATCH | 5_start_game_to_match | RGE_RMM_Cliff_Generator::Step_4C0910 |
@@ -1662,6 +1660,7 @@
 | 1886 | `sub_5D6120` | 1 | MATCH | 5_start_game_to_match | RGE_View::GetSize_5D6120 |
 | 1887 | `sub_5A6B60` | 2 | MATCH | 5_start_game_to_match | TRIBE_Panel_Inven::Draw_5A6B60 |
 | 1888 | `sub_5A6E80` | 10 | MATCH | 5_start_game_to_match | TRIBE_Panel_Inven::DrawRow_5A6E80 |
+| 1889 | `sub_5A7950` | 2 | MATCH | 5_start_game_to_match | TRIBE_Panel_Object::Draw_5A7950 |
 | 1890 | `sub_5ABD60` | 2 | MATCH | 5_start_game_to_match | TRIBE_Panel_Object::M_5ABD60 |
 | 1891 | `sub_5A6030` | 127 | MATCH | 1_boot_to_menu | TRIBE_Panel_Button::draw_5A6030 |
 | 1892 | `sub_41F980` | 1 | MATCH | 5_start_game_to_match | RGE_Base_Game::M_41F980 |
@@ -1918,6 +1917,7 @@
 | 2150 | `sub_484A30` | 208 | MATCH | 5_start_game_to_match | C_cluster_483790::MarkCell_484A30 |
 | 2151 | `sub_484BE0` | 120 | MATCH | 5_start_game_to_match | C_cluster_483790::InRange_484BE0 |
 | 2152 | `sub_484430` | 27 | MATCH | 5_start_game_to_match | C_cluster_483790::Search_484430 |
+| 2153 | `sub_4845F0` | 173 | MATCH | 5_start_game_to_match | C_cluster_483790::Expand_4845F0 |
 | 2155 | `sub_484E70` | 59 | MATCH | 5_start_game_to_match | C_cluster_483790::Line_484E70 |
 | 2156 | `sub_5A10F0` | 2 | MATCH | 5_start_game_to_match | TRIBE_Player::Build_5A10F0 |
 | 2157 | `sub_58DB40` | 2 | MATCH | 5_start_game_to_match | TRIBE_Command::SendBuild_58DB40 |
