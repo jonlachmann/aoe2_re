@@ -44,8 +44,8 @@ def batch(W, f, addr, texts, prefix_edit=None, show_err=True, pre=None):
     for k, t in enumerate(texts):
         cd = None
         if isinstance(t, tuple): cd, t = t          # (class definition text, function text)
-        mc = re.match(r'(?s)((?:\s*#[^\n]*\n)*)\s*(\w+)\s*::\s*(\w+)\s*\(', t)
-        if mc and mc.group(2) == mc.group(3):          # constructor: clone the class
+        mc = re.match(r'(?s)((?:\s*#[^\n]*\n)*)\s*(\w+)\s*::\s*(~?\w+)\s*\(', t)
+        if mc and mc.group(2) == mc.group(3).lstrip('~'):          # constructor: clone the class
             c = mc.group(2)
             if cd is None:
                 m = re.search(r'(?m)^(?:class|struct) %s\b[^;{]*\{' % c, P); cd = P[m.start():mpar(P, m.end() - 1) + 1] + ';'
@@ -91,7 +91,7 @@ def batch(W, f, addr, texts, prefix_edit=None, show_err=True, pre=None):
             if os.path.exists(x): os.remove(x)
     res = [None] * len(texts); memo = {}
     for nme, (code, masked, rels) in full.items():
-        m = re.match(r'\?mvfn(\d+)_@', nme) or re.match(r'\?\?0MVC(\d+)_@@', nme)
+        m = re.match(r'\?mvfn(\d+)_@', nme) or re.match(r'\?\?[01]MVC(\d+)_@@', nme)
         if not m: continue
         h = hashlib.md5(bytes(0 if i in masked else c for i, c in enumerate(code))).hexdigest()
         if h not in memo:
