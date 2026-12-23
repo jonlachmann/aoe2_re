@@ -605,9 +605,10 @@ public:
 // 0x1C-byte shape entry (ctor 0x51E7F0, dtor 0x51EAE0); +0x14 = loaded.
 class T4A3A50Shape {
 public:
-    char pad_00[0x14];
+    int malloced_00, size_04;
+    void* ptrs_08[3];
     unsigned char valid_14;       // +0x14 loaded flag
-    char pad_15[0x1c - 0x15];
+    int count_18;
     T4A3A50Shape(char* name, int id);
     ~T4A3A50Shape();
 };

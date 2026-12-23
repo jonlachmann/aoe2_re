@@ -62,7 +62,7 @@ C_objlists* C_objlists::Init_5DD260(V5DD_Player* player, int n)
 {
     enabled_10 = n;
     if (n > 0) {
-        lists_0 = (V5DD_Ent**)calloc_5F8FF0(n, 4);
+        lists_0 = (V5DD_Ent**)calloc_5F8FF0(n, sizeof(void*));
         cap_4 = (int*)calloc_5F8FF0(enabled_10, 4);
         count_8 = (int*)calloc_5F8FF0(enabled_10, 4);
         for (int i = 0; i < enabled_10; i++) {
@@ -91,7 +91,7 @@ C_objlists* C_objlists::Load_5DD310(int fd, V5DD_Player* player)
     else
         enabled_10 = 5;
     if (enabled_10 > 0) {
-        lists_0 = (V5DD_Ent**)calloc_5F8FF0(enabled_10, 4);
+        lists_0 = (V5DD_Ent**)calloc_5F8FF0(enabled_10, sizeof(void*));
         cap_4 = (int*)calloc_5F8FF0(enabled_10, 4);
         count_8 = (int*)calloc_5F8FF0(enabled_10, 4);
         int i;

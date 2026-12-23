@@ -74,6 +74,7 @@ public:
 };
 
 // Join list at +0x9F4 (dtor 0x437BF0).
+#include "game/C_cluster_437B50.hpp"   // TSessionList
 class T6251Join9F4 {
 public:
     T6251Join9F4(void* net);      // 0x437B50
@@ -85,7 +86,7 @@ public:
     int Get204_437CC0(int i);          // session checksum
     char* Text_437CE0(int i);        // session guid string
     struct TCommGuid* GetInst_437D00(int i); // session instance guid
-    char pad_00[0x4b5a0];
+    char pad_00[sizeof(TSessionList)];
 };
 
 // 0x1C-byte shape at +0xC20 (ctor 0x51E7F0).

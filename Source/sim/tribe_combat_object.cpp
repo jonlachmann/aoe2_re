@@ -126,7 +126,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 class T545050 {
 public:
     T545050(TRIBE_Building_Object* unit);
-    char pad[0xc];
+    char pad[sizeof(C_vt6289FC)];
 };
 #include "sim/Obj406170.hpp"   // Obj406170
 #include "sim/T406170.hpp"   // T406170

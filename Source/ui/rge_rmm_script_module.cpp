@@ -78,20 +78,27 @@ public:
 // sub-generators (elevation, areas, terrain, objects, cliffs, lands; each
 // registers itself with this grid) and run the grid (0x4BF310). Afterwards
 // forget the generators, close the log and free the command tree.
+#include "gfx/C_vt61E948.hpp"   // TDebugLog
 class T4C56B0Log {
 public:
     virtual void Del(int flags);
     T4C56B0Log();                                   // 0x440A90
     void Open_440D40(char* name, int a2);
-    char pad_04[0xcec - 4];
+    char pad_04[sizeof(TDebugLog) - sizeof(void*)];
 };
 struct T4C56B0Blk { int v[0x131]; };
-class N_4C25B0 { public: N_4C25B0(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0xfb8]; };
-class N_4C9980 { public: N_4C9980(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0x22b90]; };
-class N_4CAE20 { public: N_4CAE20(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0x1778]; };
-class N_4C3A50 { public: N_4C3A50(void* map, RGE_RMM_Script_Module* owner, RGE_Game_World* w, void* src, int a5); char b[0x1c4c]; };
-class N_4C02F0 { public: N_4C02F0(void* map, RGE_RMM_Script_Module* owner, T4C56B0Blk data); char b[0x514]; };
-class N_4C3030 { public: N_4C3030(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0x1470]; };
+#include "ui/C_vt623804.hpp"   // RGE_RMM_Elevation_Generator
+class N_4C25B0 { public: N_4C25B0(void* map, RGE_RMM_Script_Module* owner, void* src); char b[sizeof(RGE_RMM_Elevation_Generator)]; };
+#include "ui/C_vt623A5C.hpp"   // RGE_RMM_Connection_Generator
+class N_4C9980 { public: N_4C9980(void* map, RGE_RMM_Script_Module* owner, void* src); char b[sizeof(RGE_RMM_Connection_Generator)]; };
+#include "ui/C_vt623B20.hpp"   // RGE_RMM_Terrain_Generator
+class N_4CAE20 { public: N_4CAE20(void* map, RGE_RMM_Script_Module* owner, void* src); char b[sizeof(RGE_RMM_Terrain_Generator)]; };
+#include "ui/C_vt623920.hpp"   // RGE_RMM_Object_Generator
+class N_4C3A50 { public: N_4C3A50(void* map, RGE_RMM_Script_Module* owner, RGE_Game_World* w, void* src, int a5); char b[sizeof(RGE_RMM_Object_Generator)]; };
+#include "ui/C_vt6236D0.hpp"   // RGE_RMM_Cliff_Generator
+class N_4C02F0 { public: N_4C02F0(void* map, RGE_RMM_Script_Module* owner, T4C56B0Blk data); char b[sizeof(RGE_RMM_Cliff_Generator)]; };
+#include "ui/C_vt62388C.hpp"   // RGE_RMM_Land_Generator
+class N_4C3030 { public: N_4C3030(void* map, RGE_RMM_Script_Module* owner, void* src); char b[sizeof(RGE_RMM_Land_Generator)]; };
 class T4C56B0VT {
 public:
     virtual void v00(); virtual void v04(); virtual void v08();

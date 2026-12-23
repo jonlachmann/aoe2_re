@@ -2216,7 +2216,7 @@ void TRIBE_Player::LoadObjs_59DB40(int fd)
     if (!player_id)
         ((unsigned char*)this)[0x155] = 0;
     if (obj_count > 0) {
-        masters_74 = (S622368Obj**)((TB5Proto**)calloc_5F8FF0(obj_count, 4));
+        masters_74 = (S622368Obj**)((TB5Proto**)calloc_5F8FF0(obj_count, sizeof(void*)));
         READ_PTRS(sub_4BE980, fd, masters_74, obj_count);
         B5_MARK(fd);
         for (short i = 0; i < obj_count; i++) {

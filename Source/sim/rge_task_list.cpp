@@ -21,7 +21,7 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 class S58A350 {
 public:
     S58A350(short arg);
-    char pad_00[0x4c];
+    char pad_00[sizeof(RGE_Task)];
 };
 
 
@@ -51,7 +51,7 @@ void RGE_Task_List::Load_58A160(int fd, void** a, void** b)
         Free_58A2F0();
     sub_4BE980(fd, &count_08, 2);
     if (count_08 > 0) {
-        recs_04 = (RGE_Task**)calloc_5F8FF0(count_08, 4);
+        recs_04 = (RGE_Task**)calloc_5F8FF0(count_08, sizeof(void*));
         for (short i = 0; i < count_08; i++) {
             int kind;
             sub_4BE980(fd, &kind, 2);
@@ -72,7 +72,7 @@ void RGE_Task_List::LoadText_58A200(void* f, void** a, void** b)
         Free_58A2F0();
     fscanf_5FE1FC(f, "%hd", &count_08);
     if (count_08 > 0) {
-        recs_04 = (RGE_Task**)calloc_5F8FF0(count_08, 4);
+        recs_04 = (RGE_Task**)calloc_5F8FF0(count_08, sizeof(void*));
         for (short i = 0; i < count_08; i++) {
             int kind;
             fscanf_5FE1FC(f, "%hd", &kind);

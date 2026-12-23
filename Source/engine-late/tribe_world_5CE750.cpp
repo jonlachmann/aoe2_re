@@ -261,7 +261,7 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
         sub_54F640(this, script_1f8);
         script_1f8->M_40E2B0();
         g_ai_file_cap_7715e8 = 100;
-        g_ai_file_names_7715e0 = (char**)calloc_5F8FF0(100, 4);
+        g_ai_file_names_7715e0 = (char**)calloc_5F8FF0(100, sizeof(void*));
         if (g_ai_file_names_7715e0) {
             for (i = 1; i < player_count_48; i++) {
                 T5CE750Obj6C* o = (T5CE750Obj6C*)obj_6c;

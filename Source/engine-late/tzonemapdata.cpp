@@ -63,7 +63,7 @@ TZoneMap_5EB3A0::TZoneMap_5EB3A0(int fd, TZoneWorldMap* map)
 {
     map_518 = map;
     grid_404 = (unsigned char*)calloc_5F8FF0(map->height_c * map->width_8, 1);
-    rows_408 = (unsigned char**)calloc_5F8FF0(map_518->height_c, 4);
+    rows_408 = (unsigned char**)calloc_5F8FF0(map_518->height_c, sizeof(void*));
     for (int i = 0; i < map_518->height_c; i++)
         rows_408[i] = grid_404 + map_518->width_8 * i;
     rge_read_4BE980(fd, zone_40c, 0xff);
@@ -96,7 +96,7 @@ TZoneMap_5EB500::TZoneMap_5EB500(TZoneWorldMap* map, float* costs, int n)
     map_518 = map;
     grid_404 = (unsigned char*)calloc_5F8FF0(map->height_c * map->width_8, 1);
     memset(grid_404, 0xff, map_518->height_c * map_518->width_8);
-    rows_408 = (unsigned char**)calloc_5F8FF0(map_518->height_c, 4);
+    rows_408 = (unsigned char**)calloc_5F8FF0(map_518->height_c, sizeof(void*));
     for (int i = 0; i < map_518->height_c; i++)
         rows_408[i] = grid_404 + map_518->width_8 * i;
     for (int k = 0; k < 255; k++) {
@@ -453,7 +453,7 @@ TZoneMapList_5EC380::TZoneMapList_5EC380(int fd, TZoneWorldMap* map)
     map_8 = map;
     rge_read_4BE980(fd, &count_4, 4);
     if (count_4 > 0) {
-        maps_0 = (TZoneMap**)calloc_5F8FF0(count_4, 4);
+        maps_0 = (TZoneMap**)calloc_5F8FF0(count_4, sizeof(void*));
         for (int i = 0; i < count_4; i++)
             maps_0[i] = new TZoneMap(fd, map_8);
     } else
@@ -501,7 +501,7 @@ int TZoneMapList::Add_5EC4B0(float* costs, int n)
             return -1;
         }
     }
-    TZoneMap** list = (TZoneMap**)calloc_5F8FF0(count_4 + 1, 4);
+    TZoneMap** list = (TZoneMap**)calloc_5F8FF0(count_4 + 1, sizeof(void*));
     if (maps_0) {
         memcpy(list, maps_0, count_4 * 4);
         operator delete(maps_0);
@@ -524,7 +524,7 @@ TZoneMap* TZoneMapList::Get_5EC5D0(float* costs, int n, int* index)
             return maps_0[i];
         }
     }
-    TZoneMap** list = (TZoneMap**)calloc_5F8FF0(count_4 + 1, 4);
+    TZoneMap** list = (TZoneMap**)calloc_5F8FF0(count_4 + 1, sizeof(void*));
     if (maps_0) {
         memcpy(list, maps_0, count_4 * 4);
         operator delete(maps_0);

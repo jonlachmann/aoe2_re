@@ -198,9 +198,12 @@ public:
     TWorldPath* next_00;                      // +0x00
     TWorldPath* prev_04;                      // +0x04
     int id_08;                                // +0x08
-    char pad_0c[0x10];
+    int count_0c, cap_10;
+    void* data_14;
+    float length_18;
     unsigned time_1c;                         // +0x1C
-    char pad_20[0x14];
+    int flags_20, grow_24, field_28, indexCount_2c;
+    int* index_30;
 };
 class TWorldList {
 public:
@@ -327,7 +330,7 @@ public:
     TWorldSpriteNew(int fd, RGE_Sound** sounds, RGE_Color_Table** colors); // 0x525080
     TWorldSpriteNew(short id);                   // 0x525010
     TWorldSpriteNew(void* f, short id, RGE_Sound** sounds); // 0x525300
-    char pad_00[0x78];                        // sizeof == 0x78
+    char pad_00[sizeof(RGE_Sprite)];                        // sizeof == 0x78
 };
 // ctor-only view of the colour table RGE_Color_Table (its ctors are Init_ methods there)
 class TWorldColor {
@@ -335,7 +338,7 @@ public:
     TWorldColor(int fd);                      // 0x423260
     TWorldColor(void* f, int id);             // 0x423380
     void Save_4235F0(int fd);                 // 0x4235F0
-    char pad_00[0x38];                        // sizeof == 0x38
+    char pad_00[sizeof(RGE_Color_Table)];                        // sizeof == 0x38
 };
 
 // ---- text-file loaders (0x5E30D0..0x5E3280) ----
@@ -349,13 +352,14 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* s1, char* s2, c
 
 // Base-world sub-objects the load slots create (sizes from operator new).
 #include "engine-late/TWorldEntry.hpp"
+#include "ui/C_vt6213C0.hpp"   // RGE_Map
 class TWorldMapNew {
 public:
     TWorldMapNew(int fd, RGE_Sound** sounds, int a3);                                // 0x47B730
     TWorldMapNew(char* a1, char* a3, char* a4, short a5, short a6, short a7,
                  RGE_Sound** sounds);                                                // 0x47B840
     void LoadTerrainObjects_480AD0(char* name);
-    char pad_00[0x9158];
+    char pad_00[sizeof(RGE_Map)];
 };
 
 class T58A130 {
@@ -385,8 +389,10 @@ public:
     TWorld6CNew(int a1, int a2);              // 0x4CD5C0
     char pad_00[0x19f4];
 };
-class TWorld58New { public: TWorld58New(int fd); char pad_00[0xc]; };          // 0x462500
-class TWorldSimNew { public: TWorldSimNew(RGE_Game_World* w, PTRINT a2); char pad_00[0x25c4]; }; // 0x43A380
+#include "gfx/C_vt62094C.hpp"   // RGE_Tech
+class TWorld58New { public: TWorld58New(int fd); char pad_00[sizeof(RGE_Tech)]; };          // 0x462500
+#include "game/C_vt61E8A0.hpp"   // RGE_Command
+class TWorldSimNew { public: TWorldSimNew(RGE_Game_World* w, PTRINT a2); char pad_00[sizeof(RGE_Command)]; }; // 0x43A380
 
 // 0x5E4520 — slot +0xC4: open the world file, check "VER 5.7", then the
 // slot +0x5C load.
@@ -398,7 +404,7 @@ public:
     TWorldPlayerNew(int fd, RGE_Game_World* w, short id);                  // 0x4A9FD0
     TWorldPlayerNew(RGE_Game_World* w, TWorldEntry* e, short id, char* name, char civ,
                     int a6);                                           // 0x4AA600
-    char pad_00[0x102c];
+    char pad_00[sizeof(RGE_Player)];
 };
 
 // 0x5E48C0 — slot +0xE0: restore the world state saved by 0x5E6A70, each
@@ -1764,7 +1770,7 @@ char RGE_Game_World::LoadSoundsText_5E3140(char* name)
     if (f) {
         short n;
         if (fscanf_5FE1FC(f, "%hd %hd", &sound_count_38, &n) != -1) {
-            sounds_3c = (RGE_Sound**)calloc_5F8FF0(sound_count_38, 4);
+            sounds_3c = (RGE_Sound**)calloc_5F8FF0(sound_count_38, sizeof(void*));
             for (short i = 0; i < n; i++) {
                 short id;
                 if (fscanf_5FE1FC(f, "%hd", &id) != -1)
@@ -1788,8 +1794,8 @@ char RGE_Game_World::LoadTablesText_5E3280(char* name)
     void* f = fopen_5FCE01(name, "r");
     if (f) {
         if (fscanf_5FE1FC(f, "%hd %hd", &tbl_rows_5c, &tbl_cols_5e) != -1) {
-            tbl_60 = (int**)calloc_5F8FF0(tbl_rows_5c, 4);
-            tbl_64 = (int**)calloc_5F8FF0(tbl_rows_5c, 4);
+            tbl_60 = (int**)calloc_5F8FF0(tbl_rows_5c, sizeof(void*));
+            tbl_64 = (int**)calloc_5F8FF0(tbl_rows_5c, sizeof(void*));
             for (short i = 0; i < tbl_rows_5c; i++) {
                 short row;
                 short n;
@@ -1826,7 +1832,7 @@ char RGE_Game_World::LoadColorsText_5E3470(char* name)
     if (f) {
         short n;
         if (fscanf_5FE1FC(f, "%hd %hd", &color_count_78, &n) != -1) {
-            colors_7c = (RGE_Color_Table**)calloc_5F8FF0(color_count_78, 4);
+            colors_7c = (RGE_Color_Table**)calloc_5F8FF0(color_count_78, sizeof(void*));
             for (short i = 0; i < n; i++) {
                 short id;
                 if (fscanf_5FE1FC(f, "%hd", &id) != -1)
@@ -1850,7 +1856,7 @@ char RGE_Game_World::LoadSpritesText_5E35B0(char* name)
     if (f) {
         short n;
         if (fscanf_5FE1FC(f, "%hd %hd", &sprite_count_40, &n) != -1) {
-            sprites_44 = (RGE_Sprite**)calloc_5F8FF0(sprite_count_40, 4);
+            sprites_44 = (RGE_Sprite**)calloc_5F8FF0(sprite_count_40, sizeof(void*));
             short i;
             for (i = 0; i < n; i++) {
                 short id;
@@ -1886,7 +1892,7 @@ char RGE_Game_World::LoadEntriesText_5E37B0(char* name)
     if (f) {
         short n;
         if (fscanf_5FE1FC(f, "%hd %hd", &entry_count_50, &n) != -1) {
-            entries_54 = (TWorldEntry**)calloc_5F8FF0(entry_count_50, 4);
+            entries_54 = (TWorldEntry**)calloc_5F8FF0(entry_count_50, sizeof(void*));
             for (short i = 0; i < n; i++) {
                 short id;
                 short flag;
@@ -1910,7 +1916,7 @@ char RGE_Game_World::LoadObjsText_5E3880(char* name)
 {
     void* f = fopen_5FCE01(name, "r");
     if (f && fscanf_5FE1FC(f, "%d", &obj_count_190) != -1) {
-        objs_18c = (TWorld18C**)calloc_5F8FF0(obj_count_190, 4);
+        objs_18c = (TWorld18C**)calloc_5F8FF0(obj_count_190, sizeof(void*));
         int n = 0;
         if (fscanf_5FE1FC(f, "%d", &n) != -1) {
             for (int i = 0; i < n; i++) {
@@ -2041,7 +2047,7 @@ char RGE_Game_World::LoadEntries_5E3E70(int fd)
     rge_read_4BE980(fd, &entry_count_50, 2);
     if (entry_count_50 > 0)
     {
-        entries_54 = (TWorldEntry**)calloc_5F8FF0(entry_count_50, 4);
+        entries_54 = (TWorldEntry**)calloc_5F8FF0(entry_count_50, sizeof(void*));
         for (short i = 0; i < entry_count_50; i++)
         {
             char flag;
@@ -2061,8 +2067,8 @@ void RGE_Game_World::Load_5E3EE0(int fd)
     rge_read_4BE980(fd, &tbl_cols_5e, 2);
     if (tbl_rows_5c > 0 && tbl_cols_5e > 0)
     {
-        tbl_60 = (int**)calloc_5F8FF0(tbl_rows_5c, 4);
-        tbl_64 = (int**)calloc_5F8FF0(tbl_rows_5c, 4);
+        tbl_60 = (int**)calloc_5F8FF0(tbl_rows_5c, sizeof(void*));
+        tbl_64 = (int**)calloc_5F8FF0(tbl_rows_5c, sizeof(void*));
         READ_PTRS(rge_read_4BE980, fd, tbl_60, tbl_rows_5c);
         READ_PTRS(rge_read_4BE980, fd, tbl_64, tbl_rows_5c);
         for (int i = 0; i < tbl_rows_5c; i++)
@@ -2085,7 +2091,7 @@ void RGE_Game_World::LoadColors_5E3FD0(int fd)
     rge_read_4BE980(fd, &color_count_78, 2);
     if (color_count_78 > 0)
     {
-        colors_7c = (RGE_Color_Table**)calloc_5F8FF0(color_count_78, 4);
+        colors_7c = (RGE_Color_Table**)calloc_5F8FF0(color_count_78, sizeof(void*));
         for (int i = 0; i < color_count_78; i++)
             colors_7c[i] = (RGE_Color_Table*)new TWorldColor(fd);
     }
@@ -2096,7 +2102,7 @@ MATCH_FUNC(0x5E4070)
 void RGE_Game_World::LoadSounds_5E4070(int fd, int a2)
 {
     rge_read_4BE980(fd, &sound_count_38, 2);
-    sounds_3c = (RGE_Sound**)calloc_5F8FF0(sound_count_38, 4);
+    sounds_3c = (RGE_Sound**)calloc_5F8FF0(sound_count_38, sizeof(void*));
     for (int i = 0; i < sound_count_38; i++)
         sounds_3c[i] = (RGE_Sound*)new TWorldSoundNew(fd, field_a4);
 }
@@ -2108,7 +2114,7 @@ void RGE_Game_World::LoadSprites_5E4110(int fd)
 {
     int i;
     rge_read_4BE980(fd, &sprite_count_40, 2);
-    sprites_44 = (RGE_Sprite**)calloc_5F8FF0(sprite_count_40, 4);
+    sprites_44 = (RGE_Sprite**)calloc_5F8FF0(sprite_count_40, sizeof(void*));
     READ_PTRS(rge_read_4BE980, fd, sprites_44, sprite_count_40);
     for (i = 0; i < sprite_count_40; i++)
     {
@@ -2177,7 +2183,7 @@ void RGE_Game_World::Load_5E43F0(int fd, PTRINT a2, PTRINT a3)
     LoadMap_04c(fd, a2);
     Load58_050(fd);
     rge_read_4BE980(fd, &obj_count_190, 4);
-    objs_18c = (TWorld18C**)calloc_5F8FF0(obj_count_190, 4);
+    objs_18c = (TWorld18C**)calloc_5F8FF0(obj_count_190, sizeof(void*));
     for (int i = 0; i < obj_count_190; i++) {
         char flag;
         rge_read_4BE980(fd, &flag, 1);
@@ -2389,7 +2395,7 @@ char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
     MapNotify_5EA740();
     player_index_11c = -1;
     if (player_count_48 > 0) {
-        players_4c = (RGE_Player**)calloc_5F8FF0(player_count_48, 4);
+        players_4c = (RGE_Player**)calloc_5F8FF0(player_count_48, sizeof(void*));
         for (i = 0; i < player_count_48; i++) {
             rge_read_4BE980(fd, &type, 1);
             LoadPlayer_038(fd, type, i);
@@ -2678,7 +2684,7 @@ char RGE_Game_World::Start_5E5450(PTRINT a1, int a2)
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_debug_log_669558, "  World: after_new_map (rand=%d)", random_seed_90);
     player_count_48 = setup->color_count_294 + 1;
-    players_4c = (RGE_Player**)calloc_5F8FF0(player_count_48, 4);
+    players_4c = (RGE_Player**)calloc_5F8FF0(player_count_48, sizeof(void*));
     InitGaia_060();
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_debug_log_669558, "  World: after_gaia (rand=%d)", random_seed_90);
@@ -2799,7 +2805,7 @@ char RGE_Game_World::Start_5E5A00(PTRINT a1, int a2)
     srand_5FCA3B(random_seed_90);
     map_34->Resize_47C270(setup->width_2a2, setup->height_2a4);
     map_34->Init_47C6B0(*setup->map_29c, 1);
-    players_4c = (RGE_Player**)calloc_5F8FF0(4, player_count_48 = setup->color_count_294 + 1);
+    players_4c = (RGE_Player**)calloc_5F8FF0(sizeof(void*), player_count_48 = setup->color_count_294 + 1);
     InitGaia_060();
     InitPlayers_068(setup);
     world_time_10 = 0;

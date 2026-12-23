@@ -32,7 +32,7 @@ OccGrid* OccGrid::Init_5DCC40(int nrows, int ncols)
     nrows_18 = nrows;
     ncols_1c = ncols + 1;
     dist_20 = 0;
-    rows_00 = (OccCell**)calloc_5F8FF0(nrows, 4);
+    rows_00 = (OccCell**)calloc_5F8FF0(nrows, sizeof(void*));
     for (int r = 0; r < nrows_18; r++) {
         rows_00[r] = (OccCell*)calloc_5F8FF0(ncols_1c, 8);
         OccCell* c = rows_00[r];

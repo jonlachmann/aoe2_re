@@ -1647,7 +1647,7 @@ public:
     ~TKeyDlg41FA();                                 // 0x520740
     int M_5207B0(int a1, int a2, int a3);
     void Play_520A80(int a1);
-    int pad[8];
+    char pad[sizeof(C_cluster_520720)];
 };
 class T48A610w { public: void Detach_48A610(); };
 

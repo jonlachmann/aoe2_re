@@ -118,7 +118,7 @@ char* TCampaignFile::Name_4228E0()
 MATCH_FUNC(0x4228F0)
 int TCampaignFile::GetNames_4228F0(char*** out)
 {
-    *out = (char**)calloc_5F8FF0(count_104, 4);
+    *out = (char**)calloc_5F8FF0(count_104, sizeof(void*));
     for (int i = 0; i < count_104; i++)
         sub_499C40(&(*out)[i], entries_108[i].name_8);
     return count_104;

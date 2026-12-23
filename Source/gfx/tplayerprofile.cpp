@@ -89,7 +89,7 @@ TPlayerProfile* TPlayerProfile::Init_463320(int fd, int a2, int a3, int version)
     sub_4BE980(fd, &selected_100, 4);
     sub_4BE980(fd, &count_108, 4);
     if (count_108 > 0) {
-        items_10c = (TCampaignProgress**)calloc_5F8FF0(count_108, 4);
+        items_10c = (TCampaignProgress**)calloc_5F8FF0(count_108, sizeof(void*));
         for (int i = 0; i < count_108; i++)
             items_10c[i] = new TCampaignProgress(fd, campaigns_114, campaign_count_110);
     } else {
@@ -420,7 +420,7 @@ char TPlayerProfile::SelectCampaign_4642D0(int idx)
             return 1;
         }
     }
-    TCampaignProgress** nb = (TCampaignProgress**)calloc_5F8FF0(count_108 + 1, 4);
+    TCampaignProgress** nb = (TCampaignProgress**)calloc_5F8FF0(count_108 + 1, sizeof(void*));
     if (items_10c)
         memcpy(nb, items_10c, count_108 * 4);
     free_5F90B0(items_10c);
@@ -610,7 +610,7 @@ RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
             sub_4BE980(fd, &count_4, 4);
             int i = 0;
             if (count_4 > 0) {
-                items_8 = (char**)calloc_5F8FF0(count_4, 4);
+                items_8 = (char**)calloc_5F8FF0(count_4, sizeof(void*));
                 for (; i < count_4; i++)
                     items_8[i] = (char*)new TPlayerProfile(fd, tables_10, count_c, version);
                 sub_4378C0(g_comm_handler_664520->log_160c, 5, 0x652a84, i);

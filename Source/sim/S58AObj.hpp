@@ -3,8 +3,9 @@
 #pragma once
 #include "ptrint.h"
 
+#include "sim/C_cluster_520720.hpp"   // C_cluster_520720
 class S58AObj {
 public:
-    char pad_00[0x20];             // same 0x20 object footprint
+    char pad_00[sizeof(C_cluster_520720)];             // same 0x20 object footprint
     S58AObj(PTRINT a1, PTRINT a2, int a3);
 };

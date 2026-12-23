@@ -38,6 +38,7 @@ class TSessionList {
 public:
     int count_0;                  // +0x00 last record index
     R437B50 rec[501];             // +0x04
+    int field_4b58c[5];           // +0x4B58C (the menu allocates 0x4B5A0 bytes)
 
     TSessionList* Init_437B50(TCommunications_Handler* comm);
     void Log_437BF0();

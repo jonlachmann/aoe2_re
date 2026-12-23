@@ -24,7 +24,7 @@ struct S5AC4Area20 {
 class S5AC4Area208 {
 public:
     S5AC4Area208(char* name, int a2);
-    char pad_00[0x208];
+    char pad_00[sizeof(TDrawArea)];
 };
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 

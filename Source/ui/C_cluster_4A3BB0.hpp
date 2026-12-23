@@ -11,10 +11,11 @@ public:
     virtual void slot_000(int a1);   // +0x00 release/close slot
 };
 
+#include "game/C_vt61E15C.hpp"   // RGE_Color_Table
 class T4233E0_4233E0 {
 public:
     virtual void slot_000();       // vtable 0x61E15C written by the ctor
-    char pad_04[0x38 - 0x04];      // allocated size is 0x38
+    char pad_04[sizeof(RGE_Color_Table) - sizeof(void*)];      // allocated size is 0x38
 
     // Ctor at 0x4233E0; _<addr> in the class name makes the ctor symbol
     // byte-comparable.

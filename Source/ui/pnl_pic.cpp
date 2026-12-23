@@ -14,10 +14,11 @@
 // A valid shape (+0x14) sets +0x208/+0x20C. Otherwise the shape is deleted and
 // "%s.bmp" is loaded as a 0x24 bitmap (4A9AE0) into +0x210: valid (+0x00)
 // sets +0x208 and clears +0x20C, else it is deleted. Returns 1 on success.
+#include "ui/C_cluster_4A9AE0.hpp"
 class T4B81C0Bitmap {
 public:
     PTRINT buffer_00;
-    char pad_04[0x24 - 0x04];
+    char pad_04[sizeof(C_cluster_4A9AE0) - sizeof(PTRINT)];
     T4B81C0Bitmap(char* name, int a2, int a3, PTRINT a4, int a5);
     ~T4B81C0Bitmap();
 };

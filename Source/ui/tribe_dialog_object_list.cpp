@@ -102,7 +102,7 @@ int TRIBE_Dialog_Object_List::Setup_4BD9B0(PTRINT a1, PTRINT a2, int a3, int a4,
         return 0;
     Sort_4BDDE0();
     FindCurrent_4BDE00();
-    names_828 = (char**)calloc_5F8FF0(count_820, 4);
+    names_828 = (char**)calloc_5F8FF0(count_820, sizeof(void*));
     if (names_828 == 0)
         return 0;
     for (int i = 0; i < count_820; i++)

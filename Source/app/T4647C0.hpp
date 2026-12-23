@@ -2,4 +2,5 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-class T4647C0 { public: char pad[0x11c]; T4647C0(char* s); };
+#include "gfx/T464FD0.hpp"   // RGE_Game_Info
+class T4647C0 { public: char pad[sizeof(RGE_Game_Info)]; T4647C0(char* s); };

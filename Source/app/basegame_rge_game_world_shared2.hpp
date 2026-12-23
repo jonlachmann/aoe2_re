@@ -12,9 +12,10 @@
 // Shared with Source/gfx/free_gfx.cpp: the 0xCEC object's constructor body is
 // modelled there as Init_440A90 (0x440A90) and its setters SetToFile_440B40/SetToOutput_440B80/
 // SetTimestamp_440BC0 are byte-verified members of the same class.
+#include "gfx/C_vt61E948.hpp"   // TDebugLog
 class S440B40 {
 public:
-    char pad_00[0xcec];
+    char pad_00[sizeof(TDebugLog)];
     S440B40();
     S440B40* Init_440A90();
     void SetToFile_440B40(int a1);
@@ -23,11 +24,12 @@ public:
 };
 
 // The 0x4B8 draw system at +0x68 (ctor 0x45DDB0).
+#include "gfx/C_cluster_45DF20.hpp"
 class T41D7F0Draw {
 public:
     void* pad_00[3];
     void* back_area_0c;                 // +0x0C primary draw area
-    char pad_10[0x4b8 - 0x10];
+    char pad_10[sizeof(TDrawSystem) - 4 * sizeof(void*)];
     T41D7F0Draw();
     int HasMode_45E2C0(int w, int a2, int bpp);
     int Open_45E4C0(PTRINT inst, PTRINT hwnd, PTRINT pal, char fullscreen, char mode,

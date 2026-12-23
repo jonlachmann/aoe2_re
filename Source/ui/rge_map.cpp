@@ -59,12 +59,13 @@ class TZone_47BC70 { public: virtual void Delete(int flags); };
 // 0x47C120 / 0x47C180 — build the 0x5720-byte zone map (+0x8EE4) by loading
 // it from fd (ctor 0x4C0F90) or from four arguments (ctor 0x4C0AE0).
 // local view kept: address-named ctor view (real C++ ctors give the EH frame).
+#include "ui/C_vt6237E0.hpp"   // RGE_RMM_Database_Module
 class TZoneNew_47C120 {
 public:
     TZoneNew_47C120(int fd);                            // 0x4C0F90
     TZoneNew_47C120(int a1, int a2, int a3, int a4);    // 0x4C0AE0
     void Save_4C1240(int fd);                           // 0x4C1240
-    char pad_00[0x5720];
+    char pad_00[sizeof(RGE_RMM_Database_Module)];
 };
 
 // 0x47C1F0/0x47C200 — map flag bytes +0x8ECD/+0x8ECE (local setter view).
@@ -377,7 +378,7 @@ struct M6213MemStatus {
 class M6213Shape {
 public:
     M6213Shape(PTRINT res);        // 0x51E9E0 (TShape resource ctor)
-    char body_[0x1c];
+    char body_[sizeof(TShape)];
 };
 
 // Shape cache (+0x9034..+0x9158): per kind (17) a list of nodes (head
@@ -978,8 +979,8 @@ void RGE_Map::Resize_47C270(int w, int h)
         m->pixH = m->tileH * h;
         m->tiles = (M6213Tile*)calloc_5F8FF0(w * h, 0x1c);
         m->shade = (unsigned char*)calloc_5F8FF0(m->width * m->height, 1);
-        m->rows = (M6213Tile**)calloc_5F8FF0(m->height + 1, 4);
-        m->shadeRows = (unsigned char**)calloc_5F8FF0(m->height + 1, 4);
+        m->rows = (M6213Tile**)calloc_5F8FF0(m->height + 1, sizeof(void*));
+        m->shadeRows = (unsigned char**)calloc_5F8FF0(m->height + 1, sizeof(void*));
         for (y = 0; y < m->height; y++) {
             m->rows[y] = &m->tiles[y * m->width];
             m->shadeRows[y] = m->shade + y * m->width;

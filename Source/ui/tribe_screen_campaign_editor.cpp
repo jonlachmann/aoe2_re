@@ -148,9 +148,10 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
 // The campaign file built by 0x4D4A30: a real ctor/dtor pair over the
 // TCampaignFile object so `new` gets its EH state (the original allocates
 // 0x20C bytes, 4 less than the TCampaignFile declaration).
+#include "game/C_cluster_422460.hpp"   // TCampaignFile
 class T4D4A30Cpn {
 public:
-    char pad_00[0x20c];
+    char pad_00[sizeof(TCampaignFile)];
     T4D4A30Cpn(char* fname, char* title, int count, char** files, char** names); // 0x422560
     T4D4A30Cpn(char* fname);                                                     // 0x422460 load
     ~T4D4A30Cpn();                                                               // 0x462F00
@@ -422,8 +423,8 @@ void TRIBE_Screen_Campaign_Editor::Save_4D4A30()
         n = campaign_list_7fc->GetLineCount_4BCE40();
         if (n > 0)
         {
-            disp = (char**)calloc_5F8FF0(n, 4);
-            files = (char**)calloc_5F8FF0(n, 4);
+            disp = (char**)calloc_5F8FF0(n, sizeof(void*));
+            files = (char**)calloc_5F8FF0(n, sizeof(void*));
             for (i = 0; i < n; i++)
             {
                 sub_499C40(&disp[i], (char*)campaign_list_7fc->GetLineText_11C(i));

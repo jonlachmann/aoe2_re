@@ -58,7 +58,7 @@ public:
 // memset() would compute a lea'd destination for the second run.
 class T433550Node {
 public:
-    int field_0;
+    PTRINT field_0;
     int field_4;
     T433550Node(PTRINT v);           // 0x424BC0 (matched as TDPlayErrorReporter::Init_424BC0)
 };

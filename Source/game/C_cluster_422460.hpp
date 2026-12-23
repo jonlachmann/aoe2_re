@@ -20,7 +20,7 @@ public:
     char name_4[0x100];           // +0x04 campaign title
     int count_104;                // +0x104 scenario count
     S422460Entry* entries_108;    // +0x108
-    char path_10c[0x104];         // +0x10C campaign file path
+    char path_10c[0x100];         // +0x10C campaign file path
 
     // The two constructors, written as initializers returning this (no EH).
     TCampaignFile* Init_422460(const char* fname);

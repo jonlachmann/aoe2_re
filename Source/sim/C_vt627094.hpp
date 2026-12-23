@@ -86,7 +86,8 @@ public:
     void Load_41A480(int fd, class RGE_Sprite** sprites); // 0x41A480
     void Add_41A760(PTRINT g, int a, int b, int c, short d);
     void Remove_41A820(PTRINT g);
-    char pad_04[0x0c - 4];
+    void* list_04;                               // +0x04
+    void* owner_08;                              // +0x08
 };
 struct T627094Hit { char pad_00[4]; int field_04; };
 #include "game/C_vt61E15C.hpp"   // folded: T627094Color

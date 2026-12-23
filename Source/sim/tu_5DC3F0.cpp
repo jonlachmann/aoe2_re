@@ -36,12 +36,12 @@ TDrawList5DC* TDrawList5DC::Init_5DC3F0(int a1, int a2, int a3, int a4, int a5, 
         a6 = 0x28;
     nlayers = a6;
     Prep_5DC550(0, a6);
-    buckets = (TDrawNode5DC**)calloc_5F8FF0(nbuckets, 4);
+    buckets = (TDrawNode5DC**)calloc_5F8FF0(nbuckets, sizeof(void*));
     arr_5c = (PTRINT*)calloc_5F8FF0(nlayers + 1, 4);
     arr_60 = (int*)calloc_5F8FF0(nlayers + 1, 4);
     cap = 100;
     count = 0;
-    list = (TDrawNode5DC**)calloc_5F8FF0(100, 4);
+    list = (TDrawNode5DC**)calloc_5F8FF0(100, sizeof(void*));
     M_5DCC30();
     Hook_5DC590(8);
     Grow_522D20(a1);
@@ -239,7 +239,7 @@ void TDrawList5DC::Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, PTRIN
         if (count >= cap)
         {
             cap += 100;
-            TDrawNode5DC** nl = (TDrawNode5DC**)calloc_5F8FF0(cap, 4);
+            TDrawNode5DC** nl = (TDrawNode5DC**)calloc_5F8FF0(cap, sizeof(void*));
             memcpy(nl, list, count * 4);
             free_5F90B0(list);
             list = nl;

@@ -86,7 +86,7 @@ VisGrid* VisGrid::Init_5DD890(VisMap* map, VisPlayer* player)
     size_20 = w_14 * h_18;
     if (w_14 > 0 && h_18 > 0) {
         grid_10 = (unsigned char*)calloc_5F8FF0(size_20, 1);
-        rows_00 = (unsigned char**)calloc_5F8FF0(h_18, 4);
+        rows_00 = (unsigned char**)calloc_5F8FF0(h_18, sizeof(void*));
         for (int i = 0; i < h_18; i++)
             rows_00[i] = grid_10 + w_14 * i;
         memset(grid_10, 0xff, h_18 * w_14);
@@ -118,7 +118,7 @@ VisGrid* VisGrid::Load_5DD960(int fd, VisPlayer* world)
     player_08 = world->players_4c[id];
     if (w_14 > 0 && h_18 > 0) {
         grid_10 = (unsigned char*)calloc_5F8FF0(size_20, 1);
-        rows_00 = (unsigned char**)calloc_5F8FF0(h_18, 4);
+        rows_00 = (unsigned char**)calloc_5F8FF0(h_18, sizeof(void*));
         for (int i = 0; i < h_18; i++)
             rows_00[i] = grid_10 + w_14 * i;
         sub_4BE980(fd, grid_10, h_18 * w_14);

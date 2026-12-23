@@ -27,6 +27,7 @@ public:
     int and_28;                   // +0x28
     int or_2c;                    // +0x2C
     int and_30;                   // +0x30
+    int field_34;                 // +0x34
     VisGrid* Init_5DD890(VisMap* map, VisPlayer* player);
     VisGrid* Load_5DD960(int fd, VisPlayer* world);
     void Free_5DDA80();

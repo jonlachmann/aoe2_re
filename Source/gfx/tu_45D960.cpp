@@ -49,8 +49,8 @@ public:
 MATCH_FUNC(0x45D960)
 C_cluster_45DAB0* C_cluster_45DAB0::Init_45D960(RGE_Player* g, int cap)
 {
-    objs_0c = (TrkObj45DB**)calloc_5F8FF0(cap, 4);
-    masks_10 = (unsigned int**)calloc_5F8FF0(cap, 4);
+    objs_0c = (TrkObj45DB**)calloc_5F8FF0(cap, sizeof(void*));
+    masks_10 = (unsigned int**)calloc_5F8FF0(cap, sizeof(void*));
     prev_14 = (unsigned int*)calloc_5F8FF0(cap, 4);
     ids_18 = (int*)calloc_5F8FF0(cap, 4);
     cap_04 = cap;
@@ -164,8 +164,8 @@ MATCH_FUNC(0x45DCB0)
 void C_cluster_45DAB0::Grow_45DCB0(int by)
 {
     cap_04 += by;
-    TrkObj45DB** o = (TrkObj45DB**)calloc_5F8FF0(cap_04, 4);
-    unsigned int** m = (unsigned int**)calloc_5F8FF0(cap_04, 4);
+    TrkObj45DB** o = (TrkObj45DB**)calloc_5F8FF0(cap_04, sizeof(void*));
+    unsigned int** m = (unsigned int**)calloc_5F8FF0(cap_04, sizeof(void*));
     unsigned int* pv = (unsigned int*)calloc_5F8FF0(cap_04, 4);
     int* id = (int*)calloc_5F8FF0(cap_04, 4);
     memcpy(o, objs_0c, count_08 * 4);

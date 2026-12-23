@@ -269,7 +269,7 @@ void RGE_RANDOM_MAP_MODULE::InitGrid_4BF4B0()
     for (i = 0; i < height; i++)
         pool_2c[i] = (unsigned char*)(PTRINT)((char*)pool_28 + i * width);
     cells_30 = (int*)calloc_5F8FF0(width * height, 0x18);
-    rows = (GridNode4BF6B0**)calloc_5F8FF0(height, 4);
+    rows = (GridNode4BF6B0**)calloc_5F8FF0(height, sizeof(void*));
     for (i = 0; i < height; i++)
         rows[i] = (GridNode4BF6B0*)((char*)cells_30 + i * width * 0x18);
     for (i = 0; i < height; i++)

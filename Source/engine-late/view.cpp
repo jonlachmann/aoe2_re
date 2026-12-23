@@ -3518,7 +3518,7 @@ void RGE_View::Post_5D8280()
     if (n != this->num_rows_344 || !this->rows_340) {
         if (this->rows_340)
             free_5F90B0(this->rows_340);
-        this->rows_340 = (unsigned char**)malloc_5F8F80(n * 4);
+        this->rows_340 = (unsigned char**)malloc_5F8F80(n * sizeof(void*));
         this->num_rows_344 = n;
     }
     for (int i = 0; i < n; i++)

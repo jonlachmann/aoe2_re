@@ -381,7 +381,7 @@ void RGE_RMM_Standard_Module::InitElevation_4CAC30()
 #include "ui/C_vt623A5C.hpp"
 class T4C9980_4C9980 {   // local view kept: a real C++ ctor gives the new-expression EH state
 public:
-    char pad_00[0x22b90];
+    char pad_00[sizeof(RGE_RMM_Connection_Generator)];
     T4C9980_4C9980(PTRINT map, RGE_RMM_Standard_Module* owner, Init623A5C* src);
 };
 MATCH_FUNC(0x4CACC0)

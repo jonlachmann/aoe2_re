@@ -55,9 +55,10 @@ extern PTRINT g_selected_ids_73e29c[];            // 4ADD70 collected-entry tabl
 // 0x4AB240 — increment the dword at +0x10.
 
 // 0x4AE910 — forward 1 through the object at +0x88.
+#include "engine-late/C_visgrid.hpp"   // VisGrid
 class T5DDB90 {
 public:
-    char pad_00[0x38];            // size 0x38 (operator new push)
+    char pad_00[sizeof(VisGrid)];            // size 0x38 (operator new push)
     int Fill_5DDB90(int a1);
     void Save_5DDAC0(int stream);  // 0x5DDAC0 (stream)
     T5DDB90(void* map, RGE_Player* parent);  // 0x5DD890 (map, parent)
@@ -294,13 +295,14 @@ extern "C" double __cdecl sqrt(double v);
 // pointers, then each present record through 0x4ABBD0), the +0x88 / +0x164
 // helpers, then the three object lists (+0x78/+0x7C/+0x80, sized by gaia or
 // not) and their contents.
-class T4AB9A0Obj_5DD960 { public: T4AB9A0Obj_5DD960(int fd, void* w); char pad_00[0x38]; };
-class T4AB9A0Obj_5DD310 { public: T4AB9A0Obj_5DD310(int fd, void* p); char pad_00[0x14]; };
+class T4AB9A0Obj_5DD960 { public: T4AB9A0Obj_5DD960(int fd, void* w); char pad_00[sizeof(VisGrid)]; };
+class T4AB9A0Obj_5DD310 { public: T4AB9A0Obj_5DD310(int fd, void* p); char pad_00[sizeof(C_objlists)]; };
+#include "ui/C_vt621ECC.hpp"   // C_vt621ECC
 class T4AB9A0List_49A160 {
 public:
     T4AB9A0List_49A160(int size, int grow);
     void Load_49A1A0(int fd, void* w);
-    char pad_00[0x18];
+    char pad_00[sizeof(C_vt621ECC)];
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T4AB9A0World, T4ABBD0World
 
@@ -554,7 +556,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
     b154 = 0;
     obj_count = info->obj_count_18;
     if (obj_count > 0) {
-        objs = (S622368Obj**)calloc_5F8FF0(obj_count, 4);
+        objs = (S622368Obj**)calloc_5F8FF0(obj_count, sizeof(void*));
         for (short k = 0; k < obj_count; k++) {
             if (info->objs_1c[k])
                 objs[k] = info->objs_1c[k]->Copy_20();
@@ -1150,7 +1152,7 @@ void RGE_Player::LoadObjs_4AB9A0(int fd)
     int kind;
     sub_4BE980(fd, &obj_count, 4);
     if (obj_count > 0) {
-        masters_74 = (S622368Obj**)calloc_5F8FF0(obj_count, 4);
+        masters_74 = (S622368Obj**)calloc_5F8FF0(obj_count, sizeof(void*));
         READ_PTRS(sub_4BE980, fd, masters_74, obj_count);
         for (short i = 0; i < obj_count; i++) {
             if (masters_74[i]) {

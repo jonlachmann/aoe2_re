@@ -221,10 +221,12 @@ struct ViewDrawSys {
 #include "ui/C_vt621F6C.hpp"
 
 struct ViewHitObj;
+#include <stddef.h>
+#include "sim/C_cluster_522D20.hpp"
 struct ViewOverlay {              // the 0x7407B0 draw list
-    char pad_00[0x5c];
+    char pad_00[offsetof(TDrawList5DC, arr_5c)];
     ViewHitObj** layers;          // +0x5C per-layer queued shapes (0x5D9B00)
-    char pad_60[0x7c - 0x60];     // sizeof == 0x7C (operator new in 0x5D3CF0)
+    char pad_60[sizeof(TDrawList5DC) - offsetof(TDrawList5DC, arr_60)];     // sizeof == 0x7C (operator new in 0x5D3CF0)
 
     ViewOverlay(int a1, int a2, int a3, int a4, int a5, int a6);  // 0x5DC3F0
     ~ViewOverlay();                                               // 0x5DC4C0

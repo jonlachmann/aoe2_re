@@ -3,8 +3,9 @@
 #pragma once
 #include "ptrint.h"
 
+#include "sim/C_cluster_520720.hpp"   // C_cluster_520720
 class T5B1EB0Sound {
 public:
-    char pad_00[0x20];             // 0x20 entry, initialized by 0x520720
+    char pad_00[sizeof(C_cluster_520720)];             // 0x20 entry, initialized by 0x520720
     T5B1EB0Sound(PTRINT a1, const char* a2, int a3);
 };

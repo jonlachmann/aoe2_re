@@ -33,7 +33,7 @@ public:
 };
 class S422980Name {
 public:
-    char pad_00[0x198];
+    char pad_00[sizeof(S58A780)];
     S422980Name(int a1);
 };
 

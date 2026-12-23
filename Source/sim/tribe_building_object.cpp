@@ -330,10 +330,11 @@ class List52D630 { public: void Load_4057F0(int fd); };
 // 0x530A20 — start researching: queue a 0x48 research action (ctor
 // 0x54ABE0) as the only entry of the +0x1BC list; 0 when it cannot be built.
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
+#include "sim/C_vt6290C4.hpp"   // TRIBE_Action_Make_Tech
 class T530A20Act {
 public:
     T530A20Act(TRIBE_Building_Object* unit, int tech, int a3);
-    char pad_00[0x48];
+    char pad_00[sizeof(TRIBE_Action_Make_Tech)];
 };
 
 #include "sim/Obj406170.hpp"   // Obj406170

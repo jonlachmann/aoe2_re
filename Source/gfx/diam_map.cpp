@@ -117,10 +117,11 @@ public:
 // 0x24-byte bitmap (ctor 0x4A9AE0, dtor 0x4A9CA0) the diamond mask loads from.
 class DiamMapBmp {
 public:
-    int valid_00;                 // +0x00
-    int pad_04;
+    PTRINT valid_00;                // +0x00
+    PTRINT pad_04;
     unsigned char* bits_08;       // +0x08
-    int pad_0c[2];
+    PTRINT pad_0c;
+    int pad_10;
     int width_14;                 // +0x14
     int height_18;                // +0x18
     short top_down_1c;            // +0x1C 1 = rows top-down

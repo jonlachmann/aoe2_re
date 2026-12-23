@@ -151,7 +151,7 @@ void RGE_Master_Player::Load_497FC0(int fd, int a2, int a3)
 {
     sub_4BE980(fd, &count_18, 2);
     if (count_18 > 0) {
-        objs_1c = (TObj498060**)calloc_5F8FF0(count_18, 4);
+        objs_1c = (TObj498060**)calloc_5F8FF0(count_18, sizeof(void*));
         sub_4BE980(fd, objs_1c, (short)count_18 << 2);
         for (short i = 0; i < count_18; i++) {
             if (objs_1c[i] != 0) {
@@ -202,7 +202,7 @@ void RGE_Master_Player::SetCount_498320(short n)
 {
     count_18 = n;
     if (n > 0)
-        objs_1c = (TObj498060**)calloc_5F8FF0(n, 4);
+        objs_1c = (TObj498060**)calloc_5F8FF0(n, sizeof(void*));
 }
 
 // 0x498350 — vtable +0x10: the second object factory; same shape as 498060

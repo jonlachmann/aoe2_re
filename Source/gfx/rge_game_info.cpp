@@ -556,7 +556,7 @@ void RGE_Game_Info::Scan_464AF0()
         } while (_findnext(h, &fdata) != -1);
     }
     if (count_c > 0) {
-        tables_10 = (char**)calloc_5F8FF0(count_c, 4);
+        tables_10 = (char**)calloc_5F8FF0(count_c, sizeof(void*));
         ((Sprintf1_464AF0)sub_5FCE14_sprintf)(path, g_str_s_cpn_652AF4,
                                               g_game_6645c4->progInfo_24->dir_e49);
         h = _findfirst(path, &fdata);
@@ -583,7 +583,7 @@ char RGE_Game_Info::Add_464CA0(char* name)
 {
 #ifndef MATCHED_NATIVE   // record ctor (0x463AC0) is guest-only
     next_id_118++;
-    char** nb = (char**)calloc_5F8FF0(count_4 + 1, 4);
+    char** nb = (char**)calloc_5F8FF0(count_4 + 1, sizeof(void*));
     memcpy(nb, items_8, count_4 * 4);
     free_5F90B0(items_8);
     items_8 = nb;
@@ -640,7 +640,7 @@ MATCH_FUNC(0x464E10)
 int RGE_Game_Info::Names_464E10(char*** out, int* sel)
 {
     if (count_4 > 0) {
-        *out = (char**)calloc_5F8FF0(count_4, 4);
+        *out = (char**)calloc_5F8FF0(count_4, sizeof(void*));
         for (int i = 0; i < count_4; i++)
             sub_499C40((int*)&(*out)[i], ((T43FAB0*)items_8[i])->Other_43FAB0());
         *sel = index_0;
@@ -654,7 +654,7 @@ MATCH_FUNC(0x464E80)
 int RGE_Game_Info::Tables_464E80(char*** out, int* sel)
 {
     if (count_c > 0) {
-        *out = (char**)calloc_5F8FF0(count_c, 4);
+        *out = (char**)calloc_5F8FF0(count_c, sizeof(void*));
         for (int i = 0; i < count_c; i++)
             sub_499C40((int*)&(*out)[i], ((TCampaignFile*)tables_10[i])->Name_4228E0());
         int k = index_0;
