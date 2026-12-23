@@ -16,22 +16,6 @@
 // defaults +0x1B4..+0x254, vtable 0x627428, optional Init_52D2E0(a1..a5)
 // when a7, then a map-cell registration via owner->+0x90 (0x45DA00).
 // Local base/derived view (the shared header has no base class); guest-only.
-// WIP: only scheduling differs: the original materialises ecx=1 / eax=-1
-// before the +0x1E0 stores and stores +0x240 after +0x238; ours stores +0x240
-// right after +0x1E6. Hill-climbed all 43 store orders (scratch hc over
-// ctor variants): plateau at 24 diff lines. Callees/branches all match.
-// Rewritten as a mem-init list (b35: those stores precede the vptr): same plateau.
-// (w4_08) C52CD90x/B52CD90x sub-objects fix the +0x240 position (13 -> 9 diff
-// lines); left: ecx=1/eax=-1 load two stores early, loop `xor edx` after +0x244.
-// (w5_09) +0x1DC/+0x1E6 plain, S52C930v{+0x1E0..+0x1E4}: 4 lines. Left: `or eax,-1`
-// two stores late (sched.sh: prio 40.0 vs the sub-object's 40.1, it must win
-// the cycle after ecx=1) and the loop `xor edx` (prio tie with +0x23C, lower node
-// number wins). Brute-forced every grouping of +0x1DC..+0x1EE into sub-objects
-// and B52CD90x orders/splits; f1c8 loop forms: no better.
-// (close2) T52C930 sub-object for +0x20C/+0x210 fixes `or eax,-1` (4 -> 2).
-// Left: loop `xor edx` (prio 32 tie with the B52CD90x +0x23C store, IL order).
-// Tried: f1c8 via pointer/sub-object ctor, +0x1FC group via pointer or a
-// sub-object, B52CD90x store orders, {f23c,f240}/{f240,f244}/One(f240) splits.
 #ifndef MATCHED_NATIVE
 extern char g_vt_627428;
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
@@ -51,9 +35,15 @@ public:
     float f3c;
     char pad_40[0x1b4 - 0x40];
 };
-// Inline-ctor sub-objects shared by the three ctors (0x52C930/0x52CB90/0x52CD90):
-// they keep the +0x240 = 1 store after +0x238 as in the original.
-struct B52CD90x { int f23c, f240, f244; B52CD90x() { f240 = 1; f23c = 0; f244 = 0; } };
+// Inline-ctor sub-objects shared by the three ctors (0x52C930/0x52CB90/0x52CD90).
+// +0x214..+0x238 is one member struct: its stores go through the member's base, so C2 chains them before the
+// +0x240 = 1 store, while +0x23C/+0x244 stay plain stores behind the loop's zero register.
+struct S52C930g {
+    int f214, f218;
+    unsigned char f21c, f21d; char p21e[2];
+    int f220, f224, f228, f22c, f230, f234, f238;
+    S52C930g() : f214(0), f21c(0), f21d(0), f220(0), f224(0), f228(0), f22c(0), f230(0), f234(0), f238(0) {}
+};
 // (w5_09) +0x1E6 = 1 as a plain member init (not in the sub-object) fixes the
 // ecx=1 position; 0x52C930/0x52CB90 also want +0x1DC plain and only the three
 // shorts +0x1E0..+0x1E4 in a sub-object (S52C930v).
@@ -83,10 +73,8 @@ public:
     unsigned char f1ec, f1ed; short f1ee;
     int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
     T52C930 t20c;
-    int f214; int f218;
-    unsigned char f21c, f21d; char p21e[2];
-    int f220, f224, f228, f22c, f230, f234, f238;
-    B52CD90x b23c;
+    S52C930g g;
+    int f23c, f240, f244;
     unsigned char f248, f249; char p24a[2];
     int f24c; int f250; int f254;
     U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
@@ -128,15 +116,6 @@ public:
 
 // 0x52CB90 — constructor (6 args): the 0x52C930 body without the +0x24C
 // argument (+0x24C = -1) and with Init_52D2E0 gated on a6.
-// WIP: same scheduling plateau as 0x52C930: the original materialises
-// ecx=1 / eax=-1 before the +0x1E0 stores and stores +0x240 next to +0x238;
-// ours loads them at first use and stores +0x240 early. Brute-forced 98
-// positions of the 1/-1 stores (+0x1E6/+0x1EE/+0x240/+0x24C): no change.
-// Mem-init list form (b35): same plateau, 14 diff lines.
-// (w4_08) C52CD90x/B52CD90x sub-objects fix the +0x240 position (11 -> 9 diff
-// lines); left: ecx=1/eax=-1 load two stores early, loop `xor ecx` after +0x244.
-// (w5_09) same layout as 0x52C930 (4 lines): `or eax,-1` late, loop `xor ecx` late.
-// (close2) T52C930 fixes `or eax,-1` (4 -> 2); the loop `xor` is left, as in 0x52C930.
 #ifndef MATCHED_NATIVE
 class U_52CB90 : public B52C930 {
 public:
@@ -151,10 +130,8 @@ public:
     unsigned char f1ec, f1ed; short f1ee;
     int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
     T52C930 t20c;
-    int f214; int f218;
-    unsigned char f21c, f21d; char p21e[2];
-    int f220, f224, f228, f22c, f230, f234, f238;
-    B52CD90x b23c;
+    S52C930g g;
+    int f23c, f240, f244;
     unsigned char f248, f249; char p24a[2];
     int f24c; int f250; int f254;
     U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6);
@@ -191,10 +168,8 @@ public:
     unsigned char f1ec, f1ed; short f1ee;
     int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
     T52C930 t20c;
-    int f214; int f218;
-    unsigned char f21c, f21d; char p21e[2];
-    int f220, f224, f228, f22c, f230, f234, f238;
-    B52CD90x b23c;
+    S52C930g g;
+    int f23c, f240, f244;
     unsigned char f248, f249; char p24a[2];
     int f24c; int f250; int f254;
     U_52CD90(int a1, int a2, int a3);
@@ -949,14 +924,14 @@ class T436D50Call { public: float M_436D50(float a1, float a2, float a3); };
 #include "game/C_vt61E328.hpp"
 
 #ifndef MATCHED_NATIVE
-WIP_FUNC(0x52C930)
+// 2026-12-23 wave 11: MATCH (blk 2 -> 0): +0x214..+0x238 as one inline-ctor member (S52C930g), +0x23C/+0x240/+0x244 plain.
+MATCH_FUNC(0x52C930)
 U_52C930::U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     : B52C930(a1, a2, a3, a4, a5, 0),
       f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0),
       f1dc(0), f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
-      f1f0(0), f1f4(0), f1f8(0), f214(0), f21c(0), f21d(0),
-      f220(0), f224(0), f228(0), f22c(0), f230(0), f234(0), f238(0),
-      f248(0xff), f249(0), f24c(a6), f254(0)
+      f1f0(0), f1f4(0), f1f8(0),
+      f23c(0), f240(1), f244(0), f248(0xff), f249(0), f24c(a6), f254(0)
 {
     vptr_00 = &g_vt_627428;
     for (int i = 0; i < 4; i++) f1c8[i] = 0;
@@ -967,7 +942,7 @@ U_52C930::U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     if (field_08->id_10 == 0x114)
         M_408770(field_08->default_task_FC);
     short k = field_08->cls_16;
-    if (k != 0x33 && k != 0x36 && !f21d && !f1c4) {
+    if (k != 0x33 && k != 0x36 && !g.f21d && !f1c4) {
         int y = (int)f3c;
         int x = (int)f38;
         f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[y][x]);
@@ -997,14 +972,14 @@ TRIBE_Building_Object* TRIBE_Building_Object::D_52CB70(int flags)
 }
 
 #ifndef MATCHED_NATIVE
-WIP_FUNC(0x52CB90)
+// 2026-12-23 wave 11: MATCH (blk 2 -> 0): +0x214..+0x238 as one inline-ctor member (S52C930g), +0x23C/+0x240/+0x244 plain.
+MATCH_FUNC(0x52CB90)
 U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
     : B52C930(a1, a2, a3, a4, a5, 0),
       f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0),
       f1dc(0), f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
-      f1f0(0), f1f4(0), f1f8(0), f214(0), f21c(0), f21d(0),
-      f220(0), f224(0), f228(0), f22c(0), f230(0), f234(0), f238(0),
-      f248(0xff), f249(0), f24c(-1), f254(0)
+      f1f0(0), f1f4(0), f1f8(0),
+      f23c(0), f240(1), f244(0), f248(0xff), f249(0), f24c(-1), f254(0)
 {
     vptr_00 = &g_vt_627428;
     for (int i = 0; i < 4; i++) f1c8[i] = 0;
@@ -1013,7 +988,7 @@ U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
     if (a6)
         Init_52D2E0(a1, a2, a3, a4, a5);
     short k = field_08->cls_16;
-    if (k != 0x33 && k != 0x36 && !f21d && (!f1c4 || k == 0x27)) {
+    if (k != 0x33 && k != 0x36 && !g.f21d && (!f1c4 || k == 0x27)) {
         int y = (int)f3c;
         int x = (int)f38;
         f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[y][x]);
@@ -1022,32 +997,14 @@ U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
 #endif
 
 #ifndef MATCHED_NATIVE
-// WIP: the 0x52CB90 scheduling plateau. (w4_08) Inline-ctor sub-objects at
-// +0x1DC (C52CD90x) and +0x23C (B52CD90x, f240 set first) put the +0x240 store
-// after +0x238 and eax=-1 where the original loads it (20 -> 5 diff lines).
-// Left: ecx=1 loads one store early (before +0x1C4, original after) and the
-// loop's `xor ecx,ecx` comes after +0x244 (original right after +0x240). A
-// +0x1B4 or +0x1E8 sub-object, other ctor store orders: no better.
-// (w5_09) +0x1E6 as a plain member init fixes ecx=1 (2 lines left): only the
-// loop `xor ecx,ecx` comes after +0x23C/+0x244 (sched: prio 30 ties with the
-// B52CD90x stores, which win on node number); B splits/orders, loop forms: no.
-// W7-6: SymPad scan (0..65 enumerators above the function, and above the
-// helper structs): no change, so not the C1 symbol counter. f1c8 as an
-// inline-ctor sub-object (stores move into the mem-init block), the loop before
-// the vptr store, (int)0 / pointer / count-down loop forms: the xor stays late.
-// W10 sched.sh: Pentium pairing. Orig pairs 240+xor at cycle 23; ours pairs
-// 240+23c because 23c/244 (B52CD90x stores, p30) tie xor (p30) and win on node
-// number. Plain f23c/f244 + one-int sub-object for f240: xor right, but 23c
-// goes before 240 (7 lines); Two{f23c,f240} + plain f244: 23c still p30 (7).
-// Needs 23c after 240 in IL without a sub-object store's +2 priority.
-WIP_FUNC(0x52CD90)
+// 2026-12-23 wave 11: MATCH (blk 2 -> 0): +0x214..+0x238 as one inline-ctor member (S52C930g), +0x23C/+0x240/+0x244 plain.
+MATCH_FUNC(0x52CD90)
 U_52CD90::U_52CD90(int a1, int a2, int a3)
     : B52CD90(a1, a2, 0),
       f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0),
       f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
-      f1f0(0), f1f4(0), f1f8(0), f214(0), f21c(0), f21d(0),
-      f220(0), f224(0), f228(0), f22c(0), f230(0), f234(0), f238(0),
-      f248(0xff), f249(0), f254(0)
+      f1f0(0), f1f4(0), f1f8(0),
+      f23c(0), f240(1), f244(0), f248(0xff), f249(0), f254(0)
 {
     vptr_00 = &g_vt_627428;
     for (int i = 0; i < 4; i++) f1c8[i] = 0;
@@ -1056,7 +1013,7 @@ U_52CD90::U_52CD90(int a1, int a2, int a3)
     if (a3)
         Load_52D630(a1, a2);
     short k = field_08->cls_16;
-    if (k != 0x33 && k != 0x36 && !f21d && (!f1c4 || k == 0x27)) {
+    if (k != 0x33 && k != 0x36 && !g.f21d && (!f1c4 || k == 0x27)) {
         int y = (int)f3c;
         int x = (int)f38;
         f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[y][x]);
