@@ -488,10 +488,6 @@ struct TCmd10 {
 // 2.5 s; another target within 400 ms only counts for the settings' player.
 // Selects it for the local player, plays the target cue (sound 0xB91 at x,y
 // or a minimap ping on id2) and scrolls the view there when it is off-centre.
-// WIP: register allocation only — the second +0x534 check loads comm before
-// world (edx/ecx/eax), and the x/y copies + final pushes use eax/ecx/edx where
-// ours shifts by one register. Tried operand order, settings/comm/world locals,
-// reassigning ps, early-return scroll form, abs on locals, x/y copy order.
 
 MATCH_FUNC(0x43A380)
 RGE_Command* RGE_Command::Init_43A380(RGE_Game_World* world, TCmdComm* comm)
@@ -2575,22 +2571,8 @@ void RGE_Command::Send1E_43E440(unsigned char a1, int a2, int a3)
 }
 
 #ifndef MATCHED_NATIVE
-// Sweep 2: permuter --loose --types no gain; flipped / cached-settings forms
-// of the second +0x534 check: no change.
-// w8: original evaluates comm->cmdLog first (rr edx) in the 2nd check but
-// world first in the 1st; int/short locals, inline LocalId, unary +: no change.
-// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// WIP: 5 instructions differ (was 14; permute: parenthesised o->x_38). Left: comm->cmdLog vs world load order in the second +0x534 check and bucket register scheduling.
-// W12: `x = o->x_38; y = o->y_3c;` without parens gives the original's mov/mov copies but shifts
-// the push registers (14-15); `y = (o->y_3c); x = o->x_38;` 7. Kept the permuter form (5).
-// 2026-12-21: with the binary's `x = o->x_38; y = o->y_3c;` (15) every later diff is one rr phase
-// break at the second +0x534 check (pickdiff: the original makes one pick fewer there; it loads comm
-// into edx before world); cl/v534/ps/flipped locals for that check 15-16; pickwhatif pairs: best 3,
-// no MATCH, so a pick-count source change at L2621 plus another register difference.
-// 2026-12-21 (wave 4, 5): slot pointer / inline accessor / named local for the cmdLog or curr_player
-// side of the second +0x534 check, crossed with the x/y copy forms: 5 at best.
-// 2026-12-23 wave 11 (5): joint search over 11 spots: 5.
-WIP_FUNC(0x43E480)
+// The world local spans the check and the first lookup only; the second lookup reads the member again.
+MATCH_FUNC(0x43E480)
 void RGE_Command::Target_43E480(int id, int id2, float x, float y)
 {
     TCommandLog* ps = comm_25c0->cmdLog_1610;
@@ -2651,14 +2633,15 @@ void RGE_Command::Target_43E480(int id, int id2, float x, float y)
         if (snd)
             snd->Ping_5D3AA0(id2, 0x5dc, 2, 2);
     }
-    if (comm_25c0->cmdLog_1610->field_534 == world_04->curr_player_94)
+    RGE_Game_World* world = world_04;
+    if (comm_25c0->cmdLog_1610->field_534 == world->curr_player_94)
         return;
     if (x < 0.0f || y < 0.0f)
     {
-        if (id2 > -1 && ((TCmdObj*)world_04->GetObject_5EA420(id2)) != 0)
+        if (id2 > -1 && ((TCmdObj*)world->GetObject_5EA420(id2)) != 0)
             o = ((TCmdObj*)world_04->GetObject_5EA420(id2));
+        x = o->x_38;
         y = o->y_3c;
-        x = (o->x_38);
     }
     int dx = abs((int)(p->view_x_168 - x));
     int dy = abs((int)(p->view_y_16c - y));
