@@ -4137,3 +4137,7 @@ More from agent A's second pool (0x449290 160 -> 0, 0x4E6C30 110 -> 76):
 - A shape that is right by the listing can score worse than a wrong one (0x449290: 55 wrong, 107 right, then 0). When a
   search stops, fix the branch layout by the listing first and look at what is left.
 - Look at matched siblings of the same class for the source form (0x4E6680 / 0x4E68A0 gave the `idx` local in 0x4E6C30).
+- (agent B, later) **On a big function whose frame size is wrong, search on a distance with `[esp+X]` masked.** 0x488930 had
+  blk 133 with 28 real differences left; blk hid the gradient, the masked count found the next edits at once. When a hit
+  is found, revert its edits one by one and keep only those that matter (21 permuter-chain edits became 6).
+- Check a hit's types against the store widths: `double tdist` scored 1 better there, but the original stores a dword.
