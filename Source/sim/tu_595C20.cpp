@@ -17,7 +17,6 @@ struct S595E20Node { char pad_00[0x2c]; int next_2c; };
 // 0x595FC0 — advance every record of the +0x08 chain whose start time lies
 // in (previous computed time, current computed time], clearing stale
 // u1c/u24 references to objects in state >= 8 first.
-extern float g_flt_0_001_61e158;
 class S595FC0Unit;
 struct S595FC0Rec {
     float start_0;                // +0x00
@@ -207,114 +206,62 @@ void C_vt62B024::Save_595E70(int fd)
 }
 
 #ifndef MATCHED_NATIVE
-// Jump table (5 entries): 0 attach V_B4, 1 spawn V_1C + relink, 2 V_A8,
-// 3 none, 4 V_70 (wave 5 fixed the old 1/2/3 case mapping).
-// WIP: single-tail goto form is 384 vs 341. Remaining diff: VC6 re-emits the
-// +0x596075 start-time check inline at the loop back (13 bytes, ours 0x142)
-// instead of jne to scan, plus this/zero swap (ours this=edi, zero=ebx;
-// original this=ebx, zero=edi). `if (pick) while (1) { if (start > t) break;
-// ...; pick = next; if (!pick) break; }` gets the loop shape exactly but VC6
-// then duplicates the field_10 = t epilogue per exit (400 bytes); permute.py
-// on that form: nothing.
-// W8: `if (pick) do { if (start > t) break; ... } while (pick)`, a for loop with `goto store`,
-// and `if (start <= t) { ... goto scan; }` all keep the re-emitted test (or duplicate the tail).
-// W9-6: a flag loop `if (pick) { int go = 1; do { if (start > t) go = 0; else
-// { switch..; pick = next; } } while (go && pick); }` gives the original loop
-// shape exactly (VC6 threads the flag; same lever matched 0x4C1560), but then
-// ebp is pushed late (after the pick guard) and the epilogue is duplicated:
-// 68. Goto-free nesting: 74. this/zero swap: ralog prio this -50 vs #0 -54.
-// WIP: 13 instructions differ (was 42; permute: split reassigned pick in loop into pick_s1). Left (W12, 8): re-emitted +0x596075 start-time check at loop back and this/zero swap.
-// W12: `for (; pick != 0; pick = pick->next_2c) { if (pick->start_0 > t) break/goto store; ...}`
-// gives the original's unrotated jne-to-test loop, but then the field_10 = t store is emitted per
-// exit (3 copies, t loaded into ecx/edx/eax by the round robin so they never cross-jump; 48) and
-// this/zero swap back (this=edi). do/while + break and while forms re-emit the test or duplicate too.
-// The original's early `xor esi,esi` (pick = 0 before the r == 0 test) is also not reproduced.
-// close-WIP 2026-12-18: for/while + break loops (50; 3 epilogue copies with t in ecx/edx/eax), `if (r) do..while`
-// without the r == 0 goto, pick direct or via pick_s1, with for/while/goto scan (49/49/50/48/7): no drop.
-// 2026-12-22 wave 9 (7): `pick = 0; if (r != 0) { do .. while (r); }` (no `goto store`) gives the original's
-// early `xor esi,esi` (pick = 0 in the entry block, the r == 0 edge threaded past the pick test) but this/#0
-// swap (this -53 > #0 -55, ralog; 48 with goto scan, do-while, for, while(1)); pick_s1 inside the if: back to 7.
-// 2026-12-23 wave 11 (7): `for (; pick; pick = next) { if (start > t) break; .. }` after a plain first loop has the original's
-// layout; what is left there (40..49) is this/#0 (prio -50 vs -54) and one `field_10 = t` copy per conditional exit, whose
-// picks are 1 apart so they do not merge. ~400 exit/flag/inline spellings of both loops: none merges them and swaps this/#0.
-// 2026-12-23 wave 12 (7): written blind first, same logic. 750 pairs of scan and event loop forms, single `field_10 = t`. Nearest
-// (39, 26 masked): plain for scan, then `int go = 1; if (pick) do { if (start > t) go = 0; else {..} } while (pick && go);`:
-// this in ebx, zero in edi and the scan as in the original, but `go` stays in memory and the epilogue is doubled.
-// 2026-12-23 wave 12, agent K (7): with both loops as plain `for` and a tail that is more than a store (`if (field_10 != t) ..`, a
-// compare the original lacks, or a float copy) the layout is exact with one exit (39 / 32); this/#0 stay swapped. 15000 bodies.
-// 2026-12-23 wave 12, agent V (7): the loops are two plain `for` loops (`break` on start > t; 49 as written). Two decisions
-// are left: this (-44) must colour after #0 (-54), and the tail must not be copied per exit. A tail with a second statement is
-// not copied and brings this to -52. With `field_10 = t; field_8 = 0;` and this forced to -60 the distance is 1, the added
-// store itself. So the original's tail had one more operation that leaves no code. 720 loop forms and 60 tails: not found.
-WIP_FUNC(0x595FC0)
+// Jump table (5 entries): 0 attach V_B4, 1 spawn V_1C + relink, 2 V_A8, 3 none, 4 V_70.
+// Both loops sit inside one `if (field_8 != 0)`; without it C2 copies the `field_10 = t` tail to every exit.
+MATCH_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {
-    float t = (float)((unsigned __int64)owner_4->world_time_10) * g_flt_0_001_61e158;
-    S595FC0Rec* r = (S595FC0Rec*)field_8;
-    S595FC0Rec* pick = 0;
-    if (r == 0)
-        goto store;
+    float t = owner_4->world_time_10 * 0.001f;
+    S595FC0Rec* first = 0;
+    if (field_8 != 0)
     {
-        unsigned char d = 8;
-        S595FC0Rec* pick_s1 = pick;
-        do
+        for (S595FC0Rec* r = (S595FC0Rec*)field_8; r != 0; r = r->next_2c)
         {
-            if (pick_s1 == 0 && r->start_0 > field_10)
-                pick_s1 = r;
-            if (r->u1c != 0 && ((S595FC0UnitState*)r->u1c)->b48 >= d)
+            if (first == 0 && r->start_0 > field_10)
+                first = r;
+            if (r->u1c != 0 && ((S595FC0UnitState*)r->u1c)->b48 >= 8)
                 r->u1c = 0;
-            if (r->u24 != 0 && ((S595FC0UnitState*)r->u24)->b48 >= d)
+            if (r->u24 != 0 && ((S595FC0UnitState*)r->u24)->b48 >= 8)
                 r->u24 = 0;
-            r = r->next_2c;
-        } while (r != 0);
-        pick = pick_s1;
-    }
-    if (pick == 0)
-        goto store;
-scan:
-    if (pick->start_0 > t)
-        goto store;
-    switch (pick->kind_4)
-    {
-    case 0:
-        if (pick->u1c != 0 && pick->u24 != 0)
-            pick->u1c->V_B4(pick->u24);
-        break;
-    case 1:
-    {
-        S595FC0Player* pl = ((S595FC0Player**)owner_4->players_4c)[pick->player_8];
-        S595FC0Unit* unit = pl->units_74[pick->id_6];
-        if (unit != 0)
+        }
+        for (; first != 0; first = first->next_2c)
         {
-            S595FC0Unit* found = unit->V_1C(pl, pick->a_c, pick->b_10, 0);
-            S595FC0Rec* q = (S595FC0Rec*)field_8;
-            if (q != 0)
+            if (first->start_0 > t)
+                break;
+            switch (first->kind_4)
             {
-                do
+            case 0:
+                if (first->u1c != 0 && first->u24 != 0)
+                    first->u1c->V_B4(first->u24);
+                break;
+            case 1:
+            {
+                S595FC0Player* pl = ((S595FC0Player**)owner_4->players_4c)[first->player_8];
+                S595FC0Unit* unit = pl->units_74[first->id_6];
+                if (unit != 0)
                 {
-                    if (pick->s20 == q->s20)
-                        q->u1c = found;
-                    if (pick->s20 == q->s28)
-                        q->u24 = found;
-                    q = q->next_2c;
-                } while (q != 0);
+                    S595FC0Unit* made = unit->V_1C(pl, first->a_c, first->b_10, 0);
+                    for (S595FC0Rec* q = (S595FC0Rec*)field_8; q != 0; q = q->next_2c)
+                    {
+                        if (first->s20 == q->s20)
+                            q->u1c = made;
+                        if (first->s20 == q->s28)
+                            q->u24 = made;
+                    }
+                }
+                break;
+            }
+            case 2:
+                if (first->u1c != 0)
+                    first->u1c->V_A8(0, first->a_c, first->b_10, first->c_14);
+                break;
+            case 4:
+                if (first->u1c != 0)
+                    first->u1c->V_70();
+                break;
             }
         }
-        break;
     }
-    case 2:
-        if (pick->u1c != 0)
-            pick->u1c->V_A8(0, pick->a_c, pick->b_10, pick->c_14);
-        break;
-    case 4:
-        if (pick->u1c != 0)
-            pick->u1c->V_70();
-        break;
-    }
-    pick = pick->next_2c;
-    if (pick != 0)
-        goto scan;
-store:
     field_10 = t;
 }
 #endif
