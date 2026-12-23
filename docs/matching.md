@@ -4212,3 +4212,11 @@ More from agent B's second pool (0x48D580, 0x48D680, 0x5680B0, 0x4915B0, 0x44A44
   the slot simulation's solutions to a few.
 - (agent A, round 3) On big functions, score with the `[esp+X]` numbers masked and count the slot mismatches
   separately: real order differences (a save's store order in 0x561340) are otherwise lost in the slot noise.
+- **Only `[esp+X]` offsets differ: count references per slot on both sides, then run slotlog.** The frame pass orders
+  slots by size, then by reference count (most first), and a slot's count is the sum of what shares it. In 0x5B88C0 the
+  original's order needed one variable with 5 + 3 references: `nextId` also held the last loop's player number
+  (blk 32 -> 0, one rename; declaration order and separate names per loop had done nothing).
+- A lower blk can hide a wrong shape: 0x4851C0's `switch` scored 102 but compiled to a jump table the original does not
+  have. The if chain scored 154 at first and 73 after the scans were fixed. Check the listing for constructs that
+  the original lacks before building on a search result.
+- prioscan on the body with the right shape (even at blk 172, 0x4845F0) names the one range that has the wrong rank.
