@@ -4101,6 +4101,8 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
 // local (offset -48, shared with a later u/v), so the border test reads w; with w, plain recs_2bc and the a/b stores
 // in x, y order the score is 242 with 14 one-pick phase breaks (first at `x > w - 5`: lea eax,[ecx-5], ours add
 // ecx,-5), so these permuter forms stay for now.
+// 2026-12-23 wave 11 (131): joint search over 18 spots (no w/h, record and class pointers inline, operand order,
+// corner loop forms): 131.
 WIP_FUNC(0x5633D0)
 int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi, int full,
                                    unsigned int start, unsigned int budget, int* st)
@@ -5023,57 +5025,33 @@ int C_cluster_55FA40::CountNear_565D70(int player, int x, int y, int r)
 // no local in a dead param home, ours puts zu/zt/tt/i/a in the x/y/id/unit/
 // target homes. Tried C89 top declarations, block-scoped arrays, a by-value
 // point param; W9 pad scan 0..63: flat (not symbol-sensitive).
+// 2026-12-23 wave 11 (112 -> 109): locals declared at first use, `return 0` for the fail label. The original
+// uses none of the five dead param homes (x, y, id, unit, target: exactly the 0x14 the frame is short); reading
+// a param through its address, const params and an inline wrapper around the body leave ours in the homes.
 WIP_FUNC(0x565E30)
 int C_cluster_55FA40::Land_565E30(int x, int y, int* out, int id, int r, int unit, int target)
 {
 #ifndef MATCHED_NATIVE
-    char zu;
-    char zt;
-    int m1;
-    int m2;
-    int best;
-    VisGrid* vis;
-    Map565E30* map;
-    unsigned char tt;
-    int ok;
-    unsigned char k;
-    int d;
-    int rnd;
-    int pen;
-    int pen1;
-    int pen2;
-    int score;
-    int i;
-    int j;
-    int a;
-    int b;
-    int p[2];
-    int lo[2];
-    int hi[2];
-    int c[2];
-    int q0[2];
-    int q1[2];
-    int P[2];
-    int res;
-    Rec55FA40* rec;
-    Unit565E30* t;
-    Unit565E30* u;
-    rec = Find_55F970(id);
+    Rec55FA40* rec = Find_55F970(id);
     if (!rec)
-        goto fail;
-    t = (Unit565E30*)((C_vt61D5A8*)player_100)->Get_410F20(target);
+        return 0;
+    Unit565E30* t = (Unit565E30*)((C_vt61D5A8*)player_100)->Get_410F20(target);
     if (!t)
-        goto fail;
-    u = (Unit565E30*)((C_vt61D5A8*)player_100)->Get_410F20(unit);
+        return 0;
+    Unit565E30* u = (Unit565E30*)((C_vt61D5A8*)player_100)->Get_410F20(unit);
     if (!u)
-        goto fail;
+        return 0;
+    int p[2];
     p[0] = x;
     p[1] = y;
     u->Spot_52BFB0(x, y, p, 2, 0, 4);
-    zu = u->ZoneAt_52BDB0(p[0], p[1]);
-    zt = t->Zone_52BEA0();
-    m1 = Paint_5662B0(rec->b_b, rec->x_8, rec->y_9);
-    m2 = Paint_5663C0(rec->b_b, rec->x_8, rec->y_9);
+    char zu = u->ZoneAt_52BDB0(p[0], p[1]);
+    char zt = t->Zone_52BEA0();
+    int m1 = Paint_5662B0(rec->b_b, rec->x_8, rec->y_9);
+    int m2 = Paint_5663C0(rec->b_b, rec->x_8, rec->y_9);
+    int lo[2];
+    int hi[2];
+    int c[2];
     lo[0] = rec->x_8 - r;
     lo[1] = rec->y_9 - r;
     Clamp_564E20(lo);
@@ -5083,12 +5061,12 @@ int C_cluster_55FA40::Land_565E30(int x, int y, int* out, int id, int r, int uni
     c[0] = rec->x_8;
     c[1] = rec->y_9;
     Clamp_564E20(c);
-    best = -1;
-    vis = player_100->f0f0->map_88;
-    map = (Map565E30*)(World55FA40*)player_100->ctx_5278->world_8c->map_34;
-    for (i = lo[0]; i <= hi[0]; i++) {
-        for (j = lo[1]; j <= hi[1]; j++) {
-            tt = map->rows_8e8c[j][i].terrain_5;
+    int best = -1;
+    VisGrid* vis = player_100->f0f0->map_88;
+    Map565E30* map = (Map565E30*)(World55FA40*)player_100->ctx_5278->world_8c->map_34;
+    for (int i = lo[0]; i <= hi[0]; i++) {
+        for (int j = lo[1]; j <= hi[1]; j++) {
+            unsigned char tt = map->rows_8e8c[j][i].terrain_5;
             if (!vis->Get_5DDB50(i, j))
                 continue;
             if (tt != 2)
@@ -5097,30 +5075,34 @@ int C_cluster_55FA40::Land_565E30(int x, int y, int* out, int id, int r, int uni
                 continue;
             if (t->ZoneAt_52BDB0(i, j) != zt)
                 continue;
+            int q0[2];
+            int q1[2];
             q0[0] = i - 2;
             q0[1] = j - 2;
             Clamp_564E20(q0);
             q1[0] = i + 2;
             q1[1] = j + 2;
             Clamp_564E20(q1);
-            ok = 1;
-            for (a = q0[0]; a <= q1[0] && ok; a++) {
-                for (b = q0[1]; b <= q1[1] && ok; b++) {
-                    k = map->rows_8e8c[b][a].terrain_5;
+            int ok = 1;
+            for (int a = q0[0]; a <= q1[0] && ok; a++) {
+                for (int b = q0[1]; b <= q1[1] && ok; b++) {
+                    unsigned char k = map->rows_8e8c[b][a].terrain_5;
                     if (k != 1 && k != 0x16 && k != 0x17 && !u->CanStand_134((float)a, (float)b))
                         ok = 0;
                 }
             }
             if (!ok)
                 continue;
-            d = (int)sqrt((double)((rec->x_8 - i) * (rec->x_8 - i) + (rec->y_9 - j) * (rec->y_9 - j)));
-            rnd = rand_5FCA45() % (r * 3);
+            int d = (int)sqrt((double)((rec->x_8 - i) * (rec->x_8 - i) + (rec->y_9 - j) * (rec->y_9 - j)));
+            int rnd = rand_5FCA45() % (r * 3);
+            int P[2];
+            int res;
             P[0] = i;
             P[1] = j;
-            pen = u->Path_1D8(P, c, 1.0f, &res, 1) == 1 ? r : 0;
-            pen1 = m1 > 0 ? -(((Grid55FA40*)&g_ai_grid_b_7519C8)->Get_473690(i, j) * r / m1) : 0;
-            pen2 = m2 > 0 ? -(((Grid55FA40*)&g_ai_grid_a_7519A0)->Get_473690(i, j) * r / m2) : 0;
-            score = pen2 + pen1 + pen + rnd + d;
+            int pen = u->Path_1D8(P, c, 1.0f, &res, 1) == 1 ? r : 0;
+            int pen1 = m1 > 0 ? -(((Grid55FA40*)&g_ai_grid_b_7519C8)->Get_473690(i, j) * r / m1) : 0;
+            int pen2 = m2 > 0 ? -(((Grid55FA40*)&g_ai_grid_a_7519A0)->Get_473690(i, j) * r / m2) : 0;
+            int score = pen2 + pen1 + pen + rnd + d;
             if (best == -1 || best < score) {
                 best = score;
                 out[0] = i;
@@ -5130,7 +5112,6 @@ int C_cluster_55FA40::Land_565E30(int x, int y, int* out, int id, int r, int uni
     }
     if (best != -1)
         return 1;
-fail:
     return 0;
 #else
     return 0;
@@ -5233,6 +5214,7 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // bound, an explicit guard, inline Cnt/Rec/Id accessors in the loop (no $T weight there); clamp as a
 // ternary 21, split/goto/inverted best updates 12..31, an inline Find helper returning -1 (15: the -1
 // test is not threaded away); ternret/guardwrap/elsewrap/dropinit/guardx: 12.
+// 2026-12-23 wave 11 (12): joint search over 14 spots (di inline or named per path, k chain, copy loops on i): 12.
 WIP_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 {
