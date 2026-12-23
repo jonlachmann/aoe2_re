@@ -8,7 +8,7 @@ real class, which Scripts/types/collect.py finds for each view (run it first), a
 -w writes the pads (-c REGEX: only for views of these classes) and widens int fields that are pointers in the real class; without it only the differences
 are listed. Run it again after a class changed; no output means that every mapped view agrees.
 Reported and not fixed: a pointer in the view that the real class has as an int or not at all, and fields
-that no pad can move.
+that no pad can move. -r lists the views without a class with the place that points to them.
 """
 import collections, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -477,6 +477,14 @@ def main():
         if "(widened)" not in t:
             print("  %s [%s] %s" % (k.replace("Source/", ""), c, t))
     offsets(real, find, write, args)
+    if "-r" in sys.argv:                            # where the views without a class are pointed to from
+        for key, c in sorted(cls_of.items()):
+            for o32, o64, t, n, t32 in (layout(key) or [[]])[0]:
+                m = re.match(r"^(?:class |struct )?(\w+) \*+$", t)
+                k = m and [k for k in names.get(m[1], []) if k in nomap]
+                x, p = find(c, o32) if k else (None, None)
+                if k:
+                    print("  %s: %s +0x%X is %s" % (k[0].replace("Source/", ""), x or c, o32, p and p[1:]))
     json.dump(nomap, open(R + "/build/matched/view_nomap.json", "w"), indent=1)
     print("%d views with fields and pads have no class (build/matched/view_nomap.json)" % len(nomap))
 

@@ -14,7 +14,7 @@
 // +0x244..+0x24C is an int triple with its own zeroing inline ctor: that
 // sub-object places its stores before the six -1.0f floats.
 extern unsigned int g_ai_group_bit_masks_629bb8[32];
-class TPt_56F9C0 { public: TPt_56F9C0(int a); char pad[0x34]; };   // 0x4A6E60
+class TPt_56F9C0 { public: TPt_56F9C0(int a); char pad[PAD(0x34, 72)]; };   // 0x4A6E60
 class TFl_56F9C0 { public: unsigned int bits; TFl_56F9C0() : bits(0) {} void Set(unsigned int m) { bits |= m; } };
 class C_vt629C38_56F9C0 {
 public:
@@ -74,7 +74,7 @@ TacticalAIGroup* TacticalAIGroup::D_56FAD0(int flags)
 }
 
 // 0x56FAF0 — destructor: vptr 0x629C38, then the embedded +0x04 object's dtor (0x4A6ED0).
-class TPt_56FAF0 { public: ~TPt_56FAF0(); char pad[0x34]; };   // 0x4A6ED0
+class TPt_56FAF0 { public: ~TPt_56FAF0(); char pad[PAD(0x34, 72)]; };   // 0x4A6ED0
 class C_vt629C38_56FAF0 {
 public:
     virtual void v0();

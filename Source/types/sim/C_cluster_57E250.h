@@ -19,7 +19,7 @@ public:
     int limit_1b8;  // +0x1B8
     char pad_1bc[0x38C];
     int f_548;  // +0x548 aka f548
-    char pad_54c[PAD(0x7C0, 2044)];
+    char pad_54c[PAD(0x7C0, 2060)];
     int step_d0c;  // +0xD0C
     char pad_d10[0x20];
     int f_d30;  // +0xD30 aka fd30

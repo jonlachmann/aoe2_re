@@ -22,7 +22,7 @@ class DmPlayer;
 
 class DmSub24 {
 public:
-    int pad_00;
+    void* data_00;
     int count_04;
     int Collect_49AEB0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, PTRINT a9);
 };

@@ -39,7 +39,7 @@ public:
 // 0x406380 — slot: state 1 is done; state 6 works the target at the unit's
 // rate (player +0x8C rate * master +0x104 * data +0x1C) and counts the gained
 // amount off +0x2C; an exhausted job with an empty unit calls unit slot +0x74.
-struct P406380 { char pad_00[PAD(0xa8, 216)]; float rate_a8; };
+#include "engine-late/C_vt62D238.hpp"   // RGE_Game_World
 class O406380 {
 public:
     virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3();
@@ -52,7 +52,7 @@ public:
     virtual void o28(); virtual void o29();
     virtual void V_78(short id, float amount, int a3);   // +0x78
     char pad_04[PAD(0x8c - 4, 160)];
-    P406380* field_8c;            // +0x8C
+    RGE_Game_World* world_8c;     // +0x8C
 };
 struct M406380 { char pad_00[PAD(0x104, 336)]; float field_104; };
 class U406380 {
@@ -282,7 +282,7 @@ char RGE_Action_Make::Update_406380()
         {
             U406380* u = (*(U406380 **)&actor_08);
             D406380* d = (*(D406380 **)&task_30);
-            float rate = u->owner_0c->field_8c->rate_a8 * u->master_08->field_104 * d->field_1c;
+            float rate = u->owner_0c->world_8c->delta_sec_a8 * u->master_08->field_104 * d->field_1c;
             float before = u->field_44;
             if (d->field_30 != 0)
                 u->owner_0c->V_78(d->field_14, rate, 0);

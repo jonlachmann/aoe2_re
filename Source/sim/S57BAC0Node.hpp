@@ -3,7 +3,7 @@
 #pragma once
 
 struct S57BAC0Node {
-    char pad_00[PAD(0x38, 64)];
+    char pad_00[PAD(0x38, 80)];
     S57BAC0Node* next;      // +38
     char pad_3c[PAD(4, 8)];
     int f40;                // +40

@@ -44,6 +44,12 @@ def main():
         c = top.get(c, c)
         if ("cls", c) != k:
             up[k] = find(("cls", c)) if k[1] > 0 else k
+    first = collections.defaultdict(set)                    # (class, offset, stars) -> types pointed to
+    for k, (fs, _) in typ.items():
+        c = cls.get(k[0], k[0])
+        for o, to, stars, t in fs:
+            if to in lay[t]:
+                first[("cls", top.get(c, c)), o, stars].add((to, lay[t][to][1], lay[t][to][2], t))
     for _ in range(6):
         at, n = collections.defaultdict(list), 0
         for k, (fs, _) in typ.items():
@@ -77,6 +83,25 @@ def main():
                     out.append("%s: %s (0x%X) has %d bytes, %s %d" % (f, k[0], a, k[2], "/".join(good), big))
     print("\n".join(sorted(out)))
     print(len(out), "row types with a different native size")
+    # the same types field by field: a field that two of them name must have one native place
+    say = {}
+    for (g, o, stars), ks in first.items():
+        votes = collections.defaultdict(lambda: collections.defaultdict(set))
+        for to, _, _, t in ks:
+            for o32, o64, ty, n, _ in lay[t][to][0]:
+                if not V.PADN.match(n) and n != "(vptr)":
+                    votes[o32][o64].add((to, n, t, ty))
+        for o32, v in votes.items():
+            if len(v) > 1:
+                good = max(v, key=lambda x: (len(v[x]), x))
+                for o64, who in v.items():
+                    for to, n, t, ty in who if o64 != good else ():
+                        w = sorted(v[good])[0]
+                        say[to, n] = "%s: %s.%s (+0x%X) is at %d, %s.%s at %d (both at %s +0x%X)" % (
+                            t.replace("Source/", ""), to, n, o32, o64, w[0], w[1], good, g[1], o)
+    say = [x for x in say.values() if not args or any(a in x for a in args)]
+    print("\n".join(sorted(say)))
+    print(len(say), "fields with two native places")
 
 
 if __name__ == "__main__":

@@ -327,7 +327,7 @@ public:
     int loopMs_3f50;              // +0x3F50 ms per loop
     char pad_3f54[PAD(0x40e4 - 0x3f54, 404)];
     TB5View40E4 tact_40e4;        // +0x40E4 tactical module (+0xF0 its selected group)
-    char pad_4af8[PAD(0x5004 - 0x4af8, 1344)];
+    char pad_4af8[PAD(0x5004 - 0x4af8, 1360)];
     int lastMs_5004;              // +0x5004 last update ms
     int aveMs_5008;               // +0x5008 average update ms
     void M_56BC40(int arg);      // entry wrapper for the +0x40E4 sub-object

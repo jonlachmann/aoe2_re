@@ -475,7 +475,7 @@ struct Player55F200 {
     Block55F200 block_1030;     // +1030
     char pad_1031[PAD(0x40e4 - 0x1031, 12847)];
     Attr55FA40 attrs;           // +40E4
-    char pad_41ec[PAD(0x5278 - 0x41ec, 4424)];
+    char pad_41ec[PAD(0x5278 - 0x41ec, 4440)];
     Ctx55F200* ctx_5278;        // +5278
 };
 class V55F200 : public C_cluster_55FA40 {
@@ -519,7 +519,7 @@ static inline int H_55F200(VisGrid* g) { return g->h_18; }
 struct Tile55F850 { char pad_00[5]; unsigned char b5; char pad_06[PAD(0x1c - 6, 34)]; };
 #include "ui/C_vt6213C0.hpp"   // folded: Map531470, Map531960, Map55F850, T48DA30Map
 struct Ctx55F850 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
-struct Player55F850 { char pad_00[PAD(0x5278, 21784)]; Ctx55F850* ctx_5278; };
+struct Player55F850 { char pad_00[PAD(0x5278, 21800)]; Ctx55F850* ctx_5278; };
 
 // 0x55F910 — lazily cache a value from a global-ish chain, field at 171.
 

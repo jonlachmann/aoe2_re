@@ -1004,7 +1004,7 @@ public:
     char pad_00[PAD(0x18, 32)];
     short field_18;               // +0x18
     char pad_1a[PAD(0x44 - 0x1a, 62)];
-    int* field_44;                // +0x44
+    PTRINT* field_44;             // +0x44
     char pad_48[PAD(0xa8 - 0x48, 160)];
     float field_a8;               // +0xa8
 };
@@ -1318,7 +1318,7 @@ unsigned char TRIBE_Combat_Object::Update_5336C0()
     if (((T5336C0Master*)master_08)->field_1b0 == 2 && ((T5336C0Master*)master_08)->field_1ac > -1) {
         if (ai_6c && ((T5336C0Check4175B0*)ai_6c)->Check_4175B0() && !((T5336C0Check4060A0*)actions_130)->Check_4060A0()) {
             if (!overlayShown_19D) {
-                int id = ((T5336C0World*)((RGE_Player*)owner_0c)->world_8c)->field_44[((T5336C0Master*)master_08)->field_1ac];
+                PTRINT id = ((T5336C0World*)((RGE_Player*)owner_0c)->world_8c)->field_44[((T5336C0Master*)master_08)->field_1ac];
                 sprite_list_18->Add_41A760(id, 0x3c, 0, 0, facet_35);
                 ((RGE_Active_Sprite_List*)sprite_list_18)->Set_41AC00(id, 2);
                 overlayShown_19D = 1;

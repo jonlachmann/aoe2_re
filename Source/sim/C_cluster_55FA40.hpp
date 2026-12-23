@@ -303,7 +303,7 @@ public:
     char pad_f4[PAD(0x1348 - 0xf4, 4816)];
     char rules_1348[PAD(0x40e4 - 0x1348, 11992)]; // +1348 DiplomacyAIModule (0x40CFE0)
     Attr55FA40 attrs;      // +40E4
-    char pad_41ec[PAD(0x5278 - 0x41ec, 4424)];
+    char pad_41ec[PAD(0x5278 - 0x41ec, 4440)];
     Ctx55FA40* ctx_5278;   // +5278
 };
 

@@ -42,7 +42,7 @@ public:
     char information_1658[PAD(0x20c8, 8568)];  // +0x1658 TribeInformationAIModule
     char resource_3720[PAD(0xf8, 272)];        // +0x3720 TribeResourceAIModule
     char strategy_3818[PAD(0x8cc, 2320)];      // +0x3818 TribeStrategyAIModule
-    char tactical_40e4[PAD(0x10a0, 4448)];     // +0x40E4 TribeTacticalAIModule
+    char tactical_40e4[PAD(0x10a0, 4464)];     // +0x40E4 TribeTacticalAIModule
     char trade_5184[PAD(0xf4, 264)];           // +0x5184 TradeAIModule
     class TRIBE_Player* player_5278;           // +0x5278
     int f527c;                                 // +0x527C
