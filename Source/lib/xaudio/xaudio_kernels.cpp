@@ -786,11 +786,12 @@ void __cdecl XaL2Scale_5F74C0(XkBits* b, XkL2* l)
     }
 }
 
-#define XK_SMP(c) \
+#define XK_CODE(c) sub_5F32C0(b, p->q_c[c].nbits_0)
+#define XK_SMP(c) XK_SMP_(c, int tmp1 = XK_CODE(c); code = tmp1;)
+#define XK_SMP_(c, READ_CODE) \
     if (p->bits_4[c] != 0) { \
         if (p->q_c[c].group_4 != 0) { \
-            int tmp1 = sub_5F32C0(b, p->q_c[c].nbits_0); \
-            code = tmp1; \
+            READ_CODE \
             float s = p->sf_34[c][k]; \
             p->smp_4c[c][gr][0] = p->q_c[c].group_4[code][0] * s; \
             p->smp_4c[c][gr][1] = p->q_c[c].group_4[code][1] * s; \
@@ -807,21 +808,10 @@ void __cdecl XaL2Scale_5F74C0(XkBits* b, XkL2* l)
 // 0x5F7CE0 — Layer II samples: 12 granules of 3 samples per subband,
 // grouped codes or plain codes, scaled by the granule's scale factor
 // (joint-stereo subbands share one code for both channels).
-// WIP: 15 instructions differ (was 21; permute: named `tmp1` for the grouped code
-// read kept for gain; break->return and extra parens were neutral). Left: SIB operand
-// order of the grouped-table load ([eax+ecx] in every copy but the first; tried
-// index[array], flat float table, shared code local) and one fxch in the joint-stereo
-// grouped branch (pure x87 schedule).
-// blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 14 (baseline), no drop.
-// Tried scoped float* row = group_4[code] and row[0..2] stores (31), scoped float (*g)[3] table local (33);
-// guided_search 14 -> 14 (15 -> 15).
-// 2026-12-21 wave 6 (14): a named `float (**gp)[3]` group pointer (before or after the code read), `code[group]`
-// and symbol-order changes at the top (p first, k late, a mode local): 14; an XkQuant* local 495.
-// 2026-12-22 (wave 7, 14 -> 5): the jstereo branch's `int tmp1` code local in XK_SMP too (the group load
-// takes the original's [code*12+group] SIB order in every copy). Left: the first copy (case 0/2, c=0) has
-// the plain order in the original; a plain first instance flips the second one instead (P/T/two-temp/
-// local-code/unused-local per instance for the first two: all 5); the jstereo fxch.
-WIP_FUNC(0x5F7CE0)
+// The code read through its own local sets the group load's SIB order (docs/matching.md "SIB base/index order").
+// 2026-12-23 wave 11 (5 -> 0): the first copy is plain and the second then needs a block-scoped `code` behind a second
+// local; the parentheses around the first joint-stereo product give the fxch.
+MATCH_FUNC(0x5F7CE0)
 void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
 {
     int gr, sb;
@@ -834,8 +824,8 @@ void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
         for (gr = 0; gr < 12; gr++) {
             p = l->sb;
             for (sb = 0; sb < l->sblimit_34; sb++, p++) {
-                XK_SMP(0)
-                XK_SMP(1)
+                XK_SMP_(0, int code = XK_CODE(0);)
+                XK_SMP_(1, int t1 = XK_CODE(1); int code = t1;)
             }
             if ((gr & 3) == 3)
                 k++;
@@ -855,7 +845,7 @@ void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
                         code = tmp1;
                         float s0 = p->sf_34[0][k];
                         float s1 = p->sf_34[1][k];
-                        p->smp_4c[0][gr][0] = p->q_c[0].group_4[code][0] * s0;
+                        p->smp_4c[0][gr][0] = (p->q_c[0].group_4[code][0] * s0);
                         p->smp_4c[1][gr][0] = p->q_c[0].group_4[code][0] * s1;
                         p->smp_4c[0][gr][1] = p->q_c[0].group_4[code][1] * s0;
                         p->smp_4c[1][gr][1] = p->q_c[0].group_4[code][1] * s1;
