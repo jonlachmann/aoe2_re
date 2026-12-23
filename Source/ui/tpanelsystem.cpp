@@ -72,8 +72,8 @@ public:
     void SetInt_5BFB20(T49FPanel* p);
 };
 struct T49FHelp {
-    char pad_00[0x3c];
-    int f3c;                      // +0x3C
+    char pad_00[PAD(0x3c, 80)];
+    PTRINT f3c;                      // +0x3C
 };
 
 // 0x49F770 — lookup through 0x49FA50, drop the +0x04 registration, clear the

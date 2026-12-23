@@ -92,7 +92,7 @@ public:
 // (clamped to the panel), fill it with +0x468, draw the picture into it and
 // remap the whole area through the +0x460 shadow table.
 struct T4A2D50Sys {
-    char pad_00[0x28];
+    char pad_00[PAD(0x28, 80)];
     int flags_28;                 // +0x28
 };
 typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
@@ -346,7 +346,7 @@ public:
     virtual void SetText_FC(char* text, int a2);           // +0xFC
     virtual void s64();
     virtual void SetStringId_104(int id, int a2, int a3);  // +0x104
-    char pad_04[0x6c - 4];
+    char pad_04[PAD(0x6c - 4, 164)];
     int field_6c;                 // +0x6C
 };
 

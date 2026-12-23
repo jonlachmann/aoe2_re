@@ -14,7 +14,7 @@
 
 class T4A2F90Shape {
 public:
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 48)];
     int width_18;                 // +0x18 width
     int height_1c;                 // +0x1C height
     void Blt_460880(TDrawArea* area, int x, int y, PTRINT a4, int a5);

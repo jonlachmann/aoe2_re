@@ -28,7 +28,7 @@ public:
 #include "crt/win32_imports.hpp"
 class C_vt621F6C_4A03B0 {
 public:
-    int field_00;
+    PTRINT field_00;
     ~C_vt621F6C_4A03B0();
 };
 
