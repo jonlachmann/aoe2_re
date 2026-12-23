@@ -965,6 +965,9 @@ int TInputPanel::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
 // break-class test is one flat chain (`k1 == 0 && k2 == 0`, `k1 == 2 && ..`, `k1 == 1 && ..`, `k1 == 0 && (k2 == 2 ||
 // k2 == 1)`), which puts the last test's block behind the k1 == 1 one as in the original. Left: slots, hdc ebx/ebp,
 // the cached SelectObject (with this body a dllimport prototype gives 129).
+// 2026-12-23 wave 11 (102 -> 98): SelectObject through a dllimport prototype (cached in esi as in the original), one call
+// with a ternary font, mbslen after the zero stores. Joint grid (1107 compiles): nothing below 98.
+extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 WIP_FUNC(0x4BA810)
 int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
 {
@@ -992,16 +995,13 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
             return 0;
         ownDC = 1;
     }
-    int oldFont = g_iat_SelectObject_61C038((void*)hdc, I32(0x108));
+    int oldFont = SelectObject(hdc, I32(0x108));
     T4BA810Metrics tm;
     g_iat_GetTextMetricsA_61C0A0(hdc, &tm);
     int dbcs = tm.charset == 0x80;
     if (a2)
     {
-        if (I32(0x1a4))
-            g_iat_SelectObject_61C038((void*)hdc, I32(0x10c));
-        else
-            g_iat_SelectObject_61C038((void*)hdc, I32(0x108));
+        SelectObject(hdc, I32(0x1a4) ? I32(0x10c) : I32(0x108));
     }
     char* s = a1;
     int size[2];
@@ -1017,10 +1017,10 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     while (1)
     {
         i = 0;
-        n = mbslen_5FF6C5(s);
         nl = 0;
         cr = 0;
         hasCR = 0;
+        n = mbslen_5FF6C5(s);
         char* p = s;
         if (*s == '\n')
         {
@@ -1171,7 +1171,7 @@ copy:
         ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (int)s, 0, r);
     else
         ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)s, 0, r);
-    g_iat_SelectObject_61C038((void*)hdc, oldFont);
+    SelectObject(hdc, oldFont);
     if (ownDC)
         g_iat_ReleaseDC_61C2B4(0, (void*)hdc);
     else
