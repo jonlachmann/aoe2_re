@@ -4127,3 +4127,13 @@ force over which variable each loop uses or the order of independent increments.
   at its load (0x575F30, 2 -> 0). Setter/getter inlines also move rr picks (0x5782D0, 0x5AAD10).
 - Exits: sample `break` / `return` jointly over all exits, together with the arm shapes (0x53ECA0, 0x543ED0).
 - Start from the form whose structure is right, not from the best score: 0x5BEC70 went 15 -> 37 -> 0.
+
+More from agent A's second pool (0x449290 160 -> 0, 0x4E6C30 110 -> 76):
+- In `a->b->f(g()->h)` the original may load `a->b` before calling `g()`; ours loads it after. Name the object first
+  (`World* world = game->world; world->players[i]->Stance(Current()->id)`): 107 -> 0 in 0x449290. Only do it where the
+  listing shows the load before the call (the same edit in 0x4E6C30 and 0x568DA0 is much worse).
+- A per-row loop with accumulators (`y += 0x1e; k += 3`) and `i - 1` indices: try counting from 0 with y and k computed
+  from the row inside the loop (160 -> 93).
+- A shape that is right by the listing can score worse than a wrong one (0x449290: 55 wrong, 107 right, then 0). When a
+  search stops, fix the branch layout by the listing first and look at what is left.
+- Look at matched siblings of the same class for the source form (0x4E6680 / 0x4E68A0 gave the `idx` local in 0x4E6C30).
