@@ -4063,7 +4063,15 @@ void TribeTechHelpScreen::DrawLines_458120()
 // 2026-12-23 wave 11 round 2 (420, no gain): body grid (cs.py) 423..429 by blk, 216 by structure alone; prioscan on
 // the plain body: `nx` must outrank `ny`, and in section 1 `item` (edi) must outrank `x` (ebx). Named centres
 // (`cx = x + w / 2`) give those two registers but 442. The downward connector computes `nx + w / 2 + 1` twice.
+// 2026-12-23 wave 12 (420 -> 398; with registers and slots masked 501 -> 446): rewritten from the listing, locals
+// declared where they are set, the next cell's centre named in the upward connector.
+// Left: colour order. In both loops the original gives the cell a register ahead of x (first loop: cell edi, x ebx;
+// ours the other way round), keeps w in ebp and leaves y and ny in the frame. Prioscan: item above x and nx above ny
+// gives 280. The connectors use x + w / 2 and x + w / 2 + 1 as plain expressions: a centre named before the arms
+// gives edi / ebx but a different body. Line and frame helpers, next/item instead of old/item, operand orders: worse
+// or no effect (~6500 bodies).
 WIP_FUNC(0x458960)
+
 void TribeTechHelpScreen::DrawHighlight_458960()
 {
     if (!fe40 || !fe44 || fe44->f284 < 0 || fe44->f280 < 0)
@@ -4080,63 +4088,51 @@ void TribeTechHelpScreen::DrawHighlight_458960()
         h = fe50;
         w = fe54;
     }
-    int x;
-    int y;
-    int bottom;
-    int nx;
-    TTechCell* old;
-    int ny;
-    TTechCell* next;
     while (item) {
-        y = item->f284 + fdc4 + fee8;
-        x = item->f280 + fdc0 + fee4;
+        int y = item->f284 + fdc4 + fee8;
+        int x = item->f280 + fdc0 + fee4;
         render_area_20->FillRect_461490(x - 2, y - 2, x + w + 1, y - 1, (unsigned char)color_1d64[12]);
-        bottom = y + h;
+        int bottom = y + h;
         render_area_20->FillRect_461490(x - 2, bottom, x + w + 1, bottom + 1, (unsigned char)color_1d64[12]);
         render_area_20->FillRect_461490(x - 2, y - 2, x - 1, bottom + 1, (unsigned char)color_1d64[12]);
         render_area_20->FillRect_461490(x + w, y - 2, x + w + 1, bottom + 1, (unsigned char)color_1d64[12]);
-        old = item;
+        TTechCell* old = item;
         if (item->f24c == 1) {
-            if (item->f25c == 1 && (item->kind_204 == 4 || item->kind_204 == 3)) {
+            if (item->f25c == 1 && (item->kind_204 == 4 || item->kind_204 == 3))
                 item = (TTechCell*)FindItem_459C90(item->f260, 1);
-            } else {
+            else {
                 item = (TTechCell*)FindItem_459C90(item->f258, item->kind_204);
-                if (item && item->kind_204 == 1 &&
-                    (item->fc == 0x256 || item->fc == 0xeb || item->fc == 0x48 || item->fc == 0x1e7))
+                if (item && item->kind_204 == 1
+                    && (item->fc == 0x256 || item->fc == 0xeb || item->fc == 0x48 || item->fc == 0x1e7))
                     item = 0;
             }
-        } else if (item->f25c == 1 && (item->kind_204 == 4 || item->kind_204 == 3)) {
+        } else if (item->f25c == 1 && (item->kind_204 == 4 || item->kind_204 == 3))
             item = (TTechCell*)FindItem_459C90(item->f260, 1);
-        } else {
+        else
             item = 0;
-        }
-        if (old && item) {
-            if (!(item->kind_204 == 1 && item->fc == 0x256) && !(item->kind_204 == 1 && item->fc == 0xeb) &&
-                !(item->kind_204 == 1 && item->fc == 0x48) && !(item->kind_204 == 1 && item->fc == 0x1e7)) {
-                ny = item->f284 + fdc4 + fee8;
-                nx = item->f280 + fdc0 + fee4;
-                if (x == nx) {
-                    if (y < ny)
-                        render_area_20->FillRect_461490(x + w / 2, bottom + 2, x + w / 2 + 1, ny - 2,
-                                                        (unsigned char)color_1d64[12]);
-                    else
-                        render_area_20->FillRect_461490(x + w / 2, ny + h + 2, x + w / 2 + 1, y - 2,
-                                                        (unsigned char)color_1d64[12]);
-                } else if (y < ny) {
-                    render_area_20->FillRect_461490(x + w / 2, bottom + 2, x + w / 2 + 1, bottom + 4,
-                                                    (unsigned char)color_1d64[12]);
-                    render_area_20->FillRect_461490(x + w / 2, bottom + 4, nx + w / 2 + 1, bottom + 5,
-                                                    (unsigned char)color_1d64[12]);
-                    render_area_20->FillRect_461490(nx + w / 2, bottom + 4, nx + w / 2 + 1, ny - 2,
-                                                    (unsigned char)color_1d64[12]);
-                } else {
-                    render_area_20->FillRect_461490(nx + w / 2, ny + h + 2, nx + w / 2 + 1, ny + h + 4,
-                                                    (unsigned char)color_1d64[12]);
-                    render_area_20->FillRect_461490(nx + w / 2, ny + h + 4, x + w / 2 + 1, ny + h + 5,
-                                                    (unsigned char)color_1d64[12]);
-                    render_area_20->FillRect_461490(x + w / 2, ny + h + 4, x + w / 2 + 1, y - 2,
-                                                    (unsigned char)color_1d64[12]);
-                }
+        if (old && item && !(item->kind_204 == 1 && item->fc == 0x256) && !(item->kind_204 == 1 && item->fc == 0xeb)
+            && !(item->kind_204 == 1 && item->fc == 0x48) && !(item->kind_204 == 1 && item->fc == 0x1e7)) {
+            int nx = item->f280 + fdc0 + fee4;
+            int ny = item->f284 + fdc4 + fee8;
+            if (x == nx) {
+                if (y < ny)
+                    render_area_20->FillRect_461490(
+                        x + w / 2, bottom + 2, x + w / 2 + 1, ny - 2, (unsigned char)color_1d64[12]);
+                else
+                    render_area_20->FillRect_461490(
+                        x + w / 2, ny + h + 2, x + w / 2 + 1, y - 2, (unsigned char)color_1d64[12]);
+            } else if (y < ny) {
+                render_area_20->FillRect_461490(
+                    x + w / 2, bottom + 2, x + w / 2 + 1, bottom + 4, (unsigned char)color_1d64[12]);
+                render_area_20->FillRect_461490(
+                    x + w / 2, bottom + 4, nx + w / 2 + 1, bottom + 5, (unsigned char)color_1d64[12]);
+                render_area_20->FillRect_461490(
+                    nx + w / 2, bottom + 4, nx + w / 2 + 1, ny - 2, (unsigned char)color_1d64[12]);
+            } else {
+                int nc = nx + w / 2;
+                render_area_20->FillRect_461490(nc, ny + h + 2, nc + 1, ny + h + 4, (unsigned char)color_1d64[12]);
+                render_area_20->FillRect_461490(nc, ny + h + 4, x + w / 2 + 1, ny + h + 5, (unsigned char)color_1d64[12]);
+                render_area_20->FillRect_461490(x + w / 2, ny + h + 4, x + w / 2 + 1, y - 2, (unsigned char)color_1d64[12]);
             }
         }
     }
@@ -4144,41 +4140,42 @@ void TribeTechHelpScreen::DrawHighlight_458960()
     if ((item->kind_204 == 3 || item->kind_204 == 4) && item->f25c == 0) {
         item = (TTechCell*)FindItem_459C90(item->fc, 1);
         while (item) {
-            y = item->f284 + fdc4 + fee8;
-            x = item->f280 + fdc0 + fee4;
-            bottom = y + h;
+            int y = item->f284 + fdc4 + fee8;
+            int x = item->f280 + fdc0 + fee4;
+            int bottom = y + h;
             render_area_20->FillRect_461490(x - 2, y - 2, x + w + 2, y - 1, (unsigned char)color_1d64[12]);
             render_area_20->FillRect_461490(x - 2, bottom + 1, x + w + 2, bottom + 2, (unsigned char)color_1d64[12]);
             render_area_20->FillRect_461490(x - 2, y - 2, x - 1, bottom + 2, (unsigned char)color_1d64[12]);
             render_area_20->FillRect_461490(x + w + 1, y - 2, x + w + 2, bottom + 2, (unsigned char)color_1d64[12]);
+            TTechCell* next;
             if (item->f24c == 1)
                 next = (TTechCell*)FindItem_459C90(item->f258, item->kind_204);
             else
                 next = 0;
             if (item && next) {
-                nx = next->f280 + fdc0 + fee4;
-                ny = next->f284 + fdc4 + fee8;
+                int nx = next->f280 + fdc0 + fee4;
+                int ny = next->f284 + fdc4 + fee8;
                 if (x == nx) {
                     if (y < ny)
-                        render_area_20->FillRect_461490(x + w / 2, bottom + 2, x + w / 2 + 1, ny - 2,
-                                                        (unsigned char)color_1d64[12]);
+                        render_area_20->FillRect_461490(
+                            x + w / 2, bottom + 2, x + w / 2 + 1, ny - 2, (unsigned char)color_1d64[12]);
                     else
-                        render_area_20->FillRect_461490(x + w / 2, ny + h + 2, x + w / 2 + 1, y - 2,
-                                                        (unsigned char)color_1d64[12]);
+                        render_area_20->FillRect_461490(
+                            x + w / 2, ny + h + 2, x + w / 2 + 1, y - 2, (unsigned char)color_1d64[12]);
                 } else if (y < ny) {
-                    render_area_20->FillRect_461490(x + w / 2, bottom + 2, x + w / 2 + 1, bottom + 4,
-                                                    (unsigned char)color_1d64[12]);
-                    render_area_20->FillRect_461490(x + w / 2, bottom + 4, nx + w / 2 + 1, bottom + 5,
-                                                    (unsigned char)color_1d64[12]);
-                    render_area_20->FillRect_461490(nx + w / 2, bottom + 4, nx + w / 2 + 1, ny - 2,
-                                                    (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(
+                        x + w / 2, bottom + 2, x + w / 2 + 1, bottom + 4, (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(
+                        x + w / 2, bottom + 4, nx + w / 2 + 1, bottom + 5, (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(
+                        nx + w / 2, bottom + 4, nx + w / 2 + 1, ny - 2, (unsigned char)color_1d64[12]);
                 } else {
-                    render_area_20->FillRect_461490(nx + w / 2, ny + h + 2, nx + w / 2 + 1, ny + h + 4,
-                                                    (unsigned char)color_1d64[12]);
-                    render_area_20->FillRect_461490(nx + w / 2, ny + h + 4, x + w / 2 + 1, ny + h + 5,
-                                                    (unsigned char)color_1d64[12]);
-                    render_area_20->FillRect_461490(x + w / 2, ny + h + 4, x + w / 2 + 1, y - 2,
-                                                    (unsigned char)color_1d64[12]);
+                    int nc = nx + w / 2;
+                    render_area_20->FillRect_461490(nc, ny + h + 2, nc + 1, ny + h + 4, (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(
+                        nc, ny + h + 4, x + w / 2 + 1, ny + h + 5, (unsigned char)color_1d64[12]);
+                    render_area_20->FillRect_461490(
+                        x + w / 2, ny + h + 4, x + w / 2 + 1, y - 2, (unsigned char)color_1d64[12]);
                 }
             }
             item = next;
