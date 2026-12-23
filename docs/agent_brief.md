@@ -16,6 +16,16 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
 - Native compile check for every touched TU (and TUs including a header you changed):
   `clang++ -x c++ -std=c++98 -w -O2 -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type -fno-stack-protector -ISource -ISource/lifted -ISource/host -ISource/ui -ISource/game -ISource/gfx -ISource/sim -ISource/app -ISource/crt -ISource/engine-late -c <file> -o /dev/null`
 
+## Search tools (Scripts/search/, from wave 11; each docstring has the details)
+- `mkmirror.sh build/mirror/<name>` = private copy to search in (git-ignored; re-run to re-sync). The searches write into it.
+- `grid.py MIRROR FILE 0xADDR SPEC.py [--masked] [--tu]` = joint search over many style choices at once, about 50 variants
+  per compile. This found most wave 11 matches: write the body cleanly first, then list its 10-30 open choices as options.
+  `--masked` ignores [esp+X] while the frame size is wrong; `--tu` for constructors and TU-sensitive functions.
+- Automatic sweeps, no spec needed, run inside the mirror (`cd MIRROR`, W = `.`): `splitx.py` (`||`/`&&`, case bodies,
+  statement moves), `hoist.py` (named locals, singles and pairs), `exitsearch.py` (return / break / goto per exit).
+- `gate.sh MIRROR2 FILE.cpp...` = every pre-commit check in about a minute; commit only after `GATE_OK`. Use a second mirror.
+- A better score is only a lead: reject forms that change the logic, or that load, store or compare what the original does not.
+
 ## Concurrency rules (other agents edit the same tree)
 - Experiment in your own scratch dir (the batch brief names it): copy Source/ + Scripts/, symlink data/
   refs/ game/ reference/ venv/. One-function TUs, unique class names. Delete the Source/ copies and .obj
