@@ -17,7 +17,7 @@ public:
     int origin_y_10;                 // +0x10
     char* buffer_14;                 // +0x14 flat buffer
     char** row_ptrs_18;                 // +0x18 per-row pointer array
-    char pad_1C[0x24 - 0x1C];
+    char pad_1C[PAD(0x24 - 0x1C, 1)];
     unsigned char decay_max_24;          // +0x24 decay ceiling (set by 0x473AA0)
 
     C_vt620BF8* Init_473410(int a1, int a2, int a3);

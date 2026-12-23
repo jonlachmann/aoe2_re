@@ -39,7 +39,7 @@ public:
     char construction_1030[PAD(0x318, 856)];   // +0x1030 TribeConstructionAIModule
     char diplomacy_1348[PAD(0x150, 360)];      // +0x1348 DiplomacyAIModule
     char emotional_1498[PAD(0x1c0, 472)];      // +0x1498 EmotionalAIModule
-    char information_1658[PAD(0x20c8, 8568)];  // +0x1658 TribeInformationAIModule
+    char information_1658[PAD(0x20c8, 8576)];  // +0x1658 TribeInformationAIModule
     char resource_3720[PAD(0xf8, 272)];        // +0x3720 TribeResourceAIModule
     char strategy_3818[PAD(0x8cc, 2320)];      // +0x3818 TribeStrategyAIModule
     char tactical_40e4[PAD(0x10a0, 4464)];     // +0x40E4 TribeTacticalAIModule

@@ -34,6 +34,11 @@ static void (*const g_constructors[])() = {
 };
 
 void SetupWorldTest();               // world_test.cpp
+#ifdef __APPLE__
+const char* PlatformAppFolder();     // platform/install.cpp
+#else
+static const char* PlatformAppFolder() { return ""; }
+#endif
 
 static void Crashed(int sig, siginfo_t* info, void* context)
 {
@@ -59,14 +64,19 @@ int main(int argc, char** argv)
     const int sigs[] = { SIGSEGV, SIGBUS, SIGILL, SIGTRAP, SIGABRT, SIGFPE };
     for (int i = 0; i < 6; i++)
         sigaction(sigs[i], &sa, 0);
-    if (argc < 2 || LoadGuestImage(argv[1]) != 0) {   // for ADDR() constants
-        fprintf(stderr, "usage: aoe_native AOE2.EXE [command line]\n");
+    static char app_line[] = "NOSTARTUP";
+    char* line = argc > 2 ? argv[2] : argc < 2 ? app_line : none;
+    const char* exe = argc < 2 ? PlatformAppFolder() : argv[1];   // no arguments: started as the Mac app
+    if (!exe)
+        return 0;
+    if (LoadGuestImage(exe) != 0) {   // for ADDR() constants
+        fprintf(stderr, "usage: aoe_native [AOE2.EXE [command line]]\n");
         return 2;
     }
     for (void (*init)() : g_constructors)
         init();
     SetupWorldTest();
-    int r = sub_47AE20(0x400000, 0, argc > 2 ? argv[2] : none, 1);
+    int r = sub_47AE20(0x400000, 0, line, 1);
     fprintf(stderr, "native: WinMain returned %d\n", r);
     return r;
 }

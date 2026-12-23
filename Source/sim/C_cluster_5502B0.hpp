@@ -66,7 +66,7 @@ struct T5502B0Ai {
     T5502B0Diplo* diplo_f0;                       // +0xF0
     char pad_f4[PAD(0x1030 - 0xf4, 3960)];
     char list_1030[PAD(0x1658 - 0x1030, 1688)];              // +0x1030 T6296A0List
-    char info_1658[PAD(0x40e4 - 0x1658, 11160)];              // +0x1658 info (C_cluster_55FA40)
+    char info_1658[PAD(0x40e4 - 0x1658, 11168)];              // +0x1658 info (C_cluster_55FA40)
     char stats_40e4[PAD(0x4e14 - 0x40e4, 3552)];             // +0x40E4
     int f4e14;                                    // +0x4E14
     int f4e18;                                    // +0x4E18 type 0x114 placed

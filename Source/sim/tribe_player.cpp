@@ -95,7 +95,7 @@ extern char g_save_marker_75fc58;
 struct T59BC60Game { char pad_00[PAD(0x1f4, 680)]; void* techsrc_1f4; };
 class T59BC60Tech { public: T59BC60Tech(int fd, void* src, void* player, int flag); char pad_00[PAD(0x10, 32)]; };  // 0x5900E6
 class T59BC60Res { public: T59BC60Res(void* owner, int fd); char pad_00[PAD(0xcc, 216)]; };                         // 0x538660
-class T59BC60Ai { public: T59BC60Ai(int id, char* name, void* player, int fd); char pad_00[PAD(0x52fc, 21936)]; };    // 0x56AC30
+class T59BC60Ai { public: T59BC60Ai(int id, char* name, void* player, int fd); char pad_00[PAD(0x52fc, 21944)]; };    // 0x56AC30
 class T59BC60Set { public: T59BC60Set(); char pad_00[PAD(0x10, 32)]; };                                            // 0x499CA0
 class B59BC60 {
 public:
@@ -191,7 +191,7 @@ struct T59C600World {
 };
 struct T59C600Info { char pad_00[PAD(0x2a, 58)]; short civ_2a; };
 class T59C600Obj164 { public: T59C600Obj164(void* player, int n); char pad_00[PAD(0x14, 40)]; };      // 0x5DD260
-class T59C600Ai { public: T59C600Ai(int a1, int id, char* name, void* player, PTRINT a5, PTRINT a6, PTRINT a7); char pad_00[PAD(0x52fc, 21936)]; };  // 0x56A880
+class T59C600Ai { public: T59C600Ai(int a1, int id, char* name, void* player, PTRINT a5, PTRINT a6, PTRINT a7); char pad_00[PAD(0x52fc, 21944)]; };  // 0x56A880
 class T59C600List { public: T59C600List(int size, int grow); char pad_00[PAD(0x18, 64)]; };          // 0x59BB70
 class T59C600Obj88 { public: T59C600Obj88(PTRINT a1, void* player); char pad_00[PAD(0x38, 80)]; };      // 0x5DD890
 class T102CPlayerTech { public: T102CPlayerTech(void* src, void* player, int flag); char pad_00[PAD(0x10, 32)]; void Sweep_591290(); };  // 0x59030F
@@ -538,7 +538,7 @@ public:
     virtual void Add_40(T5A02F0Obj* o);   // +0x40
     char pad_04[PAD(0x1658 - 4, 5904)];
     T5A02F0Know know_1658;        // +0x1658
-    char pad_1659[PAD(0x3818 - 0x1659, 8839)];
+    char pad_1659[PAD(0x3818 - 0x1659, 8847)];
     T5A02F0Plan plan_3818;        // +0x3818
     char pad_381c[PAD(0x52fc - 0x381c, 7172)];
 };
@@ -834,7 +834,7 @@ public:
     struct Rec { int a, b, c, d; };
     Rec rec_19c[8];          // +0x19c per-player
     Rec rec_21c[8];          // +0x21c per-player
-    char pad_29c[PAD(0x11bc - 0x29c, 3976)];
+    char pad_29c[PAD(0x11bc - 0x29c, 3984)];
     int f11bc;               // +0x11bc
     int f11c0;               // +0x11c0
     int f11c4;               // +0x11c4
@@ -3277,7 +3277,7 @@ char* TRIBE_Player::Status_5A0640(int line)
     }
     if (line == 3) {
 #define SN() (&view_1068->tact_40e4)
-#define RES() ((TribeResourceAIModule*)((char*)view_1068 + OFF(TribeMainDecisionAIModule, 0x3720, 14480)))
+#define RES() ((TribeResourceAIModule*)((char*)view_1068 + OFF(TribeMainDecisionAIModule, 0x3720, 14488)))
         sprintf_5FCE14(lines_106c[2], "Gatherer count: %s %d, %s %d, %s %d, %s %d.  Total civilians %d",
                        RES()->Name_56C5F0(0), SN()->Get_580E50(0), RES()->Name_56C5F0(1),
                        SN()->Get_580E50(1), RES()->Name_56C5F0(2), SN()->Get_580E50(2),

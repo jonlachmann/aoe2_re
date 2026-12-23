@@ -207,6 +207,9 @@ Tests without a hand on the mouse:
 
 - `AOE_INPUT="3 move X,Y; 6 click X,Y; 7 key 27; 8 text Anna; 9 shot /abs/FILE.bmp"`: timed input, seconds first.
 - `AOE_TEST_WORLD=SECONDS` starts a random map without the menus (`AOE_TEST_MAP`, `AOE_TEST_SIZE`, `AOE_TEST_PLAYERS`).
+- `AOE_BOT=1` with it lets a simple bot (`Source/host/bot.cpp`) play the human side through the game's own command queue, so a run also
+  tests orders, building, training, research and combat of player 1. With `AOE_TEST_SEED=N AOE_TEST_STEP=50` nothing is paced: an hour of
+  game clock takes about 12 seconds. `AOE_BOT_LOG=1` prints every order. Run several seeds side by side, each in its own copy of the run folder.
 
 The disc check (`CheckCD_41F0C0`) answers yes natively: the installed files stand for the disc. Keep that guard.
 
@@ -247,3 +250,14 @@ One or two agents at a time, in sequence. Each works in a worktree, gates every 
 3. Then Phase 4, seam by seam.
 
 The last matching waves can keep running beside Phase 1, as long as they don't edit the same files.
+
+## The Mac app
+
+`Scripts/build_app.sh` packs what `Scripts/build_matched.sh` linked as `build/app/Age of Empires II Native.app` and a zip of it, with SDL3,
+FreeType and libpng inside. It holds no game files. On its first start (`Source/platform/install.cpp`) it asks for the folder of a 1999
+installation, checks `empires2.exe` (only link time 0x37DDFC16) and the data files, and copies the folder to
+`~/Library/Application Support/Age of Empires II Native/Game`. The game runs there: saves, settings and `native.log` are in the same place.
+
+- Apple silicon only, and not older than the macOS that Homebrew's libraries were built for (`LSMinimumSystemVersion`).
+- The signature is ad hoc. On another Mac the first start has to be allowed in System Settings, Privacy & Security.
+- Tests: `AOE_DATA_DIR` replaces the place in the Library, `AOE_GAME_FOLDER` answers the folder question.

@@ -379,7 +379,7 @@ struct S574CA0Player {
     S574CA0Sub1030 sub_1030;
     char pad_1031[PAD(0x1658 - 0x1031, 1687)];
     S574CA0Sub1658 sub_1658;
-    char pad_1659[PAD(0x1990 - 0x1659, 895)];
+    char pad_1659[PAD(0x1990 - 0x1659, 903)];
     S574CA0IntVec ids_1990;
     int Count_410E10(int type);
     PTRINT Find_410F40(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
@@ -627,7 +627,7 @@ class T577D20Sites { public: T577D20Site* Find_5671F0(int id); };
 struct T577D20Player {
     char pad_00[PAD(0x1658, 5912)];
     T577D20Sites sites_1658;      // +0x1658
-    char pad_1659[PAD(0x5278 - 0x1659, 15887)];
+    char pad_1659[PAD(0x5278 - 0x1659, 15895)];
     T577D20World* world_5278;     // +0x5278
 };
 
@@ -2268,7 +2268,7 @@ void TribeTacticalAIModule::Task_577020(T629C5CGroup* g)
     }
     if (h) {
         RGE_Action_Object* t = (RGE_Action_Object*)player_f4->Get_410F20(h->NthUnit_570AA0(0));
-        if (t && t->objects_24 && ((int*)t->objects_24)[1] >= ((unsigned char*)t->master_08)[0x30]) {
+        if (t && t->objects_24 && t->objects_24->count_4 >= t->master_08->garrison_capacity_30) {
             g->sub_f8 = 0xd;
             return;
         }
@@ -2313,8 +2313,8 @@ fail:
         g->sub_f8 = 1;
         g->f44 = 0;
     } else {
-        int load = t->objects_24 ? ((int*)t->objects_24)[1] : 0;
-        if (load >= ((unsigned char*)t->master_08)[0x30])
+        int load = t->objects_24 ? t->objects_24->count_4 : 0;
+        if (load >= t->master_08->garrison_capacity_30)
             g->Split_5708B0(this);
         char zone = -1;
         int ready = 1;

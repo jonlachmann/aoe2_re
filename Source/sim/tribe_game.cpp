@@ -4067,7 +4067,7 @@ int TRIBE_Game::M_5B9430()
     g_panel_system_66ea48.DestroyPanel_49F960("Campaign Selection Screen");
     if (gameMode_1D8 != 3)
         M_5B9DF0();
-    if (Get9AA_4217C0() == 0 && ((unsigned char*)this)[0x1254] == 0 && Get9D8_421790() == 0
+    if (Get9AA_4217C0() == 0 && f_1254 == 0 && Get9D8_421790() == 0
         && Get_5B4540() != 0 && world_41C != 0 && WORLD_5B9430->field_6c != 0) {
         char* name = WORLD_5B9430->field_6c->M_4CE690();
         if (name != 0 && *name != 0) {

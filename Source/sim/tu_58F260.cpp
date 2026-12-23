@@ -1002,7 +1002,7 @@ char TB5Tech::Sweep_591290()
         flag = 0;
         for (id = 0; id < count_04; id++) {
             if (((short*)(table_00 + (id << 4)))[2] < 2 && ((short*)(table_00 + (id << 4)))[2] > -1) {
-                if (file[id].w12 > 0 && (file[id].w12 != ((unsigned char*)field_0c)[0x155]
+                if (file[id].w12 > 0 && (file[id].w12 != field_0c->civ_155
                                          || (g_game_6645c4->Get_5BB100() && file[id].w14 == 0))) {
                     ((short*)(table_00 + (id << 4)))[2] = -1;
                     continue;

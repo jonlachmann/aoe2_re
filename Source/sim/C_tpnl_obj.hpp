@@ -303,7 +303,7 @@ public:
     char b1ec; // 0x1ec
     char pad_1ed[0x1];
     short w1ee; // 0x1ee
-    char pad_1f0[PAD(0x60, 100)];
+    char pad_1f0[PAD(0x60, 104)];
     unsigned char b250; // 0x250 colour
     O5AADOrd* Order_52BDA0();
     float Diff_48CBC0(O5AADFound* t, float x, float y);
