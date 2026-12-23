@@ -3041,28 +3041,24 @@ void TribeTechHelpScreen::InsertNodeB_456410(TTechNodeB* prev, TTechNodeB* node)
 
 // 0x456470 — build the 0x456360(rec) node-A boxes for one record after prev;
 // the middle one gets kind 1, the rest kind 2. Returns the last node.
-// W11: a guarded do/while and `half == ++i`: no change (58). Recommend park.
-// 2026-12-21 wave 6 (40): prioscan: i forced above n (or n down to 23) gives 4, the pair i=35/a2=130 too;
-// guided_search --prio found no spelling; for 1..n, while, `++i == half`, `i++ < n`: 40..43.
-// wave 7 2026-12-22 (40 -> 38): `last = prev` above the `half <= 0` clamp (greedy declaration move).
-WIP_FUNC(0x456470) // ~69 diff lines: orig pushes ebp/edi before the 0x456360 call and keeps the count in edi first; if/else duplicated so the calls cross-jump like the original (a plain if/else merges into one call)
-// W9 (59 -> 58): a `last = prev` local loads ebp before the loop guard and gives i prev's
-// dead home [esp+0x24] as in the orig. Left: orig colours i's entry piece first (ecx, kept
-// into the loop head from the bottom `cmp ecx(i),eax(n)`), so n goes to edi; ours: n piece
-// prio 35 > i piece 23, n -> ecx, i reloaded at the head. n > i, ++i == half, i at top: no gain.
+// A plain `for (i = 0; i < n; i++)` with `i + 1 == half`; `last = prev` right before the loop.
+MATCH_FUNC(0x456470)
 TTechNodeA* TribeTechHelpScreen::BuildBoxes_456470(int a1, int* a2, TTechNodeA* prev, S5953D0Rec* rec, int a5)
 {
     TTechNodeA* node = 0;
+    TTechNodeA* last = 0;
+    int half = 0;
+    int n = 0;
+    int i = 0;
     if (rec == 0)
         return 0;
-    int n = BoxCount_456360(rec->field_0);
-    int half = n - n / 2;
-    TTechNodeA* last = prev;
+    n = BoxCount_456360(rec->field_0);
+    half = n - n / 2;
     if (half <= 0)
         half = 1;
-    for (int i = 0; i < n;) {
-        i++;
-        if (i == half) {
+    last = prev;
+    for (i = 0; i < n; i++) {
+        if (i + 1 == half) {
             node = NewNodeA_456540(a1, *a2, rec, 1, a5);
             (*a2)++;
             InsertNodeA_4563C0(last, node);
