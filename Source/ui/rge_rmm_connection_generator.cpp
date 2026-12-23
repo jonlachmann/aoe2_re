@@ -111,23 +111,9 @@ void RGE_RMM_Connection_Generator::MarkShore_4C9AA0()
 // per-terrain costs f_1e4); if the route reaches b, walk it back along the
 // direction bytes in pool_2c, queueing a random-radius box of tiles around
 // every step, then retag every queued tile's terrain through f_144.
-// WIP: only the final retag loop differs. Re-reading the table entry gives
-// the original's `mov cl,<v>` byte copy; left: the original keeps -1 in edi
-// (`or edi,-1` before the loop) and v in ebx (`cmp ebx,edi`); ours compares
-// with an immediate. Tried a named -1 local (folded), `-1 < v`, `v != -1 &&`,
-// function-scope v, terrain-byte temps. gb = this + g*0x59C is the original's
-// CSE base (&recs[g] folds +0x38 into the pointer and moves everything).
-// W5-06: `int v = tbl[*p]; if (v > -1) *p = v;` (49) and an `int* tb` table
-// local (176) are worse; the -1 register still needs a source for its 2nd use.
-// W8-7: v local with `-1 < v`, a `none = -1` local, `v = -1` at function scope,
-// `v != -1 && v > -1`, recs[g].replace_144: 40..168 (the 16 trailing `add
-// [eax],al` lines are the jump table: the real miss is ~7 lines).
-// W9-5: ralog: with an `int v` local, v gets ecx (prio 56) and no #-1 constant
-// candidate exists at all; the original's edi=-1 needs >=3 weighted -1 uses. Park.
-// Parked 2026-12-16: 7 diff (jump-table noise ~16 lines), edi=-1 needs >=3 weighted -1 uses; named -1/local/table forms tried.
-// wave 6 2026-12-21: `v = (t > -1) ? t : -1; if (v != -1)`, `-1 < t`, an `int v = -1` bound, a dummy
-// else: 5..22; hoistdecl (every block local at function scope): 5.
-WIP_FUNC(0x4C9C30)
+// The retag loop reads the terrain into an int and indexes the grid again for the store: that keeps
+// the table value in a register and -1 in edi.
+MATCH_FUNC(0x4C9C30)
 void RGE_RMM_Connection_Generator::Connect_4C9C30(int g, int a, int b)
 {
     int ax = recs[g].pos[a].x;
@@ -188,9 +174,9 @@ void RGE_RMM_Connection_Generator::Connect_4C9C30(int g, int a, int b)
     }
     int c;
     while (Pop_4BF790(&node, &x, &y, &c)) {
-        unsigned char* p = &tiles[y][x].terrain;
-        if (((int*)(gb + 0x494))[*p] > -1)
-            *p = (unsigned char)((int*)(gb + 0x494))[*p];
+        int t = tiles[y][x].terrain;
+        if (((int*)(gb + 0x494))[t] > -1)
+            tiles[y][x].terrain = (unsigned char)((int*)(gb + 0x494))[t];
     }
     Detach_4BF6E0(&node);
 }
