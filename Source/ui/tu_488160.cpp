@@ -821,11 +821,12 @@ void RGE_Unit_Group::M_488900()
 #define POS (*(Vector3*)pos_04)
 // 2026-12-23 wave 12, third agent, blind rewrite (126 -> 7, frame exact): the flat length is a
 // member inline (see Vec488930), one form at all four sites; the one-id lists are int[2] (8 bytes each in the original's
-// frame); World() read into a local inside each 0x4A7720 arm. Left: (1) after `nx = order->next_04` the original
-// copies the order from ecx to eax (`mov eax,ecx`), ours loads it into eax at once; (2) the null test of the last
-// `delete` is `cmp ebx,ebp` (zero register), ours `test ebx,ebx`; (3) eax/ecx swapped in the last path flag test. An own
-// copy of the reset / return 1 exit at either `!nx` site fixes (2) and (3) but shifts the picks at d6 (blk 11).
-// No source form found for (1): locals, getters (free, member, by reference), exits per site, about 4000 bodies.
+// frame); World() read into a local inside each 0x4A7720 arm.
+// 2026-12-23 wave 12, fourth agent (7 -> 3): the first `!nx` arm has its own reset / slot_31 / return 1 (gives the
+// `cmp ebx,ebp` of the last delete and the eax/ecx order of the last path flag test); the count at d6 goes through
+// PathCount488930 like the other two At() calls. Left: after `nx = order->next_04` the original copies the order from
+// ecx to eax (`mov eax,ecx`) for the link_08 test, ours loads it into eax at once. No source form found: order locals at
+// each of the use sites (206 bodies, 2 codes), getters free / member / by view, link local, switch-like chains.
 WIP_FUNC(0x488930)
 int RGE_Unit_Group::M_488930(int a, PTRINT b)
 {
@@ -931,8 +932,11 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
                     nx->field_1c = 2;
                     continue;
                 }
-            } else
-                goto reset_ret1;
+            } else {
+                ORD->Reset_4A6990();
+                slot_31();
+                return 1;
+            }
         }
         if (ORD->field_1c == 2) {
             RGE_Player* player = nearest_B8->owner_0c;
@@ -1212,7 +1216,7 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
             TUGPath_488930* lp = (TUGPath_488930*)ORD->LastPath_4A6A10();
             if (lp) {
                 Vector3 d6;
-                d6 = POS - lp->At_4A6EE0(lp->count_0c - 1);
+                d6 = POS - lp->At_4A6EE0(PathCount488930(lp) - 1);
                 if (Mag488930(d6) - ORD->range_20 < 1e-7f) {
                     ORD->Reset_4A6990();
                     slot_31();
