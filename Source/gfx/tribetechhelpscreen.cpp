@@ -2815,6 +2815,21 @@ void TribeTechHelpScreen::M_455930()
 // do-while (24..67), `t + h`: no gain; declmoveg/initx/swap2/sinkinc/namesub2/argloc: 17.
 // 2026-12-23 wave 11 (17 -> 13): all scalars zeroed at the declaration, then h/group/ch set. A `t = -1`
 // search result without the gotos: 21 at best; a 17-dimension form search (cs.py): 15.
+// 2026-12-23 wave 11 round 2 (13 -> 12, gotos gone): the search as an inline helper that returns the marked
+// column's top or -1. That gives the original's ebp copy of the start index, the h/i frame slots and the ch
+// reload in the max loop, all at once. Left: `h + t` is computed before the `t < 0` test in the original (ours
+// sinks it into the else arm: 21 spellings, 12..68) and the zero registers of the loop's preheader. A joint search
+// over 27 choices (initialisers, own loop variables, helper shapes): 12.
+static inline int Top_455D00(TribeTechHelpScreen* s, int i, int cur)
+{
+    for (int k = i; k < s->colCount_7f8; k++) {
+        if (cur != s->cols_7fc[k].id_4)
+            return -1;
+        if (s->cols_7fc[k].f2a0 == 1)
+            return s->cols_7fc[k].f294;
+    }
+    return -1;
+}
 WIP_FUNC(0x455D00)
 void TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -2827,7 +2842,6 @@ void TribeTechHelpScreen::AlignColumns_455D00()
     int first = 0;
     int id = 0;
     int cur = 0;
-    int ok = 0;
     int p = 0;
     int q = 0;
     int x0 = 0;
@@ -2868,32 +2882,14 @@ void TribeTechHelpScreen::AlignColumns_455D00()
     for (i = 0; i < colCount_7f8; i++) {
         cur = cols_7fc[i].id_4;
         if (id != cur) {
-            ok = 0;
-            k = i;
-            if (k >= colCount_7f8)
-                goto none;
-            for (; k < colCount_7f8; k++) {
-                if (cur != cols_7fc[k].id_4)
-                    goto none;
-                if (cols_7fc[k].f2a0 == 1) {
-                    ok = 1;
-                    break;
-                }
-            }
-            if (!ok) {
+            t = Top_455D00(this, i, cur);
+            b = h + t;
+            if (t < 0) {
                 top = -1;
                 bot = -1;
             } else {
-                t = cols_7fc[k].f294;
-                b = h + t;
-                if (t < 0) {
-none:
-                    top = -1;
-                    bot = -1;
-                } else {
-                    top = t;
-                    bot = b;
-                }
+                top = t;
+                bot = b;
             }
             id = cur;
         }
@@ -3925,6 +3921,9 @@ void TribeTechHelpScreen::DrawBackgroundArt_457EC0()
 // start/end block (166) and `xs`/`xe`/`c` in the first (162); single arguments 167..355.
 // 2026-12-23 wave 11 (162): plain-style whole-body search (30 choices: operand orders, locals, declaration
 // style): first descent ends at 238, stopped there; nothing below the current body.
+// 2026-12-23 wave 11 round 2 (162, no gain): 36 spellings of the first block 255 (only the `row` pointer gives 162); a
+// whole-body search on the structure score reaches 107 lines (from 124) at blk 242. The original pushes `y + 1`
+// before it computes xe and keeps y in ebp, so the xs/xe/c locals are likely a local minimum.
 WIP_FUNC(0x458120)
 void TribeTechHelpScreen::DrawLines_458120()
 {
@@ -4060,6 +4059,9 @@ void TribeTechHelpScreen::DrawLines_458120()
 // WIP: 493 instructions differ (was 496; permute: swapped h/w else init stores and x/y loop assignments kept for gain; restored neutral comm swap ny expression; canceled parens). Left: register/scheduling differences.
 // 2026-12-21 wave 6 (423 -> 420): `bottom = y + h;` after the top edge's FillRect (swap sweep; the
 // FillRect-order swaps it also found change the drawing order and were rejected).
+// 2026-12-23 wave 11 round 2 (420, no gain): body grid (cs.py) 423..429 by blk, 216 by structure alone; prioscan on
+// the plain body: `nx` must outrank `ny`, and in section 1 `item` (edi) must outrank `x` (ebx). Named centres
+// (`cx = x + w / 2`) give those two registers but 442. The downward connector computes `nx + w / 2 + 1` twice.
 WIP_FUNC(0x458960)
 void TribeTechHelpScreen::DrawHighlight_458960()
 {
