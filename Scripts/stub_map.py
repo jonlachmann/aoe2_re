@@ -49,7 +49,7 @@ OUT = os.path.join(ROOT, "build", "stub_map")
 # same flags as Scripts/build_matched.sh: inlining decides which symbols stay undefined
 CFLAGS = ["-x", "c++", "-std=c++98", "-DMATCHED_NATIVE", "-fms-extensions",
           "-Wno-cast-pointer-to-smaller-type", "-fno-stack-protector",
-          "-fno-strict-aliasing", "-fwrapv", "-ffp-contract=off"]
+          "-fno-strict-aliasing", "-fwrapv", "-ffp-contract=off", "-ffp-eval-method=double"]
 INCLUDES = ["Source"] + ["Source/" + d for d in
                          ("lifted", "host", "ui", "game", "gfx", "sim", "app", "crt", "engine-late")]
 # symbols build_matched.sh leaves to the system libraries

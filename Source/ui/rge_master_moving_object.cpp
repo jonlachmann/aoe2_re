@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_cluster_473C10.cpp
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -535,7 +536,7 @@ int RGE_Master_Moving_Object::SetTurnRadius_477A40(float a, float b)
 {
     if (a == g_flt_0_61c584 || b == g_flt_0_61c584)
         return 0;
-    float t = a;
+    FPREG t = a;
     t *= g_flt_two_pi_62117c;
     turn_radius_E4 = a;
     turn_radius_speed_E8 = b;

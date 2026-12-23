@@ -6,3 +6,12 @@ typedef long PTRINT;
 #else
 typedef int PTRINT;
 #endif
+
+// A float local that VC6 kept on the x87 stack, where it has 53 bits: assigning to it does not
+// round. Multiplayer compares checksums of such results, so the native build must not round
+// either (docs/sdl3_port_plan.md, D4). Scripts/fp_compare.py finds the places that need it.
+#ifdef MATCHED_NATIVE
+typedef double FPREG;
+#else
+typedef float FPREG;
+#endif

@@ -18,7 +18,7 @@ This replaces the approach in `docs/agent_plan.md` (2026-11-23), which planned t
   - **Calls bind by address.** Matched files name a function through whatever class they saw it with. `Scripts/native_bind.py` reads every signature from clang's IR and generates a typed forwarder from each such name to the body at that address (about 1,160). The rest are stubs that print `stub: NAME` on first use (`AOE_STUB_ABORT=1` stops there); `build/matched/stubs.txt` lists them with the reason.
   - **Globals are in host layout.** `Scripts/native_data.py` writes each one from the exe's data with its declared type: 4-byte pointers and `long`s widened, pointers resolved to named globals, function bodies, imports and vtable slots.
   - **C library and files are native:** `Source/host/matched_crt.cpp`, `Source/host/matched_files.cpp`, `Scripts/host_symbols.txt`. `vsprintf` is still a stub (reason in the first file's header). The archive reader, the inflater (zlib) and the game's own compressor are tested on the user's data (`Scripts/matched_files_test.cpp`): every entry of the five archives reads back, and recompressing `empires2.dat` gives the shipped file byte for byte.
-  - It is compiled with VC6's rules (`-fno-strict-aliasing -fwrapv -ffp-contract=off`).
+  - It is compiled with VC6's rules (`-fno-strict-aliasing -fwrapv -ffp-contract=off -ffp-eval-method=double`).
   - About 2,900 `#ifndef MATCHED_NATIVE` guards still hide declarations and some 380 bodies: constructors and destructors on stand-in base classes (they need the real class hierarchy), bodies that keep pointers in `int` (Phase 3), Windows / DirectPlay code (platform phase), x86 assembly.
   - About 126 calls pass no `this` or an argument too few: the original left the value in a register. They need a source fix, not a binding.
 - **A wrong call can look right.** The compressor first linked one helper to a stub: output still unpacked correctly, only twice the size. Compare with the original's output (the exe's own code runs under unicorn), not just a round trip.
@@ -55,10 +55,36 @@ Each has a recommendation, so work can start. The ones marked **(you)** need you
 | D1. Pointer model | (a) 32-bit only; (b) 64-bit host with a 32-bit guest arena (extend `GPTR`/`ADDR`); (c) a real 64-bit-clean port | **(c).** macOS on arm64 can't run 32-bit code, so (a) drops the Mac. (b) runs every pointer field through a conversion and mixes two pointer kinds in one program, which breeds bugs. With classes and members named, (c) is a bounded audit (Phase 3). |
 | D2. Where SDL3 plugs in | Emulate the Win32/DirectX APIs, or replace the engine's platform classes | **Replace the engine classes:** draw system, sound driver, music, comms, registry, window/input. Keep a thin compat header for the leftovers: file I/O, time, string and message-box calls. |
 | D3. Text rendering **(you)** | The game draws text with GDI fonts onto its surfaces. Use SDL3_ttf with metric-compatible free fonts, or rasterise the user's own Windows fonts | **SDL3_ttf with metric-compatible free fonts** (for example Liberation or Arimo for Arial), shipped with the port; Windows fonts optional if present. Check against screenshots. |
-| D4. Multiplayer **(you)** | Speak DirectPlay's wire protocol (cross-play with the 1999 game), or carry the game's own command layer over UDP | **The game's own command layer over UDP** (SDL3_net or plain sockets): LAN and direct IP between port builds. Cross-play with the original is a stretch goal. |
+| D4. Multiplayer | Speak DirectPlay's wire protocol (cross-play with the 1999 game), or carry the game's own command layer over UDP | **DirectPlay 4's wire protocol over TCP/IP** (user, 2026-12-23: keep cross-play if we can). It is published, and the game uses little of it. See "Cross-play with the original". |
 | D5. Rendering | Keep the 8-bit paletted software renderer, or move to GPU sprites | **Keep it.** Present the 8-bit buffer through a palette lookup into a streaming `SDL_Texture`, with aspect-correct scaling. |
 | D6. Intro movies | AVI through msvfw32 | **Skip at first** behind a flag; add a small decoder later. |
 | D7. CRT and allocator | The 487 CRT/SmartHeap bodies | **Use the host libc and C++ runtime** in the port. The reconstructed CRT stays for the VC6 build only. |
+
+## Cross-play with the original
+
+Checked 2026-12-23 in the matched source and Microsoft's published specifications [MC-DPL4CS] (core) and [MC-DPL4R] (reliable mode). It looks feasible. Nothing has been tried against a running original yet.
+
+**The wire protocol is small.**
+- The game reaches DirectPlay through a few calls: enumerate and open a session, create a player, `Send`, `Receive`, message count, caps, session description.
+- `HostSession_42E730` opens with flags `0x44`. It adds `0x2000`, DirectPlay's reliable mode, only for modem games. So TCP/IP needs [MC-DPL4CS] alone.
+- The game sends with flags 0 and does its own acknowledging and resending (`gtdEnabled_1dcc`, always on once connected). Its header is `{cmd, count, 2 pad bytes, turn, serial}`, 12 bytes, then the payload.
+- Sessions are found by UDP broadcast to port 47624; play uses TCP and UDP ports 2300 to 2400. Messages carry socket addresses, so play across NAT needs port forwarding or a VPN, as in 1999.
+
+**What the port must keep:**
+- Message structs at their original sizes: no `long` or pointer in anything passed to `Send`. Several are declared with `unsigned long` today (`Msg42AB80`, the checksum record).
+- The application GUID and the version checks.
+- The comms handler's own code. The new transport goes under it, at the DirectPlay calls.
+
+**The hard part is identical floats.** Players exchange checksums (`tsyncchecker.cpp`), so every simulation result must equal the original's x87 result bit for bit.
+- The original runs the x87 at 53 bits (the CRT sets it at startup, `0x600E98`; no other call that changes it was found). That is double arithmetic, which SSE and NEON do identically. So float *expressions* are evaluated in double: `-ffp-eval-method=double`.
+- A float *local* that VC6 kept in an x87 register was not rounded either. Declare it `FPREG` (`Source/ptrint.h`): `float` under VC6, `double` natively.
+- `Scripts/fp_compare.py` runs the exe's code and the port's side by side on random input. Of 45 leaf functions 42 are bit-exact (37 with plain float evaluation). The other three:
+  - `0x47ADB0`: the local `total` needs `FPREG`; waits for the WIP in that file.
+  - `0x57DE20`: float-to-int conversion out of range (a tiny or zero divisor). `_ftol` keeps the low 32 bits of a 64-bit result; SSE and arm64 each do something else. The port needs its own conversion where this can happen.
+  - `0x4C2050`: an explicit `(float)` cast of an int above 2^24, which a real map does not reach.
+- Not covered yet: functions that call others, and `sin`, `cos`, `atan2`, which the x87 computes in hardware. They need our own versions that reproduce its results.
+
+**Order of work:** port-to-port games over this protocol first; then the headless harness (Phase 2) against the original's checksums; then a real game against the original under Wine.
 
 ## Phases
 
@@ -120,7 +146,7 @@ Add a small `Source/platform/` interface under the engine's platform classes. Un
 3. **Video:** the 8-bit buffer, palette and page flip (D5), with dirty rects kept as the engine uses them, plus text (D3).
 4. **Sound:** DirectSound buffers → `SDL_AudioStream`s mixed per voice, with volume and pan as the sound driver sets them.
 5. **Music:** the game's own xaudio MP3 decoder into an SDL audio stream. The CD-audio MCI path is stubbed.
-6. **Network:** the comms handler's transport over UDP (D4). Lobby and session handling become a thin replacement for the DirectPlay lobby.
+6. **Network:** a small DirectPlay 4 implementation on sockets behind the comms handler (D4). The DirectPlay lobby launch is stubbed.
 7. **Intro movies:** last (D6).
 
 **Done when:**

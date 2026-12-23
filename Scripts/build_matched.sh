@@ -32,8 +32,9 @@ for o in "$B"/Source_*.o; do
 done
 
 # VC6's rules for the code it compiled: no type-based aliasing, ints wrap, no fused multiply-add
-# (which would also change simulation results between CPUs). Same in Scripts/stub_map.py.
-SEM="-fno-strict-aliasing -fwrapv -ffp-contract=off"
+# (which would also change simulation results between CPUs), float expressions in double as the
+# x87 at 53 bits did (Scripts/fp_compare.py checks that). Same in Scripts/stub_map.py.
+SEM="-fno-strict-aliasing -fwrapv -ffp-contract=off -ffp-eval-method=double"
 [ "$(cat "$B/flags" 2>/dev/null)" = "$SEM" ] || rm -f "$B"/Source_*.o
 echo "$SEM" > "$B/flags"
 
