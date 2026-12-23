@@ -968,6 +968,10 @@ char C_cluster_483790::Line_484E70(Node483790* n, int* px, int* py, int qx, int 
 // prioscan on this body: py above best / dist gives 62, no single range gives a match.
 // 2026-12-23 wave 12 (73): a body written from the assembly alone reaches 138, the same scans put into this body 73 at
 // best (grid, 8 min). Left as above: *px is loaded twice at the x scan's start (start in edi, best spilled).
+// 2026-12-23 wave 12, second pass (73 -> 65): the y scan is the first arm (as in the original's layout), both hit
+// blocks set best before dist, the x scan has no start local. About 30000 further bodies (inline accessors for the reads
+// and the tests, reference setters, shared locals): nothing below 65. Left, all in the scans: the original loads *px /
+// *py from memory again in the hit block and *px twice at the x scan's entry; no spelling tried does that.
 WIP_FUNC(0x4851C0)
 char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
 {
@@ -1025,40 +1029,18 @@ char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
         *px = ((n->x + 1) << n->level) - 1;
     }
     if (lvl > 0) {
-        if (dir == 1 || dir == 8) {
-            int dist;
+        if (dir != 1 && dir != 8) {
+            int i;
             int best;
             int start;
-            int i;
-            dist = 99999;
-            best = *px;
-            start = best;
-            for (i = *px; i <= x1; i++) {
-                if (dir & levels[0][i][*py].a) {
-                    dist = i - *px;
-                    best = i;
-                    break;
-                }
-            }
-            for (i = start; i >= x0 && dist > 0; i--, dist--) {
-                if (dir & levels[0][i][*py].a) {
-                    best = i;
-                    break;
-                }
-            }
-            *px = best;
-        } else {
             int dist;
-            int best;
-            int start;
-            int i;
-            dist = 99999;
             best = *py;
+            dist = 99999;
             start = best;
-            for (i = *py; i <= y1; i++) {
+            for (i = start; i <= y1; i++) {
                 if (dir & levels[0][*px][i].a) {
-                    dist = i - start;
                     best = i;
+                    dist = i - start;
                     break;
                 }
             }
@@ -1069,6 +1051,26 @@ char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
                 }
             }
             *py = best;
+        } else {
+            int i;
+            int best;
+            int dist;
+            dist = 99999;
+            best = *px;
+            for (i = *px; i <= x1; i++) {
+                if (dir & levels[0][i][*py].a) {
+                    best = i;
+                    dist = i - *px;
+                    break;
+                }
+            }
+            for (i = *px; i >= x0 && dist > 0; i--, dist--) {
+                if (dir & levels[0][i][*py].a) {
+                    best = i;
+                    break;
+                }
+            }
+            *px = best;
         }
     }
     if (*px > maxX)
