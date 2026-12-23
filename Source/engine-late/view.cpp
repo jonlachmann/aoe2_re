@@ -2745,7 +2745,8 @@ int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* 
     int max_y = 0;
     ViewObject* prev = 0;
     ViewObject* best = 0;
-    int ra, rb;
+    int ra;
+    struct S4AF060Pair* rb;
     unsigned char result;
     short i;
 

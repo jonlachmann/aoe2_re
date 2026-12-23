@@ -1722,6 +1722,7 @@ TRIBE_Screen_Game* TRIBE_Screen_Game::D_4D9AF0(int flags)
 MATCH_FUNC(0x4D9B10)
 C_scr_game_4D9B10::~C_scr_game_4D9B10()
 {
+    DTOR_VTABLE(this, 624914);
     int i;
 
     if (g_game_sound_id_740680) {
@@ -1763,36 +1764,36 @@ C_scr_game_4D9B10::~C_scr_game_4D9B10()
     if (records_1224) { free_5F90B0(records_1224); records_1224 = 0; }
     if (rec_1228) { free_5F90B0(rec_1228); rec_1228 = 0; }
     for (i = 0; i < 8; i++) {
-        if (chat_117c[i]) { delete chat_117c[i]; chat_117c[i] = 0; }
+        if (chat_117c[i]) { VDELETE(chat_117c[i]); chat_117c[i] = 0; }
     }
     for (i = 0; i < 29; i++) {
-        if (btn_1074[i]) { delete btn_1074[i]; btn_1074[i] = 0; }
+        if (btn_1074[i]) { VDELETE(btn_1074[i]); btn_1074[i] = 0; }
     }
-    if (pnl_11ac) { delete pnl_11ac; pnl_11ac = 0; }
-    if (pnl_11a4) { delete pnl_11a4; pnl_11a4 = 0; }
+    if (pnl_11ac) { VDELETE(pnl_11ac); pnl_11ac = 0; }
+    if (pnl_11a4) { VDELETE(pnl_11a4); pnl_11a4 = 0; }
     for (i = 0; i < 15; i++) {
-        if (rows_11b0[i]) { delete rows_11b0[i]; rows_11b0[i] = 0; }
+        if (rows_11b0[i]) { VDELETE(rows_11b0[i]); rows_11b0[i] = 0; }
     }
-    if (pnl_106c) { delete pnl_106c; pnl_106c = 0; }
-    if (pnl_1070) { delete pnl_1070; pnl_1070 = 0; }
-    if (pnl_1134) { delete pnl_1134; pnl_1134 = 0; }
-    if (pnl_1130) { delete pnl_1130; pnl_1130 = 0; }
-    if (pnl_1128) { delete pnl_1128; pnl_1128 = 0; }
+    if (pnl_106c) { VDELETE(pnl_106c); pnl_106c = 0; }
+    if (pnl_1070) { VDELETE(pnl_1070); pnl_1070 = 0; }
+    if (pnl_1134) { VDELETE(pnl_1134); pnl_1134 = 0; }
+    if (pnl_1130) { VDELETE(pnl_1130); pnl_1130 = 0; }
+    if (pnl_1128) { VDELETE(pnl_1128); pnl_1128 = 0; }
     for (i = 0; i < 3; i++) {
-        if (pnl_11f4[i]) { delete pnl_11f4[i]; pnl_11f4[i] = 0; }
+        if (pnl_11f4[i]) { VDELETE(pnl_11f4[i]); pnl_11f4[i] = 0; }
     }
-    if (pnl_1138) { delete pnl_1138; pnl_1138 = 0; }
+    if (pnl_1138) { VDELETE(pnl_1138); pnl_1138 = 0; }
     for (i = 0; i < 10; i++) {
-        if (pnl_113c[i]) { delete pnl_113c[i]; pnl_113c[i] = 0; }
+        if (pnl_113c[i]) { VDELETE(pnl_113c[i]); pnl_113c[i] = 0; }
     }
-    if (pnl_1178) { delete pnl_1178; pnl_1178 = 0; }
-    if (pnl_1174) { delete pnl_1174; pnl_1174 = 0; }
-    if (pnl_1170) { delete pnl_1170; pnl_1170 = 0; }
-    if (pnl_116c) { delete pnl_116c; pnl_116c = 0; }
-    if (pnl_1168) { delete pnl_1168; pnl_1168 = 0; }
-    if (pnl_1164) { delete pnl_1164; pnl_1164 = 0; }
-    if (ovl_11a0) { delete ovl_11a0; ovl_11a0 = 0; }
-    if (pnl_11a8) { delete pnl_11a8; pnl_11a8 = 0; }
+    if (pnl_1178) { VDELETE(pnl_1178); pnl_1178 = 0; }
+    if (pnl_1174) { VDELETE(pnl_1174); pnl_1174 = 0; }
+    if (pnl_1170) { VDELETE(pnl_1170); pnl_1170 = 0; }
+    if (pnl_116c) { VDELETE(pnl_116c); pnl_116c = 0; }
+    if (pnl_1168) { VDELETE(pnl_1168); pnl_1168 = 0; }
+    if (pnl_1164) { VDELETE(pnl_1164); pnl_1164 = 0; }
+    if (ovl_11a0) { VDELETE(ovl_11a0); ovl_11a0 = 0; }
+    if (pnl_11a8) { VDELETE(pnl_11a8); pnl_11a8 = 0; }
     if (pnl_1108) Destroy_4A2120(&pnl_1108);
     delete shape_110c;
     if (pnl_1118) Destroy_4A2120(&pnl_1118);
@@ -1807,8 +1808,8 @@ C_scr_game_4D9B10::~C_scr_game_4D9B10()
     if (pnl_10fc) Destroy_4A2120(&pnl_10fc);
     if (pnl_1100) Destroy_4A2120(&pnl_1100);
     if (pnl_1104) Destroy_4A2120(&pnl_1104);
-    if (view_1064) { delete view_1064; view_1064 = 0; }
-    if (map_1068) { delete map_1068; map_1068 = 0; }
+    if (view_1064) { VDELETE(view_1064); view_1064 = 0; }
+    if (map_1068) { VDELETE(map_1068); map_1068 = 0; }
 }
 
 // 0x4DA260 — re-apply the command buttons' help strings (after a language or
