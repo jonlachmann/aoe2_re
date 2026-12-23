@@ -69,7 +69,6 @@ class T4EE340Svcs;
 class T4A2280Node;
 class TDrawArea;
 class TShape;
-class T4A2F90Shape;
 class T4A3A50Shape;
 // vtable 0x6251E4 (was C_vt6251E4)
 class TRIBE_Screen_Main_Menu {

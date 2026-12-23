@@ -3672,23 +3672,20 @@ int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char e
 #endif
 }
 
-// 2026-12-23 wave 12 (blk 254 -> 122): blind rewrite. No behaviour difference between the old body and the original.
+// 2026-12-23 wave 12 (blk 254 -> 122 -> 92): blind rewrite. No behaviour difference between the old body and the original.
 // The four dead stores to [ebp-0x2c] (no volatile any more) are one variable tested through an inline helper whose arms
 // all return 0: the tests go only after register allocation, as in 0x4C56B0. Helper, name and `cnt = 1` are a guess, only
 // the four values are in the binary. The edge byte is widened to an int before the 0xff test (`int m`), which gives the
 // mask loop and the blend calls; the phase is a local computed before `if (found)`.
 // `stack` is not initialised: with no neighbour of a higher priority the original also reads two unset entries.
 // Left:
-// - The dedupe loop is NOT the original's spelling. The original is
-//       for (int j = i + 1; j < cnt; j++)
-//           if (out[i] == out[j]) { if (j < cnt - 1) out[j] = out[cnt - 1]; cnt--; j--; }
-//   (its dec/inc pairs are in the code). Written so, this body scores 342: `cnt` (prio 89) takes edx for all of part 2
-//   and `kind` (prio 42) loses ebx. With the priorities forced (kind 60, cnt 20, neighbour table pointer 95) the same
-//   source scores 136 and every other single change to it is worse or equal, so what is missing is something that
-//   lowers cnt and raises kind.
-// - bt: the original loads the int and masks it (`mov ebx,[eax]; and ebx,0xff`). `(unsigned char)(stack[best] & 0xff)`
-//   gives that code, but 125 here (134 against 136 in the forced build).
-// - `n = 2 - n` goes through eax in the original; data is added up in ecx.
+// - The dedupe loop. The original keeps `cnt` in edx inside the inner loop, &out[cnt - 1] in memory, and counts cnt down
+//   before j. Written that way (`out[j] = out[cnt - 1]; cnt--; j--;`), or with cnt-- before j-- in each arm, `cnt` takes
+//   edx for all of part 2 and `kind` loses ebx (blk 262 and up). With `j--` in both arms the rest of part 2 is exact.
+//   10,000 combinations of loop, test and tail spellings give nothing between the two.
+// - bt: the original loads the int and masks it (`mov ebx,[eax]; and ebx,0xff`); `stack[best] & 0xff` gives that code
+//   but costs the registers of part 2.
+// - One operand order (`[edx+eax]`) where the data offset is read, and the order of the stack slots.
 static inline int OffMap_5D8B30(int v)
 {
     if (v != 0) {
@@ -3734,15 +3731,18 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                     bt = map->terrains[bt].replacement_14c;
                 if (bt != t && map->terrains[bt].prio >= prio) {
                     int key = (map->terrains[bt].prio << 8) + bt;
-                    int j;
-                    for (j = 0; j < n; j++)
-                        if (stack[j] == key)
-                            goto next;
-                    stack[n++] = key;
+                    int found = 0;
+                    for (int j = 0; j < n; j++) {
+                        if (stack[j] == key) {
+                            found = 1;
+                            break;
+                        }
+                    }
+                    if (!found)
+                        stack[n++] = key;
                 }
             } else
                 heights[k] = 0;
-        next:;
         }
         if (n < 1)
             n = 2 - n;
@@ -3755,8 +3755,8 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                     best = j;
                 }
             }
-            int bt = (unsigned char)stack[best];
             int bits = 0;
+            int bt = (unsigned char)stack[best];
             for (int k = 0; k < 8; k++) {
                 int nx = g_terrain_neighbours_65e4d8[k].dx + c;
                 int ny = g_terrain_neighbours_65e4d8[k].dy + r;
@@ -3804,7 +3804,8 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             frame = Frame_5DA280(terrain, 0, c, r);
         } else
             frame = 0;
-        unsigned char* data = (unsigned char*)src->slp_0c + *(int*)(src->slp_0c + src->rows_10[frame].malloced_00);
+        unsigned char* data = (unsigned char*)src->slp_0c;
+        data += *(int*)(data + src->rows_10[frame].malloced_00);
         int kind = -1;
         cnt = 0;
         if (g_terrain_draw_mode_65e3c0 >= 2) {
@@ -3849,14 +3850,14 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                 case 16: kind = 0; Elev_5DC270(heights, out, &cnt); break;
             }
             for (int i = 0; i < cnt - 1; i++) {
-                int j = i + 1;
-                while (j < cnt) {
+                for (int j = i + 1; j < cnt; j++) {
                     if (out[i] == out[j]) {
                         if (j < cnt - 1)
-                            out[j] = out[cnt - 1];
+                            out[j--] = out[cnt - 1];
+                        else
+                            j--;
                         cnt--;
-                    } else
-                        j++;
+                    }
                 }
             }
         }

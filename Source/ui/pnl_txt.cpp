@@ -384,15 +384,6 @@ struct R4BA410 { int l, t, r, b; };
 // Each line is copied into a 0x100 buffer and fed to 0x4BA6E0, then appended
 // through 0x4BD000 (a3: indexed by the running counter) or 0x4BCF90. The last
 // line goes out unbuffered; restore the font and release the DC.
-// WIP: control flow, frame size, stack contents and every call match; VC6 picks
-// a rotated register set (orig: s=esi p=edi i=ebx prev=ebp, timeGetTime cached
-// in ebx; ours: s=ebp p=esi i=edi prev=ebx) and a different slot order for the
-// spilled locals. Declaration order, scoping, for/while, text copies, nested
-// early-out and brk/i splitting do not move it.
-// timeGetTime now goes through the dllimport prototype: the original caches
-// the IAT slot in ebx (mov ebx,[__imp_timeGetTime]; call ebx), ours caches it
-// in edi under the same rotation. `?: - 10` gives add -10 vs orig sub 10, but
-// the if/else form worsens the allocation (batch 12).
 struct T4BA810Metrics {           // TEXTMETRICA (0x38 bytes)
     int l[11];
     unsigned char ch[4];
@@ -685,13 +676,13 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
 // 0x4BA530 (pnl_txt) — bind an optional source at +0x148 and its value at +0x14C;
 // when the source exists, cache its result at +0x180 and notify slot +0x0C.
 MATCH_FUNC(0x4BA530)
-void TTextPanel::SetScrollbar_4BA530(S5C07A0* a1, int a2)
+void TTextPanel::SetScrollbar_4BA530(TPanel* a1, int a2)
 {
     scrollbar_148 = (TPanel*)a1;
     field_14c = a2;
     if (a1)
     {
-        field_180 = a1->Get_5C07A0();
+        field_180 = a1->GetWidth_5C07A0();
         this->SetPosSize_0C(x_0c, y_10, width_14, height_18);
     }
 }
@@ -852,16 +843,12 @@ int TInputPanel::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
 
 #define I32(o) (*(int*)((char*)this + o))
 #pragma intrinsic(memset)
-// 2026-12-23 wave 12 (98 -> 53), rewritten from the assembly: the newline exit of the first loop is written out at
-// both tests (the compiler merges them), the walk back has its own cursor `q`, `width + 1` is spelled out at every
-// measurement and the -10 sits in both arms. Frame slots match now.
-// Left: hdc and `j` are in ebp and the cached SelectObject in esi in the original; ours has ebx, ebx and ebp
-// (`xor esi,esi` lives on to the a2 test). prioscan: hdc coloured last gives 39. ~9000 more bodies (declaration
-// order, zero order, exits, separate `i` for the second loop, dllimport GDI calls): nothing below 53.
+// `i` counts the characters of the line in all three loops and is the length copied out. The class test is one
+// condition over the six (class, next class) pairs in this order: with the pairs grouped by class the
+// compiler does not merge the `== 1` test into the `== 2` one.
 extern "C" __declspec(dllimport) int __stdcall SelectObject(PTRINT dc, PTRINT obj);
-// 2026-12-23 wave 12 (53, unchanged): 1587 joint bodies (measure and break-test inlines, font select, dbcs, hdc and
-// walk-back loop forms): nothing below 53.
-WIP_FUNC(0x4BA810)
+extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(PTRINT dc, void* tm);
+MATCH_FUNC(0x4BA810)
 int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
 {
     int t0 = (int)timeGetTime();
@@ -884,14 +871,14 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     char ownDC = 0;
     PTRINT hdc = ((TDrawArea*)render_area_20)->GetDC_45FE50("pnl_txt::word_wrap_append");
     if (hdc == 0) {
-        hdc = (PTRINT)g_iat_GetDC_61C2B0(0);
+        hdc = (PTRINT)GetDC(0);
         if (hdc == 0)
             return 0;
         ownDC = 1;
     }
     int oldFont = SelectObject(hdc, font_108);
     T4BA810Metrics tm;
-    g_iat_GetTextMetricsA_61C0A0(hdc, &tm);
+    GetTextMetricsA(hdc, &tm);
     int dbcs = tm.charset == 0x80;
     if (a2) {
         if (field_1a4)
@@ -903,44 +890,37 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     int size[2];
     char buf[0x100];
     short n;
-    short i;
-    int nl;
-    int cr;
-    int hasCR;
+    short i;          // characters on the current line
+    short best;
     short len;
-    short j;
     char* prev;
     char* p;
-    char* q;
     while (1) {
-        i = 0;
-        nl = 0;
-        cr = 0;
-        hasCR = 0;
         n = mbslen_5FF6C5(s);
+        int nl = 0;
+        int cr = 0;
+        int hasCR = 0;
         p = s;
-        if (*p == '\n') {
-            n = 0;
+        if (*s == '\n') {
+            i = 0;
             nl = 1;
-            goto copy;
-        }
-        {
+        } else {
             i = 1;
             len = mbsinc_5FF5E6(s) - s;
             if (len > 0x100)
                 size[0] = width + 1;
             else
-                g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
+                GetTextExtentPoint32A((void*)hdc, s, len, size);
             prev = 0;
             while (i <= n && size[0] >= 0 && size[0] < width) {
                 if (*p == '\n') {
                     nl = 1;
-                    n = --i;
+                    i--;
                     if (prev != 0 && *prev == '\r') {
                         cr = 1;
-                        n = --i;
+                        i--;
                     }
-                    goto copy;
+                    break;
                 }
                 if (*p == '\r')
                     hasCR = 1;
@@ -949,12 +929,12 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
                 i++;
                 if (*p == '\n') {
                     nl = 1;
-                    n = --i;
+                    i--;
                     if (prev != 0 && *prev == '\r') {
                         cr = 1;
-                        n = --i;
+                        i--;
                     }
-                    goto copy;
+                    break;
                 }
                 if (*p == '\r')
                     hasCR = 1;
@@ -962,58 +942,52 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
                 if (len > 0x100)
                     size[0] = width + 1;
                 else
-                    g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
+                    GetTextExtentPoint32A((void*)hdc, s, len, size);
             }
-            len = strlen(s);
-            if (len > 0x100)
-                size[0] = width + 1;
-            else
-                g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
-            if (size[0] >= 0 && size[0] <= width)
-                break;
-            p = s;
-            i = 1;
-            for (j = 1; j < n; j++) {
-                len = mbsinc_5FF5E6(p) - s;
+            if (!nl) {
+                len = strlen(s);
                 if (len > 0x100)
                     size[0] = width + 1;
                 else
-                    g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
-                if (size[0] < 0 || size[0] > width)
+                    GetTextExtentPoint32A((void*)hdc, s, len, size);
+                if (size[0] >= 0 && size[0] <= width)
                     break;
-                i = j - 1;
-                p = mbsinc_5FF5E6(p);
-            }
-            q = p;
-            if (j > 1) {
-                n = j;
-                do {
-                    char* next = q;
-                    q = mbsdec_5FF5FD(s, q);
-                    n--;
+                p = s;
+                i = 1;
+                best = 1;
+                for (; i < n; i++) {
+                    len = mbsinc_5FF5E6(p) - s;
+                    if (len > 0x100)
+                        size[0] = width + 1;
+                    else
+                        GetTextExtentPoint32A((void*)hdc, s, len, size);
+                    if (size[0] < 0 || size[0] > width)
+                        break;
+                    best = i - 1;
+                    p = mbsinc_5FF5E6(p);
+                }
+                while (i > 1) {
+                    char* next = p;
+                    p = mbsdec_5FF5FD(s, p);
+                    i--;
                     if (dbcs) {
-                        int k1 = CharClass_4BA580(q);
+                        int k1 = CharClass_4BA580(p);
                         int k2 = CharClass_4BA580(next);
                         if (k1 == 0 && k2 == 0) {
-                            if (ismbcspace_5FD716((unsigned char)*q))
+                            if (ismbcspace_5FD716((unsigned char)*p))
                                 goto copy;
-                        } else if (k1 == 2 && (k2 == k1 || k2 == 0))
+                        } else if ((k1 == 2 && k2 == 2) || (k1 == 1 && k2 == 1) || (k1 == 0 && k2 == 2)
+                                   || (k1 == 2 && k2 == 0) || (k1 == 1 && k2 == 0) || (k1 == 0 && k2 == 1))
                             goto copy;
-                        else if (k1 == 1 && (k2 == k1 || k2 == 0))
-                            goto copy;
-                        else if (k1 == 0 && (k2 == 2 || k2 == 1))
-                            goto copy;
-                    } else if (ismbcspace_5FD716((unsigned char)*q))
+                    } else if (ismbcspace_5FD716((unsigned char)*p))
                         goto copy;
-                } while (n > 1);
+                }
+                i = best;
             }
-            n = i;
-            goto copy;
         }
-    copy: {
-        int k = n;
+    copy:
         memset(buf, 0, sizeof(buf));
-        mbsncpy_5FF645(buf, s, k);
+        mbsncpy_5FF645(buf, s, i);
         if (cr)
             mbscat_5FF710(buf, g_str_x_64DB20);
         if (nl)
@@ -1024,15 +998,15 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
                     *c = ' ';
         }
         int t = (int)timeGetTime();
-        PTRINT r = SliceStyleRuns_4BA6E0(a1, s, k, (PTRINT)a2, offset);
+        PTRINT r = SliceStyleRuns_4BA6E0(a1, s, i, (PTRINT)a2, offset);
         g_wrap_time_sum_73F360 += (int)timeGetTime() - t;
         if (a3) {
             ((TListPanel*)this)->InsertLineText_4BD000(cnt, (PTRINT)buf, 0, r);
             cnt++;
         } else
             ((TListPanel*)this)->AddLine_4BCF90((PTRINT)buf, 0, r);
-        s = mbsninc_5FD7A5(s, k);
-        offset += k;
+        s = mbsninc_5FD7A5(s, i);
+        offset += i;
         if (cr) {
             s = mbsinc_5FF5E6(s);
             offset++;
@@ -1041,7 +1015,6 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
             s = mbsinc_5FF5E6(s);
             offset++;
         }
-    }
     }
     int t = (int)timeGetTime();
     PTRINT r = SliceStyleRuns_4BA6E0(a1, s, n, (PTRINT)a2, offset);
@@ -1052,7 +1025,7 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
         ((TListPanel*)this)->AddLine_4BCF90((PTRINT)s, 0, r);
     SelectObject(hdc, oldFont);
     if (ownDC)
-        g_iat_ReleaseDC_61C2B4(0, (void*)hdc);
+        ReleaseDC(0, (void*)hdc);
     else
         ((TDrawArea*)render_area_20)->ReleaseDC_45FEA0("pnl_txt::word_wrap_append");
     g_wrap_time_73F35C = (int)timeGetTime() - t0;

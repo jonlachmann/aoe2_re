@@ -147,7 +147,6 @@ extern "C" int __cdecl _findnext(long h, T4EF220Find* fd);
 typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
 
-#include "sim/C_cluster_5B4530.hpp"   // folded: T4EF220App
 
 static inline int Usable_4EF220(T6251Ctl* c)
 {

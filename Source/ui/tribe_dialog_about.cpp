@@ -58,8 +58,6 @@ public:
     int Setup_4B8040(void* area, void* parent, int x, int y, int w, int h, char* name,
                      int id, int a9, int a10);
     void M_4B81A0(int a1, int a2);
-    int GetX_47DA00();
-    int GetWidth_5C07A0();
 };
 #include "types/game/C_cluster_421880.h"
 class B446EA0_4B0F30 {

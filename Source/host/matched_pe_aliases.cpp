@@ -56,6 +56,9 @@ public:
 #include "sim/S567BC0.hpp"          // S567BC0 / S567BD0
 
 #include "ui/C_pnl_btn.hpp"
+#include "ui/T4A3DE0Button.hpp"
+#include "ui/C_pnl_pic.hpp"
+#include "ui/pnl_pic_tribe_screen_main_menu_shared.hpp"   // T6251Pic
 #include "ui/C_pnl_lst.hpp"           // TListPanel
 
 
@@ -233,6 +236,17 @@ PTRINT T49F650Key::Get_4A2060()
 
 PTRINT TPnlInpParent49F620::GetY_49F620()
 { return ((TPanel*)this)->y_10; }
+
+// The exe folds the getters and setters of equal offsets into one body, written on another class
+// whose fields are elsewhere natively.
+int TPanel::GetX_47DA00() { return x_0c; }
+PTRINT TPanel::GetY_49F620() { return y_10; }
+int TPanel::GetWidth_5C07A0() { return width_14; }
+int TPanel::GetHeight_5C05A0() { return height_18; }
+int T6251Pic::GetX_47DA00() { return x_0c; }
+int T6251Pic::Get_5C07A0() { return width_14; }
+void TButtonPanel::SetInt_5AED50(int v) { drawMode_14c = v; }
+void T4A3DE0Button::SetInt_5AED50(int v) { ((TButtonPanel*)this)->drawMode_14c = v; }
 
 void T4A08C0::Other_4A08C0(int a1)
 { ((TPanel*)this)->TPanel::Hook_4A08C0(a1); }

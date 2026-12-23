@@ -267,6 +267,7 @@ static char Narrow(unsigned c)
 
 extern "C" int LoadStringA(int module, unsigned id, char* out, int n)
 {
+    id &= 0xffff;   // Windows uses the low word only; the campaign texts have ids above it
     unsigned lib = (unsigned)(module - FIRST_LIB);
     if (lib >= g_libs.size() || n <= 0)
         return 0;

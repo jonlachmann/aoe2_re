@@ -919,7 +919,7 @@ void TEditPanel::Draw_4B4030()
     if (stock_object_10C && active_6c && have_focus_78)
     {
         unsigned char c = (unsigned char)GetNearestPaletteIndex(
-            ((int*)render_area_20->DrawSystem_0)[2], field_114[5]);
+            ((PTRINT*)render_area_20->DrawSystem_0)[2], field_114[5]);
         render_area_20->Fill_460180(clip_rect_24, c);
     }
     else if (parent_40)
