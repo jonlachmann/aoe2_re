@@ -706,60 +706,38 @@ int C_cluster_483790::MarkCell_484A30(int level, int x, int y, float px, float p
 
 // 0x484BE0 — 1 when any occupied level-0 cell under (level, x, y) lies within
 // maxd of (px, py) after subtracting radius r.
-// WIP (400 vs 405): loop body matches; setup differs. The original has this in
-// edx, i in edi, y1 in ebx and spills a dead size+y0 temp into the level slot;
-// ours swaps eax/edx and ebx/edi. Tried y0-first order, x/y <<= level on the
-// params, `<` bounds, a yEnd temp, inline 1<<level.
-// w8: `int j = size + y0` / `level = size + y0` for the dead store: removed by
-// VC6, no change.
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W11-2: `int j = size + y0; y1 = j - 1` and `level = size + y0`: store still removed
-// (62). The orig's dead store is a spill of a CSE temp into the level slot.
-// blk-near 2026-12-18: 4 tries + guided_search (no improvement), best blk 34 (baseline), no drop.
-// Tried declare i/j before loops (34), reorder x0/y0 before size (40), reorder y0 before x0 after size (38),
-// split combined bounds check into four early-return ifs (34); guided_search 34 -> 34.
-// 2026-12-21 (34 -> 33, guided_search --prio): x0 defined before size. prioscan: forcing size
-// 100 -> 69 with i 20 -> 42 gives blk 9 (size alone 79: 17); size must lose eax to x.
-// wave 7 2026-12-22 (33 -> 27, D6 unnamex): x0, x1 and y1 un-named (the bounds written in the loop
-// tests). Left: the entry registers (this/x in edx/eax vs eax/edx), the original's `size + y0` temp
-// spilled into the level slot before `lea ebx,[ecx-1]`; a `j = size + y0` first def: 33/34.
-// Then `maxd = (float)(maxd + 0.5f)` for `maxd += 0.5f` (E6 compound.py): 27 -> 25 (px/py too: 25).
-// 2026-12-23 wave 11 (25 -> 5): no named size: both last-cell bounds are locals written out with
-// `1 << level` (that gives the original's registers and its size + y0 temp). Left: order only. The
-// original shifts y before x and copies i before computing x1; 11000 orders of these definitions: 5.
-WIP_FUNC(0x484BE0)
-char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float py,
-                                      float r, float maxd)
+// MATCH (2026-12-23): no named size; y0 is defined before x1, y1 is written out from y (its `size + y0` temp is the
+// dead spill into the level slot), and an empty cell is skipped with `continue`.
+MATCH_FUNC(0x484BE0)
+char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float py, float r, float maxd)
 {
-    if ((minXb >> level) > x || (minYb >> level) > y
-        || (maxXb >> level) < x || (maxYb >> level) < y)
+    if ((minXb >> level) > x || (minYb >> level) > y || (maxXb >> level) < x || (maxYb >> level) < y)
         return 0;
-    maxd = (float)(maxd + 0.5f);
+    maxd += 0.5f;
     px -= 0.5f;
     py -= 0.5f;
-    int x1 = (1 << level) + (x << level) - 1;
     int y0 = y << level;
+    int x1 = (1 << level) + (x << level) - 1;
     int y1 = (1 << level) + (y << level) - 1;
-    for (int i = x << level; i <= x1; i++) {
+    for (int i = (x << level); i <= x1; i++) {
         for (int j = y0; j <= y1; j++) {
-            if (levels[0][i][j].a) {
-                float dx = (float)i - px;
-                if (dx < 0.0f) dx = -dx;
-                if (dx > r) dx -= r; else dx = 0.0f;
-                if (dx <= maxd) {
-                    float dy = (float)j - py;
-                    if (dy < 0.0f) dy = -dy;
-                    if (dy > r) dy -= r; else dy = 0.0f;
-                    if (dy <= maxd) {
-                        dx = sqrt(dy * dy + dx * dx);
-                        if (dx <= maxd)
-                            return 1;
-                    }
+            if (!levels[0][i][j].a)
+                continue;
+            float dx = (float)i - px;
+            if (dx < 0.0f) dx = -dx;
+            if (dx > r) dx -= r; else dx = 0.0f;
+            if (dx <= maxd) {
+                float dy = (float)j - py;
+                if (dy < 0.0f) dy = -dy;
+                if (dy > r) dy -= r; else dy = 0.0f;
+                if (dy <= maxd) {
+                    dx = sqrt(dy * dy + dx * dx);
+                    if (dx <= maxd)
+                        return 1;
                 }
             }
         }
     }
-
     return 0;
 }
 
