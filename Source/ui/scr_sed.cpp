@@ -9683,8 +9683,8 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // MATCH 2026-12-23 (wave 11): the name chain is a plain if/else-if with a final `else id = 0;` and one `if (id ==
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
-// SymPad: 13 enumerators (1, 4, 12, 13 match) since the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
+// SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
+enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

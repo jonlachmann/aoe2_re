@@ -4,6 +4,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "ptrint.h"
 
 // Object at +0x18 is a COM interface (IDirectDraw-shaped): slots are
 // __stdcall with an explicit this, called through lpVtbl.
@@ -58,7 +59,7 @@ struct T45DFObjVtbl {
     int (__stdcall *CreatePalette)(T45DFObj* self, int flags, PaletteEntry* pe, T45DFPal** out, void* outer); // +0x14
     int (__stdcall *CreateSurface)(T45DFObj* self, T45DFSurfDesc* sd, T45DFSurf** out, void* outer); // +0x18
     void* DuplicateSurface;       // +0x1C
-    int (__stdcall *EnumDisplayModes)(T45DFObj* self, int a1, int a2, void* ctx, int cb); // +0x20
+    int (__stdcall *EnumDisplayModes)(T45DFObj* self, int a1, int a2, void* ctx, PTRINT cb); // +0x20
     void* EnumSurfaces;           // +0x24
     void* FlipToGDISurface;       // +0x28
     int (__stdcall *GetCaps)(T45DFObj* self, T45DFCaps* hw, T45DFCaps* hel); // +0x2C
@@ -103,26 +104,12 @@ struct T45DFClipVtbl {
 };
 struct T45DFClip { T45DFClipVtbl* lpVtbl; };
 
-// The 0x208 screen/state object built by 0x45EAE0 (ctor 0x45F8E0; the
-// five-argument mode call 0x45FB60 is matched in free_gfx.cpp).
-class S_45FB60 {
-public:
-    char pad_00[0x3c];
-    void* Surface_3C;               // +0x3C back-buffer surface
-    char pad_40[0xf4 - 0x40];
-    int Restored_F4;                 // +0xF4 draw-area active flag (cleared by Clear_45EA60)
-    char pad_f8[0x208 - 0xf8];
-    S_45FB60(char* name, int a2);
-    char Restore_45FC30();
-    int M_45FB60(int a1, int a2, int a3, int a4, int a5);
-    void SetSize_45FED0(int w, int h, int extra);   // 0x45FED0 (TDrawArea::SetSize)
-    ~S_45FB60();                              // 0x45FA20
-};
+#include "gfx/TDrawArea.hpp"   // folded: S_45FB60
 
 // +0x14 list node of draw areas: {area, ?, next}.
 struct T45DFNode {
-    S_45FB60* area;               // +0x00
-    int field_04;                 // +0x04
+    TDrawArea* area;               // +0x00
+    T45DFNode* prev;              // +0x04
     T45DFNode* next;              // +0x08
 };
 
@@ -132,8 +119,8 @@ public:
     void* hinst_00;               // +0x00 hinstance
     void* hwnd_04;               // +0x04 hwnd
     void* gdi_pal_08;               // +0x08 GDI palette (or 0)
-    S_45FB60* back_area_0c;       // +0x0C "Back Buffer" draw area (0x45EAE0)
-    S_45FB60* primary_area_10;    // +0x10 "Primary Surface" draw area (DirectDraw only)
+    TDrawArea* back_area_0c;       // +0x0C "Back Buffer" draw area (0x45EAE0)
+    TDrawArea* primary_area_10;    // +0x10 "Primary Surface" draw area (DirectDraw only)
     T45DFNode* areas_14;          // +0x14 draw-area list
     T45DFObj* ddraw_18;           // +0x18 IDirectDraw
     T45DFSurf* primary_1c;          // +0x1C primary surface
@@ -215,7 +202,8 @@ public:
     char pad_08[0x0c - 0x08];
     TDrawArea* back_area_0c;           // +0x0C receiver
     TDrawArea* primary_area_10;           // +0x10 optional receiver
-    char pad_14[0x2c - 0x14];
+    void* pad_14[5];
+    int pad_28;
     int width_2c;                   // +0x2C pair A
     int height_30;                   // +0x30 pair B
     char pad_34[0x3c - 0x34];       // +0x34..+0x3C

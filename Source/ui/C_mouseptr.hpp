@@ -33,11 +33,12 @@ struct TMPSurf { TMPSurfVtbl* lpVtbl; };
 struct TMousePtrSysInner {
     char pad_00[4];
     void* hwnd_4;                 // +0x04 main window
-    char pad_08[0x10 - 0x08];
+    void* pad_08[2];
     TDrawArea* draw_area_10;          // +0x10 primary draw area
-    char pad_14[0x1c - 0x14];
+    void* pad_14[2];
     TMPSurf* surface_1c;            // +0x1C primary surface
-    char pad_20[0x2c - 0x20];
+    void* pad_20[2];
+    int pad_28;
     int width_2c;                 // +0x2C screen width
     int height_30;                // +0x30 screen height
     char pad_34[0x3c - 0x34];

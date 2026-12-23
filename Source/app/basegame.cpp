@@ -1051,7 +1051,6 @@ extern int g_664540;
 // NOTE: in a standalone one-function scratch TU this exact body cross-jumps the
 // two Translate/Dispatch tails (240 vs 243 bytes); it only matches in this TU
 // (presumably the in-TU T41B0::M_42D210 body / TU context), so keep it here.
-#ifndef MATCHED_NATIVE
 struct TMsg41CF70 {
     void* hwnd;
     unsigned message;
@@ -1061,7 +1060,6 @@ struct TMsg41CF70 {
     int ptx;
     int pty;
 };
-#endif
 
 // Host-side pointer helpers used by the WIP bring-up bodies. The native build
 // keeps the 32-bit guest field offsets, so scalar store/gather helpers are
@@ -1256,7 +1254,6 @@ extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(int dc, TTextMetr
 // pair fields and the four-argument method are needed by 0x420D10.
 #include "gfx/C_cluster_45DF20.hpp"   // S45EDE0 (display device view)
 
-#ifndef MATCHED_NATIVE
 
 // 0x420E40 — palette message: a plain device forwards to 0x45EE80 after an
 // InvalidateRect; else realize the current panel's (or the +0x34) palette on
@@ -1267,7 +1264,6 @@ class T420E40Panel { public: void* Pal_4A3CE0(); };
 // (0x460180(0, 0)) and the +0x68 device (0x45EF10(0)).
 class T420F20Area { public: void Fill_460180(int a1, int a2); };
 
-#endif
 
 // 0x422340's 0x208 screen/state object: the ctor at 0x45F8E0 and the two
 // member calls at 0x45FB60/0x45FA20 are still lifted, so this TU models the
@@ -1354,11 +1350,8 @@ extern int g_last_tick_664550;                  // last accepted tick stamp (0xF
 // cursor object (0x48B5B0 when 0x48A870 reports it active, else 0x48B000(0))
 // if +0x74 is set and +0x1F8 clear; unpack the message (0x41F780), forward
 // it to slot +0x114 and run slot +0xD0. Always returns 1.
-#ifndef MATCHED_NATIVE
 #include "types/ui/C_cluster_48ACF0.h"
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4206A0 — key message: latch the key, repeat count and the Ctrl/Alt/Shift
 // states; Alt+Alt/Space/F10 on our window is eaten while not minimized
 // (option +0x894); Esc on the named top panel returns to the capture panel
@@ -1391,7 +1384,6 @@ public:
     virtual void s68(); virtual void HandleMouse_114();
     virtual int Key_118(int key, int count, int ctrl, int alt, int shift);   // +0x118
 };
-#endif
 
 // 0x4208F0 — WM_PAINT/frame body (returns BOOL, four ignored-ish args; a1 is
 // the hwnd for the final InvalidateRect). State 1 only validates. Otherwise
@@ -1402,9 +1394,8 @@ public:
 // (slot 2), runs the once-a-second slot 80/82 hooks, flips (slot 3), and on
 // the 0x6645AC cursor-change flag re-applies the pointer/class cursor.
 // ---- 0x4208F0 paint/frame handler ----------------------------------------
-#ifndef MATCHED_NATIVE
 class T4208F0Upd { public: void M_5204C0(); void Set_520500(); };   // +0x80 child of 0x6645C4
-class T4208F0Ptr { public: void Erase_48B300(); void Draw_48B000(int a1); void Reattach_48A670(int a1); void Enable_48B4F0(); };   // +0x1E8 mouse pointer
+class T4208F0Ptr { public: void Erase_48B300(); void Draw_48B000(int a1); void Reattach_48A670(PTRINT a1); void Enable_48B4F0(); };   // +0x1E8 mouse pointer
 class TDDSurf4208F0 {
 public:
     virtual void __stdcall Vt_00(); virtual void __stdcall Vt_01(); virtual void __stdcall Vt_02();
@@ -1424,6 +1415,7 @@ public:
     virtual void Vt_11(); virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14();
     virtual void Vt_15();
 };
+#ifndef MATCHED_NATIVE
 
 #endif
 
@@ -1642,8 +1634,6 @@ static int WinTime() { return g_iat_timeGetTime_61C3C8 != 0 ? (int)g_iat_timeGet
 // call on the left (that is what caches the IAT slot in ebp and spills hwnd),
 // and the shared single epilogue only appears when compiled in this full TU
 // (a one-function scratch TU clones the EH epilogue into every return).
-// MATCHED_NATIVE keeps the earlier host body below.
-#ifndef MATCHED_NATIVE
 class T461CE0 { public: void Snapshot_461CE0(int a1, int a2); };
 class TDraw41FA {
 public:
@@ -1662,7 +1652,6 @@ public:
 };
 class T48A610w { public: void Detach_48A610(); };
 
-#endif
 
 #include "engine-late/C_vt62D238.hpp"
 
@@ -2467,11 +2456,12 @@ int RGE_Base_Game::GetError_41C8F0()
     return this->errorCode_60;
 }
 
+extern char g_string_buf_664308[0x200];
 MATCH_FUNC(0x41C900)
 char* RGE_Base_Game::GetStringStatic_41C900(int id)
 {
-    GetString_41C920(id, (char*)0x664308, 0x200);
-    return (char*)0x664308;
+    GetString_41C920(id, g_string_buf_664308, 0x200);
+    return g_string_buf_664308;
 }
 
 MATCH_FUNC(0x41C920)
@@ -2538,7 +2528,7 @@ T41CB00Saved* RGE_Base_Game::LoadGame_41CB00(char* name, int a2)
     int c;
     char path[300];
     int fd;
-    sub_5FCE14(path, (char*)0x64d6a4, progInfo_24->dir_d44, name);
+    sub_5FCE14(path, (char*)"%s%s", progInfo_24->dir_d44, name);
     if (a2)
         fd = playerProfile_1C->OpenScenario_465070();
     else {
@@ -2573,7 +2563,7 @@ void* RGE_Base_Game::M_41CC10(char* name, int a2)
     int ver;
     char path[300];
     int fd;
-    sub_5FCE14(path, (char*)0x64d6a4, progInfo_24->dir_d44, name);
+    sub_5FCE14(path, (char*)"%s%s", progInfo_24->dir_d44, name);
     if (a2)
         fd = playerProfile_1C->OpenScenario_465070();
     else {
@@ -2695,7 +2685,6 @@ void RGE_Base_Game::M_41CF60()
 MATCH_FUNC(0x41CF70)
 int RGE_Base_Game::Run_41CF70()
 {
-#ifndef MATCHED_NATIVE
     TMsg41CF70 msg;
     msg.hwnd = 0; msg.message = 0; msg.wParam = 0; msg.lParam = 0;
     msg.time = 0; msg.ptx = 0; msg.pty = 0;
@@ -2728,61 +2717,6 @@ int RGE_Base_Game::Run_41CF70()
         else
             Idle_0D0();
     }
-#else
-    ++g_cvt_slot04_hits;
-    int (__stdcall *translate)(void*) =
-        *(int (__stdcall**)(void*))g_iat_TranslateMessage_61c2e0;
-    int (__stdcall *dispatch)(void*) =
-        *(int (__stdcall**)(void*))g_iat_DispatchMessageA_61c2dc;
-    int zero = 0;
-    int msg[7];
-    msg[0] = zero; msg[1] = zero; msg[2] = zero; msg[3] = zero;
-    msg[4] = zero; msg[5] = zero; msg[6] = zero;
-
-    while (1)
-    {
-        if (g_664544 != zero)
-            goto peek;
-        if (this->appActive_30 != zero)
-        {
-            int mode = this->gameMode_1D8;
-            if (mode == 4 || mode == 2)
-            {
-                void* obj = this->comm_1B0;
-                if (obj == 0)
-                    goto peek;
-                if (((T41B0*)obj)->IsPaused_42D210() == zero)
-                    goto peek;
-            }
-        }
-        if (!(*(int (__stdcall**)(void*, int, int, int))g_iat_GetMessageA_61c2e4)(
-                msg, 0, 0, 0))
-            return msg[2];
-        translate(msg);
-        dispatch(msg);
-        continue;
-
-    peek:
-        if ((*(int (__stdcall**)(void*, int, int, int, int))g_iat_PeekMessageA_61c2e8)(
-                msg, 0, 0, 0, 1) == 0)
-            goto idle;
-        if (*(int*)((char*)msg + 4) == 0x12)
-        {
-            if (g_6645c8 == zero)
-                return msg[2];
-            g_6645c8 = zero;
-        }
-        if (slot_051(msg) == 0)
-            continue;
-        translate(msg);
-        dispatch(msg);
-        continue;
-
-    idle:
-        Idle_0D0();
-        continue;
-    }
-#endif
 }
 
 // 0x41D070 (slot +0x78) — command-line option parse. Copies config +0x518
@@ -3036,7 +2970,7 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
 MATCH_FUNC(0x41DA70)
 int RGE_Base_Game::SetupPalette_41DA70()
 {
-    TPanelSystem* build = (TPanelSystem*)0x66ea48;
+    TPanelSystem* build = &g_panel_system_66ea48;
     int r = build->GetPalette_49FB60((progInfo_24->palette_66e), 0xc544, 1);
     palette_34 = r;
     return r != 0;
@@ -3072,7 +3006,7 @@ int RGE_Base_Game::SetupMouse_41DAA0()
     else
         arg0 = 0;
     T48A410* p = new T48A410(arg0);
-    *(int*)&this->mousePtr_1E8 = (int)(size_t)p;
+    *(PTRINT*)&this->mousePtr_1E8 = (PTRINT)p;
     if (p == 0)
         return 0;
     if (!p->M_48A6F0(this->customMouse_74, this->drawArea_6C,
@@ -3211,7 +3145,7 @@ int RGE_Base_Game::SetupComm_41DE50()
     ((S408650Nop*)p)->M_408650(this->field_1C0);
     ((TCommunications_Handler*)p)->M_4256A0(this->field_1C4);
     ((S408650Nop*)p)->M_408650(this->field_1B8);
-    *(int*)&g_comm_handler_664520 = (int)(size_t)p;
+    *(void**)&g_comm_handler_664520 = p;
 #ifdef MATCHED_NATIVE
     {
         int pop = 0;
@@ -3514,52 +3448,28 @@ int RGE_Base_Game::SetupMusic_41E2D0()
 MATCH_FUNC(0x41E4A0)
 int RGE_Base_Game::LoadShapes_41E4A0()
 {
-#ifdef MATCHED_NATIVE
-    // The guest stores the array pointer in the truncated dword at +0x7C; the
-    // lateral table only holds a 32-bit word, so the native path keeps the full
-    // host pointer in a side variable and mirrors the same zero-fill plus three
-    // 0x1C entries.
     this->shapeCount_78 = 3;
-    int* arr = (int*)calloc_5F8FF0(3, 4);
-    cv_e4a0_arr = arr;
-    this->shapes_7C = 0;
-    if (arr == 0)
-        return 0;
-    for (int i = 0; i < 3; i++)
-        arr[i] = 0;
-    {
-        T51E7F0* a = new T51E7F0(g_str_groupnum_shp_64D888, 0xc4e3);
-        arr[0] = (int)(size_t)a;
-        T51E7F0* b = new T51E7F0(g_str_waypoint_shp_64D878, 0xc4e4);
-        arr[1] = (int)(size_t)b;
-        T51E7F0* c = new T51E7F0(g_str_moveto_shp_64D86C, 0xc4e5);
-        arr[2] = (int)(size_t)c;
-    }
-    return 1;
-#else
-    this->shapeCount_78 = 3;
-    *(int*)&this->shapes_7C = (int)(size_t)calloc_5F8FF0(3, 4);
-    if (((int)this->shapes_7C) == 0)
+    *(PTRINT*)&this->shapes_7C = (PTRINT)calloc_5F8FF0(3, sizeof(void*));
+    if (((PTRINT)this->shapes_7C) == 0)
         return 0;
     {
         int i = 0;
         for (; i < this->shapeCount_78; i++)
-            *(int*)((char*)(size_t)((int)this->shapes_7C) + i * 4) = 0;
+            *(PTRINT*)((char*)((PTRINT)this->shapes_7C) + i * (int)sizeof(void*)) = 0;
     }
     {
         T51E7F0* a = new T51E7F0(g_str_groupnum_shp_64D888, 0xc4e3);
-        *(int*)((char*)(size_t)((int)this->shapes_7C)) = (int)(size_t)a;
+        *(PTRINT*)((char*)((PTRINT)this->shapes_7C)) = (PTRINT)a;
     }
     {
         T51E7F0* b = new T51E7F0(g_str_waypoint_shp_64D878, 0xc4e4);
-        *(int*)((char*)(size_t)((int)this->shapes_7C) + 4) = (int)(size_t)b;
+        *(PTRINT*)((char*)((PTRINT)this->shapes_7C) + sizeof(void*)) = (PTRINT)b;
     }
     {
         T51E7F0* c = new T51E7F0(g_str_moveto_shp_64D86C, 0xc4e5);
-        *(int*)((char*)(size_t)((int)this->shapes_7C) + 8) = (int)(size_t)c;
+        *(PTRINT*)((char*)((PTRINT)this->shapes_7C) + 2 * sizeof(void*)) = (PTRINT)c;
     }
     return 1;
-#endif
 }
 
 // 0x41E5D0 (slot +0xA8) — the sibling of 0x41E4A0: seed +0x88 to 3, allocate
@@ -3570,70 +3480,41 @@ int RGE_Base_Game::LoadShapes_41E4A0()
 MATCH_FUNC(0x41E5D0)
 int RGE_Base_Game::LoadSounds_41E5D0()
 {
-#ifdef MATCHED_NATIVE
     this->soundCount_88 = 3;
-    int* arr = (int*)calloc_5F8FF0(3, 4);
-    cv_e5d0_arr = arr;
-    this->sounds_8C = 0;
-    if (arr == 0)
-        return 0;
-    for (int i = 0; i < 3; i++)
-        arr[i] = 0;
-    {
-        T41E5D0Entry* a = new T41E5D0Entry(((int)this->soundSystem_80),
-                                           g_str_button1_wav_64D8B4, 0xc47c);
-        arr[0] = (int)(size_t)a;
-        T41E5D0Entry* b = new T41E5D0Entry(((int)this->soundSystem_80),
-                                           g_str_button2_wav_64D8A8, 0xc47d);
-        arr[1] = (int)(size_t)b;
-        T41E5D0Entry* c = new T41E5D0Entry(((int)this->soundSystem_80),
-                                           g_str_chatrcvd_wav_64D898, 0xc47e);
-        arr[2] = (int)(size_t)c;
-    }
-    for (int i = 0; i < 3; i++)
-    {
-        C_cluster_5207B0* e = (C_cluster_5207B0*)(size_t)arr[i];
-        if (e != 0)
-            e->M_5207B0(0, -1, 0);
-    }
-    return 1;
-#else
-    this->soundCount_88 = 3;
-    this->sounds_8C = (int)(size_t)calloc_5F8FF0(3, 4);
+    this->sounds_8C = (PTRINT)calloc_5F8FF0(3, sizeof(void*));
     if (this->sounds_8C == 0)
         return 0;
     {
         int i = 0;
         for (; i < this->soundCount_88; i++)
-            *(int*)((char*)(size_t)this->sounds_8C + i * 4) = 0;
+            *(PTRINT*)((char*)this->sounds_8C + i * (int)sizeof(void*)) = 0;
     }
     {
         T41E5D0Entry* a = new T41E5D0Entry(((int)this->soundSystem_80),
                                            g_str_button1_wav_64D8B4, 0xc47c);
-        *(int*)((char*)(size_t)this->sounds_8C) = (int)(size_t)a;
+        *(PTRINT*)((char*)this->sounds_8C) = (PTRINT)a;
     }
     {
         T41E5D0Entry* b = new T41E5D0Entry(((int)this->soundSystem_80),
                                            g_str_button2_wav_64D8A8, 0xc47d);
-        *(int*)((char*)(size_t)this->sounds_8C + 4) = (int)(size_t)b;
+        *(PTRINT*)((char*)this->sounds_8C + sizeof(void*)) = (PTRINT)b;
     }
     {
         T41E5D0Entry* c = new T41E5D0Entry(((int)this->soundSystem_80),
                                            g_str_chatrcvd_wav_64D898, 0xc47e);
-        *(int*)((char*)(size_t)this->sounds_8C + 8) = (int)(size_t)c;
+        *(PTRINT*)((char*)this->sounds_8C + 2 * sizeof(void*)) = (PTRINT)c;
     }
     {
         int i = 0;
         for (; i < this->soundCount_88; i++)
         {
-            C_cluster_5207B0* e = (C_cluster_5207B0*)(size_t)
-                *(int*)((char*)(size_t)this->sounds_8C + i * 4);
+            C_cluster_5207B0* e = (C_cluster_5207B0*)
+                *(PTRINT*)((char*)this->sounds_8C + i * (int)sizeof(void*));
             if (e != 0)
                 e->M_5207B0(0, -1, 0);
         }
     }
     return 1;
-#endif
 }
 
 MATCH_FUNC(0x41E760)
@@ -3793,7 +3674,7 @@ void RGE_Base_Game::Shutdown_41EB60()
     }
     ResetSounds();
     if (soundSystem_80) {
-        registry_1D4->WriteInt_4BDF50(1, (const char*)0x64d844,
+        registry_1D4->WriteInt_4BDF50(1, "Sound Volume",
                                            -((T41EB60Scr*)soundSystem_80)->Get_4A2060());
         T41EB60Scr* scr = (T41EB60Scr*)soundSystem_80;
         if (scr)
@@ -4186,19 +4067,19 @@ void* RGE_Base_Game::Font_41F6A0(int index)
 }
 
 MATCH_FUNC(0x41F6C0)
-int RGE_Base_Game::Shape_41F6C0(int index)
+PTRINT RGE_Base_Game::Shape_41F6C0(int index)
 {
-    int* p = this->shapes_7C;
+    PTRINT* p = this->shapes_7C;
     if (p == 0) { return 0; }
     return p[index];
 }
 
 MATCH_FUNC(0x41F6E0)
-int RGE_Base_Game::Sound_41F6E0(int i)
+PTRINT RGE_Base_Game::Sound_41F6E0(int i)
 {
     if (sounds_8C == 0 || i < 0 || i >= soundCount_88)
         return 0;
-    return ((int*)sounds_8C)[i];
+    return ((PTRINT*)sounds_8C)[i];
 }
 
 #pragma intrinsic(strcpy)
@@ -4380,15 +4261,13 @@ void RGE_Base_Game::SetCursor_41FAA0(int a1)
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x41FAC0)
-#ifndef MATCHED_NATIVE
 int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
 {
-    char* o = (char*)a1;
     int v17;
-    if (*(void**)(o + 0x80) != 0)
-        ((TButtonPanel*)*(void**)(o + 0x80))->RightDblClick_5C6880(hwnd, msg, wp, lp);
-    if (*(void**)(o + 0x84) != 0)
-        ((C_cluster_498F00*)*(void**)(o + 0x84))->HandleMessage_4998B0(hwnd, msg, wp, lp);
+    if (a1->soundSystem_80 != 0)
+        ((TButtonPanel*)a1->soundSystem_80)->RightDblClick_5C6880(hwnd, msg, wp, lp);
+    if (a1->music_84 != 0)
+        ((C_cluster_498F00*)a1->music_84)->HandleMessage_4998B0(hwnd, msg, wp, lp);
     v17 = 0;
     if (g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
     {
@@ -4403,68 +4282,68 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
             void* focus = GetFocus();
             if (focus == (void*)hwnd || (focus != 0 && GetParent(focus) == (void*)hwnd))
             {
-                if (!((TWinProcObj*)o)->Vt_59(hwnd, msg, wp, lp))
+                if (!((TWinProcObj*)a1)->Vt_59(hwnd, msg, wp, lp))
                     return v17;
             }
         }
         break;
     case 6:
-        if (*(int*)(o + 0x2c) != 0)
+        if (a1->window_active_2C != 0)
         {
             int lo = wp & 0xffff;
             int hi = (unsigned)wp >> 16;
             if (lo == 0 && IsWindow((void*)lp))
             {
-                if (GetWindowThreadProcessId((void*)lp, 0) == GetWindowThreadProcessId(*(void**)(o + 0x28), 0))
+                if (GetWindowThreadProcessId((void*)lp, 0) == GetWindowThreadProcessId(a1->hwnd_28, 0))
                     g_6645C0 = lp;
             }
-            if (hwnd == *(int*)(o + 0x28) && lo != 0 && hi != 0 && g_6645C0 != 0)
+            if (hwnd == (int)(PTRINT)a1->hwnd_28 && lo != 0 && hi != 0 && g_6645C0 != 0)
                 g_6645C0 = 0;
         }
         break;
     case 5:
         {
-            char* d = *(char**)(o + 0x68);
-            if (d != 0 && *(int*)(d + 0x50) != 0)
+            TDrawSystem* d = a1->drawSystem_68;
+            if (d != 0 && d->field_50 != 0)
                 break;
-            if (!((TWinProcObj*)o)->Vt_63(hwnd, msg, wp, lp))
+            if (!((TWinProcObj*)a1)->Vt_63(hwnd, msg, wp, lp))
                 return v17;
         }
         break;
     case 0x10:
-        if (!((TWinProcObj*)o)->Vt_66(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_66(hwnd, msg, wp, lp))
             return v17;
         break;
     case 2:
-        if (!((TWinProcObj*)o)->Vt_67(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_67(hwnd, msg, wp, lp))
             return v17;
         break;
     case 0x13:
-        if (*(int*)(o + 0x2c) != 0)
+        if (a1->window_active_2C != 0)
             g_panel_system_66ea48.M_49FED0();
         break;
     case 0x100:
     case 0x104:
-        if (!((TWinProcObj*)o)->Vt_55(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_55(hwnd, msg, wp, lp))
             return v17;
         break;
     case 0x101:
         if (wp == 0x2c || (wp == 0x7b && GetKeyState(0x11) < 0))
         {
-            if (*(int*)(o + 0x2c) != 0 && *(int*)(o + 0x30) != 0
-                && *(char**)(o + 0x68) != 0 && *(int*)(*(char**)(o + 0x68) + 0xc) != 0)
+            if (a1->window_active_2C != 0 && a1->appActive_30 != 0
+                && a1->drawSystem_68 != 0 && a1->drawSystem_68->back_area_0c != 0)
             {
                 TKeyDlg41FA* dlg = 0;
-                if (*(void**)(o + 0x80) != 0)
+                if (a1->soundSystem_80 != 0)
                 {
-                    dlg = new TKeyDlg41FA(*(void**)(o + 0x80), g_str_pscreen_wav_64D900, 0xc4b7);
+                    dlg = new TKeyDlg41FA(a1->soundSystem_80, g_str_pscreen_wav_64D900, 0xc4b7);
                     if (dlg != 0)
                     {
                         dlg->M_5207B0(0, -1, 0);
                         dlg->Play_520A80(1);
                     }
                 }
-                (*(T461CE0**)(*(char**)(o + 0x68) + 0xc))->Snapshot_461CE0(
+                ((T461CE0*)a1->drawSystem_68->back_area_0c)->Snapshot_461CE0(
                     (int)g_str_aoe_d_bmp_64D8F0, (int)g_screenshot_info_64D4EC);
                 if (dlg != 0)
                     delete dlg;
@@ -4476,33 +4355,33 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
             ((TMsgSink41*)g_panel_system_66ea48.GetCurrentPanel_49F620())->Vt_59();
         break;
     case 0x1c:
-        if (*(int*)(o + 0x2c) != 0)
+        if (a1->window_active_2C != 0)
         {
             if (wp == 1)
             {
                 if (g_6645A8 != 0)
                 {
                     SetCursor(0);
-                    SetClassLongA(*(void**)(o + 0x28), -12, 0);
-                    if (*(int*)(o + 0x1d8) != 1)
-                        ((TWinProcObj*)o)->Vt_47();
+                    SetClassLongA(a1->hwnd_28, -12, 0);
+                    if (a1->gameMode_1D8 != 1)
+                        ((TWinProcObj*)a1)->Vt_47();
                     g_6645A8 = 0;
-                    if (*(TDraw41FA**)(o + 0x68) != 0)
+                    if (a1->drawSystem_68 != 0)
                     {
-                        (*(TDraw41FA**)(o + 0x68))->Restore_45E930();
-                        (*(TDraw41FA**)(o + 0x68))->Clear_45EA60();
+                        ((TDraw41FA*)a1->drawSystem_68)->Restore_45E930();
+                        ((TDraw41FA*)a1->drawSystem_68)->Clear_45EA60();
                         a1->Mark_422420();
                     }
                     g_panel_system_66ea48.M_49FF20();
-                    if (*(int*)(o + 0x1d8) != 1)
+                    if (a1->gameMode_1D8 != 1)
                     {
-                        if (*(TDraw41FA**)(o + 0x68) != 0)
+                        if (a1->drawSystem_68 != 0)
                         {
-                            (*(TDraw41FA**)(o + 0x68))->Clear_45E8F0();
-                            (*(TDraw41FA**)(o + 0x68))->M_45F6F0(0, 0x100, *(char**)(o + 0x68) + 0xb8);
+                            ((TDraw41FA*)a1->drawSystem_68)->Clear_45E8F0();
+                            ((TDraw41FA*)a1->drawSystem_68)->M_45F6F0(0, 0x100, (char*)a1->drawSystem_68->pal_entries_b8);
                         }
                         a1->Mark_422420();
-                        InvalidateRect(*(void**)(o + 0x28), 0, 1);
+                        InvalidateRect(a1->hwnd_28, 0, 1);
                         g_66454C = 10;
                         g_last_tick_664550 = timeGetTime();
                         g_repaint_pending_6645AC = 1;
@@ -4511,61 +4390,61 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
             }
             else if (g_6645A8 == 0)
             {
-                SetClassLongA(*(void**)(o + 0x28), -12, 0);
-                if (*(int*)(o + 0x1d8) != 1)
-                    ((TWinProcObj*)o)->Vt_46();
+                SetClassLongA(a1->hwnd_28, -12, 0);
+                if (a1->gameMode_1D8 != 1)
+                    ((TWinProcObj*)a1)->Vt_46();
                 g_6645A8 = 1;
-                if (*(int*)(o + 0x1d8) != 1 && *(void**)(o + 0x1e8) != 0)
-                    (*(T48A610w**)(o + 0x1e8))->Detach_48A610();
+                if (a1->gameMode_1D8 != 1 && a1->mousePtr_1E8 != 0)
+                    ((T48A610w*)a1->mousePtr_1E8)->Detach_48A610();
             }
         }
-        if (!((TWinProcObj*)o)->Vt_60(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_60(hwnd, msg, wp, lp))
             return v17;
         break;
     case 0x111:
-        if (!((TWinProcObj*)o)->Vt_57(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_57(hwnd, msg, wp, lp))
             return v17;
         break;
     case 0x113:
-        ((TWinProcObj*)o)->Vt_52();
+        ((TWinProcObj*)a1)->Vt_52();
         break;
     case 0x200:
-        if (!((TWinProcObj*)o)->Vt_53(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_53(hwnd, msg, wp, lp))
             return v17;
         if (g_664508 != 0)
         {
-            if (*(void**)(o + 0x1f8) == 0)
+            if (a1->field_1f8 == 0)
             {
                 SetCursor(0);
-                SetClassLongA(*(void**)(o + 0x28), -12, 0);
+                SetClassLongA(a1->hwnd_28, -12, 0);
                 a1->M_41F8B0();
             }
             else
-                SetCursor(*(void**)(o + 0x1fc));
+                SetCursor((void*)a1->cursor_1fc);
             g_664508 = 0;
         }
         break;
     case 0x20a:
-        if (!((TWinProcObj*)o)->Vt_54(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_54(hwnd, msg, wp, lp))
             return v17;
         break;
     case 0x112:
-        if (wp == 0xf100 && *(int*)(*(char**)(o + 0x24) + 0x894) != 0)
+        if (wp == 0xf100 && a1->progInfo_24->field_894 != 0)
         {
-            if (!IsIconic(*(void**)(o + 0x28)))
+            if (!IsIconic(a1->hwnd_28))
                 return 0;
         }
         break;
     case 0x116:
-        if (!((TWinProcObj*)o)->Vt_61(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_61(hwnd, msg, wp, lp))
             return v17;
         break;
     case 0x212:
-        if (!((TWinProcObj*)o)->Vt_62(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_62(hwnd, msg, wp, lp))
             return v17;
         break;
     case 0x30f:
-        if (!((TWinProcObj*)o)->Vt_65(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_65(hwnd, msg, wp, lp))
             return v17;
         break;
     case 0x218:
@@ -4573,243 +4452,20 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
             return 0x424d5144;
         break;
     case 0x311:
-        if (!((TWinProcObj*)o)->Vt_64(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_64(hwnd, msg, wp, lp))
             return v17;
         break;
     case 0x400:
-        if (!((TWinProcObj*)o)->Vt_56(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_56(hwnd, msg, wp, lp))
             return v17;
         break;
     case 0x3b9:
-        if (!((TWinProcObj*)o)->Vt_58(hwnd, msg, wp, lp))
+        if (!((TWinProcObj*)a1)->Vt_58(hwnd, msg, wp, lp))
             return v17;
         break;
     }
     return DefWindowProcA((void*)hwnd, msg, wp, lp);
 }
-#else
-int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
-{
-    char* o = (char*)a1;
-    int hwnd = a2;
-    int msg = a3;
-    int wp = a4;
-    int lp = a5;
-    int v17 = 0;
-
-    if (*(void**)(o + 0x80) != 0)
-        ((TButtonPanel*)*(void**)(o + 0x80))->RightDblClick_5C6880(hwnd, msg, wp, lp);
-    if (*(void**)(o + 0x84) != 0)
-        ((C_cluster_498F00*)*(void**)(o + 0x84))->HandleMessage_4998B0(hwnd, msg, wp, lp);
-
-    if (g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
-    {
-        int v8 = g_panel_system_66ea48.GetCurrentPanel_49F620();
-        v17 = ((TMsgSink41*)v8)->Vt_18(hwnd, msg, wp, lp);
-        if (v17 != 0 && msg != 512 && msg != 275)
-            return v17;
-    }
-
-    unsigned top = (unsigned)msg;
-    switch (top)
-    {
-    case 0x112:  // WM_SYSCOMMAND-ish payload (61696)
-        if (wp != 61696)
-            return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-        if (*(int*)(*(int*)(o + 0x24) + 2196) == 0)
-            return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-        {
-            int iconic = IsIconic(*(void**)(o + 0x28));
-            if (iconic)
-                return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-            return iconic;
-        }
-    case 0x113:  // WM_TIMER
-        ((TWinProcObj*)o)->Vt_52();
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 0x116:  // WM_SYSTIMER/MENUSELECT? 278
-        if (((TWinProcObj*)o)->Vt_61(hwnd, msg, wp, lp))
-            return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-        return v17;
-    case 0x200:  // WM_MOUSEMOVE
-        if (!((TWinProcObj*)o)->Vt_53(hwnd, msg, wp, lp))
-            return v17;
-        if (g_664508 != 0)
-        {
-            if (*(void**)(o + 0x1f8) != 0)
-                SetCursor(*(void**)(o + 0x1f8));
-            else
-            {
-                SetCursor(0);
-                SetClassLongA(*(void**)(o + 0x28), -12, 0);
-                a1->M_41F8B0();
-            }
-            g_664508 = 0;
-        }
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 0x20a:  // WM_RBUTTONDOWN? 522
-        if (((TWinProcObj*)o)->Vt_54(hwnd, msg, wp, lp))
-            return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-        return v17;
-    case 0x273:  // WM_COMMAND
-        if (((TWinProcObj*)o)->Vt_57(hwnd, msg, wp, lp) == 0)
-            return v17;
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 530:
-        if (((TWinProcObj*)o)->Vt_62(hwnd, msg, wp, lp) == 0)
-            return v17;
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 536:
-        if (wp == 0)
-            return 1112363332;
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 783:
-        if (((TWinProcObj*)o)->Vt_65(hwnd, msg, wp, lp) == 0)
-            return v17;
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 785:
-        if (((TWinProcObj*)o)->Vt_64(hwnd, msg, wp, lp) == 0)
-            return v17;
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 953:
-        if (((TWinProcObj*)o)->Vt_58(hwnd, msg, wp, lp) == 0)
-            return v17;
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 1024:
-        if (((TWinProcObj*)o)->Vt_56(hwnd, msg, wp, lp) == 0)
-            return v17;
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 0x100:  // WM_KEYDOWN
-    case 0x104:  // WM_SYSKEYDOWN
-        if (((TWinProcObj*)o)->Vt_55(hwnd, msg, wp, lp))
-            return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-        return v17;
-    case 0x101:  // WM_KEYUP
-        if (wp == 44 || (wp == 123 && GetKeyState(17) < 0))
-        {
-            if (*(int*)(o + 0x2c) != 0 && *(int*)(o + 0x30) != 0)
-            {
-                int v13 = *(int*)(o + 0x68);
-                if (v13 != 0 && *(int*)((char*)(size_t)v13 + 12) != 0)
-                {
-                    if (*(void**)(o + 0x80) != 0)
-                        new_5F8F60(32);
-                    sub_461CE0(*(int*)g_str_aoe_d_bmp_64D8F0,
-                               (int)(size_t)g_screenshot_info_64D4EC);
-                }
-            }
-        }
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 0x105:  // WM_SYSKEYUP/CAPTURE
-        if (wp == 18
-            && g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
-        {
-            int v14 = g_panel_system_66ea48.GetCurrentPanel_49F620();
-            ((TMsgSink41*)v14)->Vt_59();
-        }
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 0x10:  // WM_CLOSE
-        if (((TWinProcObj*)o)->Vt_66(hwnd, msg, wp, lp))
-            return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-        return v17;
-    case 0x0f:  // WM_SETFOCUS
-        {
-            void* focus = GetFocus();
-            if ((focus != *(void**)(o + 0x28)
-                 && (focus == 0 || GetParent(focus) != *(void**)(o + 0x28)))
-                || ((TWinProcObj*)o)->Vt_59(hwnd, msg, wp, lp))
-                return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-            return v17;
-        }
-    case 5:  // WM_SIZE
-        {
-            int v12 = *(int*)(o + 0x68);
-            if ((v12 != 0 && *(int*)((char*)(size_t)v12 + 80) != 0)
-                || ((TWinProcObj*)o)->Vt_63(hwnd, msg, wp, lp))
-                return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-            return v17;
-        }
-    case 6:  // WM_ACTIVATE
-        if (*(int*)(o + 0x2c) != 0)
-        {
-            int right_high = (unsigned short)((unsigned)wp >> 16);
-            if ((unsigned short)wp == 0)
-            {
-                if (IsWindow((void*)(size_t)lp))
-                {
-                    int pid = GetWindowThreadProcessId(*(void**)(o + 0x28), 0);
-                    if (GetWindowThreadProcessId((void*)(size_t)lp, 0) == pid)
-                        g_6645C0 = lp;
-                }
-                hwnd = a2;
-            }
-            if (hwnd == *(int*)(o + 0x28) && (unsigned short)wp != 0
-                && right_high != 0 && g_6645C0 != 0)
-                g_6645C0 = 0;
-        }
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    case 2:  // WM_DESTROY
-        if (((TWinProcObj*)o)->Vt_67(hwnd, msg, wp, lp))
-            return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-        return v17;
-    case 0x1c:  // WM_ACTIVATEAPP
-        if (*(int*)(o + 0x2c) != 0)
-        {
-            if (wp == 1)
-            {
-                if (g_6645A8 != 0)
-                {
-                    SetCursor(0);
-                    SetClassLongA(*(void**)(o + 0x28), -12, 0);
-                    if (*(int*)(o + 0x1d8) != 1)
-                        ((TWinProcObj*)o)->Vt_47();
-                    g_6645A8 = 0;
-                    int v15 = *(int*)(o + 0x68);
-                    if (v15 != 0)
-                    {
-                        ((TDrawSystem*)(size_t)v15)->Restore_45E930();
-                        ((TDrawSystem*)(size_t)v15)->Clear_45EA60();
-                        a1->Mark_422420();
-                    }
-                    g_panel_system_66ea48.M_49FF20();
-                    if (*(int*)(o + 0x1d8) != 1)
-                    {
-                        if (*(int*)(o + 0x68) != 0)
-                        {
-                            TDrawSystem* ds = *(TDrawSystem**)(o + 0x68);
-                            ds->Clear_45E8F0();
-                            ds->Hook_45F6F0(0, 256, ds->pal_entries_b8);
-                        }
-                        a1->Mark_422420();
-                        InvalidateRect(*(void**)(o + 0x28), 0, 1);
-                        g_66454C = 10;
-                        g_last_tick_664550 = WinTime();
-                        g_repaint_pending_6645AC = 1;
-                    }
-                }
-            }
-            else if (g_6645A8 == 0)
-            {
-                SetClassLongA(*(void**)(o + 0x28), -12, 0);
-                if (*(int*)(o + 0x1d8) != 1)
-                    ((TWinProcObj*)o)->Vt_46();
-                g_6645A8 = 1;
-                if (*(int*)(o + 0x1d8) != 1 && *(int*)(o + 0x1e8) != 0)
-                    sub_48A610();
-            }
-        }
-        if (((TWinProcObj*)o)->Vt_60(hwnd, msg, wp, lp))
-            return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-        return v17;
-    case 19:  // WM_ERASEBKGND? 19
-        if (*(int*)(o + 0x2c) != 0)
-            g_panel_system_66ea48.M_49FED0();
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    default:
-        return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
-    }
-}
-#endif
 
 // 0x420450 — periodic tick housekeeping. Return 0 when +0x2C or +0x28 is
 // clear. Otherwise, with +0x30 set, +0x1D8 not 1 and a +0x68 child, refresh
@@ -4874,7 +4530,6 @@ int RGE_Base_Game::Idle_420450()
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x420590 — mouse-wheel handler stub: every branch on the wheel delta and the
 // MK_* key bits is an `__asm nop` (the inline asm also forces the ebp frame);
 // returns 1 when inactive, else leaves eax as is.
@@ -4884,6 +4539,9 @@ int RGE_Base_Game::OnMouseWheel_420590(int hwnd, int msg, unsigned int wParam, i
 {
     if (!window_active_2C)
         return 1;
+#ifdef MATCHED_NATIVE
+    return 1;   // the original returns what eax holds
+#else
     short delta = (short)(wParam >> 16);
     if (delta > 0)
         __asm nop
@@ -4901,13 +4559,12 @@ int RGE_Base_Game::OnMouseWheel_420590(int hwnd, int msg, unsigned int wParam, i
         __asm nop
     if (wParam & 4)
         __asm nop
-}
 #endif
+}
 
 MATCH_FUNC(0x4205E0)
 int RGE_Base_Game::OnMouseMove_4205E0(int hwnd, int msg, int wParam, int lParam)
 {
-#ifndef MATCHED_NATIVE
     if (this->window_active_2C)
     {
         if (this->customMouse_74 && !this->field_1f8)
@@ -4923,13 +4580,9 @@ int RGE_Base_Game::OnMouseMove_4205E0(int hwnd, int msg, int wParam, int lParam)
         HandleMouse_114(pt.x, pt.y, left, right, ctrl, shift);
         Idle_0D0();
     }
-#else
-    (void)hwnd; (void)msg; (void)wParam; (void)lParam;
-#endif
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4206A0)
 int RGE_Base_Game::OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam)
 {
@@ -4945,7 +4598,7 @@ int RGE_Base_Game::OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam)
         progInfo_24->field_894 && !IsIconic(hwnd_28))
         return 0;
     if (g_664304_4206A0 == 0x1b) {
-        int p = (int)g_panel_system_66ea48.FindPanel_49F630((const char*)0x64d90c);
+        int p = (int)g_panel_system_66ea48.FindPanel_49F630("Status Screen");
         if (g_panel_system_66ea48.GetCurrentPanel_49F620() == p) {
             g_panel_system_66ea48.ReturnFromPanel_49F7C0(1);
             if (comm_1B0) {
@@ -4960,7 +4613,6 @@ int RGE_Base_Game::OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam)
         return 1;
     return 0;
 }
-#endif
 
 MATCH_FUNC(0x4207F0)
 bool RGE_Base_Game::OnUserMessage_4207F0(int a1, int a2, int a3, int a4)
@@ -5002,7 +4654,6 @@ bool RGE_Base_Game::OnMciNotify_4208D0(int a, int b, int c, int d)
 MATCH_FUNC(0x4208F0)
 int RGE_Base_Game::OnPaint_4208F0(int a1, int a2, int a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     (void)a2; (void)a3; (void)a4;
     unsigned long t = timeGetTime();
     if (gameMode_1D8 == 1)
@@ -5110,10 +4761,6 @@ int RGE_Base_Game::OnPaint_4208F0(int a1, int a2, int a3, int a4)
         g_repaint_pending_6645AC = 0;
     }
     return 1;
-#else
-    (void)a1; (void)a2; (void)a3; (void)a4;
-    return 0;
-#endif
 }
 
 MATCH_FUNC(0x420BE0)
@@ -5207,17 +4854,10 @@ int RGE_Base_Game::OnSize_420D10(int a1, int a2, int a3, int a4)
             res->Vt_14(cfg->width_8e4, cfg->height_8e8);
         }
     }
-#ifdef MATCHED_NATIVE
-    // The +0x138 base slot is beyond the native vtable replica's populated
-    // slots (it still holds raw guest words); the bring-up path does not need
-    // that dispatch, so only the VC6 body emits it for the byte match.
-#else
     slot_078();
-#endif
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x420DB0 — activation change (a1 old, a3 new): tell the +0x68 device
 // (0x45EE50); on a real change either re-dispatch through slot +0x104 (device
 // flags +0x3C/+0x3D set, or no device) or, outside game mode 1, reload the
@@ -5240,9 +4880,7 @@ int RGE_Base_Game::OnPaletteChanged_420DB0(int a1, int a2, int a3, int a4)
     }
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x420E40)
 int RGE_Base_Game::OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4)
 {
@@ -5266,9 +4904,7 @@ int RGE_Base_Game::OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4)
         return drawSystem_68->Realize_45EE80((void*)hwnd, a2, a3, a4);
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x420F20)
 int RGE_Base_Game::OnClose_420F20(int a1, int a2, int a3, int a4)
 {
@@ -5281,9 +4917,7 @@ int RGE_Base_Game::OnClose_420F20(int a1, int a2, int a3, int a4)
     }
     return 1;
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x420F60 — WM_DESTROY: inactive, kill timer 1 when +0x64 is set, drop the
 // window handle and post the quit message.
 MATCH_FUNC(0x420F60)
@@ -5296,7 +4930,6 @@ int RGE_Base_Game::OnDestroy_420F60(int a1, int a2, int a3, int a4)
     PostQuitMessage(0);
     return 1;
 }
-#endif
 
 MATCH_FUNC(0x420FA0)
 void RGE_Base_Game::M_420FA0()
@@ -5574,36 +5207,36 @@ int RGE_Base_Game::Get_421880(int index)
     return array_9B5[index] >> 1;
 }
 
-// 0x4218A0 — map a 0x421880 packed-byte index (0..0x15) to one of the fixed
-// guest addresses; values above 0x15 fall through to 0x64DA08.
+// 0x4218A0 — map a 0x421880 packed-byte index (0..0x15) to a
+// version name; values above 0x15 are "2.X".
 MATCH_FUNC(0x4218A0)
-int RGE_Base_Game::M_4218A0(int a1)
+PTRINT RGE_Base_Game::M_4218A0(int a1)
 {
     switch ((unsigned char)Get_421880(a1))
     {
-    case 0: return (int)0x662BE0;
-    case 1: return (int)0x64DA9C;
-    case 2: return (int)0x64DA94;
-    case 3: return (int)0x64DA8C;
-    case 4: return (int)0x64DA84;
-    case 5: return (int)0x64DA7C;
-    case 6: return (int)0x64DA78;
-    case 7: return (int)0x64DA70;
-    case 8: return (int)0x64DA68;
-    case 9: return (int)0x64DA60;
-    case 10: return (int)0x64DA5C;
-    case 11: return (int)0x64DA54;
-    case 12: return (int)0x64DA4C;
-    case 13: return (int)0x64DA44;
-    case 14: return (int)0x64DA40;
-    case 15: return (int)0x64DA38;
-    case 16: return (int)0x64DA30;
-    case 17: return (int)0x64DA28;
-    case 18: return (int)0x64DA24;
-    case 19: return (int)0x64DA1C;
-    case 20: return (int)0x64DA14;
-    case 21: return (int)0x64DA0C;
-    default: return (int)0x64DA08;
+    case 0: return (PTRINT)"";
+    case 1: return (PTRINT)"2.0";
+    case 2: return (PTRINT)"2.0a";
+    case 3: return (PTRINT)"2.0b";
+    case 4: return (PTRINT)"2.0c";
+    case 5: return (PTRINT)"2.0d";
+    case 6: return (PTRINT)"2.1";
+    case 7: return (PTRINT)"2.1a";
+    case 8: return (PTRINT)"2.1b";
+    case 9: return (PTRINT)"2.1c";
+    case 10: return (PTRINT)"2.2";
+    case 11: return (PTRINT)"2.2a";
+    case 12: return (PTRINT)"2.2b";
+    case 13: return (PTRINT)"2.2c";
+    case 14: return (PTRINT)"2.3";
+    case 15: return (PTRINT)"2.3a";
+    case 16: return (PTRINT)"2.3b";
+    case 17: return (PTRINT)"2.3c";
+    case 18: return (PTRINT)"2.4";
+    case 19: return (PTRINT)"2.4a";
+    case 20: return (PTRINT)"2.4b";
+    case 21: return (PTRINT)"2.4c";
+    default: return (PTRINT)"2.X";
     }
 }
 
@@ -6088,7 +5721,7 @@ MATCH_FUNC(0x422420)
 void RGE_Base_Game::Mark_422420()
 {
     redrawPending_420 = 1;
-    ((TPanelSystem*)0x66ea48)->Mark_4A00B0();
+    g_panel_system_66ea48.Mark_4A00B0();
 }
 
 MATCH_FUNC(0x422440)

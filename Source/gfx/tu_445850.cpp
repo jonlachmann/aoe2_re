@@ -63,6 +63,7 @@ struct TLogPal44 {
 };
 extern TPalFix44 g_palette_fixes_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+#include "gfx/C_cluster_45DF20.hpp"   // TDrawSystem
 extern int __cdecl sub_5FDCD4(char* path, int flags);
 extern PTRINT __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 void __cdecl sub_446D50(void* hpal);   // defined below
@@ -577,8 +578,8 @@ void* sub_4461F0(char* name, int id, int remap)
                 }
                 hpal = CreatePalette(pal);
                 if (remap != 0) {
-                    char* app = (char*)ADDR(*(int*)((char*)ADDR(g_game_6645c4) + 0x68));
-                    if (app[0x3c] == 1 || app[0x3d] == 1)
+                    TDrawSystem* draw = g_game_6645c4->drawSystem_68;
+                    if (draw->draw_type_3c == 1 || draw->screen_mode_3d == 1)
                         sub_446D50(hpal);
                 }
             }

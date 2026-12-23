@@ -24,7 +24,7 @@ public:
 // The 0x4B8 draw system at +0x68 (ctor 0x45DDB0).
 class T41D7F0Draw {
 public:
-    char pad_00[0xc];
+    void* pad_00[3];
     void* back_area_0c;                 // +0x0C primary draw area
     char pad_10[0x4b8 - 0x10];
     T41D7F0Draw();

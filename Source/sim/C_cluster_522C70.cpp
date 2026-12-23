@@ -63,7 +63,7 @@ C_cluster_522D20* C_cluster_522D20::M_522C70(int a1, int a2, int a3)
 // h-entry integer arrays (+0x3C..+0x4C) are allocated through 0x5F8FF0.
 MATCH_FUNC(0x522EB0)
 TClipSpan::TClipSpan(int w, int h)
-    : C_cluster_522D20((w + 0x1f) / 32 * h, h << 4, 0x10)
+    : C_cluster_522D20((w + 0x1f) / 32 * h, h << 4, sizeof(T5230F0Span))
 {
     height_50 = h;
     if (h < 0x10)
@@ -72,8 +72,8 @@ TClipSpan::TClipSpan(int w, int h)
     if (w < 0x10)
         width_54 = 0x10;
     SetRect_522FF0(0, 0, width_54 - 1, height_50 - 1);
-    row_heads_3c = (T5230F0Span**)calloc_5F8FF0(height_50, 4);
-    row_tails_40 = (T5230F0Span**)calloc_5F8FF0(height_50, 4);
+    row_heads_3c = (T5230F0Span**)calloc_5F8FF0(height_50, sizeof(void*));
+    row_tails_40 = (T5230F0Span**)calloc_5F8FF0(height_50, sizeof(void*));
     row_min_44 = (int*)calloc_5F8FF0(height_50, 4);
     row_max_48 = (int*)calloc_5F8FF0(height_50, 4);
     row_counts_4c = (int*)calloc_5F8FF0(height_50, 4);

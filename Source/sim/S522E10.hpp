@@ -4,9 +4,10 @@
 
 class S522E10 {
 public:
-    char pad_00[0x10];
+    void* pad_00[2];
+    int pad_08[2];
     S522E10Node* head_10;
-    char pad_14[0xc];
+    int pad_14[3];
     int count_20;
     void Add_522E10(S522E10Node* node);
 };

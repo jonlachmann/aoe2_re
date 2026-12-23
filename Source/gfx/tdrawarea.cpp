@@ -9,34 +9,34 @@
 // Display-surface driver object (field_3C / field_0 of TDrawArea): a vtable
 // pointer at +0 and a type tag byte at +0x3C.
 struct DDVtbl {
-    char pad_00[0x08];
+    void* pad_00[2];   // the pads hold pointers: the native build needs them as wide
     int (__stdcall *fn_08)(void* self);                 // +0x08 Release
-    char pad_0C[0x14 - 0x0C];
+    void* pad_0C[2];
     int (__stdcall *fn_14)(void* self, void* dst, void* src, void* srcr, int flags, void* fx);  // +0x14 Blt
     int (__stdcall *fn_18)(void* self, void* desc, void* out, void* outer);  // +0x18 CreateSurface (IDirectDraw)
-    char pad_1C[0x30 - 0x1C];
+    void* pad_1C[5];
     int (__stdcall *fn_30)(void* self, void* desc);     // +0x30 GetDisplayMode (IDirectDraw)
-    char pad_34[0x44 - 0x34];
+    void* pad_34[4];
     int (__stdcall *fn_44)(void* self, int* out);       // +0x44 GetDC
-    char pad_48[0x58 - 0x48];
+    void* pad_48[4];
     int (__stdcall *fn_58)(void* self, void* desc);     // +0x58 GetSurfaceDesc
-    char pad_5C[0x60 - 0x5C];
+    void* pad_5C;
     int (__stdcall *fn_60)(void* self);                 // +0x60 IsLost
     int (__stdcall *fn_64)(void* self, int arg1, void* desc, int flags, int event);  // +0x64 Lock
     int (__stdcall *fn_68)(void* self, int dc);         // +0x68 ReleaseDC
     int (__stdcall *fn_6C)(void* self);                 // +0x6C Restore
-    char pad_70[0x74 - 0x70];
+    void* pad_70;
     int (__stdcall *fn_74)(void* self, int entry, void* entries);  // +0x74 SetColorKey
-    char pad_78[0x80 - 0x78];
+    void* pad_78[2];
     int (__stdcall *fn_80)(void* self, void* bits);     // +0x80 Unlock
 };
 struct DDObj {
     DDVtbl* lpVtbl;           // +0x00
-    char pad_04[0x14 - 0x04];
+    void* pad_04[4];
     struct DANode* areas_14;  // +0x14 head of the draw-area list (draw-system object)
     DDObj* ddraw_18;          // +0x18 IDirectDraw (on the draw-system object)
     DDObj* primary_1c;          // +0x1C primary surface (on the draw-system object)
-    char pad_20[0x28 - 0x20];
+    void* pad_20[2];
     unsigned char sysmem_28;   // +0x28 flags (bit 0: system-memory surfaces)
     char pad_29[0x2C - 0x29];
     int width_2c;             // +0x2C display width
@@ -57,7 +57,9 @@ struct DDSDesc {
     int dwFlags;              // +0x04
     int dwHeight;             // +0x08
     int dwWidth;              // +0x0C
-    char pad_10[0x54 - 0x10];
+    char pad_10[0x24 - 0x10];
+    void* lpSurface;          // +0x24
+    char pad_28[0x54 - 0x28];
     int dwRGBBitCount;        // +0x54 ddpfPixelFormat.dwRGBBitCount
     char pad_58[0x68 - 0x58];
     int dwCaps;               // +0x68 ddsCaps
@@ -71,7 +73,7 @@ struct DDBltFx {
 
 // Draw-system list node (field_AC, built by 0x45FB60).
 struct DANode {
-    int pad_00;
+    PTRINT pad_00;
     DANode* prev_4;           // +0x04
     DANode* next_8;           // +0x08
 };
@@ -82,14 +84,15 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 // lazily built 0xC-byte node (+0xAC) to the system's list (+0x14), then size
 // the area (0x45FED0) unless the system is in mode 1.
 struct TDrawNode {
-    int field_0;                  // +0x00 owner draw area
-    int field_4;                  // +0x04 previous tail
+    PTRINT field_0;               // +0x00 owner draw area
+    PTRINT field_4;               // +0x04 previous tail
     TDrawNode* field_8;           // +0x08 next
 };
 struct TDrawSysList {
-    char pad_00[0x14];
+    void* pad_00[5];
     TDrawNode* field_14;          // +0x14 list head
-    char pad_18[0x3c - 0x18];
+    void* pad_18[4];
+    int pad_28[5];
     unsigned char field_3c;       // +0x3C mode byte
 };
 
@@ -175,15 +178,6 @@ extern int __cdecl sub_4BE760(char* name, int flags);              // rge open (
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);          // rge read
 typedef int(__cdecl* Sprintf3s_462110)(char*, char*, char*);
 
-#ifdef MATCHED_NATIVE
-// Native link: callers (TDrawSystem, `new S_45FB60(name, 0)`) bind to the
-// PE constructor name; its body is TDrawArea::Init_45F8E0.
-#include "gfx/C_cluster_45DF20.hpp"   // S_45FB60
-S_45FB60::S_45FB60(char* name, int a2)
-{
-    ((TDrawArea*)this)->Init_45F8E0(name, a2);
-}
-#endif
 
 
 // Constructor body: clears every field, keeps a2 at +0xE4, allocates the
@@ -283,21 +277,20 @@ void TDrawArea::Destroy_45FA20()
 }
 
 MATCH_FUNC(0x45FB60)
-int TDrawArea::Attach_45FB60(int a1, int a2, int a3, int a4, int a5)
+int TDrawArea::Attach_45FB60(PTRINT a1, int a2, int a3, int a4, int a5)
 {
-#ifndef MATCHED_NATIVE
     DrawSystem_0 = (DDObj*)a1;
     UsePrimary_F0 = a5;
     if (DrawSystem_0 != 0)
     {
-        Wnd_4 = *(void**)((char*)DrawSystem_0 + 4);
+        Wnd_4 = DrawSystem_0->pad_04[0];
         if (ListNode_AC == 0)
         {
             void* p = calloc_5F8FF0(1, 0xc);
             ListNode_AC = (DANode*)p;
             if (p == 0)
                 return 0;
-            ((TDrawNode*)p)->field_0 = (int)this;
+            ((TDrawNode*)p)->field_0 = (PTRINT)this;
             ListNode_AC->prev_4 = 0;
             ListNode_AC->next_8 = 0;
             if (((TDrawSysList*)DrawSystem_0)->field_14 == 0)
@@ -308,14 +301,13 @@ int TDrawArea::Attach_45FB60(int a1, int a2, int a3, int a4, int a5)
                 while (n->field_8 != 0)
                     n = n->field_8;
                 n->field_8 = (TDrawNode*)ListNode_AC;
-                *(int*)&ListNode_AC->prev_4 = (int)n;
+                *(PTRINT*)&ListNode_AC->prev_4 = (PTRINT)n;
             }
         }
         if (DrawSystem_0->type_3C == 1)
             return 0;
     }
     SetSize_45FED0(a2, a3, a4);
-#endif
     return 1;
 }
 
@@ -626,7 +618,7 @@ void TDrawArea::Fill_460360(int* rect, int color)
         if (!Lock_45FD90("PtrClear", 1))
             return;
     }
-    int* rows = CurRowPtrs_C0;
+    PTRINT* rows = CurRowPtrs_C0;
 #ifndef MATCHED_NATIVE
     __asm {
         push esi
@@ -666,6 +658,9 @@ void TDrawArea::Fill_460360(int* rect, int color)
         pop edi
         pop esi
     }
+#else
+    for (int y = t; y < t + h; y++)
+        memset((unsigned char*)rows[y] + l, color, w);
 #endif
     if (DrawSystem_0 && DrawSystem_0->type_3C == 2)
         Unlock_45FE10("PtrClear");
@@ -676,13 +671,13 @@ void TDrawArea::Fill_460360(int* rect, int color)
 MATCH_FUNC(0x460490)
 void TDrawArea::BuildRowPtrs_460490()
 {
-    int size = Height * 4;
+    int size = Height * (int)sizeof(void*);
     if (size != RowPtrsSize_DC) {
         if (RowPtrs_BC)
             free(RowPtrs_BC);
         RowPtrs_BC = (unsigned char**)(int*)malloc(size);
         RowPtrsSize_DC = size;
-        CurRowPtrs_C0 = (int*)RowPtrs_BC;
+        CurRowPtrs_C0 = (PTRINT*)RowPtrs_BC;
     }
     unsigned char* row;
     int step;
@@ -699,7 +694,7 @@ void TDrawArea::BuildRowPtrs_460490()
         step = -Pitch;
     }
     for (int i = 0; i < Height; i++) {
-        RowPtrs_BC[i] = (unsigned char*)(int)row;
+        RowPtrs_BC[i] = (unsigned char*)(PTRINT)row;
         row += step;
     }
     if (RotRowPtrs_C4 != 0)
@@ -713,7 +708,7 @@ void TDrawArea::BuildRowPtrs_460490()
 MATCH_FUNC(0x460570)
 void TDrawArea::RotateRowPtrs_460570(int dx, int dy)
 {
-    int size = Height * 4;
+    int size = Height * (int)sizeof(void*);
     if (size == 0 || !RotateRows_F8)
         return;
     if (dx < 0 || dy < 0)
@@ -721,12 +716,12 @@ void TDrawArea::RotateRowPtrs_460570(int dx, int dy)
     if (size != RotRowPtrsSize_E0) {
         if (RotRowPtrs_C4)
             free(RotRowPtrs_C4);
-        RotRowPtrs_C4 = (int*)malloc(size);
+        RotRowPtrs_C4 = (PTRINT*)malloc(size);
         RotRowPtrsSize_E0 = size;
     }
     int row = dy;
     for (int i = 0; i < Height; i++) {
-        RotRowPtrs_C4[i] = (int)RowPtrs_BC[row] + dx;
+        RotRowPtrs_C4[i] = (PTRINT)RowPtrs_BC[row] + dx;
         row++;
         if (row >= Height)
             row = 0;
@@ -955,8 +950,8 @@ void TDrawArea::CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpa
     int dstX = dx;
     int srcY = rect[1];
     int dstY = dy;
-    int* srcRows = CurRowPtrs_C0;
-    int* dstRows = dst->CurRowPtrs_C0;
+    PTRINT* srcRows = CurRowPtrs_C0;
+    PTRINT* dstRows = dst->CurRowPtrs_C0;
 #ifndef MATCHED_NATIVE
     __asm {
         push esi
@@ -1012,6 +1007,13 @@ void TDrawArea::CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpa
         pop ebx
         pop edi
         pop esi
+    }
+#else
+    for (int y = 0; y < h; y++) {
+        unsigned char* from = (unsigned char*)srcRows[srcY + y] + srcX;
+        unsigned char* to = (unsigned char*)dstRows[dstY + y] + dstX;
+        for (TSpan* s = spans[srcY + y]; s != 0; s = s->next)
+            memmove(to + s->start, from + s->start, s->end - s->start + 1);
     }
 #endif
 }
@@ -1072,7 +1074,7 @@ void TDrawArea::Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int 
             dstX = dst[2] + xoff - 3;
         }
     }
-    int* rowtab = CurRowPtrs_C0;
+    PTRINT* rowtab = CurRowPtrs_C0;
 #ifndef MATCHED_NATIVE
     if (!backward) {
         __asm {
@@ -1124,6 +1126,10 @@ void TDrawArea::Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int 
             pop esi
         }
     }
+#else
+    // `backward` starts at the last dword of each row
+    for (int x = backward ? (dwords - 1) * 4 : 0; rows > 0; rows--, srcRow += step, dstRow += step)
+        memmove((unsigned char*)rowtab[dstRow] + dstX - x, (unsigned char*)rowtab[srcRow] + srcX - x, dwords * 4);
 #endif
     if (DrawSystem_0 && DrawSystem_0->type_3C == 2)
         Unlock_45FE10("OverlayMemCopy");

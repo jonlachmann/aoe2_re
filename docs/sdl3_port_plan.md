@@ -164,6 +164,17 @@ Add a small `Source/platform/` interface under the engine's platform classes. Un
 - the port plays a full skirmish on macOS, Linux and Windows with no Win32/DirectX symbol linked;
 - screenshots of fixed scenes match the original under Wine, allowing for font differences.
 
+**The window and input step is done (2026-12-23).** With SDL3 installed (`SDL3=PREFIX`, otherwise searched in the usual places) `Scripts/build_matched.sh` builds `Source/platform/` and the native game opens its window, runs the original `Setup`, window procedure, message loop and idle tick, shows its frames and exits cleanly when closed. Without SDL3 those calls stay stubs.
+
+- `window.cpp`: the Win32 window, message, timer, mouse, keyboard and cursor calls the game makes. SDL events become messages for the game's own window procedure. Focus changes from SDL are posted, never sent, because they can arrive while a handler runs.
+- `video.cpp`: small DirectDraw objects behind the game's existing calls, with surfaces in memory and the 8-bit primary shown through its palette. **This departs from D2:** `TDrawSystem` stays as it is, since its original code works and only a few DirectDraw calls are under it. Surface `GetDC` fails for now, so there is no text (D3).
+- `Scripts/platform_test.cpp` checks events, messages and blits on SDL's dummy display in every build. `AOE_SHOT=FILE.bmp` saves the frame once a second and `AOE_QUIT_AFTER=SECONDS` presses the close button. Screenshots hold game content: never commit them.
+- `Scripts/native_varargs.pl` corrects variadic calls made through fixed-argument casts, which arm64 passes differently.
+- A vtable slot whose function has no native body now reports itself as `stub: 0xADDR (through a table)`.
+- **Still switched off natively:** `SetupGame` (0x5B17D0) returns before the first UI screen, so the frame is black. Also the panel part of `SetupBlankScreen`, the fonts, and the game's destructor (0x5B1190).
+- **Next, drawing:** the screens after `SetupGame`, native bodies for the assembly primitives in `crt/this_cod_asm.cpp` (0x6197C0 to 0x61B740) and `view.cpp`, then text.
+- **Reference:** reG2 (the GTA2 port in the sibling `gta2_re` project) has the same shape: a compat layer under the Win32 names on SDL3 (`Port/compat`), and `Port/docs/64bit.md` for file formats that hold 4-byte pointers.
+
 ### Phase 5: platform matrix and packaging (after Phase 4)
 
 - **CI:** builds for Windows x64, Linux x64 and arm64, and macOS arm64 (universal if wanted). Each one runs the headless harness and the VC6 gate.

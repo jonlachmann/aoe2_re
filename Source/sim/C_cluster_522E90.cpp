@@ -44,7 +44,7 @@ int TClipSpan::FreeSpans_522E30(T5230F0Span* first, T5230F0Span* last)
         }
     }
     last->next_0 = (T5230F0Span*)field_10;
-    field_10 = (int)first;
+    field_10 = (PTRINT)first;
     return n;
 }
 
@@ -100,8 +100,8 @@ MATCH_FUNC(0x523060)
 void TClipSpan::Begin_523060()
 {
     this->M_522E90();
-    memset(row_heads_3c, 0, height_50 * 4);
-    memset(row_tails_40, 0, height_50 * 4);
+    memset(row_heads_3c, 0, height_50 * (int)sizeof(void*));
+    memset(row_tails_40, 0, height_50 * (int)sizeof(void*));
     memset(row_min_44, 0, height_50 * 4);
     memset(row_max_48, 0, height_50 * 4);
     memset(row_counts_4c, 0, height_50 * 4);

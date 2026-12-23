@@ -294,7 +294,7 @@ int C_cluster_462B50::Other_462BA0()
     char Filename[256];
     char FullPath[260];
     getcwd_5FF22D(FullPath, 260);
-    char* dir = (char*)this + 264;
+    char* dir = ((S462B50*)this)->src_108;
     splitpath_5FF0E6(FullPath, Drive, dir, Filename, Ext);
     return ((Sprintf5_462BA0)sub_5FCE14)(dir, g_str_s_s_s_652A28, dir, Filename, Ext);
 }

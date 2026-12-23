@@ -13,7 +13,7 @@ void C_cluster_522D20::Grow_522D20(int a1)
     field_8 = idx + 1;
     int size = field_28 * a1;
     sizes[idx] = a1;
-    field_0[idx] = (int)malloc_5F8F80(size);
+    field_0[idx] = (PTRINT)malloc_5F8F80(size);
     field_34++;
     field_1c += a1;
     field_20 += a1;
@@ -41,7 +41,7 @@ void* C_cluster_522D20::Pop_522D90()
 
     if (field_10 != 0)
     {
-        int* node = (int*)(size_t)field_10;
+        PTRINT* node = (PTRINT*)field_10;
         field_10 = *node;
         --field_20;
         return node;
@@ -49,7 +49,7 @@ void* C_cluster_522D20::Pop_522D90()
 
     int idx = field_14;
     int n = field_18;
-    int* entry = (int*)(field_0[idx] + n * 0x10);
+    int* entry = (int*)(field_0[idx] + n * (int)(2 * sizeof(void*) + 8));   // T5230F0Span
     --field_20;
     ++field_18;
     if (field_18 == field_4[idx])

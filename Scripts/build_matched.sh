@@ -35,8 +35,9 @@ done
 # (which would also change simulation results between CPUs), float expressions in double as the
 # x87 at 53 bits did (Scripts/fp_compare.py checks that). Same in Scripts/stub_map.py.
 SEM="-fno-strict-aliasing -fwrapv -ffp-contract=off -ffp-eval-method=double"
-[ "$(cat "$B/flags" 2>/dev/null)" = "$SEM" ] || rm -f "$B"/Source_*.o
-echo "$SEM" > "$B/flags"
+KEY="$SEM $(cksum < "$R/Scripts/native_varargs.pl")"   # changed flags or fixups: compile everything
+[ "$(cat "$B/flags" 2>/dev/null)" = "$KEY" ] || rm -f "$B"/Source_*.o
+echo "$KEY" > "$B/flags"
 
 # compile_one FILE: prints ok or FAIL FILE
 cat > "$B/ir.sh" <<'SH'
@@ -47,6 +48,7 @@ ir() {
     -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
     -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
     -I"$R/Source/engine-late" \
+    ${SDL3:+-I"$SDL3/include"} \
     -S -emit-llvm -Xclang -disable-llvm-passes "$1" -o "$2"
 }
 SH
@@ -65,14 +67,17 @@ if [ -f "$out" ] && [ -f "$out.d" ] && [ -f "${out%.o}.ll" ] && [ "$out.d" -nt "
 fi
 # a failed compile must not leave the old object to be linked
 rm -f "$out"
-if "$CC" -x c++ -MMD -MF "$out.d" -std=c++98 -w $OPT $SEM -DMATCHED_NATIVE \
+# through LLVM IR: the signatures for native_bind.py, and calls fixed up by native_varargs.pl
+ll=${out%.o}.ll
+if "$CC" -x c++ -MMD -MF "$out.d" -MT "$out" -std=c++98 -w $OPT $SEM -DMATCHED_NATIVE \
     -fms-extensions -Wno-cast-pointer-to-smaller-type -fno-stack-protector \
     -I"$R/Source" -I"$R/Source/lifted" -I"$R/Source/host" \
     -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
     -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
     -I"$R/Source/engine-late" \
-    -c "$R/$f" -o "$out" 2>"${out%.o}.err" &&
-   ir "$R/$f" "${out%.o}.ll" 2>>"${out%.o}.err"; then
+    -S -emit-llvm -Xclang -disable-llvm-passes "$R/$f" -o "$ll" 2>"${out%.o}.err" &&
+   perl -pi "$R/Scripts/native_varargs.pl" "$ll" 2>>"${out%.o}.err" &&
+   "$CC" -w $OPT -ffp-contract=off -c "$ll" -o "$out" 2>>"${out%.o}.err"; then
   echo ok
 else
   echo "FAIL $f"
@@ -111,6 +116,27 @@ for n in matched_crt matched_files matched_win32; do
     head -5 "$B/$n.err"
   fi
 done
+# The platform layer on SDL3 (Source/platform/): window, input. Without SDL3 its calls stay stubs.
+# SDL3=PREFIX picks an install.
+PLATFORM=""; SDL_LIBS=""
+rm -f "$B"/platform_*.o "$B"/platform_*.ll
+for d in "${SDL3:-}" /opt/homebrew /usr/local /usr; do
+  [ -n "$d" ] && [ -f "$d/include/SDL3/SDL.h" ] && { SDL3=$d; PLATFORM="window video"; break; }
+done
+if [ -n "$PLATFORM" ]; then
+  SDL_LIBS="-L$SDL3/lib -lSDL3 -Wl,-rpath,$SDL3/lib"
+  for n in $PLATFORM; do
+    if "$CC" -std=c++98 -w -O2 $SEM -I"$R/Source" -I"$SDL3/include" \
+        -c "$R/Source/platform/$n.cpp" -o "$B/platform_$n.o" 2>"$B/platform_$n.err"; then
+      echo "platform $n compiled"
+    else
+      echo "platform $n: FAILED (see $B/platform_$n.err)"
+      head -5 "$B/platform_$n.err"
+    fi
+  done
+else
+  echo "platform: SDL3 not found, window and input stay stubs"
+fi
 if "$CC" -std=c++98 -w -O2 -I"$R/Source" -I"$R/Source/host" \
     -c "$R/Source/host/matched_guest_image.cpp" -o "$B/matched_guest_image.o" \
     2>"$B/matched_guest_image.err"; then
@@ -118,6 +144,16 @@ if "$CC" -std=c++98 -w -O2 -I"$R/Source" -I"$R/Source/host" \
 else
   echo "guest image TU: FAILED (see $B/matched_guest_image.err)"
   head -5 "$B/matched_guest_image.err"
+fi
+
+if [ -n "$PLATFORM" ]; then
+  # shellcheck disable=SC2086
+  if "$CC" -std=c++98 -w -O1 -I"$R/Source" -I"$SDL3/include" "$R/Scripts/platform_test.cpp" "$B"/platform_*.o $SDL_LIBS \
+      -o "$B/platform_test" && SDL_VIDEODRIVER=dummy "$B/platform_test"; then
+    echo "platform test: OK"
+  else
+    echo "platform test: FAILED"
+  fi
 fi
 
 # Standard matched objects only (exclude generated glue/extra probes).
@@ -291,6 +327,9 @@ fi
 for n in matched_pe_aliases matched_crt matched_files matched_win32; do
   ir "$R/Source/host/$n.cpp" "$B/$n.ll" &
 done
+for n in $PLATFORM; do
+  ir "$R/Source/platform/$n.cpp" "$B/platform_$n.ll" &
+done
 wait
 rm -f "$B/matched_stubs.o"   # what native_bind.py replaced
 "$R"/venv/bin/python "$R/Scripts/native_bind.py"
@@ -302,7 +341,7 @@ done
 # shellcheck disable=SC2086
 if "$CC" -std=c++98 -w -O2 -Wl,-no_pie -I"$R/Source" \
     $ALLOBJ \
-    "$R/Scripts/matched_probe_globals.cpp" -lz -o "$B/probe_all" 2>"$B/link_all.err"; then
+    "$R/Scripts/matched_probe_globals.cpp" -lz $SDL_LIBS -o "$B/probe_all" 2>"$B/link_all.err"; then
   "$B/probe_all"
   echo "all matched objects linked: $(echo "$ALLOBJ" | wc -w | tr -d ' '); probe_all: OK"
 else
@@ -313,7 +352,7 @@ fi
 # shellcheck disable=SC2086
 if "$CC" -std=c++98 -w -O1 -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
     $ALLOBJ \
-    "$R/Scripts/matched_files_test.cpp" -lz -o "$B/files_test" 2>"$B/link_files.err"; then
+    "$R/Scripts/matched_files_test.cpp" -lz $SDL_LIBS -o "$B/files_test" 2>"$B/link_files.err"; then
   if "$B/files_test" "$R/game" "${AOE_BIN:-$R/reference/AOE2.EXE}"; then
     echo "files test: OK"
   else
@@ -322,7 +361,7 @@ if "$CC" -std=c++98 -w -O1 -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
   # the game itself, no emulation: Scripts/run_native.sh runs it
   # shellcheck disable=SC2086
   "$CC" -std=c++98 -w -O1 -g -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
-    $ALLOBJ "$R/Source/host/native_main.cpp" -lz -o "$B/aoe_native" && echo "native game linked"
+    $ALLOBJ "$R/Source/host/native_main.cpp" -lz $SDL_LIBS -o "$B/aoe_native" && echo "native game linked"
 else
   echo "files test link: FAILED (see $B/link_files.err)"
   head -8 "$B/link_files.err"

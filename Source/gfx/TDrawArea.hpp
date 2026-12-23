@@ -4,6 +4,7 @@
 // authoritative layout: union of the draw_area.cpp, TMousePointer, TRIBE_Panel_Button and
 // view::draw (ViewDrawArea) views.
 #pragma once
+#include "ptrint.h"
 
 struct DDObj;      // display/surface driver object (draw_area.cpp)
 class TClipSpan;                  // 0x68-byte clip-span builder (sim/C_cluster_522EB0.hpp)
@@ -39,8 +40,8 @@ public:
     unsigned char* RowBase_B4;  // 0xB4  row-pointer base mirrored from Bits
     char pad_B8[0xBC - 0xB8];
     unsigned char** RowPtrs_BC;            // 0xBC  cached row-pointer array (Height entries)
-    int* CurRowPtrs_C0;            // 0xC0  copy of the active row-pointer array
-    int* RotRowPtrs_C4;            // 0xC4  rotated row-pointer array
+    PTRINT* CurRowPtrs_C0;            // 0xC0  copy of the active row-pointer array
+    PTRINT* RotRowPtrs_C4;            // 0xC4  rotated row-pointer array
     int field_C8;             // 0xC8  value from Set_461B40
     TClipSpan* ClipSpans_CC;      // 0xCC  clip-span builder (see SetClipBounds_460740)
     TClipSpan* CurClipSpans_D0;      // 0xD0  copy of ClipSpans_CC
@@ -64,7 +65,7 @@ public:
     void Destroy_45FA20();          // body of ~TDrawArea
     void FreeTables_4621F0();
     char Restore_45FC30();
-    int Attach_45FB60(int a1, int a2, int a3, int a4, int a5);
+    int Attach_45FB60(PTRINT a1, int a2, int a3, int a4, int a5);
     void SetSize_45FED0(int w, int h, int extra);
     void Fill_460180(int* rect, int color);
     void Fill_460360(int* rect, int color);

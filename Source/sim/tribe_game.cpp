@@ -502,11 +502,10 @@ extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // fo
 #include "app/T5B1EB0Sound.hpp"   // T5B1EB0Sound
 
 // 0x5B1EA0 — nonzero test on the helper result.
-extern int __cdecl sub_41DA70();
 
 #define SND_5B1EB0(slot, name, id) \
     { T5B1EB0Sound* p = new T5B1EB0Sound(((int)this->soundSystem_80), name, id); \
-      ((int*)(size_t)sounds_8C)[slot] = (int)(size_t)p; }
+      ((PTRINT*)sounds_8C)[slot] = (PTRINT)p; }
 
 #undef SND_5B1EB0
 
@@ -1284,15 +1283,6 @@ int TRIBE_Game::SetupGame_5B17D0()
     char info[0x238];                   // ICINFO filled by ICInfo('vidc','iv50')
     int i;
     int r;
-#ifdef MATCHED_NATIVE
-    ++g_cvt_5b17d0_hits;
-    // ponytail: native boot keeps the pre-match path (0x41BC80 only); the full
-    // body below faults on virtual calls through 32-bit guest vtables
-    // (0x62C220). Drop this when those slots are native.
-    if (this->errorCode_60 != 0)
-        return 0;
-    return ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::Setup_41BC80() ? 1 : 0;
-#endif
     if (this->errorCode_60 != 0)
         return 0;
     sub_4BE0F0(g_str_sounds_drs_65D43C, g_str_tribe_65D5D8, CV_CFG() + 0x1467, 1);
@@ -1307,6 +1297,9 @@ int TRIBE_Game::SetupGame_5B17D0()
         this->keyHeld_1C68[i] = 0;
         this->keyTime_1C70[i] = 0;
     }
+#ifdef MATCHED_NATIVE
+    return 1;   // the screens (panels, fonts, movies) come next in the port: docs/sdl3_port_plan.md
+#endif
     this->early_exit_204 = g_iat_CreateWindowExA_61C398(0, g_str_static_65D5BC, g_str_inputdisabledwindow_65D5C4, 0x40000000,
                              0, 0, 1, 1, (int)(PTRINT)this->hwnd_28, 0, this->progInfo_24->hInstance_410, 0);
     g_have_codec_75ff44 = ICInfo_5ECE38(0x63646976, 0x30357669, info);
@@ -1485,26 +1478,28 @@ int TRIBE_Game::CmdLine_5B1D40()
 
 #pragma function(memset)
 #pragma function(strcpy)
+// TRIBE_Game's override of slot SetupPalette (a local class: a member more in the shared header renumbers symbols)
+class TGame5B1EA0 : public RGE_Base_Game { public: int SetupPalette_5B1EA0(); };
 MATCH_FUNC(0x5B1EA0)
-int __cdecl sub_5B1EA0()
+int TGame5B1EA0::SetupPalette_5B1EA0()
 {
-    return sub_41DA70() != 0;
+    return RGE_Base_Game::SetupPalette_41DA70() != 0;
 }
 
 #define SND_5B1EB0(slot, name, id) \
     { T5B1EB0Sound* p = new T5B1EB0Sound(((int)this->soundSystem_80), name, id); \
-      ((int*)(size_t)sounds_8C)[slot] = (int)(size_t)p; }
+      ((PTRINT*)sounds_8C)[slot] = (PTRINT)p; }
 MATCH_FUNC(0x5B1EB0)
 int TRIBE_Game::LoadSounds_5B1EB0()
 {
     soundCount_88 = 0x31;
-    sounds_8C = (int)(size_t)calloc_5F8FF0(0x31, 4);
+    sounds_8C = (PTRINT)calloc_5F8FF0(0x31, sizeof(void*));
     if (sounds_8C == 0)
         return 0;
     {
         int i = 0;
         for (; i < soundCount_88; i++)
-            ((int*)(size_t)sounds_8C)[i] = 0;
+            ((PTRINT*)sounds_8C)[i] = 0;
     }
     SND_5B1EB0(0, "button1.wav", 0xc47c);
     SND_5B1EB0(1, "button2.wav", 0xc47d);
@@ -1557,7 +1552,7 @@ int TRIBE_Game::LoadSounds_5B1EB0()
     SND_5B1EB0(48, "spies.wav", 0xc4bf);
     for (int i = 0; i < 3; i++)
     {
-        C_cluster_5207B0** arr = (C_cluster_5207B0**)(size_t)sounds_8C;
+        C_cluster_5207B0** arr = (C_cluster_5207B0**)sounds_8C;
         if (arr[i] != 0)
             arr[i]->M_5207B0(0, -1, 0);
     }
@@ -5441,7 +5436,6 @@ done:
 #endif
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BB840)
 int TRIBE_Game::Repaint_5BB840(int a1, int a2, int a3, int a4)
 {
@@ -5453,7 +5447,6 @@ int TRIBE_Game::Repaint_5BB840(int a1, int a2, int a3, int a4)
         r = OnQueryNewPalette_420E40(a1, a2, a3, a4);
     return r;
 }
-#endif
 
 #pragma function(memset)
 // 0x5BB8A0 — 4-argument reset handler: forward the arguments to the base
@@ -5765,7 +5758,6 @@ int TRIBE_Game::HandleKey_5BC2E0(int key, int a2, int a3, int a4, int a5)
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BC320)
 int TRIBE_Game::M_5BC320()
 {
@@ -5775,7 +5767,6 @@ int TRIBE_Game::M_5BC320()
     }
     return 1;
 }
-#endif
 
 MATCH_FUNC(0x5BC350)
 char* TRIBE_Game::Title_5BC350()
@@ -5963,7 +5954,6 @@ void TRIBE_Game::EndVideo_5BC7C0()
 }
 #endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BC8A0)
 void TRIBE_Game::LeaveSession_5BC8A0()
 {
@@ -6000,7 +5990,6 @@ void TRIBE_Game::LeaveSession_5BC8A0()
     } else
         ((T5BC8A0Comm*)comm_1B0)->M_425490();
 }
-#endif
 
 MATCH_FUNC(0x5BC9B0)
 int TRIBE_Game::Get_5BC9B0()

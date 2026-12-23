@@ -2,7 +2,7 @@
 
 extern void (*g_pfn_61c014)();
 #include "crt/win32_imports.hpp"
-extern int __stdcall Hook_5ECE5C(int a1, int a2, int a3);
+extern int __stdcall Hook_5ECE5C(int a1, PTRINT a2, int a3);
 
 // S45EDE0 (with gfx/T45EDE0Sub.hpp): gfx/C_cluster_45DF20.hpp
 
@@ -112,7 +112,7 @@ void TDrawSystem::EnumModes_45DF20(int a1)
     if (a1 == 0)
     {
         has_640x480x8_54 = 1;
-        void* p = CreateICA((const char*)0x64DAA0, 0, 0, 0);
+        void* p = CreateICA("DISPLAY", 0, 0, 0);
         if (p == 0)
             return;
         int w = GetDeviceCaps(p, 8);
@@ -132,13 +132,13 @@ void TDrawSystem::EnumModes_45DF20(int a1)
     int existed;
     if (ddraw_18 == 0)
     {
-        if (Hook_5ECE5C(0, (int)&ddraw_18, 0) != 0)
+        if (Hook_5ECE5C(0, (PTRINT)&ddraw_18, 0) != 0)
             return;
         existed = 0;
     }
     else
         existed = 1;
-    ddraw_18->lpVtbl->EnumDisplayModes(ddraw_18, 0, 0, this, 0x45DFE0);
+    ddraw_18->lpVtbl->EnumDisplayModes(ddraw_18, 0, 0, this, (PTRINT)EnumModesCb_45DFE0);
     if (existed == 0)
     {
         ddraw_18->lpVtbl->Release(ddraw_18);
@@ -302,7 +302,7 @@ int TDrawSystem::Open_45E4C0(void* inst, void* hwnd, void* pal, char fullscreen,
     sysmem_28 = flag;
     if (draw_type_3c == 1)
         return 0;
-    if (Hook_5ECE5C(0, (int)&ddraw_18, 0) != 0)
+    if (Hook_5ECE5C(0, (PTRINT)&ddraw_18, 0) != 0)
     {
         error_38 = 1;
         return 0;
@@ -575,31 +575,31 @@ int TDrawSystem::CreateSurfaces_45EAE0()
         }
         if (primary_area_10 == 0)
         {
-            primary_area_10 = new S_45FB60((char*)0x6529ac, 0);
+            primary_area_10 = new TDrawArea("Primary Surface", 0);
             if (primary_area_10 == 0)
                 return 0;
             if (screen_mode_3d == 1)
             {
                 GetClientRect(hwnd_04, &r);
-                if (!primary_area_10->M_45FB60((int)this, r.right, r.bottom, 0, 1))
+                if (!primary_area_10->Attach_45FB60((PTRINT)this, r.right, r.bottom, 0, 1))
                     return 0;
             }
-            else if (!primary_area_10->M_45FB60((int)this, width_2c, height_30, 0, 1))
+            else if (!primary_area_10->Attach_45FB60((PTRINT)this, width_2c, height_30, 0, 1))
                 return 0;
         }
     }
     if (back_area_0c == 0)
     {
-        back_area_0c = new S_45FB60((char*)0x6529a0, 0);
+        back_area_0c = new TDrawArea("Back Buffer", 0);
         if (back_area_0c == 0)
             return 0;
         if (screen_mode_3d == 1)
         {
             GetClientRect(hwnd_04, &r);
-            if (!back_area_0c->M_45FB60((int)this, r.right, r.bottom, 0, 0))
+            if (!back_area_0c->Attach_45FB60((PTRINT)this, r.right, r.bottom, 0, 0))
                 return 0;
         }
-        else if (!back_area_0c->M_45FB60((int)this, width_2c, height_30, 0, 0))
+        else if (!back_area_0c->Attach_45FB60((PTRINT)this, width_2c, height_30, 0, 0))
             return 0;
     }
     return 1;

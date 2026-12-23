@@ -100,7 +100,7 @@ void C_cluster_522D20::Hook_5DC590(int a1)
 {
     if (a1 < field_c)
         return;
-    int* a = (int*)calloc_5F8FF0((unsigned int)a1, 4);
+    PTRINT* a = (PTRINT*)calloc_5F8FF0((unsigned int)a1, sizeof(void*));
     int* b = (int*)calloc_5F8FF0((unsigned int)a1, 4);
     if (field_0 != 0)
     {
@@ -128,14 +128,14 @@ TDrawNode5DC* TDrawList5DC::Alloc_5DC620()
     if (field_10 != 0)
     {
         TDrawNode5DC* node = (TDrawNode5DC*)field_10;
-        field_10 = *(int*)node;
+        field_10 = *(PTRINT*)node;
         --field_20;
         return node;
     }
 
     int idx = field_14;
     int n = field_18;
-    TDrawNode5DC* entry = (TDrawNode5DC*)(field_0[idx] + n * 0x50);
+    TDrawNode5DC* entry = (TDrawNode5DC*)(field_0[idx] + n * (int)sizeof(TDrawNode5DC));
     --field_20;
     ++field_18;
     if (field_18 == field_4[idx])

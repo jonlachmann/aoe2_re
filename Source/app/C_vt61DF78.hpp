@@ -199,7 +199,7 @@ public:
     int customMouse_74;                 // +0x74
     short shapeCount_78;          // +0x78 entries of shapes_7C
     char pad_7a[0x7C - 0x7A];
-    int* shapes_7C;                // +0x7C int table (0x41F6C0)
+    PTRINT* shapes_7C;             // +0x7C int table (0x41F6C0)
     void* soundSystem_80;               // +0x80 music/screen object
     void* music_84;               // +0x84 sound gate object
     short soundCount_88;               // +0x88 sound-table count
@@ -378,7 +378,7 @@ public:
     int M_421860(int index);      // bit 0 of array_9B5[index]
     int Get9D0_421820();          // game/C_cluster_421820.cpp
     int Get_421880(int index);    // game/C_cluster_421880.cpp: array_9B5[index] >> 1
-    int M_4218A0(int a1);
+    PTRINT M_4218A0(int a1);
     void Set924Raw_421A70(int v); // game/C_cluster_421430.cpp
     int M_421A50();
     void M_421CB0();
@@ -408,8 +408,8 @@ public:
     int CreateFont_41EEE0(int a1, int a2, int a3);
     int CreateFontEx_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6);
     void* Font_41F6A0(int index);  // 12-byte record at fonts_20C + 12*index
-    int Shape_41F6C0(int index);
-    int Sound_41F6E0(int i);
+    PTRINT Shape_41F6C0(int index);
+    PTRINT Sound_41F6E0(int i);
     int Find_41F880(int value);
     int M_41F8A0();
     void M_41F8B0();
