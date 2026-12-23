@@ -3237,14 +3237,11 @@ int C_cluster_55FA40::Upgrade_5612F0(int id)
 // 2026-12-23 wave 10 (423 -> 292): the best == -1 exit's `st->state_10c = 0; return 0;` also written at the end of
 // its `cat == 4` arm (B10's tailcopy; the copies cross-jump).
 // 2026-12-23 wave 12 (53 -> 2): the best point is an int[2] like every other point here (slots 0x44/0x48 ascending); that
-// also settles the this/i/dy slot swap. Left: `inner = 0` is stored before the first cat test in the original
-// (`int inner = 0; if (cat == 4 || ..) inner = 1;`). In that form 0 gets ecx through the best == -1 exit (53). With one
-// clean `state_10c = 0; return 0;` there and a switch for the test the score is 4 (only the 4 / 3 compare order is wrong);
-// with the || chain and that exit, 0 takes ebx from `this` (433). About 330 forms tried.
-// 2026-12-23 wave 12 (2): 814 joint forms (22 flag spellings incl. inline helpers, 10 exit forms for best == -1): nothing below 2.
-// 2026-12-23 wave 12, agent K (2): 1162 bodies from the natural `int inner = 0; if (..) inner = 1;` form (53..55 alone) joined
-// with exit, best and tie forms, and 138 neutral rewrites: nothing below 2.
-WIP_FUNC(0x561340)
+// also settles the this/i/dy slot swap.
+// 2026-12-23 wave 12, agent V: MATCH (2 -> 0). `int inner = 0; if (..) inner = 1;`, one clean exit for best == -1, and the previous
+// road direction in a local (`int prevDir = ..; if (prevDir == d)`). In that form alone (433) `blocked` (prio -16) was coloured one
+// point before `this` and took ebx; forcing it below gave 0, and the local moves the balance.
+MATCH_FUNC(0x561340)
 Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, float rad, char* name,
                                           int lo, int hi, int cx, int cy, Place55FA40* st,
                                           unsigned int start)
@@ -3489,8 +3486,9 @@ fail0:
             return 0;
         }
     }
-    int inner;
-    inner = (cat == 4 || cat == 3 || cat == 0xc);
+    int inner = 0;
+    if (cat == 4 || cat == 3 || cat == 0xc)
+        inner = 1;
     int first;
     first = 1;
     for (; x <= st->box_138[1][0]; x++) {
@@ -3574,7 +3572,8 @@ fail0:
                 int d = Dir_564EF0(last_f04, pt);
                 if (d % 2 == 1)
                     sum *= 3;
-                if (Dir_564EF0(prev_f0c, last_f04) == d)
+                int prevDir = Dir_564EF0(prev_f0c, last_f04);
+                if (prevDir == d)
                     sum *= 3;
                 int adx = last_f04[0] - st->cx_130;
                 int ady = last_f04[1] - st->cy_134;
@@ -3638,8 +3637,6 @@ fail0:
             prev_f0c[1] = last_f04[1];
             last_f04[0] = -1;
             last_f04[1] = -1;
-            st->state_10c = 0;
-            return 0;
         }
         st->state_10c = 0;
         return 0;
@@ -4095,14 +4092,10 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
 }
 
 #define MAP_5633D0 (*(Grid55FA40*)&g_ai_map_grid_7519F0)
-// 2026-12-23 wave 12 (131 -> 26): plain form of the whole body: the map size is an int[2], the border test an inline per-axis
-// helper, `mode == 0 && cat == 3` one condition (its else falls to the shared last call), and the corner loop starts at
-// `e->x0 - dx`. Left: the border test: the original has `mov ecx,[w]; lea eax,[ecx-5]` and `lea eax,[ebp-5]` (one or two hidden rr
-// picks per axis), ours `add ecx,-5` / `lea edx`; that shift also swaps the registers at the head of the step 1 loop.
-// 2026-12-23 wave 12, agent K (26): about 1700 forms of the border helper (argument, margin and return types, a second inline layer,
-// point/size arguments, limits as locals) with the record access, and 131 neutral rewrites: never below 26.
-static inline int NearEdge_5633D0(int v, int lim) { return v < 5 || v > lim - 5; }
-WIP_FUNC(0x5633D0)
+// The border limits are locals (C2 recomputes them as lea eax,[w-5]); the enemy case of step 4 is one `full && !ally`
+// condition, so that the last FillRect is written once per arm.
+static inline int NearEdge_5633D0(int v, int lo, int hi) { return v < lo || v > hi; }
+MATCH_FUNC(0x5633D0)
 int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi, int full,
                                    unsigned int start, unsigned int budget, int* st)
 {
@@ -4117,9 +4110,11 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
             MAP_5633D0.Fill_473500(60);
         MAP_5633D0.Set_473AA0(0xff);
         if (mode == 3 || mode == 12 || mode == 4 || mode == 0) {
+            int maxx = size[0] - 5;
+            int maxy = size[1] - 5;
             for (int x = 0; x < size[0]; x++)
                 for (int y = 0; y < size[1]; y++)
-                    if (NearEdge_5633D0(x, size[0]) || NearEdge_5633D0(y, size[1]))
+                    if (NearEdge_5633D0(x, 5, maxx) || NearEdge_5633D0(y, 5, maxy))
                         MAP_5633D0.Lower_473930(x, y, 0x3c);
         }
         st[0] = 1;
@@ -4133,15 +4128,14 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
             st[1] = 0;
             st[3] = 0;
         }
-        for (; st[1] < 4; st[3] = 0, st[1]++) {
+        for (; st[1] < 4; st[1]++, st[3] = 0) {
             if (st[1] == 1 && mode != 2 && mode != 1 && mode != 11 && mode != 9)
                 continue;
             for (; st[3] < counts_115c[st[1]]; st[3]++) {
                 Rec18_55FA40* r = &recs_114c[st[1]][st[3]];
                 if (r->b_d == 1)
                     continue;
-                int id = r->id_0;
-                Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(id);
+                Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(r->id_0);
                 if (!o)
                     continue;
                 int pt[2];
@@ -4565,28 +4559,27 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
             int p[2];
             int q[2];
             Bounds_5676C0(o, cat, -1, p, q);
-            if (full) {
-                if (!ally) {
-                    int d = (int)o->type_8->line_of_sight_2c;
-                    int u[2];
-                    int v[2];
-                    u[0] = p[0] - d - 2;
-                    u[1] = p[1] - d - 2;
-                    Clamp_564E20(u);
-                    v[0] = q[0] + d + 2;
-                    v[1] = q[1] + d + 2;
-                    Clamp_564E20(v);
-                    MAP_5633D0.FillRect_473710(u[0], u[1], v[0], v[1], 0xff);
-                    continue;
+            if (full && !ally) {
+                int d = (int)o->type_8->line_of_sight_2c;
+                int u[2];
+                int v[2];
+                u[0] = p[0] - d - 2;
+                u[1] = p[1] - d - 2;
+                Clamp_564E20(u);
+                v[0] = q[0] + d + 2;
+                v[1] = q[1] + d + 2;
+                Clamp_564E20(v);
+                MAP_5633D0.FillRect_473710(u[0], u[1], v[0], v[1], 0xff);
+            } else {
+                if (!ally && (cat == 3 || cat == 9 || o->type_8->id_10 == 0x52)) {
+                    float r = ((RGE_Action_Object*)o)->GetMaxRange_128();
+                    p[0] = (int)(p[0] - r + 0.5f);
+                    p[1] = (int)(p[1] - r + 0.5f);
+                    q[0] = (int)(q[0] + r + 0.5f);
+                    q[1] = (int)(q[1] + r + 0.5f);
                 }
-            } else if (!ally && (cat == 3 || cat == 9 || o->type_8->id_10 == 0x52)) {
-                float r = ((RGE_Action_Object*)o)->GetMaxRange_128();
-                p[0] = (int)(p[0] - r + 0.5f);
-                p[1] = (int)(p[1] - r + 0.5f);
-                q[0] = (int)(q[0] + r + 0.5f);
-                q[1] = (int)(q[1] + r + 0.5f);
+                MAP_5633D0.FillRect_473710(p[0], p[1], q[0], q[1], 0xff);
             }
-            MAP_5633D0.FillRect_473710(p[0], p[1], q[0], q[1], 0xff);
         }
         st[0] = 5;
         if (timeGetTime() - start >= budget)

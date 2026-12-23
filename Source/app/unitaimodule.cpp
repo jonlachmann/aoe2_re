@@ -280,12 +280,6 @@ extern unsigned char g_sort_taken_662BF0[0x80];
 // `id` when it shares the unit's zone) for up to 30 candidates of class a1,
 // phases 0..3 widening the search; the first the unit accepts (slot +0x1BC)
 // is returned with its distance byte in *out, else -1.
-// WIP: register roles swapped (orig edi=this/ebx=cur, ours ebx=this/edi=cur),
-// orig spills o to a slot, and keeps the inner k<30 test on loop entry (VC6
-// drops it here: tried while/do/goto forms).
-// W9-3: ours duplicates the k<30 test onto the back edge (do-form below, same 87).
-// ralog: cur (prio 58) avoids ebx because the ids SR-pointer temp (prio -8) can
-// only use ebx (+600); orig cur=ebx, SR=edi. `cur == t` flip: same 87.
 struct S415Rec { int id_0; unsigned char dist_4; };
 #include "engine-late/C_objlists.hpp"   // unit owner +0x164 tile-object lists
 
@@ -1656,25 +1650,9 @@ int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp,
 }
 
 #ifndef MATCHED_NATIVE
-// 2026-12-21 wave 5: the permuter's fp1 slot pointer removed (unit_04->object_state_48 read in place): 56, same.
-// WIP: 56 instructions differ (was 60; permute: field pointer fp1 = &unit_04->state_48, do-while->while(1)+break, ternary->if for phase, ++n; cleaned formatting/parens). Left: remaining register/scheduling differences.
-// logic-check 2026-12-16: imms 0x1b0 vs 0x1ac = codegen: frame size, ours one dword slot fewer
-// blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 56);
-// swapped cur/t decl order (69), function-scope o (56), removed fp1 local (56).
-// slot wave 2026-12-18 (56, unchanged): the missing frame dword is o's spill;
-// orig keeps t in eax from `t == cur` into `t->master_08`, so dist takes edx and
-// o is spilled around that block. `master->f_2c + 10.0f < dist` gets the eax
-// reuse but fld-before-fild (58); master/float locals, cur==t, cur->master_08,
-// nesting, (float) cast all 56.
-// 2026-12-23 wave 11 (56 -> 52): cur->master_08 in the second range test. Left: the original spills `o` (frame 4
-// bytes larger) because its second range test loads t into eax and converts the distance byte through edx (one rr
-// pick more). Joint searches (550 variants: tests nested / || / else-if, dist locals, phase switch, loop forms,
-// declaration order): nothing below 52.
-// 2026-12-23 wave 12 (52): about 10000 joint variants, no gain. Left: the original loads `t` into eax again for `t == cur` and
-// keeps it for t->master_08; the distance byte takes edx and spills `o` (the 4 frame bytes missing here).
-// 2026-12-23 wave 12, J (52): blind body agrees on types and flow; 12000 joint variants (inline range tests, byte types, loop forms) none
-// spills `o`. prioscan: `o` at priority -8 (ours 12) gives 43, no single range matches. SymPad enum removed (no effect).
-WIP_FUNC(0x415160)
+// Each reject has its own `ids[n++] = ..; k++; continue;`: C2 merges the three copies after register allocation, but their
+// references set the slot order (k first), the registers of cur / this and the spill of o.
+MATCH_FUNC(0x415160)
 int UnitAIModule::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 {
     int ids[100];
@@ -1698,43 +1676,44 @@ int UnitAIModule::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
     char again = 0;
     while (phase <= 3 && n < 100 && k < 30)
     {
-        while (1) {
-            if (k >= 30)
-                break;
+        while (n < 100 && k < 30)
+        {
             S415Rec* r = (S415Rec*)((C_objlists*)unit_04->owner_0c->map_164)->Nearest_5DD750(
                 (int)cur->world_x_38, (int)cur->world_y_3c, (unsigned char)cur->Sound_52BEA0(), kind, ids, n);
             if (r == 0)
-                goto done;
+                break;
             RGE_Action_Object* o = Lookup_419790(r->id_0);
             if (o == 0)
             {
-                ids[n] = r->id_0;
-                ++n;
+                ids[n++] = r->id_0;
+                continue;
             }
-            else
+            if (unit_04 == cur && r->dist_4 > unit_04->master_08->line_of_sight_2c + 5.0f)
+                break;
+            if (t == cur && r->dist_4 > t->master_08->line_of_sight_2c + 10.0f)
+                break;
+            if (unit_04->object_state_48 < 2)
             {
-                if (unit_04 == cur && r->dist_4 > unit_04->master_08->line_of_sight_2c + 5.0f)
-                    goto done;
-                if (t == cur && r->dist_4 > cur->master_08->line_of_sight_2c + 10.0f)
-                    goto done;
-                if (unit_04->object_state_48 >= 2 &&
-                    (maxv == -1 || (phase != 0 && phase != 2) || o->worker_num_4f < maxv))
-                {
-                    if (unit_04->Path_48D820(r->id_0, 0, 0, -1, -1, again) == 1)
-                    {
-                        if (out != 0)
-                            *out = r->dist_4;
-                        return r->id_0;
-                    }
-                    again = 1;
-                }
-                ids[n] = r->id_0;
-                n++;
+                ids[n++] = r->id_0;
                 k++;
+                continue;
             }
-            if (!(n < 100)) break;
+            if (maxv != -1 && (phase == 0 || phase == 2) && o->worker_num_4f >= maxv)
+            {
+                ids[n++] = r->id_0;
+                k++;
+                continue;
+            }
+            if (unit_04->Path_48D820(r->id_0, 0, 0, -1, -1, again) == 1)
+            {
+                if (out != 0)
+                    *out = r->dist_4;
+                return r->id_0;
+            }
+            again = 1;
+            ids[n++] = r->id_0;
+            k++;
         }
-    done:
         if (phase == 0)
             phase = 1;
         else if (phase == 1)

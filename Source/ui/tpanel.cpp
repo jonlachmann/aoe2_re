@@ -92,7 +92,6 @@ public:
 typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 
 // 0x4A2F30 — thiscall forwarder to 0x4A0C10.
-#include "ui/S4A0C10.hpp"   // T4A0C10
 
 #define RGB_4A23E0(r, g, b) \
     ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
@@ -410,7 +409,6 @@ public:
     void SetClipRect_460660(void* a1);
     void Fill_460180(void* a1, int a2);
 };
-#include "ui/S4A0C10.hpp"   // S4A0C10 / T4A0C10
 
 // 0x45A670 — setup: panel base setup (0x4A0460), no border, then new the
 // text panel inside a (28, 13) margin (8 px on the right, 13 at the bottom;
@@ -1078,10 +1076,10 @@ void TPanel::Hook_4A08C0(int a1)
         return;
     if (active_6c == 0)
         return;
-    int* p = (int*)render_area_20;
-    if (g_iat_IsWindow_61C30C(*(void**)((char*)p + 4)) == 0)
+    TDrawArea* p = render_area_20;
+    if (g_iat_IsWindow_61C30C(p->Wnd_4) == 0)
         return;
-    g_iat_InvalidateRect_61C278(render_area_20->Wnd_4, (PTRINT)((char*)this + 0x24), 0);
+    g_iat_InvalidateRect_61C278(render_area_20->Wnd_4, (PTRINT)clip_rect_24, 0);
 }
 
 // 0x4A0920 (slot +0x24) — walk the +0x58 chain and dispatch slot +0x20 on
@@ -1182,15 +1180,15 @@ void TPanel::DrawOffsetAlt_4A0BE0(int dx, int dy, int* rect)
 }
 
 MATCH_FUNC(0x4A0C10)
-void S4A0C10::M_4A0C10(int a1)
+void TPanel::BeginDraw_4A0C10(int a1)
 {
-    int* p = (int*)field_20;
-    int v = *(int*)((char*)p + 0x38);
+    TDrawArea* p = render_area_20;
+    PTRINT v = (PTRINT)p->DC_38;
     if (v)
-        g_iat_SelectClipRgn_61C06C(v, field_8c);
-    ((T4A0C20*)field_20)->SetClipRect_460660(node_24);
+        g_iat_SelectClipRgn_61C06C(v, clip_rgn_8c);
+    render_area_20->SetClipRect_460660(clip_rect_24);
     if (a1)
-        ((T4A0C20*)field_20)->Fill_460180(node_24, field_f3);
+        render_area_20->Fill_460180(clip_rect_24, color_f3);
 }
 
 MATCH_FUNC(0x4A0C60)
@@ -2056,13 +2054,13 @@ char* __stdcall sub_4A2180(int a1)
 }
 
 MATCH_FUNC(0x4A21A0)
-int S4AGetBulk::Get_4A21A0()
+int TPanel::GetHelpString_4A21A0()
 {
-    return *(int*)((char*)this + 0xe8);
+    return help_string_e8;
 }
 
 MATCH_FUNC(0x4A21B0)
-void S4A2100::SetE8_4A21B0(int a, int b)
+void TPanel::SetHelp_4A21B0(int a, int b)
 {
     help_string_e8 = a;
     help_page_ec = b;

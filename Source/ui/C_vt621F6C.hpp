@@ -124,7 +124,9 @@ public:
     void DrawOffset_4A0B10(int dx, int dy, int* rect); // slot +0x38: draw offset into rect
     void DrawBackground_4A0BB0(int* rect);       // draw background with +0xF6 set
     void DrawOffsetAlt_4A0BE0(int dx, int dy, int* rect); // slot +0x40: 0x4A0B10 with +0xF6 set
+    void BeginDraw_4A0C10(int a1);
     void EndDraw_4A0C60();
+    int GetHelpString_4A21A0();
     void Present_4A0C90();              // slot +0x44: present + ValidateRect the +0x24 rect
     int GetWidth_5C07A0();                // tiny COMDAT getter: returns [this+0x14]
     int GetX_47DA00();                // tiny COMDAT getter: returns [this+0x0C] (x)

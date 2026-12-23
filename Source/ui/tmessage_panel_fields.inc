@@ -21,7 +21,7 @@
     int field_340;                // +0x340
     int field_344;                // +0x344
     int savedRect_348[4];             // +0x348 copied rect
-    char pad_358[0x368 - 0x358];
+    int textRect_358[4];              // +0x358 the drawn text
     int areaWidth_368;                // +0x368 draw-area width (-1 none)
     int areaHeight_36c;                // +0x36C draw-area height (-1 none)
     int field_370;                // +0x370

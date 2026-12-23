@@ -21,28 +21,3 @@ public:
     // byte-comparable.
     T4233E0_4233E0(PTRINT a1, int a2, PTRINT a3, char* a4);
 };
-
-class C_cluster_4A3BB0 {
-public:
-    virtual void slot_000();
-    virtual void slot_001();
-    virtual void slot_002();
-    virtual void slot_003();
-    virtual void slot_004();
-    virtual void slot_005();
-    virtual void slot_006();
-    virtual void slot_007();
-    virtual void SetRedraw_20(int a1);   // slot +0x20
-
-    char pad_04[0x20 - 0x04];
-    int field_20;                  // +0x20 ctor argument
-    char pad_24[0x78 - 0x24];
-    int field_78;                  // +0x78 slot dispatch gate
-    char pad_7c[0x210 - 0x7c];
-    void* field_210;               // +0x210 format/source object gate
-    char pad_214[0x460 - 0x214];
-    void* owned_460;               // +0x460 owned 0x38 object
-    int count_464;                 // +0x464 count/id
-
-    void SetCount_4A3BB0(int a1);
-};

@@ -166,6 +166,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 typedef int(__cdecl* Sprintf3_461CE0)(char*, char*, int);
 extern int __cdecl sub_5FDCD4(char* path, int flags);              // _open
 extern int __cdecl sub_5FDCD4(char* path, int flags, int mode);    // _open
+#include "game/C_vt61E15C.hpp"   // the remap table is an RGE_Color_Table
 #pragma pack(push, 2)
 struct DABmpFile { unsigned short bfType; unsigned int bfSize; unsigned short r1, r2; unsigned int off; };
 
@@ -1630,7 +1631,7 @@ void TDrawArea::RemapRect_461B50(int left, PTRINT top, int right, PTRINT bottom)
     else
         row = Bits + stride * top + left;
     unsigned char* rowEnd = row - left + right;
-    unsigned char* table = *(unsigned char**)((char*)(UPTRINT)field_C8 + 8);
+    unsigned char* table = ((RGE_Color_Table*)field_C8)->map_08;
     for (PTRINT y = top; y <= bottom; y++)
     {
         for (unsigned char* p = row; p <= rowEnd; p++)

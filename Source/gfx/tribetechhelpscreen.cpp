@@ -334,7 +334,6 @@ extern "C" void __cdecl sub_619860(int a1);
 
 // 0x4A0C10 — release the +0x20 subtree's +0x38 buffer through its +0x8C size,
 // append the +0x24 node, then optionally replay it with the +0xF3 byte.
-#include "ui/S4A0C10.hpp"   // S4A0C10 / T4A0C10
 
 class Td45a5e0 {
 public:

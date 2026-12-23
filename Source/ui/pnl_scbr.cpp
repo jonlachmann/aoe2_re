@@ -329,11 +329,11 @@ void TScrollBarPanel::SetRange_4B8C10(int a1, int a2)
 MATCH_FUNC(0x4B8C30)
 void TScrollBarPanel::SetFrames_4B8C30(PTRINT a, int b, int c, int d, int e)
 {
-    *(int*)((char*)this + 0x10c) = a;
-    *(int*)((char*)this + 0x110) = b;
-    *(int*)((char*)this + 0x114) = c;
-    *(int*)((char*)this + 0x118) = d;
-    *(int*)((char*)this + 0x11c) = e;
+    shape_10c = (TShape*)a;
+    bgFrame_110 = b;
+    field_114 = c;
+    field_118 = d;
+    field_11c = e;
 }
 
 MATCH_FUNC(0x4B8C70)
@@ -341,13 +341,13 @@ void TScrollBarPanel::SetBevel_4B8C70(int a, unsigned char b, unsigned char c,
                           unsigned char d, unsigned char e, unsigned char f,
                           unsigned char g)
 {
-    *(int*)((char*)this + 0x1bc) = a;
-    *(unsigned char*)((char*)this + 0x1c0) = b;
-    *(unsigned char*)((char*)this + 0x1c1) = c;
-    *(unsigned char*)((char*)this + 0x1c2) = d;
-    *(unsigned char*)((char*)this + 0x1c3) = e;
-    *(unsigned char*)((char*)this + 0x1c4) = f;
-    *(unsigned char*)((char*)this + 0x1c5) = g;
+    bevelStyle_1bc = a;
+    bevelColor0_1c0 = b;
+    bevelColor1_1c1 = c;
+    bevelColor2_1c2 = d;
+    bevelColor3_1c3 = e;
+    bevelColor4_1c4 = f;
+    bevelColor5_1c5 = g;
 }
 
 // 0x4B8CC0 — slot +0x4C scrollbar tick dispatcher. Read the +0x158 mode:

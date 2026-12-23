@@ -186,7 +186,7 @@ echo "self-contained objects: $(echo "$SELF" | wc -w | tr -d ' ')"
 probe_extra() {  # probe_extra PROBE.cpp TAG [--globals] SETOBJS...: echo extra objects + stub obj
   src=$1; tag=$2; shift 2; gf=""
   [ "${1:-}" = "--globals" ] && { gf=--globals; shift; }
-  "$CC" -std=c++98 -w -O2 -I"$R/Source" -c "$src" -o "$B/probe_$tag.po"
+  "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -I"$R/Source" -c "$src" -o "$B/probe_$tag.po"
   # shellcheck disable=SC2086
   ex=$("$R"/venv/bin/python "$R/Scripts/matched_probe_link.py" "$B/probe_$tag.po" "$B/probe_stub_$tag.cpp" $gf -- "$@" -- $OBJ)
   "$CC" -std=c++98 -w -O2 -c "$B/probe_stub_$tag.cpp" -o "$B/probe_stub_$tag.po"
@@ -195,7 +195,7 @@ probe_extra() {  # probe_extra PROBE.cpp TAG [--globals] SETOBJS...: echo extra 
 # shellcheck disable=SC2086
 EXTRA1=$(probe_extra "$R/Scripts/matched_probe.cpp" self $SELF)
 # shellcheck disable=SC2086
-if "$CC" -std=c++98 -w -O2 -Wl,-no_pie \
+if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -Wl,-no_pie \
     -I"$R/Source" "$B/matched_guest_image.o" $SELF $EXTRA1 "$R/Scripts/matched_probe.cpp" -o "$B/probe" 2>"$B/link.err"; then
   "$B/probe"
   echo "self-contained link: OK (link.err $(wc -c < "$B/link.err" | tr -d ' ') bytes)"

@@ -434,10 +434,10 @@ void TEditPanel::ReadWindowText_4B3220()
 }
 
 MATCH_FUNC(0x4B32E0)
-PTRINT C_cluster_4B3220::GetText_4B32E0()
+char* TEditPanel::GetText_4B32E0()
 {
-    ((T4B3220*)this)->ReadWindowText_4B3220();
-    return field_100;
+    ReadWindowText_4B3220();
+    return text_100;
 }
 
 MATCH_FUNC(0x4B32F0)
@@ -1069,9 +1069,9 @@ void TEditPanel::MouseDown_4B4520(int a1, int a2, int a3, int a4, int a5)
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4B4550)
-int C_cluster_4B4550::GetImeOpenStatus_4B4550()
+int TEditPanel::GetImeOpenStatus_4B4550()
 {
-    void* h = himc_164;
+    void* h = (void*)field_164;
     if (h != 0)
         return ImmGetOpenStatus(h);
     return 0;

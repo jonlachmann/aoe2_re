@@ -15,7 +15,7 @@ int main()
     a->Init_405790(123);
     if (a->field_4 != 123) { printf("405790 field_4 %d != 123\n", a->field_4); failures++; }
     if (a->field_8 != 0) { printf("405790 field_8 %d != 0\n", a->field_8); failures++; }
-    if (a->vtbl_0 != (void*)0x61cab4) { printf("405790 vtbl_0 %p != 0x61cab4\n", a->vtbl_0); failures++; }
+    if (a->vtbl_0 == 0) { printf("405790 vtbl_0 not set\n"); failures++; }   // the native table, not 0x61CAB4
 
     TAIRuleEngine* b = (TAIRuleEngine*)calloc(1, sizeof(TAIRuleEngine));
     b->load_if_depth_EA4 = 0x32;
