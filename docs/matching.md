@@ -4031,3 +4031,32 @@ force over which variable each loop uses or the order of independent increments.
   from the C2440 message), inlines single-use locals, splits `||` / `&&` / case labels, turns `if` into `?:`, moves
   statements, and tries pairs of the edits that change the code. It has only the 0x52B110 kind of hit; the
   0x58EA60 fix was found by hand from the priority terms (two edits, one of them three calls long).
+- (agent C: tribetechhelpscreen, scr_sed, tribe_game, mp_setup, ...) **Rewrite the function as the author would have,
+  as a grid of whole-body spellings, and search the grid jointly (coordinate descent + restarts, one compile each):
+  9 matches in one evening on WIPs that single-edit sweeps had given up on (0x456470 38 -> 0, 0x459090 43 -> 0,
+  0x5DCDD0 42 -> 0, 0x451440 8 -> 0, 0x4F8000, 0x4C9C30, 0x5BCAD0, 0x5199A0; 0x5B88C0 47 -> 32).** Write a Python
+  `body(choices)` that prints the C++ body from 10-20 independent choices (loop form, guard polarity, declaration
+  style, one body per path or shared, named local or re-read, operand order), start from the plainest text, take
+  any choice that lowers blk, restart from random points. Usually 50-150 compiles. Start it from a CLEAN body:
+  permuter leftovers (`hit_s1`, slot pointers, gotos) are local minima that hide the match. What the hits were:
+  - every local `= 0` at its declaration, real values assigned later (this author's style: 0x459310, 0x459090,
+    0x456470), and **all variables set in every arm** (`w/h/ix/iy` in each kind arm, `step = 0;` in the switch cases
+    that don't change it): the dead or equal stores vanish but change priorities.
+  - the same call at the end of every path, `else` arms included, instead of once after the join (0x451440).
+  - `if (a == 2 || a == 4) { if (a == 2) X; else Y; }` instead of `if (a == 2) X; else if (a == 4) Y;`: the X arm is
+    laid out of line behind the next loop (0x4F8000).
+  - an else-if chain that repeats the first test in every arm (`type == 0x46 && ..`, 0x5199A0): keeps two equal
+    `mode = 3` exits apart; no inline helper. It also removed the need for 0x51A2E0's SymPad.
+  - `if (scan) {..} else {..} return s;` against `if (scan) {..; return s;} ..; return s;`: decides which of several
+    equal calls merge (0x5BCAD0).
+  - `for (i = 0; i < n; i++) if (i + 1 == half)`, not `for (..;) { i++; if (i == half)` (0x456470).
+  - an index computed in the inner loop and used twice (`int i = y * 32 + x; if (a[i] ..) a[i] = ..`), or an element read
+    into an int and the array indexed again for the store, not a pointer to the element (0x5DCDD0, 0x4C9C30).
+  - a plain else-if chain with a strcpy per arm, not `src = ..; goto` around one shared strcpy (0x5B88C0).
+- **Adjacent constant fills are often one source loop (0x4F8710, 2 -> 0):** C2 splits constant stores off a loop into
+  `rep stosd` and leaves the rest indexed (sign: an early `xor edx,edx` before the first rep stosd). Three
+  separate loops or memsets give strength reduction instead.
+- `else id = 0; if (id == 0) return 0;` after an if-chain threads completely (no compare left) but keeps the inline
+  epilogues that a `return 0` in the last else merges (0x51A2E0, 17 -> 2 -> 0).
+- A byte or word slot that looks like a named count can be C2's own CSE of a field tested several times: drop the
+  local (0x4598F0, 25 -> 17).
