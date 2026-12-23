@@ -1850,7 +1850,9 @@ char TRIBE_World::LoadGame_5CA230(int fd, int full)
 // `if (i == me) continue;` (the original compares i with me's stack home, no reload of me into ebx).
 // Left: the constant-1 web takes ebx from the Get_5BB140 loop on (original: from the Get_5BB150 loop on;
 // the first loop compares player_count with i in ax); `player_count_48 > i`, `i = 1` before the if: worse.
-WIP_FUNC(0x5CA7E0)
+// 2026-12-23 wave 10 (28 -> MATCH): the .per scan loop's `if (n >= 100) break;` guard as `if (n < 100) {..}
+// else break;` (B9's elsewrap, variant B, first run on this file).
+MATCH_FUNC(0x5CA7E0)
 char TRIBE_World::NewGame_5CA7E0(int a1, int a2)
 {
     char line[0x100];
@@ -2361,13 +2363,14 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
     int n = 0;
     if (h != -1) {
         while (1) {
-            if (n >= 100)
+            if (n < 100) {
+                sprintf_5FCE14(names[n], "data\\load\\%s", fd.name);
+                n++;
+                if (findnext_5FEBDF(h, &fd) != -1)
+                    continue;
                 break;
-            sprintf_5FCE14(names[n], "data\\load\\%s", fd.name);
-            n++;
-            if (findnext_5FEBDF(h, &fd) != -1)
-                continue;
-            break;
+            } else
+                break;
         }
     }
     for (i = 0; i < n; i++) {

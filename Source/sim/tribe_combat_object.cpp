@@ -1794,6 +1794,10 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
 // ebp, n ebx; tg removed / non-const, c/k loop copies of n: 58..62.
 // 2026-12-22 wave 9 (58 -> 57, guided_search --prio): n declared (= 0) inside `if (tg)`, `changed` split from
 // its zero store. prioscan: the spawn loop's two master_08 CSE temps 84 -> 118 (above target) give 35.
+// 2026-12-23 wave 10 (57 -> 55): the original's gate tests projectile_144 only when `changed` (the
+// !changed path jumps straight to the n test): `(changed && projectile_144 >= 0) || n > 0` (was a logic
+// difference); and n has no initializer: the mb <= 0 path reads it unset in the original too. Left: n in
+// memory and the target/master registers (above).
 WIP_FUNC(0x534940)
 bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, int a2)
 {
@@ -1803,7 +1807,7 @@ bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, i
     int t, k, d;
     RGE_Static_Object* const tg = target;
     if (tg) {
-        int n = 0;
+        int n;
         if (master_08->id_10 == 0x20f
             || 0x210 == master_08->id_10
             || 0x2c2 == master_08->id_10) {
@@ -1853,7 +1857,7 @@ after_n:
             n = k;
         }
 gate:
-        if (((TRIBE_Master_Building_Object*)master_08)->projectile_144 >= 0 || n > 0) {
+        if ((changed && ((TRIBE_Master_Building_Object*)master_08)->projectile_144 >= 0) || n > 0) {
             Owner531120* o = tg->owner_0C;
             if (o->id_9c > 0) {
                 S534940Obj* ob = (S534940Obj*)o->Vt_A4(0x70, tg->world_x_38, tg->world_y_3c, tg->world_z_40, 0);

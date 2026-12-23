@@ -486,6 +486,8 @@ unsigned char S5AGetBulk::Get_5A7940()
 // local yPos (198), split off decl/init (198), hoist off before frame check (347), off+(y_10+0x17) (198); guided_search 31 -> 31.
 // 2026-12-21 (wave 5): the IsEnemy id as two Hook_4A2140 calls (if/else, negated, with or without the
 // local, 191..210) and the plain call ternary (210) all break the layout.
+// 2026-12-23 wave 10 (31 -> 24): the k == 3 arm's `if (icon == -1) {EndDraw; M_5ABD60; return;}` early exit as
+// `if (icon != -1) {AddRow; ..; return;} else {..; return;}` (B9's elsewrap, variant B). The L806 site: 36.
 WIP_FUNC(0x5A7950)
 void TRIBE_Panel_Object::Draw_5A7950()
 {
@@ -908,15 +910,16 @@ void TRIBE_Panel_Object::Draw_5A7950()
             icon = -1;
             break;
         }
-        if (icon == -1) {
+        if (icon != -1) {
+            AddRow_f8(row, icon, 0, (int)(o->attribute_amount_held_44 + 0.5f), 0, 0, 0, str);
+            EndDraw_2C();
+            M_5ABD60();
+            return;
+        } else {
             EndDraw_2C();
             M_5ABD60();
             return;
         }
-        AddRow_f8(row, icon, 0, (int)(o->attribute_amount_held_44 + 0.5f), 0, 0, 0, str);
-        EndDraw_2C();
-        M_5ABD60();
-        return;
     }
     if (k == 2 || k == 0xa || k == 8) {
         if (t->type_04 == 0x50) {

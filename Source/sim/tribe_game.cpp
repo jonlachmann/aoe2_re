@@ -3925,6 +3925,8 @@ void TRIBE_Game::QuitGame_5B8800()
 // epilogue. Direct returns everywhere (49) put the return inline but keep the 928 arm's copy instead
 // (cross-jump direction) and merge the Ptr9A9 return; a direct return only at count == 0 (60) loses the
 // LoadGame merge. The fail label (base) merges right but lays the fail block out after its last pred.
+// 2026-12-23 wave 10 (57 -> 53): the 928 arm's `if (!Ptr9A9) return 0;` guard as `if (Ptr9A9) {sprintf;
+// setup.file = file;} else return 0;` (B9's elsewrap, variant B).
 WIP_FUNC(0x5B88C0)
 int TRIBE_Game::LaunchGame_5B88C0(int a1)
 {
@@ -3989,10 +3991,13 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
         setup.b2a8 = 1;
     else if (Get928_421760())
     {
-        if (!Ptr9A9_4217A0())
+        if (Ptr9A9_4217A0())
+        {
+            ((Fn5B88C0Sprintf)sub_5FCE14)(file, g_str_s_scn_654ADC, Ptr9A9_4217A0());
+            setup.file = file;
+        }
+        else
             return 0;
-        ((Fn5B88C0Sprintf)sub_5FCE14)(file, g_str_s_scn_654ADC, Ptr9A9_4217A0());
-        setup.file = file;
     }
     else
     {
