@@ -28,7 +28,7 @@ PY
 # drop objects of TUs that moved or were deleted (later stages glob *.o)
 sed 's|/|_|g;s|\.cpp$|.o|' "$LIST" > "$B/tus_obj.txt"
 for o in "$B"/Source_*.o; do
-  [ -e "$o" ] && ! grep -qxF "$(basename "$o")" "$B/tus_obj.txt" && rm -f "$o" "$o.d" "${o%.o}.err"
+  [ -e "$o" ] && ! grep -qxF "$(basename "$o")" "$B/tus_obj.txt" && rm -f "$o" "$o.d" "${o%.o}.err" "${o%.o}.ll"
 done
 
 # VC6's rules for the code it compiled: no type-based aliasing, ints wrap, no fused multiply-add
@@ -38,14 +38,26 @@ SEM="-fno-strict-aliasing -fwrapv -ffp-contract=off"
 echo "$SEM" > "$B/flags"
 
 # compile_one FILE: prints ok or FAIL FILE
+cat > "$B/ir.sh" <<'SH'
+# ir FILE OUT: the signatures of everything FILE defines and calls, for native_bind.py
+ir() {
+  "$CC" -x c++ -std=c++98 -w -O0 -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
+    -I"$R/Source" -I"$R/Source/lifted" -I"$R/Source/host" \
+    -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
+    -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
+    -I"$R/Source/engine-late" \
+    -S -emit-llvm -Xclang -disable-llvm-passes "$1" -o "$2"
+}
+SH
 cat > "$B/compile_one.sh" <<'SH'
+. "$B/ir.sh"
 f=$1
 out=$B/$(echo "$f" | sed 's|/|_|g;s|\.cpp$|.o|')
 # a TU the original built unoptimised says so in a `// VC6_FLAGS:` line (Scripts/match.py)
 OPT=-O2
 head -40 "$R/$f" | grep -q '^// VC6_FLAGS:.*/Od' && OPT=-O0
 # up to date: the object is newer than the TU and every header it read (clang -MMD list)
-if [ -f "$out" ] && [ -f "$out.d" ] && [ "$out.d" -nt "$R/$f" ] && \
+if [ -f "$out" ] && [ -f "$out.d" ] && [ -f "${out%.o}.ll" ] && [ "$out.d" -nt "$R/$f" ] && \
    [ -z "$(sed -e 's/^[^:]*://' -e 's/\\$//' "$out.d" | tr ' ' '\n' | grep . | \
            while read -r d; do [ -e "$d" ] && [ ! "$d" -nt "$out" ] || echo x; done | head -1)" ]; then
   echo ok; exit 0
@@ -58,7 +70,8 @@ if "$CC" -x c++ -MMD -MF "$out.d" -std=c++98 -w $OPT $SEM -DMATCHED_NATIVE \
     -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
     -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
     -I"$R/Source/engine-late" \
-    -c "$R/$f" -o "$out" 2>"${out%.o}.err"; then
+    -c "$R/$f" -o "$out" 2>"${out%.o}.err" &&
+   ir "$R/$f" "${out%.o}.ll" 2>>"${out%.o}.err"; then
   echo ok
 else
   echo "FAIL $f"
@@ -110,7 +123,7 @@ fi
 OBJ=""
 for o in "$B"/*.o; do
   case "$(basename "$o")" in
-    matched_globals.o|matched_stubs.o|va_*|probe_*) ;;
+    matched_globals.o|matched_stubs.o|matched_bind.o|va_*|probe_*) ;;
     *) OBJ="$OBJ $o" ;;
   esac
 done
@@ -271,56 +284,23 @@ else
   head -8 "$B/link_globals_exec.err"
 fi
 
-# Stage 5: link every matched object into one executable. Symbols the object
-# set itself does not define get host stubs (asm-label functions returning 0,
-# opaque data storage) so the remaining cross-TU/import references resolve;
-# libSystem names are left to the linker. This proves the whole object set can
-# link and run as one native binary; stubs are link fillers, not guest code.
-"$R"/venv/bin/python - "$R" "$B" <<'PY'
-import subprocess, glob, sys
-root, B = sys.argv[1], sys.argv[2]
-objs = [o for o in sorted(glob.glob(B + "/*.o"))
-        if not any(k in o for k in ("matched_globals", "matched_stubs", "va_", "probe"))]
-defined = set()
-for o in objs:
-    for l in subprocess.run(["nm", "-g", "--defined-only", o], capture_output=True, text=True).stdout.splitlines():
-        p = l.split()
-        if len(p) >= 3:
-            defined.add(p[2])
-und = set()
-for o in objs:
-    for l in subprocess.run(["nm", "-u", o], capture_output=True, text=True).stdout.splitlines():
-        s = l.strip()
-        if s:
-            und.add(s)
-allow = {w for l in open(root + "/Scripts/host_symbols.txt") if not l.startswith("#") for w in l.split()}
-# what the native host files import is the host's by construction (a missing one fails the link)
-for n in ("matched_crt", "matched_files"):
-    allow |= set(subprocess.run(["nm", "-u", B + "/%s.o" % n], capture_output=True, text=True).stdout.split())
-extern = sorted(s for s in und if not s.startswith("_g_") and s not in defined)
-funs = [s for s in extern if s not in allow and s != "_gTab_741758"]
-data = [s for s in extern if s == "_gTab_741758"]
-lines = ["// Generated host stubs for extern symbols the matched object set does not define.",
-         "// Function stubs return 0 and carry the original symbol name via an asm label;",
-         "// data stubs provide opaque storage. Used only to grow the matched-only link.",
-         ""]
-for i, s in enumerate(funs):
-    lines.append('extern "C" __attribute__((weak)) int stub_%d() __asm__("%s");' % (i, s))
-    lines.append("int stub_%d() { return 0; }" % i)
-    lines.append("")
-for i, s in enumerate(data):
-    lines.append('extern "C" char stub_data_%d[0x4000] __asm__("%s");' % (i, s))
-    lines.append("char stub_data_%d[0x4000];" % i)
-open(root + "/Scripts/matched_stubs.cpp", "w").write("\n".join(lines) + "\n")
-print("%d function stubs, %d data stubs" % (len(funs), len(data)))
-PY
-"$CC" -std=c++98 -w -O2 -fms-extensions -Wno-cast-pointer-to-smaller-type -fno-stack-protector \
-  -I"$R/Source" -c "$R/Scripts/matched_stubs.cpp" -o "$B/matched_stubs.o"
-ALLOBJ=""
-for o in $OBJ; do ALLOBJ="$ALLOBJ $o"; done
+# Stage 5: link every matched object into one executable. Names no object defines are bound to
+# the body at the same address, or become stubs that report themselves (native_bind.py).
+. "$B/ir.sh"
+for n in matched_pe_aliases matched_crt matched_files; do
+  ir "$R/Source/host/$n.cpp" "$B/$n.ll" &
+done
+wait
+rm -f "$B/matched_stubs.o"   # what native_bind.py replaced
+"$R"/venv/bin/python "$R/Scripts/native_bind.py"
+"$CC" -w -O1 -c "$B/matched_bind.ll" -o "$B/matched_bind.o"
+ALLOBJ=$B/matched_bind.o   # with every global in host layout: the raw-byte ones are for the probes above
+for o in $OBJ; do
+  case "$o" in */matched_guest_sync.o) ;; *) ALLOBJ="$ALLOBJ $o" ;; esac
+done
 # shellcheck disable=SC2086
 if "$CC" -std=c++98 -w -O2 -Wl,-no_pie -I"$R/Source" \
-    "$B/matched_globals.o" "$B/matched_stubs.o" $ALLOBJ \
+    $ALLOBJ \
     "$R/Scripts/matched_probe_globals.cpp" -lz -o "$B/probe_all" 2>"$B/link_all.err"; then
   "$B/probe_all"
   echo "all matched objects linked: $(echo "$ALLOBJ" | wc -w | tr -d ' '); probe_all: OK"
@@ -331,13 +311,17 @@ fi
 # The file layer, archive reader and save compression, on the same full link.
 # shellcheck disable=SC2086
 if "$CC" -std=c++98 -w -O1 -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
-    "$B/matched_globals.o" "$B/matched_stubs.o" $ALLOBJ \
+    $ALLOBJ \
     "$R/Scripts/matched_files_test.cpp" -lz -o "$B/files_test" 2>"$B/link_files.err"; then
   if "$B/files_test" "$R/game" "${AOE_BIN:-$R/reference/AOE2.EXE}"; then
     echo "files test: OK"
   else
     echo "files test: FAILED"
   fi
+  # the game itself, no emulation: Scripts/run_native.sh runs it
+  # shellcheck disable=SC2086
+  "$CC" -std=c++98 -w -O1 -g -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
+    $ALLOBJ "$R/Source/host/native_main.cpp" -lz -o "$B/aoe_native" && echo "native game linked"
 else
   echo "files test link: FAILED (see $B/link_files.err)"
   head -8 "$B/link_files.err"

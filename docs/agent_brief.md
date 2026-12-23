@@ -190,7 +190,6 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
 - A 10-byte clear `lea eax,[p]; xor edx,edx; mov [eax],edx...` is a plain char loop, not memset.
 - Versioned load ctors whose read branch has its OWN EH epilogue in the original (ours shares one exit)
   may be a compiler-version difference (original built with VC6 SP3, ours SP5): park those quickly.
-- If you change a mangled name that Scripts/matched_stubs.cpp references, say so in your report.
 
 ### Batch 28/S1-S5 notes
 - Structuring just moved most free_* bodies into owner TUs and left one authoritative header per class.
@@ -209,7 +208,6 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
   "global loaded after the id" register misses in 3 bodies.
 - Wrong callee param width (`char` vs `int`) shows up as a mismatch in the caller's push sequence.
 - Switch jump tables and tails show up as catalog entries (54494D, 534547, 5B9F0F): add to not_functions.json.
-- If you define a real function that Scripts/matched_stubs.cpp has a weak stub for, say so in your report.
 
 ### Batch 30 findings
 - An inline ctor/inline helper boundary stops VC6 hoisting a lea/store across it (fixed scheduling in 46A700, 46E620).

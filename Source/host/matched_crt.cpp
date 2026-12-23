@@ -288,3 +288,16 @@ void splitpath_5FF0E6(char* path, char* drive, char* dir, char* name, char* ext)
     Part(name, file, dot, 256);
     Part(ext, dot, q, 256);
 }
+
+// Called by every remaining stub (Scripts/native_bind.py): names it once, so that a missing
+// function shows up instead of quietly answering 0. AOE_STUB_ABORT=1 stops at the first one.
+extern "C" void NativeStub(const char* name, int* hit)
+{
+    if (*hit)
+        return;
+    *hit = 1;
+    fflush(stdout);
+    fprintf(stderr, "stub: %s\n", name);
+    if (getenv("AOE_STUB_ABORT"))
+        abort();
+}

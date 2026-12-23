@@ -14,15 +14,14 @@ This replaces the approach in `docs/agent_plan.md` (2026-11-23), which planned t
 | Platform surface | 13 DLLs, about 250 Win32 / DirectX imports (`docs/platform_imports.md`) |
 
 - **The source is complete in a functional sense already.** Every game function has a body in `Source/`. WIPs are meant to be logic-identical and differ only in codegen. So the port does not have to wait for the last 76 matches. It only needs the logic to be right.
-- **A native probe build exists** (`Scripts/build_matched.sh`), but it doesn't run the game:
-  - About 2,900 `#ifndef MATCHED_NATIVE` guards hide local views and declarations from it.
-  - About 2,100 missing symbols are filled with stubs that return 0 (2026-12-23). Most already have a real body under another name; `Scripts/stub_map.py` lists each stub with its definition.
-  - C library calls go to the host: `Source/host/matched_crt.cpp` for the game's statically linked CRT, `Scripts/host_symbols.txt` for direct libc / C++ runtime names. `vsprintf` is still a stub (reason in the file header).
-  - Files work: `Source/host/matched_files.cpp` has the CRT and Win32 file calls on POSIX, with Windows paths mapped to the host's. The archive reader, the inflater (zlib) and the game's own compressor run natively. `build_matched.sh` tests them on the user's data (`Scripts/matched_files_test.cpp`): every entry of the five archives reads back, and recompressing `empires2.dat` gives the shipped file byte for byte.
+- **The native build links and starts the real `WinMain`** (`Scripts/build_matched.sh`, then `Scripts/run_native.sh`; no emulation layer):
+  - **Calls bind by address.** Matched files name a function through whatever class they saw it with. `Scripts/native_bind.py` reads every signature from clang's IR and generates a typed forwarder from each such name to the body at that address (about 1,160). The rest are stubs that print `stub: NAME` on first use (`AOE_STUB_ABORT=1` stops there); `build/matched/stubs.txt` lists them with the reason.
+  - **Globals are in host layout.** `Scripts/native_data.py` writes each one from the exe's data with its declared type: 4-byte pointers and `long`s widened, pointers resolved to named globals, function bodies, imports and vtable slots.
+  - **C library and files are native:** `Source/host/matched_crt.cpp`, `Source/host/matched_files.cpp`, `Scripts/host_symbols.txt`. `vsprintf` is still a stub (reason in the first file's header). The archive reader, the inflater (zlib) and the game's own compressor are tested on the user's data (`Scripts/matched_files_test.cpp`): every entry of the five archives reads back, and recompressing `empires2.dat` gives the shipped file byte for byte.
   - It is compiled with VC6's rules (`-fno-strict-aliasing -fwrapv -ffp-contract=off`).
-  - A call whose declared argument types differ from the body's links to a stub without any warning, and the result can look right: the compressor only packed badly. Compare with the original's output, not just a round trip.
-  - About 360 stubs have a matched body that `#ifndef MATCHED_NATIVE` switches off. Few can simply be switched on: destructors and constructors use per-file stand-in base classes and original vtable addresses (they need the real class hierarchy), others keep pointers in `int` (Phase 3), call Windows / DirectPlay (platform phase) or are x86 assembly.
-  - A guest-pointer layer (`GPTR`, `ADDR`) keeps 32-bit layouts on a 64-bit host in a few places.
+  - About 2,900 `#ifndef MATCHED_NATIVE` guards still hide declarations and some 380 bodies: constructors and destructors on stand-in base classes (they need the real class hierarchy), bodies that keep pointers in `int` (Phase 3), Windows / DirectPlay code (platform phase), x86 assembly.
+  - About 126 calls pass no `this` or an argument too few: the original left the value in a register. They need a source fix, not a binding.
+- **A wrong call can look right.** The compressor first linked one helper to a stub: output still unpacked correctly, only twice the size. Compare with the original's output (the exe's own code runs under unicorn), not just a round trip.
 - **The lifted game is a working oracle.** `Source/lifted` on win32hle (SDL2-compat on SDL3) boots on macOS and plays Random Map. It is native code we can instrument, which makes it the cheapest reference to diff a port against.
 - **The platform seams have engine names now:**
 

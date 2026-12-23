@@ -8,7 +8,7 @@
 - views: MATCH bodies defined on a class that is only defined in a .cpp
   (a TU-local view) instead of a class with a header definition.
 - dups: class/struct names defined in more than one file.
-- stubs: weak native stubs in Scripts/matched_stubs.cpp (calls with no native body).
+- stubs: weak native stubs in build/matched/stubs.txt (calls with no native body).
 """
 import collections, os, re, sys
 
@@ -58,9 +58,9 @@ def main():
             views[(q, rel)] += 1
     dups = {n: v for n, v in defs.items() if len(v) > 1}
     stubs = 0
-    sp = os.path.join(R, "Scripts", "matched_stubs.cpp")
+    sp = os.path.join(R, "build", "matched", "stubs.txt")
     if os.path.exists(sp):
-        stubs = open(sp, errors="replace").read().count("weak")
+        stubs = open(sp, errors="replace").read().count("\n")
     print(f"MATCH bodies: header-class {kinds['header']}, view {kinds['view']}, free {kinds['free']}")
     print(f"view classes carrying MATCH bodies: {len(views)}")
     print(f"class names defined in >1 file: {len(dups)}")

@@ -19,7 +19,7 @@ mkdir -p "$BB"
   echo "win32hle runtime missing; run Scripts/bootstrap_mac.sh (or set PCRE_TREE)" >&2
   exit 1
 }
-[ -f "$B/matched_guest_image.o" ] && [ -f "$B/matched_stubs.o" ] || {
+[ -f "$B/matched_guest_image.o" ] && [ -f "$B/matched_bind.o" ] || {
   echo "matched objects missing; run Scripts/build_matched.sh first" >&2
   exit 1
 }
@@ -63,7 +63,7 @@ done
 ALLOBJ=""
 for o in "$B"/*.o; do
   case "$(basename "$o")" in
-    probe*|va_*) ;;
+    probe*|va_*|matched_globals.o|matched_guest_sync.o) ;;
     *) ALLOBJ="$ALLOBJ $o" ;;
   esac
 done
