@@ -14,7 +14,6 @@
 #include "app/C_vt61D890.hpp"         // UnitAIModule
 #include "game/C_global_6645C4.hpp"   // THotkeyTable
 
-#include "ui/C_cluster_4BF6B0.hpp"      // RGE_RANDOM_MAP_MODULE
 #include "sim/S5BFCC0.hpp"
 #include "sim/C_vt627094.hpp"         // RGE_Static_Object
 #include "engine-late/C_cluster_5C30C0.hpp"   // RGE_Victory_Conditions
