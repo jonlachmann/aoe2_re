@@ -360,6 +360,7 @@ extern void __cdecl sub_5F90B0v(void* p);      // operator delete / free
 // at b) plus 3 frame dwords; struct locals (ad.x/ad.y, o.x/o.y) get enregistered
 // on x87 too (82 instrs). Park (only a volatile stand-in comes close).
 // 2026-12-21 wave 4: only oy's volatile matters (adx plain: 10); `#pragma optimize("p", on)` (/Op) instead: 53-61.
+// 2026-12-23 wave 11: joint search without the volatiles, about 2000 bodies: 47 at best.
 WIP_FUNC(0x492890)
 char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
 {
@@ -569,6 +570,7 @@ char Obs_496480::AddBox_492EC0(Box_4954F0* b, char f)
 // appends (`*(int*)&g_obstacle_pts_66e804[n].x = *(int*)&q->x`, or through int*) instead of the volatile view: 129.
 // 2026-12-22 wave 7 (113): plain / int-punned / struct-copy / int* appends and a {buf, cap} struct view of the
 // globals instead of the volatile: all 129 (the global stays promoted in ebp, reloaded after each store).
+// 2026-12-23 wave 11 (113): joint search from a clean body, about 2500 bodies: 113 again by another route, nothing below.
 WIP_FUNC(0x492F80)
 void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
 {
@@ -1876,6 +1878,7 @@ Obs_496480* Path_496480_Sys::NewObs_495A40(int* idx)
 // (equal prio would do: vert's tie 49 > 48). Nested ifs/continue/re-indexed
 // m: no change. W10: SymPad scan 0..63 flat. (match.py counts the 4 masked
 // `fcomp [g_flt_1em7_61d998]` lines as diffs: capstone prints the zero disp as "[0]".)
+// 2026-12-23 wave 11 (2): joint search, about 1000 bodies: nothing below 2.
 WIP_FUNC(0x495AD0)
 Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2_496480* p, Pt2_496480* goal, int obsI, int vert, int c, char d)
 {
@@ -2107,6 +2110,8 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id
 // target-found block, between the Expand tail and the four Reset/return groups; ours puts them after the
 // return groups in the reverse order (target/!target arm order: 373). `int a = hitVert - 1` before the
 // first Add (declmove): 346 -> 343; `int cnt = 0` after Reset_497D40 alone 344, both 351.
+// 2026-12-23 wave 11 (343 -> 303): permuter temporaries undone jointly (cached nHits, `v`, NV helper, tmp2) and `cnt` / `a`
+// declared at their first use. Frame and block order above still open.
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)
@@ -2204,8 +2209,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
 
     if (!target) {
         map->Scan_49CF60(goal.x, goal.y, 0.0f, 0.0f, 0x20, &nHits, hits, maxHits, p10, p11, p12);
-        int n = nHits;
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < nHits; i++) {
             if (hits[i]->obj) {
                 target = hits[i]->obj;
                 break;
@@ -2261,9 +2265,9 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 if (res == 1)
                     flag19 = 1;
             }
-            int cnt = 0;
             char ok2;
             Reset_497D40();
+            int cnt = 0;
             Trace_497620(obs[startObs], &start, 0, 0, radius, range, p7, 0x40, 1, p10, c0, 0, 4, &cnt, p11, p12, &ok2);
             if (cnt < 1) {
                 map->Reset_49BCC0();
@@ -2307,10 +2311,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             for (i = 0; i < cnt2; i++)
                 order[i] = i;
             for (i = 0; i < cnt2; i++) {
-                int v = arr[i];
-                if (v == 0)
-                    v = obs[goalObs]->count;
-                v--;
+                int v = (arr[i] == 0 ? obs[goalObs]->count : arr[i]) - 1;
                 float ex = c4[i].pts[c4[i].count - 1].x - obs[goalObs]->pts[v].x;
                 float ey = c4[i].pts[c4[i].count - 1].z - obs[goalObs]->pts[v].y;
                 dist[i] = ex * ex + ey * ey;
@@ -2391,8 +2392,8 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 map->Line_49BF00(node->x, NY496480(node), goal.x, goal.y, p7);
                 if (!map->Clear_49C310(node->x, node->y, goal.x, goal.y, 0x40, p10, p11, p12))
                     goto addGoal;
-                if (goalObs >= 0 && goalObs == node->obstacle_1c && hasSub && obs[goalObs]->Find_4937A0(NV496480(node)) >= 0) {
-                    goalIdx = obs[goalObs]->Find_4937A0(NV496480(node));
+                if (goalObs >= 0 && goalObs == node->obstacle_1c && hasSub && obs[goalObs]->Find_4937A0(node->vertex_20) >= 0) {
+                    goalIdx = obs[goalObs]->Find_4937A0(node->vertex_20);
                     if (goalIdx < 0) {
                     addGoal:
                         node = Add_495AD0(0, 0, node, &goal, &goal, -1, -1, -1, 0);
@@ -2406,15 +2407,14 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             if (hitObs == node->obstacle_1c && node->vertex_20 >= 0)
                 continue;
             {
-                int a = hitVert - 1;
                 Node_496480* nd = Add_495AD0(0, 0, node, &pt, &goal, hitObs, -1, -1, 0);
                 if (nd->h_14 < bestDist) {
                     best = nd;
-                    float tmp2 = nd->h_14;
-                    bestDist = tmp2;
+                    bestDist = nd->h_14;
                 }
                 int cnt = obs[hitObs]->count;
                 int half = cnt / 2;
+                int a = hitVert - 1;
                 if (a < 0)
                     a = cnt - 1;
                 int b = hitVert;
