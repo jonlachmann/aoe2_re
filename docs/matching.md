@@ -4003,3 +4003,8 @@ force over which variable each loop uses or the order of independent increments.
   block that uses it: a spill of a later loop can then share its home (0x46B270).
 - Aligned blocks that differ only in a slot number can hide a real logic error: map each slot to its variable from
   the stores first (0x4BA810 tested `hasCR` where the original tests `cr`).
+- **An earlier "gain" can be the blocker (0x56B130, 21 -> 0).** An inline accessor added in wave 4 (26 -> 21) hid the
+  match: with the plain read back and the loop guard as `if (!a || !b) continue;` it is exact, while either change
+  alone is not. Re-test old accessor/`_s1` workarounds together with a new structural change (0x5C56B0: 85 -> 76 by
+  dropping one). `if (a && b) { rest of loop }` against the `continue` form also decides whether the counter stays in
+  its register from `i = 1`.
