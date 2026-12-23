@@ -100,27 +100,34 @@ char RGE_RMM_Cliff_Generator::Generate_4C0330()
 // registers rotate, plus `lea eax,[edx-1]` for w3 - 1. Store-first with a cell or row pointer, cell[-1]/[1],
 // self-> at every this read, namesub2/unname/argloc/accx/swapadj/swapcmp sweeps: 60..80.
 // 2026-12-23 wave 11, 60: `||`/`&&` splits, loop-guard flips: no gain. Left: this/h3 priority.
+// 2026-12-23 wave 11 (60 -> 32): joint grid, 1175 compiles: ty/tx locals, x/y declared once, elevation read into an
+// int, ok/special unsigned char with `ok == 1`. Left: the original strength-reduces the row pointer (edi = rows + y*4),
+// keeps rx in ebp and ok in dl; ours rx and ok in memory, the row base in ebp.
 WIP_FUNC(0x4C0380)
 void RGE_RMM_Cliff_Generator::BuildGrid_4C0380()
 {
     RGE_RMM_Cliff_Generator* self = this;
-    int w3 = width / 3;
-    int h3 = height / 3;
+    int w3, h3;
+    w3 = width / 3;
+    h3 = height / 3;
     ClearLinks_4BF840();
     InitNode_4BF6B0((int*)&head_4fc);
     memset(pool_28, 1, width * height);
-    for (int y = 0; y < h3; y++)
+    int x, y;
+    for (y = 0; y < h3; y++)
     {
-        for (int x = 0; x < w3; x++)
+        for (x = 0; x < w3; x++)
         {
             int elev = -1;
-            char ok = 1;
-            char special = 0;
+            unsigned char ok = 1;
+            unsigned char special = 0;
             for (int ry = 0; ry < 3; ry++)
             {
                 for (int rx = 0; rx < 3; rx++)
                 {
-                    unsigned char tr = self->tiles[y * 3 + ry][x * 3 + rx].terrain;
+                    int ty = y * 3 + ry;
+                    int tx = x * 3 + rx;
+                    unsigned char tr = self->tiles[ty][tx].terrain;
                     if (tr == 1 || tr == 0x16 || tr == 0x17 || tr == 4)
                     {
                         ok = 0;
@@ -128,7 +135,7 @@ void RGE_RMM_Cliff_Generator::BuildGrid_4C0380()
                     }
                     else
                     {
-                        unsigned char e = tiles[y * 3 + ry][x * 3 + rx].elevation;
+                        int e = tiles[ty][tx].elevation;
                         if (elev < 0)
                             elev = e;
                         else if (elev != e)
@@ -136,11 +143,11 @@ void RGE_RMM_Cliff_Generator::BuildGrid_4C0380()
                     }
                 }
             }
-            if (ok)
+            if (ok == 1)
             {
                 if (((char**)pool_2c)[y][x] != 0)
                 {
-                    ((char**)pool_2c)[y][x] = (char)(elev + 1);
+                    ((char**)pool_2c)[y][x] = elev + 1;
                     Push_4BF700(&head_4fc, x, y, 0, 0);
                 }
             }
