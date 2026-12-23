@@ -64,7 +64,7 @@ public:
 
     char pad_4[PAD(0x48, 80)];
     int f_4c;  // +0x4C
-    char pad_50[PAD(0xf0 - 0x50, 172)];
+    char pad_50[PAD(0xf0 - 0x50, 164)];
     C_vt61D5A8_World* world_f0;   // +0xf0
     C_vt61D5A8_List ids;          // +0xf4
 

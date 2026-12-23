@@ -38,6 +38,8 @@ extern "C" void* GlobalAlloc(unsigned, unsigned long n) { return calloc(1, n * 2
 extern "C" void* GlobalFree(void* p) { free(p); return 0; }
 extern "C" void* GlobalLock(void* p) { return p; }
 extern "C" int GlobalUnlock(void*) { return 1; }
+extern "C" void* GlobalHandle(const void* p) { return (void*)p; }
+extern "C" void* GlobalReAlloc(void* p, unsigned long n, unsigned) { return realloc(p, n * 2 + 64); }
 
 // Eight 32-bit fields. The game asks for 64 MB in all: report plenty that still fits a signed int.
 extern "C" void GlobalMemoryStatus(void* out)

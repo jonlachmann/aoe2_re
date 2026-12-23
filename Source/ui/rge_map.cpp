@@ -327,7 +327,7 @@ struct M6213CObj {
     short x;                    // +0x00
     short y;                    // +0x02
     unsigned char kind;         // +0x04 shape slot 0..16
-    char pad_05[PAD(0xb, 19)];
+    char pad_05[0xb];
     TShape* shape;        // +0x10
 };
 struct M6213CNode {
@@ -341,7 +341,7 @@ public:
     int x_f8;                   // +0xF8
     int y_fc;                   // +0xFC
     char pad_100[PAD(0x39c - 0x100, 864)];
-    int res_39c[17];            // +0x39C
+    PTRINT res_39c[17];         // +0x39C
     int W_5C07A0();
     int H_5C05A0();
 };
@@ -3574,7 +3574,7 @@ void RGE_Map::InitShapes_482D90(int* res)
     if (preload_9038) {
         cache_903c = 0;
         for (int k = 0; k < 17; k++)
-            shapes_9114[k] = (TShape*)new M6213Shape(res_9034[0xe7 + k]);
+            shapes_9114[k] = (TShape*)new M6213Shape(((M6213View*)res_9034)->res_39c[k]);
     } else {
         cache_903c = (M6213CNode*)operator new(cap_9040 * sizeof(M6213CNode));
         memset(cache_903c, 0, cap_9040 * sizeof(M6213CNode));

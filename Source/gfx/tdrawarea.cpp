@@ -136,7 +136,7 @@ extern int g_draw_error_66c9b4;
 // One opaque run of a row's span list: inclusive [start, end] columns.
 struct TSpan {
     TSpan* next;              // +0x00
-    int field_4;              // +0x04
+    TSpan* prev;              // +0x04
     int start;                // +0x08
     int end;                  // +0x0C
 };
