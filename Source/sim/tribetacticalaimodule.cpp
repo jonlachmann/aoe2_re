@@ -1885,26 +1885,16 @@ void TribeTacticalAIModule::Drop_575C20(int id)
 
 // 0x575F30 — split the +0xF8 units into the kept share (+0x110) and the
 // released share (+0xA18) from the strategic numbers, then step.
-// WIP: 1 scheduling diff left: the spill of n for fimul lands before the
-// n>=3 jl (orig: after the fild); ralog: n is a local in eax whose home
-// store sits at its def. (W5-11: the n==1 arm's `mov ecx,esi` placement is
-// fixed by storing fa18 through a pointer.) Tried local/inline n, double/float
-// forms, store orders, `limit = n`, one shared Log/Step tail (if/else-if/else),
-// `f *= n`, n re-read as list_f8.count, inline mul/ceil helpers: no change.
-// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W10: block-scoped re-read of count, copy local m, `n == 1` test: no change.
-// W12: no n at all (`(float)Sn(0) * list_f8.count`) still stores the fimul temp at the count load
-// before jl: the conversion temp sits at the value's def in our C2; (n), (float)n, n + 0, f *= n,
-// assignment-in-condition, block-scoped n, goto small: no change.
-WIP_FUNC(0x575F30)
+// MATCH (2026-12-23): every read of the +0xF8 list's count goes through an inline getter; an int that comes out
+// of an inline call is stored to its fimul temp at the use, a member or local int at its load.
+static inline int Count_575F30(T629C5CList* l) { return l->count; }
+MATCH_FUNC(0x575F30)
 void TribeTacticalAIModule::Plan_575F30()
 {
     int pct = (int)(player_f4->info_f0->ratio_88->Ratio_5DDCF0() * 100.0f);
     int sites = player_f4->sites_1658.Count_55F0E0(-1, list_c98.At(0));
-    int n = list_f8.count;
-    if (n >= 3) {
-        float f = (float)Sn(0) * n;
-        list_108.limit = (int)ceil(f * 0.01f);
+    if (Count_575F30(&list_f8) >= 3) {
+        list_108.limit = (int)ceil((float)Sn(0) * Count_575F30(&list_f8) * 0.01f);
         int e = M_5795E0();
         if (list_108.limit + e > Sn(18))
             list_108.limit = Sn(18) - e;
@@ -1921,7 +1911,7 @@ void TribeTacticalAIModule::Plan_575F30()
         }
         if (fec8 == 1)
             list_108.limit = 0;
-        int r = list_f8.count - list_108.limit;
+        int r = Count_575F30(&list_f8) - list_108.limit;
         int s5 = Sn(5);
         fa18 = r;
         if (s5 != -1 && r > s5)
@@ -1930,7 +1920,7 @@ void TribeTacticalAIModule::Plan_575F30()
         Step_57BAC0();
         return;
     }
-    if (list_f8.count == 1) {
+    if (Count_575F30(&list_f8) == 1) {
         int* k0 = &fa18;
         *k0 = 0;
         list_108.limit = 1;
@@ -1943,7 +1933,7 @@ void TribeTacticalAIModule::Plan_575F30()
     *keep = 1;
     if (s5 != -1 && s5 < 1)
         *keep = s5;
-    list_108.limit = list_f8.count - *keep;
+    list_108.limit = Count_575F30(&list_f8) - *keep;
     if (Sn(3) != -1 && list_108.limit > Sn(3))
         list_108.limit = Sn(3);
     Log_4378C0();
