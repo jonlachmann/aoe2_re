@@ -1018,28 +1018,9 @@ static inline int Knows568DA0(Unit568DA0* p, Unit568DA0* o)
     return p->AI_52BDA0()->Knows_C0(o->id_4, 1);
 }
 #endif
-// 2026-12-21 wave 6 (200 -> 150: g->count_f0, g->flags_1a0, o->id_4, t->f10 and one player_100 read through inline accessors at one site each; E5's accgreedy).
-// 2026-12-22 wave 8 (150): toy tests on `sub eax,900000`: VC6 emits `add r,-K` whenever the left operand is a
-// variable or a CSE temp carried from another block (the `now <= 900000` compare block), `sub r,K` only for an
-// expression temp loaded in the same block (`return g->t - 900000;`); every two-block spelling (inline Lim(),
-// re-read through another pointer type, 15 * 60000, 900000UL, -900000 + now) gave add, SP3's c2 too.
-// 2026-12-22 wave 9 (150 -> 63): the shore x-loop skips an off-map column with `continue` instead of wrapping
-// the y-loop in `if (x in map)` (B8 cwgreedy, 150 -> 68), and the j-loop as `if (g->f138 > 0) for (int j =
-// g->f138 - 1; ..)` (the original's `lea ebp,[eax-1]; test ebp,ebp; jl` re-test, 68 -> 63).
-// 2026-12-23 wave 10 (63 -> 61): the candidate record read as recs_2bc[i] at each use, no `r` pointer local (E unnameg).
-// 2026-12-23 wave 11 (61 -> 59): the mask test reads g->flags_1a0 directly (exact now) and the Center_569C80 failure has
-// its own Clr568DA0 + return 0 copy; the two accessors those needed are gone. The other three accessors still pay (70..161).
-// Left: frame slots and argument order at the Center_569C80 call. An own copy for either other `goto fail`: 139.
-// 2026-12-23 wave 11 (59 -> 56): the entry locals declared all12, water, sum, zone, first with the sum chained to 0;
-// t->f10 read without its accessor. Joint grid of 437 bodies (orders, sum type, time test, scopes, loops): 56.
-// 2026-12-23 wave 11 round 2 (56 -> 2): the all12 test through an inline Knows568DA0(u12, o) (the original loads u12 into edi
-// once for both AI_52BDA0 calls and reads o->id_4 late; that also puts u12, all12 and sum in their slots: 26), the failed
-// Center_569C80 call as `goto fail` (alone 35), and the unit count through its getter everywhere (2). Left: the game pointer
-// for GetObject_5EA420(first) in ecx, ours eax. 600 joint forms of that call, the result test and the entry locals: 2.
-// The `sub eax,900000` mentioned below is matched by now.
-// The last 2: the plain receiver `g_game_6645c4->world_41C` gives the game in ecx but `first` in eax (15), a named TRIBE_Game*
-// the right order (17); all three forms are one register pick apart. ~1000 forms of that call and of the reads before it: 2.
-WIP_FUNC(0x568DA0)
+// Matched in wave 12 (2 -> 0): the empty-candidate exit is its own Clr568DA0 + return 0 (it cross-jumps into `fail`, but its
+// register picks stay), together with the game world in a local before GetObject_5EA420(first). Each alone does not match.
+MATCH_FUNC(0x568DA0)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigned int start, int* found,
     int otherZone, int boat, int* ok)
 {
@@ -1072,7 +1053,8 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
         sum.z = 0;
         if (!Center_569C80(g->units_50, AcG568DA0_1(g), &water, &zone, (Vec569C80*)&sum, &all12, &first))
             goto fail;
-        Unit568DA0* u12 = (Unit568DA0*)W568DA0()->GetObject_5EA420(first);
+        RGE_Game_World* w = g_game_6645c4->world_41C;
+        Unit568DA0* u12 = (Unit568DA0*)w->GetObject_5EA420(first);
         if (g->f138 > 0) {
             for (int j = g->f138 - 1; j >= 0; j--) {
                 Unit568DA0* o = (Unit568DA0*)player_100->Get_410F20(g->Get_5716A0(j));
@@ -1164,8 +1146,10 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
         }
         g_find_cands_751a28.Score_5685F0(this);
         g_find_cands_751a28.Order_568840(this);
-        if (g_find_cands_751a28.count_d018 <= 0)
-            goto fail;
+        if (g_find_cands_751a28.count_d018 <= 0) {
+            Clr568DA0(&g->flags_1a0, 6);
+            return 0;
+        }
         for (Track55FA40* t = tracks_2094.next_2c; t != &tracks_2094; t = t->next_2c) {
             if (t->f14 == player) {
                 if (W568DA0()->world_time_10 <= 900000 || (unsigned int)t->time_28 >= W568DA0()->world_time_10 - 900000) {
