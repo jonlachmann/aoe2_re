@@ -2,18 +2,19 @@
 // C_vt621E20_621E20.h). Base of TRIBE_Master_Player; slot +0x08 (0x498060) is the
 // object factory that TRIBE_Master_Player::Make_59B8A0 falls back to.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
 // Objects built by Make_498060 (ctor args a1, a3, a4, 1).
 class TObj498060 { public: char pad_[4]; };
-class T477DF0 : public TObj498060 { public: T477DF0(int, int, int, int); char p_[0xc4 - 4]; };
-class T474840 : public TObj498060 { public: T474840(int, int, int, int); char p_[0xc8 - 4]; };
-class T4772F0 : public TObj498060 { public: T4772F0(int, int, int, int); char p_[0xf8 - 4]; };
-class T476BB0 : public TObj498060 { public: T476BB0(int, int, int, int); char p_[0x178 - 4]; };
-class T473CD0 : public TObj498060 { public: T473CD0(int, int, int, int); char p_[0x11c - 4]; };
-class T474D90 : public TObj498060 { public: T474D90(int, int, int, int); char p_[0x16c - 4]; };
-class T476770 : public TObj498060 { public: T476770(int, int, int, int); char p_[0xc8 - 4]; };
+class T477DF0 : public TObj498060 { public: T477DF0(int, PTRINT, PTRINT, int); char p_[0xc4 - 4]; };
+class T474840 : public TObj498060 { public: T474840(int, PTRINT, PTRINT, int); char p_[0xc8 - 4]; };
+class T4772F0 : public TObj498060 { public: T4772F0(int, PTRINT, PTRINT, int); char p_[0xf8 - 4]; };
+class T476BB0 : public TObj498060 { public: T476BB0(int, PTRINT, PTRINT, int); char p_[0x178 - 4]; };
+class T473CD0 : public TObj498060 { public: T473CD0(int, PTRINT, PTRINT, int); char p_[0x11c - 4]; };
+class T474D90 : public TObj498060 { public: T474D90(int, PTRINT, PTRINT, int); char p_[0x16c - 4]; };
+class T476770 : public TObj498060 { public: T476770(int, PTRINT, PTRINT, int); char p_[0xc8 - 4]; };
 
 // engine: RGE_Master_Player (DAT civilization: load order 0x498630 = DAT civ struct)
 // vtable 0x621E20 (was C_vt621E20)

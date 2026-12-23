@@ -1,6 +1,7 @@
 // TRIBE_Action_Shear — unit action, vtable 0x628FE4 (dtor 0x549330), code 0x95.
 // +0x30 = target id, +0x20..+0x28 = target position.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -58,8 +59,8 @@ class T51FF10;
 // 0x407460 to an object).
 class T628FE4Move {
 public:
-    T628FE4Move(T628FE4Obj* unit, float x, float y, float z, float range, int a6);  // 0x4073F0
-    T628FE4Move(T628FE4Obj* unit, T628FE4Obj* target, float range, int a4);        // 0x407460
+    T628FE4Move(T628FE4Obj* unit, float x, float y, float z, float range, PTRINT a6);  // 0x4073F0
+    T628FE4Move(T628FE4Obj* unit, T628FE4Obj* target, float range, PTRINT a4);        // 0x407460
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };

@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt61C800.hpp"
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 #include "app/C_vt61CAB4.hpp"
@@ -18,7 +19,7 @@ RGE_Action_Explore* RGE_Action_Explore::Init_4039B0(int a1, int a2)
 }
 
 MATCH_FUNC(0x4039E0)
-RGE_Action_Explore* RGE_Action_Explore::Init_4039E0(int a1, int a2, float a3, float a4, float a5)
+RGE_Action_Explore* RGE_Action_Explore::Init_4039E0(int a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -54,9 +55,9 @@ void RGE_Action_Explore::SetState_403A40(unsigned char s)
     do {
         switch (s) {
         case 11: {
-            int a;
-            if (task_30 && ((int)task_30->moveGfx_34))
-                a = ((int)task_30->moveGfx_34);
+            PTRINT a;
+            if (task_30 && ((PTRINT)task_30->moveGfx_34))
+                a = ((PTRINT)task_30->moveGfx_34);
             else
                 a = ((T61C800Master*)actor_08->master_08)->fc8;
             T61C800Move* m = new T61C800Move(actor_08, targetX_20, targetY_24, targetZ_28, 0, a);

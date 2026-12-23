@@ -3,6 +3,7 @@
 // Its 0x4EDC70 tick lives in free_ui.cpp; this TU holds the 0x4EFD70 mode
 // switch that swaps the menu's sub-panels by the +0xC24 mode byte.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -74,7 +75,7 @@ public:
     virtual void Vt_60();
     virtual void Vt_61();
     virtual void SetTextId_F8(int id);                          // +0xF8 set text id
-    virtual void SetPicture_FC(int a1, int a2);                  // +0xFC
+    virtual void SetPicture_FC(PTRINT a1, int a2);                  // +0xFC
 
     void M_4A1E50(int a1, int a2);
     void SetNotifyIds_4AF4B0(int a1, int a2, int a3);
@@ -248,8 +249,8 @@ public:
     // panel_ez helpers (this-based)
     char* GetString_4A2180(int id);
     int GetString_4A2140(int id, char* buf, int len);
-    void MessageBoxId_4A5CE0(int a1, int a2, int a3, int a4, int a5);
-    void MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5); // message box by text
+    void MessageBoxId_4A5CE0(int a1, PTRINT a2, int a3, int a4, int a5);
+    void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5); // message box by text
     void Set_4A64F0();
     void SetHelp_4A6520(T6251Btn* btn, int id, int a3);
     void SetCurrChild_4A1DD0(T6251Ctl* ctl);  // set current child
@@ -277,9 +278,9 @@ public:
     void SetMode_4EFD70(int mode);
     void SetTabRing_4F0F70(int a1);
     void JoinNamed_4F1280(char* name);
-    void Join_4F1390(int a1);
+    void Join_4F1390(PTRINT a1);
     int JoinSession_4F1440();               // 0x4F1440 join the selected session
-    int HostSavedGame_4F1C80(int a1);         // 0x4F1C80 host saved game a1 (char*)
+    int HostSavedGame_4F1C80(PTRINT a1);         // 0x4F1C80 host saved game a1 (char*)
     int Msg_4F1F50(unsigned msg, int wp);   // slot +0x64 (WM_USER)
     void EnableRowButton_4F22F0(T6251Ctl* ctl, int a2);
     void FillServiceList_4F0D70();

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/game/C_vt61E328.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/game/C_vt61E328.cpp
+#include "ptrint.h"
 #include "C_vt61E328.hpp"
 #include "crt/crt_callees.hpp"
 #include <math.h>
@@ -83,7 +84,7 @@ public:
     virtual short Kind_18();                                           // +0x18
     virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
     virtual int Retarget_30(RGE_Combat_Object* o, float x, float y, float z); // +0x30
-    virtual void Move_34(int a, float x, float y, float c);              // +0x34
+    virtual void Move_34(PTRINT a, float x, float y, float c);              // +0x34
     virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
     virtual void s18();
     virtual RGE_Combat_Object* V_4C();                                        // +0x4C
@@ -99,13 +100,13 @@ public:
 };
 class T4073F0Task {
 public:
-    T4073F0Task(RGE_Combat_Object* o, float x, float y, float z, float a, int t);
+    T4073F0Task(RGE_Combat_Object* o, float x, float y, float z, float a, PTRINT t);
     ~T4073F0Task();
     char body[0x44];
 };
 class T4039E0Task {
 public:
-    T4039E0Task(RGE_Combat_Object* o, int a, float x, float y, float c);
+    T4039E0Task(RGE_Combat_Object* o, PTRINT a, float x, float y, float c);
     ~T4039E0Task();
     char body[0x40];
 };
@@ -118,7 +119,7 @@ public:
     virtual void s12();
     virtual void Move_34(int a, float x, float y, float c);              // +0x34
     char pad_04[0x40 - 0x04];
-    T408F00Task(RGE_Combat_Object* o, int a2, float x, float y, float c);
+    T408F00Task(RGE_Combat_Object* o, PTRINT a2, float x, float y, float c);
 };
 struct S436D50Spr { char pad[6]; unsigned char x_6; unsigned char y_7; };
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
@@ -173,7 +174,7 @@ public:
 #endif
 
 // 0x434B20 — save: base record (0x407FD0), then the +0x16D.. state.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
 
 // 0x4349F0 — load (base 0x407ED0): clear the sprite slots and visibility,
 // then read the +0x16D.. state by save version.
@@ -199,7 +200,7 @@ public:
     V4E(0) V4E(1) V4E(2) V4E(3) V4E(4) V4E(5) V4E(6)
 #undef V4E
     virtual void v28(); virtual void v29();
-    virtual void V_78(int a1, int a2, int a3, void* a4, int a5, int a6); // +0x78
+    virtual void V_78(int a1, PTRINT a2, int a3, void* a4, int a5, int a6); // +0x78
 };
 #endif
 
@@ -240,7 +241,7 @@ public:
     V4E(0) V4E(1) V4E(2) V4E(3) V4E(4) V4E(5) V4E(6)
 #undef V4E
     virtual void v28(); virtual void v29();
-    virtual void V_78(int a1, int a2, int a3, void* a4, int a5, int a6); // +0x78
+    virtual void V_78(int a1, PTRINT a2, int a3, void* a4, int a5, int a6); // +0x78
 };
 #endif
 
@@ -284,7 +285,7 @@ struct T4356F0Tile { char pad_00[5]; unsigned char terrain_5; };
 // projectile (slot +0x5C) from the owner's tech table.
 class T401170Task {
 public:
-    T401170Task(RGE_Combat_Object* o, RGE_Combat_Object* target, int a, int b, int c,
+    T401170Task(RGE_Combat_Object* o, RGE_Combat_Object* target, PTRINT a, PTRINT b, int c,
                 float r, float r2, short w, short w2);
     ~T401170Task();
     char body[0x68];
@@ -305,7 +306,7 @@ public:
 // already the current kind-1 task (a3 = 0 only); 1 when queued.
 class T407460Task {
 public:
-    T407460Task(RGE_Combat_Object* o, RGE_Combat_Object* target, int a, int t);
+    T407460Task(RGE_Combat_Object* o, RGE_Combat_Object* target, int a, PTRINT t);
     ~T407460Task();
     char body[0x44];
 };
@@ -871,7 +872,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern "C" int __cdecl abs(int v);
 #pragma intrinsic(abs)
 
-extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(PTRINT dc, PTRINT obj);
 
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
@@ -1148,7 +1149,7 @@ bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, int a4, RGE_Comba
                     if (s > half)
                         f = (half - (s - half)) / half * f;
                     T435AD0Type* g = master_08;
-                    ((T434CB0Tgt*)o)->V_78(g->count_128, (int)g->ents_12c, *(int*)&f, owner_0c, a4, 1);
+                    ((T434CB0Tgt*)o)->V_78(g->count_128, (PTRINT)g->ents_12c, *(int*)&f, owner_0c, a4, 1);
                 }
             }
         }
@@ -1293,7 +1294,7 @@ bool RGE_Combat_Object::HitTarget_4354E0(RGE_Combat_Object* target, int a2, int 
     float f = TravelFactor_10C(target);
     f *= a6;
     T435AD0Type* g = master_08;
-    ((T4354E0Tgt*)target)->V_78(g->count_128, (int)g->ents_12c, *(int*)&f, owner_0c, a2, 1);
+    ((T4354E0Tgt*)target)->V_78(g->count_128, (PTRINT)g->ents_12c, *(int*)&f, owner_0c, a2, 1);
     return true;
 }
 #endif
@@ -1597,7 +1598,7 @@ int RGE_Combat_Object::UseUnit_435EB0(int id, int a2)
     if (actions_130->M_4060A0() == 1 &&
         actions_130->M_406170()->V_4C() == target &&
         actions_130->M_406170()->Kind_18() == 9) {
-        actions_130->M_406170()->Move_34((int)target, target->world_x_38, target->world_y_3c, target->world_z_40);
+        actions_130->M_406170()->Move_34((PTRINT)target, target->world_x_38, target->world_y_3c, target->world_z_40);
         return 1;
     }
     if (master_08->w_16 == 4) {
@@ -1721,7 +1722,7 @@ int RGE_Combat_Object::OrderGather_436500(int id, int a2)
         actions_130->M_406170()->Kind_18() == 5)
         return 1;
     if (actions_130->M_4060A0() == 1 && actions_130->M_406170()->Kind_18() == 5) {
-        actions_130->M_406170()->Move_34((int)target, target->world_x_38, target->world_y_3c, target->world_z_40);
+        actions_130->M_406170()->Move_34((PTRINT)target, target->world_x_38, target->world_y_3c, target->world_z_40);
         return 1;
     }
     int r = MakeTask_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, -1);
@@ -1797,7 +1798,7 @@ int RGE_Combat_Object::OrderUnloadAt_436900(float x, float y, float c, int d)
         return 0;
     actions_130->Clear_4058C0();
     SetAction_318(task);
-    ((T406170Task*)task)->Move_34((int)this, x, y, c);
+    ((T406170Task*)task)->Move_34((PTRINT)this, x, y, c);
     return 1;
 #else
     return 0;
@@ -1814,7 +1815,7 @@ int RGE_Combat_Object::OrderTransportTo_4369F0(int a1, float x, float y, float c
         T406170Task* t = actions_130->M_406170();
         if (t->Kind_18() == 0xc) {
             t = actions_130->M_406170();
-            t->Move_34((int)this, world_x_38, world_y_3c, world_z_40);
+            t->Move_34((PTRINT)this, world_x_38, world_y_3c, world_z_40);
             return 1;
         }
     }
@@ -1823,7 +1824,7 @@ int RGE_Combat_Object::OrderTransportTo_4369F0(int a1, float x, float y, float c
         return 0;
     actions_130->Clear_4058C0();
     SetAction_318(task);
-    ((T406170Task*)task)->Move_34((int)this, x, y, c);
+    ((T406170Task*)task)->Move_34((PTRINT)this, x, y, c);
     return 1;
 #else
     return 0;
@@ -1878,7 +1879,7 @@ void RGE_Combat_Object::M_436BA0(RGE_Combat_Object* target)
 {
     float f = target->TravelFactor_10C(this);
     T435AD0Type* g = target->master_08;
-    Sum_07C(g->count_128, (int)g->ents_12c, f, target->owner_0c, target);
+    Sum_07C(g->count_128, (PTRINT)g->ents_12c, f, target->owner_0c, target);
 }
 
 MATCH_FUNC(0x436BE0)

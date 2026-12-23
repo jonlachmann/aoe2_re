@@ -1,6 +1,7 @@
 // TRIBE_Master_Building_Object — vtable class 0x62B0A8: the type-80 (building) master object
 // record, derived from the type-70 record TRIBE_Master_Combat_Object.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "C_vt62B198.hpp"
@@ -42,8 +43,8 @@ public:
     int Copy_596320(TRIBE_Master_Building_Object* src);
     int Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
     void Init_596A60();
-    int Read_596720(void* f, int a2, int a3, int a4);
-    int Load_5968C0(int fd, void** tbl, int a3, int a4);
+    int Read_596720(void* f, PTRINT a2, PTRINT a3, int a4);
+    int Load_5968C0(int fd, void** tbl, PTRINT a3, PTRINT a4);
     void Copy_596A70(TRIBE_Master_Building_Object* src);
     void Set_596BD0(float v, int id);
     void Add_596C00(float v, int id);

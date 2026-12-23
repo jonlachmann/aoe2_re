@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt62A1AC.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt62A1AC.cpp
+#include "ptrint.h"
 #include "C_vt62A1AC.hpp"
 #include "crt/crt_callees.hpp"
 #include <math.h>
@@ -11,7 +12,7 @@
 #ifndef MATCHED_NATIVE
 class C_vt62A1AC_585DE0 : public C_cluster_411D20 {
 public:
-    C_vt62A1AC_585DE0(int a, int b);
+    C_vt62A1AC_585DE0(PTRINT a, int b);
     virtual void vslot_00();
 };
 
@@ -134,7 +135,7 @@ extern int* g_occ_pairs_772270;            // 8-byte rows: id, count byte +4, pl
 #ifndef MATCHED_NATIVE
 // 0x585DE0 — TribeMonkUnitAIModule constructor: 30-entry type table.
 MATCH_FUNC(0x585DE0)
-C_vt62A1AC_585DE0::C_vt62A1AC_585DE0(int a, int b) : C_cluster_411D20(a, b)
+C_vt62A1AC_585DE0::C_vt62A1AC_585DE0(PTRINT a, int b) : C_cluster_411D20(a, b)
 {
     count_164 = 0x1e;
     types_160 = new int[0x1e];
@@ -404,7 +405,7 @@ done2:
         if (o) {
             int x = (int)o->x_38;
             int y = (int)o->y_3c;
-            if (M_416E20(((int)unit_04->info_c->visible_88), x, y) == 0xf)
+            if (M_416E20(((PTRINT)unit_04->info_c->visible_88), x, y) == 0xf)
                 return 2;
         }
         Reset_416D20();

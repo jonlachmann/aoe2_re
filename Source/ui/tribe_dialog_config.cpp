@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_TRIBE_Screen_Options.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
+#include "ptrint.h"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "crt/crt_callees.hpp"
 #include "gfx/C_vt6203EC.hpp"
@@ -123,7 +124,7 @@ public:
     int Check_4A4010(void* parent, TButtonPanel** out, int x, int y, int w, int h, int a7, int a8);
     int Scroll_4A5640(void* parent, TScrollBarPanel** out, int a3, int a4, int a5, int x, int y,
                       int w, int h);
-    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, int x, int y, int w,
+    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, PTRINT x, int y, int w,
                    int h, int a9, int a10, int id);
     void SetCurrChild_4A1DD0(TButtonPanel* child);
     void Link_4A1FF0(TButtonPanel** list, short n);

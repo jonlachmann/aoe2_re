@@ -3,6 +3,7 @@
 // parser's +0x15C elevation block; bodies in ui/C_vt6236D0.cpp (0x4C25B0..
 // 0x4C2B50, the next class's address run after RGE_RMM_Cliff_Generator).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "C_cluster_4BF6B0.hpp"
@@ -22,7 +23,7 @@ public:
     int hill_count_980;                // +0x980 record count
     S4C2900Rec avoid_984[99];       // +0x984..+0xFB4 (99 0x10-byte records)
     int avoid_count_fb4;                // +0xFB4 record count (object ends at 0xFB8)
-    RGE_RMM_Elevation_Generator* Init_4C25B0(int a1, int a2, int a3);   // 0x4C25B0 ctor body
+    RGE_RMM_Elevation_Generator* Init_4C25B0(PTRINT a1, int a2, PTRINT a3);   // 0x4C25B0 ctor body
     void GradeGrid_4C2900();
     char Generate_4C2610();
     char PlaceHill_4C2B50(S4C2610Rec r);

@@ -8,6 +8,7 @@
 // that already lies inside the mapped guest image is returned unchanged,
 // making ADDR idempotent for image-backed pointers.
 #pragma once
+#include "ptrint.h"
 
 #if defined(MATCHED_NATIVE)
 extern "C" long g_matched_base;   // host address of guest VA 0
@@ -21,7 +22,7 @@ inline void* ADDR_impl(void* p)
     char* im = g_matched_image;
     if (im != 0 && (char*)p >= im && (char*)p < im + g_matched_image_size)
         return p;
-    return (void*)((unsigned long)(unsigned int)(unsigned long)p + (unsigned long)g_matched_base);
+    return (void*)((unsigned long)(UPTRINT)(unsigned long)p + (unsigned long)g_matched_base);
 }
 #define ADDR(va) ADDR_impl((void*)(unsigned long)(va))
 #else

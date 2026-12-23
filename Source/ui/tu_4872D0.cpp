@@ -3,6 +3,7 @@
 // the 0x487300 clear.
 // 0x487420 registers 0x487550 as a callback on g_object_manager_66db74 so map updates reach
 // every quadtree through 0x487510.
+#include "ptrint.h"
 #include "C_cluster_4872D0.hpp"
 #include "C_cluster_483790.hpp"
 
@@ -62,7 +63,7 @@ C_cluster_483790* C_cluster_4872D0::GetQuadtree_487370(S4873F0Unit* u)
 
 // 0x4873A0 — the quadtree built for cost table a (b entries), or 0.
 MATCH_FUNC(0x4873A0)
-C_cluster_483790* C_cluster_4872D0::Find_4873A0(int a, int b)
+C_cluster_483790* C_cluster_4872D0::Find_4873A0(PTRINT a, int b)
 {
     if (a && b > 0) {
         for (int i = 0; i < count; i++)
@@ -86,13 +87,13 @@ void C_cluster_4872D0::Add_487420(int a, int b)
         return;
     count++;
     C_cluster_483790** n = (C_cluster_483790**)operator new(count * 4);
-    if ((unsigned int)items > 0) {   // unsigned test: the original branches with jbe
+    if ((UPTRINT)items > 0) {   // unsigned test: the original branches with jbe
         memcpy(n, items, count * 4);
         delete items;
     }
     n[count - 1] = new C_cluster_483790(world, a, b);
     items = n;
-    g_object_manager_66db74->SetCallback_49C1B0((TObCallback)Notify_487550, (int)this);
+    g_object_manager_66db74->SetCallback_49C1B0((TObCallback)Notify_487550, (PTRINT)this);
 }
 
 MATCH_FUNC(0x487510)

@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x4AEF90, 0x4AF020, 0x4AF060, 0x4AF0A0, 0x4AF0B0, 0x4AF0D0.
 
 // ---- from Source/ui/C_vt622368.cpp
+#include "ptrint.h"
 #include "C_vt622368.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -45,11 +46,11 @@ public:
 };
 
 // 0x4BEBD0 — stream read helper (stream, dst, size).
-extern void __cdecl sub_4BEBD0(int stream, void* dst, int size);
+extern void __cdecl sub_4BEBD0(PTRINT stream, void* dst, int size);
 extern unsigned char g_save_marker_0b_6536d4;
 extern unsigned char g_save_marker_16_6536d5;
 extern unsigned char g_save_marker_21_6536d6;
-extern int g_selected_ids_73e29c[];            // 4ADD70 collected-entry table
+extern PTRINT g_selected_ids_73e29c[];            // 4ADD70 collected-entry table
 
 // 0x4AB240 — increment the dword at +0x10.
 
@@ -258,7 +259,7 @@ public:
 class TNew4AE9A0 {
 public:
     char pad_00[0x28];
-    TNew4AE9A0(RGE_Player* owner, int a1, int a2, int a3);
+    TNew4AE9A0(RGE_Player* owner, int a1, PTRINT a2, int a3);
 };
 
 class TNew4AEA10 {
@@ -310,20 +311,20 @@ public:
 // Each case ends in `break` to one shared slot store: VC6 then keeps the
 // original's second copy of the null/store exit (after the kind-20 case)
 // that the kind-60/50 cases jump to; `return` per case duplicates every tail.
-class N_477E60 { public: N_477E60(int fd, int set, int a, int b, int f); char pad_00[0xc4]; };
-class N_474930 { public: N_474930(int fd, int set, int a, int b, int f); char pad_00[0xc8]; };
-class N_477420 { public: N_477420(int fd, int set, int a, int b, int f); char pad_00[0xf8]; };
-class N_476CA0 { public: N_476CA0(int fd, int set, int a, int b, int f); char pad_00[0x178]; };
-class N_473DC0 { public: N_473DC0(int fd, int set, int a, int b, int f); char pad_00[0x11c]; };
-class N_474E80 { public: N_474E80(int fd, int set, int a, int b, int f); char pad_00[0x16c]; };
-class N_476860 { public: N_476860(int fd, int set, int a, int b, int f); char pad_00[0xc8]; };
-class N_477DF0 { public: N_477DF0(int fd, int a, int b, int f); char pad_00[0xc4]; };
-class N_474840 { public: N_474840(int fd, int a, int b, int f); char pad_00[0xc8]; };
-class N_4772F0 { public: N_4772F0(int fd, int a, int b, int f); char pad_00[0xf8]; };
-class N_476BB0 { public: N_476BB0(int fd, int a, int b, int f); char pad_00[0x178]; };
-class N_473CD0 { public: N_473CD0(int fd, int a, int b, int f); char pad_00[0x11c]; };
-class N_474D90 { public: N_474D90(int fd, int a, int b, int f); char pad_00[0x16c]; };
-class N_476770 { public: N_476770(int fd, int a, int b, int f); char pad_00[0xc8]; };
+class N_477E60 { public: N_477E60(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0xc4]; };
+class N_474930 { public: N_474930(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
+class N_477420 { public: N_477420(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0xf8]; };
+class N_476CA0 { public: N_476CA0(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0x178]; };
+class N_473DC0 { public: N_473DC0(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0x11c]; };
+class N_474E80 { public: N_474E80(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0x16c]; };
+class N_476860 { public: N_476860(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
+class N_477DF0 { public: N_477DF0(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xc4]; };
+class N_474840 { public: N_474840(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
+class N_4772F0 { public: N_4772F0(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xf8]; };
+class N_476BB0 { public: N_476BB0(int fd, PTRINT a, PTRINT b, int f); char pad_00[0x178]; };
+class N_473CD0 { public: N_473CD0(int fd, PTRINT a, PTRINT b, int f); char pad_00[0x11c]; };
+class N_474D90 { public: N_474D90(int fd, PTRINT a, PTRINT b, int f); char pad_00[0x16c]; };
+class N_476770 { public: N_476770(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
 struct T4ABBD0Civ { char pad_00[0x1c]; int set_1c; };
 
 // 0x4AC420 — index the +0x74 type-record table by the signed short id and,
@@ -918,7 +919,7 @@ void RGE_Player::Load_4AB2C0(int fd, int* players, float a3)
     if (count > 0) {
         char* buf = (char*)calloc_5F8FF0(count, 1);
         sub_4BE980(fd, buf, count);
-        if ((int)str_98 == 0)
+        if ((PTRINT)str_98 == 0)
             str_98 = buf;
         else
             free_5F90B0(buf);
@@ -988,7 +989,7 @@ void RGE_Player::Load_4AB2C0(int fd, int* players, float a3)
         ((C_cluster_5D03A0*)sc)->D_5D03A0();
         free_5F90B0(sc);
     }
-    this->NewScore_4AE9A0(fd, (int)pl, 0);
+    this->NewScore_4AE9A0(fd, (PTRINT)pl, 0);
 }
 #endif
 
@@ -1038,7 +1039,7 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
         char* buf = (char*)calloc_5F8FF0(count, 1);
         sub_4BE980(fd, buf, count);
 #ifndef MATCHED_NATIVE
-        if ((int)str_98 == 0)
+        if ((PTRINT)str_98 == 0)
             str_98 = buf;
         else
             free_5F90B0(buf);
@@ -1136,9 +1137,9 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
     }
 #ifndef MATCHED_NATIVE
     if (a3 >= g_dbl_1_09_6224c8)
-        this->NewScore_4AE9A0(fd, (int)players, 1);
+        this->NewScore_4AE9A0(fd, (PTRINT)players, 1);
     else
-        this->NewScore_4AE9A0(fd, (int)players, 0);
+        this->NewScore_4AE9A0(fd, (PTRINT)players, 0);
 #endif
 }
 
@@ -1149,12 +1150,12 @@ void RGE_Player::LoadObjs_4AB9A0(int fd)
     sub_4BE980(fd, &obj_count, 4);
     if (obj_count > 0) {
         masters_74 = (S622368Obj**)calloc_5F8FF0(obj_count, 4);
-        sub_4BE980(fd, masters_74, obj_count * 4);
+        READ_PTRS(sub_4BE980, fd, masters_74, obj_count);
         for (short i = 0; i < obj_count; i++) {
             if (masters_74[i]) {
                 sub_4BE980(fd, &kind, 1);
-                LoadRec_4ABBD0(fd, i, kind, ((int)world_8c->sprites_44),
-                               ((int)world_8c->sounds_3c));
+                LoadRec_4ABBD0(fd, i, kind, ((PTRINT)world_8c->sprites_44),
+                               ((PTRINT)world_8c->sounds_3c));
             }
         }
     } else {
@@ -1174,7 +1175,7 @@ void RGE_Player::LoadObjs_4AB9A0(int fd)
 }
 
 MATCH_FUNC(0x4ABBD0)
-void RGE_Player::LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b)
+void RGE_Player::LoadRec_4ABBD0(int fd, short i, unsigned char kind, PTRINT a, PTRINT b)
 {
     if (g_save_version_6611fc >= 10.8f) {
         switch (kind) {
@@ -1454,9 +1455,9 @@ void RGE_Player::LoadObjTable_4AC890(int stream)
     sub_4BEBD0(stream, &obj_count, 4);
     if (obj_count > 0) {
         int i;
-        int v;
+        PTRINT v;
         for (i = 0; i < obj_count; i++) {
-            v = (int)masters_74[i];
+            v = (PTRINT)masters_74[i];
             if (v != 0)
                 v = 1;
             sub_4BEBD0(stream, &v, 4);
@@ -1946,7 +1947,7 @@ int RGE_Player::SelectGroup_4AD5A0(S622368Item* item, int restart)
             }
         }
     }
-    selected_1a4 = (int)o;
+    selected_1a4 = (PTRINT)o;
     return 1;
 }
 
@@ -1972,8 +1973,8 @@ int RGE_Player::SelectAdd_4AD680(S622368Item* item, int restart)
             return 1;
         }
         if (sel_count_24c < 40) {
-            sel_list_1a8[sel_count_24c] = (int)o;
-            selected_1a4 = (int)o;
+            sel_list_1a8[sel_count_24c] = (PTRINT)o;
+            selected_1a4 = (PTRINT)o;
             sel_count_24c++;
             o->selected_36 = 1;
             if (restart && o->object_state_48 <= 2 && o->master_08->selection_sound_40) {
@@ -1989,7 +1990,7 @@ int RGE_Player::SelectAdd_4AD680(S622368Item* item, int restart)
                             break;
                         RGE_Static_Object* p = (RGE_Static_Object*)list_78->items[i];
                         if (p && p != o && !(p->selected_36 & 1) && p->HasGroup_52C040() && p->group_id_78 == key) {
-                            sel_list_1a8[sel_count_24c] = (int)p;
+                            sel_list_1a8[sel_count_24c] = (PTRINT)p;
                             sel_count_24c++;
                             p->selected_36 = 1;
                         }
@@ -2015,7 +2016,7 @@ void RGE_Player::SelectClear_4AD800()
     for (; j < 40; j++) {
         if (i >= sel_count_24c)
             break;
-        int* p = &sel_list_1a8[j];
+        PTRINT* p = &sel_list_1a8[j];
         if (*p) {
             ((char*)ADDR(*p))[0x36] = 0;
             i++;
@@ -2052,7 +2053,7 @@ void RGE_Player::SelectRemove_4AD860(S622368Item* o)
 MATCH_FUNC(0x4AD8B0)
 void RGE_Player::SelectDrop_4AD8B0(short i)
 {
-    int e = sel_list_1a8[i];
+    PTRINT e = sel_list_1a8[i];
     if (e == 0)
         return;
     g_last_clicked_id_65e578 = 0;
@@ -2273,7 +2274,7 @@ unsigned char RGE_Player::MinB95_4ADD10()
 }
 
 MATCH_FUNC(0x4ADD70)
-bool RGE_Player::GetSelected_4ADD70(int* outArr, short* outCount, short a3, short a4,
+bool RGE_Player::GetSelected_4ADD70(PTRINT* outArr, short* outCount, short a3, short a4,
                           short a5, short a6, char a7, char a8)
 {
     short found = 0;
@@ -2322,7 +2323,7 @@ bool RGE_Player::GetSelected_4ADD70(int* outArr, short* outCount, short a3, shor
     }
     if (found == 0)
         return false;
-    *outArr = (int)(g_selected_ids_73e29c);
+    *outArr = (PTRINT)(g_selected_ids_73e29c);
     *outCount = found;
     return true;
 }
@@ -2405,7 +2406,7 @@ bool RGE_Player::CmdMove_4ADFB0(int a1, int a2, int a3)
 // (out0, out1, a1, a2, a3) to the world sub's 0x43D6D0, then for every element
 // of the out array notify through the own +0x30 slot with the item/unit fields.
 MATCH_FUNC(0x4AE030)
-bool RGE_Player::CmdWork_4AE030(int a1, int a2, int a3)
+bool RGE_Player::CmdWork_4AE030(PTRINT a1, int a2, int a3)
 {
     void* l0;
     int l1;
@@ -2746,7 +2747,7 @@ void RGE_Player::FreeVisible_4AE920()
 }
 
 MATCH_FUNC(0x4AE9A0)
-void RGE_Player::NewScore_4AE9A0(int a1, int a2, int a3)
+void RGE_Player::NewScore_4AE9A0(int a1, PTRINT a2, int a3)
 {
 #ifndef MATCHED_NATIVE
     score_84 = new TNew4AE9A0(this, a1, a2, a3);

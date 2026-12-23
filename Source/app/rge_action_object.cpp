@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61CE24.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_inp.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61CE24.cpp
+#include "ptrint.h"
 #include "sim/C_vt62983C.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61D4E8.hpp"
@@ -19,7 +20,7 @@
 
 extern float g_flt_1_61c598;
 extern float g_flt_neg1_61c5a8;
-extern void __stdcall sub_48CB50(int a1);
+extern void __stdcall sub_48CB50(PTRINT a1);
 extern void __stdcall sub_48C860(void* a1);
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 
@@ -52,7 +53,7 @@ extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 // 0x408830 — conditional call on the object referenced at +0x130.
 class T405F00 {
 public:
-    void Prepend_405F00(int a1);     // unresolved callee at 0x405F00
+    void Prepend_405F00(PTRINT a1);     // unresolved callee at 0x405F00
 };
 
 // 0x408880 — conditional call on the object referenced at +0x130.
@@ -149,12 +150,12 @@ struct T408B90Entry {
 // 0x4073F0 move to a point.
 class N61CE24MoveObj {
 public:
-    N61CE24MoveObj(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4);
+    N61CE24MoveObj(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, PTRINT a4);
     char pad_00[0x44];
 };
 class N61CE24MovePt {
 public:
-    N61CE24MovePt(RGE_Action_Object* unit, float x, float y, float z, int a5, int a6);
+    N61CE24MovePt(RGE_Action_Object* unit, float x, float y, float z, int a5, PTRINT a6);
     char pad_00[0x44];
 };
 #endif
@@ -714,9 +715,9 @@ S407CB0Vec3 RGE_Action_Object::Position_407CB0()
 }
 
 MATCH_FUNC(0x407CE0)
-int RGE_Action_Object::GetPath_407CE0()
+PTRINT RGE_Action_Object::GetPath_407CE0()
 {
-    return (int)path_108;
+    return (PTRINT)path_108;
 }
 
 MATCH_FUNC(0x407CF0)
@@ -829,7 +830,7 @@ void RGE_Action_Object::Save_407FD0(void* a1)
 MATCH_FUNC(0x408010)
 void RGE_Action_Object::SetType_408010(RGE_Master_Static_Object* a1)
 {
-    sub_48CB50((int)a1);
+    sub_48CB50((PTRINT)a1);
     this->actions_130->Clear_4058C0();
 }
 
@@ -993,7 +994,7 @@ void RGE_Action_Object::Order_408370(void* a1, float a2, float a3, float a4, int
 }
 
 MATCH_FUNC(0x408650)
-void RGE_Action_Object::M_408650(int unused)
+void RGE_Action_Object::M_408650(PTRINT unused)
 {
     (void)unused;
 }
@@ -1067,7 +1068,7 @@ void RGE_Action_Object::SetAction_408850(void* a1)
 {
     actions_130->Clear_4058C0();
     if (a1)
-        ((T405F00*)actions_130)->Prepend_405F00((int)a1);
+        ((T405F00*)actions_130)->Prepend_405F00((PTRINT)a1);
 }
 
 MATCH_FUNC(0x408880)

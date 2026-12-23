@@ -6,6 +6,7 @@
 // ---- from Source/ui/C_cluster_493710.cpp
 // C_cluster_493710 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -1318,7 +1319,7 @@ void Path_496480_Sys::Prep_494750(int a)
     if (k) {
         int c = pool.count;
         pool.SetCount(c + k);
-        memcpy(&pool.data[c], closed[a].data, k * 4);
+        memcpy(&pool.data[c], closed[a].data, k * sizeof(void*));
         closed[a].SetCount(0);
     }
 }
@@ -1451,7 +1452,7 @@ void Path_496480_Sys::Clear_494D00(int n)
 // 0x494DA0 — set the search bounds (+0xC8..+0xD4) to the map rectangle
 // inset by r; returns the map pointer (eax left over).
 MATCH_FUNC(0x494DA0)
-int Path_496480_Sys::Radius_494DA0(float r)
+PTRINT Path_496480_Sys::Radius_494DA0(float r)
 {
     lo_c8 = r;
     Map_496480* m = map;
@@ -1460,7 +1461,7 @@ int Path_496480_Sys::Radius_494DA0(float r)
     hi_d0 = v - r;
     float v2 = (float)m->h;
     hi_d4 = v2 - r;
-    return (int)m;
+    return (PTRINT)m;
 }
 #endif
 
@@ -1487,7 +1488,7 @@ bool Path_496480_Sys::Check_494DE0(float x, float y)
 // (grown by r) whose tiles are then blocked into that obstacle; every free
 // tile still gets its units blocked; then the 2-tile ring around (0x495100).
 MATCH_FUNC(0x494E40)
-void Path_496480_Sys::Prep_494E40(int mask, float r, int p10, int p11, int p12)
+void Path_496480_Sys::Prep_494E40(int mask, float r, int p10, PTRINT p11, int p12)
 {
     mask ^= 0xff;
     b0 = b0 < 0 ? 0 : b0;
@@ -1575,7 +1576,7 @@ void Path_496480_Sys::Ring_495100(float r)
 // the new bounds, then block the ring around them (0x495100). The x loop
 // variables are separate locals (one per y-loop scope): fixes the stack slots.
 MATCH_FUNC(0x495260)
-char Path_496480_Sys::Grow_495260(int unused, int mask, float r, int p10, int p11, int p12)
+char Path_496480_Sys::Grow_495260(int unused, int mask, float r, int p10, PTRINT p11, int p12)
 {
     int x0 = b0 - 2;
     int x1 = b8 + 2;

@@ -1,5 +1,6 @@
 // C_cluster_4A76D0 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -120,7 +121,7 @@ public:
 static inline float LenP4A7900(PPath_4A7900* p) { return p->len_18; }
 struct PQuad_4A7900 {
     unsigned char FindPath_483F00(PPath_4A7900* path, float sx, float sy, float gx, float gy,
-                         float r1, float r2, int unused, int nblk, int* blk);
+                         float r1, float r2, PTRINT unused, int nblk, int* blk);
 };
 struct PQuads_4A7900 { PQuad_4A7900* GetQuadtree_487370(RGE_Master_Static_Object* p); };
 class PFinder_4A7900 {
@@ -229,7 +230,7 @@ public:
 };
 struct PQuad_4A7CC0 {
     unsigned char FindPath_483F00(PList_4A7CC0* path, float sx, float sy, float gx, float gy,
-                         float r1, float r2, int unused, int nblk, int* blk);
+                         float r1, float r2, PTRINT unused, int nblk, int* blk);
 };
 struct PQuads_4A7CC0 { PQuad_4A7CC0* GetQuadtree_487370(RGE_Master_Static_Object* p); };
 class PFinder_4A7CC0 {
@@ -320,7 +321,7 @@ public:
 static inline float LenP4A8010(PList_4A8010* p) { return p->len_18; }
 struct PQuad_4A8010 {
     unsigned char FindPath_483F00(PList_4A8010* path, float sx, float sy, float gx, float gy,
-                         float r1, float r2, int unused, int nblk, int* blk);
+                         float r1, float r2, PTRINT unused, int nblk, int* blk);
 };
 struct PQuads_4A8010 { PQuad_4A8010* GetQuadtree_487370(RGE_Master_Static_Object* p); };
 class PFinder_4A8010 {

@@ -1,5 +1,6 @@
 // T5BF470 — scenario trigger (methods 0x5BEF30..0x5BFC40), moved out of
 // free_sim.cpp. Layout and notes: sim/T5BF470.hpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/T5BF470.hpp"
@@ -57,7 +58,7 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     count_30 = 0;
     timer_38 = 0;
     textId_10 = -1;
-    owner_3c = (S5BFCC0*)(int)owner;
+    owner_3c = (S5BFCC0*)(PTRINT)owner;
     rge_read_4BE980(fd, &state_0, 4);
     rge_read_4BE980(fd, &loop_4, 1);
     rge_read_4BE980(fd, &textId_10, 4);
@@ -68,23 +69,23 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     int len;
     rge_read_4BE980(fd, &len, 4);
     if (len > 0) {
-        text_c = (void*)(int)calloc_5F8FF0(1, len);
+        text_c = (void*)(PTRINT)calloc_5F8FF0(1, len);
         rge_read_4BE980(fd, text_c, len);
     }
     rge_read_4BE980(fd, &len, 4);
     if (len > 0) {
-        name_14 = (void*)(int)calloc_5F8FF0(1, len);
+        name_14 = (void*)(PTRINT)calloc_5F8FF0(1, len);
         rge_read_4BE980(fd, name_14, len);
     }
     int i;
     rge_read_4BE980(fd, &count_30, 4);
     if (count_30 > 0) {
-        array_28 = (int*)operator new(count_30 * 4);
+        array_28 = (PTRINT*)operator new(count_30 * 4);
         effOrder_2c = (int*)operator new(count_30 * 4);
     }
     field_34 = count_30;
     for (i = 0; i < count_30; i++)
-        array_28[i] = (int)new T5BDDF0Eff(fd, owner_3c->Names0C_47DA00(), i);
+        array_28[i] = (PTRINT)new T5BDDF0Eff(fd, owner_3c->Names0C_47DA00(), i);
     if (g_scenario_version_65dcf8 >= 1.3) {
         for (i = 0; i < count_30; i++)
             rge_read_4BE980(fd, &effOrder_2c[i], 4);
@@ -94,12 +95,12 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     }
     rge_read_4BE980(fd, &count_20, 4);
     if (count_20 > 0) {
-        array_18 = (int*)operator new(count_20 * 4);
+        array_18 = (PTRINT*)operator new(count_20 * 4);
         condOrder_1c = (int*)operator new(count_20 * 4);
     }
     field_24 = count_20;
     for (i = 0; i < count_20; i++)
-        array_18[i] = (int)new T5BD550Cond(fd, owner_3c->Names08_47D9F0(), i);
+        array_18[i] = (PTRINT)new T5BD550Cond(fd, owner_3c->Names08_47D9F0(), i);
     if (g_scenario_version_65dcf8 >= 1.3) {
         for (i = 0; i < count_20; i++)
             rge_read_4BE980(fd, &condOrder_1c[i], 4);
@@ -128,7 +129,7 @@ public:
     void Adjust_5BEC40(int removed);
     void Save_5BDFB0(int fd);
 };
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);    // write
 #define OWNER_5BF470 ((S5BFCC0*)owner_3c)
 #define COND_5BF470(i) ((T5BF470Cond*)(int*)array_18[i])
 #define EFF_5BF470(i) ((T5BF470Eff*)(int*)array_28[i])
@@ -248,7 +249,7 @@ void* T5BF470::AddCond_5BF570(int a1)
     T5BF570Cond* c = new T5BF570Cond(OWNER_5BF470->Names08_47D9F0(), count_20);
     if (c) {
         while (count_20 >= field_24) {
-            int* ni = (int*)operator new((field_24 + 10) * 4);
+            PTRINT* ni = (PTRINT*)operator new((field_24 + 10) * 4);
             int* no = (int*)operator new((field_24 + 10) * 4);
             if (field_24 > 0) {
                 memcpy(ni, array_18, field_24 * sizeof(int*));
@@ -260,7 +261,7 @@ void* T5BF470::AddCond_5BF570(int a1)
             array_18 = ni;
             field_24 += 10;
         }
-        array_18[count_20] = (int)c;
+        array_18[count_20] = (PTRINT)c;
         condOrder_1c[count_20] = count_20;
         count_20++;
     }
@@ -269,7 +270,7 @@ void* T5BF470::AddCond_5BF570(int a1)
 #endif
 
 MATCH_FUNC(0x5BF6B0)
-int T5BF470::Get_5BF6B0(int index)
+PTRINT T5BF470::Get_5BF6B0(int index)
 {
     if (index >= count_20 || index < 0)
         return 0;
@@ -347,7 +348,7 @@ void* T5BF470::AddEff_5BF830(int a1)
     T5BF830Eff* e = new T5BF830Eff(OWNER_5BF470->Names0C_47DA00(), count_30);
     if (e) {
         while (count_30 >= field_34) {
-            int* ni = (int*)operator new((field_34 + 10) * 4);
+            PTRINT* ni = (PTRINT*)operator new((field_34 + 10) * 4);
             int* no = (int*)operator new((field_34 + 10) * 4);
             if (field_34 > 0) {
                 memcpy(ni, array_28, field_34 * sizeof(int*));
@@ -359,7 +360,7 @@ void* T5BF470::AddEff_5BF830(int a1)
             array_28 = ni;
             field_34 += 10;
         }
-        array_28[count_30] = (int)e;
+        array_28[count_30] = (PTRINT)e;
         effOrder_2c[count_30] = count_30;
         count_30++;
     }
@@ -368,7 +369,7 @@ void* T5BF470::AddEff_5BF830(int a1)
 #endif
 
 MATCH_FUNC(0x5BF970)
-int T5BF470::Get_5BF970(int index)
+PTRINT T5BF470::Get_5BF970(int index)
 {
     if (index >= count_30 || index < 0)
         return 0;
@@ -452,7 +453,7 @@ void T5BF470::SetByte_5BFB10(unsigned char v)
 }
 
 MATCH_FUNC(0x5BFB20)
-void T5BF470::SetInt_5BFB20(int v)
+void T5BF470::SetInt_5BFB20(PTRINT v)
 {
     this->order_8 = v;
 }
@@ -487,7 +488,7 @@ void T5BF470::SetByte_5BFBA0(unsigned char v)
 }
 
 MATCH_FUNC(0x5BFBB0)
-void S5BFBB0::Get_5BFBB0(int* out)
+void S5BFBB0::Get_5BFBB0(PTRINT* out)
 {
     *out = this->field_14;
 }

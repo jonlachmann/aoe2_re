@@ -11,6 +11,7 @@
 // (SetLocation_529E50, Kill_52A990, ...). Field spellings used by derived
 // bodies are kept as anonymous-union aliases at the same offset.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -51,7 +52,7 @@ struct T627094Map {
     char pad_8eb6[0x8eec - 0x8eb6];
     class T627094Sounds* field_8eec; // +0x8eec
     void ToScreen_482270(short* sx, short* sy, float x, float y, float z, short a, short b);
-    void Fill_47C740(int x0, int y0, int x1, int y1, int a);
+    void Fill_47C740(PTRINT x0, PTRINT y0, PTRINT x1, PTRINT y1, int a);
 };
 
 class RGE_Player;
@@ -72,19 +73,19 @@ struct T627094DamageGfx {
 class T627094Sprite {
 public:
     virtual void s00();
-    virtual short Frame_04(int g);                                               // +0x04 (0x52AE00)
+    virtual short Frame_04(PTRINT g);                                               // +0x04 (0x52AE00)
     virtual void s02();
-    virtual void Draw(short a, short b, short c, short d, short e, int f, int g); // +0x0c
-    virtual void Draw10(short f, short x, short y, class RGE_Color_Table* c, int a1);         // +0x10
-    virtual void Draw14(short f, short x, short y, class RGE_Color_Table* c, int a1, int a4); // +0x14
+    virtual void Draw(short a, short b, short c, short d, short e, PTRINT f, PTRINT g); // +0x0c
+    virtual void Draw10(short f, short x, short y, class RGE_Color_Table* c, PTRINT a1);         // +0x10
+    virtual void Draw14(short f, short x, short y, class RGE_Color_Table* c, PTRINT a1, int a4); // +0x14
     virtual void s06();
-    virtual void Set_1C(int g, int v);                                           // +0x1c (0x52ADE0)
+    virtual void Set_1C(PTRINT g, int v);                                           // +0x1c (0x52ADE0)
     virtual void SetFacing(short facing, int x, int y);                          // +0x20
     T627094Sprite(RGE_Static_Object* o); // 0x41A420
     void Clear_41A690();
     void Load_41A480(int fd, class RGE_Sprite** sprites); // 0x41A480
-    void Add_41A760(int g, int a, int b, int c, short d);
-    void Remove_41A820(int g);
+    void Add_41A760(PTRINT g, int a, int b, int c, short d);
+    void Remove_41A820(PTRINT g);
     char pad_04[0x0c - 4];
 };
 struct T627094Hit { char pad_00[4]; int field_04; };
@@ -116,8 +117,8 @@ public:
     virtual void Draw_0C(int, short, short, int);                                // +0x00C 627094 5276E0 627428 5317D0
     virtual void DrawShadow_10(int, short, short, int);                          // +0x010 627094 5278A0 627428 531860
     virtual void DrawObj_14(int, short, short);                                  // +0x014 627094 527940 627428 5318E0
-    virtual void DrawPost_18(int a1, short x, short y);                        // +0x018 0x527A10
-    virtual void DrawPre_1C(int a1, short x, short y);                         // +0x01C 0x527A90
+    virtual void DrawPost_18(PTRINT a1, short x, short y);                        // +0x018 0x527A10
+    virtual void DrawPre_1C(PTRINT a1, short x, short y);                         // +0x01C 0x527A90
     virtual void DrawBox_20(int, short, short);                                  // +0x020 627094 5294D0
     virtual unsigned char Update_4088C0();                                     // +0x024 0x529640 (unit 0x4088C0)
     virtual void UpdateDamage_28();                                                        // +0x028 0x529870
@@ -126,7 +127,7 @@ public:
     virtual void Unplace_34();                                                   // +0x034 0x529DB0
     virtual float SetLocation_48CF00(float x, float y, float z);               // +0x038 0x529E50 (unit 0x48CF00)
     virtual float SetZ_52A340(float z);                                        // +0x03C 0x52A340 (unit 0x48D400)
-    virtual void SetGraphic_52A380(int g);                                     // +0x040 0x52A380 (unit 0x48CAE0)
+    virtual void SetGraphic_52A380(PTRINT g);                                     // +0x040 0x52A380 (unit 0x48CAE0)
     virtual void SpriteGraphic_44(int, int);                                     // +0x044 627094 52A410
     virtual void RemoveSprite_52A440(int v);                                              // +0x048 0x52A440
     virtual void ChangeOwner_408960(RGE_Player* a1);                                             // +0x04C 0x52A460 (unit 0x408960)
@@ -155,11 +156,11 @@ public:
     virtual char MoveTo_408200(RGE_Action_Object* target, float x, float y, float z);      // +0x0A8 0x41A050 (unit 0x408200)
     virtual void OrderTaskMode1_408330(void* a1, float a2, float a3, float a4);             // +0x0AC 0x41A030 (unit 0x408330)
     virtual void StopActions_4088A0();                                                   // +0x0B0 0x4237A0 (unit 0x4088A0)
-    virtual void M_408650(int unused);                                         // +0x0B4 0x407C50 (unit 0x408650)
+    virtual void M_408650(PTRINT unused);                                         // +0x0B4 0x407C50 (unit 0x408650)
     virtual void Wrap_408660();                                                // +0x0B8 0x4237A0 (unit 0x408660)
     virtual void Wrap_408670();                                                // +0x0BC 0x4237A0 (unit 0x408670)
     virtual void SetAngle_48D470(float a);                                            // +0x0C0 0x408650 (unit 0x48D470)
-    virtual int Corpse_529AB0();                                               // +0x0C4 0x529AB0 (unit 0x48CB20)
+    virtual PTRINT Corpse_529AB0();                                               // +0x0C4 0x529AB0 (unit 0x48CB20)
     virtual void* TaskMaster_408680(void* a1, float a2, float a3, float a4);            // +0x0C8 0x41A060 (unit 0x408680)
     virtual void AddWorker_CC(RGE_Static_Object* worker, short actionType, int a3);                                    // +0x0CC 627094 52B400 61DA40 41A3F0 627428 531F30
     virtual char Dec_41A410(RGE_Static_Object* worker);                                       // +0x0D0 0x52B420 (unit 0x41A410)
@@ -182,7 +183,7 @@ public:
     virtual float Angle_407C80();                                                // +0x114 0x474800 (unit 0x407C80)
     virtual float GetSpeed_48E2D0();                                                // +0x118 0x474800 (unit 0x48E2D0)
     virtual float GetReloadTime_474800();                                                // +0x11C 0x474800
-    virtual float Get_4747F0(int unused);                                      // +0x120 0x4747F0
+    virtual float Get_4747F0(PTRINT unused);                                      // +0x120 0x4747F0
     virtual float Sum_436B50();                                                  // +0x124 61E328 436B50
     virtual float GetMaxRange_128();                                                  // +0x128 0x474800
     virtual float GetMinRange_12C();                                                    // +0x12C 61E328 436C60
@@ -222,7 +223,7 @@ public:
     virtual int ClearOrders_1B4();                                                      // +0x1B4 61E328 436AF0
     virtual int SetIdleGraphic_1B8();                                                      // +0x1B8 61E328 436B20
     virtual int Path_48D820(int id, float a2, int a3, int a4, int a5, char a6);   // +0x1BC 0x407C30 (unit 0x48D820)
-    virtual int Path_48D790(Point3i pos, float a4, int a5, int a6, int a7, int a8, int a9); // +0x1C0 0x41A070 (unit 0x48D790)
+    virtual int Path_48D790(Point3i pos, float a4, int a5, PTRINT a6, int a7, int a8, int a9); // +0x1C0 0x41A070 (unit 0x48D790)
     virtual int Path_48D8D0(int id, float a2, float* out);                       // +0x1C4 0x407C20 (unit 0x48D8D0)
     virtual int Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6); // +0x1C8 0x407C30 (unit 0x48DA30)
     virtual int Path_48DC00(Point3i pos, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, void* a12); // +0x1CC 0x41A080 (unit 0x48DC00)
@@ -232,7 +233,7 @@ public:
     virtual int Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6); // +0x1DC 0x407C30 (unit 0x48E120)
     virtual bool HasAction_4089C0();                                                   // +0x1E0 0x407B30 (unit 0x4089C0)
     virtual int ActionType_4089E0();                                                    // +0x1E4 0x407BA0 (unit 0x4089E0)
-    virtual int Waypoint_48E340(int index);                                         // +0x1E8 0x407B80 (unit 0x48E340)
+    virtual PTRINT Waypoint_48E340(int index);                                         // +0x1E8 0x407B80 (unit 0x48E340)
     virtual int AddWaypoint_48E370(float x, float y, float z);                      // +0x1EC 0x407C20 (unit 0x48E370)
     virtual void ResetWaypoints_407C90();                                                 // +0x1F0 0x4237A0 (unit 0x407C90)
     virtual void ClearWaypoints_48E4C0();                                               // +0x1F4 0x4237A0 (unit 0x48E4C0)
@@ -244,7 +245,7 @@ public:
     virtual int ActionKey_408BD0();                                                    // +0x20C 0x409A10 (unit 0x408BD0)
     virtual int PathTime_48E9F0();                                             // +0x210 0x409A10 (unit 0x48E9F0)
     virtual void M_407C50(int unused);                                         // +0x214 0x407C50
-    virtual int AttachedCount_52C6A0();                                                  // +0x218 0x52C6A0
+    virtual PTRINT AttachedCount_52C6A0();                                                  // +0x218 0x52C6A0
     virtual int AddConverter_21C();                                                      // +0x21C 627844 537D50 (Tick_537D50: name clashes with a non-virtual body)
     virtual int RemoveConverter_220();                                                      // +0x220 627844 537D70 (Pop_537D70: name clashes with a non-virtual body)
     virtual int ConverterCount_224();                                                      // +0x224 627844 52CB50
@@ -254,7 +255,7 @@ public:
     virtual void* Make_5274A0();                                               // +0x234 0x5274A0
     virtual T627094Sprite* NewSprite_238();                                    // +0x238 0x527500
     virtual Vector3 Position_407CB0();                                           // +0x23C 0x52C430 (unit 0x407CB0)
-    virtual int GetPath_407CE0();                                                  // +0x240 0x407B40 (unit 0x407CE0)
+    virtual PTRINT GetPath_407CE0();                                                  // +0x240 0x407B40 (unit 0x407CE0)
     virtual int CurActionType_408C00();                                                    // +0x244 0x407BA0 (unit 0x408C00)
     virtual int HasActionType_408C20(int a1);                                              // +0x248 0x407B80 (unit 0x408C20)
     virtual void slot_147();                                                   // +0x24C 0x407C40
@@ -301,7 +302,7 @@ public:
     RGE_Master_Static_Object* master_08;        // +0x08 master (unit type)
     union {
         RGE_Player* owner_0c;   // +0x0c owning player
-        int owner_int_0c;             //       (RGE_Action_Object spelling)
+        PTRINT owner_int_0c;             //       (RGE_Action_Object spelling)
         class Owner531120* owner_0C; //    (TRIBE_Building_Object bodies' typed view)
     };
     RGE_Sprite* sprite_10;      // +0x10 graphic
@@ -361,7 +362,7 @@ public:
     union {
         class T627094Del* ai_6c; // +0x6c
         class T61CE24AI* unit_ai_6c;  //       unit AI (RGE_Action_Object)
-        int ai_int_6c;              //       raw store by the 0x627428 bodies (0x535EE0)
+        PTRINT ai_int_6c;              //       raw store by the 0x627428 bodies (0x535EE0)
     };
     int sound_id_70;                 // +0x70 sound id (-1 none)
     unsigned char field_74;       // +0x74
@@ -390,14 +391,14 @@ public:
     void Reinit_526B00(RGE_Master_Static_Object* u, RGE_Player* o, float x, float y, float z); // vtable slot
     void InitCarried_527560();
     void GiveAttrs_5275B0();
-    void Draw_5276E0(int area, short x, short y, int d);
-    void DrawOutline_527AE0(int area, short x, short y);
-    void DrawSel_527B60(int area, short x, short y); // selection box, hp bar, id digits
+    void Draw_5276E0(PTRINT area, short x, short y, PTRINT d);
+    void DrawOutline_527AE0(PTRINT area, short x, short y);
+    void DrawSel_527B60(PTRINT area, short x, short y); // selection box, hp bar, id digits
     void DrawFrameBack_5283B0(class TDrawArea* area, short x, short y); // stat_obj::draw_frame_3d_square_back
     void DrawFrameFront_528570(class TDrawArea* area, short x, short y); // stat_obj::draw_frame_3d_square_front
     void DrawFrame3DBack_5287F0(class TDrawArea* area, short x, short y); // back corner ticks of the 3D box
     void DrawFrame3D_528BB0(class TDrawArea* area, short x, short y); // 3D footprint box outline
-    void DrawBox_5294D0(int area, short x, short y); // selection frame + hp bar (vtable slot)
+    void DrawBox_5294D0(PTRINT area, short x, short y); // selection frame + hp bar (vtable slot)
     char Update_529640();
     void UpdateDamage_529870();
     void Set_52C120();
@@ -423,8 +424,8 @@ public:
     char Place_52B9C0(int zone, float* px, float* py, class T52B9C0Type* tt, class RGE_Static_Object* t,
                       float ox, float oy, float w, float h);
     struct T52BDA0Pos* GetAI_52BDA0();
-    void Draw_5278A0(int a1, short x, short y, int a4);  // vtable +0x10
-    void Draw_527940(int a1, short x, short y);  // vtable +0x14
+    void Draw_5278A0(PTRINT a1, short x, short y, int a4);  // vtable +0x10
+    void Draw_527940(PTRINT a1, short x, short y);  // vtable +0x14
     char Heal_52B3A0(float v);          // vtable +0x94 add hit points
     void Unplace_529DB0();              // vtable +0x34 take off the map
     void ChangeOwner_52A460(RGE_Player* o);  // vtable +0x4c
@@ -449,8 +450,8 @@ public:
     int Sound_52BFB0(int a, int b, int c, int d, int f, int g);
     void Push_52C080(int v);
     RGE_Static_Object* D_526900(int flags);   // 0x526900 scalar deleting dtor
-    int Get_529B60(__int16 a2);
-    int GetObject_529B40(int v);           // 0x529B40 object id -> pointer (world +0x8C table)
+    PTRINT Get_529B60(__int16 a2);
+    PTRINT GetObject_529B40(PTRINT v);           // 0x529B40 object id -> pointer (world +0x8C table)
     void Call_52ADE0(int v);       // 0x52ADE0 sprite +0x1C with the +0x10 graphic
     short M_52AE00();              // 0x52AE00 sprite +0x04 frame of the +0x10 graphic
 };

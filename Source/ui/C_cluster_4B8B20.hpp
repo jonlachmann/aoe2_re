@@ -3,6 +3,7 @@
 // slot +0x20 last), so this is a virtual class; field offsets below stay at
 // their proven positions from the +4 data start.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -44,5 +45,5 @@ public:
 class S4B8C30 {
 public:
     char pad_00[0x10c];
-    void SetFrames_4B8C30(int a, int b, int c, int d, int e);
+    void SetFrames_4B8C30(PTRINT a, int b, int c, int d, int e);
 };

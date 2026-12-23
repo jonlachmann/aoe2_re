@@ -1,5 +1,6 @@
 // TSoundMixer — this-edge cluster; scattered state reset.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -53,15 +54,15 @@ public:
     unsigned char flag_04;        // +4
     unsigned char flag_05;        // +5
     char pad_06[8 - 6];
-    int field_08;                 // +8
+    PTRINT field_08;                 // +8
     TDSound* dsound_0c;            // +12 IDirectSound
     TDSoundBuf* primary_buf_10;         // +16 primary IDirectSoundBuffer
     int sound_buffer_14;                 // +20
     int field_18;                 // +24
-    int field_1C;                 // +28
+    PTRINT field_1C;                 // +28
     unsigned char flag_20;        // +32
     char pad_21[292 - 33];
-    int field_124;                // +292
+    PTRINT field_124;                // +292
     int hmixer_128;                // +296 HMIXER
     TMixLine line_12C;            // +0x12C MIXERLINEA (wave-out source)
     TMixLineCtrls lctl_1D4;       // +0x1D4 MIXERLINECONTROLSA
@@ -73,12 +74,12 @@ public:
     int field_79C;                // +1948
     char pad_7a0[0x7b0 - 0x7a0];  // +0x7A0: sizeof 0x7B0 (new(0x7B0) before the ctor 0x5200F0 in 0x41E070)
 
-    int Hook_520170(int a1, int a2);    // DirectSound init at 0x520170
+    int Hook_520170(PTRINT a1, PTRINT a2);    // DirectSound init at 0x520170
     int M_520510();                     // mixer volume probe at 0x520510
     int QueueSound_520470(class C_cluster_520720* s, int a);
     int Reset_520130();
     int Get_520400();                   // +0x04 flag
-    TSoundMixer* M_5200F0(int a1, int a2);
+    TSoundMixer* M_5200F0(PTRINT a1, PTRINT a2);
     void Shutdown_520370();             // release DirectSound at 0x520370
     void MixerClose_5206D0();           // restore volume + close mixer at 0x5206D0
     void Set_520500();
@@ -91,7 +92,7 @@ public:
     char pad_00[0x14];
     int field_14;                   // +0x14 callback result
     char pad_18[0x1c - 0x18];
-    int field_1c;                   // +0x1C optional replace
+    PTRINT field_1c;                   // +0x1C optional replace
     char pad_20[0x124 - 0x20];
     void* field_124;                // +0x124 gate
     int field_128;                  // +0x128 source slot
@@ -102,5 +103,5 @@ public:
     int field_280;                  // +0x280 buffer
     char pad_284[0x298 - 0x284];
     int field_298;                  // +0x298 scaled value
-    void M_520410(int a1, int a2);
+    void M_520410(PTRINT a1, int a2);
 };

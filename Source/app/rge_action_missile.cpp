@@ -1,5 +1,6 @@
 // RGE_Action_Missile — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61CC40.hpp"
@@ -14,7 +15,7 @@ class Td406600 {
 public:
     void Other_406600();
 };
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 
 extern void __stdcall sub_4098D0(void* a1);
 // 0x407300 — clear six 4-byte sub-fields through sub_4BEBD0.
@@ -84,12 +85,12 @@ RGE_Action_Missile* RGE_Action_Missile::D_406530(int flags)
 class T_406550 : public BActCC40 {
 public:
     CC40_FIELDS
-    T_406550(UCC40* unit, int a2, int a3, float x, float y, float z);
-    void Hook_409AD0(int a1);
+    T_406550(UCC40* unit, int a2, PTRINT a3, float x, float y, float z);
+    void Hook_409AD0(PTRINT a1);
     void M_409B50(int t);
 };
 MATCH_FUNC(0x406550)
-T_406550::T_406550(UCC40* unit, int a2, int a3, float x, float y, float z)
+T_406550::T_406550(UCC40* unit, int a2, PTRINT a3, float x, float y, float z)
     : BActCC40(unit, 1), field_40(0), field_44(0), field_48(0), field_4c(0), field_50(0)
 {
     this->type_04 = 8;
@@ -653,10 +654,10 @@ MATCH_FUNC(0x407300)
 void RGE_Action_Missile::M_407300(void* a1)
 {
     sub_4098D0(a1);
-    sub_4BEBD0((int)a1, &this->dir_x_40, 4);
-    sub_4BEBD0((int)a1, &this->dir_y_44, 4);
-    sub_4BEBD0((int)a1, &this->dir_z_48, 4);
-    sub_4BEBD0((int)a1, &this->vertical_speed_4c, 4);
-    sub_4BEBD0((int)a1, &this->gravity_50, 4);
-    sub_4BEBD0((int)a1, &this->remaining_dist_54, 4);
+    sub_4BEBD0((PTRINT)a1, &this->dir_x_40, 4);
+    sub_4BEBD0((PTRINT)a1, &this->dir_y_44, 4);
+    sub_4BEBD0((PTRINT)a1, &this->dir_z_48, 4);
+    sub_4BEBD0((PTRINT)a1, &this->vertical_speed_4c, 4);
+    sub_4BEBD0((PTRINT)a1, &this->gravity_50, 4);
+    sub_4BEBD0((PTRINT)a1, &this->remaining_dist_54, 4);
 }

@@ -7,6 +7,7 @@
 // 0x4095A0/0x409600 action, RGE_Action_Attack::Init_4095A0 / Init_409600 in app/C_vt61C524.cpp). This TU carries the load-ctor
 // wrapper 0x408ED0 and the five-argument ctor 0x408F00, moved out of
 // app/free_app.cpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "C_vt61D1D8.hpp"
 #include "C_vt61CAB4.hpp"
@@ -25,7 +26,7 @@ extern char g_vt_61D1D8f;
 #ifndef MATCHED_NATIVE
 class N408F90 {
 public:
-    N408F90(void* unit, float x, float y, float z, float r, int a6);   // 0x4073F0
+    N408F90(void* unit, float x, float y, float z, float r, PTRINT a6);   // 0x4073F0
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -136,7 +137,7 @@ extern float g_save_version_6611fc;
 #ifndef MATCHED_NATIVE
 // 0x4013F0 — vtable +0x14 save: base 0x4098D0, the saved fields, and the ids
 // (+0x72) of the three master-object references (-1 when unset).
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 #include "app/C_vt61C62C.hpp"   // folded: Ta4098D0_4013F0
 #endif
 #ifndef MATCHED_NATIVE
@@ -250,7 +251,7 @@ RGE_Action_Transport* RGE_Action_Transport::Init_408ED0(int a1, int a2)
 }
 
 MATCH_FUNC(0x408F00)
-RGE_Action_Transport* RGE_Action_Transport::Init_408F00(int a1, int a2, float a3, float a4, float a5)
+RGE_Action_Transport* RGE_Action_Transport::Init_408F00(int a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -287,9 +288,9 @@ void RGE_Action_Transport::SetState_408F90(unsigned char st)
     case 11: {
         N408F90* a;
         if (task_30)
-            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((int)task_30->moveGfx_34));
+            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((PTRINT)task_30->moveGfx_34));
         else
-            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((int)actor_08->master_08->standing_graphic_18));
+            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((PTRINT)actor_08->master_08->standing_graphic_18));
         if (a == 0) {
             SetState_4015F0(2);
             return;
@@ -299,7 +300,7 @@ void RGE_Action_Transport::SetState_408F90(unsigned char st)
         return;
     }
     case 2:
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((PTRINT)actor_08->master_08->standing_graphic_18));
         return;
     }
 }

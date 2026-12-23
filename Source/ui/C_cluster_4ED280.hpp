@@ -3,6 +3,7 @@
 // the 0x664524 global. Virtual slots +0x10C (67) and +0x120 (72) are used on
 // the object itself; the +0x97C object's +0xF4 slot (61) is used last.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -154,7 +155,7 @@ public:
     virtual void Vt_64();
     virtual void Vt_65();
     virtual void Vt_66();
-    virtual int Vt_67(int a1, int* a2, int a3, int a4, int a5, int a6, int a7, int a8);  // +0x10C
+    virtual int Vt_67(PTRINT a1, int* a2, int a3, int a4, int a5, int a6, int a7, int a8);  // +0x10C
     virtual int Vt_68(__int16** a1, __int16** a2, int a3, int a4, int a5, int a6, int a7, int a8);  // +0x110
     virtual void Vt_69();
     virtual void Vt_70();

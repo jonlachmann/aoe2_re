@@ -6,6 +6,7 @@
 // ---- from Source/engine-late/C_vt62D080.cpp
 // TRIBE_Main_View — main game view (vtable 0x62D080). Moved out of
 // free_engine-late.cpp: its edge-scroll body only matches in a TU of its own.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "engine-late/C_view.hpp"   // ViewHitOut, g_view_hits_771f08
 #include "crt/crt_callees.hpp"
@@ -752,7 +753,7 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
         char r = Pick_5E1A50(0x2a, 1, a, b, &pick, 0, 1);
         if (owner_40) {
             if (r == 0x34) {
-                owner_40->Notify_c4(this, 0x19, pick.obj, (int)pick.obj);
+                owner_40->Notify_c4(this, 0x19, pick.obj, (PTRINT)pick.obj);
                 player_10c->Add_4AD680(pick.obj, 1);
             } else {
                 owner_40->Notify_c4(this, 0x1a, (E5E2Obj*)(int)pick.x, (int)pick.y);

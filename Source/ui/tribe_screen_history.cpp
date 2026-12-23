@@ -1,5 +1,6 @@
 // TRIBE_Screen_History — panel_ez screen with vtable 0x624E2C (87 slots). Deleting dtor
 // 0x4EA710 (slot 0) runs the dtor body 0x4EA780.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt624E2C.hpp"
@@ -31,14 +32,14 @@ class TScr4EA260 {               // local view kept: real screen base ctor/dtor 
 public:
     TScr4EA260(char* name);
     ~TScr4EA260();
-    int M_4A23E0(int a1, int a2, char* a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
+    int M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     int M_4A4830(void* parent, void* out, char* text, int a4, int a5, int a6, int a7, int a8,
                  int a9, int a10, int a11);
     int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
     void ApplyTextColors_4A66A0(void* pnl);
-    int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    int M_4A3D40(void* parent, void* out, int a3, int a4, PTRINT a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     char* GetString_4A2180(int id);
     void SetCurrChild_4A1DD0(TPanel* child);
@@ -53,7 +54,7 @@ public:
 class T4EA260Pic {               // local view kept: pnl_pic ctor 0x4B7F20 for the new-expression EH state (0x244 bytes)
 public:
     T4EA260Pic();
-    int M_4B8040(int area, void* parent, int x, int y, int w, int h, char* name, int id, int a9,
+    int M_4B8040(PTRINT area, void* parent, int x, int y, int w, int h, char* name, int id, int a9,
                  int a10);
     char pad_00[0x244];
 };
@@ -95,7 +96,7 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     int i;
     *(void**)this = &g_vt_624E2C;
     Init_4EA730();
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr_hist", 0xc38e, 1, 0, 0, 0, 0, 1)) {
         error_dc = 1;
         return;
@@ -153,9 +154,9 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     TShape* shape = new TShape("btn_hist.slp", 0xc5b5);
     if (shape) {
         ((C_cluster_4B8B20*)panel_7e8)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
-        ((S4B8C30*)panel_7e8)->SetFrames_4B8C30((int)shape, 0, 1, 3, 6);
+        ((S4B8C30*)panel_7e8)->SetFrames_4B8C30((PTRINT)shape, 0, 1, 3, 6);
         ((C_cluster_4B8B20*)panel_7f4)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
-        ((S4B8C30*)panel_7f4)->SetFrames_4B8C30((int)shape, 5, 1, 3, 6);
+        ((S4B8C30*)panel_7f4)->SetFrames_4B8C30((PTRINT)shape, 5, 1, 3, 6);
     }
     SetCurrChild_4A1DD0(text_7f0);
     Notify_4EA870(topic_list_7e4, 2, 0, 0);

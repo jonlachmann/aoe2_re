@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_cluster_473C10.cpp
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -331,7 +332,7 @@ struct T4769B0World {
 };
 class T45CEA0Object {
 public:
-    T45CEA0Object(int a1, int a2, float a3, float a4, int a5, int a6, void* t);
+    T45CEA0Object(PTRINT a1, PTRINT a2, float a3, float a4, int a5, int a6, void* t);
     char pad_00[0xcc];
 };
 
@@ -403,7 +404,7 @@ extern char g_vt_621028;
 
 #include "ui/C_vt621028.hpp"
 
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 
 // 0x4771A0 — type-50 write 0x476350, then the byte at +0x16d.
 
@@ -490,7 +491,7 @@ TMasterRead25_4767E0::TMasterRead25_4767E0(void* f, int a2, int a3, int a4, int 
 #ifndef MATCHED_NATIVE
 // 0x476860 — type-25 table-load ctor (vtable 0x620F40).
 MATCH_FUNC(0x476860)
-TMasterTbl25_476860::TMasterTbl25_476860(int fd, void** tbl, int a3, int a4, int ld)
+TMasterTbl25_476860::TMasterTbl25_476860(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase20(fd, tbl, a3, a4)
 {
     *(int*)this = 0x620f40;
@@ -530,7 +531,7 @@ int RGE_Master_Doppelganger_Object::Read_476930(void* f, int a2, int a3, int a4)
 
 // 0x476970 — table-load the type-25 record (type-20 load, +0x6d forced to 3).
 MATCH_FUNC(0x476970)
-int RGE_Master_Doppelganger_Object::Load_476970(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Doppelganger_Object::Load_476970(int fd, void** tbl, PTRINT a3, PTRINT a4)
 {
     Load_474A70(fd, tbl, a3, a4);
     type = 25;
@@ -559,7 +560,7 @@ void* RGE_Master_Doppelganger_Object::Make_4769B0(void* world, float x, float y,
             return o;
         }
     }
-    return new T45CEA0Object((int)this, (int)world, x, y, a5, 1, t);
+    return new T45CEA0Object((PTRINT)this, (PTRINT)world, x, y, a5, 1, t);
 }
 #endif
 #endif

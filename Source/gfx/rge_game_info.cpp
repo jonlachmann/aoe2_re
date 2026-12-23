@@ -5,6 +5,7 @@
 // ---- from Source/gfx/T464FD0.cpp
 // RGE_Game_Info — player profile list (app +0x1C; ctor 0x4647C0, methods
 // 0x464980..0x465140), moved out of free_gfx.cpp. Layout: gfx/T464FD0.hpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "game/C_global_66451C.hpp"   // structure pass 2: the global
@@ -16,9 +17,9 @@
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int size);
 extern void __cdecl sub_499C40(int* slot, char* src);
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 extern int g_ver_1_04_652a54;   // "1.04"
 extern int g_ver_1_03_652a5c;   // "1.03"
 extern int g_ver_1_02_652a64;   // "1.02"
@@ -85,7 +86,7 @@ extern "C" { extern void* cv_config_ptr; }   // native config object from +0x24
 #include "ui/C_cluster_4BDE90.hpp"   // TRegistry
 
 extern int __cdecl sub_465270();
-extern int g_664518;
+extern PTRINT g_664518;
 
 #include "gfx/C_cluster_462B50.hpp"
 
@@ -260,7 +261,7 @@ class S45EA60 { public: void Present_45EF10(int* a1); void Clear_45EA60(); };
 // Source/app/C_cluster_48B300_member_1E8.cpp (RGE_Base_Game::M_41F920).
 extern void __cdecl Hook_41DAA0Ctor(void* p, int a1);
 
-extern void __cdecl Hook_422980Init(void* p, int a1);
+extern void __cdecl Hook_422980Init(void* p, PTRINT a1);
 
 // 0x41DBA0 (slot +0x098) — allocate the 0x12C object and construct it with the
 // window handle at +0x28, store the constructed pointer at 0x664524, and report
@@ -303,7 +304,7 @@ extern void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2);
 // is still lifted and gets a no-op stub.
 #include "sim/C_cluster_520720.hpp"
 #include "sim/C_cluster_5207B0.hpp"
-extern void __cdecl Hook_41E5D0Ctor(void* p, int a1, char* a2, int a3);
+extern void __cdecl Hook_41E5D0Ctor(void* p, PTRINT a1, char* a2, int a3);
 // Native-only: a body visible to VC6 lets it prove the 0x41E5D0 cleanup loop
 // cannot throw and drop the original's final EH-state (-1) store.
 
@@ -487,7 +488,7 @@ class S45EA60 { public: void Clear_45EA60(); };
 
 #include "ui/C_vt622368.hpp"   // folded: T4207F0Player
 #include "game/C_global_66451C.hpp"
-extern int g_6645b0;
+extern PTRINT g_6645b0;
 
 // ---- RGE_Base_Game members moved from app/free_app.cpp (address order) ----
 
@@ -571,7 +572,7 @@ void RGE_Game_Info::Scan_464AF0()
     } else
         tables_10 = 0;
     for (int j = 0; j < count_4; j++)
-        ((TPlayerProfile*)items_8[j])->SetCampaigns_464240((int)tables_10, count_c);
+        ((TPlayerProfile*)items_8[j])->SetCampaigns_464240((PTRINT)tables_10, count_c);
 #endif
 }
 
@@ -664,12 +665,12 @@ int RGE_Game_Info::Tables_464E80(char*** out, int* sel)
 }
 
 MATCH_FUNC(0x464F00)
-int RGE_Game_Info::ScenarioNames_464F00(int a1, int* sel)
+int RGE_Game_Info::ScenarioNames_464F00(PTRINT a1, int* sel)
 {
     int i = index_0;
     if (i < count_4 && i >= 0) {
         *sel = ((TPlayerProfile*)items_8[i])->GetScenario_464490();
-        return ((TPlayerProfile*)items_8[index_0])->ScenarioNames_464500(a1, (int)sel);
+        return ((TPlayerProfile*)items_8[index_0])->ScenarioNames_464500(a1, (PTRINT)sel);
     }
     *sel = -1;
     return -1;
@@ -830,7 +831,7 @@ void RGE_Game_Info::Apply_465140()
         }
         unsigned char b1 = g_game_6645c4->Get_5BB140();
         unsigned char b2 = g_game_6645c4->Get_5BB150();
-        g_game_6645c4->M_5BAB10((int)s);
+        g_game_6645c4->M_5BAB10((PTRINT)s);
         g_game_6645c4->SetByte_5BB1E0(b1);
         g_game_6645c4->SetByte_5BB1F0(b2);
         free_5F90B0(s);

@@ -1,6 +1,7 @@
 // free_ui — ui-region free functions migrated from Source/simple.
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"
@@ -76,7 +77,7 @@ extern void __cdecl sub_5F90B0v(int a1);
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_galloc_buf_66db6c;
+extern PTRINT g_galloc_buf_66db6c;
 
 // 0x473AE0 — LoadStringA-backed string fetch through the shared 0x66DB6C
 // buffer (grown to max(2*len, 0x1060) via GlobalFree/GlobalAlloc), copy into

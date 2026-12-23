@@ -1,5 +1,6 @@
 // RGE_RMM_Standard_Module — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt623AE4.hpp"
@@ -76,7 +77,7 @@ char RGE_RMM_Standard_Module::Reset_4CA060()
 // 0x4CA070 — slot 8: base land setup 0x4C1910, then randomise the land
 // corner/edge anchors (types < 5 and 8), the teams (types 2..6 and 8) and
 // the per-land size (types 5 and 8: 70% of the inner map area split evenly).
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 #include "globals.hpp"
 MATCH_FUNC(0x4CA070)
 void RGE_RMM_Standard_Module::InitLands_4CA070(int a1)
@@ -381,7 +382,7 @@ void RGE_RMM_Standard_Module::InitElevation_4CAC30()
 class T4C9980_4C9980 {   // local view kept: a real C++ ctor gives the new-expression EH state
 public:
     char pad_00[0x22b90];
-    T4C9980_4C9980(int map, RGE_RMM_Standard_Module* owner, Init623A5C* src);
+    T4C9980_4C9980(PTRINT map, RGE_RMM_Standard_Module* owner, Init623A5C* src);
 };
 MATCH_FUNC(0x4CACC0)
 void RGE_RMM_Standard_Module::InitShallows_4CACC0()

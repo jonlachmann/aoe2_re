@@ -1,6 +1,7 @@
 // rge_action_gather_tribe_action_trade_shared2.hpp: TU-local records the files sim/rge_action_gather.cpp, sim/tribe_action_trade.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 #ifndef MATCHED_NATIVE
 class U403FC0 {                   // unit / target object
@@ -9,7 +10,7 @@ public:
     virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7();
     virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11();
     virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15();
-    virtual void V_40(int a);            // +0x40
+    virtual void V_40(PTRINT a);            // +0x40
     virtual void u17(); virtual void u18();
     virtual void V_4C(P403FC0* p);       // +0x4C
     virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23();

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61DF78.cpp, Source/engine-late/C_vt62C9CC.cpp, Source/engine-late/C_vt62D238.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/engine-late/C_vt62D238.cpp
+#include "ptrint.h"
 #include "C_vt62D238.hpp"
 #include "globals.hpp"
 #include "game/C_global_66451C.hpp"
@@ -108,7 +109,7 @@ public:
     unsigned stop_time_1f0;
 };
 extern int g_world_counter_7726b8;
-extern int g_object_table_772274;
+extern PTRINT g_object_table_772274;
 
 class Td5e2cf0 {
 public:
@@ -204,7 +205,7 @@ public:
 class TWorldList {
 public:
     void Remove_499DD0(int v, int a2);        // 0x499DD0
-    void Add_499D90(int v);                   // 0x499D90
+    void Add_499D90(PTRINT v);                   // 0x499D90
     void Clear_499D10();                      // 0x499D10
     int field_0;
     int* head_4;                              // +0x04, node value at +0
@@ -305,9 +306,9 @@ extern unsigned g_world_log_time_7726c0;
 
 // ---- world loaders / helpers (0x5E3E70..0x5E5CB0) ----
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int size);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int size);
 typedef void (__cdecl* TWorldLogFn)(int log, const char* fmt, int v);
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 
 class TWorldColor;
 #include "sim/C_cluster_525610.hpp"   // the sprite record (0x78)
@@ -703,8 +704,8 @@ extern "C" int cv_cfg_sound = 0;
 #include "sim/C_cluster_520CE0.hpp"
 #include "ui/C_cluster_4BDE90.hpp"   // TRegistry
 extern void __cdecl sub_520120();
-extern int __cdecl sub_5E4610(int a1);
-extern int __cdecl sub_42FD00(int a1);
+extern int __cdecl sub_5E4610(PTRINT a1);
+extern int __cdecl sub_42FD00(PTRINT a1);
 
 extern "C" int Native_GetSystemMetrics(int index);
 extern "C" int Native_CreateWindow(int clsId);
@@ -719,7 +720,7 @@ extern "C" int Native_GlobalMemoryStatus(void* mem);
 int __cdecl sub_41F8B0();        // matched display helper
 
 extern int __cdecl sub_465270();
-extern int g_664518;
+extern PTRINT g_664518;
 
 #include "gfx/C_cluster_462B50.hpp"
 
@@ -730,7 +731,7 @@ extern int g_6645c8;
 
 #include "crt/win32_imports.hpp"
 extern unsigned char g_str_empty_6642f0;
-extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unresolved callee at 0x473AE0
+extern "C" int __stdcall Hook_473AE0(int a1, PTRINT a2, char* a3, int a4);   // unresolved callee at 0x473AE0
 
 // 0x41C330 — base game destructor body: save the options to the registry,
 // close the profile log, delete the owned subsystems, restore the screen-saver
@@ -838,7 +839,7 @@ typedef int (__cdecl *Sprintf421320)(char*, const char*, unsigned, unsigned,
 #ifdef MATCHED_NATIVE
 void* __cdecl operator new(size_t n)
 #else
-void* __cdecl operator new(unsigned int n)
+void* __cdecl operator new(UPTRINT n)
 #endif
 {
     return new_5F8F60(n);
@@ -991,18 +992,18 @@ void __cdecl Hook_41DAA0Ctor(void* p, int a1)
 {
     (void)p; (void)a1;
 }
-int T48A410::M_48A6F0(int a1, int a2, int a3, int a4, int a5)
+int T48A410::M_48A6F0(int a1, PTRINT a2, PTRINT a3, int a4, int a5)
 {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     return 1;
 }
 
-extern void __cdecl Hook_422980Init(void* p, int a1);
-T422980::T422980(int a1)
+extern void __cdecl Hook_422980Init(void* p, PTRINT a1);
+T422980::T422980(PTRINT a1)
 {
     Hook_422980Init(this, a1);
 }
-void __cdecl Hook_422980Init(void* p, int a1)
+void __cdecl Hook_422980Init(void* p, PTRINT a1)
 {
     (void)p; (void)a1;
 }
@@ -1058,14 +1059,14 @@ void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2)
 // is still lifted and gets a no-op stub.
 #include "sim/C_cluster_520720.hpp"
 #include "sim/C_cluster_5207B0.hpp"
-extern void __cdecl Hook_41E5D0Ctor(void* p, int a1, char* a2, int a3);
-T41E5D0Entry::T41E5D0Entry(int a1, char* a2, int a3)
+extern void __cdecl Hook_41E5D0Ctor(void* p, PTRINT a1, char* a2, int a3);
+T41E5D0Entry::T41E5D0Entry(PTRINT a1, char* a2, int a3)
 {
     Hook_41E5D0Ctor(this, a1, a2, a3);
 }
-void __cdecl Hook_41E5D0Ctor(void* p, int a1, char* a2, int a3)
+void __cdecl Hook_41E5D0Ctor(void* p, PTRINT a1, char* a2, int a3)
 {
-    ((C_cluster_520720*)p)->M_520720(a1, (int)(size_t)a2, a3);
+    ((C_cluster_520720*)p)->M_520720(a1, (PTRINT)(size_t)a2, a3);
 }
 // Native-only: a body visible to VC6 lets it prove the 0x41E5D0 cleanup loop
 // cannot throw and drop the original's final EH-state (-1) store.
@@ -1089,7 +1090,7 @@ void __cdecl Hook_41EA60Ctor(void* p, char* a1)
 {
     (void)p; (void)a1;
 }
-int T41EA60Dialog::Setup_4B9B60(int a1, int a2, int a3, int a4)
+int T41EA60Dialog::Setup_4B9B60(PTRINT a1, PTRINT a2, int a3, int a4)
 {
     (void)a1; (void)a2; (void)a3; (void)a4;
     return 1;
@@ -1112,8 +1113,8 @@ int T41EA60Dialog::Setup_4B9B60(int a1, int a2, int a3, int a4)
 // literal 0x24, even though the pushed constants are identical.
 #ifndef MATCHED_NATIVE
 #include "gfx/TDrawArea.hpp"
-extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
-extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(int dc, TTextMetric41E* tm);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(PTRINT dc, PTRINT obj);
+extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(PTRINT dc, TTextMetric41E* tm);
 #endif
 
 // 0x420D10 — window child/scroll init. WIP success contract.
@@ -1135,7 +1136,7 @@ void __cdecl Hook_422340Ctor(void* p, char* a1, int a2)
 {
     (void)p; (void)a1; (void)a2;
 }
-int T422340Screen::M_45FB60(int a1, int a2, int a3, int a4, int a5)
+int T422340Screen::M_45FB60(PTRINT a1, int a2, int a3, int a4, int a5)
 {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     return 1;
@@ -1263,7 +1264,7 @@ extern "C" void __stdcall sub_45E930(void* obj);
 extern "C" void __stdcall sub_45E8F0(void);
 extern "C" void __stdcall sub_45F6F0(int a1, int a2, int a3);
 extern "C" void __stdcall sub_48A610(void);
-extern "C" void __stdcall sub_461CE0(int a1, int a2);
+extern "C" void __stdcall sub_461CE0(PTRINT a1, PTRINT a2);
 
 static int WinTime() { return g_iat_timeGetTime_61C3C8 != 0 ? (int)g_iat_timeGetTime_61C3C8() : 0; }
 
@@ -1288,7 +1289,7 @@ static int WinTime() { return g_iat_timeGetTime_61C3C8 != 0 ? (int)g_iat_timeGet
 
 #include "ui/C_vt622368.hpp"   // folded: T4207F0Player
 #include "game/C_global_66451C.hpp"
-extern int g_6645b0;
+extern PTRINT g_6645b0;
 
 // ---- RGE_Base_Game members moved from app/free_app.cpp (address order) ----
 
@@ -1341,7 +1342,7 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b, int* 
 // the 3 takes edx and is hoisted next to the 6); the 9-byte flag fill is a
 // plain loop (folded [esi+0x28B] stores).
 
-extern int g_64d4c0;
+extern PTRINT g_64d4c0;
 #include "game/C_global_66451C.hpp"
 
 // 0x5C9A50 — create the world's script objects (+0x1F8: 0x40E8D0 with
@@ -1362,7 +1363,7 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* s);
 #include "sim/C_vt62C1E0.hpp"
 
 #include "types/ui/C_cluster_4873F0.h"
-extern "C" void sub_556D50(int a1, int a2, int a3);
+extern "C" void sub_556D50(int a1, int a2, PTRINT a3);
 
 // 0x5CA7E0 — slot +0xE8: start a new game world. Reset the rate table and the
 // +0x238 block, rebuild the +0x2A0 object, run the base start 0x5E5450, set
@@ -1407,7 +1408,7 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt);
 #define O6C ((TRIBE_Scenario*)obj_6c)
 #endif
 
-void __cdecl sub_556D50(int a, int b, int c);
+void __cdecl sub_556D50(int a, int b, PTRINT c);
 
 // 0x5CD1C0 — cheat codes for a player (sim command 0x58BA90 path), code 100..124:
 // kill units, spawn a unit at the town centre, resources, reveal map, etc.
@@ -1461,7 +1462,7 @@ extern int g_ai_file_count_7715e4;
 extern int g_ai_file_cap_7715e8;
 extern int g_664578;
 char* __cdecl AiPath_5CEC20(char* out, char* name);
-void __cdecl sub_556D50(int skip, int useTable, int table);
+void __cdecl sub_556D50(int skip, int useTable, PTRINT table);
 // WIP: frame, flow and registers match; only diff: the `size = 0` arm after a
 // failed fseek(f,0,SEEK_SET) is jump-threaded into the else write block (ours
 // lays that block out there); the original keeps `xor eax,eax; mov [size],eax;
@@ -1531,7 +1532,7 @@ TWorld_5E28B0::TWorld_5E28B0()
     neg_ids_b8 = (int*)new_5F8F60(neg_id_count_c0 * 4);
     for (i = 0; i < neg_id_count_c0; i++)
         neg_ids_b8[i] = 0;
-    g_object_table_772274 = (int)ids_ac;
+    g_object_table_772274 = (PTRINT)ids_ac;
     sound_count_38 = 0;
     sounds_3c = 0;
     sprite_count_40 = 0;
@@ -1960,7 +1961,7 @@ MATCH_FUNC(0x5E3AF0)
 void RGE_Game_World::LoadTech_5E3AF0(char* name)
 {
 #ifndef MATCHED_NATIVE
-    tech_58 = (int)new TWorldTechNew(name);
+    tech_58 = (PTRINT)new TWorldTechNew(name);
 #endif
 }
 
@@ -2062,8 +2063,8 @@ void RGE_Game_World::Load_5E3EE0(int fd)
     {
         tbl_60 = (int**)calloc_5F8FF0(tbl_rows_5c, 4);
         tbl_64 = (int**)calloc_5F8FF0(tbl_rows_5c, 4);
-        rge_read_4BE980(fd, tbl_60, tbl_rows_5c * 4);
-        rge_read_4BE980(fd, tbl_64, tbl_rows_5c * 4);
+        READ_PTRS(rge_read_4BE980, fd, tbl_60, tbl_rows_5c);
+        READ_PTRS(rge_read_4BE980, fd, tbl_64, tbl_rows_5c);
         for (int i = 0; i < tbl_rows_5c; i++)
         {
             if (tbl_60[i])
@@ -2108,7 +2109,7 @@ void RGE_Game_World::LoadSprites_5E4110(int fd)
     int i;
     rge_read_4BE980(fd, &sprite_count_40, 2);
     sprites_44 = (RGE_Sprite**)calloc_5F8FF0(sprite_count_40, 4);
-    rge_read_4BE980(fd, sprites_44, sprite_count_40 * 4);
+    READ_PTRS(rge_read_4BE980, fd, sprites_44, sprite_count_40);
     for (i = 0; i < sprite_count_40; i++)
     {
         if (sprites_44[i])
@@ -2146,7 +2147,7 @@ void RGE_Game_World::LoadMap_5E42B0(int fd, int a2)
 MATCH_FUNC(0x5E4320)
 void RGE_Game_World::Load58_5E4320(int fd)
 {
-    tech_58 = (int)new TWorld58New(fd);
+    tech_58 = (PTRINT)new TWorld58New(fd);
 }
 
 MATCH_FUNC(0x5E4380)
@@ -2166,7 +2167,7 @@ void RGE_Game_World::LoadSim_5E4390(int fd, int a2)
 // sprites, map, +0x58, the +0x18C objects (0x58A160 each present one),
 // then slot +0x54 and the sim (slot +0x58) with the game object a3.
 MATCH_FUNC(0x5E43F0)
-void RGE_Game_World::Load_5E43F0(int fd, int a2, int a3)
+void RGE_Game_World::Load_5E43F0(int fd, int a2, PTRINT a3)
 {
     game_0c = (T5E5CF0Game*)a3;
     Load_040(fd);
@@ -2220,7 +2221,7 @@ void RGE_Game_World::SoundsInit_5E45E0()
 // 0x5E4610 — set the game object (+0x0C) and hand it to the sim (+0x68,
 // 0x43A410).
 MATCH_FUNC(0x5E4610)
-void RGE_Game_World::SetGame_5E4610(int a1)
+void RGE_Game_World::SetGame_5E4610(PTRINT a1)
 {
     *(int*)&this->game_0c = a1;
     ((T43A410*)this->sim_68)->SetComm_43A410(a1);
@@ -2637,7 +2638,7 @@ void RGE_Game_World::DefaultColors_5E53F0()
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5E5450)
-char RGE_Game_World::Start_5E5450(int a1, int a2)
+char RGE_Game_World::Start_5E5450(PTRINT a1, int a2)
 {
     TWorldScen* setup = (TWorldScen*)a1;
     int t;
@@ -2784,7 +2785,7 @@ char RGE_Game_World::Start_5E5450(int a1, int a2)
 // assign colors and slot +0x10C; on success 0x4AE910 on every player.
 // (The if/else seed store gives the original's mov edx,eax copy.)
 MATCH_FUNC(0x5E5A00)
-char RGE_Game_World::Start_5E5A00(int a1, int a2)
+char RGE_Game_World::Start_5E5A00(PTRINT a1, int a2)
 {
     TWorldScen* setup = (TWorldScen*)a1;
     g_world_counter_7726b8 = 0;
@@ -3489,8 +3490,8 @@ void RGE_Game_World::Save_5E7060(int fd)
     sub_4BEBD0(fd, &tbl_cols_5e, 2);
     if (tbl_rows_5c > 0 && tbl_cols_5e > 0)
     {
-        sub_4BEBD0(fd, tbl_60, tbl_rows_5c * 4);
-        sub_4BEBD0(fd, tbl_64, tbl_rows_5c * 4);
+        WRITE_PTRS(sub_4BEBD0, fd, tbl_60, tbl_rows_5c);
+        WRITE_PTRS(sub_4BEBD0, fd, tbl_64, tbl_rows_5c);
         for (i = 0; i < tbl_rows_5c; i++)
         {
             if (tbl_60[i])
@@ -3507,7 +3508,7 @@ void RGE_Game_World::Save_5E7060(int fd)
     for (i = 0; i < sound_count_38; i++)
         sounds_3c[i]->Save_51FD20(fd);
     sub_4BEBD0(fd, &sprite_count_40, 2);
-    sub_4BEBD0(fd, sprites_44, sprite_count_40 * 4);
+    WRITE_PTRS(sub_4BEBD0, fd, sprites_44, sprite_count_40);
     for (i = 0; i < sprite_count_40; i++)
     {
         if (sprites_44[i])
@@ -3678,7 +3679,7 @@ void RGE_Game_World::Save_5E7330(int fd, char* name)
 }
 
 MATCH_FUNC(0x5E7710)
-char RGE_Game_World::Load_5E7710(int a1, int a2)
+char RGE_Game_World::Load_5E7710(PTRINT a1, PTRINT a2)
 {
     int skip;
     int ver;
@@ -3764,7 +3765,7 @@ char RGE_Game_World::Load_5E7710(int a1, int a2)
 }
 
 MATCH_FUNC(0x5E7A00)
-char RGE_Game_World::Load_5E7A00(int a1)
+char RGE_Game_World::Load_5E7A00(PTRINT a1)
 {
     int ver;
     g_world_counter_7726b8 = 0;
@@ -4703,7 +4704,7 @@ void RGE_Game_World::LoadPlayers_5E9990(int fd, void* setup)
 }
 
 MATCH_FUNC(0x5E9D50)
-void RGE_Game_World::Load_5E9D50(int fd, int a2, int ver)
+void RGE_Game_World::Load_5E9D50(int fd, PTRINT a2, int ver)
 {
     void* setup = (void*)a2;
     int skip;
@@ -4931,10 +4932,10 @@ int RGE_Game_World::M_5EA410(int unused)
 // 0x5EA420 — object registered under `id` (+0xB8[-id] for negative ids,
 // +0xAC[id] otherwise), or 0 when out of range.
 MATCH_FUNC(0x5EA420)
-RGE_Action_Object* RGE_Game_World::GetObject_5EA420(int id)
+RGE_Action_Object* RGE_Game_World::GetObject_5EA420(PTRINT id)
 {
     if (id < 0) {
-        int n = -id;
+        PTRINT n = -id;
         if (n < neg_id_count_c0)
             return (RGE_Action_Object*)neg_ids_b8[n];
     }
@@ -4979,21 +4980,21 @@ int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
             int n = id_count_b4 * 2;
             if (n < idx)
                 n = (int)(idx * 1.1f);
-            int* p = (int*)new_5F8F60(n * 4);
+            PTRINT* p = (PTRINT*)new_5F8F60(n * 4);
             if (!p)
                 return 0;
             int i;
             for (i = 0; i < id_count_b4; i++)
-                p[i] = (int)ids_ac[i];
+                p[i] = (PTRINT)ids_ac[i];
             for (; i < n; i++)
                 p[i] = 0;
             free_5F90B0(ids_ac);
             ids_ac = (E5E2Obj**)p;
-            g_object_table_772274 = (int)p;
+            g_object_table_772274 = (PTRINT)p;
             id_count_b4 = n;
         }
         RGE_Static_Object* old = (RGE_Static_Object*)ids_ac[o->id_04];
-        ids_ac[o->id_04] = (E5E2Obj*)(int)o;
+        ids_ac[o->id_04] = (E5E2Obj*)(PTRINT)o;
         id_used_b0++;
         if (old && fixed_8c) {
             fixed_8c = 0;
@@ -5005,7 +5006,7 @@ int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
             int n = neg_id_count_c0 * 2;
             if (n < idx)
                 n = (int)(idx * 1.1f);
-            int* p = (int*)new_5F8F60(n * 4);
+            PTRINT* p = (PTRINT*)new_5F8F60(n * 4);
             if (!p)
                 return 0;
             int i;
@@ -5017,7 +5018,7 @@ int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
             neg_ids_b8 = p;
             neg_id_count_c0 = n;
         }
-        neg_ids_b8[idx] = (int)o;
+        neg_ids_b8[idx] = (PTRINT)o;
         neg_id_used_bc++;
     }
     return 1;
@@ -5059,7 +5060,7 @@ int RGE_Game_World::MapNotify_5EA740()
 // 0x5EA770 — push a value onto list 10/20/30/40/50/60/25 (+0xF8..+0x110);
 // 0 for any other list id.
 MATCH_FUNC(0x5EA770)
-char RGE_Game_World::PushList_5EA770(unsigned char which, int v)
+char RGE_Game_World::PushList_5EA770(unsigned char which, PTRINT v)
 {
     switch (which)
     {

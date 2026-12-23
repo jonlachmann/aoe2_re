@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_vt627428.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt627428.cpp
+#include "ptrint.h"
 #include "C_vt627428.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_vt6213C0.hpp"
@@ -215,7 +216,7 @@ public:
     unsigned char f1b4, f1b5; char p1b6[2];
     T52CF70Del* f1b8;         // +0x1B8
     T52CF70Del* f1bc;         // +0x1BC
-    int f1c0;
+    PTRINT f1c0;
     U_52CF70* f1c4;           // +0x1C4
     U_52CF70* f1c8[4];        // +0x1C8
     int f1d8;
@@ -499,7 +500,7 @@ public:
 #define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 
 #include "game/Map531550.hpp"   // Map531550
-extern void __cdecl sub_5CF9B0(int* x0, int* y0, int* x1, int* y1, int minx, int miny, int maxx, int maxy);
+extern void __cdecl sub_5CF9B0(int* x0, PTRINT* y0, int* x1, PTRINT* y1, int minx, int miny, int maxx, PTRINT maxy);
 extern double g_dbl_0_001_61deb0;  // 0.001
 
 // 0x534E10 — vtable +0x??; ...
@@ -555,7 +556,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 
 // 0x533570 — save (TRIBE_Combat_Object slot +0x30): base 0x434B20, then the +0x170..
 // state; the +0x195 own-master flag saves the master, +0x6C AI saves itself.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
 
 #include "sim/Act627428.hpp"   // Act627428
 
@@ -1208,7 +1209,7 @@ int TRIBE_Building_Object::Load_52D630(int fd, int a2)
     sub_4BE980(fd, &field_21D, 1);
     if (g_save_version_6611fc >= 10.54f)
         sub_4BE980(fd, &s->f220, 4);
-    int id;
+    PTRINT id;
     sub_4BE980(fd, &id, 4);
     if (id == -1)
         host_1c4 = 0;
@@ -1493,14 +1494,14 @@ void TRIBE_Building_Object::Relink_52E380()
     RGE_Action_Object::Relink_407FB0();
     if (g_game_6645c4->Get9D8_421790()) {
         if (host_1c4) {
-            int id = (int)host_1c4 - 1;
+            PTRINT id = (PTRINT)host_1c4 - 1;
             host_1c4 = (TRIBE_Building_Object*)GetObject_529B40(id);
             if (master_08->cls_16 != 0x27)
                 ((Map52F480*)owner_0c->field_90)->Remove_45DAB0(this);
         }
         for (int i = 0; i < 4; i++) {
             if (table[i])
-                table[i] = (int*)GetObject_529B40((int)table[i] - 1);
+                table[i] = (int*)GetObject_529B40((PTRINT)table[i] - 1);
         }
     }
     ((T4058C0Target*)actions_1B8)->Clear_405860();
@@ -2728,14 +2729,14 @@ void TRIBE_Building_Object::M_531550(char terrain)
     float rx = m->alt_radius_x_64;
     float ry = m->alt_radius_y_68;
     int x0 = (int)(world_x_38 - rx);
-    int y0 = (int)(world_y_3c - ry);
+    PTRINT y0 = (int)(world_y_3c - ry);
     int x1 = (int)(world_x_38 + rx - g_dbl_0_001_61deb0);
-    int y1 = (int)(world_y_3c + ry - g_dbl_0_001_61deb0);
+    PTRINT y1 = (int)(world_y_3c + ry - g_dbl_0_001_61deb0);
     sub_5CF9B0(&x0, &y0, &x1, &y1, 0, 0, map->width_8 - 1, map->height_c - 1);
     int changed = 0;
     int count = 0;
     int ex[4];
-    int ey[4];
+    PTRINT ey[4];
     if (master_08->id_10 == 0x6d) {
         count = 4;
         ex[0] = x0;
@@ -2747,7 +2748,7 @@ void TRIBE_Building_Object::M_531550(char terrain)
         ex[3] = x0 + 1;
         ey[3] = y0 + 3;
     }
-    for (int y = y0; y <= y1; y++) {
+    for (PTRINT y = y0; y <= y1; y++) {
         Tile531550* t = &map->rows[y][x0];
         for (int x = x0; x <= x1; x++, t++) {
             char c = t->terrain_5;

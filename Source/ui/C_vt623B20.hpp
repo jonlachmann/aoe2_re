@@ -4,6 +4,7 @@
 // a 0x5CF-dword block (0x173C bytes) from +0x38, so the whole +0x38..+0x1774
 // region is opaque payload; a dword at +0x1774 follows it (class size 0x1778).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_cluster_4BF6B0.hpp"
@@ -28,10 +29,10 @@ public:
     int terrain_count_113c;              // +0x113C entry count
     S4CB2A0Rec avoid_1140[99]; // +0x1140..+0x1770
     int avoid_count_1770;              // +0x1770 scoring entry count
-    int field_1774;              // +0x1774 (after the copied payload)
+    PTRINT field_1774;              // +0x1774 (after the copied payload)
     enum { kSizeof = 0x1778 };   // new(0x1778) before the ctor 0x4CAE20 in 0x4C56B0 / 0x4C13A0 (was a 4-byte tail pad)
 
-    RGE_RMM_Terrain_Generator* Init_4CAE20(int a1, int a2, void* src);
+    RGE_RMM_Terrain_Generator* Init_4CAE20(PTRINT a1, int a2, void* src);
     char Build_4CAE60();
     void GradeGrid_4CB2A0();
     void LinkNodes_4CB3C0(GridNode4BF6B0* head, int a2);

@@ -4,6 +4,7 @@
 // type-10 ctors 0x477DA0/0x477DF0 first); derived: 0x620F40 (type 25), 0x621110
 // (type 30).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -37,8 +38,8 @@ public:
 
     int Copy_4749B0(RGE_Master_Animated_Object* src);
     int Load_4749E0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
-    int Read_474A20(void* f, int a2, int a3, int a4);
-    int Load_474A70(int fd, void** tbl, int a3, int a4);
+    int Read_474A20(void* f, PTRINT a2, PTRINT a3, int a4);
+    int Load_474A70(int fd, void** tbl, PTRINT a3, PTRINT a4);
     RGE_Master_Animated_Object* Clone_474B90();
     void Add_474C50(float v, unsigned char attr);
     void Mul_474C80(float v, unsigned char attr);

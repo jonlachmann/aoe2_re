@@ -3,6 +3,7 @@
 // installs the vtable and zeroes +0x104..+0x120; 0x4CD0F0 dispatches the
 // message ids a1/a2 over the +0xFC view and the six +0x104..+0x118 controls.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -27,7 +28,7 @@ public:
 
 class C_vt623C5C : public TPanel {
 public:
-    int field_f8;                 // +0xF8
+    PTRINT field_f8;                 // +0xF8
     S5D40F0View* view_fc;         // +0xFC
     TPanel* panel_100;        // +0x100
     C_cluster_4AF870* obj_104;         // +0x104

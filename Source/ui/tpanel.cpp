@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_cluster_4A2140.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt621F6C.cpp
+#include "ptrint.h"
 #include "C_vt621F6C.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -636,7 +637,7 @@ public:
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_galloc_buf_66db6c;
+extern PTRINT g_galloc_buf_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -670,7 +671,7 @@ extern int g_fade_percent_73fe50;                  // percent
 #include "matched_mem.h"
 
 extern "C" int __stdcall Hook_4A2140(int a1, void* a2, int a3);   // unresolved callee at 0x4A2140
-extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unresolved callee at 0x473AE0
+extern "C" int __stdcall Hook_473AE0(int a1, PTRINT a2, char* a3, int a4);   // unresolved callee at 0x473AE0
 
 // 0x4A00E0 — one-argument constructor of the 0x621F6C base object. Same
 // zero-init sequence and defaults as the default ctor, but also clears +0x84,
@@ -838,7 +839,7 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
     p->Hook_4A1CD0();
     if (p->name_1c != 0 && g_panel_system_66ea48.HasPanel_49F9C0((T49F650Key*)p) != 0)
         g_panel_system_66ea48.UnlinkPanel_49F6E0((const char*)p->Get_4A2060());
-    g_panel_system_66ea48.ForgetPanel_49F730((int)p);
+    g_panel_system_66ea48.ForgetPanel_49F730((PTRINT)p);
     if (p->node_54 != 0) {
         if (p->parent_40 != 0) {
             p->parent_40->Unlink_4A05D0(p->node_54);
@@ -861,7 +862,7 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
 #pragma function(strcpy)
 #pragma function(strlen)
 MATCH_FUNC(0x4A0460)
-int TPanel::Setup_4A0460(int a1, int a2, int a3, int a4, int a5,
+int TPanel::Setup_4A0460(PTRINT a1, PTRINT a2, int a3, int a4, int a5,
                                      int a6, int a7)
 {
     parent_40 = (TPanel*)a2;
@@ -1107,7 +1108,7 @@ void TPanel::Hook_4A08C0(int a1)
     int* p = (int*)render_area_20;
     if (g_iat_IsWindow_61C30C(*(void**)((char*)p + 4)) == 0)
         return;
-    g_iat_InvalidateRect_61C278(render_area_20->Wnd_4, (int)((char*)this + 0x24), 0);
+    g_iat_InvalidateRect_61C278(render_area_20->Wnd_4, (PTRINT)((char*)this + 0x24), 0);
 }
 
 // 0x4A0920 (slot +0x24) — walk the +0x58 chain and dispatch slot +0x20 on
@@ -1225,7 +1226,7 @@ void TPanel::EndDraw_4A0C60()
     TDrawArea* sub = render_area_20;
     need_redraw_38 = 0;
     if (sub->DC_38)
-        g_iat_SelectClipRgn_61C06C((int)sub->DC_38, 0);
+        g_iat_SelectClipRgn_61C06C((PTRINT)sub->DC_38, 0);
     render_area_20->SetClipRect_460660(0);
     need_restore_f7 = 0;
 }
@@ -1258,7 +1259,7 @@ void TPanel::Present_4A0C90()
 // message (0x20D) falls through into the keyboard case; failed guards break
 // to the shared trailing `return 0`.
 MATCH_FUNC(0x4A0CD0)
-int TPanel::HandleMessage_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
+int TPanel::HandleMessage_4A0CD0(PTRINT a2, unsigned a3, UPTRINT a4, int a5)
 {
     if (active_6c == 0)
         return 0;
@@ -1272,7 +1273,7 @@ int TPanel::HandleMessage_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     case 0x205: case 0x206: case 0x207: case 0x208: case 0x209:
     case 0x20a: case 0x20b: case 0x20c: case 0x20d:
     {
-        if (a2 != ((int)render_area_20->Wnd_4)
+        if (a2 != ((PTRINT)render_area_20->Wnd_4)
             || g_panel_system_66ea48.Get_49FFA0() == 0)
             break;
         int pt[2];
@@ -1304,7 +1305,7 @@ int TPanel::HandleMessage_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     }
     case 0x100: case 0x102: case 0x104:
     {
-        if (a2 != ((int)render_area_20->Wnd_4)
+        if (a2 != ((PTRINT)render_area_20->Wnd_4)
             || g_panel_system_66ea48.Get_49FFA0() == 0)
             break;
         if (g_panel_system_66ea48.Get_47D9F0() != 0)
@@ -1506,8 +1507,8 @@ int TribePopUpHelp::M_4A1440()
     {
         for (T4A2280Node* n = first_child_58; n; n = n->next_8)
             n->panel_0->SetRedraw_20(need_redraw_38);
-        if (((int)parent_40) != 0 && parent_40->overlap_children_7c != 0)
-            parent_40->RedrawOverlaps_24((TPanel*)((int)this), (TPanel*)((int)this), need_redraw_38);
+        if (((PTRINT)parent_40) != 0 && parent_40->overlap_children_7c != 0)
+            parent_40->RedrawOverlaps_24((TPanel*)((PTRINT)this), (TPanel*)((PTRINT)this), need_redraw_38);
         this->Draw_30();
         need_redraw_38 = 0;
         just_drawn_84 = 1;
@@ -1802,12 +1803,12 @@ MATCH_FUNC(0x4A1C70)
 int TPanel::CaptureMouse_4A1C70()
 {
     if (g_panel_system_66ea48.GetCapturePanel_48F970()
-        && g_panel_system_66ea48.GetCapturePanel_48F970() != (int)this)
+        && g_panel_system_66ea48.GetCapturePanel_48F970() != (PTRINT)this)
         return 0;
-    if (g_panel_system_66ea48.GetCapturePanel_48F970() == (int)this)
+    if (g_panel_system_66ea48.GetCapturePanel_48F970() == (PTRINT)this)
         return 1;
     SetCapture(render_area_20->Wnd_4);
-    g_panel_system_66ea48.SetCapturePanel_5BE8D0((int)this);
+    g_panel_system_66ea48.SetCapturePanel_5BE8D0((PTRINT)this);
     mouse_captured_68 = 1;
     return 1;
 }
@@ -1819,7 +1820,7 @@ void TPanel::Hook_4A1CD0()
 {
     if (mouse_captured_68 != 0)
     {
-        if (((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() == (int)this)
+        if (((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() == (PTRINT)this)
         {
             ((TPanelSystem*)0x66ea48)->SetCapturePanel_5BE8D0(0);
             g_pfn_61c320();
@@ -2011,7 +2012,7 @@ void __stdcall sub_4A1FF0(TPanel** list, short n)
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 MATCH_FUNC(0x4A2040)
-void TPanel::SetTabLinks_4A2040(int a, int b)
+void TPanel::SetTabLinks_4A2040(PTRINT a, PTRINT b)
 {
     tab_prev_60 = a;
     tab_next_64 = b;
@@ -2019,9 +2020,9 @@ void TPanel::SetTabLinks_4A2040(int a, int b)
 }
 
 MATCH_FUNC(0x4A2060)
-int TPanel::Get_4A2060()
+PTRINT TPanel::Get_4A2060()
 {
-    return ((int)this->name_1c);
+    return ((PTRINT)this->name_1c);
 }
 
 // 0x4A2070 — replace the +0x1C name buffer: empty/NULL input frees the buffer
@@ -2036,7 +2037,7 @@ void TPanel::SetName_4A2070(char* a1)
         {
             if (name_1c != 0)
                 free_5F90B0(name_1c);
-            name_1c = (char*)(int)malloc_5F8F80((int)strlen(a1) + 1);
+            name_1c = (char*)(PTRINT)malloc_5F8F80((int)strlen(a1) + 1);
         }
         strcpy(name_1c, a1);
     }

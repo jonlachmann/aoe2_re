@@ -2,6 +2,7 @@
 // C_vt62B5A0_62B5A0.h holds all slots and lifted methods).
 // This TU carries the single byte-verified empty body (0x5A12C0).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/C_cluster_58F260.hpp"   // the +0x08 tech source record table
@@ -15,7 +16,7 @@ struct TB5Proto {                 // master object (unit type)
     char pad_00[4];
     unsigned char type_04;        // +0x04
     char pad_05[3];
-    int name_08;                  // +0x08
+    PTRINT name_08;                  // +0x08
     char pad_0c[0x10 - 0x0c];
     short id_10;                  // +0x10
     char pad_12[0x16 - 0x12];
@@ -49,7 +50,7 @@ class TB5Sub {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(); virtual void V14(); virtual void V18();
-    virtual void Notify_1C(int id, int code);   // +0x1C
+    virtual void Notify_1C(PTRINT id, int code);   // +0x1C
 };
 class TB5Obj {                    // game object
 public:
@@ -67,7 +68,7 @@ public:
     VB5(29) VB5(2a) VB5(2b) VB5(2c) VB5(2d) VB5(2e) VB5(2f)
     virtual void SetHp_C0(float hp);   // +0xC0 (0x59CD30)
     VB5(31)
-    virtual void* Find_C8(int a, int b, int c, int d);   // +0xC8
+    virtual void* Find_C8(PTRINT a, int b, int c, int d);   // +0xC8
     VB5(33) VB5(34) VB5(35) VB5(36) VB5(37) VB5(38) VB5(39) VB5(3a) VB5(3b) VB5(3c) VB5(3d) VB5(3e) VB5(3f)
     VB5(40) VB5(41) VB5(42) VB5(43) VB5(44) VB5(45) VB5(46) VB5(47) VB5(48) VB5(49) VB5(4a) VB5(4b) VB5(4c) VB5(4d) VB5(4e) VB5(4f)
     VB5(50) VB5(51) VB5(52) VB5(53) VB5(54) VB5(55) VB5(56) VB5(57) VB5(58) VB5(59) VB5(5a) VB5(5b) VB5(5c) VB5(5d) VB5(5e) VB5(5f)
@@ -90,7 +91,7 @@ public:
     int id_04;                    // +0x04
     TB5Proto* proto_08;           // +0x08
     TRIBE_Player* owner_0c;         // +0x0C owning player
-    int f_10;                     // +0x10
+    PTRINT f_10;                     // +0x10
     char pad_14[0x18 - 0x14];
     TB5Sub* sub_18;               // +0x18
     char pad_1c[0x20 - 0x1c];
@@ -147,7 +148,7 @@ struct TB5ObjList {
     char pad_00[4];
     TB5Obj** items_04;            // +0x04
     int count_08;                 // +0x08
-    TB5Obj* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
+    TB5Obj* Find_49A920(int type, float x, float y, int a4, int a5, PTRINT a6);
     int Find_49AC80(int type, int cls, int a3, int x0, int y0, int x1, int y1, int a8,
                     TB5Obj** out);
 };
@@ -244,7 +245,7 @@ public:
     void Clear_55EB20(int a1, int a2);
     void M_5603C0(int a1);
     void Track_569DD0(int a1, int a2);
-    void M_408650(int a1);
+    void M_408650(PTRINT a1);
     // 0x55E710 — append a cmd; the two trailing pointers are out/param refs.
     int Spot_55E710(int a1, float a2, float a3, int* p4, int* p5);
     void M_55F910();
@@ -354,7 +355,7 @@ class TB5Obj84 {
 public:
     TB5Obj84(void* owner);        // 0x5C30C0
     TB5Obj84(void* owner, int a1, int a2, int a3);   // 0x5C3090
-    int Sum_5D1ED0(int i); int Last_5D1F00(int i); int Best_5D1F20(int i); int M_4A2060();   // scores (0x5A1FC0)
+    int Sum_5D1ED0(int i); int Last_5D1F00(int i); int Best_5D1F20(int i); PTRINT M_4A2060();   // scores (0x5A1FC0)
     char pad[0x28];
 };
 
@@ -489,7 +490,7 @@ public:
     int f_1c30;  // +0x1C30
 
     void Update_59D370();
-    void Base_408650(int fd);     // folded empty base save
+    void Base_408650(PTRINT fd);     // folded empty base save
     void LoadGated_4AB660(int a1, int a2, int a3);
     void Save_59D800(int fd);
     void Save_59CE70(int fd);
@@ -552,7 +553,7 @@ public:
                  unsigned char d, char e, short f, char* text);
     TB5Obj* Base_4AD4F0(int a1, float a2, float a3, float a4, int a5);
 
-    void GetCost_59E300(short id, int* name, short* k0, short* a0, short* k1, short* a1,
+    void GetCost_59E300(short id, PTRINT* name, short* k0, short* a0, short* k1, short* a1,
                         short* k2, short* a2, float mult);
     TB5Obj* NextOfType_59E570(short type, TB5Obj* after);
     TB5Obj* Make_59E600(int a1, float a2, float a3, float a4, int a5);
@@ -598,7 +599,7 @@ public:
     void Load_4AB2C0(int fd, int a2, float ver);
     void Load_59D890(int fd, int a2, float ver);
     void LoadObjs_59DB40(int fd);
-    void LoadMaster_59DF30(int fd, short i, char kind, int a, int b);
+    void LoadMaster_59DF30(int fd, short i, char kind, PTRINT a, PTRINT b);
     TB5Obj* Create_59CD30(float x, float y, float z, short id, unsigned char state, float hp);
     void SetStance_5A47A0(short p, char v);   // moved from RGE_Player (rename.py)
     char Can_59F980(int id, float f, int b);   // moved from RGE_Player (rename.py)

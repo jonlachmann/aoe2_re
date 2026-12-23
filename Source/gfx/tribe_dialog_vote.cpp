@@ -6,6 +6,7 @@
 // TRIBE_Dialog_Vote — the "Vote System Dialog" (vtable 0x6203EC; scalar deleting dtor
 // 0x45BDA0 lives in ui/C_TRIBE_Screen_Options.cpp). Vote bookkeeping over the
 // comm object g_comm_handler_664520 and the debug sink 0x4378C0.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "globals.hpp"
 #include "crt/crt_callees.hpp"
@@ -58,7 +59,7 @@ public:
                      int font, int a9, int a10, int a11);
     int Text_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);
-    int Button_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w,
+    int Button_4A3D40(void* parent, void* out, int text, int text2, PTRINT x, int y, int w,
                       int h, int a9, int a10, int a11);
     int Scroll_4A55F0(void* out, void* list, int w);
     int Edit_4A4CE0(void* parent, void* out, char* text, int a4, int a5, int x, int y, int w,
@@ -104,7 +105,7 @@ public:
     int saved_90c[9];             // +0x90C
     char pad_930[0x938 - 0x930];
     int humans_938;               // +0x938
-    int log_93c;                  // +0x93C the comm handler's debug log (+0x160C)
+    PTRINT log_93c;                  // +0x93C the comm handler's debug log (+0x160C)
     int player_940;               // +0x940
     char name_944[0xa48 - 0x944]; // +0x944
     int status_a48;               // +0xA48

@@ -1,6 +1,7 @@
 // E5DFOwner40.hpp: TU-local records the files engine-late/C_vt62D080.cpp, engine-late/tribe_main_view.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 // The view's +0x40 owner panel (slot +0xC4 notify).
 class E5DFOwner40 {
@@ -11,5 +12,5 @@ public:
     E5E2V(9) E5E2V(10) E5E2V(11)
 #undef E5E2V
     virtual void oc0();
-    virtual void Notify_c4(void* from, int code, E5E2Obj* o, int a4);  // +0xC4
+    virtual void Notify_c4(void* from, int code, E5E2Obj* o, PTRINT a4);  // +0xC4
 };

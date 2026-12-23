@@ -6,6 +6,7 @@
 // RGE_Scenario — 4-slot class with vtable 0x623E5C (directly after RGE_Scenario_Header's
 // 3-slot table): slot 0 0x407B80, slot 1 is the deleting dtor 0x4CD5A0 (dtor
 // body 0x4CE010), slots 2-3 0x4237A0/0x4CEDF0.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -24,7 +25,7 @@ public:
 };
 class C_vt623E5C_4CD4D0 {
 public:
-    int vtbl_00;
+    PTRINT vtbl_00;
     T4CD4D0Sub* sub_04;           // +0x04
     int owner_08;                 // +0x08
     char flag_0c;                 // +0x0C
@@ -34,7 +35,7 @@ public:
     char pad_1050[0x1068 - 0x1050];
     int slots_1068[5];            // +0x1068..+0x1078
     char pad_107c[0x19f0 - 0x107c];
-    int field_19f0;               // +0x19F0
+    PTRINT field_19f0;               // +0x19F0
     C_vt623E5C_4CD4D0(int a1);
 };
 #endif
@@ -63,7 +64,7 @@ public:
 };
 class C_vt623E5C_4CD5C0 {
 public:
-    int vtbl_00;
+    PTRINT vtbl_00;
     T4CD5C0Sub* sub_04;           // +0x04
     int owner_08;                 // +0x08
     char flag_0c;                 // +0x0C
@@ -120,7 +121,7 @@ public:
 // loaded), the three name tables, then per player the .ai/.cty/.per files
 // (read from the game's +0x24 directory into +0x13EC/+0x142C/+0x146C), their
 // sizes and data, the +0x13DC flags and a trailing -99.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 extern int sub_5FCE14(char* dst, const char* fmt, ...);
 extern "C" int __cdecl sub_5FDCD4(char* path, int flags);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -761,16 +762,16 @@ void S4CGetBulk::SetRowId_4CE5F0(int index, int id)
 
 // 0x4CE680 — the first +0x1050 owned-string pointer.
 MATCH_FUNC(0x4CE680)
-int S4CGetBulk::Get_4CE680()
+PTRINT S4CGetBulk::Get_4CE680()
 {
-    return ((int)this->str_1050);
+    return ((PTRINT)this->str_1050);
 }
 
 // 0x4CE690 — the second +0x1054 owned-string pointer.
 MATCH_FUNC(0x4CE690)
-int S4CGetBulk::Get_4CE690()
+PTRINT S4CGetBulk::Get_4CE690()
 {
-    return ((int)this->str_1054);
+    return ((PTRINT)this->str_1054);
 }
 
 // 0x4CE6A0 — the first inline path buffer at +0x156c.

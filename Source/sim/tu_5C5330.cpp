@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/engine-late/C_vt62D080.cpp, Source/gfx/C_cluster_443970.cpp, Source/sim/C_vt62C7CC.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_btn.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/gfx/C_cluster_443970.cpp
+#include "ptrint.h"
 #include "gfx/C_cluster_443970.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -230,7 +231,7 @@ public:
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
     virtual char Slot9(void* player, float x, float y, int a3, int a4, unsigned char a5,
-                       int a6, int a7, int a8, int a9, int a10, int a11);  // +0x24
+                       int a6, int a7, int a8, int a9, PTRINT a10, int a11);  // +0x24
     virtual void Slot10(float* x, float* y, void* map, int a4);        // +0x28
     char pad4[0x10 - 4];
     short id_10;                  // +0x10
@@ -1176,7 +1177,7 @@ int C_vt62C7CC::Slot41_5C66F0(int x, int y, int ctrl, int shift)
 #pragma function(strcpy)
 #pragma function(strlen)
 MATCH_FUNC(0x5C6880)
-int TButtonPanel::RightDblClick_5C6880(int a, int b, int c, int d)
+int TButtonPanel::RightDblClick_5C6880(PTRINT a, int b, int c, PTRINT d)
 {
     (void)a; (void)b; (void)c; (void)d;
     return 0;
@@ -1567,7 +1568,7 @@ int C_vt62C7CC::Click_5C7840(int x, int y)
         if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
             Snap_5E2690(&pick);
             o->Slot10(&pick.x, &pick.y, map_108, 0);
-            if (!o->Slot9(world_10c, pick.x, pick.y, 0, 1, o->f6c, 0, 1, 1, 1, (int)world_10c->f1a4, 0)) {
+            if (!o->Slot9(world_10c, pick.x, pick.y, 0, 1, o->f6c, 0, 1, 1, 1, (PTRINT)world_10c->f1a4, 0)) {
                 Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
                 void* obj;
                 int oid;

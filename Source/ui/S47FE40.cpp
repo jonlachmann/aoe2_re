@@ -1,5 +1,6 @@
 // S47FE40 — the game map's (RGE_Map) load-from-file body 0x47FE40, the
 // first function of its TU (see the note on the function).
+#include "ptrint.h"
 #include "C_vt6213C0.hpp"
 #include "ui/C_vt6213C0.hpp"
 
@@ -90,7 +91,7 @@ void RGE_Map::Load_47FE40(int fd)
     ((VisBits*)sub_8ef0)->Load_5DE690(fd);
     if (g_save_version_6611fc >= 10.8f) {
         this->Elevate_4817A0(0, 0, width - 1, height - 1, 0, 0, 0);
-        this->Paint_481BA0(0, (int)world_8ee8, 0, 0, width - 1, height - 1, 0, 0, 0);
+        this->Paint_481BA0(0, (PTRINT)world_8ee8, 0, 0, width - 1, height - 1, 0, 0, 0);
     }
 }
 

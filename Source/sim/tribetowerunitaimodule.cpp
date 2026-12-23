@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt62A70C.cpp
 // TribeTowerUnitAIModule — AI expert-family class (vtable 0x62A70C, base C_cluster_411D20).
+#include "ptrint.h"
 #include "C_vt62A70C.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_cluster_411D20.hpp"
@@ -12,7 +13,7 @@
 #ifndef MATCHED_NATIVE
 class C_vt62A70C_5888D0 : public C_cluster_411D20 {
 public:
-    C_vt62A70C_5888D0(int a, int b);
+    C_vt62A70C_5888D0(PTRINT a, int b);
     virtual void vslot_00();
 };
 
@@ -48,7 +49,7 @@ public:
 #ifndef MATCHED_NATIVE
 // 0x5888D0 — TribeTowerUnitAIModule constructor: 39-entry type table.
 MATCH_FUNC(0x5888D0)
-C_vt62A70C_5888D0::C_vt62A70C_5888D0(int a, int b) : C_cluster_411D20(a, b)
+C_vt62A70C_5888D0::C_vt62A70C_5888D0(PTRINT a, int b) : C_cluster_411D20(a, b)
 {
     count_164 = 0x27;
     types_160 = new int[0x27];

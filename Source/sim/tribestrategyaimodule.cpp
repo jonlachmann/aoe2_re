@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt629B74.cpp
 // TribeStrategyAIModule — "Strategy AI" module (0x56DEA0..0x56F470).
+#include "ptrint.h"
 #include "C_vt629B74.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -185,7 +186,7 @@ typedef int (__cdecl *Sprintf10_629B74)(char*, char*, char*, char*, int, char*, 
 typedef int (__cdecl *Sprintf8_629B74)(char*, char*, char*, char*, int, char*, char*, char*);
 // 0x56EF40 — save: the module fields, the strategy name (length + bytes) and
 // the three strategic-number lists (count, then each entry).
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 static inline int& Ref_56EF40(List55FA40& l, int i)
 {
     if (i > l.cap - 1)
@@ -688,7 +689,7 @@ int TribeStrategyAIModule::Update_56E5E0(int a1)
                 strcat(msg, ": ");
                 strcat(msg, this->text_848);
             }
-            panel->MessageBox_4A5D40(msg, (int)(long)"OKDialog", 0x1c2, 0xb4, 0);
+            panel->MessageBox_4A5D40(msg, (PTRINT)(long)"OKDialog", 0x1c2, 0xb4, 0);
             return 1;
         }
         if (!this->ai_f0->player_5278->state_a2) {

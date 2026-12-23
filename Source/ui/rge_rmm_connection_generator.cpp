@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_4C25F0.cpp, Source/ui/C_vt623A5C.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt623A5C.cpp
+#include "ptrint.h"
 #include "C_vt623A5C.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -24,7 +25,7 @@ extern void sub_4BF2A0();
 // into +0x38 (memcpy intrinsic -> rep movsd), return this. Caller 0x4C585A
 // allocates 0x22B90 and passes (owner+0xC, owner, owner+0x10DC).
 MATCH_FUNC(0x4C9980)
-RGE_RMM_Connection_Generator* RGE_RMM_Connection_Generator::Ctor_4C9980(int a1, int a2, void* src)
+RGE_RMM_Connection_Generator* RGE_RMM_Connection_Generator::Ctor_4C9980(PTRINT a1, int a2, void* src)
 {
     this->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x623A5C;
@@ -125,7 +126,7 @@ void RGE_RMM_Connection_Generator::Connect_4C9C30(int g, int a, int b)
     char* gb = (char*)this + g * 0x59c;
     GridNode4BF6B0 node;
     InitNode_4BF6B0((int*)&node);
-    FindPathOnce_4BF980(ax, ay, (int)&cx, (int)&cy, (int)(gb + 0x534));
+    FindPathOnce_4BF980(ax, ay, (PTRINT)&cx, (PTRINT)&cy, (PTRINT)(gb + 0x534));
     if (cx != bx || cy != by)
         return;
     int y = cy;

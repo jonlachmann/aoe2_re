@@ -2,6 +2,7 @@
 // The ctor 0x4B7F20 calls the panel-base ctor 0x4A0270: derives from
 // TPanel (slots and fields to +0xF8); fields from +0xF8 are pnl_pic's.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -10,7 +11,7 @@
 // vtable 0x622D6C (was C_pnl_pic)
 class TPicturePanel : public TPanel {
 public:
-    int fileName_f8;                  // +0xF8
+    PTRINT fileName_f8;                  // +0xF8
     int field_fc;                  // +0xFC
     int field_100;                 // +0x100
     int field_104;                 // +0x104
@@ -58,18 +59,18 @@ public:
     int lastTick_22c;                // +0x22C
     int field_230;                // +0x230
     int field_234;                // +0x234
-    int shape_238;                // +0x238
+    PTRINT shape_238;                // +0x238
     unsigned char field_23c;      // +0x23C
     unsigned char field_23d;      // +0x23D
     char pad_23e[0x240 - 0x23e];  // +0x23E..+0x240
-    int field_240;                // +0x240
+    PTRINT field_240;                // +0x240
 
     TPicturePanel* Init_4B7F20();
     void Tick_4B8510();
     int Setup14_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                  int a8, int a9, int a10, int a11, int a12, int a13,
                  int a14);
-    int Setup_4B88B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    int Setup_4B88B0(PTRINT a1, int a2, int a3, int a4, int a5, int a6, int a7,
                  int a8, int a9, int a10, int a11, int a12, int a13,
                  int a14, int a15);
     void UpdateGeometry_4B8A80();

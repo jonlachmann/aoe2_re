@@ -1,6 +1,7 @@
 // C_cluster_4BD5A0 — cluster anchored at 0x4BD5A0 (ui region).
 // This TU carries the single byte-verified linked-list index lookup at +0xF8.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -17,5 +18,5 @@ public:
     N4BD5B0* list_F8;             // +0xF8
 
     int GetLineValue_4BD5B0(int idx);
-    int GetLineText2_4BD560(int a1);
+    PTRINT GetLineText2_4BD560(int a1);
 };

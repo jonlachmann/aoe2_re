@@ -6,6 +6,7 @@
 // ---- from Source/ui/C_cluster_4A6990.cpp
 // C_cluster_4A6990 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_cluster_4A6990.hpp"
@@ -61,7 +62,7 @@ public:
 
 // 0x4A6BF0 — save: +0x00, +0x08..+0x0C, +0x14..+0x2C (dwords) and a copy of
 // the +0x30 category mask.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
@@ -159,7 +160,7 @@ int S4A69F0::M_4A69F0()
 }
 
 MATCH_FUNC(0x4A6A10)
-int S4A69F0::M_4A6A10()
+PTRINT S4A69F0::M_4A6A10()
 {
     char* p = list_4;
     int r = entry_10;
@@ -249,9 +250,9 @@ void C_cluster_4A6990::M_4A6B10(S4A6Child* obj)
 }
 
 MATCH_FUNC(0x4A6B50)
-void C_cluster_4A6990::M_4A6B50(int a, int b)
+void C_cluster_4A6990::M_4A6B50(PTRINT a, int b)
 {
-    int* f = (int*)this;
+    PTRINT* f = (PTRINT*)this;
     f[4 / 4] = a;
     f[8 / 4] = b;
 }

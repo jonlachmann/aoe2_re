@@ -5,6 +5,7 @@
 // byte-verified reset pair 0x4241B0/0x4242F0 and their shared caller 0x423AC0.
 // Fields +0x00/+0x04/+0x08/+0x14/+0x524/+0x544 are proven across those bodies.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -42,8 +43,8 @@ public:
     int ReadSync_424850(int dt); // 0x424850
     int M_424A60(int a1, int a2, int a3); // 0x424A60
     int M_424AF0(int* a1, int* a2, int* a3); // 0x424AF0
-    int ReadCommand_424430(int* a1, int* a2, int* a3); // 0x424430
-    int WriteCommand_4243A0(int a1, int a2, unsigned int a3); // 0x4243A0
+    int ReadCommand_424430(PTRINT* a1, int* a2, int* a3); // 0x424430
+    int WriteCommand_4243A0(PTRINT a1, int a2, unsigned int a3); // 0x4243A0
     void ClosePlayback_4242F0();
     void Reset_423AC0();
     int WriteHeader_423AE0();               // 0x423AE0 write the file header

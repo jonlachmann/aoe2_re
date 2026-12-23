@@ -3,6 +3,7 @@
 // (same this: 0x425650 calls 43A0A0 then 43A090 on +0x15FC, 0x425680/0x4266B0
 // call 43A0B0 on it).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -40,7 +41,7 @@ public:
     R439CB0Rec recs_38[0x37];     // +0x38..+0x7F4
     // sizeof == 0x7F4 (operator new size at 0x425750)
 
-    TSyncChecker* Init_439CB0(int a1);
+    TSyncChecker* Init_439CB0(PTRINT a1);
     int* Clear_439D40();
     void SetInt_43A070(int v);
     void Nop_43A080(int, int, int, int, int, int, int, int, int);

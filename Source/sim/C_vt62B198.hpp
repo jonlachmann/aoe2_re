@@ -1,6 +1,7 @@
 // TRIBE_Master_Combat_Object — vtable class 0x62B198: the type-70 (creatable) master object
 // record of the DAT unit-type chain (see the class comment below).
 #pragma once
+#include "ptrint.h"
 #include "sim/TResourceCost.hpp"
 
 #include "Function.hpp"
@@ -85,8 +86,8 @@ public:
 
     int Copy_597BB0(TRIBE_Master_Combat_Object* src);
     int Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
-    int Read_597FC0(void* f, int a2, int a3, int a4);
-    int Load_5981A0(int fd, void** tbl, int a3, int a4);
+    int Read_597FC0(void* f, PTRINT a2, PTRINT a3, int a4);
+    int Load_5981A0(int fd, void** tbl, PTRINT a3, PTRINT a4);
     void Init_598350();
     void Copy_5983B0(TRIBE_Master_Combat_Object* src);
     void Set_5984D0(float v, int id);

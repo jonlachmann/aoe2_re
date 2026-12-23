@@ -1,4 +1,5 @@
 // TribeTransportShipUnitAIModule — AI expert-family class (vtable 0x62A37C, base C_cluster_411D20).
+#include "ptrint.h"
 #include "C_vt62A37C.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_cluster_411D20.hpp"
@@ -8,13 +9,13 @@
 #ifndef MATCHED_NATIVE
 class C_vt62A37C_586FC0 : public C_cluster_411D20 {
 public:
-    C_vt62A37C_586FC0(int a, int b);
+    C_vt62A37C_586FC0(PTRINT a, int b);
     virtual void vslot_00();
 };
 
 // 0x586FC0 — TribeTransportShipUnitAIModule constructor: 10-entry type table.
 MATCH_FUNC(0x586FC0)
-C_vt62A37C_586FC0::C_vt62A37C_586FC0(int a, int b) : C_cluster_411D20(a, b)
+C_vt62A37C_586FC0::C_vt62A37C_586FC0(PTRINT a, int b) : C_cluster_411D20(a, b)
 {
     count_164 = 0xa;
     types_160 = new int[0xa];

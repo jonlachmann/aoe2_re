@@ -1,5 +1,6 @@
 // TCommandQueue — this-edge cluster; bounded record array.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -50,9 +51,9 @@ public:
     int Resize_437210(unsigned n);
     int MarkRecord_437740(unsigned index);
     void FlushPlayer_437490(int key);
-    int Add_437520(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7); // 0x437520
-    int NextPending_437760(int* a1);        // 0x437760
-    int NextForTurn_4377C0(unsigned int t, int* a2); // 0x4377C0
+    int Add_437520(int a1, PTRINT a2, int a3, int a4, unsigned char a5, int a6, int a7); // 0x437520
+    PTRINT NextPending_437760(int* a1);        // 0x437760
+    PTRINT NextForTurn_4377C0(unsigned int t, int* a2); // 0x4377C0
     unsigned char NextSeq_437880(int a1); // 0x437880
     TCommandQueue* Init_437100(int a1);
     void Free_4371A0();           // 0x4371A0 delete[] records

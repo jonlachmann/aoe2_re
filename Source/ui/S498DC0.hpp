@@ -1,5 +1,6 @@
 // TMusic_System — shared declaration (identical copies were in ui/C_cluster_498AD0.cpp, ui/C_cluster_498E00.cpp, ui/free_ui.cpp)
 #pragma once
+#include "ptrint.h"
 
 // 0x498DC0 — state-byte setter on the 0x4988E0/0x498AD0 object: unchanged
 // state returns the +0x114 value, otherwise resets through 0x498AD0, stores
@@ -14,7 +15,7 @@ public:
     char mode_104;               // +0x104 state byte
     char pad_105[0x108 - 0x105];
     int ctor_arg4_108;                // +0x108 ctor arg 4
-    int ctor_arg2_10c;                // +0x10C ctor arg 2
+    PTRINT ctor_arg2_10c;                // +0x10C ctor arg 2
     int hwnd_110;                // +0x110 ctor arg 3
     int active_114;                // +0x114 gate
     int device_118;                // +0x118 opened audio-device handle
@@ -61,7 +62,7 @@ public:
     int* details_ptr_3ec;               // +0x3EC paDetails
     int level_3f0;                // +0x3F0 scaled result
     int field_3f4;                // +0x3F4
-    TMusic_System* Init_498700(char mode, int a2, int a3, int a4, int a5);
+    TMusic_System* Init_498700(char mode, PTRINT a2, int a3, int a4, int a5);
     int OpenMixer_498BF0();
     void Close_498AD0();
     void CloseMixer_498D80();

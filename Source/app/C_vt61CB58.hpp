@@ -3,6 +3,7 @@
 // the fields (and vtable slots) present are the ones those views used, placed at
 // their offsets; the rest of the layout and the base class are not modelled yet.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -17,5 +18,5 @@ public:
     void M_406330(char a1);       // +0x5C set state (0x406330)   // slot body (the slot is the base's)
 
     float timer_40;               // +0x40 (0x406380 fld; 120.0f in 0x4062D0)
-    RGE_Action_Make* Init_4062D0(int a1, int a2);   // 0x4062D0 ctor body (unit, target)
+    RGE_Action_Make* Init_4062D0(int a1, PTRINT a2);   // 0x4062D0 ctor body (unit, target)
 };

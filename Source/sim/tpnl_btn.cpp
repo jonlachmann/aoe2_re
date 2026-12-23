@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_tpnl_btn.hpp"
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
@@ -39,7 +40,7 @@ class C_tpnl_btn_shape {
 public:
     char pad_00[0x0c];
     int field_c;              // +0x0C color table
-    int Draw_51EFF0(TDrawArea* area, int x, int y, int frame, int color);
+    int Draw_51EFF0(TDrawArea* area, int x, PTRINT y, int frame, int color);
     char HitTest_51EC30(int x, int y, int frame, int a4, int a5, int a6);
 };
 
@@ -57,7 +58,7 @@ struct S5A6030Player {
 #include "globals.hpp"
 // GDI calls are real dllimports: VC6 caches the IAT slots of SelectObject and
 // TextOutA in ebx/ebp (function-pointer variables are reloaded per call).
-extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, int obj);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, PTRINT obj);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
 #define SelectObject_61C06C SelectObject
@@ -78,7 +79,7 @@ public:
     char pad_1a0[0x2d4 - 0x1a0];
     C_pnl_btn_5A5C50base();        // 0x4AF0E0
     ~C_pnl_btn_5A5C50base();
-    int M_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
+    int M_4AF2E0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, PTRINT a8, int a9, int a10);
     void SetFont_4AF7D0(int a, int b, int c);
 };
 
@@ -91,7 +92,7 @@ public:
     char pad_2e0[4];
     unsigned char field_2e4;       // +0x2E4
     char pad_2e5[3];
-    int bg_shape_2e8;                 // +0x2E8
+    PTRINT bg_shape_2e8;                 // +0x2E8
     int player_color_2ec;                 // +0x2EC
     int running_total_2f0;                 // +0x2F0
     unsigned char text_2f4;       // +0x2F4
@@ -113,7 +114,7 @@ public:
     int field_618;                 // +0x618
     int field_61c;                 // +0x61C
     int running_total_620;                 // +0x620
-    C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    C_tpnl_btn_5A5C50(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, PTRINT a7);
 };
 
 #endif // !MATCHED_NATIVE
@@ -130,7 +131,7 @@ public:
 // layout here is ctor-local (unique class names keep the base ctor/dtor
 // symbols apart from TRIBE_Panel_Button's guest-slot view).
 MATCH_FUNC(0x5A5C50)
-C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, PTRINT a7)
 {
     field_2e4 = 0;
     player_color_2ec = 0;

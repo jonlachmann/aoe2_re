@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61D890.cpp, Source/sim/C_cluster_456360.cpp, Source/sim/C_vt62B5A0.cpp, Source/sim/C_vt62B750.cpp, Source/ui/C_vt622368.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt62B5A0.cpp
+#include "ptrint.h"
 #include "C_vt62B5A0.hpp"
 #include "ui/C_mouseptr.hpp"
 #include "globals.hpp"
@@ -17,7 +18,7 @@
 #include "ui/C_cluster_49B030.hpp"
 extern float g_flt_100_61d990;          // 0.0f
 extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 // Types used by 0x5A0F60.
 struct T5A0F60Proto {
@@ -412,9 +413,9 @@ public:
 // alternating null/store exit copies (hint from 0x4ABBD0, W6-3).
 class T59DF30Civ { public: char pad_00[0x1c]; int set_1c; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T59DF30World, T5A02F0World, T5A2800World
-class T59DF30Bldg { public: T59DF30Bldg(int fd, int set, int a, int b, int f); T59DF30Bldg(int fd, int a, int b, int f); char pad_00[0x214]; };   // 0x5962A0 / 0x5961B0
-class T59DF30Unit { public: T59DF30Unit(int fd, int set, int a, int b, int f); T59DF30Unit(int fd, int a, int b, int f); char pad_00[0x1b8]; };   // 0x597B30 / 0x597A40
-class T59DF30Dopp { public: T59DF30Dopp(int fd, int set, int a, int b, int f); T59DF30Dopp(int fd, int a, int b, int f); char pad_00[0xc4]; };    // 0x5990B0 / 0x598FB0
+class T59DF30Bldg { public: T59DF30Bldg(int fd, int set, PTRINT a, PTRINT b, int f); T59DF30Bldg(int fd, PTRINT a, PTRINT b, int f); char pad_00[0x214]; };   // 0x5962A0 / 0x5961B0
+class T59DF30Unit { public: T59DF30Unit(int fd, int set, PTRINT a, PTRINT b, int f); T59DF30Unit(int fd, PTRINT a, PTRINT b, int f); char pad_00[0x1b8]; };   // 0x597B30 / 0x597A40
+class T59DF30Dopp { public: T59DF30Dopp(int fd, int set, PTRINT a, PTRINT b, int f); T59DF30Dopp(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xc4]; };    // 0x5990B0 / 0x598FB0
 
 // 0x59E740 / 0x59E910 — build a calloc'd list of 0x28-byte entries (id, index,
 // +0x2C/+0x54 word, three cost (kind, amount) pairs, two dwords) for the
@@ -422,7 +423,7 @@ class T59DF30Dopp { public: T59DF30Dopp(int fd, int set, int a, int b, int f); T
 // master objects (0x59E910, +0x180 == kind; kind 0x76 may append 0x26D).
 // The second 0x59E910 loop tests masters[0x26D]->+0x5B, not masters[i] (original).
 struct T59E740Item {              // 0x28 bytes
-    int id_00;                    // +0x00
+    PTRINT id_00;                    // +0x00
     short idx_04;                 // +0x04
     short w_06;                   // +0x06
     short k0_08;                  // +0x08
@@ -528,7 +529,7 @@ struct T5A02F0List {
     char pad_00[4];
     T5A02F0Obj** items_04;        // +0x04
     int count_08;                 // +0x08
-    T5A02F0Obj* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
+    T5A02F0Obj* Find_49A920(int type, float x, float y, int a4, int a5, PTRINT a6);
 };
 class T5A02F0Know { public: void Clear_55EB20(int x, int y); void NoteObject_55FF90(T5A02F0Obj* o, int a); };
 class T5A02F0Plan {
@@ -1070,7 +1071,7 @@ extern int g_ai_game_val_5BB140_741f78, g_ai_game_val_5BB150_741f7c, g_ai_game_v
 #define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
 #endif
 
-extern int g_ej_741f58;
+extern PTRINT g_ej_741f58;
 extern int g_ej_741f98;
 extern int g_ej_741f9c;
 extern int g_ej_629780;
@@ -1406,7 +1407,7 @@ extern float g_flt_1_13_6224d0;           // +0x4AB660 tab gate
 extern unsigned char g_save_marker_0b_6536d4;
 extern unsigned char g_save_marker_16_6536d5;
 extern unsigned char g_save_marker_21_6536d6;
-extern int g_selected_ids_73e29c[];            // 4ADD70 collected-entry table
+extern PTRINT g_selected_ids_73e29c[];            // 4ADD70 collected-entry table
 
 // 0x4AB240 — increment the dword at +0x10.
 
@@ -2216,13 +2217,13 @@ void TRIBE_Player::LoadObjs_59DB40(int fd)
         ((unsigned char*)this)[0x155] = 0;
     if (obj_count > 0) {
         masters_74 = (S622368Obj**)((TB5Proto**)calloc_5F8FF0(obj_count, 4));
-        sub_4BE980(fd, masters_74, obj_count * 4);
+        READ_PTRS(sub_4BE980, fd, masters_74, obj_count);
         B5_MARK(fd);
         for (short i = 0; i < obj_count; i++) {
             if (((TB5Proto**)masters_74)[i]) {
                 B5_MARK(fd);
                 sub_4BE980(fd, &kind, 1);
-                LoadMaster_59DF30(fd, i, kind, ((int)world_8c->sprites_44), ((int)world_8c->sounds_3c));
+                LoadMaster_59DF30(fd, i, kind, ((PTRINT)world_8c->sprites_44), ((PTRINT)world_8c->sounds_3c));
                 B5_MARK(fd);
             }
         }
@@ -2254,7 +2255,7 @@ void TRIBE_Player::LoadObjs_59DB40(int fd)
 }
 
 MATCH_FUNC(0x59DF30)
-void TRIBE_Player::LoadMaster_59DF30(int fd, short i, char kind, int a, int b)
+void TRIBE_Player::LoadMaster_59DF30(int fd, short i, char kind, PTRINT a, PTRINT b)
 {
 #ifndef MATCHED_NATIVE
     if (g_save_version_6611fc >= 10.8f) {
@@ -2330,7 +2331,7 @@ void TRIBE_Player::SetState_59E1F0(char st)
 
 // shortfall is moved onto the gold (3) entry.
 MATCH_FUNC(0x59E300)
-void TRIBE_Player::GetCost_59E300(short id, int* name, short* k0, short* a0, short* k1, short* a1,
+void TRIBE_Player::GetCost_59E300(short id, PTRINT* name, short* k0, short* a0, short* k1, short* a1,
                                 short* k2, short* a2, float mult)
 {
     short extra = 0;
@@ -2478,7 +2479,7 @@ void TRIBE_Player::List_59E740(T59E740Item** out, short* count, short kind)
         if (((short*)(tech_102c->table_00 + (i << 4)))[2] == 1 && recs[i].w30 == kind) {
             (*out)[j].idx_04 = i;
             (*out)[j].w_06 = recs[i].w2c;
-            (*out)[j].id_00 = (int)recs[i].name_0;
+            (*out)[j].id_00 = (PTRINT)recs[i].name_0;
             tech_102c->Costs_59088F(i, &k0, &a0, &k1, &a1, &k2, &a2);
             (*out)[j].k0_08 = k0;
             (*out)[j].a0_0c = a0;
@@ -2587,11 +2588,11 @@ char TRIBE_Player::Cmd_59ED30(short id, float x, float y, int a4)
         TB5Obj** objs;
         int n;
         if (id == 0xc7) {
-            if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 0x15, -1, -1, 0, 0)) {
+            if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, 0x15, -1, -1, 0, 0)) {
                 ((TB5World68*)world_8c->sim_68)->SendBuild_58DA50(objs, n, id, x, y, a4);
                 return 1;
             }
-        } else if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0)) {
+        } else if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0)) {
             if (objs[0]->proto_08->b_10c == 2)
                 ((T59ED30Proto*)((TB5Proto**)masters_74)[0xd4])->Hook_30(this);
             else
@@ -2615,7 +2616,7 @@ char TRIBE_Player::Cmd_59EE50(short id, int a2, int a3, int a4, int a5)
         return 0;
     TB5Obj** objs;
     int n;
-    if (!this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0))
+    if (!this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0))
         return 0;
     if (objs[0]->proto_08->b_10c == 2)
         ((T59ED30Proto*)((TB5Proto**)masters_74)[0xd4])->Hook_30(this);
@@ -2661,7 +2662,7 @@ char TRIBE_Player::Cmd_59EF90(int a)
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
-    if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, 5, 0, 0)) {
+    if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, -1, -1, 5, 0, 0)) {
         objs[0]->Vb5_2e();
         ((TB5World68*)world_8c->sim_68)->Send109_58E230(objs, n, a);
         return 1;
@@ -2685,7 +2686,7 @@ char TRIBE_Player::Cmd_59F030(int a, int b)
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
-    if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, 4, 0, 0)) {
+    if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, -1, -1, 4, 0, 0)) {
         objs[0]->Vb5_2e();
         ((TB5World68*)world_8c->sim_68)->SendAttackGround_58E0E0(objs, n, a, b);
         return 1;
@@ -2703,7 +2704,7 @@ char TRIBE_Player::Cmd_59F0A0()
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     short n;
-    if (this->GetSelected_4ADD70((int*)(&objs), (short*)((int*)&n), 4, -1, -1, -1, 0, 0)) {
+    if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)((int*)&n), 4, -1, -1, -1, 0, 0)) {
     TB5Proto* t = 0;
     for (int i = 0; i < n; i++) {
         if (t)
@@ -2780,8 +2781,8 @@ char TRIBE_Player::Repair_59F2A0(TB5Obj* t)
                 || t->proto_08->class_16 == 0x33 || t->proto_08->class_16 == 0x36
                 || t->proto_08->class_16 == 0x37)
             && Hurt59F2A0(t) && t->b_48 < 3)) {
-        if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0)) {
-            T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
+        if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0)) {
+            T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((PTRINT)t, 0, 0, 0);
             if (r)
                 r->Bind_30(this);
             ((TB5World68*)world_8c->sim_68)->SendRepair_58E330(objs, n, t);
@@ -2800,7 +2801,7 @@ char TRIBE_Player::Cmd_59F400(int a)
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
-    if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, -1, 0, 0)) {
+    if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, -1, -1, -1, 0, 0)) {
         T59F400Res* r = (T59F400Res*)objs[0]->Find_C8(a, 0, 0, 0);
         if (r)
             r->Bind_30(this);
@@ -2818,7 +2819,7 @@ char TRIBE_Player::Cmd_59F490(int a1, int a2)
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     int n;
-    if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, 7, 0, 0)) {
+    if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, -1, -1, 7, 0, 0)) {
         objs[0]->Vb5_2e();
         ((TB5World68*)world_8c->sim_68)->SendUnload_58E5E0(objs, n, a1, a2, 0, -1);
         return 1;
@@ -2840,9 +2841,9 @@ char TRIBE_Player::Cmd_59F500(TB5Obj* t)
         if (t->owner_0c != this && !this->IsSelf_4AAEE0(t->owner_0c->player_id)
             && t->proto_08->type_04 == 0x50 && t->b_48 < 3
             && t->hp_30 / t->proto_08->hp_2a >= 0.5045f) {
-            if (!this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 0x39, -1, 4, 0, 0))
+            if (!this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, 0x39, -1, 4, 0, 0))
                 return 0;
-            T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
+            T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((PTRINT)t, 0, 0, 0);
             if (r)
                 r->Bind_30(this);
             ((TB5World68*)world_8c->sim_68)->SendWork_58E3E0(objs, n, t, 1);
@@ -2851,9 +2852,9 @@ char TRIBE_Player::Cmd_59F500(TB5Obj* t)
         if (((TB5Obj*)ADDR(selected_1a4))->proto_08->class_16 == 0x39 && t->owner_0c != this
             && !this->IsSelf_4AAEE0(t->owner_0c->player_id)
             && t->proto_08->class_16 == 4 && t->b_48 < 3) {
-            if (!this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 0x39, -1, -1, 0, 0))
+            if (!this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)(&n), 4, 0x39, -1, -1, 0, 0))
                 return 0;
-            T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
+            T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((PTRINT)t, 0, 0, 0);
             if (r)
                 r->Bind_30(this);
             ((TB5World68*)world_8c->sim_68)->SendWork_58E3E0(objs, n, t, 2);
@@ -4596,7 +4597,7 @@ void TRIBE_Player::TownBell_5A38C0(int id)
     nb += ((TB5ObjList*)list_78)->Find_49AC80(0x52, -1, 2, x0, y0, x1, y1, -1, &bld[nb]);
     int i;
     for (i = 0; i < nb; i++) {
-        int k = (int)bld[i]->kids_24;
+        PTRINT k = (PTRINT)bld[i]->kids_24;
         if (k)
             k = bld[i]->kids_24->count_04;
         cap[i] = bld[i]->proto_08->cap_30 - k;
@@ -4714,7 +4715,7 @@ void TRIBE_Player::BackToWork_5A3E00()
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     short n;
-    if (this->GetSelected_4ADD70((int*)(&objs), (short*)((int*)&n), -1, -1, -1, -1, 0, 0)) {
+    if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)((int*)&n), -1, -1, -1, -1, 0, 0)) {
         for (int i = 0; i < n; i++) {
             TB5Obj* o = objs[i];
             if (o->proto_08->type_04 == 0x50)
@@ -4764,7 +4765,7 @@ void TRIBE_Player::ToggleTownBell_5A3EE0()
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
     short n;
-    if (this->GetSelected_4ADD70((int*)(&objs), (short*)((int*)&n), -1, -1, -1, -1, 0, 0)) {
+    if (this->GetSelected_4ADD70((PTRINT*)(&objs), (short*)((int*)&n), -1, -1, -1, -1, 0, 0)) {
         for (int i = 0; i < n; i++) {
             TB5Obj* o = objs[i];
             if (o->proto_08->id_10 == 0x6d) {
@@ -5117,7 +5118,7 @@ MATCH_FUNC(0x5A4A70)
 int TRIBE_Player::Cost_5A4A70(TB5Obj* o)
 {
     int cost = 100;
-    TB5Obj* m = ((TB5ObjList*)list_78)->Find_49A920(o->proto_08->id_10, o->x_38, o->y_3c, 1, 2, (int)o);
+    TB5Obj* m = ((TB5ObjList*)list_78)->Find_49A920(o->proto_08->id_10, o->x_38, o->y_3c, 1, 2, (PTRINT)o);
     if (m) {
         float dx = o->x_38 - m->x_38;
         float dy = o->y_3c - m->y_3c;

@@ -2,6 +2,7 @@
 // Free entry 0x4EE210 lazily initializes two -1 fields of the global 0x6645C4
 // object through the +0x90 subobject, then issues one-time update calls.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -17,7 +18,7 @@ public:
     int field_8;                  // +0x08
     int field_c;                  // +0x0C
     char pad_10[0x84 - 0x10];
-    int field_84;                 // +0x84 gate object
+    PTRINT field_84;                 // +0x84 gate object
     char pad_88[0x90 - 0x88];
     TSound_Driver* sound_driver_90;                 // +0x90 subobject
 };

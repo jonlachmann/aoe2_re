@@ -6,6 +6,7 @@
 // free_gfx — gfx-region free functions migrated from Source/simple.
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
+#include "ptrint.h"
 #include "app/C_vt61DA40.hpp"
 #include "ui/C_TribePopUpHelp.hpp"
 #include "Function.hpp"
@@ -82,22 +83,22 @@ void __cdecl sub_446D50(void* hpal);   // moved to Source/gfx/tu_445850.cpp
 // 0x445850..0x446090: 8-bit DIB blit helpers (bitmap header: +4 width,
 // +8 height, negative = top-down; 0x446050 gives stride/height/direction).
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h,
+int __cdecl Clip_445E70(PTRINT bmp, TRect* clip, int* x, int* y, int* w, int* h,
                         int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);
-int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);
+PTRINT __cdecl sub_446050(PTRINT a1, unsigned int* a2, PTRINT* a3, int* a4);
 
 #ifndef MATCHED_NATIVE
 extern int g_blit_src_x_66a9a4[];            // per-column source x of a scaled blit
 
 #endif
 
-int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h, int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);   // moved to Source/gfx/tu_445850.cpp
+int __cdecl Clip_445E70(PTRINT bmp, TRect* clip, int* x, int* y, int* w, int* h, int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);   // moved to Source/gfx/tu_445850.cpp
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
 extern TPalFix44 g_palette_fixes_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int __cdecl sub_5FDCD4(char* path, int flags);
-extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
+extern PTRINT __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 extern void __cdecl sub_446D50(void* pal);
 
 #include "gfx/S45SetBulk.hpp"
@@ -114,8 +115,8 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // declaration orders, while loop, operator new, delete[], swapped loop tests.
 #include "gfx/S440A20.hpp"
 
-extern void __cdecl Hook_4378C0(void* a1, int a2, void* a3);
-void __cdecl Hook_4378C0_2Arg(void* a1, int a2)
+extern void __cdecl Hook_4378C0(void* a1, PTRINT a2, void* a3);
+void __cdecl Hook_4378C0_2Arg(void* a1, PTRINT a2)
 {
     Hook_4378C0(a1, a2, 0);
 }
@@ -130,7 +131,7 @@ void __cdecl Hook_4378C0_2Arg(void* a1, int a2)
 #include "C_cluster_465B10.hpp"       // TFormTable
 
 // 0x4659D0 — write the header dwords, the table and the two trailing dwords.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 // 0x465A20 — read count/+4, rebuild the table (0x465940, default 0x100
 // slots), read it back and the version-gated trailing dwords.
@@ -487,8 +488,8 @@ void TFormTable::Dtor_465910()
 MATCH_FUNC(0x465920)
 int TFormTable::Get_465920(int a2)
 {
-    int v2;
-    if (a2 >= 0 && a2 < this->count && (v2 = (int)this->table) != 0)
+    PTRINT v2;
+    if (a2 >= 0 && a2 < this->count && (v2 = (PTRINT)this->table) != 0)
         return *(int*)(v2 + 4 * a2);
     else
         return -1;
@@ -516,7 +517,7 @@ MATCH_FUNC(0x4659A0)
 int TFormTable::Set_4659A0(int a2, int a3)
 {
     if (a2 >= 0 && this->count > a2) {
-        int v3 = (int)this->table;
+        PTRINT v3 = (PTRINT)this->table;
         if (v3) {
             *(int*)(v3 + 4 * a2) = a3;
             return 1;
@@ -913,7 +914,7 @@ int C_cluster_465B10::Box_466430(TFormGroup* g)
 // 0x466730 — restore a saved layout (type 6): each record gives the slot's
 // unit, offset and position, then 0x4678E0 re-lays the group.
 MATCH_FUNC(0x466730)
-int C_cluster_465B10::Load_466730(TFormGroup* g, TFormSaved* L, int a3)
+int C_cluster_465B10::Load_466730(TFormGroup* g, TFormSaved* L, PTRINT a3)
 {
     if (!g || g->count_d0 <= 0 || !L)
         return 0;
@@ -1407,28 +1408,28 @@ int C_cluster_465B10::Layout_4678E0(TFormGroup* g, int* reassigned, int a3)
             if (r > 0)
                 dist = (tables_28[r].dist_10) > 0.0f ? (tables_28[r].dist_10)
                                                      : (g->spacing_118) * r;
-            if (!g->path_130.Sample_4695C0((int)g, dist, &center, &axes.dir, &axes.side)) {
+            if (!g->path_130.Sample_4695C0((PTRINT)g, dist, &center, &axes.dir, &axes.side)) {
                 center = g->Center_04() - *g->Dir_0c() * dist;
                 axes.dir = *g->Dir_0c();
                 axes.side = *g->Side_14();
             }
             for (int j = 0; j < tables_28[r].count; j++)
-                Place_467D60((int)g, &rot, &center, tables_28[r].Get_465920(j), (int)&axes.dir,
-                             (int)&axes.side, 0);
+                Place_467D60((PTRINT)g, &rot, &center, tables_28[r].Get_465920(j), (PTRINT)&axes.dir,
+                             (PTRINT)&axes.side, 0);
             total_10 += tables_28[r].count;
         }
     } else if (field_2c == 1) {
         center = g->Center_04();
         for (i = 0; total_10 < cap_08; i++, total_10++)
-            Place_467D60((int)g, &rot, &center, i, (int)g->Dir_0c(), (int)g->Side_14(), 1);
+            Place_467D60((PTRINT)g, &rot, &center, i, (PTRINT)g->Dir_0c(), (PTRINT)g->Side_14(), 1);
     } else if (field_2c == 2) {
         center = g->target_354;
         for (i = 0; total_10 < cap_08; i++, total_10++)
-            Place_467D60((int)g, &rot, &center, i, (int)g->Dir_0c(), (int)g->Side_14(), 2);
+            Place_467D60((PTRINT)g, &rot, &center, i, (PTRINT)g->Dir_0c(), (PTRINT)g->Side_14(), 2);
     } else if (field_2c == 3) {
         center = g->Center_04();
         for (i = 0; total_10 < cap_08; i++, total_10++)
-            Place_467D60((int)g, &rot, &center, i, (int)g->Dir_0c(), (int)g->Side_14(), 3);
+            Place_467D60((PTRINT)g, &rot, &center, i, (PTRINT)g->Dir_0c(), (PTRINT)g->Side_14(), 3);
     }
     if (flag == 1) {
         Reset_4670E0();
@@ -1442,7 +1443,7 @@ int C_cluster_465B10::Layout_4678E0(TFormGroup* g, int* reassigned, int a3)
 }
 
 MATCH_FUNC(0x467D60)
-int C_cluster_465B10::Place_467D60(int a1, Matrix3* rot, Vector3* center, int idx, int a5, int a6,
+int C_cluster_465B10::Place_467D60(PTRINT a1, Matrix3* rot, Vector3* center, int idx, PTRINT a5, PTRINT a6,
                                    int mode)
 {
     if (idx < 0 || idx >= count_04)

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/engine-late/C_vt62C9CC.cpp, Source/sim/C_vt62C1E0.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/engine-late/C_vt62C9CC.cpp
+#include "ptrint.h"
 #include "C_vt62C9CC.hpp"
 #include "globals.hpp"
 #include "game/C_cluster_422A40.hpp"
@@ -20,7 +21,7 @@ public:
     void LoadTerrainObjects_480AD0(int a);
     char pad_00[0xb980];
 };
-class TTribeSim { public: TTribeSim(TRIBE_World* w, int a2); char pad_00[0x25c4]; };              // 0x58AA50
+class TTribeSim { public: TTribeSim(TRIBE_World* w, PTRINT a2); char pad_00[0x25c4]; };              // 0x58AA50
 class TTribe6C {                                                                                    // 0x5C0AA0
 public:
     TTribe6C(int fd);
@@ -71,7 +72,7 @@ extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, char* s);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* s);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b, int* c, int* d,
                                  int* e, int* g, int* h);
-void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T5CC840Player, TTribeLoadedPlayer, Fg5CCPlayer
@@ -131,7 +132,7 @@ public:
 class T5C8B30Obj { public: T5C8B30Obj(int a1); char pad[0x2c]; };
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern int g_64d4c0;
+extern PTRINT g_64d4c0;
 #include "game/C_global_66451C.hpp"
 struct TTribeSimView { char pad_00[0x25c0]; TCommunications_Handler* obj_25c0; };  // sim_68 +0x25C0
 
@@ -218,7 +219,7 @@ class T5CA230Obj298 { public: T5CA230Obj298(int fd, TRIBE_World* w); char pad_00
 class T5CA230App { public: void Set9B1_421B70(int v); };
 #include "types/ui/C_cluster_4873F0.h"
 extern float g_save_version_6611fc;                    // save-game version
-extern "C" void sub_556D50(int a1, int a2, int a3);
+extern "C" void sub_556D50(int a1, int a2, PTRINT a3);
 
 // 0x5CA7E0 — slot +0xE8: start a new game world. Reset the rate table and the
 // +0x238 block, rebuild the +0x2A0 object, run the base start 0x5E5450, set
@@ -276,13 +277,13 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 // scripts' 0x556D50 pass and each player's 0x5A19A0 when 0x48F970, then
 // the +0x298 object (0x5BFCC0) if missing.
 class TWorld298Obj { public: TWorld298Obj(TRIBE_World* w); char pad_00[0x30]; };  // 0x5BFCC0
-void __cdecl sub_556D50(int a, int b, int c);
+void __cdecl sub_556D50(int a, int b, PTRINT c);
 
 // 0x5CC990 — TRIBE_World slot +0xDC (world update): score-timer victory for
 // game type 2, then per-team relic/wonder countdowns (+0x204 / +0x208), then
 // the base world update 0x5E68E0.
 struct Fg5CCScore {
-    int Get_4A2060();
+    PTRINT Get_4A2060();
 };
 
 // 0x5CD1A0 — ask the sim object (+0x68) 0x58E1A0 for the current player.
@@ -409,7 +410,7 @@ extern char** g_ai_file_names_7715e0;
 extern int g_ai_file_count_7715e4;
 extern int g_ai_file_cap_7715e8;
 extern int g_664578;
-void __cdecl sub_556D50(int skip, int useTable, int table);
+void __cdecl sub_556D50(int skip, int useTable, PTRINT table);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 // WIP: frame, flow and registers match; only diff: the `size = 0` arm after a
 // failed fseek(f,0,SEEK_SET) is jump-threaded into the else write block (ours
@@ -471,7 +472,7 @@ class Tc5E3100;
 
 extern unsigned char g_str_empty_75fdc4;
 
-extern int g_cursor_id_66459C;
+extern PTRINT g_cursor_id_66459C;
 
 // Menu-idle tick 0x5BB2D0 (vtable slot +0xD0) dependencies.
 #include "ui/S50GetBulk.hpp"
@@ -618,7 +619,7 @@ extern char g_title_75fcc4[0x100];
 #ifndef MATCHED_NATIVE
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #define DRAW_5BC550 ((TDrawSystem*)drawSystem_68)
 #undef DRAW_5BC550
@@ -667,7 +668,7 @@ extern "C" int g_cvt_slot18_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 extern "C" int g_cvt_slot24_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 extern "C" int g_cvt_slot00_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 #endif
-extern int g_debug_log_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
+extern PTRINT g_debug_log_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
 
 // 0x41B700 — copy a string while expanding each 0x41..0x5F byte through the
 // 0x64D3F4 word table until the destination count reaches the limit.
@@ -696,8 +697,8 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 // Unresolved callees (lifted only).
 #include "types/ui/C_cluster_4A5CE0.h"
 
-extern int g_664514, g_664518, g_66452c;
-extern int g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
+extern PTRINT g_664514, g_664518, g_66452c;
+extern PTRINT g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
 extern unsigned char g_75ff35;
 extern int g_notified_d_75fe04[9];
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
@@ -841,7 +842,7 @@ extern int g_comm_quiet_75ff38;
 #ifndef MATCHED_NATIVE
 #include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
 extern int g_path_search_budget_64d4c8;
-extern int g_6645b0, g_6645b4;
+extern PTRINT g_6645b0, g_6645b4;
 extern unsigned char g_75ff35;
 #endif // !MATCHED_NATIVE
 
@@ -850,7 +851,7 @@ extern unsigned char g_75ff35;
 // 0x64D4C0 flag over to 0x65D3F8. Try 0x5B8260, then 0x5BA080, then the
 // scenario editor menu (0x5B50D0); if all fail, 0x41F5F0.
 #ifndef MATCHED_NATIVE
-extern int g_65d3f8;
+extern PTRINT g_65d3f8;
 #endif // !MATCHED_NATIVE
 
 // 0x5B8260 — start a single-player scenario <name>.scn: reset the game
@@ -1263,7 +1264,7 @@ MATCH_FUNC(0x5C8F90)
 void TRIBE_World::Load58_5C8F90(int fd)
 {
 #ifndef MATCHED_NATIVE
-    tech_58 = (int)new TTribe58(fd);
+    tech_58 = (PTRINT)new TTribe58(fd);
 #endif
 }
 
@@ -1927,7 +1928,7 @@ char TRIBE_World::NewGame_5CA7E0(int a1, int a2)
     for (i = 1; i < 9; i++) {
         if (i != me) {
             st = sim_68->path_25c0->PlayerState_42D580(i);
-            int log = g_comm_handler_664520->log_160c;
+            PTRINT log = g_comm_handler_664520->log_160c;
             ((TLog5CA)sub_4378C0)(log, 6, "any_team_mate - %d, %d, %d, %d, %d", i,
                 g_game_6645c4->GetIndexed9C0_421A00(i - 1), team, g_game_6645c4->Get_422210(i), grp);
             if ((st == 2 || st == 4)
@@ -1948,12 +1949,12 @@ mates:
         if (st != 2 && st != 4)
             continue;
         if (g_game_6645c4->GetIndexed9C0_421A00(i - 1) != team && g_game_6645c4->Get_422210(i) != grp) {
-            int log = g_comm_handler_664520->log_160c;
+            PTRINT log = g_comm_handler_664520->log_160c;
             ((TLog5CA)sub_4378C0)(log, 6, "setInChatGroup(%d, FALSE) - %d, %d, %d, %d, %d", i,
                 g_game_6645c4->GetIndexed9C0_421A00(i - 1), team, g_game_6645c4->Get_422210(i), grp);
             g_chat_log_664524->SetChatTo_422D50(i, 0);
         } else {
-            int log = g_comm_handler_664520->log_160c;
+            PTRINT log = g_comm_handler_664520->log_160c;
             ((TLog5CA)sub_4378C0)(log, 6, "setInChatGroup(%d, TRUE) - %d, %d, %d, %d, %d", i,
                 g_game_6645c4->GetIndexed9C0_421A00(i - 1), team, g_game_6645c4->Get_422210(i), grp);
             g_chat_log_664524->SetChatTo_422D50(i, 1);
@@ -2448,7 +2449,7 @@ char TRIBE_World::Update_5CC990()
     int teamCount;
     float v;
     int sum;
-    int teamOf[9];
+    PTRINT teamOf[9];
     int counts[9];
     RGE_Player* teams[9][9];
 
@@ -2482,7 +2483,7 @@ char TRIBE_World::Update_5CC990()
                         teamOf[i] /= count;
                     }
                     RGE_Player* best = 0;
-                    int bestScore = -1;
+                    PTRINT bestScore = -1;
                     for (i = 1; i < player_count_48; i++) {
                         if (teamOf[i] > bestScore) {
                             best = players_4c[i];
@@ -2797,7 +2798,7 @@ void TRIBE_World::SendZoneScore_5CD6B0()
     default: rec.result_29 = 8; break;
     }
     rec.f34 = g_game_6645c4->Get924_421750();
-    g_game_6645c4->ReadSettings_5BAC30((int)&s);
+    g_game_6645c4->ReadSettings_5BAC30((PTRINT)&s);
     rec.b38 = s.f00;
     rec.b39 = s.f04;
     rec.b3c = s.f14;

@@ -5,6 +5,7 @@
 // +0xA1C is the sentinel of the unit-group list (TacticalAIGroup).
 // Shared by sim/C_vt629C5C.cpp, sim/C_vt629C38.cpp and sim/C_cluster_580060.cpp.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -47,7 +48,7 @@ public:
     char pad_50[0x68 - 0x50];
     T629C5CCmd* cmd_68;           // +0x68
     // This is the game world: 0x5EA420 looks an object up by id.
-    RGE_Action_Object* GetObject_5EA420(int id);
+    RGE_Action_Object* GetObject_5EA420(PTRINT id);
     int Difficulty_5EA3A0();
 };
 // Unit type (object +0x08) id.
@@ -520,7 +521,7 @@ public:
     void Rebalance_581070();
     void Rally_581F10();
     int Order_57BED0(int id, float x, float y, float range, int flag);
-    int Order_57D850(int id, float x, float y, int target, int owner, int a, int b, int c, int d, int e);
+    int Order_57D850(int id, float x, float y, int target, int owner, PTRINT a, int b, int c, int d, int e);
     int CountTraders_583510(int* out);
     void Garrison_583930();
     void Mark_580640(int id, char x, char y);

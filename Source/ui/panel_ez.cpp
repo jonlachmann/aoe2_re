@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x4A68A0, 0x4A68C0.
 
 // ---- from Source/ui/C_vt621F6C.cpp
+#include "ptrint.h"
 #include "C_vt621F6C.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -179,7 +180,7 @@ struct T4A23E0Parent {
     int height;  // +0x1C
 };
 
-extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
+extern PTRINT __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 extern int __cdecl sub_5FCD56(char* str, char* fmt, ...);
 extern int __cdecl sub_5FDCD4(char* path, int flags);
 
@@ -282,7 +283,7 @@ public:
     virtual void CreateEdit_130();
     virtual void CreateDropDown_134();
     virtual void Vt_78();
-    virtual int Dispatch_13c(int a1, int a2, int a3, int a4, int a5,
+    virtual int Dispatch_13c(int a1, PTRINT a2, PTRINT a3, int a4, int a5,
                             int a6, int a7, int a8);
 };
 
@@ -607,8 +608,8 @@ public:
     virtual void SetColors_67(int a1, int a2, int a3, int a4, int a5,
                               int a6, int a7);                // +0x10C
     T4A4600Txt();
-    int Setup_4BA190(void* a1, int a2, int x, int y, int w, int h, int* fonts,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
+    int Setup_4BA190(void* a1, PTRINT a2, int x, int y, int w, int h, int* fonts,
+                     PTRINT a8, PTRINT a9, int a10, int a11, int a12, int a13,
                      int a14, int a15, int a16);
     void SetAlign_4BB9E0(int a1, int a2);
     void M_4BBA20(int a1);
@@ -661,7 +662,7 @@ public:
     void SetDisplay_4B3760(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     void M_4B3740(int a1, int a2);
     void M_408050(int a1, int a2);
-    void M_409CB0(int a1, int a2, unsigned char a3);
+    void M_409CB0(PTRINT a1, int a2, unsigned char a3);
     void M_4B3830(int a1, int a2, int a3);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
@@ -673,12 +674,12 @@ public:
 class T4A4ED0Drop {
 public:
     T4A4ED0Drop();
-    int Setup_4B1390(void* a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    int Setup_4B1390(void* a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                      int a8, int a9, int x, int y, int w, int h, int a14,
                      int a15, int a16, int a17, int a18, int a19, int a20,
                      char** a21, int a22, int a23, int a24, int a25, int a26,
                      int a27, int a28, int a29);
-    void M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6);
+    void M_4B1E00(PTRINT a1, int a2, int a3, int a4, int a5, int a6);
     void SetColorScheme_4B1B80(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     void SetTextColors_4B1AB0(int a1, int a2);
     void Clear_4B2AD0();
@@ -731,7 +732,7 @@ public:
 };
 class T4A6160Dlg {
 public:
-    T4A6160Dlg(TEasy_Panel* parent, int a1, char* name, int a3, int a4, int a5); // 0x44B400
+    T4A6160Dlg(TEasy_Panel* parent, PTRINT a1, char* name, int a3, int a4, int a5); // 0x44B400
     char pad_00[0x914];
 };
 
@@ -837,7 +838,7 @@ TEasy_Panel* TEasy_Panel::D_4A23C0(int flags)
 // resolution background pairs, palette, cursor, the +0x460/+0x464 shade, the
 // two string tables, the scalars and six colour pairs, and apply them.
 MATCH_FUNC(0x4A23E0)
-int TEasy_Panel::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
+int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
                          int a6, int a7, int a8, int a9, int a10)
 {
     char label[256] = "";
@@ -947,10 +948,10 @@ int TEasy_Panel::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
     {
         SetInt_4A38F0(1);
         SetInt_4A3900(0);
-        if (*(int*)(((int)this->render_area_20) + 0x18) >= 0x400 &&
+        if (*(int*)(((PTRINT)this->render_area_20) + 0x18) >= 0x400 &&
             strcmpi_5FF460(bg2Pic, "none") != 0)
         {
-            if (*(int*)(((int)this->render_area_20) + 0x18) < 0x500)
+            if (*(int*)(((PTRINT)this->render_area_20) + 0x18) < 0x500)
             {
                 M_4A3430(bg2Pic, bg2PicId);
                 M_4A35A0(bg2Pal, bg2PalId);
@@ -1125,7 +1126,7 @@ void TEasy_Panel::SetupShadowArea_4A2D50(int force)
     if (bg_shape_480 == 0) {
         T4A2D50Sys** ps = (T4A2D50Sys**)&render_area_20->DrawSystem_0;
         (*ps)->flags_28 &= 1;
-        ((Sprintf3_4A2D50)sub_5FCE14)(name, "%s Shadow Panel", (int)name_1c);
+        ((Sprintf3_4A2D50)sub_5FCE14)(name, "%s Shadow Panel", (PTRINT)name_1c);
         bg_shape_480 = (T4A2F90Shape*)new TDrawArea(name, 0);
     }
     if (bg_shape_480 != 0) {
@@ -1137,7 +1138,7 @@ void TEasy_Panel::SetupShadowArea_4A2D50(int force)
             w = width_14;
         if (h > height_18)
             h = height_18;
-        if (((TDrawArea*)bg_shape_480)->Attach_45FB60(((int)render_area_20->DrawSystem_0), w, h, 0, 0) != 0) {
+        if (((TDrawArea*)bg_shape_480)->Attach_45FB60(((PTRINT)render_area_20->DrawSystem_0), w, h, 0, 0) != 0) {
             ((TDrawArea*)bg_shape_480)->Fill_460180(0, fill_color_468);
             if (((TDrawArea*)bg_shape_480)->Lock_45FD90("panel_ez::setup_shadow_area", 1) != 0) {
                 bg_pic_208->Draw_51EFF0((TDrawArea*)bg_shape_480, 0, 0, 0, 0);
@@ -1355,7 +1356,7 @@ int TEasy_Panel::M_4A3430(char* Str, int FileHandle)
         delete this->bg_pic_208;
         this->bg_pic_208 = 0;
     }
-    return ((int)this->bg_pic_208) != 0;
+    return ((PTRINT)this->bg_pic_208) != 0;
 }
 
 // 0x4A35A0 — sibling of 0x4A3430 for the +0x20C entry. Same release/load/build/
@@ -1391,7 +1392,7 @@ int TEasy_Panel::M_4A35A0(char* Str, int FileHandle)
         delete this->bg_pic_alt_20C;
         this->bg_pic_alt_20C = 0;
     }
-    return ((int)this->bg_pic_alt_20C) != 0;
+    return ((PTRINT)this->bg_pic_alt_20C) != 0;
 }
 
 MATCH_FUNC(0x4A3710)
@@ -1431,14 +1432,14 @@ int TEasy_Panel::M_4A3760(char* String1, int Delimiter)
         (String1 == 0 || *String1 == 0 ||
          strcmpi_5FF460(String1, g_str_none_653520) == 0))
         return 1;
-    int v = ((TPanelSystem*)0x66ea48)->GetPalette_49FB60(String1, Delimiter, 1);
+    PTRINT v = ((TPanelSystem*)0x66ea48)->GetPalette_49FB60(String1, Delimiter, 1);
     this->palette_210 = v;
     if (v != 0 && *(int*)((char*)this + 0x464) > 0)
     {
         if (g_iat_GetPaletteEntries_61C05C((void*)v, 0, 0x100, pPalEntries) != 0)
         {
             T4233E0_4233E0* obj =
-                new T4233E0_4233E0(((int)this->render_area_20),
+                new T4233E0_4233E0(((PTRINT)this->render_area_20),
                                    *(int*)((char*)this + 0x464), 0,
                                    (char*)pPalEntries);
             *(void**)&this->bg_remap_460 = obj;
@@ -1556,11 +1557,11 @@ void TEasy_Panel::LoadButtonShape_4A3A50(char* name, int id)
             sub_5FCE14(buf, "%s.shp", name);
         else
             sub_5FCE14(buf, "%s", name);
-        btn_shape_45C = (T4A3A50Shape*)(int)new T4A3A50Shape(buf, id);
+        btn_shape_45C = (T4A3A50Shape*)(PTRINT)new T4A3A50Shape(buf, id);
     }
     else if (id != -1)
     {
-        btn_shape_45C = (T4A3A50Shape*)(int)new T4A3A50Shape(g_str_empty_662BE0, id);
+        btn_shape_45C = (T4A3A50Shape*)(PTRINT)new T4A3A50Shape(g_str_empty_662BE0, id);
     }
     if (btn_shape_45C != 0 && btn_shape_45C->valid_14 == 0)
     {
@@ -1657,7 +1658,7 @@ int S4AGetBulk::Get_4A3D30()
 // buffers through 0x4A2140, then dispatch slot +0x108 (slot 66) with both
 // buffers following the first two arguments.
 MATCH_FUNC(0x4A3D40)
-void TEasy_Panel::CreateButtonFromIds_4A3D40(int a1, int a2, int a3, int a4, int a5,
+void TEasy_Panel::CreateButtonFromIds_4A3D40(int a1, int a2, int a3, int a4, PTRINT a5,
                                       int a6, int a7, int a8, int a9, int a10,
                                       int a11)
 {
@@ -1665,7 +1666,7 @@ void TEasy_Panel::CreateButtonFromIds_4A3D40(int a1, int a2, int a3, int a4, int
     char buf2[0x78];
     Hook_4A2140(a3, buf1, 0x78);
     Hook_4A2140(a4, buf2, 0x78);
-    CreateButton_108(a1, a2, (int)buf1, (int)buf2, a5, a6, a7, a8, a9, a10, a11);
+    CreateButton_108(a1, a2, (PTRINT)buf1, (PTRINT)buf2, a5, a6, a7, a8, a9, a10, a11);
 }
 
 // 0x4A3DE0 — panel_ez::create_button. Scale the design-space rectangle by the
@@ -1677,12 +1678,12 @@ void TEasy_Panel::CreateButtonFromIds_4A3D40(int a1, int a2, int a3, int a4, int
 // +0x330..+0x344 colour pairs. On failure set +0xDC and return 0. The two
 // Color_41F6A0 call sites are cross-jumped (push a9 / push 10).
 MATCH_FUNC(0x4A3DE0)
-int TEasy_Panel::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
-                                                int text, int text2, int x,
+int TEasy_Panel::CreateButton_4A3DE0(PTRINT parent, T4A3DE0Button** out,
+                                                PTRINT text, int text2, PTRINT x,
                                                 int y, int w, int h, int style,
                                                 int font, int id)
 {
-    int fontObj = 0;
+    PTRINT fontObj = 0;
     int sx = x * width_14 / design_w_F8;
     int sy = y * height_18 / design_h_FC;
     int sw = w * width_14 / design_w_F8;
@@ -1729,7 +1730,7 @@ MATCH_FUNC(0x4A4010)
 int TEasy_Panel::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, int y,
                                      int w, int h, int font, int a8)
 {
-    int fnt = 0;
+    PTRINT fnt = 0;
     int sx = width_14 * x / design_w_F8;
     int sy = height_18 * y / design_h_FC;
     int sw = width_14 * w / design_w_F8;
@@ -1747,14 +1748,14 @@ int TEasy_Panel::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, in
         (*out)->Sound_4B0EA0(font);
         (*out)->SetMultiState_4AF490(2);
         T4A3DE0Color* f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(0);
-        (*out)->Setup_4AF3A0((int)g_str_x_64DB20, f->c0, f->c1, f->c2, -1, -1);
-        (*out)->SetText_4AF510_4AF510(1, (int)g_str_empty_653680);
+        (*out)->Setup_4AF3A0((PTRINT)g_str_x_64DB20, f->c0, f->c1, f->c2, -1, -1);
+        (*out)->SetText_4AF510_4AF510(1, (PTRINT)g_str_empty_653680);
         (*out)->SetInt_5AED50(3);
         if (btn_shape_45C)
         {
             (*out)->SetInt_5AED50(6);
-            (*out)->SetShape_4AF4D0(0, (int)btn_shape_45C, 0);
-            (*out)->SetShape_4AF4D0(1, (int)btn_shape_45C, 2);
+            (*out)->SetShape_4AF4D0(0, (PTRINT)btn_shape_45C, 0);
+            (*out)->SetShape_4AF4D0(1, (PTRINT)btn_shape_45C, 2);
         }
         if (draw_fill_320)
             (*out)->SetBevel_4AF930(4, bevel_colors_328[0], bevel_colors_328[1],
@@ -1776,7 +1777,7 @@ MATCH_FUNC(0x4A4270)
 int TEasy_Panel::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, int y,
                                      int w, int h, int font, int a8)
 {
-    int fnt = 0;
+    PTRINT fnt = 0;
     int sx = width_14 * x / design_w_F8;
     int sy = height_18 * y / design_h_FC;
     int sw = width_14 * w / design_w_F8;
@@ -1795,15 +1796,15 @@ int TEasy_Panel::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, in
         if (btn_shape_45C)
         {
             (*out)->SetInt_5AED50(6);
-            (*out)->SetShape_4AF4D0(0, (int)btn_shape_45C, 4);
-            (*out)->SetShape_4AF4D0(1, (int)btn_shape_45C, 6);
+            (*out)->SetShape_4AF4D0(0, (PTRINT)btn_shape_45C, 4);
+            (*out)->SetShape_4AF4D0(1, (PTRINT)btn_shape_45C, 6);
         }
         else
         {
             (*out)->SetInt_5AED50(3);
             T4A3DE0Color* f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(0);
-            (*out)->Setup_4AF3A0((int)g_str_x_64DB20, f->c0, f->c1, f->c2, -1, -1);
-            (*out)->SetText_4AF510_4AF510(1, (int)g_str_empty_653680);
+            (*out)->Setup_4AF3A0((PTRINT)g_str_x_64DB20, f->c0, f->c1, f->c2, -1, -1);
+            (*out)->SetText_4AF510_4AF510(1, (PTRINT)g_str_empty_653680);
         }
         if (draw_fill_320)
             (*out)->SetBevel_4AF930(4, bevel_colors_328[0], bevel_colors_328[1],
@@ -1829,7 +1830,7 @@ int TEasy_Panel::CreateTextFromId_4A44D0(int a1, void* out, int id, int a4, int 
 #ifndef MATCHED_NATIVE
     char buf[0x200];
     Hook_4A2140(id, buf, 0x200);
-    return CreateText_11C(a1, (int)out, (int)buf, a4, a5, a6, a7, a8, a9, a10, a11,
+    return CreateText_11C(a1, (PTRINT)out, (PTRINT)buf, a4, a5, a6, a7, a8, a9, a10, a11,
                    a12, a13);
 #else
     return 0;
@@ -1846,7 +1847,7 @@ void TEasy_Panel::M_4A4570(int a1, int a2, int a3, int a4, int a5,
 {
     char buf[0x200];
     Hook_4A2140(a3, buf, 0x200);
-    slot_74(a1, a2, (int)buf, a4, a5, a6, a7, a8, a9, a10, a11);
+    slot_74(a1, a2, (PTRINT)buf, a4, a5, a6, a7, a8, a9, a10, a11);
 }
 
 // 0x4A4600 — create a text panel: resolve the four a8[] font slots through
@@ -2096,7 +2097,7 @@ int TEasy_Panel::CreateEdit_4A4CE0(int a1, T4A4CE0Edit** out, int a3,
 // 0x4B1390 with the font a9, then apply the +0x45C shape, +0x328 bevel and
 // +0x330..+0x33C colours to it and its two children, clear and activate it.
 MATCH_FUNC(0x4A4ED0)
-int TEasy_Panel::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4, int x,
+int TEasy_Panel::CreateDropDown_4A4ED0(PTRINT a1, T4A4ED0Drop** out, int a3, int a4, int x,
                          int y, int w, int h, int font)
 {
     int sx = width_14 * x / design_w_F8;
@@ -2131,7 +2132,7 @@ int TEasy_Panel::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4
                                      lw, lh, list, 1, ih, 0, 0, 0, 0, ih, ih))
             {
                 if (btn_shape_45C)
-                    (*out)->M_4B1E00((int)btn_shape_45C, 0xe, -1, 8, 10, 12);
+                    (*out)->M_4B1E00((PTRINT)btn_shape_45C, 0xe, -1, 8, 10, 12);
                 if (draw_fill_320)
                     (*out)->SetColorScheme_4B1B80(3, bevel_colors_328[0], bevel_colors_328[1],
                                      bevel_colors_328[2], bevel_colors_328[3],
@@ -2240,7 +2241,7 @@ int TEasy_Panel::CreateScrollbar_4A5480(int a1, T4A5480Scroll** out,
     if (owner)
         owner->SetScrollbar_4BA530(*out, 0);
     if (btn_shape_45C)
-        (*out)->SetFrames_4B8C30((int)btn_shape_45C, -1, 8, 10, 12);
+        (*out)->SetFrames_4B8C30((PTRINT)btn_shape_45C, -1, 8, 10, 12);
     if (draw_fill_320)
         (*out)->SetBevel_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
@@ -2251,7 +2252,7 @@ MATCH_FUNC(0x4A55F0)
 int TEasy_Panel::M_4A55F0(void* out, void* list, int w)
 {
     int sub = *(int*)((char*)list + 0x40);
-    if (((S4A55F0*)this)->Dispatch_13c(sub, (int)out, (int)list, 0, 0, 0, w, 0) == 0)
+    if (((S4A55F0*)this)->Dispatch_13c(sub, (PTRINT)out, (PTRINT)list, 0, 0, 0, w, 0) == 0)
         return 0;
     ((T4BA530_4A55F0*)list)->SetScrollbar_4BA530(*(int*)out, 1);
     return 1;
@@ -2276,7 +2277,7 @@ int TEasy_Panel::CreateScrollbar_4A5640(int a1, T4A5640Scroll** out, int a3,
                               a5, 1, 0))
         return 0;
     if (btn_shape_45C)
-        (*out)->SetFrames_4B8C30((int)btn_shape_45C, -1, 8, 10, 12);
+        (*out)->SetFrames_4B8C30((PTRINT)btn_shape_45C, -1, 8, 10, 12);
     if (draw_fill_320)
         (*out)->SetBevel_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
@@ -2299,7 +2300,7 @@ int TEasy_Panel::CreateScrollbar_4A57B0(int a1, T4A57B0Scroll** out, int a3, int
                               a5, 1, 0))
         return 0;
     if (btn_shape_45C)
-        (*out)->SetFrames_4B8C30((int)btn_shape_45C, -1, 8, 10, 12);
+        (*out)->SetFrames_4B8C30((PTRINT)btn_shape_45C, -1, 8, 10, 12);
     if (draw_fill_320)
         (*out)->SetBevel_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
@@ -2386,7 +2387,7 @@ void* T4A5C10::Other_4A5C10(int a2)
         if (*(unsigned char*)(self + 0x214) != 0
             || *(int*)(self + 0x318) >= 0)
         {
-            int v3 = ((int)g_game_6645c4->mousePtr_1E8);
+            PTRINT v3 = ((PTRINT)g_game_6645c4->mousePtr_1E8);
             if (v3 != 0)
                 ((T48A8C0Call*)(size_t)v3)->LoadCursors_48A8C0(
                     (self + 0x214), *(int*)(self + 0x318), 0);
@@ -2417,7 +2418,7 @@ void* T4A5C10::Other_4A5C10(int a2)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A5CE0)
-void TEasy_Panel::MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5)
+void TEasy_Panel::MessageBoxId_4A5CE0(int text, PTRINT a2, int a3, int a4, int a5)
 {
     char buf[0x200];
     Hook_4A2140(text, buf, 0x200);
@@ -2428,7 +2429,7 @@ void TEasy_Panel::MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4A5D40)
-void TEasy_Panel::MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5)
+void TEasy_Panel::MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5)
 {
     char name[0x100];
     if (a2 && *(char*)a2)
@@ -2504,7 +2505,7 @@ int TEasy_Panel::YesNoCancel_4A6090(char* text, char* name, int w, int h)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A6160)
-void TEasy_Panel::M_4A6160(int a1, char* a2, int a3, int a4, int a5)
+void TEasy_Panel::M_4A6160(PTRINT a1, char* a2, int a3, int a4, int a5)
 {
     if (a2 && *a2)
         new T4A6160Dlg(this, a1, a2, a3, a4, a5);
@@ -2516,7 +2517,7 @@ MATCH_FUNC(0x4A61E0)
 void TEasy_Panel::BusyOn_4A61E0()
 {
     *((unsigned char*)this + 0x470) = 1;
-    g_game_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f8b));
+    g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f8b));
     g_game_6645c4->SetCursor_41FAA0(6);
     *(int*)((char*)this + 0x488) = g_game_6645c4->mousePtr_1E8->GetHotRect_48A860();
     g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(0);
@@ -2528,7 +2529,7 @@ MATCH_FUNC(0x4A6240)
 void TEasy_Panel::BusyOff_4A6240()
 {
     *((unsigned char*)this + 0x470) = 0;
-    g_game_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
+    g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f00));
     g_game_6645c4->SetCursor_41FAA0(0);
     g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(*(int*)((char*)this + 0x488));
 }
@@ -2548,13 +2549,13 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
     p = buf;
     if (*((unsigned char*)this + 0x470) == 1) {
         *((unsigned char*)this + 0x470) = 0;
-        g_game_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
+        g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f00));
         g_game_6645c4->SetCursor_41FAA0(0);
         (*(T4A62901E8**)((char*)g_game_6645c4 + 0x1e8))
             ->SetInt_48A850(*(int*)((char*)this + 0x488));
         if (a1 == 1) {
             if (this->HelpAt_DC(&p, &n, a2, a3))
-                M_4A6160((int)this->name_1c, buf, n, a2, a3);
+                M_4A6160((PTRINT)this->name_1c, buf, n, a2, a3);
         }
         return 1;
     }

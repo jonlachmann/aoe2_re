@@ -4,6 +4,7 @@
 // vtable, then tail-jumps into 0x409630. That target is a placeholder until its
 // own class TU carries the body.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/T409630.hpp"
@@ -30,7 +31,7 @@ public:
     int MoveTo_54BE20(U6291ACObj* o, float x, float y, float z);   // 0x54BE20 slot +0x30
     int Work_54BEB0(U6291ACObj* o, float x, float y, float z);   // 0x54BEB0 slot +0x34
     TRIBE_Action_Trade* D_54B0D0(int flags);   // 0x54B0D0 scalar deleting dtor
-    TRIBE_Action_Trade* Init_54B1A0(int a1, int a2, float a3, float a4, float a5);
+    TRIBE_Action_Trade* Init_54B1A0(int a1, PTRINT a2, float a3, float a4, float a5);
     int Get_54BDB0();
     int Get_54BDE0();
 };

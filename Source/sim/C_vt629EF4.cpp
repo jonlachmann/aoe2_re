@@ -7,6 +7,7 @@
 //    first one VC6 duplicates the EH epilogue into each +0x169 branch), which
 //    is why both classes share this file.
 // VC6-only views; the unit at +0x04 is the authoritative RGE_Action_Object.
+#include "ptrint.h"
 #include "C_vt62A544.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt629EF4.hpp"
@@ -31,7 +32,7 @@ public:
 // 0x584580 — constructor: no type table (+0x169 = 0), home point = the
 // unit's position (+0x38/+0x3C/+0x40) at +0x1A0.
 MATCH_FUNC(0x584580)
-C_vt629EF4_584580::C_vt629EF4_584580(RGE_Action_Object* unit, int b) : C_cluster_411D20((int)unit, b)
+C_vt629EF4_584580::C_vt629EF4_584580(RGE_Action_Object* unit, int b) : C_cluster_411D20((PTRINT)unit, b)
 {
     f169 = 0;
     *(float*)&f1a0 = unit->world_x_38;
@@ -118,7 +119,7 @@ public:
 // owner whose 0x48F970 flag is 1), 1.5 s period; +0x169 from the unit
 // type (2: class 0x2F not 0x222, 3: id 0x20F/0x210, else type +0x1B1).
 MATCH_FUNC(0x5876D0)
-C_vt62A544_5876D0::C_vt62A544_5876D0(T62A544Unit* unit, int b) : C_cluster_411D20((int)unit, b)
+C_vt62A544_5876D0::C_vt62A544_5876D0(T62A544Unit* unit, int b) : C_cluster_411D20((PTRINT)unit, b)
 {
     if (unit->owner_0c->F_48F970() == 1)
         count_164 = 0x27;

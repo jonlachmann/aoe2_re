@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_cluster_473C10.cpp
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -18,7 +19,7 @@
 // 0x597CE0.
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
 typedef int (__cdecl* TMasterScanF1)(void* f, char* fmt, float* a);
 typedef int (__cdecl* TMasterScan8)(void* f, char* fmt, short*, short*, float*, short*, short*, short*, float*, short*);
@@ -285,7 +286,7 @@ TMasterRead60_476C20::TMasterRead60_476C20(void* f, int a2, int a3, int a4, int 
 #ifndef MATCHED_NATIVE
 // 0x476CA0 — type-60 table-load ctor (vtable 0x621028).
 MATCH_FUNC(0x476CA0)
-TMasterTbl60_476CA0::TMasterTbl60_476CA0(int fd, void** tbl, int a3, int a4, int ld)
+TMasterTbl60_476CA0::TMasterTbl60_476CA0(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase50(fd, tbl, a3, a4)
 {
     *(int*)this = 0x621028;
@@ -344,7 +345,7 @@ int RGE_Master_Missile_Object::Read_476E20(void* f, int a2, int a3, int a4)
 // 0x476EC0 — table-load the type-60 record: base load, then copy the type-60
 // fields from the same-id record in tbl (if any) and read byte +0x16d.
 MATCH_FUNC(0x476EC0)
-int RGE_Master_Missile_Object::Load_476EC0(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Missile_Object::Load_476EC0(int fd, void** tbl, PTRINT a3, PTRINT a4)
 {
     Load_475720(fd, tbl, a3, a4);
     RGE_Master_Missile_Object* src = (RGE_Master_Missile_Object*)tbl[copy_id_12];

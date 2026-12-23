@@ -3,6 +3,7 @@
 // helpers run 0x505xxx..0x519xxx (callers pass the screen as ecx). Fields
 // are added at their offsets as bodies match.
 #pragma once
+#include "ptrint.h"
 #include "ui/C_vt622060.hpp"
 #include "app/C_vt61DF78.hpp"     // T41F840Player
 #include "ui/C_vt6258F8.hpp"       // TDropDownPanel drop-down list
@@ -355,9 +356,9 @@ public:
     int ExportStrings_51A2E0();               // 0x51A2E0 export the scenario string table
     int DumpTriggers_519B40();               // 0x519B40 debug dump of the trigger texts
     void Layout_511830();         // 0x511830 lay out the controls
-    int Notify_50A8A0(TPanel* who, int code, int id1, int id2); // vtable +0xC4 (slot_49) override
+    int Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id2); // vtable +0xC4 (slot_49) override
     // Tab/button handlers called by Notify_50A8A0 (bodies not reconstructed).
-    void M_408650(int type);      // 0x408650 (empty, folded)
+    void M_408650(PTRINT type);      // 0x408650 (empty, folded)
     void BusyOn_4A61E0();
     void M_506210();
     void M_507F10(int tab);

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_cluster_41A150.cpp, Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/free_app.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61DA40.cpp
+#include "ptrint.h"
 #include "app/C_vt61CE24.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61DA40.hpp"
@@ -16,14 +17,14 @@ extern float g_flt_flt_max_61dd2c;
 // deleting-dtor COMDAT shares the _419FA0 suffix.
 class B419FA0 {
 public:
-    B419FA0(int a1, int a2, int a3, int a4, int a5, int a6);   // 0x526890
+    B419FA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);   // 0x526890
     ~B419FA0();
     virtual void V0();
 };
 class T_419FA0 : public B419FA0 {
 public:
-    T_419FA0(int a1, int a2, int a3, int a4, int a5, int a6);
-    void Init_41A210(int a1, int a2, int a3, int a4, int a5);
+    T_419FA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
+    void Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
 #endif
 
@@ -56,9 +57,9 @@ public:
     virtual void V_00(); virtual void V_04();
     virtual void Set_08(float a, float b);
     virtual void V_0C(); virtual void V_10(); virtual void V_14();
-    virtual unsigned char Test_18(int id);
+    virtual unsigned char Test_18(PTRINT id);
     virtual void V_1C(); virtual void V_20(); virtual void V_24();
-    virtual unsigned char Test_28(int id);
+    virtual unsigned char Test_28(PTRINT id);
 };
 struct C_vt61DA40_UpdOwner {
     char pad_00[0x18];
@@ -393,7 +394,7 @@ class TRIBE_Combat_Object;
 
 // 0x41A3B0 — helper call then three-argument call on the subobject at +0xa4.
 #include "sim/C_vt627094.hpp"
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 
 #pragma intrinsic(memset, strcpy)
 
@@ -402,7 +403,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #pragma function(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x419FA0)
-T_419FA0::T_419FA0(int a1, int a2, int a3, int a4, int a5, int a6)
+T_419FA0::T_419FA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     : B419FA0(a1, a2, a3, a4, a5, 0)
 {
     if (a6)
@@ -432,10 +433,10 @@ bool RGE_Animated_Object::M_41A050(int a, int b, int c, int d)
 }
 
 MATCH_FUNC(0x41A060)
-int RGE_Animated_Object::Get_41A060(int a, int b, int c, int d)
+PTRINT RGE_Animated_Object::Get_41A060(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
-    return ((int)this->master_08);
+    return ((PTRINT)this->master_08);
 }
 
 MATCH_FUNC(0x41A070)
@@ -528,7 +529,7 @@ void RGE_Animated_Object::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
 #endif
 
 MATCH_FUNC(0x41A210)
-int RGE_Animated_Object::Init_41A210(int a1, int a2, int a3, int a4, int a5)
+int RGE_Animated_Object::Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
     Init_526E10(a1, a2, a3, a4, a5);
@@ -538,7 +539,7 @@ int RGE_Animated_Object::Init_41A210(int a1, int a2, int a3, int a4, int a5)
     if (!sprite_list_18) {
         sprite_list_18 = (C_vt61DA40_UpdTgt*)((RGE_Static_Object*)this)->NewSprite_238();
         sprite_10 = 0;
-        ((RGE_Static_Object*)this)->SetGraphic_52A380(((int)((RGE_Animated_Object*)master_08)->sprite_list_18));
+        ((RGE_Static_Object*)this)->SetGraphic_52A380(((PTRINT)((RGE_Animated_Object*)master_08)->sprite_list_18));
     }
 #endif
     return 1;
@@ -562,7 +563,7 @@ unsigned char RGE_Animated_Object::Update_41A2C0()
     unsigned char r = Update_529640();
     switch (state_48) {
     case 4:
-        if (!sprite_list_18->Test_18((int)sprite_10)) {
+        if (!sprite_list_18->Test_18((PTRINT)sprite_10)) {
             state_48 = 5;
             field_a4 = 0;
         }
@@ -576,13 +577,13 @@ unsigned char RGE_Animated_Object::Update_41A2C0()
     }
     sprite_list_18->Set_08(((C_vt61DA40_UpdOuter*)owner_0c)->field_8c->field_a8, field_a4);
     if (master_08->id_1c) {
-        if ((int)sprite_10 == master_08->id_18) {
-            if (sprite_list_18->Test_28((int)sprite_10) && rand_5FCA45() > 0x3fff) {
+        if ((PTRINT)sprite_10 == master_08->id_18) {
+            if (sprite_list_18->Test_28((PTRINT)sprite_10) && rand_5FCA45() > 0x3fff) {
                 ((C_vt61DA40_Upd*)this)->Target_40(master_08->id_1c);
                 return r;
             }
-        } else if ((int)sprite_10 == master_08->id_1c) {
-            if (sprite_list_18->Test_28((int)sprite_10) && rand_5FCA45() > 0x3fff)
+        } else if ((PTRINT)sprite_10 == master_08->id_1c) {
+            if (sprite_list_18->Test_28((PTRINT)sprite_10) && rand_5FCA45() > 0x3fff)
                 ((C_vt61DA40_Upd*)this)->Target_40(master_08->id_18);
         }
     }
@@ -600,7 +601,7 @@ void RGE_Animated_Object::Save_41A3B0(int a1)
 }
 
 MATCH_FUNC(0x41A3E0)
-void RGE_Animated_Object::SetType_41A3E0(int a1)
+void RGE_Animated_Object::SetType_41A3E0(PTRINT a1)
 {
     ((RGE_Static_Object*)this)->SetType_52A7A0((RGE_Master_Static_Object*)a1);
 }

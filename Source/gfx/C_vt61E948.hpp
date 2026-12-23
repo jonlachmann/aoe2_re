@@ -2,6 +2,7 @@
 // live in gfx/C_vt61E948.cpp; the raw vtbl_00 int keeps the guest layout
 // natively (no real vptr).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -24,15 +25,15 @@ public:
     char probe_path[0xc68 - 0xbe8];   // +0xBE8 formatted probe path
     char probe_name[0xce8 - 0xc68];   // +0xC68 probe name
     void* file_ce8;              // +0xCE8 probe file handle
-    int* M_440F70(int a1);        // 0x440F70 called with this in ecx (thiscall
+    int* M_440F70(PTRINT a1);        // 0x440F70 called with this in ecx (thiscall
                                   // shape) although the callee ignores ecx
     TDebugLog* Init_440A90();
     void SetToFile_440B40(int a1);
     void SetToOutput_440B80(int a1);
-    void SetTimestamp_440BC0(int a1);
-    void SetDateTime_440C00(int a1);
-    void SetFlush_440CC0(int a1);
-    void SetSequence_440D00(int a1);
+    void SetTimestamp_440BC0(PTRINT a1);
+    void SetDateTime_440C00(PTRINT a1);
+    void SetFlush_440CC0(PTRINT a1);
+    void SetSequence_440D00(PTRINT a1);
     void Open_440D40(char* a1, int a2);
     void LogTime_440C40();
     void Close_440F00();

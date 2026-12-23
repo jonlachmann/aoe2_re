@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/game/C_global_6645C4.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/game/C_global_6645C4.cpp
+#include "ptrint.h"
 #include "C_global_6645C4.hpp"
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -14,7 +15,7 @@
 // 0x539B00 — size the 14-row grid (0x4732B0 / 0x473200 per-row capacity),
 // set each row's id (0x4E20.., 0x473110), then fill it (0x53A1C0, 0x539C80).
 MATCH_FUNC(0x539B00)
-void THotkeyTable::InitHotkeys_539B00(int a1)
+void THotkeyTable::InitHotkeys_539B00(PTRINT a1)
 {
     InitGroups_4732B0(14);
     AddRow_473200(0, 0xf);
@@ -181,7 +182,7 @@ void THotkeyTable::SetDefaultHotkeys_539C80()
 }
 
 MATCH_FUNC(0x53A1C0)
-void THotkeyTable::M_53A1C0(int unused)
+void THotkeyTable::M_53A1C0(PTRINT unused)
 {
     SetCellId_4730D0(1, 0x14, 0x4a39);
     SetCellId_4730D0(1, 0x15, 0x4a3c);

@@ -1,5 +1,6 @@
 // TRIBE_Screen_Load_Saved_Game — panel_ez screen with vtable 0x625008 (87 slots). Deleting dtor
 // 0x4EAE50 (slot 0) runs the dtor body 0x4EAE70.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt625008.hpp"
@@ -19,7 +20,7 @@ class TScr4EAB30 {               // local view kept: real screen base ctor/dtor 
 public:
     TScr4EAB30(char* name);
     ~TScr4EAB30();
-    int M_4B9B60(int dd, char* name, int id, int a4);
+    int M_4B9B60(PTRINT dd, char* name, int id, int a4);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
@@ -27,7 +28,7 @@ public:
     int M_4A4570(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
-    int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    int M_4A3D40(void* parent, void* out, int a3, int a4, PTRINT a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
@@ -61,7 +62,7 @@ C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
     delete_btn_7fc = 0;
     if (g_game_6645c4->gameMode_1D8 == 2)
         g_game_6645c4->M_421A50();
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         error_dc = 1;
         return;
@@ -194,7 +195,7 @@ void TRIBE_Screen_Load_Saved_Game::Fill_4EAF20()
             n = strlen(fd.name) - 4;
             strncpy_5FCB40(name, fd.name, n);
             name[n] = 0;
-            list_7ec->AddLine_4BCF90((int)name, 0, 0);
+            list_7ec->AddLine_4BCF90((PTRINT)name, 0, 0);
         } while (findnext_5FEBDF(h, &fd) != -1);
     }
     ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.mgl", g_game_6645c4->progInfo_24->dir_b3a);
@@ -204,7 +205,7 @@ void TRIBE_Screen_Load_Saved_Game::Fill_4EAF20()
             n = strlen(fd.name) - 4;
             strncpy_5FCB40(name, fd.name, n);
             name[n] = 0;
-            list_7ec->AddLine_4BCF90((int)name, 1, 0);
+            list_7ec->AddLine_4BCF90((PTRINT)name, 1, 0);
         } while (findnext_5FEBDF(h, &fd) != -1);
     }
 }

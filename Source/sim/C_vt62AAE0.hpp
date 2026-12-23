@@ -5,6 +5,7 @@
 // 0x58Dxxx-0x58Exxx methods build packets (kind byte at +0, calloc 0x5F8FF0).
 // Guest-layout view.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "guest_ptr.hpp"
@@ -15,7 +16,7 @@ class T62AAE0Player { public: void AddCosts_5A3780(int id, int tech); };
 // +0x220 order pending
 class T62AAE0World {
 public:
-    TRIBE_Building_Object* Get_5EA420(int id);
+    TRIBE_Building_Object* Get_5EA420(PTRINT id);
     char pad_00[0x4c];
     GPTR(GPTR(T62AAE0Player)) players_4c;  // +0x4C
 };
@@ -149,7 +150,7 @@ public:
     void M_58E990(T62AAE0XObj* o);
     void SendTownBell_58E9D0(T62AAE0XObj* o, char c);
     void SendBackToWork_58EA20(T62AAE0XObj* o);
-    TRIBE_Command* Init_58AA50(int a1, int a2);
+    TRIBE_Command* Init_58AA50(PTRINT a1, PTRINT a2);
     void DoWall_58B360(T58B360Cmd* c);   // 0x58B360 command 105: build a line of walls
     void Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0, int y0, int x1, int y1,
                      T62AAE0XObj** out);   // 0x58B5F0

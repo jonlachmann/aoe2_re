@@ -5,6 +5,7 @@
 // minimap state: eight scratch dwords, the +0x1C3C paint switch, a region
 // result, the owned 12-byte +0x1C44 object and the owned +0x1C48 entry array.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_cluster_4BF6B0.hpp"
@@ -55,7 +56,7 @@ public:
     int count_04;                // +0x04
     S4C3Map* map_08;             // +0x08
     S4C3Owner(S4C3Map* map);     // 0x4872D0
-    void Init_4873F0(int a);     // 0x4873F0
+    void Init_4873F0(PTRINT a);     // 0x4873F0
     void D_4872F0();
 };
 
@@ -87,7 +88,7 @@ public:
     int entry_count_1c18;              // +0x1C18 entry count
     int a_1c1c[8];               // +0x1C1C..+0x1C3C cleared by 4C3C20
     unsigned char paint_1c3c;     // +0x1C3C paint switch
-    int region_1c40;              // +0x1C40 region result from 5EC5D0
+    PTRINT region_1c40;              // +0x1C40 region result from 5EC5D0
     S4C3Owner* obj_1c44;         // +0x1C44 owner object (ctor 4872D0)
     S4C3OwnerArray* array_1c48;  // +0x1C48 owned entry array
 

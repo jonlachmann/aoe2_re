@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt628D40.cpp
 // TRIBE_Action_Off_Map_Trade — see C_vt628D40.hpp.
+#include "ptrint.h"
 #include "C_vt628D40.hpp"
 
 // 0x547830 — ctor from a saved game (file, unit): base action 0x4095A0,
@@ -30,7 +31,7 @@ public:
 // 0x5478B0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628D40f;
 
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 #include "app/C_vt61CAB4.hpp"
 
@@ -70,13 +71,13 @@ public:
 #include "sim/C_vt627094.hpp"   // folded: T547980Obj
 class T547980Move {
 public:
-    T547980Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, int a4);   // 0x407460 move to an object (any object)
+    T547980Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);   // 0x407460 move to an object (any object)
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T547980Move3 {
 public:
-    T547980Move3(RGE_Action_Object* unit, float x, float y, float z, float range, int a6);
+    T547980Move3(RGE_Action_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -165,7 +166,7 @@ void TRIBE_Action_Off_Map_Trade::Activate_547930(char a)
         actor_08->attribute_amount_held_44 = 0.0f;
     }
     if (a) {
-        if (((int)this->target2_14))
+        if (((PTRINT)this->target2_14))
             SetState_4015F0(8);
         else
             SetState_4015F0(2);
@@ -287,21 +288,21 @@ bool RGE_Animated_Object::M_547EE0()
 }
 
 MATCH_FUNC(0x547EF0)
-int TRIBE_Action_Off_Map_Trade::Value_547EF0()
+PTRINT TRIBE_Action_Off_Map_Trade::Value_547EF0()
 {
     RGE_Task* t = task_30;
-    if (t->resIn_14 != -1 && ((RGE_Static_Object*)actor_08)->attribute_type_held_4c == t->resIn_14 && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
-        return ((int)t->carryGfx_40);
-    return ((int)t->moveGfx_34);
+    if (t->resIn_14 != -1 && ((RGE_Static_Object*)actor_08)->attribute_type_held_4c == t->resIn_14 && (int)actor_08->attribute_amount_held_44 > 0 && ((PTRINT)t->carryGfx_40))
+        return ((PTRINT)t->carryGfx_40);
+    return ((PTRINT)t->moveGfx_34);
 }
 
 MATCH_FUNC(0x547F20)
-int TRIBE_Action_Off_Map_Trade::Value_547F20()
+PTRINT TRIBE_Action_Off_Map_Trade::Value_547F20()
 {
     RGE_Task* t = task_30;
-    if (t->resIn_14 != -1 && t->resIn_14 == ((RGE_Static_Object*)actor_08)->attribute_type_held_4c && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
-        return ((int)t->carryGfx_40);
-    return ((int)(RGE_Sprite*)actor_08->master_08->standing_graphic_18);
+    if (t->resIn_14 != -1 && t->resIn_14 == ((RGE_Static_Object*)actor_08)->attribute_type_held_4c && (int)actor_08->attribute_amount_held_44 > 0 && ((PTRINT)t->carryGfx_40))
+        return ((PTRINT)t->carryGfx_40);
+    return ((PTRINT)(RGE_Sprite*)actor_08->master_08->standing_graphic_18);
 }
 
 MATCH_FUNC(0x547F60)

@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x5DCC30.
 
 // ---- from Source/sim/C_cluster_522D20.cpp
+#include "ptrint.h"
 #include "C_cluster_522D20.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -36,7 +37,7 @@ TDrawList5DC* TDrawList5DC::Init_5DC3F0(int a1, int a2, int a3, int a4, int a5, 
     nlayers = a6;
     Prep_5DC550(0, a6);
     buckets = (TDrawNode5DC**)calloc_5F8FF0(nbuckets, 4);
-    arr_5c = (int*)calloc_5F8FF0(nlayers + 1, 4);
+    arr_5c = (PTRINT*)calloc_5F8FF0(nlayers + 1, 4);
     arr_60 = (int*)calloc_5F8FF0(nlayers + 1, 4);
     cap = 100;
     count = 0;
@@ -167,14 +168,14 @@ void TDrawList5DC::SetClip_5DC6A0(int l, int t, int r, int b)
 // one-shot +0x78 rect when set, else the frame box), and, when 0x772214 is
 // set, also push it onto the growable +0x6C list (grown by 100).
 MATCH_FUNC(0x5DC6D0)
-void TDrawList5DC::Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y, int flags,
+void TDrawList5DC::Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, PTRINT y, int flags,
                               int color, int a8, int a9, int a10, void* shape, int frame)
 {
     int idx = base + a3;
     if (a9 > lay_max || a9 < lay_min)
         return;
     int x2 = row->hx18 + x;
-    int y2 = row->hy1c + y;
+    PTRINT y2 = row->hy1c + y;
     if (x > clip_r || x + row->w10 - 1 < clip_l || y > clip_b || row->h14 + y - 1 < clip_t)
         return;
     if (idx < 0 || idx >= nbuckets)
@@ -377,8 +378,8 @@ void TDrawList5DC::Scroll_5DCA40(int dx, int dy)
 MATCH_FUNC(0x5DCBB0)
 void TDrawList5DC::Clear_5DCBB0()
 {
-    memset(buckets, 0, nbuckets * 4);
-    memset(arr_5c, 0, (nlayers + 1) * 4);
+    memset(buckets, 0, nbuckets * sizeof(void*));
+    memset(arr_5c, 0, (nlayers + 1) * sizeof(void*));
     memset(arr_60, 0, (nlayers + 1) * 4);
     field_10 = 0;
     field_14 = 0;

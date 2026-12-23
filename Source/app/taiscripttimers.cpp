@@ -1,10 +1,11 @@
 // TAIScriptTimers — the AI timer table (methods 0x411A40..0x411B40), moved out of
 // free_app.cpp. Layout and notes: app/S411A40.hpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "app/S411A40.hpp"
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 
 // 0x411A40 — ctor: the world in +0x00, all 80 timers off.
 MATCH_FUNC(0x411A40)

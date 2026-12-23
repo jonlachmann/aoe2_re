@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/gfx/C_cluster_46A700.cpp, Source/gfx/C_vt620A64.cpp, Source/ui/C_cluster_489C60.cpp, Source/ui/C_vt6218FC.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/gfx/C_cluster_46A700.cpp
+#include "ptrint.h"
 #include "gfx/C_cluster_46A700.hpp"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
@@ -15,7 +16,7 @@
 static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
 extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;                     // data file version
@@ -115,7 +116,7 @@ extern int g_path_cost_table_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_galloc_buf_66db6c;
+extern PTRINT g_galloc_buf_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -311,7 +312,7 @@ extern unsigned int g_group_flag_bit2_620960;
 #include "sim/C_vt627094.hpp"   // folded: T472970Unit, TUGNear_46FE80, TUnitSpeed
 
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, int a3, int a4, int target,
-                              int* ids, int nids, int a8, int a9, TWorldPath* path, int a11,
+                              int* ids, int nids, int a8, int a9, TWorldPath* path, PTRINT a11,
                               int a12, int a13);
 extern int g_order_pair_ids_66c9b8[2];
 
@@ -817,11 +818,11 @@ int RGE_Unit_Group::PathDone_488800()
 }
 
 MATCH_FUNC(0x488850)
-int RGE_Unit_Group::Tick_488850(int a, int b)
+int RGE_Unit_Group::Tick_488850(int a, PTRINT b)
 {
     M_488930(a, b);
     field_64.z = (float)((C_cluster_489C60*)this)->MultiplyAdd_489EE0(field_64.z, field_70.z,
-                                            World()->DeltaSec_5EB2F0(), (int)pos_04);
+                                            World()->DeltaSec_5EB2F0(), (PTRINT)pos_04);
     ((C_cluster_489C60*)this)->Move_489EF0(World()->DeltaSec_5EB2F0() * field_64.z);
     ((C_cluster_489C60*)this)->Move_489FB0(World()->DeltaSec_5EB2F0() * field_64.x);
     ((C_cluster_489C60*)this)->Move_489F50(World()->DeltaSec_5EB2F0() * field_64.y);
@@ -862,7 +863,7 @@ void RGE_Unit_Group::M_488900()
 // 2026-12-23 wave 12, second agent (126, unchanged): 393 more magnitude inlines (13 bodies x 7 parameter kinds, alone and at
 // all four sites): 125 with 38 instead of 28 really different instructions, so not taken.
 WIP_FUNC(0x488930)
-int RGE_Unit_Group::M_488930(int a, int b)
+int RGE_Unit_Group::M_488930(int a, PTRINT b)
 {
     int res;
     float tr;
@@ -1028,7 +1029,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
                         path->At_4A6EE0(ORD->field_18).x,
                         path->At_4A6EE0(ORD->field_18).z,
                         tr + nearest_B8->master_08->radius_x_34,
-                        ORD->range_20, (int)nearest_B8->owner_0c, 0, 0);
+                        ORD->range_20, (PTRINT)nearest_B8->owner_0c, 0, 0);
                     if (res != 3 && res != 4 && res != 0) {
                         quad = 1;
                         ok = 1;
@@ -1292,7 +1293,7 @@ MATCH_FUNC(0x489C60)
 Vector3 C_cluster_489C60::Advance_489C60(Vector3* p, Vector3* dir, float dt)
 {
     Vector3 r;
-    float s = (float)MultiplyAdd_489EE0(speed_6c, accel_78, dt, (int)p);
+    float s = (float)MultiplyAdd_489EE0(speed_6c, accel_78, dt, (PTRINT)p);
     s *= dt;
     r = *p + s * *dir;
     return r;
@@ -1326,7 +1327,7 @@ float C_cluster_489C60::Turn_489D40(Vector3* a1, Vector3* a2, float a3, int clam
 }
 
 MATCH_FUNC(0x489DD0)
-int C_cluster_489C60::Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, int unused)
+int C_cluster_489C60::Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, PTRINT unused)
 {
     Vector3 A, B, C;
     A = *a1 - *a2;
@@ -1345,7 +1346,7 @@ int C_cluster_489C60::Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, int unu
 // 0x489EE0 — factorA * factorB + addend; the fourth argument is unused.
 MATCH_FUNC(0x489EE0)
 double C_cluster_489C60::MultiplyAdd_489EE0(float addend, float factorA,
-                                            float factorB, int unused)
+                                            float factorB, PTRINT unused)
 {
     (void)unused;
     return factorA * factorB + addend;

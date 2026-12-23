@@ -6,6 +6,7 @@
 // / capacity. Ctor 0x5BFCC0 (callers 0x5CC601 / 0x5CC960); methods
 // 0x5BFCC0..0x5C0850.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/T5BF470.hpp"
@@ -51,7 +52,7 @@ public:
     int* array_10;
     char pad_14[4];
     int count_18;
-    int Get_5C06B0(int index);
+    PTRINT Get_5C06B0(int index);
 };
 class S5C05A0 {
 public:

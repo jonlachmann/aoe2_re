@@ -2,6 +2,7 @@
 // declarations preserve every vtable offset so slot calls in the body stay
 // byte-exact. Fields begin after the implicit vtable pointer.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -188,7 +189,7 @@ public:
     int field_61c;                 // +0x61C
     int running_total_620;                 // +0x620
 
-    TRIBE_Panel_Button(int area, int parent, int pal, int f0, int f1, int f2, int shape); // 0x5A5C50
+    TRIBE_Panel_Button(PTRINT area, PTRINT parent, PTRINT pal, int f0, int f1, int f2, PTRINT shape); // 0x5A5C50
     int Contains_4A1D10(int x, int y);
     int Type_4AFA00();
     int Id_4AFA10();
@@ -209,7 +210,7 @@ public:
     void SetFrame_5A6870(int frame);
     void SetDisabled_4AF980(int v);
     void SetTextIds_4AF760(int a1, int a2, int a3);   // 0x4AF760 (0x4E6C30)
-    void SetShape_4AF4D0(int index, int a, int b);
+    void SetShape_4AF4D0(int index, PTRINT a, int b);
     void Cancel_4B0E30();
     void SetCountMode_5A6700(int v);
     void SetCount_5A6720(int count, int total);

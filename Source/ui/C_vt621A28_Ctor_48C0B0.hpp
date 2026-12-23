@@ -3,6 +3,7 @@
 // in ui/C_vt621A28.cpp; constructed by the master object factories
 // 0x499E70 / 0x49A3A0 (type 30).
 #pragma once
+#include "ptrint.h"
 
 #ifndef MATCHED_NATIVE
 // Constructor/destructor shapes for the 0x621A28 unit, written as real C++
@@ -16,7 +17,7 @@ public:
 };
 class C_vt621A28_Base {
 public:
-    C_vt621A28_Base(int a1, int a2, int a3, int a4, int a5, int a6);   // 0x419FA0
+    C_vt621A28_Base(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);   // 0x419FA0
     C_vt621A28_Base(int a1, int a2, int a3);                           // 0x41A160 (load)
     ~C_vt621A28_Base();                                                // 0x526980
     virtual void vslot_00();

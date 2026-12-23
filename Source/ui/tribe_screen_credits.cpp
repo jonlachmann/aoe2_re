@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt624614.hpp"
 #include "ui/C_cluster_4BDE90.hpp"
 #include "crt/crt_callees.hpp"
@@ -29,7 +30,7 @@ class TScr4D6120 {
 public:
     TScr4D6120(char* name);       // 0x4B9B30
     ~TScr4D6120();                // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void SetF8_4A3410(int a, int b);
     char pad_00[0x14];
     int width_14;                 // +0x14 width
@@ -71,7 +72,7 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
     int step;
     int r;
     int i;
-    int dd;
+    PTRINT dd;
 
     *(void**)this = &g_vt_624614;
     credits_7e4 = 0;
@@ -134,7 +135,7 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
         pics_c00[i] = new TShape(name, i + 0xc3eb);
     }
     if (g_game_6645c4->soundManager_90)
-        music_c24 = g_game_6645c4->soundManager_90->LoadEx_521090((int)"stream\\credits.mp3", 0, 0, 1);
+        music_c24 = g_game_6645c4->soundManager_90->LoadEx_521090((PTRINT)"stream\\credits.mp3", 0, 0, 1);
 }
 #endif
 

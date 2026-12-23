@@ -103,9 +103,9 @@ extern "C" int cv_ui_521090;
 
 // 0x520F70 — seek a loaded sound's open file to offset v (v > 0).
 
-extern void __stdcall sub_5EE620(int dec);
-extern void __stdcall sub_5EE2F0(int dec);
-extern void __stdcall sub_5F0190(int dec);
+extern void __stdcall sub_5EE620(PTRINT dec);
+extern void __stdcall sub_5EE2F0(PTRINT dec);
+extern void __stdcall sub_5F0190(PTRINT dec);
 
 // +0x80 chain records: id at +0x00, DirectSound buffer at +0x4C.
 struct T521A10Rec {
@@ -134,7 +134,7 @@ struct T521BE0Buf { T521BE0BufVtbl* vt; };
 #endif
 
 extern void __stdcall sub_5F0880(int a1);
-extern int __stdcall sub_5EF7A0(int dec, void* buf);
+extern int __stdcall sub_5EF7A0(PTRINT dec, void* buf);
 extern void __stdcall sub_5F0810(int a1, void* a2, int a3);
 
 // IDirectSound at +0x70: slot 3 (+0x0C) is CreateSoundBuffer.
@@ -176,11 +176,11 @@ struct T5223E0Hdr {
     char data_24[4];
     unsigned long dataSize_28;
 };
-extern int __stdcall sub_5EDA60(int* a1);
+extern int __stdcall sub_5EDA60(PTRINT* a1);
 extern void __stdcall sub_5F08B0(void* a1);
-extern void __stdcall sub_5EDCC0(int a1, void* a2);
-extern int __stdcall sub_5EE200(int a1, int a2, int a3);
-extern int __stdcall sub_5EE380(int dec);
+extern void __stdcall sub_5EDCC0(PTRINT a1, void* a2);
+extern int __stdcall sub_5EE200(PTRINT a1, int a2, int a3);
+extern int __stdcall sub_5EE380(PTRINT dec);
 
 #ifdef MATCHED_NATIVE
 #define TRACE_NOP_5221D0
@@ -220,7 +220,7 @@ public:
     T5217F0Dispatch* field_00;
 };
 
-extern int __stdcall sub_5EE380(int a1);
+extern int __stdcall sub_5EE380(PTRINT a1);
 
 #undef TRACE_NOP_520CE0
 #undef TRACE_NOP_521BE0
@@ -274,7 +274,7 @@ struct TDSBufDesc520 { unsigned long dwSize, dwFlags, dwBufferBytes, dwReserved;
 extern PTRINT __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 
 MATCH_FUNC(0x5200F0)
-TSoundMixer* TSoundMixer::M_5200F0(int a1, int a2)
+TSoundMixer* TSoundMixer::M_5200F0(PTRINT a1, PTRINT a2)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_5200f0;
@@ -316,7 +316,7 @@ int TSoundMixer::Reset_520130()
 // 2026-12-23 wave 11: nChannels is stored after nBlockAlign; the store order sets how many split candidates sit
 // below the stereo reload, and so its register.
 MATCH_FUNC(0x520170)
-int TSoundMixer::Hook_520170(int a1, int a2)
+int TSoundMixer::Hook_520170(PTRINT a1, PTRINT a2)
 {
 #ifdef MATCHED_NATIVE
     if (cv_config_ptr != 0)
@@ -441,7 +441,7 @@ int TSoundMixer::Get_520400()
 }
 
 MATCH_FUNC(0x520410)
-void S520410::M_520410(int a1, int a2)
+void S520410::M_520410(PTRINT a1, int a2)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520410;
@@ -450,7 +450,7 @@ void S520410::M_520410(int a1, int a2)
         field_1c = a1;
     if (field_124 == 0)
         return;
-    unsigned int scaled = (unsigned int)(field_254 - field_250) * (unsigned int)(a1 + 0x2710) / 0x2710u;
+    unsigned int scaled = (unsigned int)(field_254 - field_250) * (UPTRINT)(a1 + 0x2710) / 0x2710u;
     field_298 = scaled;
     field_14 = g_iat_mixerSetControlDetails_61C3D4(field_128, (&this->field_280), 0);
 }
@@ -563,7 +563,7 @@ void TSoundMixer::MixerClose_5206D0()
 
 #pragma function(memset)
 MATCH_FUNC(0x520720)
-C_cluster_520720* C_cluster_520720::M_520720(int a1, int a2, int a3)
+C_cluster_520720* C_cluster_520720::M_520720(PTRINT a1, PTRINT a2, int a3)
 {
     (void)a1; (void)a2;
     this->Init_520750();
@@ -824,7 +824,7 @@ int C_cluster_520720::Play_520C90(int a)
 // as a this-returning method so the address suffix names it (header also
 // declares the real ctor for `new` in 0x41E070).
 MATCH_FUNC(0x520CC0)
-TSound_Driver* TSound_Driver::Init_520CC0(int a1, int a2)
+TSound_Driver* TSound_Driver::Init_520CC0(PTRINT a1, PTRINT a2)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520cc0;
@@ -1014,7 +1014,7 @@ int TSound_Driver::ListPlaying_520FB0(int max, char* names, int* pos)
 }
 
 MATCH_FUNC(0x521090)
-int TSound_Driver::LoadEx_521090(int a1, int a2, int a3, int a4)
+int TSound_Driver::LoadEx_521090(PTRINT a1, int a2, int a3, int a4)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_521090;
@@ -1176,7 +1176,7 @@ int TSound_Driver::Release_521470(int a1)
 {
     if (disabled_0 == 0)
     {
-        int t = Find_5219B0(a1);
+        PTRINT t = Find_5219B0(a1);
         if (Find_5219E0(a1) != 0)
             goto sound;
         if (t != 0 && FreeBuffer_521A10(a1) != 0)
@@ -1217,7 +1217,7 @@ void TSound_Driver::Hook_521500()
         return;
     for (int i = 0; i < entry_count_598; i++)
     {
-        int e = Find_5219E0(i);
+        PTRINT e = Find_5219E0(i);
         if (e != 0)
         {
             if (IsPlaying_5217F0(*(int*)e) != 0)
@@ -1244,7 +1244,7 @@ void TSound_Driver::Hook_521580()
         return;
     for (int i = 0; i < entry_count_598; i++)
     {
-        int e = Find_5219B0(i);
+        PTRINT e = Find_5219B0(i);
         if (e != 0 && *(unsigned char*)(e + 0x2c) != 0 &&
             (*(unsigned char*)(e + 8) & 1) != 0)
         {
@@ -1271,8 +1271,8 @@ int TSound_Driver::Play_5215F0(int a1)
 {
     if (disabled_0 != 0)
         return 0;
-    int t = Find_5219B0(a1);
-    int obj = Find_5219E0(a1);
+    PTRINT t = Find_5219B0(a1);
+    PTRINT obj = Find_5219E0(a1);
     unsigned int flags;
     if (t != 0)
     {
@@ -1324,8 +1324,8 @@ int TSound_Driver::Stop_521720(int a1)
 {
     if (disabled_0 == 0)
     {
-        int t = Find_5219B0(a1);
-        int obj = Find_5219E0(a1);
+        PTRINT t = Find_5219B0(a1);
+        PTRINT obj = Find_5219E0(a1);
         if (obj != 0)
         {
             TDSoundBuf* b = *(TDSoundBuf**)(obj + 0x258);
@@ -1352,8 +1352,8 @@ int TSound_Driver::SetVolume_521780(int a1, int a2)
 {
     if (disabled_0 == 0)
     {
-        int t = Find_5219B0(a1);
-        int obj = Find_5219E0(a1);
+        PTRINT t = Find_5219B0(a1);
+        PTRINT obj = Find_5219E0(a1);
         if (obj != 0)
         {
             // Both arms are identical; VC6 cross-jumps them and leaves the
@@ -1387,8 +1387,8 @@ int TSound_Driver::IsPlaying_5217F0(int a1)
     unsigned int flags;
     if (disabled_0 == 0)
     {
-        int t = Find_5219B0(a1);
-        int obj = Find_5219E0(a1);
+        PTRINT t = Find_5219B0(a1);
+        PTRINT obj = Find_5219E0(a1);
         T5217F0Sub* sub;
         if ((obj != 0 && (sub = *(T5217F0Sub**)(obj + 0x258)) != 0 &&
              sub->field_00->fn_24(sub, (int*)&flags) == 0) ||
@@ -1455,7 +1455,7 @@ void TSound_Driver::ReleaseAll_521970()
 }
 
 MATCH_FUNC(0x5219B0)
-int TSound_Driver::Find_5219B0(int a2)
+PTRINT TSound_Driver::Find_5219B0(int a2)
 {
     int* v2 = buffers_80;
     while (v2) {
@@ -1467,7 +1467,7 @@ int TSound_Driver::Find_5219B0(int a2)
 }
 
 MATCH_FUNC(0x5219E0)
-int TSound_Driver::Find_5219E0(int a2)
+PTRINT TSound_Driver::Find_5219E0(int a2)
 {
     int* v2 = (int*)sounds_7c;
     while (v2) {
@@ -1577,7 +1577,7 @@ found:
 // once the data end was reached in that half and passed, stop and rewind
 // (0x5220B0). Remembers the cursor in +0x23C. Always 0.
 MATCH_FUNC(0x521BE0)
-int TSound_Driver::StreamPoll_521BE0(int a1)
+int TSound_Driver::StreamPoll_521BE0(PTRINT a1)
 {
     T5210D0Rec* rec = (T5210D0Rec*)a1;
     unsigned long play = 0;

@@ -9,6 +9,7 @@
 // (+0x8C..+0x1B8) of 12-byte cells, with the pick/collect methods
 // 0x49C760..0x49E8D0 (formerly on the local S49D460 view). Ctor 0x49AFB0,
 // dtor 0x49B030.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -236,7 +237,7 @@ extern int g_path_cost_table_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_galloc_buf_66db6c;
+extern PTRINT g_galloc_buf_66db6c;
 
 // 0x473AE0 — LoadStringA-backed string fetch through the shared 0x66DB6C
 // buffer (grown to max(2*len, 0x1060) via GlobalFree/GlobalAlloc), copy into
@@ -547,7 +548,7 @@ char RGE_Object_Manager::Add_49B660(RGE_Static_Object* u)
             TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * 4);
             if (c->items_0) {
                 if (c->count_4 > 0)
-                    memcpy(p, c->items_0, c->count_4 * 4);
+                    memcpy(p, c->items_0, c->count_4 * sizeof(void*));
                 free_5F90B0(c->items_0);
             }
             c->items_0 = p;
@@ -725,7 +726,7 @@ void RGE_Object_Manager::Mark_49BD80(int x, int y)
         TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * 4);
         if (c->items_0) {
             if (c->count_4 > 0)
-                memcpy(p, c->items_0, c->count_4 * 4);
+                memcpy(p, c->items_0, c->count_4 * sizeof(void*));
             free_5F90B0(c->items_0);
         }
         c->items_0 = p;
@@ -814,7 +815,7 @@ char RGE_Object_Manager::Clear_49C140(int x0, int y0, int x1, int y1, RGE_Static
 
 // 0x49C1B0 — store the obstruction callback pointer and its context.
 MATCH_FUNC(0x49C1B0)
-void RGE_Object_Manager::SetCallback_49C1B0(TObCallback cb, int ctx)
+void RGE_Object_Manager::SetCallback_49C1B0(TObCallback cb, PTRINT ctx)
 {
     cb_1F0 = cb;
     cbCtx_1F4 = ctx;

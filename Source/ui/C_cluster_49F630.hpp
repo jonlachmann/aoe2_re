@@ -22,6 +22,7 @@
 // 64-bit native build, which addresses the guest object at 0x66EA48 with the
 // 32-bit layout. field_00 holds the vtable pointer (0x49F4E0 stores it).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -30,8 +31,8 @@
 class T49F650Key {
 public:
     virtual void Delete_00(int flags);  // slot +0x00 scalar deleting destructor
-    int Get_4A2060();             // unresolved accessor at 0x4A2060 (+0x1C name)
-    void SetIndex_5BE8D0(int v);  // unresolved owner setter at 0x5BE8D0
+    PTRINT Get_4A2060();             // unresolved accessor at 0x4A2060 (+0x1C name)
+    void SetIndex_5BE8D0(PTRINT v);  // unresolved owner setter at 0x5BE8D0
 };
 
 // Circular doubly-linked node: key at +0x00, previous at +0x04, next at +0x08.
@@ -45,14 +46,14 @@ struct S49FA50Node {
 class TPanelSystem {
 public:
     int field_00;                 // +0x00 vtable 0x621F64 (see above)
-    int capturePanel_04;                 // +0x04 mouse-capture panel (0x48F970 get, 0x5BE8D0 set)
+    PTRINT capturePanel_04;                 // +0x04 mouse-capture panel (0x48F970 get, 0x5BE8D0 set)
     int field_08;                 // +0x08 panel slot (0x47D9F0 get)
-    int focusPanel_0c;                 // +0x0C panel slot (0x47DA00 get; 0x49F8E0 mirror of +0x10)
-    int current_10;               // +0x10 current panel (0x49F620 accessor)
+    PTRINT focusPanel_0c;                 // +0x0C panel slot (0x47DA00 get; 0x49F8E0 mirror of +0x10)
+    PTRINT current_10;               // +0x10 current panel (0x49F620 accessor)
     S49FA50Node* head_14;         // +0x14 circular list sentinel head (0x49F9F0)
     int count_18;                 // +0x18 node count
-    int field_1c;                 // +0x1C panel slot (cleared by 0x49F730)
-    int palettes_20[10];             // +0x20 palette cache: HPALETTE per slot
+    PTRINT field_1c;                 // +0x1C panel slot (cleared by 0x49F730)
+    PTRINT palettes_20[10];             // +0x20 palette cache: HPALETTE per slot
     char palettePaths_48[10 * 0x104];    // +0x48 palette cache: path per slot (0x104 each)
     int paletteRefs_a70[10];            // +0xA70 palette cache: reference count
     int paletteIds_a98[10];            // +0xA98 palette cache: resource id
@@ -73,23 +74,23 @@ public:
 
     TPanelSystem* Init_49F4E0();  // 0x49F4E0 constructor
     void Destroy_49F570();            // 0x49F570 destructor (lifted only)
-    int GetCurrentPanel_49F620();                 // 0x49F620 returns current_10
+    PTRINT GetCurrentPanel_49F620();                 // 0x49F620 returns current_10
     class TPanel* FindPanel_49F630(const char* name);   // 0x49F630 find registered panel by name
     int AddPanel_49F650(T49F650Key* key, int a2, int a3);
     int UnlinkPanel_49F6E0(const char* name);   // 0x49F6E0 unlink named node, keep panel (lifted only)
-    void ForgetPanel_49F730(int panel);         // 0x49F730 forget a panel in the slots
+    void ForgetPanel_49F730(PTRINT panel);         // 0x49F730 forget a panel in the slots
     int SetCurrentPanel_49F770(const char* name, int a2); // 0x49F770 activate panel by name
     int ReturnFromPanel_49F7C0(int a1);             // 0x49F7C0 return to the capture panel (lifted only)
-    void SetFocusPanel_49F850(int panel);         // 0x49F850 set the +0x0C panel (lifted only)
+    void SetFocusPanel_49F850(PTRINT panel);         // 0x49F850 set the +0x0C panel (lifted only)
     void RefreshFocus_49F8E0();                  // 0x49F8E0 refresh the +0x0C mirror
     int FocusChild_49F910();                   // 0x49F910 (lifted only; +0x0C panel's +0x08)
     int DestroyPanel_49F960(const char* name);   // 0x49F960 unlink + destroy named node
     int HasPanel_49F9C0(T49F650Key* key);    // 0x49F9C0 named-node presence check
     int AllocList_49F9F0();                   // 0x49F9F0 allocate the list head
     S49FA50Node* FindNode_49FA50(const char* name); // 0x49FA50 node lookup by name
-    void SwitchPanel_49FB00(int panel, int a2); // 0x49FB00 switch the current panel
-    int GetPalette_49FB60(char* name, int id, int flag); // 0x49FB60 HPALETTE
-    void ReleasePalette_49FE00(int palette);       // 0x49FE00 release a cached palette
+    void SwitchPanel_49FB00(PTRINT panel, int a2); // 0x49FB00 switch the current panel
+    PTRINT GetPalette_49FB60(char* name, int id, int flag); // 0x49FB60 HPALETTE
+    void ReleasePalette_49FE00(PTRINT palette);       // 0x49FE00 release a cached palette
     void M_49FE60();                  // 0x49FE60
     void ReleaseHandle_49FE90();                  // 0x49FE90 (lifted only)
     void M_49FED0();                  // 0x49FED0
@@ -103,10 +104,10 @@ public:
     // Linker-folded accessors (one body shared with other classes; native
     // forwarding aliases in host/matched_pe_aliases.cpp and
     // ui/C_cluster_49F630.cpp).
-    int GetCapturePanel_48F970();                 // 0x48F970 returns capturePanel_04
-    void SetCapturePanel_5BE8D0(int panel);       // 0x5BE8D0 capturePanel_04 = panel
-    int Get_47D9F0();                 // 0x47D9F0 returns field_08
-    int GetFocusPanel_47DA00();                 // 0x47DA00 returns focusPanel_0c
+    PTRINT GetCapturePanel_48F970();                 // 0x48F970 returns capturePanel_04
+    void SetCapturePanel_5BE8D0(PTRINT panel);       // 0x5BE8D0 capturePanel_04 = panel
+    PTRINT Get_47D9F0();                 // 0x47D9F0 returns field_08
+    PTRINT GetFocusPanel_47DA00();                 // 0x47DA00 returns focusPanel_0c
 };
 
 // The one instance (0x66EA48).

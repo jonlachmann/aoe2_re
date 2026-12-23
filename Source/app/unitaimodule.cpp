@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_cluster_416ED0.cpp, Source/app/C_vt61D890.cpp, Source/app/C_vt62A628.cpp, Source/sim/C_cluster_411D20.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_cluster_411D20.cpp
+#include "ptrint.h"
 #include "sim/C_cluster_411D20.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -210,7 +211,7 @@ public:
 // scalar state, the order (+0x18) and notify (+0x24) lists, the +0x9C ids,
 // the path list (0x4A7370) when present, the +0x60 memory ring and the +0x19C
 // event pairs.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int len);
 
 // 0x412530 — load the unit AI from fd (0x4BE980 reads), the
 // mirror of 0x412080 with data-version gates: the scalar state, the order and
@@ -325,7 +326,7 @@ class T416610Act { public: int Get_5BF820(); };
 // allied unit of the two neighbour classes within 3 tiles whose AI accepts
 // the target (slot +0x4C) and that can reach it (slot +0x1BC) is ordered to
 // attack it (AI slot +0x58).
-class S417250Get { public: int Get_5BF820(); int GetCurrentPanel_49F620(); };
+class S417250Get { public: int Get_5BF820(); PTRINT GetCurrentPanel_49F620(); };
 
 class S417A40Obj;
 class S417A40Grp { public: int F_46E810(int a); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
@@ -475,7 +476,7 @@ extern void __stdcall sub_419700(int a1);
 // 2026-12-23 wave 11: matched by clearing both vectors of the ring record through Zero() (S4199Rec.hpp): the
 // ring link stores then come after the pos_20 stores in the scheduler, and the EH this-save falls between them.
 MATCH_FUNC(0x411D20)
-C_cluster_411D20::C_cluster_411D20(int a, int b)
+C_cluster_411D20::C_cluster_411D20(PTRINT a, int b)
     : C_cluster_411D20Base(a, b),
       field_98((unsigned int)rand_5FCA45() % 500u),
       field_12c(0), field_130(0), field_134(0), period_13c(3000), field_140(0), field_144(0),
@@ -767,7 +768,7 @@ void T412530::Load_412530(int fd)
 #endif
 
 MATCH_FUNC(0x412BC0)
-int UnitAIModule::GetOwner_412BC0()
+PTRINT UnitAIModule::GetOwner_412BC0()
 {
     return unit_04->owner_int_0c;
 }
@@ -1184,7 +1185,7 @@ int UnitAIModule::PickTarget_413810(Vector3 pt, float range, char noCur, char ch
                 continue;
             if (unit_04->owner_0c->IsSelf_4AAEE0(o->owner_0c->player_id) == 1)
                 continue;
-            if (((int)o->inside_obj_20) != 0 || !AcceptsTarget_4C(o))
+            if (((PTRINT)o->inside_obj_20) != 0 || !AcceptsTarget_4C(o))
                 continue;
             if (pass == 3 && !V_50(o->master_08->cls_16))
                 continue;
@@ -1525,7 +1526,7 @@ int UnitAIModule::FindStrongest_414BD0(float* out)
     for (int i = 0; i < g_occ_row_count_77225C; i++) {
         S412C30Obj* o = (S412C30Obj*)Lookup_419790(g_occ_pairs_772270[i * 2]);
         if (o != 0) {
-            float d = ((S412C30Obj*)unit_04)->V_7C(o->master_08->attack_count_128, ((int)(TMasterAttack*)o->master_08->attacks_12c),
+            float d = ((S412C30Obj*)unit_04)->V_7C(o->master_08->attack_count_128, ((PTRINT)(TMasterAttack*)o->master_08->attacks_12c),
                                     ((S412C30Obj*)unit_04)->V_10C(o, o->owner_0c, o));
             if (bestRec == -1 || d > best) {
                 best = d;
@@ -1775,7 +1776,7 @@ int UnitAIModule::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
     }
     RGE_Player* pl = u->owner_0c;
     S413MapDim* map = ((S413MapDim*)pl->world_8c->map_34);
-    int f88 = ((int)pl->visible_88);
+    PTRINT f88 = ((PTRINT)pl->visible_88);
     if (x0 < 0)
         x0 = 0;
     if (x1 > map->w_8 - 1)
@@ -2517,7 +2518,7 @@ int UnitAIModule::F_416DE0(int v)
 // the +0x124 mask matches, 0x80 when the +0x120 mask matches, else 0.
 // Returns unsigned char (the original masks with `and edx, 0x80`, not -0x80).
 MATCH_FUNC(0x416E20)
-unsigned char UnitAIModule::TileVisibility_416E20(int a, int x, int y)
+unsigned char UnitAIModule::TileVisibility_416E20(PTRINT a, int x, int y)
 {
     int v = g_vis_rows_77227c[y][x];
     if (unit_04->owner_0c->mask_124 & v)
@@ -3251,7 +3252,7 @@ int UnitAIModule::Order_418930()
             self->order_28 = -1;
             return 9;
         }
-        if (((UnitAIModule*)self)->TileVisibility_416E20(((int)self->unit_04->owner_0c->visible_88), (int)obj->x_38, (int)obj->y_38) != 0xF) {
+        if (((UnitAIModule*)self)->TileVisibility_416E20(((PTRINT)self->unit_04->owner_0c->visible_88), (int)obj->x_38, (int)obj->y_38) != 0xF) {
             self->field_4c = -1;
             self->ClearTarget_416D20();
             self->V_54(1);

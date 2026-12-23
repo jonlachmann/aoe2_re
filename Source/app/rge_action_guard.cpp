@@ -2,6 +2,7 @@
 // 0x4095A0/0x409600 action in app/C_vt61C524.cpp). This TU carries the
 // load-ctor wrapper 0x405680 and the type-0xD ctor 0x4056B0 (a real C++ ctor
 // over the BActApp view), both moved out of app/free_app.cpp.
+#include "ptrint.h"
 #include "sim/C_vt61C9D4.hpp"
 #include "Function.hpp"
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
@@ -27,7 +28,7 @@ class T_4056B0 : public BActApp {
 public:
     short type_04;                // +0x04
     T_4056B0(void* unit, int a2);
-    void Hook_409AD0(int t);
+    void Hook_409AD0(PTRINT t);
 };
 MATCH_FUNC(0x4056B0)
 T_4056B0::T_4056B0(void* unit, int a2) : BActApp(unit, 1)

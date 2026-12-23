@@ -1,5 +1,6 @@
 // S538660 — AI resource-site tracker (methods 0x538660..0x539980), moved out
 // of free_sim.cpp. Layout and notes: sim/S538660.hpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
@@ -65,7 +66,7 @@ void S538660::Free_5387B0()
         free_5F90B0(pts_00);
     while (f04) {
         S539870Node* n = f04;
-        f04 = (S539870Node*)(int)n->field_18;
+        f04 = (S539870Node*)(PTRINT)n->field_18;
         free_5F90B0(n);
     }
 #endif
@@ -76,7 +77,7 @@ void S538660::Free_5387B0()
 // (count, then key/id/+0x0C/+0x10/+0x14 (a byte before 9.35)/time), the
 // counters and per-resource tables, marker.
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n); // write
 extern float g_save_version_6611fc;                                      // data file version
 extern char g_save_marker_0b_655f90;
 extern char g_save_marker_16_655f91;
@@ -432,7 +433,7 @@ void S538660::AddSite_5397F0(char mode, float a2, float a3, unsigned char a4)
         n->time_08 = t;
         n->key_0 = mode;
         n->f14 = (float)a4;
-        f04 = (S539870Node*)(int)n;
+        f04 = (S539870Node*)(PTRINT)n;
         if (mode == 11)
             Trim_539980(n);
     }
@@ -453,14 +454,14 @@ S539870Node* S539870::Find_539870(unsigned char key)
 }
 
 MATCH_FUNC(0x539890)
-char S539890::Find_539890(int a2, int* a3)
+char S539890::Find_539890(int a2, PTRINT* a3)
 {
     int* v3 = this->head;
     int v4 = 1;
     if (v3) {
         while (v3) {
             if (v4 == a2) {
-                *a3 = (int)v3;
+                *a3 = (PTRINT)v3;
                 return 1;
             }
             v3 = *(int**)((char*)v3 + 24);
@@ -472,13 +473,13 @@ char S539890::Find_539890(int a2, int* a3)
 }
 
 MATCH_FUNC(0x5398D0)
-char S5398D0::Find_5398D0(int a2, int* a3)
+char S5398D0::Find_5398D0(int a2, PTRINT* a3)
 {
     int* v3 = this->head;
     if (v3) {
         while (v3) {
             if (*(int*)((char*)v3 + 4) == a2) {
-                *a3 = (int)v3;
+                *a3 = (PTRINT)v3;
                 return 1;
             }
             v3 = *(int**)((char*)v3 + 24);
@@ -566,7 +567,7 @@ char S538660::Trim_539980(S539870Node* n)
         free_5F90B0(best);
         return 1;
     }
-    f04 = (S539870Node*)(int)n->field_18;
+    f04 = (S539870Node*)(PTRINT)n->field_18;
     free_5F90B0(n);
 #endif
     return 0;

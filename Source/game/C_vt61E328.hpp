@@ -3,6 +3,7 @@
 // This TU carries the 8 byte-verified methods. Only the virtual slot used by
 // 0x436B20 (+0x40) is declared; fields start after the vptr.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -47,7 +48,7 @@ public:
     virtual void Kill_070();
     virtual void ZeroHp_074();
     virtual void Damage_078(int a1, int a2, float a3, void* a4, int a5, int a6); // +0x78
-    virtual void Sum_07C(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5); // +0x7C
+    virtual void Sum_07C(int a1, PTRINT a2, float a3, void* a4, RGE_Combat_Object* a5); // +0x7C
     virtual void Turn_80();
     virtual void IsReloaded_084();
     virtual void SetHeldAttribute_088();
@@ -227,7 +228,7 @@ public:
     class RGE_Player* owner_0c; // +0x0C
     int sprite_10;                 // +0x10
     char pad_14[0x1c - 0x14];
-    int tile_1c;                 // +0x1C
+    PTRINT tile_1c;                 // +0x1C
     void* inside_obj_20;               // +0x20
     char pad_24[0x30 - 0x24];
     float hp_30;                  // +0x30 hit points (0x4355E0)
@@ -305,7 +306,7 @@ public:
     int OrderTransportTo_4369F0(int a1, float x, float y, float c);
     int ClearOrders_436AF0();
     float Sum_436B50();
-    float Dist_52B460(int a);
+    float Dist_52B460(PTRINT a);
     int InRange_436BE0(int a, int* out);
     float TargetX_436CC0();
     void SetLocation_48CF00(float a, float b, float c);

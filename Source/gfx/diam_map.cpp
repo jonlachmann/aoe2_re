@@ -8,6 +8,7 @@
 // Derives from the panel base TPanel; slots 61..66 and fields from +0xF8
 // are its own. The diamond is described by a per-screen-row span table
 // (+0x12c) and per-diagonal line parameters (+0x130).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_diam_map_rge.hpp"
@@ -326,7 +327,7 @@ C_diam_map_rge_443A70::~C_diam_map_rge_443A70()
 // at +0x16C, clear +0x168.
 MATCH_FUNC(0x443B00)
 int C_vt61E9CC::Setup_443B00(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                             int a8, int a9)
+                             int a8, PTRINT a9)
 {
     field_16c = a9;
     field_168 = 0;
@@ -535,7 +536,7 @@ int RGE_Diamond_Map::CreateImage_444260()
         area_16c = new TDrawArea((char*)"Diamond map (restored)", 0);
         if (area_16c == 0)
             return 0;
-        if (!area_16c->Attach_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0)) {
+        if (!area_16c->Attach_45FB60(((PTRINT)render_area_20->DrawSystem_0), width_14, height_18, 0, 0)) {
             delete area_16c;
             area_16c = 0;
             return 0;

@@ -1,6 +1,7 @@
 // RGE_Sprite — cluster anchored at 0x525610 (sim region).
 // This TU carries the single byte-verified dword clear/byte set (method 0x525870).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "../ui/C_mouseptr.hpp"  // TShape (.shp shape), TDrawArea
@@ -68,7 +69,7 @@ public:
     RGE_Sprite* Init_525300(void* f, short id, RGE_Sound** sounds);
     void Save_525670(int fd);
     void Link_525610(RGE_Sprite** sprites);
-    void Set_525870(int unused);
+    void Set_525870(PTRINT unused);
     void Sound_525880(short from, short to, short facing, class RGE_Static_Object* u, int pan, int vol);
     bool Frame_525A40(int a1, int a2, int* frame);
     void Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal, TDrawArea* area, unsigned char a7);
@@ -81,7 +82,7 @@ public:
     unsigned char MinType_526430();
     char Hit_526470(short x, short y, int frame, int a4);
     char Hit_526550(short x, short y, int frame, int a4);
-    void* MakeSprite_526710(int a1, int a2);
+    void* MakeSprite_526710(PTRINT a1, int a2);
     int Small_5267D0();
     void Age_526810(int now);
 };

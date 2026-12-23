@@ -4,6 +4,7 @@
 // ui/C_cluster_473C10.cpp. It overrides slots +0x04/+0x08/+0x0C/+0x10/+0x30/+0x34
 // and appends +0x64.
 #pragma once
+#include "ptrint.h"
 
 #include "C_vt621110.hpp"
 
@@ -40,8 +41,8 @@ public:
 
     int Copy_473E40(RGE_Master_Action_Object* src);
     int Load_473EE0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
-    int Read_474050(void* f, int a2, int a3, int a4);
-    int Load_474160(int fd, void** tbl, int a3, int a4);
+    int Read_474050(void* f, PTRINT a2, PTRINT a3, int a4);
+    int Load_474160(int fd, void** tbl, PTRINT a3, PTRINT a4);
     RGE_Master_Action_Object* Clone_474390();
     RGE_Task* FindAct_474430(int id);
     void Save_4745D0(int fd);
@@ -49,8 +50,8 @@ public:
     void Set_474510(float v, char id);
     void Add_474550(float v, int id);
     void Mul_474590(float v, int id);
-    void PlayAttackSound_4746F0(int a1);
-    void PlayMoveSound_474740(int a1);
+    void PlayAttackSound_4746F0(PTRINT a1);
+    void PlayMoveSound_474740(PTRINT a1);
     void* MakeActList_474260();
     void* Make_4742C0(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
     int GetAct_474400(short id);

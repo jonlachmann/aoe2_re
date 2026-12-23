@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_4B8B20.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_pnl_scbr.cpp, Source/ui/C_vt622F54.cpp, Source/ui/C_vt6230B0.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_pnl_scbr.cpp
+#include "ptrint.h"
 #include "C_pnl_scbr.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/T51E7F0Entry.hpp"
@@ -212,7 +213,7 @@ void S4B88A0::M_4B88A0()
 // +0x124 slot pair, the +0xF8/+0xFC range pair, then dispatch the seven
 // plus-zero arguments to the +0x00 base initialiser 0x4A0460.
 MATCH_FUNC(0x4B88B0)
-int TPicturePanel::Setup_4B88B0(int a1, int a2, int a3, int a4, int a5, int a6,
+int TPicturePanel::Setup_4B88B0(PTRINT a1, int a2, int a3, int a4, int a5, int a6,
                         int a7, int a8, int a9, int a10, int a11, int a12,
                         int a13, int a14, int a15)
 {
@@ -369,7 +370,7 @@ void C_cluster_4B8B20::SetRange_4B8C10(int a1, int a2)
 
 // S4B8C30: ui/C_cluster_4B8B20.hpp
 MATCH_FUNC(0x4B8C30)
-void S4B8C30::SetFrames_4B8C30(int a, int b, int c, int d, int e)
+void S4B8C30::SetFrames_4B8C30(PTRINT a, int b, int c, int d, int e)
 {
     *(int*)((char*)this + 0x10c) = a;
     *(int*)((char*)this + 0x110) = b;

@@ -4,6 +4,7 @@
 // four more child panels; picking a list entry stores its +0x814/+0x818
 // values and notifies the parent (+0x40).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_pnl_lst.hpp"
@@ -23,14 +24,14 @@ public:
     TButtonPanel* ok_80c;         // +0x80C ok button
     TButtonPanel* cancel_810;         // +0x810 cancel button
     unsigned short picked_814;     // +0x814 picked entry (0x4BCE60)
-    int picked_data_818;                // +0x818 picked entry data (0x4BCE80)
+    PTRINT picked_data_818;                // +0x818 picked entry data (0x4BCE80)
 
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     int Setup_44BAB0(TPanel* parent, char* pic, int pal, int w, int h, int tx, int ty, int tw,
                      int th, char* title, int lx, int ly, int lw, int lh, int ca, int cb, short sel,
                      int okx, int cancelx, int by, int bw, int bh);
     unsigned short Get_44B9D0();
-    int Get_44B9E0();
+    PTRINT Get_44B9E0();
     int Notify_44BC70(void* who, int code, int a3, int a4);
     C_vt61F3CC* D_44B9F0(int flags);   // 0x44B9F0 scalar deleting dtor
 };

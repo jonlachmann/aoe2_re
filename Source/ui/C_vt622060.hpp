@@ -6,6 +6,7 @@
 // 0x4A23E0..0x4A6570 methods. The game screens (TRIBE_Screen_Options and
 // the other 87/89/93-slot panel_ez vtables) derive from it.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -26,17 +27,17 @@ public:
     int error_dc;                 // +0xDC error flag
     char pad_e0[0x2d4 - 0xe0];
     T4A3DE0Button();              // 0x4AF0E0
-    int Setup_4AF2E0(TDrawArea* area, int parent, int x, int y, int w, int h,
-                 int a7, int font, int a9, int id);
+    int Setup_4AF2E0(TDrawArea* area, PTRINT parent, int x, int y, int w, int h,
+                 int a7, PTRINT font, int a9, int id);
     void Sound_4B0EA0(int sound);
-    void Setup_4AF3A0(int text, int c0, int c1, int c2, int a5, int a6);
-    void SetText_4AF510_4AF510(int a1, int text2);
+    void Setup_4AF3A0(PTRINT text, int c0, int c1, int c2, int a5, int a6);
+    void SetText_4AF510_4AF510(int a1, PTRINT text2);
     void SetBevel_4AF930(int n, int c0, int c1, int c2, int c3, int c4, int c5);
     void SetTextColors_4AF800(int index, int a, int b);
     void SetHiTextColors_4AF830(int index, int a, int b);
     void SetMultiState_4AF490(int a1);        // used by 0x4A4010
     void SetInt_5AED50(int a1);        // used by 0x4A4010/0x4A4270
-    void SetShape_4AF4D0(int index, int shape, int frame); // used by 0x4A4010/0x4A4270
+    void SetShape_4AF4D0(int index, PTRINT shape, int frame); // used by 0x4A4010/0x4A4270
 };
 
 // Text panel created by 0x4A4600 (0x1A8 bytes, ctor 0x4B9F70) and list panel
@@ -56,7 +57,7 @@ public:
     virtual void SetDesignSize_100(int w, int h);                       // +0x100 resize to (w, h)
     virtual int CreateButtonFromIds_104(TPanel* parent, void* out, int text, int text2,
                         int x, int y, int w, int h, int a9, int a10, int a11); // +0x104 (0x4A3D40)
-    virtual int CreateButton_108(int a1, int a2, int a3, int a4, int a5, int a6,
+    virtual int CreateButton_108(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4, PTRINT a5, int a6,
                          int a7, int a8, int a9, int a10, int a11);
     virtual int CreateShapeButton_10C(TPanel* parent, void* out, int x, int y, int w,
                         int h, int font, int id);              // +0x10C (0x4A4010)
@@ -64,12 +65,12 @@ public:
     virtual void CreateTextFromId_114();
     virtual int slot_70(int a1, void* out, int a3, int a4, int x, int y, int w,
                         int h, int* fonts, int a10, int a11, int a12, int a13); // +0x118 (0x4A4890)
-    virtual int CreateText_11C(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    virtual int CreateText_11C(int a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7,
                          int* a8, int a9, int a10, int a11, int c1, int c2);
     virtual int slot_72(TPanel* parent, void* out, int text, int x, int y,
                         int w, int h, int a8, int a9, int a10, int a11); // +0x120 (0x4A4570)
     virtual void slot_73();
-    virtual int slot_74(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    virtual int slot_74(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7,
                          int a8, int a9, int a10, int a11);  // +0x128 (0x4A4830)
     virtual void CreateInput_12C();                                   // +0x12C (0x4A4B20)
     virtual void CreateEdit_130();                                   // +0x130 (0x4A4CE0)
@@ -83,7 +84,7 @@ public:
     int bg_id_204;                // +0x204 background picture id
     TShape* bg_pic_208;      // +0x208 background picture (normal)
     TShape* bg_pic_alt_20C;      // +0x20C background picture (alternate)
-    int palette_210;                // +0x210 cached palette (0x49FB60/0x49FE00)
+    PTRINT palette_210;                // +0x210 cached palette (0x49FB60/0x49FE00)
     char name_214[0x104];         // +0x214 alternate picture name (0x4A38A0)
     int alt_bg_id_318;                // +0x318 alternate picture id
     int bg_mode_31C;                // +0x31C background mode: 0 at pos, 1 centred, 2 tiled
@@ -103,7 +104,7 @@ public:
     char name_354[0x104];         // +0x354 button shape name (0x4A39F0)
     int btn_shape_id_458;                // +0x458 button shape id
     T4A3A50Shape* btn_shape_45C;                // +0x45C button shape (0x4A4010/0x4A4270)
-    int bg_remap_460;                // +0x460 remap table for the background
+    PTRINT bg_remap_460;                // +0x460 remap table for the background
     char pad_464[0x468 - 0x464];
     unsigned char fill_color_468;      // +0x468 fill colour (normal)
     unsigned char fill_color_alt_469;      // +0x469 fill colour (alternate)
@@ -112,13 +113,13 @@ public:
     unsigned char modal_470;      // +0x470 modal flag (the game screen 0x4E2C00)
     char pad_471[0x474 - 0x471];
     int field_474;                // +0x474 (0x4A3710)
-    int edit_color_478;                // +0x478 edit colour pair (0x4A4CE0)
+    PTRINT edit_color_478;                // +0x478 edit colour pair (0x4A4CE0)
     int edit_color2_47C;                // +0x47C
     T4A2F90Shape* bg_shape_480;      // +0x480 background shape
     // fields beyond +0x484 (to at least +0x7E0, 0x4A2AC0) are not named yet
 
     // Setup/teardown and loaders (bodies in ui/C_vt621F6C.cpp).
-    int M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
+    int M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
                  int a6, int a7, int a8, int a9, int a10);
     void Init_4A2AC0();
     void Teardown_4A2C70();
@@ -143,7 +144,7 @@ public:
     void SetInt_4A39E0(int v);
     void SetButtonShape_4A39F0(char* a1, int a2);
     void Get_4A3CF0(int* a, int* b);
-    void M_4A6160(int a1, char* a2, int a3, int a4, int a5);
+    void M_4A6160(PTRINT a1, char* a2, int a3, int a4, int a5);
     int M_4A6290(char a1, int a2, int a3);
     int M_4A6360(class T4A6360Panel* a1, int a2, int a3, int a4);
     int M_4A6570(int a1, int a2, int a3, int a4);
@@ -154,8 +155,8 @@ public:
                  int a5, int a6, int c7, int c8, int c9, int c10, int a11,
                  int a12);                              // slot +0x154
     void Place_4A5BB0(TPanel* child, int x, int y, int w, int h); // slot +0x158
-    void MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5);   // message box by string id
-    void MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5); // message box by text
+    void MessageBoxId_4A5CE0(int text, PTRINT a2, int a3, int a4, int a5);   // message box by string id
+    void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5); // message box by text
     void M_4A5D40_alias(char* text, int a2, int a3, int a4, int a5); // 0x4A5D40, second name (keeps 0x4F8000's two civ checks apart)
     int YesNoBoxId_4A5E50(int text, char* name, int w, int h);          // yes/no box by string id
     int YesNoBox_4A5EA0(char* text, char* name, int w, int h);        // yes/no box
@@ -166,13 +167,13 @@ public:
     void BusyOff_4A6240();
     void M_4A4570(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11);
-    void CreateButtonFromIds_4A3D40(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    void CreateButtonFromIds_4A3D40(int a1, int a2, int a3, int a4, PTRINT a5, int a6, int a7,
                   int a8, int a9, int a10, int a11);
     void M_4A4830(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
     void SetDesignSize_4A3410(int a, int b);
     void DrawBackground_4A2F90(int alt);
-    int CreateButton_4A3DE0(int parent, T4A3DE0Button** out, int text, int text2,
-                            int x, int y, int w, int h, int style, int font,
+    int CreateButton_4A3DE0(PTRINT parent, T4A3DE0Button** out, PTRINT text, int text2,
+                            PTRINT x, int y, int w, int h, int style, int font,
                             int id);
     int CreateShapeButton_4A4010(int parent, T4A3DE0Button** out, int x, int y, int w, int h,
                  int font, int id);
@@ -200,7 +201,7 @@ public:
     int CreateEdit_4A4CE0(int parent, class T4A4CE0Edit** out, int a3, int a4, int a5,
                  int x, int y, int w, int h, int font, int a11, int a12,
                  int a13);
-    int CreateDropDown_4A4ED0(int parent, class T4A4ED0Drop** out, int a3, int a4, int x,
+    int CreateDropDown_4A4ED0(PTRINT parent, class T4A4ED0Drop** out, int a3, int a4, int x,
                  int y, int w, int h, int font);
     int CreateScrollbar_4A5480(int parent, class T4A5480Scroll** out,
                  class T4A5480Owner* owner, int a4, int x, int y, int w,

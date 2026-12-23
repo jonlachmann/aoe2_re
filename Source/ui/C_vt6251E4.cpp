@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt6251E4.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
@@ -63,7 +64,7 @@ public:
     int M_4AF9F0();
     int FindText_4BD430(char* text);
     void SetCurLine_4BCEB0(int i);
-    void AddLine_4BCF90(char* text, int a2, int a3);
+    void AddLine_4BCF90(char* text, int a2, PTRINT a3);
 };
 #define CTL340(p) ((T4EE340Ctl*)(p))
 
@@ -314,8 +315,8 @@ struct Alias_4F1F50
     void Set9BF_421710(int v);              // = RGE_Base_Game::Set9BF_421710
     int Show_49F770(const char* n, int a2); // = TPanelSystem::SetCurrentPanel_49F770
     int Kill_49F960(const char* n);         // = TPanelSystem::DestroyPanel_49F960
-    void Box_4A5D40(char* t, int a2, int a3, int a4, int a5); // = MessageBox_4A5D40
-    void Box_4A5CE0(int t, int a2, int a3, int a4, int a5);   // = MessageBoxId_4A5CE0
+    void Box_4A5D40(char* t, PTRINT a2, int a3, int a4, int a5); // = MessageBox_4A5D40
+    void Box_4A5CE0(int t, PTRINT a2, int a3, int a4, int a5);   // = MessageBoxId_4A5CE0
 };
 #define AL4F1F50(p) ((Alias_4F1F50*)(p))
 #endif

@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_cluster_40F0C0.hpp"
 
 #ifndef MATCHED_NATIVE
@@ -177,7 +178,7 @@ int TAIRuleEngine::ResetCtx_40EE00(int idx)
 #pragma intrinsic(memset)
 // Parse a rule file: reset the parser state and include stack, load it.
 MATCH_FUNC(0x40EEA0)
-int TAIRuleEngine::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out, char* name), int a4)
+int TAIRuleEngine::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out, char* name), PTRINT a4)
 {
 #ifndef MATCHED_NATIVE
     int i;

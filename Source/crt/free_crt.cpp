@@ -144,8 +144,8 @@ extern int __fastcall sub_5FBCE0(int a1);
 LIBRARY_FUNC(0x5F9D00)
 short __fastcall sub_5F9D00(char* a1, int a2)
 {
-    *(int*)(a1 + 0x14) = a2 + (int)a1;
-    *(int*)(a1 + 0x10) = (int)(a1 + 0x20);
+    *(int*)(a1 + 0x14) = a2 + (PTRINT)a1;
+    *(int*)(a1 + 0x10) = (PTRINT)(a1 + 0x20);
     *(int*)(a1 + 8) = 0x5f9ef0;
     return 1;
 }
@@ -163,13 +163,13 @@ void* __cdecl fsopen_5FCDE1(const char* name, const char* mode, int share)
 // 0x5F9EF0 — fastcall free-list push: the low byte before the block indexes
 // the 0x64-based slot array, then the block header's +0x0C count drops.
 LIBRARY_FUNC(0x5F9EF0)
-void __fastcall sub_5F9EF0(int* p)
+void __fastcall sub_5F9EF0(PTRINT* p)
 {
     unsigned char idx = *(unsigned char*)((char*)p - 1);
-    int base = (int)p & 0xffff0000;
-    int* slot = (int*)(*(int*)base + idx * 4 + 0x64);
+    PTRINT base = (PTRINT)p & 0xffff0000;
+    PTRINT* slot = (PTRINT*)(*(int*)base + idx * 4 + 0x64);
     *p = *slot;
-    *slot = (int)p;
+    *slot = (PTRINT)p;
     --*(short*)((char*)base + 0xc);
 }
 
@@ -210,10 +210,10 @@ extern int g_77407c;
 extern PTRINT g_774000;
 extern PTRINT g_774004;
 extern PTRINT g_774008;
-extern int g_774080;
-extern int g_774084;
-extern int g_774088;
-extern int g_77408c;
+extern PTRINT g_774080;
+extern PTRINT g_774084;
+extern PTRINT g_774088;
+extern PTRINT g_77408c;
 
 // 0x5FB470 — heap-init wrapper: forwards one stack argument plus fixed
 // constants to the __fastcall heap initializer at 0x5FB490 (callee stores cx
@@ -265,7 +265,7 @@ char* __cdecl mbsncat_5FD66E(char* a1, char* a2, int a3)
 
 // 0x5F8F60 — malloc wrapper forwarding two zero defaults.
 MATCH_FUNC(0x5F8F60)
-void* __cdecl new_5F8F60(unsigned int a1)
+void* __cdecl new_5F8F60(UPTRINT a1)
 {
     return sub_5F8EE0((void*)(size_t)a1, 0, 0);
 }
@@ -290,7 +290,7 @@ MATCH_FUNC(0x5F9780)
 void __fastcall sub_5F9780(int* a1, int* a2)
 {
     *(int*)((char*)a2 + 8) = *(int*)((char*)a1 + 0x14);
-    *(int*)((char*)a1 + 0x14) = (int)a2;
+    *(int*)((char*)a1 + 0x14) = (PTRINT)a2;
 }
 
 MATCH_FUNC(0x5FB450)

@@ -1,5 +1,6 @@
 // TRIBE_Screen_MP_Save_Game — panel_ez screen with vtable 0x625C48 (87 slots). Deleting dtor
 // 0x5001F0 (slot 0) runs the dtor body 0x500210.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt625C48.hpp"
@@ -21,7 +22,7 @@ class TScr4FFE70 {                // local view kept: real base ctor/dtor for th
 public:
     TScr4FFE70(char* name);       // 0x4B9B30
     ~TScr4FFE70();                // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
@@ -31,7 +32,7 @@ public:
     int M_4A4CE0(void* parent, TPanel** out, char* text, int len, int a5, int x, int y,
                  int w, int h, int font, int a11, int a12, int a13);
     int CreateList_4A5230(void* parent, TListPanel** out, int x, int y, int w, int h, int font);
-    int M_4A3D40(void* parent, TButtonPanel** out, int id, int a4, int x, int y, int w,
+    int M_4A3D40(void* parent, TButtonPanel** out, int id, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(TPanel* p);
     void M_4A1FF0(TPanel** list, short n);
@@ -81,7 +82,7 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
         name = (char*)malloc_5F8F80(0x104);
         g_comm_handler_664520->MakeSaveName_426F50(name, 0, 0);
     }
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         error_dc = 1;
         return;
@@ -221,7 +222,7 @@ void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
                 int len = strlen(fd.name) - 4;
                 strncpy_5FCB40(buf, fd.name, len);
                 buf[len] = 0;
-                game_list_7ec->AddLine_4BCF90((int)buf, 0, 0);
+                game_list_7ec->AddLine_4BCF90((PTRINT)buf, 0, 0);
             }
         } while (findnext_5FEBDF(h, &fd) != -1);
     }

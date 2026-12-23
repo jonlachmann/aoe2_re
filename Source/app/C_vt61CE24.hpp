@@ -12,6 +12,7 @@
 // Pointer fields are generic where different methods address different
 // subobjects there; each body casts to its own helper type.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/C_vt627094.hpp"
@@ -91,8 +92,8 @@ public:
     virtual void Vat_9();
     virtual void Vat_10();
     virtual void Vat_11();
-    virtual void Vat_30(int arg);
-    virtual void Vat_34(int arg);
+    virtual void Vat_30(PTRINT arg);
+    virtual void Vat_34(PTRINT arg);
 };
 
 // Subobject at [this+0x08] used by 0x4921B0/0x4921D0.
@@ -164,8 +165,8 @@ public:
 // Subobject at [this+0x08] used by 0x4079B0.
 class T52B460Target {
 public:
-    float Method_52B460(int a1);         // unresolved callee at 0x52B460
-    float Method_52B510(int a1, int a2, int a3);  // unresolved callee at 0x52B510
+    float Method_52B460(PTRINT a1);         // unresolved callee at 0x52B460
+    float Method_52B510(PTRINT a1, PTRINT a2, int a3);  // unresolved callee at 0x52B510
 };
 
 // Subobject at [this+0x20] used by 0x52AF30. It dispatches slot +0xEC (index
@@ -285,7 +286,7 @@ public:
     virtual char MoveTo_408200(RGE_Action_Object* target, float x, float y, float z); // +0x0A8 0x408200
     virtual void OrderTaskMode1_408330(void* a1, float a2, float a3, float a4); // +0x0AC 0x408330
     virtual void StopActions_4088A0(); // +0x0B0 0x4088A0
-    virtual void M_408650(int unused);                           // +0x0B4 0x408650
+    virtual void M_408650(PTRINT unused);                           // +0x0B4 0x408650
     virtual void Wrap_408660();                                  // +0x0B8 0x408660
     virtual void Wrap_408670();                                  // +0x0BC 0x408670
     virtual void SetAngle_48D470(float a);                              // +0x0C0 0x48D470
@@ -303,7 +304,7 @@ public:
     virtual float Angle_407C80();                                  // +0x114 0x407C80
     virtual float GetSpeed_48E2D0();                                  // +0x118 0x48E2D0 (float: 0x43ECC0 spills it as a dword)
     virtual float GetReloadTime_474800();                                  // +0x11C 0x474800
-    virtual float Get_4747F0(int unused);                        // +0x120 0x4747F0
+    virtual float Get_4747F0(PTRINT unused);                        // +0x120 0x4747F0
     virtual float GetMaxRange_128();                               // +0x128 0x474800
     virtual int CanStand_48D680(float x, float y, int* ids, int n); // +0x130 0x48D680
     virtual int CanStand_48D580(float x, float y); // +0x134 0x48D580
@@ -320,7 +321,7 @@ public:
     virtual void Notify_407BF0(int a, int b, int c, int d, int e, int f); // +0x170 0x407BF0
     virtual int AttackPoint_407C30(float a, float b, float c, float d, int e, int f); // +0x17C 0x407C30
     virtual int Path_48D820(int id, float a2, int a3, int a4, int a5, char a6); // +0x1BC 0x48D820
-    virtual int Path_48D790(Point3i pos, float a4, int a5, int a6, int a7, int a8, int a9); // +0x1C0 0x48D790
+    virtual int Path_48D790(Point3i pos, float a4, int a5, PTRINT a6, int a7, int a8, int a9); // +0x1C0 0x48D790
     virtual int Path_48D8D0(int id, float a2, float* out);        // +0x1C4 0x48D8D0
     virtual int Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6); // +0x1C8 0x48DA30
     virtual int Path_48DC00(Point3i pos, int a4, int a5, int a6, int a7, int a8,
@@ -329,7 +330,7 @@ public:
     virtual int Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6); // +0x1DC 0x48E120
     virtual bool HasAction_4089C0();                                     // +0x1E0 0x4089C0
     virtual int ActionType_4089E0();                                // +0x1E4 0x4089E0
-    virtual int Waypoint_48E340(int index);                           // +0x1E8 0x48E340
+    virtual PTRINT Waypoint_48E340(int index);                           // +0x1E8 0x48E340
     virtual int AddWaypoint_48E370(float x, float y, float z);                                     // +0x1EC 0x48E370
     virtual void ResetWaypoints_407C90();                                   // +0x1F0 0x407C90
     virtual void ClearWaypoints_48E4C0();                                 // +0x1F4 0x48E4C0
@@ -341,12 +342,12 @@ public:
     virtual int ActionKey_408BD0();                                // +0x20C 0x408BD0
     virtual int PathTime_48E9F0();                                     // +0x210 0x48E9F0
     virtual void M_407C50(int unused);                           // +0x214 0x407C50
-    virtual int AttachedCount_52C6A0();                                    // +0x218 0x52C6A0
+    virtual PTRINT AttachedCount_52C6A0();                                    // +0x218 0x52C6A0
     virtual float Get_41A0A0(float a, float b, float c, float d);        // +0x228 0x41A0A0
     virtual int Load_407ED0(int fd, int a2);                     // +0x22C 0x407ED0
     virtual void* Make_5274A0();                                     // +0x234 0x5274A0
     virtual Vector3 Position_407CB0();                         // +0x23C 0x407CB0
-    virtual int GetPath_407CE0();                                    // +0x240 0x407CE0
+    virtual PTRINT GetPath_407CE0();                                    // +0x240 0x407CE0
     virtual int CurActionType_408C00();                                // +0x244 0x408C00
     virtual int HasActionType_408C20(int a1);                                // +0x248 0x408C20
     virtual int SetPath_48EEB0(void* pts, int a2, int a3, int mode);                                     // +0x250 0x48EEB0
@@ -450,7 +451,7 @@ public:
     char orders_134;                // +0x134
 
     void Init_48C240(int a1, int a2, int a3, int a4, int a5);  // unresolved callee at 0x48C240
-    int Init_41A210(int a1, int a2, int a3, int a4, int a5);  // base init 0x41A210 (RGE_Animated_Object)
+    int Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a5);  // base init 0x41A210 (RGE_Animated_Object)
     void Reset_492210();          // 0x492210
     void Set_52C120();            // 0x52C120 (RGE_Static_Object)
 
@@ -470,7 +471,7 @@ public:
     void Post_48D550();           // 0x48D550
     float Diff_48CBC0(RGE_Action_Object* t, float x, float y);  // 0x48CBC0 facing delta (facing units)
     T61CE24AI* AI_52BDA0();       // 0x52BDA0 folded [this+0x6C] getter
-    void Face_52C470(const Vector3& dir, int unused);  // 0x52C470 (RGE_Animated_Object)
+    void Face_52C470(const Vector3& dir, PTRINT unused);  // 0x52C470 (RGE_Animated_Object)
     int M_4079B0();
     int Follow_48F980();          // 0x48F980 slot +0x2A4 body (jmp 0x48F990)
     int FollowPath_48F990();      // 0x48F990 (slot +0x2A4 through the 0x48F980 jmp)

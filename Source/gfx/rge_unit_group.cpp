@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/gfx/C_cluster_46A700.cpp, Source/gfx/C_vt620A64.cpp, Source/ui/C_cluster_46BF90.cpp, Source/ui/C_cluster_46E2D0.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/gfx/C_cluster_46A700.cpp
+#include "ptrint.h"
 #include "C_cluster_46A700.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -318,7 +319,7 @@ public:
     void SetIndex_4A7270(int* ids, int n);
 };
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, int a3, int a4, int target,
-                              int* ids, int nids, int a8, int a9, TWorldPath* path, int a11,
+                              int* ids, int nids, int a8, int a9, TWorldPath* path, PTRINT a11,
                               int a12, int a13);
 extern int g_order_pair_ids_66c9b8[2];
 
@@ -435,7 +436,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n);
 // 0x46E8B0 — vtable slot +0xA0: save the group (the 0x46ECF0 layout at the
 // newest version). The responder list is guarded by the +0xE8 count, as in
 // the original.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 // Unit slot +0x1BC (RGE_Action_Object::Path_48D820) with its range passed as float.
 // local view kept: the owner declares that slot with int parameters.
@@ -723,7 +724,7 @@ public:
     virtual void q60();
     virtual void q61();
     virtual void q62();
-    virtual char M_fc(int a);
+    virtual char M_fc(PTRINT a);
 };
 extern float g_flt_2_6209d8;
 extern int g_pick_ids_66d4c0[];
@@ -1237,9 +1238,9 @@ int RGE_Unit_Group::Update_46B270()
     ranks_174.Prune_46A460();
     Vector3 dir = dir_10;
     if (pending_F4 == 0 && (g_group_bit_masks_620958[8] & flags_FC) > 0)
-        Tick_488850(0, (int)this);
+        Tick_488850(0, (PTRINT)this);
     else
-        Tick_488850(1, (int)this);
+        Tick_488850(1, (PTRINT)this);
     if ((g_group_bit_masks_620958[8] & flags_FC) > 0) {
         if (pending_F4 == 0) {
             if (g_formation_debug_66db5c) {
@@ -1265,7 +1266,7 @@ int RGE_Unit_Group::Update_46B270()
             GoAhead_46D640(2.0f);
         }
         PopOrders_488730();
-        Tick_488850(1, (int)this);
+        Tick_488850(1, (PTRINT)this);
         if (form_F0) {
             int z = 0;
             form_F0->Layout_4678E0((TFormGroup*)this, &z, 0);
@@ -1409,7 +1410,7 @@ MATCH_FUNC(0x46BBB0)
 void RGE_Unit_Group::PushPath_46BBB0()
 {
     if (Check_94(0) == 1)
-        path_130.Push_469870((int)this, &pos_34, &vec_40,
+        path_130.Push_469870((PTRINT)this, &pos_34, &vec_40,
                              &vec_4c, &vec_58);
     int r = Check_94(1);
     M_488900();
@@ -1492,7 +1493,7 @@ int RGE_Unit_Group::Remove_46BE70(int id)
     ids_D8[count_D0 - 1] = -1;
     recs_DC[count_D0 - 1].Reset();
     count_D0--;
-    ranks_174.Remove_46A3D0((int)this, id);
+    ranks_174.Remove_46A3D0((PTRINT)this, id);
     flags_FC |= g_group_bit_masks_620958[1];
     return 1;
 }
@@ -1512,7 +1513,7 @@ void RGE_Unit_Group::Disband_46BF90()
                 u->M_4921F0();
             }
         }
-        ranks_174.Remove_46A3D0((int)this, ids_D8[i]);
+        ranks_174.Remove_46A3D0((PTRINT)this, ids_D8[i]);
         ids_D8[i] = -1;
         recs_DC[i].Reset();
     }
@@ -1708,7 +1709,7 @@ int RGE_Unit_Group::Clear_46C730(int i)
 }
 
 MATCH_FUNC(0x46C750)
-int* RGE_Unit_Group::Count_46C750(int i)
+int* RGE_Unit_Group::Count_46C750(PTRINT i)
 {
     int* result = (int*)i;
     if (i != -1) {
@@ -3067,7 +3068,7 @@ void RGE_Unit_Group::SetFormation_46FDE0(TFormSaved* L)
         form_EC = 0;
         return;
     }
-    form_F0->Load_466730((TFormGroup*)this, L, (int)form_EC);
+    form_F0->Load_466730((TFormGroup*)this, L, (PTRINT)form_EC);
 }
 #endif
 
@@ -3213,7 +3214,7 @@ void RGE_Unit_Group::M_4701F0(int id, int i, TFormSlot* s)
                 TUGMaster* m = (TUGMaster*)u->master_08;
                 res = sub_4A7720(u->Position_407CB0(), &s->pos_1c, m->field_34, 0, -1, ids_D8,
                                  count_D0, 0, 0, path,
-                                 (int)World()->tbl_60[m->field_6e], 0, player_C8);
+                                 (PTRINT)World()->tbl_60[m->field_6e], 0, player_C8);
             }
             Vector3 d;
             d = s->pos_1c;
@@ -3238,7 +3239,7 @@ void RGE_Unit_Group::M_4701F0(int id, int i, TFormSlot* s)
                         TUGMaster* m = (TUGMaster*)u->master_08;
                         res = sub_4A7720(u->Position_407CB0(), &d, m->field_34, 0, -1, ids_D8,
                                          count_D0, 0, 0, path,
-                                         (int)World()->tbl_60[m->field_6e], 0, player_C8);
+                                         (PTRINT)World()->tbl_60[m->field_6e], 0, player_C8);
                     }
                 }
                 if (res != 1) {
@@ -3249,7 +3250,7 @@ void RGE_Unit_Group::M_4701F0(int id, int i, TFormSlot* s)
                             TUGMaster* m = (TUGMaster*)u->master_08;
                             res = sub_4A7720(u->Position_407CB0(), &d, m->field_34, 0, -1, ids_D8,
                                              count_D0, 0, 0, path,
-                                             (int)World()->tbl_60[m->field_6e], 0, player_C8);
+                                             (PTRINT)World()->tbl_60[m->field_6e], 0, player_C8);
                         }
                     }
                     if (res != 1 && res != 2) {
@@ -3301,7 +3302,7 @@ void RGE_Unit_Group::M_4701F0(int id, int i, TFormSlot* s)
     u->Rotate_48F6A0(ang);
     Vector3 step;
     step = u->Project_492040(&to, World()->DeltaSec_5EB2F0());
-    s->kind_2c = ((C_cluster_489C60*)this)->Side_489DD0(&s->pos_1c, &u->Position_407CB0(), &step, (int)this);
+    s->kind_2c = ((C_cluster_489C60*)this)->Side_489DD0(&s->pos_1c, &u->Position_407CB0(), &step, (PTRINT)this);
     if (s->kind_2c == 2) {
         u->Stop_48F830();
         u->M_4921F0();
@@ -3743,7 +3744,7 @@ void RGE_Unit_Group::Path_471CB0()
                 TUGMaster* m = (TUGMaster*)u->master_08;
                 int res = sub_4A7720(u->Position_407CB0(), p, m->field_34, 0, -1, ids_D8,
                                      count_D0, 0, 0, path,
-                                     (int)World()->tbl_60[m->field_6e], 0, player_C8);
+                                     (PTRINT)World()->tbl_60[m->field_6e], 0, player_C8);
                 if (res != 4 && res != 3 && res != 0 && ((TUGPath*)path)->count_0c >= 2) {
                     if (u->SetPath_48EEB0(path, -1, 0, 0) == 1)
                         Place_46C560(u->id_04, ((TUGPath*)path)->field_08, 1, *p, 0, 0);
@@ -3803,7 +3804,7 @@ void RGE_Unit_Group::Order_471F60(TFormSaved* L, int* ids, int n)
                 TUGMaster* m = (TUGMaster*)u->master_08;
                 int res = sub_4A7720(u->Position_407CB0(), &r[i].pos_0c, m->field_34, 0,
                                      t->id_04, g_order_pair_ids_66c9b8, 2, 0, 0, path,
-                                     (int)World()->tbl_60[m->field_6e], 0, player_C8);
+                                     (PTRINT)World()->tbl_60[m->field_6e], 0, player_C8);
                 if (res != 1 && res != 2) {
                     World()->RemovePath_5EAD90(path);
                     path = 0;
@@ -3851,7 +3852,7 @@ void RGE_Unit_Group::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targe
         TUGMaster* m = (TUGMaster*)u->master_08;
         int res = sub_4A7720(u->Position_407CB0(), p, m->field_34, 0, -1, ids_D8,
                              count_D0, 0, 0, path,
-                             (int)World()->tbl_60[m->field_6e], 0, player_C8);
+                             (PTRINT)World()->tbl_60[m->field_6e], 0, player_C8);
         if (res == 4 || res == 3 || res == 0 || ((TUGPath*)path)->count_0c < 2) {
             World()->RemovePath_5EAD90(path);
             path = 0;

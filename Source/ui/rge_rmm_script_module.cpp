@@ -1,5 +1,6 @@
 // RGE_RMM_Script_Module — bodies + codegen helpers; the class lives in the authoritative
 // header C_vt6239A8.hpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -20,7 +21,7 @@ class B6239A8 {
 public:
     void* vtbl_00;               // +0x00
     char pad_04[0x38 - 4];
-    B6239A8(int a1, int a2, char a3);
+    B6239A8(PTRINT a1, PTRINT a2, char a3);
     ~B6239A8();
 };
 class C_vt6239A8_4C5540 : public B6239A8 {
@@ -122,7 +123,7 @@ extern int g_rms_log_73fe44;
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, char* a3);   // fixed arity
 extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, char* a3, char* a4);
-extern void __cdecl sub_4378C0_2(int a1, char* a2);               // fixed arity
+extern void __cdecl sub_4378C0_2(PTRINT a1, char* a2);               // fixed arity
 extern void __cdecl sub_4378C0_3(int a1, char* a2, char* a3);
 
 // Vtable-slot view of RGE_RMM_Script_Module for the frame-handler and SetLand vcalls (the
@@ -221,7 +222,7 @@ C_vt6239A8_4C5640::~C_vt6239A8_4C5640()
 // is what an inline helper leaves whose arms all return 0 (the test and its nested copy go only after register
 // allocation); all six calls come before the six stores. What the helper did besides is not in the binary (no
 // delete call, the generators are not freed here), so its name and body are a guess.
-static inline int Released_4C56B0(int gen)
+static inline int Released_4C56B0(PTRINT gen)
 {
     if (gen != 0) {
         if (gen != 0)
@@ -258,17 +259,17 @@ char RGE_RMM_Script_Module::Generate_4C56B0()
         use_terrain_2884e = 1;
     }
     if (use_elev_2884c)
-        elev_gen_144 = (int)new N_4C25B0(map, this, elev_15c);
+        elev_gen_144 = (PTRINT)new N_4C25B0(map, this, elev_15c);
     if (use_connect_2884d)
-        connect_gen_148 = (int)new N_4C9980(map, this, connect_10dc);
+        connect_gen_148 = (PTRINT)new N_4C9980(map, this, connect_10dc);
     if (use_terrain_2884e)
-        terrain_gen_14c = (int)new N_4CAE20(map, this, terr_23c34);
+        terrain_gen_14c = (PTRINT)new N_4CAE20(map, this, terr_23c34);
     if (use_objects_2884f)
-        object_gen_150 = (int)new N_4C3A50(map, this, world_140, obj_25370, 1);
+        object_gen_150 = (PTRINT)new N_4C3A50(map, this, world_140, obj_25370, 1);
     if (use_cliffs_28850)
-        cliff_gen_154 = (int)new N_4C02F0(map, this, *(T4C56B0Blk*)&cliff_min_count_26f50);
+        cliff_gen_154 = (PTRINT)new N_4C02F0(map, this, *(T4C56B0Blk*)&cliff_min_count_26f50);
     if (b_28851)
-        land_gen_158 = (int)new N_4C3030(map, this, land_27414);
+        land_gen_158 = (PTRINT)new N_4C3030(map, this, land_27414);
     Run_4BF310();
     int elev = Released_4C56B0(elev_gen_144);
     int connect = Released_4C56B0(connect_gen_148);
@@ -773,7 +774,7 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
             while (ReadLabel_4C70E0(tok, &cmd))
             {
                 if (cmd != 0)
-                    ParseCommand_4C7900((int)tok, cmd);
+                    ParseCommand_4C7900((PTRINT)tok, cmd);
             }
             fclose_5FCD00(tok);
             if (remark_depth_28860 > 0)
@@ -798,7 +799,7 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
 // whether the CRT-wrapped formatter succeeded (result != -1). A char return
 // with an explicit 0/1 tail gives the original's direct `setne al`.
 MATCH_FUNC(0x4C70C0)
-char RGE_RMM_Script_Module::ReadWord_4C70C0(int tok, char* out)
+char RGE_RMM_Script_Module::ReadWord_4C70C0(PTRINT tok, char* out)
 {
     if (sub_5FE1FC((char*)tok, (char*)0x64d2b8, out) == -1)
         return 0;
@@ -815,7 +816,7 @@ char RGE_RMM_Script_Module::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
     buf[0] = g_str_empty_662BE0[0];
     memset(buf + 1, 0, 99);
     if (!label_28858) {
-        if (!ReadWord_4C70C0((int)tok, buf))
+        if (!ReadWord_4C70C0((PTRINT)tok, buf))
             return 0;
         label_28858 = FindCommand_4C7870(buf);
     }
@@ -832,7 +833,7 @@ char RGE_RMM_Script_Module::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
 // label and converts the word to an int through the atoi helper when the label
 // is not a plain name.
 MATCH_FUNC(0x4C7190)
-char RGE_RMM_Script_Module::ReadInt_4C7190(int tok, int* out)
+char RGE_RMM_Script_Module::ReadInt_4C7190(PTRINT tok, int* out)
 {
     char buf[100];
     buf[0] = g_str_empty_662BE0[0];
@@ -857,7 +858,7 @@ char RGE_RMM_Script_Module::ReadInt_4C7190(int tok, int* out)
 // strcpy+return-1 block, reproduced with `goto fail_call/fail_label` labels
 // stacked after the loop and a function-scope command pointer `c`.
 MATCH_FUNC(0x4C7220)
-char RGE_RMM_Script_Module::ReadString_4C7220(int tok, char* out)
+char RGE_RMM_Script_Module::ReadString_4C7220(PTRINT tok, char* out)
 {
     char buf[100] = "";
     int count = 0;
@@ -917,7 +918,7 @@ fail_call:
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7420)
-char RGE_RMM_Script_Module::ReadName_4C7420(int tok, char* out)
+char RGE_RMM_Script_Module::ReadName_4C7420(PTRINT tok, char* out)
 {
     char buf[100] = "";
     if (!ReadWord_4C70C0(tok, buf))
@@ -934,7 +935,7 @@ char RGE_RMM_Script_Module::ReadName_4C7420(int tok, char* out)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C74C0)
-char RGE_RMM_Script_Module::ReadCommand_4C74C0(int tok, RmsCmd_4C7900** out)
+char RGE_RMM_Script_Module::ReadCommand_4C74C0(PTRINT tok, RmsCmd_4C7900** out)
 {
     char buf[100] = "";
     if (!ReadWord_4C70C0(tok, buf))
@@ -1116,7 +1117,7 @@ void RGE_RMM_Script_Module::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 // 0x4C7900 - run one script command: read its (up to 4) arguments, handle remarks, random blocks and if / elseif /
 // else / endif, then the general commands; everything else goes to the handler of the current section.
 MATCH_FUNC(0x4C7900)
-char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
+char RGE_RMM_Script_Module::ParseCommand_4C7900(PTRINT tok, RmsCmd_4C7900* cmd)
 {
     char line[500] = "";
     char text[500] = "";

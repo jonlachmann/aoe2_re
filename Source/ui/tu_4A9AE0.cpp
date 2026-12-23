@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_pnl_pic.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_pnl_pic.cpp
+#include "ptrint.h"
 #include "C_pnl_pic.hpp"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
@@ -17,18 +18,18 @@ extern void __cdecl sub_446090(void* a1, void* a2, void* a3);
 #include "ui/S4A9F20.hpp"
 extern void __cdecl FreeGlobal_446E70(void* p);
 extern void* __cdecl sub_4464E0(void* p);
-extern void __cdecl sub_446840(void* a1, int a2, int a3, int a4);
+extern void __cdecl sub_446840(void* a1, PTRINT a2, int a3, int a4);
 #include "ui/tu_4BE0F0.hpp"
 
 // 0x4A9D00 — save counterpart of 0x4A9B30: mode, width, height, sign word,
 // then the 0x428-byte header/palette and the rows when the size is positive.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 // 0x4A9F30 — blit the whole bitmap to dst at (x, y) through the software
 // blitters: 0x445AC0 when the +0x0C detail record exists, else 0x445850.
 #include "gfx/TDrawArea.hpp"
 extern "C" void sub_445AC0(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
-                           int w, int h, int* sblk, unsigned char* sbits, int a10,
+                           int w, int h, int* sblk, unsigned char* sbits, PTRINT a10,
                            int sl, int st, int sw, int sh, int a15, int a16, int a17,
                            int a18);
 extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
@@ -126,7 +127,7 @@ extern int g_path_cost_table_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_galloc_buf_66db6c;
+extern PTRINT g_galloc_buf_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -193,7 +194,7 @@ C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9B30(int a1, int a2)
         mode_10 = 2;
     if (width_14 > 0 && height_18 > 0)
     {
-        buffer_00 = (int)calloc_5F8FF0(
+        buffer_00 = (PTRINT)calloc_5F8FF0(
             ((S4A9F20*)this)->RoundWidth_4A9F20() * height_18 + 0x428, 1);
         int sz = ((S4A9F20*)this)->RoundWidth_4A9F20() * height_18 + 0x428;
         sub_4BE980(a1, (void*)buffer_00, sz);
@@ -209,15 +210,15 @@ C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9B30(int a1, int a2)
     detail_0c = 0;
     if (a2 != 0 && buffer_00 != 0)
     {
-        detail_0c = (int)malloc_5F8F80(0x18);
+        detail_0c = (PTRINT)malloc_5F8F80(0x18);
         if (detail_0c != 0)
         {
             char* b = (char*)buffer_00;
             if (*(int*)(b + 0x10) == 3)
-                sub_446090(b, (void*)detail_0c, (char*)(*(int*)b + (int)b + 0xc));
+                sub_446090(b, (void*)detail_0c, (char*)(*(int*)b + (PTRINT)b + 0xc));
             else
                 sub_446090(b, (void*)detail_0c,
-                    (char*)(*(int*)b + *(int*)(b + 0x20) * 4 + (int)b));
+                    (char*)(*(int*)b + *(int*)(b + 0x20) * 4 + (PTRINT)b));
         }
         else
         {
@@ -282,7 +283,7 @@ void C_cluster_4A9AE0::Save_4A9D00(int fd)
 // the +0x0C 0x18 record registered through 446090 at the mode-3 buffer.
 // Matched with the 446090 data pointer chosen into a local first and one call.
 MATCH_FUNC(0x4A9D80)
-void C_cluster_4A9AE0::Load_4A9D80(int a1, int a2, int a3, int a4, int a5)
+void C_cluster_4A9AE0::Load_4A9D80(PTRINT a1, int a2, int a3, int a4, int a5)
 {
     char buf[0x104];
     void* v;
@@ -295,20 +296,20 @@ void C_cluster_4A9AE0::Load_4A9D80(int a1, int a2, int a3, int a4, int a5)
             if (sub_4BE550(0x62696e61, a2, buf, &v))
             {
                 fclose_5FCD00(v);
-                buffer_00 = (int)sub_4464E0(buf);
+                buffer_00 = (PTRINT)sub_4464E0(buf);
                 unlink_5FCC68(buf);
             }
         }
         if (buffer_00 == 0)
-            buffer_00 = (int)sub_4464E0((void*)a1);
+            buffer_00 = (PTRINT)sub_4464E0((void*)a1);
     }
     if (buffer_00 != 0)
     {
         bmi_04 = buffer_00;
         char* b = (char*)buffer_00;
         rows_08 = (*(int*)(b + 0x10) == 3)
-            ? *(int*)b + (int)b + 0xc
-            : *(int*)b + *(int*)(b + 0x20) * 4 + (int)b;
+            ? *(int*)b + (PTRINT)b + 0xc
+            : *(int*)b + *(int*)(b + 0x20) * 4 + (PTRINT)b;
         width_14 = *(int*)(b + 4);
         int h8 = *(int*)(b + 8);
         height_18 = h8;
@@ -323,15 +324,15 @@ void C_cluster_4A9AE0::Load_4A9D80(int a1, int a2, int a3, int a4, int a5)
             sub_446840((void*)buffer_00, a4, a3, a5);
         if (a3 == 0)
             return;
-        detail_0c = (int)malloc_5F8F80(0x18);
+        detail_0c = (PTRINT)malloc_5F8F80(0x18);
         if (detail_0c != 0)
         {
             char* r = (char*)buffer_00;
             char* data;
             if (*(int*)(r + 0x10) == 3)
-                data = (char*)(*(int*)r + (int)r + 0xc);
+                data = (char*)(*(int*)r + (PTRINT)r + 0xc);
             else
-                data = (char*)(*(int*)r + *(int*)(r + 0x20) * 4 + (int)r);
+                data = (char*)(*(int*)r + *(int*)(r + 0x20) * 4 + (PTRINT)r);
             sub_446090(r, (void*)detail_0c, data);
         }
         else

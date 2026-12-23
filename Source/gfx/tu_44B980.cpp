@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt61F3CC.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -39,7 +40,7 @@ unsigned short C_vt61F3CC::Get_44B9D0()
 }
 
 MATCH_FUNC(0x44B9E0)
-int C_vt61F3CC::Get_44B9E0()
+PTRINT C_vt61F3CC::Get_44B9E0()
 {
     return this->picked_data_818;
 }
@@ -106,7 +107,7 @@ int C_vt61F3CC::Setup_44BAB0(TPanel* parent, char* pic, int pal, int w, int h, i
     if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, w, h, pic, pal, 1))
         return 0;
     if (title && *title) {
-        if (!slot_74((int)this, (int)&field_800, (int)title, tx, ty, tw, th, 4, 1, 1, 1))
+        if (!slot_74((PTRINT)this, (PTRINT)&field_800, (PTRINT)title, tx, ty, tw, th, 4, 1, 1, 1))
             return 0;
     }
     if (!MakeList_138(this, &list_804, lx, ly, lw, lh, 0xb))

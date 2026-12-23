@@ -5,6 +5,7 @@
 // 0x474D90, text-read 0x474E00, table-load 0x474E80 (views in the cluster TU);
 // size 0x16C (0x475AA0 allocates 0x16C bytes).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt620C7C.hpp"
@@ -52,8 +53,8 @@ public:
     RGE_Master_Combat_Object* D_474D70(int flags);
     int Copy_474F00(RGE_Master_Combat_Object* src);
     int Load_4750D0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
-    int Read_475450(void* f, int a2, int a3, int a4);
-    int Load_475720(int fd, void** tbl, int a3, int a4);
+    int Read_475450(void* f, PTRINT a2, PTRINT a3, int a4);
+    int Load_475720(int fd, void** tbl, PTRINT a3, PTRINT a4);
     void Dtor_475980();
     void* Clone_475AA0();
     void Update_475B10(RGE_Master_Combat_Object* src);

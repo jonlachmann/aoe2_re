@@ -7,6 +7,7 @@
 // 0x4095A0/0x409600 action, RGE_Action_Attack::Init_4095A0 / Init_409600 in app/C_vt61C524.cpp). This TU carries the two-argument
 // ctor 0x4062D0 and the type-0x15 load ctor 0x406230 (BActApp view), both
 // moved out of app/free_app.cpp.
+#include "ptrint.h"
 #include "app/C_vt61CB58.hpp"
 #include "Function.hpp"
 
@@ -138,7 +139,7 @@ extern void sub_409630();
 #ifndef MATCHED_NATIVE
 // 0x4013F0 — vtable +0x14 save: base 0x4098D0, the saved fields, and the ids
 // (+0x72) of the three master-object references (-1 when unset).
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 #include "app/C_vt61C62C.hpp"   // folded: Ta4098D0_4013F0
 #endif
 #ifndef MATCHED_NATIVE
@@ -255,7 +256,7 @@ T_406230::T_406230(int fd, int a2) : BActApp(fd, a2, 1)
 #endif
 
 MATCH_FUNC(0x4062D0)
-RGE_Action_Make* RGE_Action_Make::Init_4062D0(int a1, int a2)
+RGE_Action_Make* RGE_Action_Make::Init_4062D0(int a1, PTRINT a2)
 {
     Init_409600(a1, 1);
     *(void**)this = &g_vt_61CB58f;

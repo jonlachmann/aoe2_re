@@ -6,6 +6,7 @@
 // 0x5BE8D0..0x5BEC40; 0x5BE8D0 (type setter) is code-folded, and
 // ui/C_cluster_49F630.cpp keeps a forwarding view of it.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -30,7 +31,7 @@ public:
 class S5BE940 {
 public:
     S5BEItem** array_0;
-    int type_4;
+    PTRINT type_4;
     int field_8;                // +0x08
     int aiGoal_0c;               // +0x0C AI goal (type 10)
     int amount_10;               // +0x10 tribute amount (type 5)
@@ -58,15 +59,15 @@ public:
     void* field_6c;
     void* field_70;
 
-    void SetIndex_5BE8D0(int index);
+    void SetIndex_5BE8D0(PTRINT index);
     bool Set_5BE940(int a, int b);
     bool Read_5BEB10(int index, int* out);
     bool GetBoth_5BEB40(int* a, int* b);
-    bool GetFlags_5BEBB0(int* a, int* b);
-    bool GetFlag4_5BEC10(int* a, int* b);
+    bool GetFlags_5BEBB0(PTRINT* a, int* b);
+    bool GetFlag4_5BEC10(PTRINT* a, int* b);
     bool Set4_5BE970(int a, int b, int c, int d);
     bool Get4_5BEB70(int* a, int* b, int* c, int* d);
-    bool Get2_5BEBE0(int* a, int* b);
+    bool Get2_5BEBE0(PTRINT* a, int* b);
     void Adjust_5BEC40(int limit);
     S5BE940* Init_5BDDB0(int** table, int a2);           // ctor
     S5BE940* Load_5BDDF0(int fd, int** table, int a3);   // load ctor

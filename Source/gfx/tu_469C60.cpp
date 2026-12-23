@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_cluster_469D80.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -65,7 +66,7 @@ int C_cluster_469D80::Add_469CE0(int id)
 
 // 0x469D80 — drop a unit id (0x469DE0), shift the tail down, refresh 0x46A190.
 MATCH_FUNC(0x469D80)
-int C_cluster_469D80::Remove_469D80(int unused, int id)
+int C_cluster_469D80::Remove_469D80(PTRINT unused, int id)
 {
     int i = IndexOf_469DE0(id);
     if (i == -1)
@@ -133,7 +134,7 @@ void C_cluster_469D80::Update_469E90()
     speed_20 = best + best;
 }
 
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 MATCH_FUNC(0x469F30)
 void C_cluster_469D80::Save_469F30(int fd)
 {

@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt628FE4.cpp
 // TRIBE_Action_Shear — see C_vt628FE4.hpp.
+#include "ptrint.h"
 #include "C_vt628FE4.hpp"
 #include "crt/crt_callees.hpp"
 #include "../app/C_vt61CE24.hpp"   // natively too: SetTarget2_409B50 takes the RGE_Static_Object base
@@ -291,7 +292,7 @@ void TRIBE_Action_Shear::SetState_5495B0(unsigned char s)
     case 7:
         timer_2C = 0;
         Stop_54A720(0);
-        actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
+        actor_08->SetGraphic_52A380(((PTRINT)task_30->procGfx_38));
         if (task_30->gatherSnd_44) {
             ((T51FF10*)task_30->gatherSnd_44)->Play_51FF10(1, 0, 0, -1, -1);
             return;

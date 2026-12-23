@@ -1,6 +1,7 @@
 // basegame_rge_game_world_shared2.hpp: TU-local records the files app/basegame.cpp, engine-late/rge_game_world.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 // 0x41DC80 — parse LOGDIR:/LOGNAME: out of the module path and build the
 // 0xCEC logging/device object from the config's +0x518 path. The body keeps a
@@ -18,7 +19,7 @@ public:
     S440B40* Init_440A90();
     void SetToFile_440B40(int a1);
     void SetToOutput_440B80(int a1);
-    void SetTimestamp_440BC0(int a1);
+    void SetTimestamp_440BC0(PTRINT a1);
 };
 
 // The 0x4B8 draw system at +0x68 (ctor 0x45DDB0).
@@ -29,6 +30,6 @@ public:
     char pad_10[0x4b8 - 0x10];
     T41D7F0Draw();
     int HasMode_45E2C0(int w, int a2, int bpp);
-    int Open_45E4C0(int inst, int hwnd, int pal, char fullscreen, char mode,
+    int Open_45E4C0(PTRINT inst, PTRINT hwnd, PTRINT pal, char fullscreen, char mode,
                  int w, int h, int flag);
 };

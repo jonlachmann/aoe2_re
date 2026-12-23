@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61CD2C.cpp, Source/app/C_vt61CE24.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61CD2C.cpp
+#include "ptrint.h"
 #include "C_vt61CD2C.hpp"
 #include "crt/crt_callees.hpp"
 #include <math.h>
@@ -65,14 +66,14 @@ public:
     int field_24;                 // +0x24
     int field_28;                 // +0x28
     char pad_2c[0x38 - 0x2c];
-    int field_38;                 // +0x38
+    PTRINT field_38;                 // +0x38
     int pad_3c;
     float field_40;               // +0x40 range (RGE_Action_Move_To range_40)
     void Hook_409AD0(U407460* t);
 };
 class T_407460 : public B407460 {
 public:
-    T_407460(U407460* unit, U407460* target, float a3, int a4);
+    T_407460(U407460* unit, U407460* target, float a3, PTRINT a4);
 };
 #endif
 
@@ -106,7 +107,7 @@ struct U407A00 { char pad_00[8]; M407A00* master_08; };
 
 extern float g_flt_1_61c598;
 extern float g_flt_neg1_61c5a8;
-extern void __stdcall sub_48CB50(int a1);
+extern void __stdcall sub_48CB50(PTRINT a1);
 extern void __stdcall sub_48C860(void* a1);
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 
@@ -202,7 +203,7 @@ extern int g_skip_id_66dfcc;
 // 0x48D790 — vtable +0x1C0: path from the unit's position (+0xE4) to the tile
 // point (a1, 0, a2) through the cdecl pathfinder 0x4A7900 (a3 unused).
 extern int __cdecl Path_4A7900(RGE_Action_Object* u, int a5, Vector3 from, Vector3 to,
-                               float a4, int a6, int a7, int a8, int one, int a9, char flag);
+                               float a4, PTRINT a6, int a7, int a8, int one, int a9, char flag);
 
 #ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
@@ -315,7 +316,7 @@ void Scan_48BAF0(RGE_Action_Object* obj, const Vector3& p0, const Vector3& p1, i
 int __cdecl sub_4A7720(const Vector3& from, const Vector3& to, float radius, float range,
                        int targetId, int* ids, int nids, int* blk, int nblk, T48EAE0Pts* path,
                        int* weights, char keepBounds, int a12);
-int __cdecl sub_48BF10(int a1);
+PTRINT __cdecl sub_48BF10(PTRINT a1);
 #define P48 ((C_cluster_4A6990*)path_108)
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)
 #define CLS48(o) (((RGE_Master_Static_Object*)(o)->master_08)->cls_16)
@@ -373,7 +374,7 @@ RGE_Action_Move_To* RGE_Action_Move_To::D_4073D0(int flags)
 }
 
 MATCH_FUNC(0x4073F0)
-RGE_Action_Move_To* RGE_Action_Move_To::Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6)
+RGE_Action_Move_To* RGE_Action_Move_To::Init_4073F0(int a1, float a2, float a3, float a4, float a5, PTRINT a6)
 {
     Init_409600(a1, 1);
     this->targetX_20 = a2;
@@ -385,8 +386,8 @@ RGE_Action_Move_To* RGE_Action_Move_To::Init_4073F0(int a1, float a2, float a3, 
     this->sprite_38 = (RGE_Sprite*)a6;
     if (a6 == 0)
     {
-        int p = *(int*)((char*)(*(void **)&this->actor_08) + 8);
-        int c = *(int*)((char*)p + 0xc8);
+        PTRINT p = *(int*)((char*)(*(void **)&this->actor_08) + 8);
+        PTRINT c = *(int*)((char*)p + 0xc8);
         if (c == 0)
             this->sprite_38 = *(RGE_Sprite**)((char*)p + 0x18);
         else
@@ -397,7 +398,7 @@ RGE_Action_Move_To* RGE_Action_Move_To::Init_4073F0(int a1, float a2, float a3, 
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x407460)
-T_407460::T_407460(U407460* unit, U407460* target, float a3, int a4)
+T_407460::T_407460(U407460* unit, U407460* target, float a3, PTRINT a4)
     : B407460(unit, 1)
 {
     vtbl_00 = (void*)0x61cd2c;
@@ -453,14 +454,14 @@ void RGE_Action_Move_To::SetState_4075D0(int s)
     switch (state_0c)
     {
     case 4:
-        ((T407650Unit*)actor_08)->Do_040((int)sprite_38);
+        ((T407650Unit*)actor_08)->Do_040((PTRINT)sprite_38);
         Update_401930();
         break;
     case 1:
     case 13:
     case 14:
         if (field_3c == 0)
-            ((T407650Unit*)actor_08)->Do_040(((int)(RGE_Sprite*)actor_08->master_08->standing_graphic_18));
+            ((T407650Unit*)actor_08)->Do_040(((PTRINT)(RGE_Sprite*)actor_08->master_08->standing_graphic_18));
         break;
     }
 }
@@ -585,11 +586,11 @@ int RGE_Action_Object::M_4079B0()
 {
     if (this->sprite_10 != 0)
     {
-        if (((T52B460Target*)this->master_08)->Method_52B460((int)this->sprite_10) <= this->world_z_40)
+        if (((T52B460Target*)this->master_08)->Method_52B460((PTRINT)this->sprite_10) <= this->world_z_40)
             return 1;
         return 0;
     }
-    if (((T52B460Target*)this->master_08)->Method_52B510((int)this->inside_obj_20, (int)this->objects_24, this->screen_offset_28i) <= this->world_z_40)
+    if (((T52B460Target*)this->master_08)->Method_52B510((PTRINT)this->inside_obj_20, (PTRINT)this->objects_24, this->screen_offset_28i) <= this->world_z_40)
         return 1;
     return 0;
 }

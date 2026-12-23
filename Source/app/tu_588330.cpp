@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt62A628.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt62A628.cpp
+#include "ptrint.h"
 #include "C_vt62A628.hpp"
 #include "C_vt61D890.hpp"
 
@@ -19,7 +20,7 @@
 
 class C_vt62A628_588330 : public C_cluster_411D20 {
 public:
-    C_vt62A628_588330(int a, int b);
+    C_vt62A628_588330(PTRINT a, int b);
     virtual void vslot_00();
     virtual void vslot_1();
     virtual void vslot_2();
@@ -84,7 +85,7 @@ public:
 #ifndef MATCHED_NATIVE
 // 0x588330 — C_vt62A628 constructor: 32-entry type table.
 MATCH_FUNC(0x588330)
-C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
+C_vt62A628_588330::C_vt62A628_588330(PTRINT a, int b) : C_cluster_411D20(a, b)
 {
     count_164 = 0x20;
     types_160 = new int[0x20];

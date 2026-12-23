@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61D328.cpp, Source/app/C_vt61D384.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61D328.cpp
+#include "ptrint.h"
 #include "C_vt61D328.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -54,7 +55,7 @@ public:
     void SetInt_40A3A0(int v);
     void SetInt_40A3C0(int v);
     void SetInt_40A180(int v);
-    void SetInt_5BFB20(int v);
+    void SetInt_5BFB20(PTRINT v);
     void SetX_40A150(float v);
     void SetY_40A160(float v);
     void SetZ_40A170(float v);
@@ -115,7 +116,7 @@ public:
 // (count, and per entry its name and every field through its getters).
 #ifndef MATCHED_NATIVE
 #include "C_vt61D324.hpp"
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
 class N40AB40 : public C_vt61D324 {
 public:
     int Get_48F970();
@@ -170,7 +171,7 @@ public:
     void SetInt_40A3A0(int v);
     void SetInt_40A3C0(int v);
     void SetInt_40A180(int v);
-    void SetInt_5BFB20(int v);
+    void SetInt_5BFB20(PTRINT v);
     void SetX_40A150(float v);
     void SetY_40A160(float v);
     void SetZ_40A170(float v);
@@ -568,8 +569,8 @@ void BuildAIModule::Clear_40B440()
         n->Delete(1);
         n = next;
     }
-    list_f0.field_6c = (N40B3B0*)(int)&list_f0;
-    list_f0.field_70 = (int)&list_f0;
+    list_f0.field_6c = (N40B3B0*)(PTRINT)&list_f0;
+    list_f0.field_70 = (PTRINT)&list_f0;
 }
 #endif
 

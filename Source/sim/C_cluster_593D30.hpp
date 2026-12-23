@@ -2,6 +2,7 @@
 // methods are thiscall on the object at +0x16C0 of the caller scene; 593D30
 // relays a flag from the argument object into 593D50.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -10,6 +11,6 @@
 
 class C_cluster_593D30 {
 public:
-    int ApplyCiv_593D30(TRIBE_Player* a1);
+    PTRINT ApplyCiv_593D30(TRIBE_Player* a1);
     int ApplyCivTree_593D50(int a1);             // returns 1
 };

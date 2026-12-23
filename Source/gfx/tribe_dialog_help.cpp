@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/gfx/C_vt61F268.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/gfx/C_vt61F268.cpp
+#include "ptrint.h"
 #include "C_vt61F268.hpp"
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 #include "sim/C_vt62C1E0.hpp"         // g_game_6645c4
@@ -18,8 +19,8 @@ public:
 };
 class C_vt61F268_44B400 : public B44B400_4B0F30 {
 public:
-    C_vt61F268_44B400(int a1, int a2, int a3, int a4, int a5, int a6);
-    void Setup_44B500(int a1, int a2, int a3, int a4, int a5, int a6);
+    C_vt61F268_44B400(int a1, PTRINT a2, int a3, int a4, int a5, int a6);
+    void Setup_44B500(int a1, PTRINT a2, int a3, int a4, int a5, int a6);
 };
 
 #include "gfx/T44B470Child.hpp"   // T44B470Child
@@ -41,7 +42,7 @@ struct T44B500Font { int f0, f4, height_8; };   // 12-byte 0x41F6A0 record
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x44B400)
-C_vt61F268_44B400::C_vt61F268_44B400(int a1, int a2, int a3, int a4, int a5, int a6)
+C_vt61F268_44B400::C_vt61F268_44B400(int a1, PTRINT a2, int a3, int a4, int a5, int a6)
     : B44B400_4B0F30("Help Dialog")
 {
     *(int*)this = 0x61f268;
@@ -74,7 +75,7 @@ void TRIBE_Dialog_Help::Setup_44B500(TPanel* parent, char* back, int text, int t
     if (!SetupFrame_160(parent->GetRenderArea_460650(), parent, 0x154, 0x190,
                  ((S4AGetBulk*)parent)->Get_4A3D20(), ((S4AGetBulk*)parent)->Get_4A3D30(), 1))
         return;
-    slot_74((int)this, (int)&text_908, text, 10, 10, 0x14a, 0x186, 0xb, 0, 0, 1);
+    slot_74((PTRINT)this, (PTRINT)&text_908, text, 10, 10, 0x14a, 0x186, 0xb, 0, 0, 1);
     int lines = text_908->bottomLine_102 + 2;
     int h = font->height_8 * lines + 0x37;
     int px;

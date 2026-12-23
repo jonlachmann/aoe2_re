@@ -1,6 +1,7 @@
 // TSound_Driver — the sound manager (sim region 0x520CC0..0x522C50).
 // Authoritative declaration; every TU that touches g_game_6645c4+0x90 uses it.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -53,7 +54,7 @@ struct T5210D0Rec {
     int half1Size_294;            // +0x294 streaming half 1: bytes
     unsigned char mp3_298;        // +0x298 name contains ".mp3"
     char pad_299[0x29c - 0x299];
-    int dec_29c;                  // +0x29C mp3 decoder handle
+    PTRINT dec_29c;                  // +0x29C mp3 decoder handle
     char info_2a0[0x2cc - 0x2a0]; // +0x2A0 decoder info block
     void* buf_2cc;                // +0x2CC 0x1000-byte buffer
     void* buf_2d0;                // +0x2D0 0x1200-byte buffer
@@ -80,11 +81,11 @@ struct T5210D0Node {
 class TSound_Driver {
 public:
     int disabled_0;                  // +0x00 key / disable gate (nonzero = off)
-    int hwnd_4;                  // +0x04 hwnd (ctor a2)
+    PTRINT hwnd_4;                  // +0x04 hwnd (ctor a2)
     int field_8;                  // +0x08
-    int field_c;                  // +0x0C ctor a1 (config +0x410)
+    PTRINT field_c;                  // +0x0C ctor a1 (config +0x410)
     int field_10[0x18];           // +0x10..+0x70 (0x60 bytes)
-    int dsound_70;                 // +0x70 IDirectSound* (SetInt_520F50)
+    PTRINT dsound_70;                 // +0x70 IDirectSound* (SetInt_520F50)
     int field_74;                 // +0x74
     int buf_seconds_78;                 // +0x78 selector stored by 0x521090
     T5210D0Node* sounds_7c;        // +0x7C sound list head (search gate)
@@ -101,13 +102,13 @@ public:
     int field_5a8;                // +0x5A8
     int volume_5ac;                // +0x5AC volume passed to buffer +0x3C
     int entry_cursor_5b0;                // +0x5B0 entry cursor / validity counter
-    int field_5b4;                // +0x5B4
+    PTRINT field_5b4;                // +0x5B4
     int field_5b8;                // +0x5B8
     void* list_wnd_5bc;              // +0x5BC handle for g_pfn_61c2f4/61c2ec
                                   // sizeof == 0x5C0 (`new` size in 0x41E070)
 
-    TSound_Driver(int a1, int a2);         // 0x520CC0 (for `new`; VC6 only)
-    TSound_Driver* Init_520CC0(int a1, int a2); // 0x520CC0 same body, named
+    TSound_Driver(PTRINT a1, PTRINT a2);         // 0x520CC0 (for `new`; VC6 only)
+    TSound_Driver* Init_520CC0(PTRINT a1, PTRINT a2); // 0x520CC0 same body, named
     void Teardown_520CE0();                   // 0x520CE0 dtor body
     void Reset_520D20();                          // 0x520D20 full reset
     void CopyName_520DD0(char* a1);           // 0x520DD0 -> name_84
@@ -119,7 +120,7 @@ public:
     int NextId_520F60();                           // 0x520F60 next_id_59c++
     void StopAll_520F10();                          // 0x520F10
     int Seek_520F70(int id, int v);              // 0x520F70 seek (1 = done)
-    int LoadEx_521090(int a1, int a2, int a3, int a4); // 0x521090
+    int LoadEx_521090(PTRINT a1, int a2, int a3, int a4); // 0x521090
     int Load_5210D0(char* name, int a2, int a3); // 0x5210D0
     int Release_521470(int a1);                     // 0x521470
     void M_5214E0();                          // 0x5214E0
@@ -133,11 +134,11 @@ public:
     void FreeSounds_521870();                          // 0x521870 free the +0x7C list
     void ReleaseAll_521970();                          // 0x521970 per-entry 0x521A10
     int Stub_5EA410(int id);                  // 0x5EA410 folded `return 0` (ret 4)
-    int Find_5219B0(int a2);                  // 0x5219B0 (+0x80 chain)
-    int Find_5219E0(int a2);                  // 0x5219E0 (+0x7C list)
+    PTRINT Find_5219B0(int a2);                  // 0x5219B0 (+0x80 chain)
+    PTRINT Find_5219E0(int a2);                  // 0x5219E0 (+0x7C list)
     int FreeBuffer_521A10(int a1);
     int FreeSound_521AC0(int a1);
-    int StreamPoll_521BE0(int a1);                     // 0x521BE0 stream poll (rec)
+    int StreamPoll_521BE0(PTRINT a1);                     // 0x521BE0 stream poll (rec)
     int ListPlaying_520FB0(int max, char* names, int* pos);
     int Refill0_521DC0(T5210D0Rec* rec);
     int Refill1_521F30(T5210D0Rec* rec);

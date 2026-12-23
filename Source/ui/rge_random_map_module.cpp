@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_cluster_4BF6B0.hpp"
 #include "crt/crt_callees.hpp"
 #include <math.h>
@@ -24,7 +25,7 @@ public:
     float Get_409DF0();
 };
 struct T4BF310Link { T4BF310Obj* obj; T4BF310Link* next; };
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 
 // 0x4BF9D0 — A* search on the byte state grid (+0x2C rows) from (a1,a2) to
@@ -76,7 +77,7 @@ typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 // width/height and the minus-one bounds, null zeroes them; clear the lists and
 // pools, register with the parent when a2 is set, else init the grid when a3.
 MATCH_FUNC(0x4BF1C0)
-RGE_RANDOM_MAP_MODULE* RGE_RANDOM_MAP_MODULE::Init_4BF1C0(int a1, int a2, char a3)
+RGE_RANDOM_MAP_MODULE* RGE_RANDOM_MAP_MODULE::Init_4BF1C0(PTRINT a1, PTRINT a2, char a3)
 {
     *(int*)((char*)this) = 0x62363c;
     field_04 = (RGE_RANDOM_MAP_MODULE*)a2;
@@ -265,7 +266,7 @@ void RGE_RANDOM_MAP_MODULE::InitGrid_4BF4B0()
     pool_28 = (int*)calloc_5F8FF0(width * height, 1);
     pool_2c = (unsigned char**)(int*)calloc_5F8FF0(height, 4);
     for (i = 0; i < height; i++)
-        pool_2c[i] = (unsigned char*)(int)((char*)pool_28 + i * width);
+        pool_2c[i] = (unsigned char*)(PTRINT)((char*)pool_28 + i * width);
     cells_30 = (int*)calloc_5F8FF0(width * height, 0x18);
     rows = (GridNode4BF6B0**)calloc_5F8FF0(height, 4);
     for (i = 0; i < height; i++)
@@ -477,7 +478,7 @@ void RGE_RANDOM_MAP_MODULE::TestShuffle_4BF890(GridNode4BF6B0* a1)
 // 0x4BF980 — compute one placement through 4BF9D0 on a freshly initialised
 // 0x18 node, detach the node from the caller's list, return the 4BF9D0 result.
 MATCH_FUNC(0x4BF980)
-char RGE_RANDOM_MAP_MODULE::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a5)
+char RGE_RANDOM_MAP_MODULE::FindPathOnce_4BF980(int a1, int a2, PTRINT a3, PTRINT a4, PTRINT a5)
 {
     GridNode4BF6B0 node;
     InitNode_4BF6B0((int*)&node);
@@ -496,7 +497,7 @@ char RGE_RANDOM_MAP_MODULE::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, 
 // MATCH (2026-12-23): the outer loop as `for (;;)` with the zero test first (one more rr pick before the final
 // n->next test) and `h2 = (h +- c);` with parentheses (a paren node: moves the `fadd [ng]` in the schedule).
 MATCH_FUNC(0x4BF9D0)
-char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5)
+char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, PTRINT a3, PTRINT a4, PTRINT a5)
 {
     int ny;
     float g = 0;

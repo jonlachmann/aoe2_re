@@ -1,5 +1,6 @@
 // RGE_Command — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61E8A0.hpp"
@@ -35,7 +36,7 @@ extern int g_cmd_flush_busy_665638;              // batch flush in progress
 class TCmdComm {                  // the comm object at +0x25C0
 public:
     void Send_426600(unsigned char* cmd, int size, int flag);
-    int CheckSettings_426420();               // next received command (0 = none)
+    PTRINT CheckSettings_426420();               // next received command (0 = none)
     int GetMe_42D470();             // own player id
     char pad_00[0x1610];
     TCommandLog* cmdLog_1610; // +0x1610 command log recorder
@@ -262,7 +263,7 @@ struct TCmd02 {                   // kind 2 command: header + unit ids
     int ids_14[1];                // +0x14
 };
 
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);    // read
 extern float g_save_version_6611fc;                                       // save-file version
 
@@ -527,19 +528,19 @@ void RGE_Command::Dtor_43A3F0()
 }
 
 MATCH_FUNC(0x43A410)
-void T43A410::SetComm_43A410(int v)
+void T43A410::SetComm_43A410(PTRINT v)
 {
     comm_25c0 = v;
 }
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x43A420)
-int RGE_Command::Init_43A420()
+PTRINT RGE_Command::Init_43A420()
 {
     w_28 = 0;
     i_2c = 0;
     T43A420Tail* t = (T43A420Tail*)b_d0;
-    return (int)memset(t, 0, 9);
+    return (PTRINT)memset(t, 0, 9);
 }
 
 #pragma function(memset)
@@ -655,7 +656,7 @@ void RGE_Command::Poll_43A720()
 {
     if (comm_25c0 == 0)
         return;
-    int cmd;
+    PTRINT cmd;
     while ((cmd = comm_25c0->CheckSettings_426420()) != 0)
         Handle_0C(cmd);
 }
@@ -687,7 +688,7 @@ void RGE_Command::DoCommand_43A750(unsigned char* cmd)
             if (scr)
                 scr->Sound_4DCB10(g_game_6645c4->GetStringStatic_020(0x2331), 0);
         } else
-            ((TCommunications_Handler*)comm_25c0)->CloseGameScreens_431DA0((int)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
+            ((TCommunications_Handler*)comm_25c0)->CloseGameScreens_431DA0((PTRINT)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
         break;
     case 0:
         DoOrder_43AB50(cmd);

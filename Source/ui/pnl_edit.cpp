@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_4B3220.cpp, Source/ui/C_cluster_4B4550.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_inp.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_pnl_edit.cpp
+#include "ptrint.h"
 #include "C_pnl_edit.hpp"
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
@@ -42,7 +43,7 @@ public:
 #endif
     void* field_f8;               // +0xF8 edit HWND
     char pad_fc[0x100 - 0xfc];
-    int field_100;                // +0x100 text buffer
+    PTRINT field_100;                // +0x100 text buffer
     char pad_104[0x108 - 0x104];
     int field_108;                // +0x108
     char pad_10c[0x164 - 0x10c];
@@ -53,7 +54,7 @@ public:
 // 0x4B3120 — allocate a -0x15 record then configure it with four arguments.
 class T4B3120Target {
 public:
-    void* WndProc_4B3950(int a1, int a2, int a3, int a4);
+    void* WndProc_4B3950(int a1, int a2, PTRINT a3, int a4);
 };
 
 #ifndef MATCHED_NATIVE
@@ -93,7 +94,7 @@ extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long 
 // 0x4B2F30 — free helper: look the input up through 0x5ED9FA and, when it is
 // non-null, notify the 0x61C2F4 callback with kind 0x282 and count
 // (a2 != 0) + 1.
-extern int __stdcall sub_5ED9FA(int a1);
+extern PTRINT __stdcall sub_5ED9FA(PTRINT a1);
 
 // 0x4B3330 — slot +0xD0 (focus): remember the IME open state when losing
 // focus, run the base 0x4A1E20, then move the Win32 focus to the edit window
@@ -103,7 +104,7 @@ extern int __stdcall sub_5ED9FA(int a1);
 // notify the parent (slot +0xC4, code 3 gained / 4 lost).
 extern int __stdcall sub_5ED9E8(int himc);                  // ImmGetOpenStatus
 extern int __stdcall sub_5ED9E2(void* hwnd);                // ImmGetContext
-extern int __stdcall sub_5ED9D6(int hwnd, int himc);        // ImmAssociateContext
+extern int __stdcall sub_5ED9D6(PTRINT hwnd, int himc);        // ImmAssociateContext
 extern int __stdcall sub_5ED9DC(int himc, int open);        // ImmSetOpenStatus
 extern void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4);
 extern int g_73E344;
@@ -181,10 +182,10 @@ extern char s_10_653700[];                                  // "10"
 #ifndef MATCHED_NATIVE
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(int pal, unsigned int color);
-extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(int dc, int rgn);
-extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
-extern "C" __declspec(dllimport) int __stdcall SetBkMode(int dc, int mode);
-extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(int dc, unsigned int color);
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(PTRINT dc, PTRINT rgn);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(PTRINT dc, PTRINT obj);
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(PTRINT dc, int mode);
+extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(PTRINT dc, unsigned int color);
 #endif  // MATCHED_NATIVE
 
 // ---- from Source/ui/C_pnl_inp.cpp
@@ -350,7 +351,7 @@ C_pnl_edit_4B2E30::~C_pnl_edit_4B2E30()
 MATCH_FUNC(0x4B2F30)
 void __cdecl sub_4B2F30(void* a1, int a2)
 {
-    void* p = (void*)sub_5ED9FA((int)a1);
+    void* p = (void*)sub_5ED9FA((PTRINT)a1);
     if (p != 0)
         g_iat_SendMessageA_61C2F4(p, 0x282, (a2 != 0) + 1, 0);
 }
@@ -366,7 +367,7 @@ int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
     maxLen_fc = maxlen;
     font_130 = font;
     field_14c = a11;
-    if (!Setup_4A0460((int)area, (int)parent, x, y, w, h, 0xff))
+    if (!Setup_4A0460((PTRINT)area, (PTRINT)parent, x, y, w, h, 0xff))
         return 0;
     unsigned long ws = (editStyle_12c == 7) ? 0x40200044 : 0x40000080;
     hwnd_f8 = CreateWindowExA(0, s_edit_6536F8, 0, ws, x + 1, y + 1, w - 2, h - 2,
@@ -383,7 +384,7 @@ int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
     textLen_104 = 0;
     if (text != 0 && *text != 0)
         SetText_4B3160(text);
-    stock_object_10C = (int)GetStockObject(4);
+    stock_object_10C = (PTRINT)GetStockObject(4);
     field_114[1] = 0xffffff;
     field_114[3] = 0xffffff;
     field_114[5] = 0;
@@ -433,7 +434,7 @@ void TInputPanel::SetText_4B3160(char* a2)
             *field_100 = 0;
             field_104 = 0;
         }
-        g_iat_SetWindowTextA_61C318((int)lines_f8, field_100);
+        g_iat_SetWindowTextA_61C318((PTRINT)lines_f8, field_100);
         text_flag_150 = 0;
     }
     SetRedraw_20(1);
@@ -448,12 +449,12 @@ void TEditPanel::ReadWindowText_4B3220()
     int start;
     if (hwnd_f8)
     {
-        g_iat_GetWindowTextA_61C280(hwnd_f8, (int)text_100, maxLen_fc + 1);
+        g_iat_GetWindowTextA_61C280(hwnd_f8, (PTRINT)text_100, maxLen_fc + 1);
         textLen_104 = strlen(text_100);
         text_100[maxLen_fc - 1] = 0;
         if (textLen_104 > maxLen_fc - 1)
         {
-            g_iat_SetWindowTextA_61C318((int)hwnd_f8, text_100);
+            g_iat_SetWindowTextA_61C318((PTRINT)hwnd_f8, text_100);
             MessageBeep(0xffffffff);
         }
         start = 0;
@@ -465,7 +466,7 @@ void TEditPanel::ReadWindowText_4B3220()
 #endif
 
 MATCH_FUNC(0x4B32E0)
-int C_cluster_4B3220::GetText_4B32E0()
+PTRINT C_cluster_4B3220::GetText_4B32E0()
 {
     ((T4B3220*)this)->ReadWindowText_4B3220();
     return field_100;
@@ -498,7 +499,7 @@ void TEditPanel::Focus_4B3330(int on)
                 if (field_168)
                     field_164 = sub_5ED9E2(hwnd_f8);
                 else
-                    field_164 = sub_5ED9D6((int)hwnd_f8, 0);
+                    field_164 = sub_5ED9D6((PTRINT)hwnd_f8, 0);
             }
             if (field_164 && field_168) {
                 if (field_16C)
@@ -601,7 +602,7 @@ void TEditPanel::Hide_4B3690(int a1)
 // a2 capacity at +0xFC, write a terminator at the new buffer start, clear the
 // +0x104 measured length, and return 1.
 MATCH_FUNC(0x4B36D0)
-int TInputPanel::SetCapacity_4B36D0(int a2)
+PTRINT TInputPanel::SetCapacity_4B36D0(int a2)
 {
     if (a2 <= 0)
         return 0;
@@ -610,7 +611,7 @@ int TInputPanel::SetCapacity_4B36D0(int a2)
     char* result = (char*)calloc_5F8FF0(a2 + 2, 1);
     field_100 = result;
     if (result == 0)
-        return (int)result;
+        return (PTRINT)result;
     capacity_fc = (short)a2;
     *result = 0;
     field_104 = 0;
@@ -685,7 +686,7 @@ void TEditPanel::M_4B3830(int a, int b, int c)
 //            triple and return +0x10C;
 // default -> M_4A0CD0(a1, a2, a3, a4).
 MATCH_FUNC(0x4B3860)
-int TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
+PTRINT TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
 {
     if (hwnd_f8 != 0 && active_6c != 0 && visible_70 != 0 && field_108 == 0)
     {
@@ -694,11 +695,11 @@ int TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
         case 7:
             return TPanel::HandleMessage_4A0CD0(a1, 7, a3, a4);
         case 0x111:
-            if (a4 == (int)hwnd_f8 && (unsigned short)(a3 >> 16) == 0x400)
+            if (a4 == (PTRINT)hwnd_f8 && (unsigned short)(a3 >> 16) == 0x400)
                 g_iat_InvalidateRect_61C278(hwnd_f8, 0, 1);
             break;
         case 0x133:
-            if (stock_object_10C != 0 && a4 == (int)hwnd_f8)
+            if (stock_object_10C != 0 && a4 == (PTRINT)hwnd_f8)
             {
                 g_iat_SetBkColor_61C084(a3, field_114[5]);
                 g_iat_SetBkMode_61C074(a3, 2);
@@ -713,7 +714,7 @@ int TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B3950)
-int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam)
+int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, PTRINT wparam, unsigned int lparam)
 {
     int pt[2];
     int a4;
@@ -725,7 +726,7 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
         case 0x100:
             if (parent_40 != 0)
             {
-                if (parent_40->HandleMessage_4A0CD0((int)hwnd, msg, wparam, lparam))
+                if (parent_40->HandleMessage_4A0CD0((PTRINT)hwnd, msg, wparam, lparam))
                     return 0;
                 if (wparam == 9)
                 {
@@ -806,12 +807,12 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
     if (hwnd_f8 != 0 && msg != 0xb0)
     {
         sel = 1;
-        g_iat_SendMessageA_61C2F4(hwnd_f8, 0xb0, (int)&s1, (int)&e1);
+        g_iat_SendMessageA_61C2F4(hwnd_f8, 0xb0, (PTRINT)&s1, (PTRINT)&e1);
     }
     int r = g_iat_CallWindowProcA_61C364(field_114[0], hwnd, msg, wparam, lparam);
     if (sel)
     {
-        g_iat_SendMessageA_61C2F4(hwnd_f8, 0xb0, (int)&s2, (int)&e2);
+        g_iat_SendMessageA_61C2F4(hwnd_f8, 0xb0, (PTRINT)&s2, (PTRINT)&e2);
         if (s2 != s1 || e2 != e1)
         {
             g_iat_InvalidateRect_61C278(hwnd_f8, 0, 1);
@@ -829,7 +830,7 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
         int x = (unsigned short)lparam + x_0c;
         int y = (unsigned short)(lparam >> 16) + y_10;
         TPanel* t = (TPanel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
-        r = t->HandleMessage_4A0CD0((int)render_area_20->Wnd_4, msg, wparam,
+        r = t->HandleMessage_4A0CD0((PTRINT)render_area_20->Wnd_4, msg, wparam,
                       (unsigned short)x | ((unsigned long)(unsigned short)y << 16));
     }
     return r;
@@ -848,7 +849,7 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
 // `MessageBeep; return 0;` (15 -> 8, gotoinl), then the '-' arm's beep as `goto reject` (8 -> 0): with one
 // written-out copy fewer elsewhere, the '-' arm's jump to reject is the one dupB copies inline.
 MATCH_FUNC(0x4B3DB0)
-int TEditPanel::FilterChar_4B3DB0(int ch)
+int TEditPanel::FilterChar_4B3DB0(PTRINT ch)
 {
     if (g_edit_char_filtered_73E34C)
     {
@@ -1029,7 +1030,7 @@ void TEditPanel::Draw_4B4030()
                 g_iat_ShowWindow_61C2FC(hwnd_f8, 0);
                 field_108 = 1;
             }
-            int dc = render_area_20->GetDC_45FE50("pnl_edit::draw");
+            PTRINT dc = render_area_20->GetDC_45FE50("pnl_edit::draw");
             if (dc)
             {
                 SelectClipRgn(dc, clip_rgn_8c);

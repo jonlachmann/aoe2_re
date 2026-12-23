@@ -2,6 +2,7 @@
 // The body dispatches slot +0x20 (index 8), so the object carries a vtable at
 // +0; data fields begin at +4. Only the offsets proven by the body are listed.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -17,7 +18,7 @@ public:
 
     // Ctor at 0x4233E0; _<addr> in the class name makes the ctor symbol
     // byte-comparable.
-    T4233E0_4233E0(int a1, int a2, int a3, char* a4);
+    T4233E0_4233E0(PTRINT a1, int a2, int a3, char* a4);
 };
 
 class C_cluster_4A3BB0 {

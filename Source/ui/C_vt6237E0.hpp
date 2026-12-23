@@ -2,6 +2,7 @@
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -148,12 +149,12 @@ class RGE_RMM_Database_Module {   // random-map land generator base
 public:
     void* vtbl_00;
     char pad_04[0x0c - 0x04];
-    int map_0c;
+    PTRINT map_0c;
     char pad_10[0x14 - 0x10];
     int right_14;
     int h_18;
     char pad_1c[0x38 - 0x1c];
-    int world_38;
+    PTRINT world_38;
     int map_type_3c;
     int player_count_40;
     S6237E0Land land_44[99];
@@ -187,10 +188,10 @@ public:
     void InitTerrain_4C2050();                   // slot 0xC
     void InitObjects_4C2210();
     void InitElevation_4C2360();                   // slot 0x14
-    RGE_RMM_Database_Module* Ctor_4C0AE0(int a1, int a2, int a3, int a4);   // 0x4C0AE0 ctor
+    RGE_RMM_Database_Module* Ctor_4C0AE0(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4);   // 0x4C0AE0 ctor
     void Destroy_4C1160();                   // 0x4C1160 dtor body
     char Save_4C1240(int fd);          // save counterpart of the 0x4C0F90 load ctor
     void Build_4C13A0();               // slot +0x04: create the four sub-generators, run
-    char Generate_4C14B0(int a1, int a2, char a3, int a4, char a5);
+    char Generate_4C14B0(PTRINT a1, int a2, char a3, int a4, char a5);
     char Reset_4C1510();                   // reset (slot)
 };

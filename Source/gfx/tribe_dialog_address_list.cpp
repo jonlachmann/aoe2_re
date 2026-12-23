@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt61ECBC.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
@@ -36,7 +37,7 @@ public:
     void SetInt_4A39E0(int v);
     int Text_4A4570(void* parent, void* out, int text, int x, int y, int w, int h, int a8,
                     int a9, int a10, int a11);
-    int Button_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
+    int Button_4A3D40(void* parent, void* out, int text, int text2, PTRINT x, int y, int w, int h,
                       int a9, int a10, int a11);
     int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
     int M_4A55F0(void* out, void* list, int w);
@@ -121,7 +122,7 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(TPanel* parent)
             continue;
         strcpy(p[10], (char*)g_registry_66451C->ReadString_4BE010(1, key));
         ((Fn4477D0Sprintf2)sub_5FCE14)(key, g_str_fmt_s_dash_s_6522d4, p[0], p[10]);
-        list_814->AddLine_4BCF90((int)key, i, 0);
+        list_814->AddLine_4BCF90((PTRINT)key, i, 0);
         have_824[i] = 1;
     }
     if (have_824[9])
@@ -211,7 +212,7 @@ MATCH_FUNC(0x447D10)
 int TRIBE_Dialog_Address_List::Handle_447D10(int src, int code, int a3, int a4)
 {
     if (src != 0) {
-        if (src == (int)edit_804) {
+        if (src == (PTRINT)edit_804) {
             if (code == 0) {
                 Accept_447DD0();
                 return 1;
@@ -220,12 +221,12 @@ int TRIBE_Dialog_Address_List::Handle_447D10(int src, int code, int a3, int a4)
                 M_447C00();
                 return 1;
             }
-        } else if (src == (int)cancel_button_81c) {
+        } else if (src == (PTRINT)cancel_button_81c) {
             if (code == 1) {
                 M_447C00();
                 return 1;
             }
-        } else if (src == (int)list_814) {
+        } else if (src == (PTRINT)list_814) {
             if (code == 1) {
                 edit_804->SetText_4B3160(buf_858[list_814->GetSelectedValue_4BD5A0()]);
                 return 1;
@@ -234,7 +235,7 @@ int TRIBE_Dialog_Address_List::Handle_447D10(int src, int code, int a3, int a4)
                 Accept_447DD0();
                 return 1;
             }
-        } else if (src == (int)ok_button_818) {
+        } else if (src == (PTRINT)ok_button_818) {
             if (code == 1) {
                 Accept_447DD0();
                 return 1;

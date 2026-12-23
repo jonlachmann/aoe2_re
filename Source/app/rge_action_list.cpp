@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_cluster_405790.cpp, Source/app/C_vt61CAB4.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_cluster_405790.cpp
+#include "ptrint.h"
 #include "C_cluster_405790.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -17,7 +18,7 @@ extern char g_vt_61CAB4f;
 // 0x4057F0 — load: clear, then append one object per saved nonzero type
 // word, each made by slot +0x04 (fd, type).
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 class V4057F0 {
 public:
     virtual void Vt_0();
@@ -362,7 +363,7 @@ void* RGE_Action_List::M_406020()
 }
 
 MATCH_FUNC(0x406060)
-void RGE_Action_List::M_406060(int a1)
+void RGE_Action_List::M_406060(PTRINT a1)
 {
     if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {

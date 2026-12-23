@@ -1,6 +1,7 @@
 // TRIBE_Screen_MP_Setup — setup screen on the random-map path (vtable 0x6258F8, 93 slots,
 // panel_ez-derived; anchor 0x4F5A90). Fields/methods are added as bodies match.
 #pragma once
+#include "ptrint.h"
 #include "ui/C_vt622060.hpp"
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_pnl_btn.hpp"
@@ -21,7 +22,7 @@ public:
 class TDropDownPanel : public TPanel {
 public:
     TDropDownPanel* Ctor_4B1230();                 // ctor body
-    int Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+    int Setup_4B1390(int a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8,
                  unsigned char a9, int a10, int a11, int a12, int a13, int a14,
                  short a15, int a16, int a17, int a18, int a19, int a20,
                  int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
@@ -35,7 +36,7 @@ public:
     void SetTextColors_4B1AB0(int color, int b);   // 0x4B1AB0 set text colours
     void M_4B1B10(int v);
     void M_4B1B40(int v);
-    void M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6);
+    void M_4B1E00(PTRINT a1, int a2, int a3, int a4, int a5, int a6);
     void SetColorScheme_4B1B80(int mode, int a2, int a3, int a4,
                   int a5, int a6, int a7);
     void SetDropState_4B1E60(int v);
@@ -47,20 +48,20 @@ public:
     int M_4B28B0(int v);
     int AddText_4B2910(char* text, int value);
     int AddString_4B2940(int text, int value);
-    int M_4B2970(int a, int b, int c);
+    int M_4B2970(int a, PTRINT b, int c);
     int M_4B29A0(int a, int b, int c);
     int M_4B2A10(int v);
     int M_4B2A30(int a1);         // 0x4B2A30 list 0x4BD430
-    int M_4B2A70(int a1);
+    PTRINT M_4B2A70(int a1);
     char* GetSelectedText_4B2A50();             // selected text
     int M_4B2A90();
     void Clear_4B2AD0();              // clear
     void SelectByText_4B2860(char* text);    // select by text
     int M_4B26F0();
     void M_4B27F0(int v);
-    void SetHighlight_4B2AF0(int v);
+    void SetHighlight_4B2AF0(PTRINT v);
     void Redraw_4B1710();
-    int M_4B27A0();
+    PTRINT M_4B27A0();
     int M_4B29D0(int a);
     int M_4B29F0();
     int M_4B2AB0(int a);

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/gfx/C_cluster_46A700.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/gfx/C_cluster_46A700.cpp
+#include "ptrint.h"
 #include "C_cluster_46A700.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -20,7 +21,7 @@ public:
 static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
 extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_save_version_6611fc;                     // data file version
@@ -95,7 +96,7 @@ int S46A260::Add_46A300(int id, int targetId)
 // 0x46A3D0 — remove unit id from its rank group (all groups when the unit
 // is gone).
 MATCH_FUNC(0x46A3D0)
-int S46A260::Remove_46A3D0(int a1, int id)
+int S46A260::Remove_46A3D0(PTRINT a1, int id)
 {
     RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u) {

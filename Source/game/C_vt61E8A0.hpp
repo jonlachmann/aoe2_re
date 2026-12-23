@@ -3,6 +3,7 @@
 // the fields (and vtable slots) present are the ones those views used, placed at
 // their offsets; the rest of the layout and the base class are not modelled yet.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -44,7 +45,7 @@ public:
     virtual void V_00();
     virtual void V_04();
     virtual void V_08();
-    virtual void Handle_0C(int cmd);  // 0x43A750
+    virtual void Handle_0C(PTRINT cmd);  // 0x43A750
     RGE_Game_World* world_04;          // +0x04
     unsigned char* last_08;       // +0x08 last command sent
     int last_size_0c;             // +0x0C
@@ -132,7 +133,7 @@ public:
     RGE_Command* D_43A3D0(int flags);   // 0x43A3D0 scalar deleting dtor (slot 0)
     RGE_Command* Init_43A380(RGE_Game_World* world, TCmdComm* comm); // 0x43A380 ctor body
     void Dtor_43A3F0();                // 0x43A3F0 dtor body
-    int Init_43A420();                 // 0x43A420 clear +0x28/+0x2C/+0xD0
+    PTRINT Init_43A420();                 // 0x43A420 clear +0x28/+0x2C/+0xD0
     void ResetBatch_43A440();          // 0x43A440 batch_count_25bc = 0
     void DoCommand_43A750(unsigned char* cmd);  // 0x43A750 (slot +0x0C)
     void DoOrder_43AB50(unsigned char* cmd);    // 0x43AB50

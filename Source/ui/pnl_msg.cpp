@@ -6,6 +6,7 @@
 // TMessagePanel — pnl_msg panel (vtable 0x622C74, 62 slots; ctor 0x4B6890 calls
 // the panel-base ctor 0x4A0270, deleting dtor 0x4B69A0 / dtor body 0x4B69C0).
 // Fields from +0xF8 are its own.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
@@ -92,8 +93,8 @@ class C_pnl_msg_4B69C0 : public C_pnl_msg_Base {
 public:
     ~C_pnl_msg_4B69C0();
     char pad_f8[0x330 - 0xf8];
-    int gdiObject_330;                // +0x330 GDI object
-    int drawArea_334;                // +0x334 draw area
+    PTRINT gdiObject_330;                // +0x330 GDI object
+    PTRINT drawArea_334;                // +0x334 draw area
     char pad_338[0x384 - 0x338];
     int soundId_384;                // +0x384 sound id (-1 = none)
     char pad_388[4];
@@ -154,8 +155,8 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // locals) and one shared exit through slot +0x2C (VC6 pushes ebp up front).
 #include "gfx/TDrawArea.hpp"
 #include <string.h>
-extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, int rgn);
-extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, int obj);
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, PTRINT rgn);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, PTRINT obj);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
 #define P4B7170 ((TPanel*)this)
@@ -252,7 +253,7 @@ C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
     }
     while (chainHead_38c != 0)
     {
-        int n = chainHead_38c;
+        PTRINT n = chainHead_38c;
         chainHead_38c = *(int*)(n + 0x240);
         free_5F90B0((void*)n);
     }
@@ -264,7 +265,7 @@ MATCH_FUNC(0x4B6AA0)
 void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
 {
     SetPosSize_4A0630(a1, a2, a3, a4);
-    int old;
+    PTRINT old;
     S4B6AAArea208* p;
     if (width_14 <= areaWidth_368 && height_18 <= areaHeight_36c &&
         areaWidth_368 + a1 < render_area_20->Width)
@@ -280,8 +281,8 @@ void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
         drawArea_334 = 0;
     }
     p = new S4B6AAArea208((char*)0x653750, 0);
-    drawArea_334 = (int)p;
-    ((TDrawArea*)p)->Attach_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
+    drawArea_334 = (PTRINT)p;
+    ((TDrawArea*)p)->Attach_45FB60(((PTRINT)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
     areaWidth_368 = width_14;
     areaHeight_36c = height_18;
     rect_338 = 0;
@@ -352,11 +353,11 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
         if (!snd)
             return;
         sub_5FCE14(buf, "scenario\\%s.mp3", a9);
-        soundId_384 = snd->LoadEx_521090((int)buf, 0, 0, 6);
+        soundId_384 = snd->LoadEx_521090((PTRINT)buf, 0, 0, 6);
         if (soundId_384 == -1)
         {
             sub_5FCE14(buf, "scenario\\%s.wav", a9);
-            soundId_384 = snd->LoadEx_521090((int)buf, 0, 0, 6);
+            soundId_384 = snd->LoadEx_521090((PTRINT)buf, 0, 0, 6);
         }
         if (soundId_384 > -1)
         {
@@ -399,7 +400,7 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
 // and request a redraw of this panel and its parent (slot +0x20).
 MATCH_FUNC(0x4B6F80)
 void C_cluster_4B7720::ShowMessage_4B6F80(int state, char* text, int color, int shadow, int font,
-                                  int a6, int a7, int a8, int a9, int a10, int a11)
+                                  int a6, int a7, PTRINT a8, int a9, PTRINT a10, int a11)
 {
     if (hasText_2fc && state_f8 == state && !strncmp_5FF7F0(text, text_fc, 0x1ff) &&
         (!font || font == font_308) && field_374 == a8 && field_378 == a10 &&

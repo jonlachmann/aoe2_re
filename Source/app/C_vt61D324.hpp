@@ -3,6 +3,7 @@
 // zeroes +0x6C/+0x70, stores vtable 0x61D324, then tail-jumps into the shared
 // 0x40A0C0 vtable store.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "C_vt61D320.hpp"
@@ -11,7 +12,7 @@ class N40B3B0;
 class C_vt61D324 : public C_vt61D320 {
 public:
     N40B3B0* field_6c;                 // +0x6C
-    int field_70;                 // +0x70
+    PTRINT field_70;                 // +0x70
     int field_74;                 // +0x74
     int field_78;                 // +0x78
     int field_7c;                 // +0x7C

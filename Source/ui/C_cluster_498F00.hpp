@@ -1,5 +1,6 @@
 // C_cluster_498F00 — the 0x498F00 UI cluster (0x4998B0 message dispatch, +0x24C..+0x270 state).
 #pragma once
+#include "ptrint.h"
 
 class C_cluster_498F00 {
 public:
@@ -20,5 +21,5 @@ public:
     void FadeTick_499760();
     void Resume_4995B0();
     void Pause_499510();
-    int HandleMessage_4998B0(int a1, int a2, int a3, int a4);
+    int HandleMessage_4998B0(PTRINT a1, int a2, int a3, PTRINT a4);
 };

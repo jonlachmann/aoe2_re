@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt6242DC.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -20,7 +21,7 @@ class TScr4D3F90 {               // local view kept: real screen base ctor/dtor 
 public:
     TScr4D3F90(char* name);
     ~TScr4D3F90();
-    int M_4B9B60(int dd, char* name, int id, int a4);
+    int M_4B9B60(PTRINT dd, char* name, int id, int a4);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
@@ -31,7 +32,7 @@ public:
     int M_4A4CE0(void* parent, void* out, char* text, int a4, int a5, int a6, int a7, int a8,
                  int a9, int a10, int a11, int a12, int a13);
     int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
-    int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    int M_4A3D40(void* parent, void* out, int a3, int a4, PTRINT a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     char* GetString_4A2180(int id);
     void M_4A1FF0(TPanel** list, short n);
@@ -92,7 +93,7 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
     remove_btn_81c = 0;
     up_btn_820 = 0;
     down_btn_824 = 0;
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr4", 0xc386, 1)) {
         error_dc = 1;
         return;
@@ -310,7 +311,7 @@ void TRIBE_Screen_Campaign_Editor::FillScenarios_4D4710()
             len = strlen(fd.name) - 4;
             strncpy_5FCB40(buf, fd.name, len);
             buf[len] = 0;
-            scenario_list_7f8->AddLine_4BCF90((int)buf, 0, 0);
+            scenario_list_7f8->AddLine_4BCF90((PTRINT)buf, 0, 0);
         } while (findnext_5FEBDF(h, &fd) != -1);
     }
 #endif
@@ -332,7 +333,7 @@ void TRIBE_Screen_Campaign_Editor::LoadCampaign_4D47E0()
         {
             for (i = 0; i < n; i++)
             {
-                campaign_list_7fc->AddLine_4BCF90((int)names[i], 0, 0);
+                campaign_list_7fc->AddLine_4BCF90((PTRINT)names[i], 0, 0);
                 free_5F90B0(names[i]);
             }
             free_5F90B0(names);
@@ -457,7 +458,7 @@ void TRIBE_Screen_Campaign_Editor::Add_4D4C60()
     char* t = (char*)scenario_list_7f8->GetCurLineValue_4BD490();
     if (t && *t)
     {
-        campaign_list_7fc->AddLine_4BCF90((int)t, 0, 0);
+        campaign_list_7fc->AddLine_4BCF90((PTRINT)t, 0, 0);
         campaign_list_7fc->SetCurLine_4BCEB0(campaign_list_7fc->FindText_4BD430(t));
         scenario_list_7f8->RemoveLine_4BD310(scenario_list_7f8->GetSelection_4BD3E0());
         campaign_list_7fc->MoveSelection_4B60B0(1, campaign_list_7fc->GetSelection_4BD3E0(), 1);
@@ -472,7 +473,7 @@ void TRIBE_Screen_Campaign_Editor::Remove_4D4CE0()
     char* t = (char*)campaign_list_7fc->GetCurLineValue_4BD490();
     if (t && *t)
     {
-        scenario_list_7f8->AddLine_4BCF90((int)t, 0, 0);
+        scenario_list_7f8->AddLine_4BCF90((PTRINT)t, 0, 0);
         scenario_list_7f8->SetCurLine_4BCEB0(scenario_list_7f8->FindText_4BD430(t));
         campaign_list_7fc->RemoveLine_4BD310(campaign_list_7fc->GetSelection_4BD3E0());
         scenario_list_7f8->MoveSelection_4B60B0(1, scenario_list_7f8->GetSelection_4BD3E0(), 1);
@@ -489,7 +490,7 @@ void TRIBE_Screen_Campaign_Editor::MoveUp_4D4D60()
         char* t = (char*)campaign_list_7fc->GetCurLineValue_4BD490();
         if (t && *t)
         {
-            campaign_list_7fc->InsertLineText_4BD000(campaign_list_7fc->GetSelection_4BD3E0() - 1, (int)t, 0, 0);
+            campaign_list_7fc->InsertLineText_4BD000(campaign_list_7fc->GetSelection_4BD3E0() - 1, (PTRINT)t, 0, 0);
             campaign_list_7fc->RemoveLine_4BD310(campaign_list_7fc->GetSelection_4BD3E0() + 1);
             campaign_list_7fc->SetCurLine_4BCEB0(campaign_list_7fc->GetSelection_4BD3E0() - 1);
             campaign_list_7fc->MoveSelection_4B60B0(1, campaign_list_7fc->GetSelection_4BD3E0(), 1);
@@ -508,7 +509,7 @@ void TRIBE_Screen_Campaign_Editor::MoveDown_4D4E00()
         char* t = (char*)campaign_list_7fc->GetCurLineValue_4BD490();
         if (t && *t)
         {
-            campaign_list_7fc->InsertLineText_4BD000(campaign_list_7fc->GetSelection_4BD3E0() + 2, (int)t, 0, 0);
+            campaign_list_7fc->InsertLineText_4BD000(campaign_list_7fc->GetSelection_4BD3E0() + 2, (PTRINT)t, 0, 0);
             campaign_list_7fc->RemoveLine_4BD310(campaign_list_7fc->GetSelection_4BD3E0());
             campaign_list_7fc->SetCurLine_4BCEB0(campaign_list_7fc->GetSelection_4BD3E0() + 1);
             campaign_list_7fc->MoveSelection_4B60B0(1, campaign_list_7fc->GetSelection_4BD3E0(), 1);

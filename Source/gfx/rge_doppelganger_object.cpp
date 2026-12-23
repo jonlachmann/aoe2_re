@@ -7,6 +7,7 @@
 // sim base RGE_Animated_Object (dtor 0x45D0F0 -> 0x41A150, init 0x41A210, update
 // 0x41A2C0). It tracks which players can see its tile: +0xB8 points at its
 // cell in the visibility bitmask map g_vis_rows_77227c[y][x].
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt6205D0.hpp"
@@ -55,14 +56,14 @@ public:
     int Take_41A6F0();
     void Set_41A740(int v);
     void Clear_41A690();
-    void Add_41A760(int g, int a, int b, int c, short d);
+    void Add_41A760(PTRINT g, int a, int b, int c, short d);
 };
 struct T6205D0Target {
     char pad_00[4];
     int id_04;                    // +0x04
     TRIBE_Master_Building_Object* type_08;         // +0x08
     T6205D0Player* owner_0c;      // +0x0C
-    int sprite_10;                // +0x10
+    PTRINT sprite_10;                // +0x10
     char pad_14[4];
     T6205D0Sprite* sprite_18;     // +0x18
     char pad_1c[0x35 - 0x1c];
@@ -82,13 +83,13 @@ extern unsigned char g_sound_muted_7407cc;
 // sprite (a kind-0x50 target's master sprite unless id 0x27), colour, civ.
 class C_vt6205D0_Base {
 public:
-    C_vt6205D0_Base(int a1, int a2, float a3, float a4, int a5, int a6);   // 0x419FA0
+    C_vt6205D0_Base(PTRINT a1, PTRINT a2, float a3, float a4, int a5, int a6);   // 0x419FA0
     ~C_vt6205D0_Base();                                                    // 0x41A150
     virtual void vslot_00();
 };
 class C_vt6205D0_Ctor_45CEA0 : public C_vt6205D0_Base {
 public:
-    C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a4, int a5, int a6, T6205D0Target* t);
+    C_vt6205D0_Ctor_45CEA0(PTRINT a1, PTRINT a2, float a3, float a4, int a5, int a6, T6205D0Target* t);
 };
 #endif
 
@@ -299,7 +300,7 @@ public:
 
 // 0x45D7A0 — save: base save 0x41A3B0, the target id (or -1 - owner when
 // gone), colour bytes, type id, owner, (7.06+) mask and the radius.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // ---- from Source/app/C_vt61DA40.cpp
@@ -330,7 +331,7 @@ extern float g_flt_flt_max_61dd2c;
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45CEA0)
-C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a4, int a5, int a6, T6205D0Target* t)
+C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(PTRINT a1, PTRINT a2, float a3, float a4, int a5, int a6, T6205D0Target* t)
     : C_vt6205D0_Base(a1, a2, a3, a4, a5, 0)
 {
     RGE_Doppelganger_Object* self = (RGE_Doppelganger_Object*)this;
@@ -357,7 +358,7 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
         self->sprite_10 = t->sprite_10;
         char master = 0;
         if (t->type_08->type_04 == 0x50 && t->type_08->cls_16 != 0x27 && t->type_08->head_unit_1f8 > -1) {
-            self->sprite_10 = ((int)t->owner_0c->masters_74[t->type_08->head_unit_1f8]->standing_graphic_18);
+            self->sprite_10 = ((PTRINT)t->owner_0c->masters_74[t->type_08->head_unit_1f8]->standing_graphic_18);
             master = 1;
         }
         unsigned char saved = g_sound_muted_7407cc;
@@ -427,7 +428,7 @@ C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
     self->hidden_c7 = 0;
     if (a3)
         self->Load_45D520(fd, a2);
-    int v;
+    PTRINT v;
     sub_4BE980(fd, &v, 4);
     self->target_a8 = (T6205D0Target*)v;
     self->group_c8 = -1;
@@ -468,7 +469,7 @@ void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, in
         sprite_10 = t->sprite_10;
         char master = 0;
         if (t->type_08->type_04 == 0x50 && t->type_08->cls_16 != 0x27 && t->type_08->head_unit_1f8 > -1) {
-            sprite_10 = ((int)(RGE_Sprite*)t->owner_0c->masters_74[t->type_08->head_unit_1f8]->standing_graphic_18);
+            sprite_10 = ((PTRINT)(RGE_Sprite*)t->owner_0c->masters_74[t->type_08->head_unit_1f8]->standing_graphic_18);
             master = 1;
         }
         unsigned char saved = g_sound_muted_7407cc;
@@ -510,7 +511,7 @@ void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, in
 
 // 0x45D4B0 — init: base init, kind 0x19, bind the visibility cell.
 MATCH_FUNC(0x45D4B0)
-int RGE_Doppelganger_Object::Init_45D4B0(int a1, int a2, float x, float y, int a5)
+int RGE_Doppelganger_Object::Init_45D4B0(PTRINT a1, PTRINT a2, float x, float y, int a5)
 {
     Init_41A210(a1, a2, x, y, a5);
     kind_4e = 0x19;
@@ -540,7 +541,7 @@ MATCH_FUNC(0x45D580)
 void RGE_Doppelganger_Object::Relink_45D580()
 {
     Relink_529AF0();
-    int id = (int)target_a8;
+    PTRINT id = (PTRINT)target_a8;
     if (id >= 0) {
         T6205D0Target* t = Find_529B40(id);
         target_a8 = t;
@@ -549,12 +550,12 @@ void RGE_Doppelganger_Object::Relink_45D580()
             civ_ac = t->owner_0c->civ_158;
         }
     } else {
-        int pl = -1 - (int)target_a8;
+        int pl = -1 - (PTRINT)target_a8;
         target_a8 = 0;
         group_c8 = -1;
         civ_ac = ((T6205D0Player**)owner_0c->world_8c->players_4c)[pl]->civ_158;
     }
-    int m = (int)type_b0;
+    PTRINT m = (PTRINT)type_b0;
     if (m >= 0) {
         T6205D0Player* p = ((T6205D0Player**)owner_0c->world_8c->players_4c)[owner_b4];
         if (m < p->master_count_70) {

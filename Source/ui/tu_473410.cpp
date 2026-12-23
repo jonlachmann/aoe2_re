@@ -10,7 +10,7 @@
 #pragma intrinsic(memset)
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 #pragma function(memset)
 
@@ -222,7 +222,7 @@ MATCH_FUNC(0x473690)
 int C_vt620BF8::Get_473690(int a1, int a2)
 {
     int row = *(int*)((char*)this->row_ptrs_18 + 4 * (a2 - this->origin_y_10));
-    int base = row - this->origin_x_c;
+    PTRINT base = row - this->origin_x_c;
     return *(unsigned char*)((char*)base + a1);
 }
 
@@ -395,7 +395,7 @@ int C_vt620BF8::Max_473AB0()
 
 #pragma function(strlen)
 MATCH_FUNC(0x473AE0)
-int __stdcall sub_473AE0(int a1, int a2, char* a3, int a4)
+int __stdcall sub_473AE0(int a1, PTRINT a2, char* a3, int a4)
 {
     SetLastError(8);
     if (a4 <= 0 || a3 == 0)

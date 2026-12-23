@@ -4,6 +4,7 @@
 // 0x47BC70 (0x5995B0). Targets are placeholders until their class TUs carry
 // the bodies.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -46,7 +47,7 @@ public:
     bool M_59B730(int x0, int y0, int x1, int y1, int a5);
     bool KillType_59B780(int x0, int y0, int x1, int y1, char kind);
     bool M_59A080(TRect r);
-    int M_59A0C0(int x, int y, TRect r);
+    PTRINT M_59A0C0(int x, int y, TRect r);
     void SetEntry_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, float a9, int a10);
     TRect ItemRect_599FD0(S599FD0Item* item);

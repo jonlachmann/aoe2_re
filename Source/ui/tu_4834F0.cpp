@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_cluster_483790.hpp"
 #include "ui/C_vt622368.hpp"   // player (view centre 0x5A5B10/0x5A5B50)
 #include "sim/C_vt62B5A0.hpp"
@@ -296,7 +297,7 @@ void C_cluster_483790::Leaf_483D70(int x, int y, Cell483790* cell)
 // the best = 0 constant was already resolved, so +0x8C is reloaded.
 MATCH_FUNC(0x483F00)
 char C_cluster_483790::FindPath_483F00(C_cluster_483790_Path* path, float sx, float sy,
-                                       float gx, float gy, float r1, float r2, int unused,
+                                       float gx, float gy, float r1, float r2, PTRINT unused,
                                        int nblk, int* blk)
 {
     Vector3 pt;
@@ -1291,7 +1292,7 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
                             break;
                     }
                     r->next = (C_cluster_483790_Run*)((C_cluster_483790_Res*)((char*)res + off))->b;
-                    ((C_cluster_483790_Res*)((char*)res + off))->b = (int)r;
+                    ((C_cluster_483790_Res*)((char*)res + off))->b = (PTRINT)r;
                     ((C_cluster_483790_Res*)((char*)res + off))->a++;
                 }
                 m >>= 1;

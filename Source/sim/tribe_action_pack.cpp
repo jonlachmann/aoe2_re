@@ -1,4 +1,5 @@
 // TRIBE_Action_Pack — see C_vt628E24.hpp.
+#include "ptrint.h"
 #include "C_vt628E24.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -118,7 +119,7 @@ public:
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
     virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
     virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
-    virtual void SetGraphic_40(int g);                                     // +0x40
+    virtual void SetGraphic_40(PTRINT g);                                     // +0x40
     virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14();
     virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18();
     virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c();
@@ -166,7 +167,7 @@ C_vt628E24_5482B0::~C_vt628E24_5482B0()
     }
     if (W5482B0()->game_state_29 == 0 && b44 == 1) {
         b44 = 0;
-        ((U5482B0*)unit_08)->SetGraphic_40(((int)((U5482B0*)unit_08)->master_08->standing_graphic_18));
+        ((U5482B0*)unit_08)->SetGraphic_40(((PTRINT)((U5482B0*)unit_08)->master_08->standing_graphic_18));
         TRIBE_Master_Building_Object* m = ((U5482B0*)unit_08)->master_08;
         for (int i = 0; i < 4; i++) {
             short id = m->annex_unit_1d0[i];
@@ -189,7 +190,7 @@ C_vt628E24_5482B0::~C_vt628E24_5482B0()
 // 0x548400 — vtable +0x14 save: base 0x4098D0, then +0x40 / +0x44 (1) / +0x2C.
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 #define V548440_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 class K548440 {                   // +0x1C8 attachments
@@ -203,7 +204,7 @@ class U548440 {
 public:
     V548440_10(a)
     virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5();
-    virtual void SetGraphic_40(int g);                        // +0x40
+    virtual void SetGraphic_40(PTRINT g);                        // +0x40
     int id_04;                    // +0x04
     TRIBE_Master_Building_Object* master_08;           // +0x08
     char pad_0c[0x1c8 - 0x0c];
@@ -227,7 +228,7 @@ void TRIBE_Action_Pack::SetCode_548440(unsigned char c)
     if (c == 6) {
         b44 = 1;
         U548440* u = (U548440*)actor_08;
-        u->SetGraphic_40(((int)(void*)u->master_08->construction_graphic_1bc));
+        u->SetGraphic_40(((PTRINT)(void*)u->master_08->construction_graphic_1bc));
         *(int*)&this->timer_2C = 0;
         for (int i = 0; i < 4; i++) {
             K548440* k = ((U548440*)actor_08)->att_1c8[i];

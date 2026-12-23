@@ -1,6 +1,7 @@
 // RGE_Doppelganger_Object — vtable class 0x6205D0; layout promoted from the TU-local view RGE_Doppelganger_Object
 // (gfx/C_vt6205D0.cpp) by the S6 structure pass.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -25,7 +26,7 @@ public:
     int id_04;                    // +0x04
     char pad_08[4];
     T6205D0Player* owner_0c;      // +0x0C
-    int sprite_10;                // +0x10
+    PTRINT sprite_10;                // +0x10
     char pad_14[4];
     T6205D0Sprite* sprite_18;     // +0x18
     char pad_1c[0x35 - 0x1c];
@@ -51,17 +52,17 @@ public:
     unsigned char hidden_c7;      // +0xC7
     int group_c8;                 // +0xC8
 
-    int Init_41A210(int a1, int a2, float x, float y, int a5);
+    int Init_41A210(PTRINT a1, PTRINT a2, float x, float y, int a5);
     char Update_41A2C0();
     void Init_41A1D0(int a1, int a2, float x, float y, int a5);   // 0x41A1D0 base init
     void Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0Target* t);   // 0x45D280
-    int Init_45D4B0(int a1, int a2, float x, float y, int a5);
+    int Init_45D4B0(PTRINT a1, PTRINT a2, float x, float y, int a5);
     int Load_45D520(int a1, int a2);
     void Relink_45D580();
     char Update_45D630();
     int Load_41A280(int a1, int a2);
     void Relink_529AF0();
-    T6205D0Target* Find_529B40(int id);
+    T6205D0Target* Find_529B40(PTRINT id);
     void Meet_45D880();
     void SetColor_52ADE0(short v);
     void Kill_52A990();

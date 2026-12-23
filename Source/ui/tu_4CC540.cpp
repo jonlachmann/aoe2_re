@@ -1,4 +1,5 @@
 // C_vt623C5C — bodies; the class lives in the authoritative C_vt623C5C.hpp.
+#include "ptrint.h"
 #include "C_vt623C5C.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"     // g_game_6645c4 and its inherited CurrentPlayer_41F840
@@ -32,7 +33,7 @@ public:
     virtual void SetActive_14(int active);
     Btn4CC540();                   // 0x4AF0E0
     int Setup_4AF2E0(TDrawArea* area, void* parent, int x, int y, int w, int h,
-                     int a7, int font, int a9, int a10);
+                     int a7, PTRINT font, int a9, int a10);
     void Setup_4AF3A0(const char* text, int c0, int c1, int c2, int a5, int a6);
     int SetText_4AF510(short index, const char* text);
     void SetRadioGroup_4AF400(Btn4CC540** group, short n);
@@ -41,7 +42,7 @@ public:
 };
 class C_vt623C5C_4CC540 : public SdBase4CC540 {
 public:
-    int field_f8;                 // +0xF8
+    PTRINT field_f8;                 // +0xF8
     S5D40F0View* view_fc;         // +0xFC
     TPanel* panel_100;        // +0x100
     Btn4CC540* obj_104;           // +0x104 Game
@@ -72,7 +73,7 @@ C_vt623C5C_4CC540::C_vt623C5C_4CC540(TDrawArea* area, TPanel* parent, int x, int
     obj_118 = 0;
     obj_11c = 0;
     dialog_120 = 0;
-    if (!((TPanel*)this)->Setup_4A0460((int)area, (int)parent, x, y, w, h, 0))
+    if (!((TPanel*)this)->Setup_4A0460((PTRINT)area, (PTRINT)parent, x, y, w, h, 0))
         error_dc = 1;
     if (!view_fc) {
         error_dc = 1;
@@ -239,9 +240,9 @@ int C_vt623C5C::Notify_4CCBB0(TPanel* who, int code, int id1, int id2)
         if (who == (TPanel*)object_list_btn_108 && code == 1) {
             dialog_120 = new TRIBE_Dialog_Object_List("Object List Dialog");
             if (dialog_120) {
-                if (!dialog_120->Setup_4BD9B0(field_f8, (int)((S4AGetBulk*)field_f8)->Get_4A3D20(),
+                if (!dialog_120->Setup_4BD9B0(field_f8, (PTRINT)((S4AGetBulk*)field_f8)->Get_4A3D20(),
                                           ((S4AGetBulk*)field_f8)->Get_4A3D30(), 1,
-                                          (int)GetString_4A2180(0x232a))) {
+                                          (PTRINT)GetString_4A2180(0x232a))) {
                     if (dialog_120)
                         dialog_120->Delete_00(1);
                     dialog_120 = 0;

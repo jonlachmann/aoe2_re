@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_global_751A28.cpp
 // C_global_751A28 — global object at 0x751A28 (see the header).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
@@ -711,7 +712,7 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
             continue;
         if (!first)
             first = u;
-        float d = o->Get_4747F0((int)u);
+        float d = o->Get_4747F0((PTRINT)u);
         if (d <= 1e-7f && ((AI5680B0*)u->AI_52BDA0())->Knows_C0(o->id_04, 0) == 1)
             sum += o->hp_30 * 0.1f;
         else
@@ -735,7 +736,7 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
             RGE_Action_Object* v = W5680B0()->GetObject_5EA420(Ref5680B0(list, j));
             if (!v || !v->AI_52BDA0())
                 continue;
-            float d = u->Get_4747F0((int)v);
+            float d = u->Get_4747F0((PTRINT)v);
             if (d <= 1e-7f && ((AI5680B0*)v->AI_52BDA0())->Knows_C0(u->id_04, 0) == 1)
                 s += u->hp_30 * 0.1f;
             else

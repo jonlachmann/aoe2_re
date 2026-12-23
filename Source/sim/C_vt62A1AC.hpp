@@ -1,6 +1,7 @@
 // TribeMonkUnitAIModule — vtable class 0x62A1AC (skeleton: Source/skeleton/sim/
 // C_vt62A1AC_62A1AC.h). This TU carries the 31-byte tag predicate 0x586070.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -81,7 +82,7 @@ public:
     int Notify_417A40(S62A1ACNotify* n, unsigned long t);   // base slot 53
     void Reset_416D20();
     struct S62A1ACObj* Lookup_419790(int id);
-    char M_416E20(int a1, int x, int y);
+    char M_416E20(PTRINT a1, int x, int y);
     int Best_586570(float* out);          // slot 58
     int Update_586820(int a);             // slot 54
     int Base_418880(int a);

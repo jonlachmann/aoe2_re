@@ -6,6 +6,7 @@
 // C_vt61D384 — "ConAI" module (vtable 0x61D384, id 0x3EA): AI module base
 // 0x411450 plus two build lists whose sentinels are C_vt61D380 nodes
 // (+0xF4 and +0x178).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -22,7 +23,7 @@ class BuildNodeVt { public: virtual void Delete(int flags); };
 class N40C770 { public: int GetX_47DA00(); void Set_43A090(int v); };
 // Folded getters the save/load bodies call on build-list nodes.
 class N40BD60 { public: int Get_48F970(); int Get_47D9F0(); int GetX_47DA00(); int Get_40A310(); };
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 
 class Td40bce0 {
 public:
@@ -48,7 +49,7 @@ public:
     void SetInt_40B650(int v);
     void SetInt_40B660(int v);
     void SetInt_40B6A0(int v);
-    void SetInt_5BFB20(int v);
+    void SetInt_5BFB20(PTRINT v);
     void SetInt_43A090(int v);
     void SetInt_40A180(int v);
     char pad_00[0x6c];

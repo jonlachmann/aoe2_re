@@ -2,6 +2,7 @@
 // through the +0x7E4 text object (slots +0xFC / +0xF8), called by the game
 // object (sim/C_vt62C1E0.cpp) with string ids. Bodies: ui/C_vt625A6C.cpp.
 #pragma once
+#include "ptrint.h"
 
 class T4FFDE0 {
 public:
@@ -68,13 +69,13 @@ public:
     virtual void QueryPoint_F0();
     virtual void Vt_61();
     virtual void Vt_62();
-    virtual void SetTextLines_FC(int a, int b);
+    virtual void SetTextLines_FC(PTRINT a, int b);
 };
 class S4FFDE0 {
 public:
     char pad_00[0x7e4];
     T4FFDE0* text_7e4;
-    void SetText_4FFDE0(int v);
+    void SetText_4FFDE0(PTRINT v);
 };
 
 class T4FFE00 {

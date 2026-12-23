@@ -1,5 +1,6 @@
 // V5D_Surface — shared declaration (identical copies were in engine-late/C_cluster_5D3A00.cpp, engine-late/free_engine-late.cpp)
 #pragma once
+#include "ptrint.h"
 #include "engine-late/V5D_DrawArea.hpp"
 #include "engine-late/V5D_Rect.hpp"
 
@@ -12,6 +13,6 @@ public:
     TRect f28;                 // +0x28
     char pad_38[0x88];
     int fc0;                      // +0xc0
-    void Blit_460BF0(V5D_DrawArea* da, int x, int y, TRect* r, int a5);
+    void Blit_460BF0(V5D_DrawArea* da, int x, int y, TRect* r, PTRINT a5);
     void Fill_460180(TRect* r, int color);
 };

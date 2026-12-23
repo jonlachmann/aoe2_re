@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/engine-late/C_cluster_5D3A00.cpp, Source/engine-late/C_view.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/engine-late/C_view.cpp
+#include "ptrint.h"
 #include "C_view.hpp"
 #include "globals.hpp"
 #include "ui/C_mouseptr.hpp"
@@ -198,8 +199,8 @@ extern int __cdecl sub_5FDCD4(char* path, int flags);
 #include "ui/C_cluster_4BEC90.hpp"
 struct ViewTemplate {
     char pad_00[0x14];
-    int off_14;                   // +0x14 file offset, relocated to a pointer
-    int off_18;                   // +0x18
+    PTRINT off_14;                   // +0x14 file offset, relocated to a pointer
+    PTRINT off_18;                   // +0x18
 };
 class ViewDatFile : public TFileReader {
 public:
@@ -438,7 +439,7 @@ struct ViewAnimNode {
 extern "C" void __cdecl sub_6199C0(PTRINT a1);
 extern "C" void __cdecl sub_619820(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7);
 extern "C" void __cdecl sub_619860(int a1);
-extern "C" void __cdecl sub_619BC0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+extern "C" void __cdecl sub_619BC0(int a1, int a2, PTRINT a3, int a4, int a5, int a6, int a7, int a8);
 extern "C" void __cdecl sub_619940(int a1, int a2);
 extern "C" void __cdecl sub_619980(int a1, int a2);
 extern "C" void __cdecl sub_61B1A0(int a1, int a2, int a3);
@@ -699,7 +700,7 @@ void RGE_View::Sub_5D25C0()
 #ifndef MATCHED_NATIVE
     int fh;
     int len;
-    int base;
+    PTRINT base;
     int i;
     int k;
     fh = sub_5FDCD4("DATA\\TILEEDGE.DAT", 0x8000);
@@ -710,14 +711,14 @@ void RGE_View::Sub_5D25C0()
         lseek_5FDFB5(fh, 0, 0);
         read_5FDADE(fh, spans, len);
         close_5FDA2B(fh);
-        base = (int)spans;
+        base = (PTRINT)spans;
         for (i = 0; i < 17; i++)
-            spans[i] = (ViewSpanSet*)((int)spans[i] + base);
+            spans[i] = (ViewSpanSet*)((PTRINT)spans[i] + base);
         for (i = 0; i < 17; i++) {
             ViewSpanSet* s = spans[i];
             for (k = 0; k < 47; k++) {
                 if (s[k].rows)
-                    s[k].rows = (ViewSpan*)((int)s[k].rows + base);
+                    s[k].rows = (ViewSpan*)((PTRINT)s[k].rows + base);
                 if (s[k].f4)
                     s[k].f4 += base;
             }
@@ -731,11 +732,11 @@ void RGE_View::Sub_5D25C0()
         lseek_5FDFB5(fh, 0, 0);
         read_5FDADE(fh, blk_19c, len);
         close_5FDA2B(fh);
-        base = (int)blk_19c;
+        base = (PTRINT)blk_19c;
         for (i = 0; i < 17; i++)
-            blk_19c[i] = (int*)((int)blk_19c[i] + base);
+            blk_19c[i] = (int*)((PTRINT)blk_19c[i] + base);
         for (i = 0; i < 17; i++) {
-            int* b = blk_19c[i];
+            PTRINT* b = blk_19c[i];
             for (k = 0; k < 47; k++) {
                 if (b[k])
                     b[k] += base;
@@ -814,11 +815,11 @@ void RGE_View::Sub_5D28D0()
             if (!f->Read_4BEEB0(templ_39c[i1], len))
                 goto done;
             ViewTemplate* t = templ_39c[i1];
-            int* a = &t->off_14;
-            int v = *a + (int)t;
+            PTRINT* a = &t->off_14;
+            PTRINT v = *a + (PTRINT)t;
             *a = v;
-            int* b = &t->off_18;
-            *b += (int)t;
+            PTRINT* b = &t->off_18;
+            *b += (PTRINT)t;
         }
     }
     f->Close_4BEE10();
@@ -1657,9 +1658,9 @@ void RGE_View::SetPos_5D3B30(int x, int y, int w, int h)
     delete (TClipSpan*)this->clip_18c;
     delete (TClipSpan*)this->clip_span_190;
     delete (TClipSpan*)this->clip_span_194;
-    this->clip_18c = (int)new TClipSpan(w, h);
-    this->clip_span_190 = (int)new TClipSpan(w, h);
-    this->clip_span_194 = (int)new TClipSpan(w, h);
+    this->clip_18c = (PTRINT)new TClipSpan(w, h);
+    this->clip_span_190 = (PTRINT)new TClipSpan(w, h);
+    this->clip_span_194 = (PTRINT)new TClipSpan(w, h);
     if (g_mouse_pointer_66db7c && w > 0 && h > 0) {
         g_mouse_pointer_66db7c->SetHotRect_48A890(x, y, x + w, y + h);
         g_mouse_pointer_66db7c->SetHotRectOn_48A840(1);
@@ -1687,7 +1688,7 @@ int RGE_View::Sub_5D3CF0()
     if (this->back == 0) {
         this->back = new TDrawArea("Terrain Buffer", 0);
         if (this->back)
-            this->back->Attach_45FB60((int)this->render_area_20->DrawSystem_0, this->width_14,
+            this->back->Attach_45FB60((PTRINT)this->render_area_20->DrawSystem_0, this->width_14,
                                                this->height_18, 1, 0);
     }
     if (this->back && this->height_18 > 0) {
@@ -2561,12 +2562,12 @@ char RGE_View::Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y
     pa[0] = x;
     pa[1] = y;
     memset(out, 0, sizeof(ViewPick));
-    char r = (char)this->Pick_5D6140(mode, level, (ViewPoint*)pb, (int)pa, (void**)&obj,
+    char r = (char)this->Pick_5D6140(mode, level, (ViewPoint*)pb, (PTRINT)pa, (void**)&obj,
                                      &out->x, &out->y, &out->sx, &out->sy);
     if (r == 0x34)
         out->obj = obj;
     else if (r == 0x33)
-        out->f10 = (int)obj;
+        out->f10 = (PTRINT)obj;
     return r;
 }
 
@@ -2729,7 +2730,7 @@ void RGE_View::GetSize_5D6120(unsigned short* a, unsigned short* b)
 // 2026-12-23 (wave 11, 4 -> 0): the map test only sets inmap (and skips), `if (inmap)` tests it again: C2 threads
 // that test away after the block order is fixed, which puts the out-of-map block behind the visibility call.
 MATCH_FUNC(0x5D6140)
-int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt, int a4,
+int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt, PTRINT a4,
                         void** out_obj, float* out_x, float* out_y,
                         short* out_sx, short* out_sy)
 {
@@ -2867,14 +2868,14 @@ int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* 
                             g_shape_draw_flags_74079c = 1;
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_18c);
                             g_shape_draw_flags_74079c = 0;
-                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(((int)this->area_100->ClipSpans_CC));
+                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(((PTRINT)this->area_100->ClipSpans_CC));
                         }
                         if (this->mode == 0x1f) {
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_span_190);
                             g_shape_draw_flags_74079c = 1;
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_18c);
                             g_shape_draw_flags_74079c = 0;
-                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(((int)this->area_100->ClipSpans_CC));
+                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(((PTRINT)this->area_100->ClipSpans_CC));
                         }
                         if (this->mode == 0x20 || this->mode == 0x15)
                             g_shape_draw_flags_74079c = 0;
@@ -3401,7 +3402,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                 }
                 if (!found) {
                     if (!n->b2c)
-                        this->cur_clip_spans_194->Span_5234B0(n->f20, (int)n->fc, n->f14, n->f18, (n->f1c >> 1) & 1);
+                        this->cur_clip_spans_194->Span_5234B0(n->f20, (PTRINT)n->fc, n->f14, n->f18, (n->f1c >> 1) & 1);
                     else
                         ((RGE_View*)this)->Dirty_5D8340((ViewOutline*)n, (TClipSpan*)this->cur_clip_spans_194);
                 }
@@ -3422,7 +3423,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                 }
                 if (!found2) {
                     if (!n->b2c)
-                        this->cur_clip_spans_194->Span_5234B0(n->f20, (int)n->fc, n->f14, n->f18, (n->f1c >> 1) & 1);
+                        this->cur_clip_spans_194->Span_5234B0(n->f20, (PTRINT)n->fc, n->f14, n->f18, (n->f1c >> 1) & 1);
                     else
                         ((RGE_View*)this)->Dirty_5D8340((ViewOutline*)n, (TClipSpan*)this->cur_clip_spans_194);
                 }
@@ -3508,11 +3509,11 @@ MATCH_FUNC(0x5D8280)
 void RGE_View::Post_5D8280()
 {
 #ifndef MATCHED_NATIVE
-    if (this->row_bits_33c == ((int)this->render_area_20->Bits)
+    if (this->row_bits_33c == ((PTRINT)this->render_area_20->Bits)
         && this->num_rows_344 == this->rect_b_9c - this->rect_t_94 + 1)
         return;
     int n = this->rect_b_9c - this->rect_t_94 + 1;
-    if (n <= 0 || !((int)this->render_area_20->Bits))
+    if (n <= 0 || !((PTRINT)this->render_area_20->Bits))
         return;
     if (n != this->num_rows_344 || !this->rows_340) {
         if (this->rows_340)
@@ -3928,7 +3929,7 @@ void RGE_View::DrawShape_5D9410(int x, int y, TShape* shape, int frame, unsigned
                 area_100->CurClipSpans_D0 = (TClipSpan*)(clip_18c);
                 shape->Draw_51EFF0(area_100, x, y, frame, 0);
             }
-            area_100->CurClipSpans_D0 = (TClipSpan*)(((int)area_100->ClipSpans_CC));
+            area_100->CurClipSpans_D0 = (TClipSpan*)(((PTRINT)area_100->ClipSpans_CC));
             sub_619780(0xff00ff, 0, 0xff00ff00, 0);
             g_shape_draw_flags_74079c = 0;
             return;
@@ -4510,7 +4511,7 @@ int RGE_View::Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty,
 // pt/sy/sx homes; as ints the frame came out in another order (11).
 MATCH_FUNC(0x5DA460)
 ViewObject* RGE_View::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, short ty,
-                                ViewPoint* pt, int a4, short* out_x, short* out_y,
+                                ViewPoint* pt, PTRINT a4, short* out_x, short* out_y,
                                 ViewObject* prev, char flag)
 {
     ViewObject* found = 0;

@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt628C60.cpp
 // TRIBE_Action_Pickup — see C_vt628C60.hpp.
+#include "ptrint.h"
 #include "C_vt628C60.hpp"
 #include "crt/crt_callees.hpp"
 #ifndef MATCHED_NATIVE
@@ -29,7 +30,7 @@ public:
     T547190Action(int file, int unit, int a3);
     ~T547190Action();
     virtual void V0();
-    void SetTarget_409AD0(int obj);
+    void SetTarget_409AD0(PTRINT obj);
     short code_04;                // +0x04
     short pad_06;
     T547190Unit* unit_08;         // +0x08
@@ -74,7 +75,7 @@ public:
 #ifndef MATCHED_NATIVE
 class T547380Move {
 public:
-    T547380Move(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4);
+    T547380Move(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, PTRINT a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };

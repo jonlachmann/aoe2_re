@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_scr_ach.hpp"
 #include "globals.hpp"
 #include "game/C_global_66451C.hpp"
@@ -34,7 +35,7 @@ public:
     B4CFC10(char* name);          // 0x4B9B30
     ~B4CFC10();                   // 0x4B9B50
     void SetF8_4A3410(int a, int b);
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void SetInt_4A38F0(int v);
     int M_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
                   int font, int a9, int a10, int a11);
@@ -42,9 +43,9 @@ public:
                     int font, int a9, int a10, int a11);
     int M_4A6730(void* parent, void* out, int a3, int a4, int a5, int a6, int c7, int c8,
                  int c9, int c10, int a11, int a12);
-    int Button_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w,
+    int Button_4A3D40(void* parent, void* out, int text, int text2, PTRINT x, int y, int w,
                       int h, int a9, int a10, int a11);
-    int CreateButton_4A3DE0(void* parent, void* out, char* text, int text2, int x, int y,
+    int CreateButton_4A3DE0(void* parent, void* out, char* text, int text2, PTRINT x, int y,
                             int w, int h, int style, int font, int id);
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
@@ -112,7 +113,7 @@ public:
     TShape* tab_shape_c70;      // +0xC70
     TShape* team_shape_c74;      // +0xC74
     TShape* shape_c78;      // +0xC78
-    int sound_C7C;                // +0xC7C
+    PTRINT sound_C7C;                // +0xC7C
     int sound_id_c80;                // +0xC80
     TSound_Driver* sound_mgr_c84;  // +0xC84
     int field_c88;                // +0xC88
@@ -199,7 +200,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     panel_c10 = 0;
     strcpy(bg, "scr10");
     SetF8_4A3410(0x320, 0x258);
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, bg, 0xc38d, 1)) {
         error_dc = 1;
         return;
@@ -601,7 +602,7 @@ typedef int (__cdecl *AchSprintfT2)(char* dst, const char* fmt, int a, int b);
 typedef int (__cdecl *AchSprintfT3)(char* dst, const char* fmt, int a, int b, int c);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 
-struct AchBest { unsigned max; unsigned v[8]; };
+struct AchBest { unsigned max; UPTRINT v[8]; };
 
 #define ACH_WORLD() ((TRIBE_World*)g_game_6645c4->world_41C)
 #define ACH_PLAYER(i) ((TRIBE_Player*)g_game_6645c4->world_41C->players_4c[i])
@@ -694,7 +695,7 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
     int c;
     int p;
     int n;
-    unsigned v;
+    UPTRINT v;
     TRIBE_Player* pl;
     unsigned t0;
     unsigned t1;
@@ -1604,16 +1605,16 @@ void TRIBE_Screen_Achievements::PlayMusic_4D3970()
                 {
                     char k = g_game_6645c4->world_41C->game_over_2a;
                     if (k == 0x64 || k == 0x65)
-                        g_game_6645c4->victoryMusic_10 = sound_mgr_c84->LoadEx_521090((int)"stream\\won2.mp3", 0, 0, 6);
+                        g_game_6645c4->victoryMusic_10 = sound_mgr_c84->LoadEx_521090((PTRINT)"stream\\won2.mp3", 0, 0, 6);
                     else
-                        g_game_6645c4->victoryMusic_10 = sound_mgr_c84->LoadEx_521090((int)"stream\\won1.mp3", 0, 0, 6);
+                        g_game_6645c4->victoryMusic_10 = sound_mgr_c84->LoadEx_521090((PTRINT)"stream\\won1.mp3", 0, 0, 6);
                 }
                 sound_mgr_c84->Play_5215F0(g_game_6645c4->victoryMusic_10);
             }
             else
             {
                 if (g_game_6645c4->defeatMusic_14 == -1)
-                    g_game_6645c4->defeatMusic_14 = sound_mgr_c84->LoadEx_521090((int)"stream\\lost.mp3", 0, 0, 6);
+                    g_game_6645c4->defeatMusic_14 = sound_mgr_c84->LoadEx_521090((PTRINT)"stream\\lost.mp3", 0, 0, 6);
                 sound_mgr_c84->Play_5215F0(g_game_6645c4->defeatMusic_14);
             }
         }

@@ -5,6 +5,7 @@
 // ---- from Source/ui/C_vt623920.cpp
 // RGE_RMM_Object_Generator — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -33,7 +34,7 @@ public:
     int* pool_2c;                // +0x2C
     int* cells_30;               // +0x30
     GridNode4BF6B0** rows_34;    // +0x34
-    B4C3A50(int a1, int a2, char a3);
+    B4C3A50(PTRINT a1, PTRINT a2, char a3);
     ~B4C3A50();
 };
 
@@ -58,7 +59,7 @@ public:
     int field_1c40;              // +0x1C40
     S4C3Owner* obj_1c44;         // +0x1C44
     S4C3OwnerArray* array_1c48;  // +0x1C48
-    C_vt623920_4C3A50(int a1, int a2, S4C3Map* map, void* src,
+    C_vt623920_4C3A50(PTRINT a1, int a2, S4C3Map* map, void* src,
                       unsigned char paint);
 };
 
@@ -70,7 +71,7 @@ public:
 // ---- vtable-0x623920 row class: types and layout live in ui/C_vt623920.hpp ----
 class T4C3World {
 public:
-    void Paint_481BA0(int a1, int a2, int a3, int a4, unsigned short a5,
+    void Paint_481BA0(PTRINT a1, PTRINT a2, int a3, PTRINT a4, unsigned short a5,
                   unsigned short a6, char a7, int a8, int a9);
 };
 #include "engine-late/C_zonemap.hpp"
@@ -194,7 +195,7 @@ public:
 // child through its virtual slot +4 (pumping the comm object first); 0 as
 // soon as one fails.
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 
 // 0x4BF9D0 — A* search on the byte state grid (+0x2C rows) from (a1,a2) to
@@ -365,7 +366,7 @@ class T4C52D0Gen { public: S4C3OwnerArray* Analyze_485620(); };
 class T4C52D0Own { public: T4C52D0Gen* GetQuadtree_487370(void* type, int r, int a5, int one); };
 
 MATCH_FUNC(0x4C3A50)
-C_vt623920_4C3A50::C_vt623920_4C3A50(int a1, int a2, S4C3Map* map, void* src,
+C_vt623920_4C3A50::C_vt623920_4C3A50(PTRINT a1, int a2, S4C3Map* map, void* src,
                                      unsigned char paint)
     : B4C3A50(a1, a2, 1)
 {
@@ -437,7 +438,7 @@ char RGE_RMM_Object_Generator::Generate_4C3C20()
         unsigned short x1 = width - 1;
         unsigned short y1 = height - 1;
         ((T4C3World*)map)->Paint_481BA0(
-            (int)*(void**)map_38->players_4c, (int)map_38, 0, 0,
+            (PTRINT)*(void**)map_38->players_4c, (PTRINT)map_38, 0, 0,
             x1, y1, 1, 0, 0);
     }
     memset(pool_28, 0x01010101, height * width);
@@ -725,10 +726,10 @@ void RGE_RMM_Object_Generator::PlaceScattered_4C41A0(S4C3Row* row, int a3)
                         switch (row->mode_08)
                         {
                         case 2:
-                            PlaceClump_4C4DD0((int)row, x, y, (int)pl);
+                            PlaceClump_4C4DD0((PTRINT)row, x, y, (PTRINT)pl);
                             break;
                         case 1:
-                            M_4C4C00((int)row, x, y, (int)pl);
+                            M_4C4C00((PTRINT)row, x, y, (PTRINT)pl);
                             break;
                         case 0:
                             pl->VA4(row->type_00, fx, fy, 0, 1);
@@ -795,10 +796,10 @@ void RGE_RMM_Object_Generator::PlaceRandom_4C4460(S4C3Row* row)
                         switch (row->mode_08)
                         {
                         case 2:
-                            PlaceClump_4C4DD0((int)row, x, y, (int)pl);
+                            PlaceClump_4C4DD0((PTRINT)row, x, y, (PTRINT)pl);
                             break;
                         case 1:
-                            M_4C4C00((int)row, x, y, (int)pl);
+                            M_4C4C00((PTRINT)row, x, y, (PTRINT)pl);
                             break;
                         case 0:
                             pl->VA4(row->type_00, fx, fy, 0, 1);
@@ -898,10 +899,10 @@ void RGE_RMM_Object_Generator::PlaceAround_4C4700(S4C3Row* row, int x, int y, in
             switch (row->mode_08)
             {
             case 2:
-                PlaceClump_4C4DD0((int)row, px, py, (int)pl);
+                PlaceClump_4C4DD0((PTRINT)row, px, py, (PTRINT)pl);
                 break;
             case 1:
-                M_4C4C00((int)row, px, py, (int)pl);
+                M_4C4C00((PTRINT)row, px, py, (PTRINT)pl);
                 break;
             case 0:
             {
@@ -931,7 +932,7 @@ void RGE_RMM_Object_Generator::PlaceAround_4C4700(S4C3Row* row, int x, int y, in
 
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C4C00)
-void RGE_RANDOM_MAP_MODULE::M_4C4C00(int a1, int a2, int a3, int a4)
+void RGE_RANDOM_MAP_MODULE::M_4C4C00(PTRINT a1, int a2, int a3, PTRINT a4)
 {
     S4C4C00Target* tgt = (S4C4C00Target*)a1;
     GridNode4BF6B0 node;
@@ -993,7 +994,7 @@ void RGE_RANDOM_MAP_MODULE::M_4C4C00(int a1, int a2, int a3, int a4)
 // +0x2C cell, then pushes each of the four neighbours inside the radius-
 // a1->size_18 box that the tile's slot 0x24 accepts, keyed by rand().
 MATCH_FUNC(0x4C4DD0)
-void RGE_RANDOM_MAP_MODULE::PlaceClump_4C4DD0(int a1, int a2, int a3, int a4)
+void RGE_RANDOM_MAP_MODULE::PlaceClump_4C4DD0(PTRINT a1, int a2, int a3, PTRINT a4)
 {
     S4C4C00Target* tgt = (S4C4C00Target*)a1;
     S4C4C00Obj* obj = (S4C4C00Obj*)a4;

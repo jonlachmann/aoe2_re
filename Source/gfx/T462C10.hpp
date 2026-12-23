@@ -4,6 +4,7 @@
 // cursor (+0x10C) and the bound campaign file (+0x110). Owned in the
 // items_10c table of a TPlayerProfile player profile. Methods 0x462C10..0x463300.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "game/C_cluster_422460.hpp"   // the bound campaign file (+0x110)
@@ -20,7 +21,7 @@ public:
     int field_114;              // +0x114
     int field_118;              // +0x118
 
-    TCampaignProgress(int fd, int a2, int a3);
+    TCampaignProgress(int fd, PTRINT a2, int a3);
     TCampaignProgress(TCampaignFile* t);
     TCampaignProgress* Init_462E00(TCampaignFile* t);
     void Free_462F00();
@@ -28,10 +29,10 @@ public:
     int Get_463260();
     char Select_463130(int a1, int a2);
     bool NameIs_463180(char* a1);
-    int ScenarioNames_4631D0(int a1, int a2);
+    int ScenarioNames_4631D0(PTRINT a1, PTRINT a2);
     void Complete_463270();
     char IsDone_4632D0(int a1);
     int OpenSelected_463300();
-    void Rebind_462FD0(int a1, int a2);
-    TCampaignProgress* Init_462C10(int fd, int a2, int a3);
+    void Rebind_462FD0(PTRINT a1, int a2);
+    TCampaignProgress* Init_462C10(int fd, PTRINT a2, int a3);
 };

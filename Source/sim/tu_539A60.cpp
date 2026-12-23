@@ -1,5 +1,6 @@
 // C_vt627D48 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt627D48.hpp"
@@ -25,7 +26,7 @@ MATCH_FUNC(0x539A60)
 C_539A60::C_539A60(int a1, int a2) : S472AA0Base(a1, a2)
 {
     *(int*)((char*)this) = 0x627d48;
-    int v = ((int)g_game_6645c4->world_41C);
+    PTRINT v = ((PTRINT)g_game_6645c4->world_41C);
     InitHotkeys_539B00(v);
     ((C_cluster_472AA0*)this)->LoadPlayer_472B20(0, 0);
 }

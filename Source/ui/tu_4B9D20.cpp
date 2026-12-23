@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/gfx/C_cluster_443970.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt6230B0.cpp, Source/ui/C_vt6231A4.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt6230B0.cpp
+#include "ptrint.h"
 #include "C_vt6230B0.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -131,11 +132,11 @@ void C_vt6230B0::SetPos_4B9E00(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x4B9E20)
-int C_cluster_443970::Ctor_4B9E20()
+PTRINT C_cluster_443970::Ctor_4B9E20()
 {
     ((T4B9D20*)this)->Init_4B9D20();
     *(void**)this = (void*)0x6231A4;
-    return (int)this;
+    return (PTRINT)this;
 }
 
 MATCH_FUNC(0x4B9E40)
@@ -161,7 +162,7 @@ int T4A57B0Scroll::Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h,
 {
     field_1c8 = a13;
     field_1cc = a14;
-    if (((TPicturePanel*)this)->Setup_4B88B0((int)a1, a2, x, y, w, h, a7, 0, 0, a8, 0,
+    if (((TPicturePanel*)this)->Setup_4B88B0((PTRINT)a1, a2, x, y, w, h, a7, 0, 0, a8, 0,
                                      a9, 0, a10, 1) == 0)
         return 0;
     field_100 = a11;

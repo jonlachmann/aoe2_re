@@ -4,6 +4,7 @@
 // +0x160 type table (count +0x164). VC6-only view with a real vptr so the
 // derived ctors get the EH frame and vtable store; guarded out natively.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -70,7 +71,7 @@ public:
     int field_54;                 // +0x54
     int field_58;                 // +0x58
     int field_5c;                 // +0x5C
-    C_cluster_411D20Base(int a, int b) {
+    C_cluster_411D20Base(PTRINT a, int b) {
         field_04 = (RGE_Action_Object*)a;
         field_08 = -1;
         field_0c = -1;
@@ -97,7 +98,7 @@ public:
 
 class C_cluster_411D20 : public C_cluster_411D20Base {
 public:
-    C_cluster_411D20(int a, int b);   // 0x411D20
+    C_cluster_411D20(PTRINT a, int b);   // 0x411D20
     ~C_cluster_411D20();
     void ResetTimer_416E60();         // 0x416E60: +0x138 from +0x13C
     void F_416E90_416E90(unsigned int t);   // 0x416E90
@@ -127,7 +128,7 @@ public:
     char f178;                    // +0x178
     char pad_179[3];
     int field_17c;                // +0x17C
-    int field_180;                // +0x180
+    PTRINT field_180;                // +0x180
     int field_184;                // +0x184
     int field_188;                // +0x188
     int field_18c;                // +0x18C
@@ -135,7 +136,7 @@ public:
     char pad_191[3];
     int field_194;                // +0x194
     int field_198;                // +0x198
-    int field_19c;                // +0x19C
+    PTRINT field_19c;                // +0x19C
     int f1a0;                     // +0x1A0
 };
 #endif

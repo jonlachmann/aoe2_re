@@ -2,6 +2,7 @@
 // three linear table searches 0x595380/0x5953D0/0x595420 over different
 // strides; the count bytes and base pointers sit at +0/+4, +8/+C and +10/+14.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -133,16 +134,16 @@ public:
     int Count_595A20();
     int Links_594790(S595380Rec* row);
     int Link_594820(S595470Rec* r, S595380Rec* row);
-    int Root_594930(S595470Rec* r);
+    PTRINT Root_594930(S595470Rec* r);
     int Mark_594970(S595470Rec* r, int key, int depth);
-    int Chain_594A10(S595470Rec* r, int depth);
+    PTRINT Chain_594A10(S595470Rec* r, int depth);
     int Links_594A60(S595380Rec* row);
     int Link_594B00(S595420* r, S595380Rec* row);
-    int Root_594C00(S595420* r);
+    PTRINT Root_594C00(S595420* r);
     int Mark_594C40(S595420* r, int key, int depth);
-    int Chain_594CD0(S595420* r, int depth);
+    PTRINT Chain_594CD0(S595420* r, int depth);
     int Count_594D20(S5953D0Rec* t);
-    int SetFlag_594E70(int object);
+    PTRINT SetFlag_594E70(PTRINT object);
     int Links_594E90(S595380Rec* row);
     int Link_594F20(S5953D0Rec* t, S595380Rec* row);
     int Mark_594FC0(S5953D0Rec* t, int key, int depth);

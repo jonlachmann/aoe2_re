@@ -3,6 +3,7 @@
 // This TU carries the 5 byte-verified methods. 0x41ADA0 stores the vtable
 // constant directly, so this reconstructed layout has no virtual declarations.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -20,8 +21,8 @@ public:
     unsigned short frame_14;      // +0x14 current frame
     unsigned char owner_only_16;       // +0x16 owner-only draw flag
 
-    RGE_Active_Sprite* Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow);
-    RGE_Active_Sprite* Load_41AD20(int fd, int* gfx_table);
+    RGE_Active_Sprite* Ctor_41AC60(PTRINT gfx, int a2, PTRINT a3, unsigned char shadow);
+    RGE_Active_Sprite* Load_41AD20(int fd, PTRINT* gfx_table);
     void Init_41ADA0();
     void M_41ADB0(int a, int b);
     void Save_41ADD0(int fd);

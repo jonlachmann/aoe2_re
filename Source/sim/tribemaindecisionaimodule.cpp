@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt6299CC.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -148,7 +149,7 @@ public:
 };
 class B56AC30 {
 public:
-    B56AC30(int id, int player, int fd);       // 0x410970
+    B56AC30(int id, PTRINT player, int fd);       // 0x410970
     ~B56AC30();                                // 0x410B20
     void* vtbl_00;
     char pad_04[0x104 - 4];
@@ -189,7 +190,7 @@ public:
 #pragma intrinsic(memset)
 MATCH_FUNC(0x56AC30)
 C_vt6299CC_56AC30::C_vt6299CC_56AC30(int id, char* name, void* player, int fd)
-    : B56AC30(id, (int)player, fd), m104(id, fd), m1030(id, fd), m1348(id, fd), m1498(id, fd),
+    : B56AC30(id, (PTRINT)player, fd), m104(id, fd), m1030(id, fd), m1348(id, fd), m1498(id, fd),
       m1658(id, fd), m3720(id, fd), m3818(id, fd), m40e4(id, fd), m5184(id, fd),
       player_5278(player), f527c(0), f5280(0), id_5284(id), f5288(0), f528c(0), f52a8(0), f52ac(0)
 {
@@ -288,7 +289,7 @@ C_vt6299CC_56AFA0::~C_vt6299CC_56AFA0()
 // 0x56B080 — vtable slot +0x08: forward to each member subsystem's slot +0x08,
 // then the base (0x408650, empty).
 class Sub56B080 { public: virtual void v00(); virtual void v04(); virtual void V08(int a); };
-class T408650 { public: void Nop_408650(int a); };
+class T408650 { public: void Nop_408650(PTRINT a); };
 MATCH_FUNC(0x56B080)
 void TribeMainDecisionAIModule::Slot08_56B080(int a)
 {
@@ -638,7 +639,7 @@ public:
 #undef player_f0
 #include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0
 class T55D920 { public: void Save_55D920(int fd); };
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
 MATCH_FUNC(0x56B990)
 int TribeMainDecisionAIModule::Save_56B990(int fd)
 {
@@ -817,7 +818,7 @@ public:
     void Set_40CE70(int p, int kind, int v);
     void M_408050(int p, int v);
 };
-class Map56BE30 { public: int Find_49A920(int type, float x, float y, int a4, int a5, int a6); };
+class Map56BE30 { public: int Find_49A920(int type, float x, float y, int a4, int a5, PTRINT a6); };
 #include "ui/C_vt622368.hpp"   // folded: Pl56BE30
 class Dip2_56BE30 { public: void Send103Sub5_58DE30(short id, unsigned char b); };
 #include "engine-late/C_vt62D238.hpp"   // folded: Table56C0A0, World56BE30

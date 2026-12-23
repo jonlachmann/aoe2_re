@@ -1,6 +1,7 @@
 // C_cluster_469D80 — cluster anchored at 0x469D80 (gfx region).
 // This TU carries the single byte-verified bounded dword-table search.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -25,7 +26,7 @@ public:
     C_cluster_469D80* Init_469C60();
     void Clear_469CB0();
     int Add_469CE0(int id);
-    int Remove_469D80(int unused, int id);
+    int Remove_469D80(PTRINT unused, int id);
     int IndexOf_469DE0(int v);
     int InRange_469E10(class RGE_Action_Object* target, float range, float pad);
     void Update_469E90();

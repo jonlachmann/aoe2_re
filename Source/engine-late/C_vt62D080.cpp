@@ -1,5 +1,6 @@
 // TRIBE_Main_View — main game view (vtable 0x62D080). Moved out of
 // free_engine-late.cpp: its edge-scroll body only matches in a TU of its own.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "engine-late/C_view.hpp"   // ViewHitOut, g_view_hits_771f08
 #include "crt/crt_callees.hpp"
@@ -52,7 +53,7 @@ int TRIBE_Main_View::EdgeScroll_5DF040()
         && g_game_6645c4->progInfo_24->scroll_8c0
         && GetForegroundWindow() == this->area_20->hwnd_4
         && !((TPanelSystem*)0x66ea48)->GetFocusPanel_47DA00()
-        && (!((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() || ((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() == (int)this)
+        && (!((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() || ((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() == (PTRINT)this)
         && !this->scrolling_8c8) {
         TRect r;
         tagPOINT_ pt;

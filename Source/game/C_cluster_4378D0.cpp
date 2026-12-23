@@ -3,6 +3,7 @@
 // row count at +0x2580. Constructor 0x4378D0 enumerates the providers through
 // DirectPlayEnumerateA with the callback 0x437AD0; accessors 0x437950..0x437AA0.
 // The screen at ui/C_vt6251E4 keeps one at +0x9F8 (its T4F0D70Svc view).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
@@ -81,7 +82,7 @@ G4379E0 TServiceProviderList::GetGuid_4379E0(int i)
 // Family 0x437A40/0x437AA0: a table of 96-byte entries from +0x50 with two dword
 // fields (entry+0 -> +0x50, entry+0xC -> +0x5C). Bounded by field_2580.
 MATCH_FUNC(0x437A40)
-void TServiceProviderList::SetGuid_437A40(int i, int v)
+void TServiceProviderList::SetGuid_437A40(int i, PTRINT v)
 {
     if (i >= 0 && i <= count_2580)
         rows[i].guid_50 = (G4379E0*)v;
@@ -121,7 +122,7 @@ int __stdcall Cb_437AD0(void* guid, char* name, int major, int minor, void* ctx)
     IUnknown437AD0* dp;
     int n = ((TServiceProviderList*)ctx)->GetCount_437950();
     ((TServiceProviderList*)ctx)->SetName_437990(n, name);
-    ((TServiceProviderList*)ctx)->SetGuid_437A40(n, (int)guid);
+    ((TServiceProviderList*)ctx)->SetGuid_437A40(n, (PTRINT)guid);
     if (sub_5ECE4A(guid, &dp, 0) == 0)
     {
         ((TServiceProviderList*)ctx)->SetUsable_437AA0(n, 1);

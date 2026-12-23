@@ -2,6 +2,7 @@
 // 0x4FFD50 (slot 0) runs the dtor body 0x4FFD70. 0x4FFDE0/0x4FFE00 (forwarders
 // through the +0x7E4 text object, called by the game object with string ids)
 // sit in the same address run before the next screen's 0x5001F0.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt625A6C.hpp"
@@ -18,13 +19,13 @@ class TScr4FFC10 {                // local view kept: real base ctor/dtor for th
 public:
     TScr4FFC10(char* name);       // 0x4B9B30
     ~TScr4FFC10();                // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetF8_4A3410(int a, int b);
     int M_4A4830(void* parent, TPanel** out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A3D40(void* parent, TPanel** out, int id, int a4, int x, int y, int w,
+    int M_4A3D40(void* parent, TPanel** out, int id, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
     char pad_00[0xdc];
     int error_dc;                 // +0xDC error flag
@@ -45,7 +46,7 @@ C_vt625A6C_4FFC10::C_vt625A6C_4FFC10() : TScr4FFC10("Multiplayer Wait Screen")
     panel_7e8 = 0;
     text_7e4 = 0;
     x_btn_7ec = 0;
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 0)) {
         error_dc = 1;
         return;
@@ -108,7 +109,7 @@ C_vt625A6C_4FFD70::~C_vt625A6C_4FFD70()
 #include "ui/S4FFDE0.hpp"   // T4FFDE0 / S4FFDE0 / T4FFE00 / S4FFE00
 
 MATCH_FUNC(0x4FFDE0)
-void S4FFDE0::SetText_4FFDE0(int v)
+void S4FFDE0::SetText_4FFDE0(PTRINT v)
 {
     text_7e4->SetTextLines_FC(v, 0);
 }

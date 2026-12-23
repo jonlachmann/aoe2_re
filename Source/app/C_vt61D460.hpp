@@ -2,6 +2,7 @@
 // the AI module base AIModule (ctor 0x411450). Per-player tables indexed by
 // player number 1..N-1: +0xF4 and +0x11C (both default 0x31) and +0x144 flags.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "C_vt61D604.hpp"
@@ -13,7 +14,7 @@ struct P61D460Rec {
     char pad_88[0xa2 - 0x88];
     unsigned char field_a2;       // +0xA2
 };
-struct R61D460 { int Get_4A2060(); };
+struct R61D460 { PTRINT Get_4A2060(); };
 
 struct S61D460Scen {
     char pad_00[0x48];

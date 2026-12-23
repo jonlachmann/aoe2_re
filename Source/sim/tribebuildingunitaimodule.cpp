@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt62A8D8.cpp
 // TribeBuildingUnitAIModule — AI expert-family class (vtable 0x62A8D8, base C_cluster_411D20).
+#include "ptrint.h"
 #include "sim/C_vt62A8D8.hpp"
 #include "C_cluster_411D20.hpp"
 #include "S62AExpert.hpp"
@@ -14,7 +15,7 @@
 #ifndef MATCHED_NATIVE
 class C_vt62A8D8_589520 : public C_cluster_411D20 {
 public:
-    C_vt62A8D8_589520(int a, int b);
+    C_vt62A8D8_589520(PTRINT a, int b);
     virtual void vslot_00();
 };
 
@@ -23,7 +24,7 @@ public:
 #ifndef MATCHED_NATIVE
 // 0x589520 — TribeBuildingUnitAIModule constructor: 38-entry type table.
 MATCH_FUNC(0x589520)
-C_vt62A8D8_589520::C_vt62A8D8_589520(int a, int b) : C_cluster_411D20(a, b)
+C_vt62A8D8_589520::C_vt62A8D8_589520(PTRINT a, int b) : C_cluster_411D20(a, b)
 {
     count_164 = 0x26;
     types_160 = new int[0x26];

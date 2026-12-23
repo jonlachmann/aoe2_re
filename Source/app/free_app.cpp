@@ -2,6 +2,7 @@
 // Sections keep their per-file order so shared class declarations stay ahead
 // of every body in the same file. Preambles are carried only when the file's
 // first marker lives in another module.
+#include "ptrint.h"
 #include "app/C_vt61DA40.hpp"
 #include "Function.hpp"
 #include "matched_mem.h"
@@ -20,7 +21,7 @@
 
 // 0x41A3B0 — helper call then three-argument call on the subobject at +0xa4.
 #include "sim/C_vt627094.hpp"
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 
 #pragma intrinsic(memset, strcpy)
 

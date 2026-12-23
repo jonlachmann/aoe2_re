@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_pnl_lst.cpp, Source/ui/C_scr_cred.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_scr_cred.cpp
+#include "ptrint.h"
 #include "C_scr_cred.hpp"
 #include "crt/crt_callees.hpp"
 #include <string.h>
@@ -285,7 +286,7 @@ void TRIBE_Panel_Credits::Draw_4D6B20()
             old = SelectObject(dc, (void*)font_108);
             SetBkMode(dc, 1);
             for (i = 0; i < lineCount_fc; i++)
-                DrawLine_4D6C00((int)dc, i, i, textColor_138, shadowColor_13c);
+                DrawLine_4D6C00((PTRINT)dc, i, i, textColor_138, shadowColor_13c);
             SelectObject(dc, old);
             SelectClipRgn(dc, 0);
             render_area_20->ReleaseDC_45FEA0("scr_cred::draw");
@@ -298,7 +299,7 @@ void TRIBE_Panel_Credits::Draw_4D6B20()
 // helper, latch the 12 s end timer once the last line is on screen (and flag
 // +0x1A8 when it expires), then draw the text with a (-1, +1) shadow.
 MATCH_FUNC(0x4D6C00)
-void TRIBE_Panel_Credits::DrawLine_4D6C00(int dc, short line, short row, int color, int shadow)
+void TRIBE_Panel_Credits::DrawLine_4D6C00(PTRINT dc, short line, short row, int color, int shadow)
 {
     int rect[4];
     int len;

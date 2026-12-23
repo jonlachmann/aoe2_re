@@ -1,4 +1,5 @@
 // TRIBE_Action_Convert — see C_vt628368.hpp.
+#include "ptrint.h"
 #include "C_vt628368.hpp"
 #include "crt/crt_callees.hpp"
 #include <math.h>
@@ -13,7 +14,7 @@ class T53F310Target { public: char pad_00[0x38]; float x_38, y_3c, z_40; };
 class T53F310Action {
 public:
     T53F310Action(int file, int unit, int a3);
-    T53F310Action(int unit, int a2);
+    T53F310Action(PTRINT unit, int a2);
     ~T53F310Action();
     virtual void V0();
     void Hook_409AD0(T53F310Target* t);
@@ -80,7 +81,7 @@ TRIBE_Action_Convert* TRIBE_Action_Convert::D_53F450(int flags)
 #ifndef MATCHED_NATIVE
 class C_vt628368_53F470 : public T53F310Action {
 public:
-    C_vt628368_53F470(int unit, int type, T53F310Target* target);
+    C_vt628368_53F470(PTRINT unit, int type, T53F310Target* target);
     unsigned char b40;            // +0x40
     char pad_41[3];
     float f44;                    // +0x44 range factor
@@ -93,7 +94,7 @@ public:
     int target_id_5c;             // +0x5C
 };
 MATCH_FUNC(0x53F470)
-C_vt628368_53F470::C_vt628368_53F470(int unit, int type, T53F310Target* target)
+C_vt628368_53F470::C_vt628368_53F470(PTRINT unit, int type, T53F310Target* target)
     : T53F310Action(unit, 1), f44(1.0f), f48(-1.0f), b4c(0), b4d(0), f50(0),
       seen_x_54(0), seen_y_58(0), target_id_5c(-1)
 {
@@ -115,7 +116,7 @@ C_vt628368_53F470::C_vt628368_53F470(int unit, int type, T53F310Target* target)
 // 0x53F520 — five-argument constructor wrapper with default fields at +0x40..+0x5c.
 extern char g_vt_628368f;
 MATCH_FUNC(0x53F520)
-TRIBE_Action_Convert* TRIBE_Action_Convert::Init_53F520(int a1, int a2, int a3, int a4, int a5)
+TRIBE_Action_Convert* TRIBE_Action_Convert::Init_53F520(int a1, PTRINT a2, int a3, int a4, int a5)
 {
     Init_409600(a1, 1);
     // Store order found by hill-climbing (see 0x5433C0).
@@ -159,7 +160,7 @@ C_vt628368_53F590::~C_vt628368_53F590()
 // 0x53F5E0 — vtable +0x14 save: base 0x4098D0, then +0x40..+0x5C.
 #ifndef MATCHED_NATIVE
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 MATCH_FUNC(0x53F5E0)
 void TRIBE_Action_Convert::Save_53F5E0(int file)
 {
@@ -350,8 +351,8 @@ void C_vt628368_53F670::Start_53F670(char ok)
 #include "sim/C_vt627094.hpp"   // folded: T53FB30Obj
 class T53FB30Move {
 public:
-    T53FB30Move(RGE_Static_Object* unit, RGE_Static_Object* target, float range, int a4);
-    T53FB30Move(RGE_Static_Object* unit, float x, float y, float z, float range, int a6);
+    T53FB30Move(RGE_Static_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);
+    T53FB30Move(RGE_Static_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char mode_3d;        // +0x3D
@@ -366,15 +367,15 @@ void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
     case 3:
         this->Release_540730();
         actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25c, 0, 0);
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((PTRINT)actor_08->master_08->standing_graphic_18));
         break;
     case 2:
         this->Release_540730();
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((PTRINT)actor_08->master_08->standing_graphic_18));
         break;
     case 11: {
         this->Release_540730();
-        T53FB30Move* a = new T53FB30Move(actor_08, targetX_20, targetY_24, targetZ_28, range_44, ((int)task_30->moveGfx_34));
+        T53FB30Move* a = new T53FB30Move(actor_08, targetX_20, targetY_24, targetZ_28, range_44, ((PTRINT)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -387,7 +388,7 @@ void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
         targetX_20 = target_10->world_x_38;
         targetY_24 = target_10->world_y_3c;
         targetZ_28 = target_10->world_z_40;
-        T53FB30Move* a = new T53FB30Move(actor_08, target_10, range_44, ((int)task_30->moveGfx_34));
+        T53FB30Move* a = new T53FB30Move(actor_08, target_10, range_44, ((PTRINT)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -398,12 +399,12 @@ void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
         break;
     }
     case 6:
-        actor_08->SetGraphic_52A380(((int)task_30->moveGfx_34));
+        actor_08->SetGraphic_52A380(((PTRINT)task_30->moveGfx_34));
         if (actor_08->master_08->cls_16 == 0x35 && !this->Engage_540700())
             SetState_4015F0(0xd);
         break;
     case 7:
-        actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
+        actor_08->SetGraphic_52A380(((PTRINT)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (target_10 && target_10->owner_0c->player_id > 0)
@@ -416,7 +417,7 @@ void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
     case 13:
     case 14:
         this->Release_540730();
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((PTRINT)actor_08->master_08->standing_graphic_18));
         actor_08->Halt_48F170();
         break;
     }
@@ -700,7 +701,7 @@ int TRIBE_Action_Convert::Update_540580()
     if (actor_08->GetAI_52BDA0()) {
         RGE_Static_Object* t = target_10;
         RGE_Static_Object* u = actor_08;
-        vis = ((T628368Vis*)u->GetAI_52BDA0())->M_416E20(((int)u->owner_0c->visible_88), (int)t->world_x_38, (int)t->world_y_3c);
+        vis = ((T628368Vis*)u->GetAI_52BDA0())->M_416E20(((PTRINT)u->owner_0c->visible_88), (int)t->world_x_38, (int)t->world_y_3c);
         if (vis == 0xf) {
             seen_x_54 = target_10->world_x_38;
             seen_y_58 = target_10->world_y_3c;

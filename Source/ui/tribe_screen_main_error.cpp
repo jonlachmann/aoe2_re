@@ -1,5 +1,6 @@
 // TRIBE_Screen_Main_Error — panel_ez screen with vtable 0x625340 (87 slots). Deleting dtor
 // 0x4F24F0 (slot 0) runs the dtor body 0x4F2510.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt625340.hpp"
@@ -16,11 +17,11 @@ class TScr4F2390 {                // local view kept: real base ctor/dtor for th
 public:
     TScr4F2390(char* name);       // 0x4B9B30
     ~TScr4F2390();                // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void SetF8_4A3410(int a, int b);
     int M_4A4830(void* parent, TPanel** out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A3D40(void* parent, TPanel** out, int id, int a4, int x, int y, int w,
+    int M_4A3D40(void* parent, TPanel** out, int id, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(TPanel* p);
     char pad_00[0xdc];
@@ -41,7 +42,7 @@ C_vt625340_4F2390::C_vt625340_4F2390() : TScr4F2390("Main Error Screen")
     *(void**)this = &g_vt_625340;
     text_7e4 = 0;
     ok_btn_7e8 = 0;
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr1", 0xc383, 0)) {
         error_dc = 1;
         return;

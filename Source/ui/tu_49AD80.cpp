@@ -6,6 +6,7 @@
 // free_ui — ui-region free functions migrated from Source/simple.
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
@@ -77,7 +78,7 @@ extern int g_path_cost_table_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_galloc_buf_66db6c;
+extern PTRINT g_galloc_buf_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -109,7 +110,7 @@ T49AD80List* T49AD80List::Init_49AD80(int cap, int grow)
 {
     cap_8 = cap;
     grow_c = grow;
-    data_0 = (int*)new_5F8F60(cap * 4);
+    data_0 = (PTRINT*)new_5F8F60(cap * 4);
     count_4 = 0;
     locked_10 = 0;
     return this;
@@ -134,11 +135,11 @@ void T49AD80List::Free_49ADC0()
 // return value, kept in eax to the `ret` (so the count++ reload takes ecx); the one caller (0x52AF6E)
 // ignores it. A byte-copy loop also forms the address first (3) but leaves eax free.
 MATCH_FUNC(0x49ADD0)
-int* T49AD80List::Add_49ADD0(int v)
+PTRINT* T49AD80List::Add_49ADD0(PTRINT v)
 {
     if (count_4 == cap_8)
         Grow_49AE00();
-    int* p = &data_0[count_4];
+    PTRINT* p = &data_0[count_4];
     *p = v;
     count_4++;
     return p;
@@ -149,8 +150,8 @@ MATCH_FUNC(0x49AE00)
 void T49AD80List::Grow_49AE00()
 {
     int cap = grow_c + cap_8;
-    int* p = (int*)new_5F8F60(cap * 4);
-    memcpy(p, data_0, count_4 * 4);
+    PTRINT* p = (PTRINT*)new_5F8F60(cap * 4);
+    memcpy(p, data_0, count_4 * sizeof(void*));
     free_5F90B0(data_0);
     cap_8 = cap;
     data_0 = p;
@@ -159,7 +160,7 @@ void T49AD80List::Grow_49AE00()
 #pragma function(memcpy)
 // 0x49AE60 — remove v (the last entry takes its slot); not while locked.
 MATCH_FUNC(0x49AE60)
-void T49AD80List::Remove_49AE60(int v)
+void T49AD80List::Remove_49AE60(PTRINT v)
 {
     if (locked_10)
         return;

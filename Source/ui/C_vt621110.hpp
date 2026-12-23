@@ -2,6 +2,7 @@
 // overrides the early slots and appends +0x64. No real vptr (the type-10 base
 // keeps the guest vptr as a raw field, so native offsets match).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "guest_ptr.hpp"
@@ -58,8 +59,8 @@ public:
 
     int Copy_4774C0(RGE_Master_Moving_Object* src);
     int Load_477570(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
-    int Read_4776E0(void* f, int a2, int a3, int a4);
-    int Load_4777D0(int fd, void** tbl, int a3, int a4);
+    int Read_4776E0(void* f, PTRINT a2, PTRINT a3, int a4);
+    int Load_4777D0(int fd, void** tbl, PTRINT a3, PTRINT a4);
     void Save_477C60(int fd);     // 0x477C60 (body: Sb477C60::M_477C60, ui/C_vt620C7C.cpp)
     float GetTurnRadius_473C70();
     float GetTurnRadiusSpeed_473C80();

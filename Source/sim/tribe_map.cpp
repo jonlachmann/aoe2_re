@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62B308.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt62B308.cpp
+#include "ptrint.h"
 #include "C_vt62B308.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_vt6213C0.hpp"
@@ -71,7 +72,7 @@ public:
     char pad_10[0x8ee8 - 0x10];
     RGE_Game_World* world_8ee8;     // +0x8EE8
 };
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 #include "globals.hpp"
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
 typedef int (__cdecl* FnSpr5995D0)(char* buf, const char* fmt, char* a);
@@ -204,7 +205,7 @@ struct T59AF30Tile {        // 0x1C bytes (M6213Tile)
 // guided_search 24 -> 24.
 class T481BA0 {
 public:
-    void Paint_481BA0(int a1, int a2, int x0, int y0, int x1, int y1, int a7, int a8, int a9);
+    void Paint_481BA0(PTRINT a1, PTRINT a2, int x0, PTRINT y0, int x1, PTRINT y1, int a7, int a8, int a9);
 };
 
 // 0x59B730 — clamp the rect to the map and forward it with a5 to slot +0x44.
@@ -796,7 +797,7 @@ bool TRIBE_Map::M_59A080(TRect r)
 // MATCH (2026-12-23): the footprint is the plain -1..1 double loop with (int)f1 / (int)f2 in the call's
 // arguments; C2 hoists both casts (f2 first, arguments go right to left) and reduces the inner one.
 MATCH_FUNC(0x59A0C0)
-int TRIBE_Map::M_59A0C0(int ax, int ay, TRect r)
+PTRINT TRIBE_Map::M_59A0C0(int ax, int ay, TRect r)
 {
     int i = r.left * 4 + r.top;
     i = r.right + i * 4;
@@ -822,7 +823,7 @@ int TRIBE_Map::M_59A0C0(int ax, int ay, TRect r)
     if (x >= 0)
     {
 #define W59A0 ((TRIBE_World*)world_8ee8)
-    int obj = ((S59A0PlayerVT*)W59A0->players_4c[0])->V41(x, f1, f2, 0, 0);
+    PTRINT obj = ((S59A0PlayerVT*)W59A0->players_4c[0])->V41(x, f1, f2, 0, 0);
     for (int c = -1; c < 2; c++)
         for (int b = -1; b < 2; b++)
             ((S4AF060Vec*)((char*)W59A0->players_4c[W59A0->curr_player_94] + 0xc0))->Add_4AEF90((int)f1 + c, (int)f2 + b);

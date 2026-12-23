@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt628608.hpp"
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
@@ -15,7 +16,7 @@ TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_54102
 // 0x541050 — two-argument constructor wrapper, field +0x30.
 extern char g_vt_628608f;
 MATCH_FUNC(0x541050)
-TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_541050(int a1, int a2)
+TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_541050(int a1, PTRINT a2)
 {
     Init_409600(a1, 1);
     *(void**)this = &g_vt_628608f;

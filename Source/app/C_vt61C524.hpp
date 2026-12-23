@@ -3,6 +3,7 @@
 // This TU carries the 4 byte-verified methods. Slot +0x5C needs 23 placeholders
 // before it; they occupy the implicit vptr so field_04 stays at +0x04.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "app/C_vt61D2C0.hpp"
@@ -89,9 +90,9 @@ public:
     virtual void SetTarget_402960(RGE_Static_Object* a1);   // override (slot +0x54)
     virtual void SetState_4015F0(unsigned char st);   // override (slot +0x5C)
 
-    int move_graphic_40;                 // +0x40
-    int attack_graphic_44;                 // +0x44
-    int idle_graphic_48;                 // +0x48
+    PTRINT move_graphic_40;                 // +0x40
+    PTRINT attack_graphic_44;                 // +0x44
+    PTRINT idle_graphic_48;                 // +0x48
     float range_4c;                // +0x4C
     float field_50;                // +0x50
     short field_54;               // +0x54
@@ -118,7 +119,7 @@ public:
 // point, 0x407460 move to an object); both are 0x44 bytes.
 class N4073F0 {
 public:
-    N4073F0(RGE_Action_Object* unit, float x, float y, float z, float a5, int a6);
+    N4073F0(RGE_Action_Object* unit, float x, float y, float z, float a5, PTRINT a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char field_3d;       // +0x3D
@@ -126,7 +127,7 @@ public:
 };
 class N407460 {
 public:
-    N407460(RGE_Action_Object* unit, int target, float a3, int a4);
+    N407460(RGE_Action_Object* unit, PTRINT target, float a3, PTRINT a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char field_3d;       // +0x3D

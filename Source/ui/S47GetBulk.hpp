@@ -1,5 +1,6 @@
 // S47GetBulk — shared declaration (identical copies were in ui/C_vt620C7C.cpp, ui/free_ui.cpp)
 #pragma once
+#include "ptrint.h"
 
 class S47GetBulk {
 public:
@@ -9,5 +10,5 @@ public:
     float GetMaxYawStationary_473CA0();
     float GetSpeed_477990(int unused);
     int Get_47ADA0();
-    int Get_47D9E0();
+    PTRINT Get_47D9E0();
 };

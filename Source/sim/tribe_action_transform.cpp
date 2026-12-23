@@ -1,5 +1,6 @@
 // TRIBE_Action_Transform — vtable class 0x629374 (unit action, code 0x86). This TU carries
 // the two constructors and the 0x54C720 scalar deleting dtor.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt629374.hpp"
@@ -104,13 +105,13 @@ class T54C850Map { public: class RGE_Static_Object* M_49A920(int a1, float x, fl
 #include "sim/C_vt627094.hpp"   // folded: T54CAB0Target, T54C850Unit
 class T54C850Move {
 public:
-    T54C850Move(RGE_Static_Object* unit, RGE_Static_Object* target, float range, int a4);
+    T54C850Move(RGE_Static_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T54C850Move3 {
 public:
-    T54C850Move3(RGE_Static_Object* unit, float x, float y, float z, float range, int a6);
+    T54C850Move3(RGE_Static_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -129,7 +130,7 @@ void TRIBE_Action_Transform::SetState_54C850(unsigned char s)
         SetState_4015F0(2);
         return;
     case 2:
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((PTRINT)actor_08->master_08->standing_graphic_18));
         SetTarget_402960(0);
         SetTarget2_409B50(0);
         targetX_20 = -1.0f;
@@ -163,7 +164,7 @@ void TRIBE_Action_Transform::SetState_54C850(unsigned char s)
     }
     case 1:
     case 13:
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((PTRINT)actor_08->master_08->standing_graphic_18));
         return;
     }
 }
@@ -200,7 +201,7 @@ public:
     V8(a, 0) V8(a, 1)
     virtual void a_16(); virtual void a_17(); virtual void a_18(); virtual void a_19();
     virtual void a_20();
-    virtual void V_54(int a);             // +0x54 0x409AD0
+    virtual void V_54(PTRINT a);             // +0x54 0x409AD0
     virtual void V_58(RGE_Static_Object* t);  // +0x58 0x409B50
     virtual void SetState_5C(unsigned char st);  // +0x5C 0x54C850
     char pad_04[4];
@@ -229,7 +230,7 @@ char TRIBE_Action_Transform::Update_54CAB0()
     if (self->target_id_18 != -1) {
         RGE_Static_Object* u = self->unit_08->owner_0c->world_8c->GetObject_5EA420(self->target_id_18);
         if (u == 0) {
-            self->V_54((int)u);
+            self->V_54((PTRINT)u);
             if (self->state_0c != 2) {
                 self->SetState_5C(3);
                 return 0;

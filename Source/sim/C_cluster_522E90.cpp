@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "sim/C_cluster_522EB0.hpp"
 
 #pragma intrinsic(memset)
@@ -61,7 +62,7 @@ void C_cluster_522D20::M_522E90()
 
 // 0x522FF0 — sort the two coordinate pairs, clamp to +0x50/+0x54 and store.
 MATCH_FUNC(0x522FF0)
-void TClipSpan::SetRect_522FF0(int a1, int a2, int a3, int a4)
+void TClipSpan::SetRect_522FF0(int a1, PTRINT a2, int a3, PTRINT a4)
 {
     if (a1 > a3) {
         int t = a1;
@@ -69,7 +70,7 @@ void TClipSpan::SetRect_522FF0(int a1, int a2, int a3, int a4)
         a3 = t;
     }
     if (a2 > a4) {
-        int t = a2;
+        PTRINT t = a2;
         a2 = a4;
         a4 = t;
     }
@@ -121,7 +122,7 @@ void TClipSpan::Begin_523060()
 // The middle case walks with its own cursor (cur/s/tail reuse sets the
 // register assignment); store orders follow the original.
 MATCH_FUNC(0x5230F0)
-void TClipSpan::ClipSpan_5230F0(int x0, int x1, int y)
+void TClipSpan::ClipSpan_5230F0(int x0, int x1, PTRINT y)
 {
     if (y < clip_y0_60 || y > clip_y1_64)
         return;

@@ -2,6 +2,7 @@
 // (0x409xxx slots; +0x08 unit, +0x0C state, +0x10 target, +0x20..+0x28 goal,
 // +0x34 sub-action list, slot +0x5C set state).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -41,21 +42,21 @@ struct T6288B8Gfx { char pad_00[0x35b4]; int f35b4; char pad_35b8[4]; int f35bc;
 // 0x4073F0 move to a point: 0x44 bytes; 0x401170: 0x68 bytes).
 class T6288B8MoveObj : public S40SetBulk {
 public:
-    T6288B8MoveObj(RGE_Action_Object* unit, RGE_Static_Object* target, float range, int a4);   // 0x407460 move to an object (any object)
+    T6288B8MoveObj(RGE_Action_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);   // 0x407460 move to an object (any object)
     char pad_00[0x3d];
     unsigned char f3d;            // +0x3D
     char pad_3e[0x44 - 0x3e];
 };
 class T6288B8MovePt : public S40SetBulk {
 public:
-    T6288B8MovePt(RGE_Action_Object* unit, float x, float y, float z, float range, int a6);
+    T6288B8MovePt(RGE_Action_Object* unit, float x, float y, float z, float range, PTRINT a6);
     char pad_00[0x3d];
     unsigned char f3d;            // +0x3D
     char pad_3e[0x44 - 0x3e];
 };
 class T6288B8Attack : public S40SetBulk {
 public:
-    T6288B8Attack(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4, int a5, float a6, float a7, short a8, short a9);
+    T6288B8Attack(RGE_Action_Object* unit, RGE_Action_Object* target, PTRINT a3, PTRINT a4, int a5, float a6, float a7, short a8, short a9);
     char pad_00[0x3d];
     unsigned char f3d;            // +0x3D
     char pad_3e[0x68 - 0x3e];
@@ -80,9 +81,9 @@ public:
     int Work_5449D0(class RGE_Action_Object* o, float x, float y, float z);   // slot +0x30
     void Hook_409AD0(RGE_Action_Object* t);
     void Done_543480(unsigned char ok);
-    int M_544960();
+    PTRINT M_544960();
     void SetTarget_544AB0(RGE_Action_Object* t);
     void Collect_544AE0(class T544AE0Unit* u, T544AE0Unit* origin);
-    int Value_547F20();           // 0x547F20 (TRIBE_Action_Off_Map_Trade helper)
+    PTRINT Value_547F20();           // 0x547F20 (TRIBE_Action_Off_Map_Trade helper)
     void SetState_543560(unsigned char s);
 };

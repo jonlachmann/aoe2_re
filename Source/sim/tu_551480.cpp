@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_cluster_456360.cpp, Source/sim/C_cluster_551480.cpp, Source/sim/C_cluster_55A0D0.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_cluster_456360.cpp
+#include "ptrint.h"
 #include "C_cluster_456360.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_vt622368.hpp"
@@ -337,7 +338,7 @@ extern int g_ai_game_val_5BB140_741f78, g_ai_game_val_5BB150_741f7c, g_ai_game_v
 #define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
 #endif
 
-extern int g_ej_741f58;
+extern PTRINT g_ej_741f58;
 extern int g_ej_741f98;
 extern int g_ej_741f9c;
 extern int g_ej_629780;
@@ -381,7 +382,7 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);
 #include "game/S43F8C0.hpp"
 
 // 0x55A460 — save the rule-engine globals and fact tables.
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
 
 // 0x59F980 / 0x59FA60 — the per-player combat and rule-list checks. 59F980
 // forwards to Can_59F7F0(id,0,f,b,0,0), then applies (amount * f) as a
@@ -1422,7 +1423,7 @@ int Fact_554550(int op, int x)
 MATCH_FUNC(0x554630)
 int Fact_554630(int op, int x)
 {
-    int v = g_ej_741f68->obj_84->Get_4A2060();
+    PTRINT v = g_ej_741f68->obj_84->Get_4A2060();
     EJ_CMP(v, op, x)
 }
 
@@ -1751,7 +1752,7 @@ int Fact_555830(int player, int op, int x)
     EJ_Player552* p = g_ej_741f70->Player(player);
     if (!p)
         return 0;
-    int v = p->obj_84->Get_4A2060();
+    PTRINT v = p->obj_84->Get_4A2060();
     EJ_CMP(v, op, x)
 }
 
@@ -2089,7 +2090,7 @@ int Fact_556CC0(int op, int x)
 // so local `a` of sub_556D50 has number mod 64 == 34 (33..44 all match).
 enum SymPad_556D50 { kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2 };
 MATCH_FUNC(0x556D50)
-void __cdecl sub_556D50(int skip, int useTable, int table)
+void __cdecl sub_556D50(int skip, int useTable, PTRINT table)
 {
     int i;
     int val;
@@ -3175,7 +3176,7 @@ void SetPlayer_55A060(EJ_Player552* p)
     g_ej_741f68 = p;
     g_ej_741f64 = (EJ_Ctx553*)(p->ai_1068 + 0x104);
     g_ej_741f60 = (EJ_Info553*)(p->ai_1068 + 0x1658);
-    g_ej_741f5c = (TribeTacticalAIModule*)(int)(p->ai_1068 + 0x40e4);
+    g_ej_741f5c = (TribeTacticalAIModule*)(PTRINT)(p->ai_1068 + 0x40e4);
     for (int i = 0; i < 11; i++) {
         g_ej_740b00[i].player = -1;
         g_ej_740b00[i].value = -1;
@@ -3213,7 +3214,7 @@ C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, TAIRuleEngine* c
     g_ej_741f98 = g_ej_629780;
     g_ej_741f70 = w;
     g_ai_rule_engine_741f6c = ctx;
-    g_ej_741f58 = (int)new EJ_Obj411A40(w);
+    g_ej_741f58 = (PTRINT)new EJ_Obj411A40(w);
     memset(g_ej_740b58, -1, sizeof(g_ej_740b58));
     memset(g_ai_saved_values_741b58, 0, sizeof(g_ai_saved_values_741b58));
     memset(g_ai_fact_values_741758, 0, sizeof(g_ai_fact_values_741758));
@@ -3251,9 +3252,9 @@ done:
     g_ej_741f70 = w;
     g_ai_rule_engine_741f6c = ctx;
     if (EJ_VER >= 0.12f)
-        g_ej_741f58 = (int)new EJ_Obj411A40(fd, w);
+        g_ej_741f58 = (PTRINT)new EJ_Obj411A40(fd, w);
     else
-        g_ej_741f58 = (int)new EJ_Obj411A40(w);
+        g_ej_741f58 = (PTRINT)new EJ_Obj411A40(w);
     int i;
     if (EJ_VER >= 0.09f) {
         for (i = 0; i < 256; i++)

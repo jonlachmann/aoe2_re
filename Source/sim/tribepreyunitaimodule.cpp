@@ -7,6 +7,7 @@
 // vtable 0x61D890, app/C_vt61D890.hpp) whose slots 53/54 are
 // overridden here. VC6-only view of the AI object; the unit at +0x04 is the
 // authoritative RGE_Action_Object.
+#include "ptrint.h"
 #include "C_vt629E10.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_cluster_411D20.hpp"
@@ -35,7 +36,7 @@ struct S629E10Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_1
 #include "sim/C_vt627094.hpp"   // folded: T584300Found
 class T584300Finder {
 public:
-    RGE_Static_Object* Find_49A920(int kind, float x, float y, int a, int b, int c);
+    RGE_Static_Object* Find_49A920(int kind, float x, float y, int a, int b, PTRINT c);
     RGE_Static_Object* Find_49AAD0(int kind, float x, float y, int a, int b, int c);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T584300World
@@ -59,7 +60,7 @@ public:
 // 0x583FA0 — TribePreyUnitAIModule constructor: 28-entry type table, 4 s period,
 // home point = the unit's position; class 0x3B units get +0x169 = 0.
 MATCH_FUNC(0x583FA0)
-C_vt629E10_583FA0::C_vt629E10_583FA0(RGE_Action_Object* unit, int b) : C_cluster_411D20((int)unit, b)
+C_vt629E10_583FA0::C_vt629E10_583FA0(RGE_Action_Object* unit, int b) : C_cluster_411D20((PTRINT)unit, b)
 {
     count_164 = 0x1c;
     types_160 = new int[0x1c];

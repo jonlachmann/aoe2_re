@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt61C8E4.cpp
+#include "ptrint.h"
 #include "C_vt61C8E4.hpp"
 #include "globals.hpp"
 #include "crt/crt_callees.hpp"
@@ -76,7 +77,7 @@ public:
 extern char g_vt_61C8E4f;
 
 extern void __stdcall sub_4098D0(void* a1);
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 
 #ifndef MATCHED_NATIVE
 // Type-5 (gather) action view used by its slots 0x403FC0 / 0x405440.
@@ -236,13 +237,13 @@ MATCH_FUNC(0x403F50)
 void RGE_Action_Gather::Clear_403F50(void* a1)
 {
     sub_4098D0(a1);
-    sub_4BEBD0((int)a1, &this->field_40, 4);
-    sub_4BEBD0((int)a1, &this->field_44, 1);
-    sub_4BEBD0((int)a1, &this->field_45, 1);
-    sub_4BEBD0((int)a1, &this->field_48, 4);
-    sub_4BEBD0((int)a1, &this->field_4c, 4);
-    sub_4BEBD0((int)a1, &this->field_50, 1);
-    sub_4BEBD0((int)a1, &this->field_51, 1);
+    sub_4BEBD0((PTRINT)a1, &this->field_40, 4);
+    sub_4BEBD0((PTRINT)a1, &this->field_44, 1);
+    sub_4BEBD0((PTRINT)a1, &this->field_45, 1);
+    sub_4BEBD0((PTRINT)a1, &this->field_48, 4);
+    sub_4BEBD0((PTRINT)a1, &this->field_4c, 4);
+    sub_4BEBD0((PTRINT)a1, &this->field_50, 1);
+    sub_4BEBD0((PTRINT)a1, &this->field_51, 1);
 }
 
 #ifndef MATCHED_NATIVE
@@ -355,7 +356,7 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
         targetZ_28 = t->z_40;
         N4073F0* a;
         if (field_44 == 1 || g_game_6645c4->field_9DC) {
-            a = (N4073F0*)new N407460(actor_08, (int)target_10, task_30->workRange_24, M_4053A0());
+            a = (N4073F0*)new N407460(actor_08, (PTRINT)target_10, task_30->workRange_24, M_4053A0());
         } else {
             RGE_Master_Action_Object* m = t->master_08;
             int x0 = (int)(targetX_20 - m->radius_x_34);
@@ -398,7 +399,7 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
             if (actor_08->attribute_type_held_4c != id)
                 ((U403FC0*)actor_08)->V_88(id, 0);
         }
-        ((U403FC0*)actor_08)->V_40(((int)task_30->procGfx_38));
+        ((U403FC0*)actor_08)->V_40(((PTRINT)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
@@ -423,7 +424,7 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
                     SetTarget2_409B50(0);
             }
             if (target2_14) {
-                N4073F0* a = (N4073F0*)new N407460(actor_08, (int)target2_14, task_30->workRange_24, M_4053A0());
+                N4073F0* a = (N4073F0*)new N407460(actor_08, (PTRINT)target2_14, task_30->workRange_24, M_4053A0());
                 if (!a) {
                     SetState_4015F0(0xd);
                     return;
@@ -765,7 +766,7 @@ char RGE_Action_Gather::Update_404850()
 
 // 0x4053A0 — guard on the +0x30 node id, then float threshold lookup.
 MATCH_FUNC(0x4053A0)
-int RGE_Action_Gather::M_4053A0()
+PTRINT RGE_Action_Gather::M_4053A0()
 {
     RGE_Task* node = this->task_30;
     unsigned short id = node->resIn_14;
@@ -777,16 +778,16 @@ int RGE_Action_Gather::M_4053A0()
             int value = (int)data->attribute_amount_held_44;
             if (value > g_flt_0_61c584)
             {
-                if (((int)node->carryGfx_40) != 0)
-                    return ((int)node->carryGfx_40);
+                if (((PTRINT)node->carryGfx_40) != 0)
+                    return ((PTRINT)node->carryGfx_40);
             }
         }
     }
-    return ((int)node->moveGfx_34);
+    return ((PTRINT)node->moveGfx_34);
 }
 
 MATCH_FUNC(0x4053F0)
-int RGE_Action_Gather::M_4053F0()
+PTRINT RGE_Action_Gather::M_4053F0()
 {
     RGE_Task* node = this->task_30;
     unsigned short id = node->resIn_14;
@@ -798,12 +799,12 @@ int RGE_Action_Gather::M_4053F0()
             int value = (int)*(float*)((char*)data + 0x44);
             if (value > g_flt_0_61c584)
             {
-                if (((int)node->carryGfx_40) != 0)
-                    return ((int)node->carryGfx_40);
+                if (((PTRINT)node->carryGfx_40) != 0)
+                    return ((PTRINT)node->carryGfx_40);
             }
         }
     }
-    return ((T4053F0Inner*)((int)this->actor_08->master_08))->field_18;
+    return ((T4053F0Inner*)((PTRINT)this->actor_08->master_08))->field_18;
 }
 
 #ifndef MATCHED_NATIVE

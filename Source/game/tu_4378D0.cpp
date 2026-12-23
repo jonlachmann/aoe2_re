@@ -5,21 +5,22 @@
 
 // ---- from Source/game/C_cluster_437B50.cpp
 // TSessionList — DirectPlay session list (see header).
+#include "ptrint.h"
 #include "C_cluster_437B50.hpp"
 #include "crt/win32_imports.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 
-extern void __cdecl sub_4378C0_2(int, char*);
-extern void __cdecl sub_4378C0_3(int, char*, int);
-extern void __cdecl sub_4378C0_4(int, char*, int, int);
-extern void __cdecl sub_4378C0_G(int, char*, G437B50);
-extern int Get_42F0A0();
+extern void __cdecl sub_4378C0_2(PTRINT, char*);
+extern void __cdecl sub_4378C0_3(PTRINT, char*, PTRINT);
+extern void __cdecl sub_4378C0_4(PTRINT, char*, int, PTRINT);
+extern void __cdecl sub_4378C0_G(PTRINT, char*, G437B50);
+extern PTRINT Get_42F0A0();
 // 0x42F0A0 is called with ecx = comm (thiscall view; the shared definition is
 // a free function, so the native build forwards to it).
 #include "types/game/V437B50Comm.h"
 #ifdef MATCHED_NATIVE
-int V437B50Comm::Get_42F0A0() { return ::Get_42F0A0(); }
+PTRINT V437B50Comm::Get_42F0A0() { return ::Get_42F0A0(); }
 #endif
 
 struct DPSESSIONDESC2_437B50 {
@@ -140,7 +141,7 @@ public:
     int M_4AF9F0();
     int FindText_4BD430(char* text);
     void SetCurLine_4BCEB0(int i);
-    void AddLine_4BCF90(char* text, int a2, int a3);
+    void AddLine_4BCF90(char* text, int a2, PTRINT a3);
 };
 #define CTL340(p) ((T4EE340Ctl*)(p))
 
@@ -304,8 +305,8 @@ struct Alias_4F1F50
     void Set9BF_421710(int v);              // = RGE_Base_Game::Set9BF_421710
     int Show_49F770(const char* n, int a2); // = TPanelSystem::SetCurrentPanel_49F770
     int Kill_49F960(const char* n);         // = TPanelSystem::DestroyPanel_49F960
-    void Box_4A5D40(char* t, int a2, int a3, int a4, int a5); // = MessageBox_4A5D40
-    void Box_4A5CE0(int t, int a2, int a3, int a4, int a5);   // = MessageBoxId_4A5CE0
+    void Box_4A5D40(char* t, PTRINT a2, int a3, int a4, int a5); // = MessageBox_4A5D40
+    void Box_4A5CE0(int t, PTRINT a2, int a3, int a4, int a5);   // = MessageBoxId_4A5CE0
 };
 #define AL4F1F50(p) ((Alias_4F1F50*)(p))
 #endif
@@ -374,7 +375,7 @@ R437B50* TSessionList::Get_437C60(int i)
     if (i < 0 || i > count_0)
         return 0;
     R437B50* r = &rec[i];
-    sub_4378C0_4(g_debug_log_669558, g_str_sessions_namereq_d_s_650F1C, i, (int)r);
+    sub_4378C0_4(g_debug_log_669558, g_str_sessions_namereq_d_s_650F1C, i, (PTRINT)r);
     return r;
 }
 
@@ -421,7 +422,7 @@ int TSessionList::Add_437D90(G437B50 inst, G437B50 app, int max, int cur,
                                  int u1, int u2, int u3, int u4)
 {
     char buf[100];
-    sub_4378C0_4(g_debug_log_669558, g_str_add_session_d_s_650F8C, count_0, (int)name);
+    sub_4378C0_4(g_debug_log_669558, g_str_add_session_d_s_650F8C, count_0, (PTRINT)name);
     sub_4378C0_4(g_debug_log_669558, g_str_players_current_max_d_d_650F68, max, cur);
     rec[count_0].app_208 = app;
     rec[count_0].inst_218 = inst;
@@ -470,7 +471,7 @@ int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout,
 {
     if (flags & 1)
         return 0;
-    sub_4378C0_3(g_debug_log_669558, g_str_session_s_650FD0, (int)sd->lpszSessionName);
+    sub_4378C0_3(g_debug_log_669558, g_str_session_s_650FD0, (PTRINT)sd->lpszSessionName);
     ((TSessionList*)ctx)->Add_437D90(sd->guidInstance, sd->guidApplication,
         sd->dwMaxPlayers, sd->dwCurrentPlayers, sd->lpszSessionName,
         sd->lpszPassword, sd->dwUser1, sd->dwUser2, sd->dwUser3, sd->dwUser4);

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_cluster_591BC0.cpp, Source/sim/C_cluster_593D30.cpp, Source/sim/C_cluster_594060.cpp, Source/sim/C_cluster_5942E0.cpp, Source/sim/C_cluster_595540.cpp, Source/sim/C_cluster_595560.cpp, Source/sim/free_sim.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_cluster_591BC0.cpp
+#include "ptrint.h"
 #include "C_cluster_591BC0.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_cluster_5942E0.hpp"
@@ -12,7 +13,7 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 extern float g_save_version_6611fc;                                      // data file version
 void __cdecl sub_4BE980(int fd, void* p, int n);           // read
 
-void __cdecl sub_4BEBD0(int fd, void* p, int n);           // write
+void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);           // write
 
 // ---- from Source/sim/C_cluster_5942E0.cpp
 #include "C_cluster_5942E0.hpp"
@@ -869,10 +870,10 @@ int C_cluster_5942E0::Set_593BD0(int k, int id, int value)
 // is what gives its inline `ret 4` on the null path (a `return 0` adds a
 // xor and shares one ret).
 MATCH_FUNC(0x593D30)
-int C_cluster_593D30::ApplyCiv_593D30(TRIBE_Player* a1)
+PTRINT C_cluster_593D30::ApplyCiv_593D30(TRIBE_Player* a1)
 {
     if (!a1)
-        return (int)a1;
+        return (PTRINT)a1;
     return ApplyCivTree_593D50(a1->civ_155);
 }
 
@@ -996,7 +997,7 @@ int C_cluster_5942E0::Layout_594060()
         S595380Rec* row = &arr_4[i];
         Links_594790(row);
         Links_594A60(row);
-        SetFlag_594E70((int)row);
+        SetFlag_594E70((PTRINT)row);
         Links_594E90(row);
     }
     return 1;
@@ -1329,9 +1330,9 @@ int C_cluster_5942E0::Link_594820(S595470Rec* r, S595380Rec* row)
 
 // 0x594930 — start a chain at an unplaced 0x84 record with the next depth.
 MATCH_FUNC(0x594930)
-int C_cluster_5942E0::Root_594930(S595470Rec* r)
+PTRINT C_cluster_5942E0::Root_594930(S595470Rec* r)
 {
-    int result = (int)r;
+    PTRINT result = (PTRINT)r;
     if (!r)
         return result;
     if (r->f7c > 0)
@@ -1368,9 +1369,9 @@ int C_cluster_5942E0::Mark_594970(S595470Rec* r, int key, int depth)
 // 0x594A10 — give an unplaced 0x84 record the chain depth and follow its
 // single child.
 MATCH_FUNC(0x594A10)
-int C_cluster_5942E0::Chain_594A10(S595470Rec* r, int depth)
+PTRINT C_cluster_5942E0::Chain_594A10(S595470Rec* r, int depth)
 {
-    int result = (int)r;
+    PTRINT result = (PTRINT)r;
     if (!r)
         return result;
     if (r->f7c > 0)
@@ -1451,9 +1452,9 @@ int C_cluster_5942E0::Link_594B00(S595420* r, S595380Rec* row)
 
 // 0x594C00 — 0x7C counterpart of 0x594930.
 MATCH_FUNC(0x594C00)
-int C_cluster_5942E0::Root_594C00(S595420* r)
+PTRINT C_cluster_5942E0::Root_594C00(S595420* r)
 {
-    int result = (int)r;
+    PTRINT result = (PTRINT)r;
     if (!r)
         return result;
     if (r->f74 > 0)
@@ -1499,9 +1500,9 @@ int C_cluster_5942E0::Mark_594C40(S595420* r, int key, int depth)
 
 // 0x594CD0 — 0x7C counterpart of 0x594A10.
 MATCH_FUNC(0x594CD0)
-int C_cluster_5942E0::Chain_594CD0(S595420* r, int depth)
+PTRINT C_cluster_5942E0::Chain_594CD0(S595420* r, int depth)
 {
-    int result = (int)r;
+    PTRINT result = (PTRINT)r;
     if (!r)
         return result;
     if (r->f74 > 0)
@@ -1570,9 +1571,9 @@ int C_cluster_5942E0::Column_594E10(S5953D0Rec* rec)
 
 // 0x594E70 — set [object+8] and report success; null passes through.
 MATCH_FUNC(0x594E70)
-int C_cluster_594060::SetFlag_594E70(int object)
+PTRINT C_cluster_594060::SetFlag_594E70(PTRINT object)
 {
-    int result = object;
+    PTRINT result = object;
     if (!object)
         return result;
     *(int*)(object + 8) = 1;

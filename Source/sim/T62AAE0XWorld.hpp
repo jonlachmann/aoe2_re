@@ -1,10 +1,11 @@
 // T62AAE0XWorld.hpp: TU-local records the files sim/tribe_command.cpp, sim/tu_58A780.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 class T62AAE0XWorld {
 public:
-    T62AAE0XObj* Get_5EA420(int id);
+    T62AAE0XObj* Get_5EA420(PTRINT id);
     int FindGroup_5EB290(int* ids, int n);
     T62AAE0XGroup* Group_5EB0F0(int id);
     T62AAE0XGroup* NewGroup_5EB120(int a);

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/free_boot.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_cluster_473C10.cpp
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -18,7 +19,7 @@
 // 0x597CE0.
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
 typedef int (__cdecl* TMasterScanF1)(void* f, char* fmt, float* a);
 typedef int (__cdecl* TMasterScan8)(void* f, char* fmt, short*, short*, float*, short*, short*, short*, float*, short*);
@@ -364,7 +365,7 @@ extern TFreeLibrary g_iat_FreeLibrary_61c1a0;
 #define FreeLibrary_61C1A0 FreeLibrary
 #endif
 
-extern int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);
+extern int __stdcall Hook_473AE0(int a1, PTRINT a2, char* a3, int a4);
 extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);
 
 typedef void (__stdcall *TTimeEndPeriod)(int p);
@@ -484,7 +485,7 @@ RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477E20(void* f, int a2,
 
 // 0x477E60 — type-10 table-load ctor (vtable 0x621200; no EH frame).
 MATCH_FUNC(0x477E60)
-RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477E60(int fd, void** tbl, int a3, int a4, int ld)
+RGE_Master_Static_Object* RGE_Master_Static_Object::Ctor_477E60(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
 {
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621200;
@@ -733,7 +734,7 @@ int RGE_Master_Static_Object::Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound**
 }
 
 MATCH_FUNC(0x4788C0)
-int RGE_Master_Static_Object::Read_4788C0(void* f, int a2, int a3, int a4)
+int RGE_Master_Static_Object::Read_4788C0(void* f, PTRINT a2, PTRINT a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     char name[120];
@@ -829,7 +830,7 @@ int RGE_Master_Static_Object::Read_4788C0(void* f, int a2, int a3, int a4)
 // 0x478DD0 — table-load: read the ids, copy the base record tbl[f12] (if any),
 // then read the per-type overrides (hp, speeds, ...) on top.
 MATCH_FUNC(0x478DD0)
-int RGE_Master_Static_Object::Load_478DD0(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Static_Object::Load_478DD0(int fd, void** tbl, PTRINT a3, PTRINT a4)
 {
 #ifndef MATCHED_NATIVE
     short i;
@@ -1782,12 +1783,12 @@ int __cdecl sub_47B620(char* a1)
     int r = sub_5FDCD4(block, 0, 0x100);
     if (r == -1)
     {
-        result = fn((int)g_str_software_microsoft_microsoft_653070, lang, 0, 1);
+        result = fn((PTRINT)g_str_software_microsoft_microsoft_653070, lang, 0, 1);
     }
     else
     {
         close_5FDA2B(r);
-        result = fn((int)g_str_software_microsoft_microsoft_653070, lang, block, 1);
+        result = fn((PTRINT)g_str_software_microsoft_microsoft_653070, lang, block, 1);
     }
 
     FreeLibrary_61C1A0(module);

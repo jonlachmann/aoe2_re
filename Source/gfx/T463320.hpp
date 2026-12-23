@@ -5,6 +5,7 @@
 // Ctors 0x463320 (load from fd) / 0x463AC0 (new), methods up to 0x464720.
 // Owned in the items_8 table of RGE_Game_Info (the profile list at app +0x1C).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "gfx/T462C10.hpp"
@@ -43,7 +44,7 @@ public:
     int count_108;              // +0x108
     TCampaignProgress** items_10c;        // +0x10c
     int campaign_count_110;              // +0x110 campaign file count
-    int campaigns_114;              // +0x114 campaign file table (TCampaignFile**)
+    PTRINT campaigns_114;              // +0x114 campaign file table (TCampaignFile**)
     int profile_id_118;              // +0x118 profile id
     int field_11c;              // +0x11c
     int field_120;              // +0x120
@@ -62,7 +63,7 @@ public:
     TPlayerProfile* Init_463AC0(char* name, int a2, int a3, int a4);
     void Free_463D60();
     void Save_463DF0(int fd);
-    void SetCampaigns_464240(int a1, int a2);
+    void SetCampaigns_464240(PTRINT a1, int a2);
     int Get_464290();             // +0x118
     void SetName_4642A0(char* src);     // copy name_00
     char SelectCampaign_4642D0(int idx);
@@ -70,7 +71,7 @@ public:
     void SetInt_464480(int v);    // +0x104
     int GetScenario_464490();
     char SelectScenario_4644C0(int a1, int a2);
-    int ScenarioNames_464500(int a1, int a2);
+    int ScenarioNames_464500(PTRINT a1, PTRINT a2);
     void CompleteScenario_464530();
     char IsScenarioDone_464550(int a1);
     int OpenScenario_464580();

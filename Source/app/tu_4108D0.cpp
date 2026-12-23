@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61D5A8.cpp, Source/app/C_vt61D604.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61D5A8.cpp
+#include "ptrint.h"
 #include "C_vt61D5A8.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -109,7 +110,7 @@ static inline C_vt61D5A8_World* Id_4108D0(C_vt61D5A8_World* w) { if (0) free_5F9
 #endif
 
 // 0x410BA0 — save: id count, then every id (read through the growing At()).
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
 
 // ---- from Source/app/C_vt61D604.cpp
 #include "C_vt61D604.hpp"
@@ -185,7 +186,7 @@ int C_vt61D5A8::Save_410BA0(int fd)
 // there. Found flag + At() spelled out: the original re-reads count for the
 // store after the grow (an inlined At(count) keeps it in a register).
 MATCH_FUNC(0x410CC0)
-int C_vt61D5A8::M_410CC0(int obj)
+int C_vt61D5A8::M_410CC0(PTRINT obj)
 {
     if (!obj)
         return 0;

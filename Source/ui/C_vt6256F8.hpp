@@ -3,6 +3,7 @@
 // Byte-verified: 0x4F6850 (idle tick: player latency labels + countdown),
 // 0x4FA920 (constant getter). Only the virtual slots 0x4F6850 calls are named.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "game/C_cluster_438F10.hpp"
@@ -53,7 +54,7 @@ public:
     int field_814;
     int field_818;
     char pad_81c[0x840 - 0x81c];
-    int name_label_840[8];                   // +0x840
+    PTRINT name_label_840[8];                   // +0x840
     class T4F6850Text* latency_860[8];  // +0x860
     class T4F6850Text* civ_label_880[8];    // +0x880
     int array_8a0[8];                   // +0x8A0
@@ -64,7 +65,7 @@ public:
     int percent_940[8];                   // +0x940
     class TButtonPanel* color_btn_960[8];      // +0x960
     class TButtonPanel* team_btn_980[8];      // +0x980
-    int player_drop_9a0[8];                   // +0x9A0
+    PTRINT player_drop_9a0[8];                   // +0x9A0
     class T6256Label* civ_drop_9c0[8];     // +0x9C0
     int array_9e0[8];                   // +0x9E0
     int chat_input_a00;                      // +0xA00
@@ -143,7 +144,7 @@ public:
     int field_d24;
     int ip_btn_d28;
     int tech_tree_btn_d2c;
-    int reset_btn_d30;
+    PTRINT reset_btn_d30;
     int ready_d34;
     unsigned char default_colors_d38[8];         // +0xD38
     int array_d40[8];                   // +0xD40
@@ -182,7 +183,7 @@ public:
     int PlayCivMusic_4F6610();                     // play the selected civ's music
     // This class derives from the 0x6258F8 setup screen; its typed controls.
     TRIBE_Screen_MP_Setup* Base() { return (TRIBE_Screen_MP_Setup*)this; }
-    void MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5);   // panel_ez message box by string id
+    void MessageBoxId_4A5CE0(int text, PTRINT a2, int a3, int a4, int a5);   // panel_ez message box by string id
     void UpdateControls_4FE3B0(int a1);              // base slot +0x170 (0x6258F8)
     int UserCommand_4F9AE0(unsigned msg, int arg); // base slot +0x64 (0x6258F8)
 };

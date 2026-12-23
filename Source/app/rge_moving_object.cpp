@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61CE24.cpp, Source/ui/C_vt621A28.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt621A28.cpp
+#include "ptrint.h"
 #include "ui/C_vt621A28.hpp"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
@@ -215,7 +216,7 @@ extern int g_skip_id_66dfcc;
 // 0x48D790 — vtable +0x1C0: path from the unit's position (+0xE4) to the tile
 // point (a1, 0, a2) through the cdecl pathfinder 0x4A7900 (a3 unused).
 extern int __cdecl Path_4A7900(RGE_Action_Object* u, int a5, Vector3 from, Vector3 to,
-                               float a4, int a6, int a7, int a8, int one, int a9, char flag);
+                               float a4, PTRINT a6, int a7, int a8, int one, int a9, char flag);
 
 #ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
@@ -323,7 +324,7 @@ public:
     void Reset_4A6990();
     void Set_4A6AC0(T48EAE0Pts* p, int a5, int a1);
     void Set_4A6B10(T48EAE0Pts* p);
-    void M_4A6B50(int a, int b);
+    void M_4A6B50(PTRINT a, int b);
 };
 extern unsigned int g_path_category_bit0_6219a8;
 extern unsigned int g_path_category_bit1_6219ac;
@@ -381,7 +382,7 @@ struct T48F990Obj {               // object found by the obstruction scan
 class T48F990Quad {
 public:
     unsigned char FindPath_483F00(T48EAE0Pts* path, float sx, float sy, float gx, float gy,
-                                  float r1, float r2, int unused, int nblk, int* blk);
+                                  float r1, float r2, PTRINT unused, int nblk, int* blk);
 };
 class T48F990Quads {
 public:
@@ -408,7 +409,7 @@ void Scan_48BAF0(RGE_Action_Object* obj, const Vector3& p0, const Vector3& p1, i
 int __cdecl sub_4A7720(const Vector3& from, const Vector3& to, float radius, float range,
                        int targetId, int* ids, int nids, int* blk, int nblk, T48EAE0Pts* path,
                        int* weights, char keepBounds, int a12);
-int __cdecl sub_48BF10(int a1);
+PTRINT __cdecl sub_48BF10(PTRINT a1);
 #define P48 ((C_cluster_4A6990*)path_108)
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)
 #define CLS48(o) (((RGE_Master_Static_Object*)(o)->master_08)->cls_16)
@@ -482,7 +483,7 @@ public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void v20();
-    virtual char Blocked_24(int owner, float x, float y, float z, int a5, int a6, int a7,
+    virtual char Blocked_24(PTRINT owner, float x, float y, float z, int a5, int a6, int a7,
                             int a8, int a9, int a10, RGE_Action_Object* u, int a12);
 };
 
@@ -590,7 +591,7 @@ extern int __stdcall sub_492210();
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_galloc_buf_66db6c;
+extern PTRINT g_galloc_buf_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -868,7 +869,7 @@ void RGE_Action_Object::SetGraphic_48CAE0(void* p)
         p = ((void*)(RGE_Sprite*)master_08->standing_graphic_18);
     if (sprite_10 != p) {
         old_sprite_14 = sprite_10;
-        RGE_Static_Object::SetGraphic_52A380((int)p);
+        RGE_Static_Object::SetGraphic_52A380((PTRINT)p);
         SyncFacing_48CE80();
     }
 }
@@ -887,7 +888,7 @@ void* RGE_Action_Object::Corpse_48CB20()
 // 0x48CB50 — slot +0x5C: the base 0x41A3E0, then clear the +0xAC/+0xB0/
 // +0xB4/+0xC4/+0xBC movement fields and resync through slot +0x2F4.
 MATCH_FUNC(0x48CB50)
-void RGE_Moving_Object::Set_48CB50(int a1)
+void RGE_Moving_Object::Set_48CB50(PTRINT a1)
 {
     Base_41A3E0(a1);
     f_ac = 0;
@@ -1272,7 +1273,7 @@ int RGE_Action_Object::CanStand_48D680(float x, float y, int* ids, int n)
 #endif
 
 MATCH_FUNC(0x48D790)
-int RGE_Action_Object::Path_48D790(Point3i pos, float a4, int a5, int a6, int a7, int a8, int a9)
+int RGE_Action_Object::Path_48D790(Point3i pos, float a4, int a5, PTRINT a6, int a7, int a8, int a9)
 {
     Vector3 to;
     to.x = (float)pos.x;
@@ -1576,12 +1577,12 @@ void RGE_Action_Object::SetByte_48E330(unsigned char v)
 }
 
 MATCH_FUNC(0x48E340)
-int RGE_Action_Object::Waypoint_48E340(int index)
+PTRINT RGE_Action_Object::Waypoint_48E340(int index)
 {
     if (index < 0 || index >= this->waypointCount_DC)
         return 0;
     else
-        return (int)this->waypoints_D8 + 12 * index;
+        return (PTRINT)this->waypoints_D8 + 12 * index;
 }
 
 // 0x48E370 — vtable +0x1EC: append a waypoint record (x, z, y order), growing
@@ -1950,7 +1951,7 @@ int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
     pendingPath_10C->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
     pendingPath_10C->mode_0c = mode;
     if (np)
-        pendingPath_10C->M_4A6B50((int)np, 1);
+        pendingPath_10C->M_4A6B50((PTRINT)np, 1);
 #endif
     return 1;
 }
@@ -1971,7 +1972,7 @@ void RGE_Action_Object::Halt_48F170()
 MATCH_FUNC(0x48F190)
 void RGE_Action_Object::Face_48F190(Vector3* dir, Vector3* up)
 {
-    Face_52C470(*dir, (int)up);
+    Face_52C470(*dir, (PTRINT)up);
     forward_F0 = *dir;
     side_FC = up->Cross(*dir);
     side_FC.Normalize();
@@ -2589,9 +2590,9 @@ int RGE_Action_Object::FollowPath_48F990()
                 if (Mode48F990(P48) == 2 && quadUsed == 1) {
                     np->M_4A6AC0((S4A6Child*)res, P48->field_20, P48->field_24);
                     if (planned == 1)
-                        np->M_4A6B50((int)P48, 1);
+                        np->M_4A6B50((PTRINT)P48, 1);
                     else
-                        np->M_4A6B50((int)P48, 2);
+                        np->M_4A6B50((PTRINT)P48, 2);
                     np->field_0c = 1;
                     pts = res;
                     np->field_20 = P48->field_20;
@@ -2602,9 +2603,9 @@ int RGE_Action_Object::FollowPath_48F990()
                 } else {
                     np->M_4A6B10((S4A6Child*)res);
                     if (planned == 1)
-                        np->M_4A6B50((int)P48, 1);
+                        np->M_4A6B50((PTRINT)P48, 1);
                     else
-                        np->M_4A6B50((int)P48, 2);
+                        np->M_4A6B50((PTRINT)P48, 2);
                     np->field_0c = 0;
                     pts = res;
                     np->field_20 = P48->field_20;
@@ -2688,7 +2689,7 @@ int RGE_Action_Object::FollowPath_48F990()
                     if (!g_scan_nodes_66e380[i]->unit_8)
                         continue;
                     RGE_Action_Object* u = (RGE_Action_Object*)sub_48BF10(
-                        (int)OW48->GetObject_5EA420(g_scan_nodes_66e380[i]->unit_8->id_04));
+                        (PTRINT)OW48->GetObject_5EA420(g_scan_nodes_66e380[i]->unit_8->id_04));
                     if (!u)
                         continue;
                     if (pts->FindIndex_4A7240(u->id_04) == 1)
@@ -2720,7 +2721,7 @@ int RGE_Action_Object::FollowPath_48F990()
                         T48F990Obj* h = (T48F990Obj*)g_scan_nodes_66e380[i]->unit_8;
                         if (h && (P48->field_24 < 0 || h->id_04 != P48->field_24)) {
                             RGE_Action_Object* u =
-                                (RGE_Action_Object*)sub_48BF10((int)OW48->GetObject_5EA420(h->id_04));
+                                (RGE_Action_Object*)sub_48BF10((PTRINT)OW48->GetObject_5EA420(h->id_04));
                             if (u && u->GetId_48F970() > GetId_48F970())
                                 u->SetWait_48F950(0.5f);
                         }
@@ -2819,7 +2820,7 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
         T4915B0Node* n = ((T4915B0Node*)h->unit_8);
         if (n == 0)
             continue;
-        RGE_Action_Object* o = (RGE_Action_Object*)sub_48BF10((int)owner_0c->world_8c->GetObject_5EA420(n->id_04));
+        RGE_Action_Object* o = (RGE_Action_Object*)sub_48BF10((PTRINT)owner_0c->world_8c->GetObject_5EA420(n->id_04));
         if (o == 0)
             continue;
         if (o->GetSpeed_48E2D0() > 0.0f)
@@ -3047,7 +3048,7 @@ int RGE_Action_Object::UseCC_4921B0()
 {
     int* p = ((S492100Sub*)master_08)->field_cc;
     if (p != 0) {
-        SetGraphic_52A380((int)p);
+        SetGraphic_52A380((PTRINT)p);
         return 1;
     }
     return 0;
@@ -3058,7 +3059,7 @@ int RGE_Action_Object::UseC8_4921D0()
 {
     int* p = ((S492100Sub*)master_08)->field_c8;
     if (p != 0) {
-        SetGraphic_52A380((int)p);
+        SetGraphic_52A380((PTRINT)p);
         return 1;
     }
     return 0;
@@ -3069,7 +3070,7 @@ int RGE_Action_Object::M_4921F0()
 {
     char* q = ((T4921F0*)master_08)->field_18;
     if (q != 0) {
-        SetGraphic_52A380((int)q);
+        SetGraphic_52A380((PTRINT)q);
         return 1;
     }
     return 0;

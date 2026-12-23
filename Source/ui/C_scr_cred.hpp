@@ -3,6 +3,7 @@
 // draw 0x4D6B20 "scr_cred::draw"). It scrolls the 0x4D6120 credits screen's
 // lines; 0x4D6C00 draws one line with a drop shadow.
 #pragma once
+#include "ptrint.h"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_pnl_txt.hpp"
 
@@ -18,7 +19,7 @@ public:
     int time_1c0;   // +0x1C0 (own field; was read through the TListPanel view)
     int Idle_4D6A90();            // slot +0x4C scroll tick
     void Draw_4D6B20();           // slot +0x30 "scr_cred::draw"
-    void DrawLine_4D6C00(int dc, short line, short row, int color, int shadow);
+    void DrawLine_4D6C00(PTRINT dc, short line, short row, int color, int shadow);
     TRIBE_Panel_Credits* D_4D6A20(int flags);   // 0x4D6A20 scalar deleting dtor
     void Dtor_4D6A40();
 };

@@ -2,6 +2,7 @@
 // C_vt6234C8_6234C8.h). This TU carries the 14-byte short getter 0x4BDE70.
 // 0x4BD9B0 copies the +0x824 name records and builds the dialog (0x44BAB0).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -113,7 +114,7 @@ public:
     char** names_828;             // +0x828 copied names
 
     TRIBE_Dialog_Object_List(char* title);      // 0x4BD970 ctor (0x82C bytes)
-    int Setup_4BD9B0(int a1, int a2, int a3, int a4, int a5);
+    int Setup_4BD9B0(PTRINT a1, PTRINT a2, int a3, int a4, PTRINT a5);
     void Destroy_4BDB20();              // 0x4BDB20 dtor body
     short Sel_4BDBB0();           // slot +0x164
     int Load_4BDBE0();               // slot +0x16C

@@ -1,6 +1,7 @@
 // rge_combat_object_tribe_combat_object_shared2.hpp: TU-local records the files game/rge_combat_object.cpp, sim/tribe_combat_object.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 class Vt531120 {
 public:
@@ -9,7 +10,7 @@ public:
     virtual void V_5C(void* type);                                  // +0x5C
     VS531120(18) VS531120(19) VS531120(1a) VS531120(1b) VS531120(1c)
     virtual void V74();                                             // +0x74
-    virtual void V78(int a1, int a2, float a3, void* a4, int a5, int a6); // +0x78
+    virtual void V78(int a1, int a2, float a3, void* a4, PTRINT a5, int a6); // +0x78
     VS531120(1f)
     VS531120(20) VS531120(21) VS531120(22)
     virtual void V8C(float v, char add, char clamp);                // +0x8C

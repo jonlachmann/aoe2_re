@@ -3,11 +3,12 @@
 // 0x424C20 (hr, where) is called by the comm object (its +0x1604, see
 // C_global_66451C.cpp / C_cluster_42AEE0.cpp) and the lobby (TLobbyHandler +0x1C).
 // The lobby still uses its T433550Node / T433550Rep views.
+#include "ptrint.h"
 #include "game/C_cluster_424BC0.hpp"
 #include "crt/win32_imports.hpp"
 
 MATCH_FUNC(0x424BC0)
-TDPlayErrorReporter* TDPlayErrorReporter::Init_424BC0(int v)
+TDPlayErrorReporter* TDPlayErrorReporter::Init_424BC0(PTRINT v)
 {
     hwnd_0 = v;
     lastError_4 = 0;
@@ -17,7 +18,7 @@ TDPlayErrorReporter* TDPlayErrorReporter::Init_424BC0(int v)
 #ifndef MATCHED_NATIVE
 // 0x424BE0 — post WM_USER (msg, param) to the window and log it.
 #include "globals.hpp"
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 typedef void (__cdecl *Log4Fn_424BE0)(int h, const char* s, int a, int b);
 MATCH_FUNC(0x424BE0)
 void TDPlayErrorReporter::Post_424BE0(int msg, int param)

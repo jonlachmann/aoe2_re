@@ -2,6 +2,7 @@
 // C_vt61C62C_61C62C.h holds all slots and lifted methods).
 // This TU carries the byte-verified methods.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -24,7 +25,7 @@ public:
 };
 class T402AF0Move {               // 0x44-byte action, ctor 0x4073F0 (vtable 0x61CD2C)
 public:
-    T402AF0Move(T402AF0Unit* u, float x, float y, float z, float range, int a6);
+    T402AF0Move(T402AF0Unit* u, float x, float y, float z, float range, PTRINT a6);
     char pad_00[0x44];
 };
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
@@ -39,7 +40,7 @@ public:
     virtual void U_30(); virtual void U_34();
     virtual float U_38(int a1, int a2, float a3);   // +0x38
     virtual void U_3C();
-    virtual void U_40(int a1);                      // +0x40
+    virtual void U_40(PTRINT a1);                      // +0x40
 };
 
 // Vtable view for 409AD0's target notifications (+0xCC/+0xD0 slots).
@@ -70,9 +71,9 @@ public:
     void M_402A40(unsigned char state);   // slot body (the slot is the base's)
     char Update_402AF0();         // slot +0x28
     int M_409A10();
-    void Remap_409CB0(int a, int b, int c);
+    void Remap_409CB0(PTRINT a, int b, int c);
 
     RGE_Action_Bird* D_403DC0(int flags);   // 0x403DC0 scalar deleting dtor
     RGE_Action_Bird* Init_402990(int a1, int a2);
-    RGE_Action_Bird* Init_4029C0(int a1, int a2, int a3, int a4, int a5);   // 0x4029C0 ctor body (type 0xA)
+    RGE_Action_Bird* Init_4029C0(int a1, PTRINT a2, int a3, int a4, int a5);   // 0x4029C0 ctor body (type 0xA)
 };

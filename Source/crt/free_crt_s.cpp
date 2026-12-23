@@ -2,6 +2,7 @@
 // CRT stubs match with their padding only in this order.
 // free_crt_s — size-optimized CRT leaves migrated from Source/simple.
 // CRT code at 0x5FE000+ is compiled with #pragma optimize("s", on).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -135,7 +136,7 @@ void* __cdecl fopen_5FCE01(const char* name, const char* mode)
 
 // 0x6032E5 — pop four bytes from an advancing stack cursor.
 MATCH_FUNC(0x6032E5)
-int __cdecl sub_6032E5(int* p)
+int __cdecl sub_6032E5(PTRINT* p)
 {
     *p += 4;
     return *(int*)(*p - 4);
@@ -179,14 +180,14 @@ void __cdecl sub_5FE2FA(void** a1, void** a2)
 // 0x6026DB — one-byte cursor: decrement +4, consume *+0 when available, else
 // refresh through 0x602730.
 LIBRARY_FUNC(0x6026DB)
-int __cdecl sub_6026DB(int a1)
+int __cdecl sub_6026DB(PTRINT a1)
 {
     int* p = (int*)a1;
     if (--*(int*)((char*)p + 4) < 0)
         return filbuf_602730(a1);
     unsigned char* q = *(unsigned char**)((char*)p);
     unsigned char c = *q;
-    *(int*)((char*)p) = (int)(q + 1);
+    *(int*)((char*)p) = (PTRINT)(q + 1);
     return c;
 }
 
@@ -239,7 +240,7 @@ int __cdecl mbsninc_5FD7A5(int a1, int a2)
 // 0x5FD0C8 — table lookup fallback for the 0x662160 gate; otherwise probe
 // the 0x661F54 pair table and mask bit 8.
 extern int g_mb_cur_max_662160;
-extern int g_pctype_661f54;
+extern PTRINT g_pctype_661f54;
 MATCH_FUNC(0x5FD0C8)
 int __cdecl sub_5FD0C8(int a1)
 {

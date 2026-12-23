@@ -4,18 +4,19 @@
 // Left in their files (boundary not settled by the evidence): 0x4378C0.
 
 // ---- from Source/game/C_cluster_437740.cpp
+#include "ptrint.h"
 #include "C_cluster_437740.hpp"
 #include <string.h>
 #include "globals.hpp"
-extern int g_last_pending_msg_66536c;              // 0x66536C last taken message buffer
-extern void __cdecl Hook_4378C0_V(int a1, ...);
+extern PTRINT g_last_pending_msg_66536c;              // 0x66536C last taken message buffer
+extern void __cdecl Hook_4378C0_V(PTRINT a1, ...);
 
 // 0x437520 — store a message in the next ring slot (+0x8EC wraps at count):
 // reset a live slot, copy the buffer, fill the row, bump the 8x4 tally at
 // +0x8FC and track its maximum (+0x980/+0x984/+0x988); +0 = slot used.
 
 class T4378C0Hook { public: void Hook_4378C0(); };
-extern int g_last_turn_msg_665368;              // 0x665368 last taken message buffer (by turn)
+extern PTRINT g_last_turn_msg_665368;              // 0x665368 last taken message buffer (by turn)
 
 // 36-byte record row (ctor 0x4373F0, dtor 0x4371D0); the _4371D0 suffix
 // names the dtor for match.py.
@@ -225,7 +226,7 @@ void TCommandQueue::FlushPlayer_437490(int key)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x437520)
-int TCommandQueue::Add_437520(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
+int TCommandQueue::Add_437520(int a1, PTRINT a2, int a3, int a4, unsigned char a5, int a6, int a7)
 {
     int idx = next_8ec;
     next_8ec = idx + 1;
@@ -246,7 +247,7 @@ int TCommandQueue::Add_437520(int a1, int a2, int a3, int a4, unsigned char a5, 
         r->data_c = 0;
     }
     R437490Row* r = &records[idx];
-    r->data_c = (void*)(int)operator new(a3 + 1);
+    r->data_c = (void*)(PTRINT)operator new(a3 + 1);
     if (r->data_c != 0)
         memcpy(r->data_c, (void*)a2, a3);
     records[idx].size_14 = a3;
@@ -306,13 +307,13 @@ int TCommandQueue::MarkRecord_437740(unsigned index)
 // 0x437760 — take the first pending row (count nonzero, state -1): return its
 // buffer (also kept in 0x66536C), its count through a1, and mark it.
 MATCH_FUNC(0x437760)
-int TCommandQueue::NextPending_437760(int* a1)
+PTRINT TCommandQueue::NextPending_437760(int* a1)
 {
     for (unsigned i = 0; i <= last_index_4; i++)
     {
         if (records[i].size_14 > 0 && records[i].state_1c == -1)
         {
-            g_last_pending_msg_66536c = (int)records[i].data_c;
+            g_last_pending_msg_66536c = (PTRINT)records[i].data_c;
             *a1 = records[i].size_14;
             MarkRecord_437740(i);
             return g_last_pending_msg_66536c;
@@ -326,7 +327,7 @@ int TCommandQueue::NextPending_437760(int* a1)
 // *a2 is nonzero), and mark it. Stale rows (older turn, t > 15) hit the
 // empty 0x4378C0 hook.
 MATCH_FUNC(0x4377C0)
-int TCommandQueue::NextForTurn_4377C0(unsigned int t, int* a2)
+PTRINT TCommandQueue::NextForTurn_4377C0(unsigned int t, int* a2)
 {
     unsigned int best = 0xffffffff;
     int found = -1;
@@ -347,7 +348,7 @@ int TCommandQueue::NextForTurn_4377C0(unsigned int t, int* a2)
         return 0;
     if (*a2)
         *a2 = records[found].size_14;
-    g_last_turn_msg_665368 = (int)records[found].data_c;
+    g_last_turn_msg_665368 = (PTRINT)records[found].data_c;
     MarkRecord_437740(found);
     return g_last_turn_msg_665368;
 }

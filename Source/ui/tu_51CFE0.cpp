@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt62694C.hpp"
 #include "globals.hpp"
 #include "crt/crt_callees.hpp"
@@ -17,7 +18,7 @@ public:
     virtual void Delete_00(int a1);
     B51CFE0(char* name);          // 0x4B9B30
     ~B51CFE0();                   // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void SetInt_4A39E0(int v);
     void SetF8_4A3410(int a, int b);
     int M_4A4830(void* parent, P51CFE0** out, char* text, int x, int y, int w, int h,
@@ -60,7 +61,7 @@ C_vt62694C_51CFE0::C_vt62694C_51CFE0(char* name, char* text, int a3, int a4, int
     text_7e4 = 0;
     for (int i = 0; i < 20; i++)
         rows_7e8[i] = 0;
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr_stms", 0xc3a5, 0)) {
         error_dc = 1;
         return;
@@ -111,7 +112,7 @@ C_vt62694C_51D140::C_vt62694C_51D140(char* name, char* text, char* pic, int picI
         rows_7e8[i] = 0;
     S4AGetBulk* cur = (S4AGetBulk*)g_panel_system_66ea48.GetCurrentPanel_49F620();
     if (pic == 0 && picId == -1) {
-        if (cur && (int)cur != (int)g_panel_system_66ea48.FindPanel_49F630("Achievements Screen")) {
+        if (cur && (PTRINT)cur != (PTRINT)g_panel_system_66ea48.FindPanel_49F630("Achievements Screen")) {
             strcpy(buf, cur->Get_4A3CB0());
             id = cur->Get_4A3CC0();
         } else {
@@ -130,7 +131,7 @@ C_vt62694C_51D140::C_vt62694C_51D140(char* name, char* text, char* pic, int picI
             id = 0xc384;
         }
     }
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, buf, id, 0)) {
         error_dc = 1;
         return;

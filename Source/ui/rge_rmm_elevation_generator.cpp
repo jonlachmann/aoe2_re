@@ -5,6 +5,7 @@
 // ---- from Source/ui/C_vt6236D0.cpp
 // RGE_RMM_Cliff_Generator — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "C_vt6236D0.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -31,7 +32,7 @@ struct S4C2610Map { void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned 
 // child through its virtual slot +4 (pumping the comm object first); 0 as
 // soon as one fails.
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 
 // 0x4BF9D0 — A* search on the byte state grid (+0x2C rows) from (a1,a2) to
@@ -83,7 +84,7 @@ typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 // (Caller 0x4C1487 passes a1=ecx_value, a2=esi, a3=esi+0x4798; the post-call
 // reload at [esp+0x18] is a3.)
 MATCH_FUNC(0x4C25B0)
-RGE_RMM_Elevation_Generator* RGE_RMM_Elevation_Generator::Init_4C25B0(int a1, int a2, int a3)
+RGE_RMM_Elevation_Generator* RGE_RMM_Elevation_Generator::Init_4C25B0(PTRINT a1, int a2, PTRINT a3)
 {
     this->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x623804;

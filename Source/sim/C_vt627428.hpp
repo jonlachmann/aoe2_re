@@ -4,6 +4,7 @@
 // at +0x08/+0x24 are generic pointers because two methods address different
 // subobjects there; each body casts to its own helper type.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/C_vt627844.hpp"
@@ -36,7 +37,7 @@ public:
     char f_1b6[2];  // +0x1B6 aka p1b6
     void* actions_1B8;              // +0x1B8 action list (0x52E380)
     class T406170* action_list_1bc;     // +0x1BC
-    int field_1C0;                // +0x1C0
+    PTRINT field_1C0;                // +0x1C0
     TRIBE_Building_Object* host_1c4;        // +0x1C4 host building of an annex (saved as id + 1, resolved after load); footprint blocked
     int* table[4];                // +0x1C8
     char pad_1D8[0x1DC - 0x1D8];

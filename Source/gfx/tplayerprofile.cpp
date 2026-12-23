@@ -5,6 +5,7 @@
 // ---- from Source/gfx/T463320.cpp
 // TPlayerProfile — player profile record (methods 0x463320..0x464610), moved out
 // of free_gfx.cpp. Layout and notes: gfx/T463320.hpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -16,8 +17,8 @@
 // "1.04" tags at 0x652A64/0x652A5C/0x652A54; older data gets defaults.
 // sub_4BE980 = read(fd, buf, size), cdecl.
 extern void __cdecl sub_4BE980(int fd, void* buf, int size);
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-extern int g_debug_log_669558;
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
+extern PTRINT g_debug_log_669558;
 extern int g_ver_1_04_652a54;   // "1.04"
 extern int g_ver_1_03_652a5c;   // "1.03"
 extern int g_ver_1_02_652a64;   // "1.02"
@@ -381,7 +382,7 @@ void TPlayerProfile::Save_463DF0(int fd)
 // 0x464240 — store the two forwarded args at +0x110/+0x114 and pass them to
 // every record in the items table.
 MATCH_FUNC(0x464240)
-void TPlayerProfile::SetCampaigns_464240(int a1, int a2)
+void TPlayerProfile::SetCampaigns_464240(PTRINT a1, int a2)
 {
     campaign_count_110 = a2;
     campaigns_114 = a1;
@@ -477,7 +478,7 @@ char TPlayerProfile::SelectScenario_4644C0(int a1, int a2)
 }
 
 MATCH_FUNC(0x464500)
-int TPlayerProfile::ScenarioNames_464500(int a1, int a2)
+int TPlayerProfile::ScenarioNames_464500(PTRINT a1, PTRINT a2)
 {
     int i = selected_100;
     if (i > -1)
@@ -520,7 +521,7 @@ int TPlayerProfile::OpenScenario_464580()
 MATCH_FUNC(0x4645A0)
 void TPlayerProfile::Other_4645A0()
 {
-    g_game_6645c4->ReadSettings_5BAC30((int)slot_134);
+    g_game_6645c4->ReadSettings_5BAC30((PTRINT)slot_134);
     field_11c = g_game_6645c4->Get9B3_4219F0();
     field_120 = g_game_6645c4->Get9BE_4219E0();
     for (int i = 0; i < 9; i++)
@@ -542,7 +543,7 @@ void TPlayerProfile::Other_464610()
 {
     unsigned char a = g_game_6645c4->Get_5BB140();
     unsigned char b = g_game_6645c4->Get_5BB150();
-    g_game_6645c4->M_5BAB10((int)slot_134);
+    g_game_6645c4->M_5BAB10((PTRINT)slot_134);
     g_game_6645c4->SetByte_5BB1E0(a);
     g_game_6645c4->SetByte_5BB1F0(b);
     g_game_6645c4->Set9B3_421B90(field_11c);
@@ -561,7 +562,7 @@ void TPlayerProfile::Other_464610()
 MATCH_FUNC(0x4646D0)
 void TPlayerProfile::Other_4646D0()
 {
-    g_game_6645c4->ReadSettings_5BAC30((int)slot_138);
+    g_game_6645c4->ReadSettings_5BAC30((PTRINT)slot_138);
     field_124 = g_game_6645c4->Get9BE_4219E0();
     b_13d = g_game_6645c4->GetCA_421D60();
     b_13e = g_game_6645c4->GetC9_421D50();
@@ -577,7 +578,7 @@ void TPlayerProfile::M_464720()
 {
     unsigned char a = g_game_6645c4->Get_5BB140();
     unsigned char b = g_game_6645c4->Get_5BB150();
-    g_game_6645c4->M_5BAB10((int)slot_138);
+    g_game_6645c4->M_5BAB10((PTRINT)slot_138);
     g_game_6645c4->SetByte_5BB1E0(a);
     g_game_6645c4->SetByte_5BB1F0(b);
     g_game_6645c4->Set9BE_421C20(field_124);

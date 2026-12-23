@@ -3,6 +3,7 @@
 // This TU carries the 5 byte-verified methods. The 0x4ADF90 entry point is an
 // original __stdcall out-parameter helper, so it stays a static member.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "matched_mem.h"
@@ -102,7 +103,7 @@ public:
     void SweepDead_49A6A0();
     void M_49A670();
     void Save_49A610(int stream);
-    S622368Unit* Find_49A920(int type, float a, float b, int c, int d, int e);
+    S622368Unit* Find_49A920(int type, float a, float b, int c, int d, PTRINT e);
 };
 // Selection entry at +0x1A8 (4ADEF0): the unit-selection list (max 40).
 struct S622368Slot {
@@ -250,11 +251,11 @@ public:
     virtual void Notify_4AD150(short id, short cls, int a, short b);                 // +0x09C (TRIBE 5A3500 M_5A3500)
     virtual void RetypeAll_4AD2E0(short a1, short a2);                                       // +0x0A0 (TRIBE 5A3580 RetypeAll_5A3580) table/list notify
     virtual RGE_Static_Object* Make_4AD4F0(int id, float x, float y, float z, int d);                     // +0x0A4 (TRIBE 59E600 Make_59E600)
-    virtual bool GetSelected_4ADD70(int* outArr, short* outCount, short a3, short a4, short a5, short a6, char a7, char a8); // +0x0A8
+    virtual bool GetSelected_4ADD70(PTRINT* outArr, short* outCount, short a3, short a4, short a5, short a6, char a7, char a8); // +0x0A8
     virtual void Slot_0AC();                                                         // +0x0AC 4378C0 M_4378C0 (shared stub); TRIBE 5A2640 Flags_5A2640
     virtual int Slot_0B0(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help); // +0x0B0 4ADF90 M_4ADF90 (static __stdcall M_4ADF90 below: same stack frame, ignores ecx); TRIBE 5A2800 GetHelp_5A2800
     virtual bool CmdMove_4ADFB0(int a1, int a2, int a3);                             // +0x0B4
-    virtual bool CmdWork_4AE030(int a1, int a2, int a3);                             // +0x0B8
+    virtual bool CmdWork_4AE030(PTRINT a1, int a2, int a3);                             // +0x0B8
     virtual bool CmdOrder_4AE130(int a1, int a2, int a3);                            // +0x0BC (TRIBE 59EC80 Build_59EC80)
     virtual bool CmdOrder_4AE1C0(int a1, int a2, int a3, int a4);                    // +0x0C0
     virtual bool CmdStop_4AE200();                                                   // +0x0C4
@@ -283,7 +284,7 @@ public:
     virtual void Slot_120(int a1, int a2);                                           // +0x120 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A1CF0 Track_5A1CF0
     virtual int Slot_124(int a);                                                     // +0x124 407B80 M_407B80 (shared stub); TRIBE 5A1CD0 M_5A1CD0
     virtual void Slot_128(void* f, int detail);                                      // +0x128 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A1FC0 Dump_5A1FC0
-    virtual void NewScore_4AE9A0(int a1, int a2, int a3);                            // +0x12C (TRIBE 5A2340 New84_5A2340)
+    virtual void NewScore_4AE9A0(int a1, PTRINT a2, int a3);                            // +0x12C (TRIBE 5A2340 New84_5A2340)
     virtual void NewScore_4AEA10();                                                  // +0x130 (TRIBE 5A23B0 New84_5A23B0)
     virtual void Slot_134(int a1);                                                   // +0x134 407C50 M_407C50 (shared stub); TRIBE 5A5190 Inc_5A5190
     virtual void Slot_138(int a1);                                                   // +0x138 407C50 M_407C50 (shared stub); TRIBE 5A51E0 Dec_5A51E0
@@ -358,8 +359,8 @@ public:
     float scroll_time_18c;              // +0x18C, duration
     float scroll_elapsed_190;              // +0x190, elapsed
     short field_194[7];           // +0x194, seven -1 sentinels
-    int selected_1a4;             // +0x1A4 current selected object (0x4AD680)
-    int sel_list_1a8[40];         // +0x1A8 selected objects (max 40)
+    PTRINT selected_1a4;             // +0x1A4 current selected object (0x4AD680)
+    PTRINT sel_list_1a8[40];         // +0x1A8 selected objects (max 40)
     int field_248;                // +0x248
     int sel_count_24c;            // +0x24C selection count
     char field_250[0x7f];         // +0x250
@@ -426,7 +427,7 @@ public:
     void Inc_4AB240();
     int Reset_4ADF40();           // 0x4ADF40 field_194[0..3] = -1
     int Select_4AD970(int id);    // 0x4AD970 assign a control group
-    void LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b);
+    void LoadRec_4ABBD0(int fd, short i, unsigned char kind, PTRINT a, PTRINT b);
     // 0x4ACB80..0x4AD440 (bodies in ui/S4ACC60.cpp, was the S4ACC60 view)
     void SetOne_4ACB80();
     void M_4ACBC0();              // defeat check / per-player slot reset
@@ -458,7 +459,7 @@ public:
     virtual void V46();           // +0xB8
     virtual void V47();           // +0xBC
     virtual void s480(); virtual void s490();
-    virtual S622368Act2* V50(int a1, int a2, int a3, int a4);  // +0xC8
+    virtual S622368Act2* V50(PTRINT a1, int a2, int a3, int a4);  // +0xC8
 #define FILLVT(n) virtual void f##n##_();
     FILLVT(51) FILLVT(52) FILLVT(53)
     virtual bool Order_D8(int a, int b);  // +0xD8 -> 0x4AE350

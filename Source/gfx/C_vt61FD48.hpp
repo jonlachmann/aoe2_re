@@ -2,6 +2,7 @@
 // player rows (+0x8D0 player ids, +0x844/+0x864 per-row check boxes) and the
 // civ icon shape at +0x8C8; message edit line +0x8A4 (the "Send Message Dialog").
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt622060.hpp"
@@ -11,7 +12,7 @@
 
 class T44EBB0Shape {
 public:
-    void Draw_51EFF0(void* area, int x, int y, int a4, int a5);
+    void Draw_51EFF0(void* area, int x, PTRINT y, int a4, int a5);
 };
 class T44EB40Check {
 public:

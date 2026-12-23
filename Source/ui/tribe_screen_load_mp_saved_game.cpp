@@ -5,6 +5,7 @@
 // ---- from Source/ui/C_vt62551C.cpp
 // TRIBE_Screen_Load_MP_Saved_Game — panel_ez screen with vtable 0x62551C (87 slots). Deleting dtor
 // 0x4F2980 (slot 0) runs the dtor body 0x4F29A0.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt62551C.hpp"
@@ -23,7 +24,7 @@ class TScr4F25D0 {               // local view kept: real screen base ctor/dtor 
 public:
     TScr4F25D0(char* name);
     ~TScr4F25D0();
-    int M_4B9B60(int dd, char* name, int id, int a4);
+    int M_4B9B60(PTRINT dd, char* name, int id, int a4);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
@@ -31,7 +32,7 @@ public:
     int M_4A4570(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
-    int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    int M_4A3D40(void* parent, void* out, int a3, int a4, PTRINT a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
@@ -43,7 +44,7 @@ class C_vt62551C_4F25D0 : public TScr4F25D0 {
 public:
     C_vt62551C_4F25D0();
     void Fill_4F30F0();
-    void Show_4F2A70(int name);
+    void Show_4F2A70(PTRINT name);
     TPanel* panel_7e4;            // +0x7E4 title
     TPanel* panel_7e8;            // +0x7E8 caption
     TPanel* panel_7ec;            // +0x7EC caption
@@ -194,7 +195,7 @@ C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game
     panel_7ec = 0;
     if (g_game_6645c4->gameMode_1D8 == 2)
         g_game_6645c4->M_421A50();
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         error_dc = 1;
         return;
@@ -283,7 +284,7 @@ C_vt62551C_4F29A0::~C_vt62551C_4F29A0()
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy, strcat)
 MATCH_FUNC(0x4F2A70)
-void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
+void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(PTRINT name)
 {
     int first;
     int i;
@@ -295,11 +296,11 @@ void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
     player_list_7f4->Clear_4BD5E0();
     if (g_saved_game_list_66450c->Load_439C90((R439840Hdr*)&hdr, (char*)name) && hdr.field_14 && hdr.field_18) {
         ((Sprintf4F2A70b)sub_5FCE14)(line, GetString_4A2180(0x264a), hdr.text_120);
-        player_list_7f4->AddLine_4BCF90((int)line, 0, 0);
+        player_list_7f4->AddLine_4BCF90((PTRINT)line, 0, 0);
         ((Sprintf4F2A70b)sub_5FCE14)(line, GetString_4A2180(0x264b), hdr.text_314);
-        player_list_7f4->AddLine_4BCF90((int)line, 0, 0);
+        player_list_7f4->AddLine_4BCF90((PTRINT)line, 0, 0);
         ((Sprintf4F2A70b)sub_5FCE14)(line, GetString_4A2180(0x264c), hdr.text_508);
-        player_list_7f4->AddLine_4BCF90((int)line, 0, 0);
+        player_list_7f4->AddLine_4BCF90((PTRINT)line, 0, 0);
         ((Sprintf4F2A70a)sub_5FCE14)(line, GetString_4A2180(0x264d));
         if (hdr.field_dfc)
             strcat(line, GetString_4A2180(0x264e));
@@ -309,7 +310,7 @@ void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
             strcat(line, GetString_4A2180(0x2651));
         else if (hdr.field_e04)
             strcat(line, GetString_4A2180(0x264f));
-        player_list_7f4->AddLine_4BCF90((int)line, 0, 0);
+        player_list_7f4->AddLine_4BCF90((PTRINT)line, 0, 0);
         if (hdr.field_c04) {
             ((Sprintf4F2A70b)sub_5FCE14)(line, GetString_4A2180(0x2f58), hdr.text_c08);
         } else {
@@ -349,8 +350,8 @@ void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
                 ((Sprintf4F2A70b)sub_5FCE14)(line, GetString_4A2180(0x2653), size);
             }
         }
-        player_list_7f4->AddLine_4BCF90((int)line, 0, 0);
-        player_list_7f4->AddLine_4BCF90((int)g_str_empty_662BE0, 0, 0);
+        player_list_7f4->AddLine_4BCF90((PTRINT)line, 0, 0);
+        player_list_7f4->AddLine_4BCF90((PTRINT)g_str_empty_662BE0, 0, 0);
         ((Sprintf4F2A70a)sub_5FCE14)(line, GetString_4A2180(0x2654));
         first = 1;
         for (i = 0; i < 5; i++) {
@@ -362,7 +363,7 @@ void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
                 strcat(line, hdr.players[i].name_10);
             }
         }
-        player_list_7f4->AddLine_4BCF90((int)line, 0, 0);
+        player_list_7f4->AddLine_4BCF90((PTRINT)line, 0, 0);
         ((Sprintf4F2A70a)sub_5FCE14)(line, GetString_4A2180(0x2654));
         first = 1;
         int any = 0;
@@ -377,7 +378,7 @@ void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
             }
         }
         if (any)
-            player_list_7f4->AddLine_4BCF90((int)line, 0, 0);
+            player_list_7f4->AddLine_4BCF90((PTRINT)line, 0, 0);
     } else {
         ((C_cluster_4BCFE0*)player_list_7f4)->AppendLineId_4BCFE0(0x2655, 0);
     }
@@ -396,7 +397,7 @@ void TRIBE_Screen_Load_MP_Saved_Game::Fill_4F30F0()
         g_saved_game_list_66450c->Default_439410(&hdr);
         int ok = g_saved_game_list_66450c->Load_439C90(&hdr, name);
         if (hdr.field_14 && hdr.valid_18 && ok)
-            list_7f0->AddLine_4BCF90((int)name, i, 0);
+            list_7f0->AddLine_4BCF90((PTRINT)name, i, 0);
     }
 }
 

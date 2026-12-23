@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_cluster_473C10.cpp
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -18,7 +19,7 @@
 // 0x597CE0.
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
 typedef int (__cdecl* TMasterScanF1)(void* f, char* fmt, float* a);
 typedef int (__cdecl* TMasterScan8)(void* f, char* fmt, short*, short*, float*, short*, short*, short*, float*, short*);
@@ -283,7 +284,7 @@ TMasterRead50_474E00::TMasterRead50_474E00(void* f, int a2, int a3, int a4, int 
 #ifndef MATCHED_NATIVE
 // 0x474E80 — type-50 table-load ctor (vtable 0x620E50).
 MATCH_FUNC(0x474E80)
-TMasterTbl50_474E80::TMasterTbl50_474E80(int fd, void** tbl, int a3, int a4, int ld)
+TMasterTbl50_474E80::TMasterTbl50_474E80(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase40(fd, tbl, a3, a4)
 {
     *(int*)this = 0x620e50;
@@ -430,7 +431,7 @@ int RGE_Master_Combat_Object::Load_4750D0(int fd, RGE_Sprite** tbl2, RGE_Sound**
 // scalars, then the armour (+0x124) and attack (+0x12c) pair lists, then the
 // derived +0x15c/+0x15e maxima as in 0x4750D0.
 MATCH_FUNC(0x475450)
-int RGE_Master_Combat_Object::Read_475450(void* f, int a2, int a3, int a4)
+int RGE_Master_Combat_Object::Read_475450(void* f, PTRINT a2, PTRINT a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short s, c120, c148, c14a, c13c;
@@ -499,7 +500,7 @@ int RGE_Master_Combat_Object::Read_475450(void* f, int a2, int a3, int a4)
 // fields from the same-id record in tbl (if any), then read the attack/armour
 // arrays and the overrides from fd.
 MATCH_FUNC(0x475720)
-int RGE_Master_Combat_Object::Load_475720(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Combat_Object::Load_475720(int fd, void** tbl, PTRINT a3, PTRINT a4)
 {
 #ifndef MATCHED_NATIVE
     Load_474160(fd, tbl, a3, a4);

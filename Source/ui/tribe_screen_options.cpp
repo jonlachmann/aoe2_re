@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_TRIBE_Screen_Options.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
+#include "ptrint.h"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
@@ -31,15 +32,15 @@ public:
     virtual void Delete_00(int a1);
     B503350(char* name);          // 0x4B9B30
     ~B503350();                   // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void SetF8_4A3410(int a, int b);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     int M_4A4570(void* parent, TPanel** out, int id, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A3D40(void* parent, TPanel** out, int id, int a4, int x, int y, int w,
+    int M_4A3D40(void* parent, TPanel** out, int id, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
-    int M_4A3DE0(void* parent, TPanel** out, char* text, int a4, int x, int y, int w,
+    int M_4A3DE0(void* parent, TPanel** out, char* text, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
     int M_4A4830(void* parent, TPanel** out, char* text, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
@@ -204,7 +205,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
 #include "ui/T4A5920Ctl.hpp"
 
-extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(PTRINT dc, PTRINT obj);
 
 // Text child at +0x828 of the options screen (pnl_txt layout: +0x100/+0x104
 // shorts, +0x108 font; 0x4BCBC0 measures the text into a rect).
@@ -216,9 +217,9 @@ public:
     short pad_102;
     short curLine_104;              // +0x104
     short pad_106;
-    int font_108;                // +0x108 font
-    int GetFont() { return font_108; }
-    void MeasureRow_4BCBC0(int dc, short a2, short a3, int* rect, int a5, int a6);
+    PTRINT font_108;                // +0x108 font
+    PTRINT GetFont() { return font_108; }
+    void MeasureRow_4BCBC0(PTRINT dc, short a2, short a3, int* rect, PTRINT a5, int a6);
 };
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
@@ -265,7 +266,7 @@ public:
     unsigned last_844;            // +0x844
     unsigned interval_848;        // +0x848
 
-    int M_4A23E0(T5038A0Dd* dd, int a2, char* name, int id, int a5, int x, int y,
+    int M_4A23E0(T5038A0Dd* dd, PTRINT a2, char* name, int id, int a5, int x, int y,
                  int w, int h, int a10);
     void M_4A1E50(int a1, short a2);
 };
@@ -388,7 +389,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     caret_840 = 0;
     last_844 = 0;
     interval_848 = GetCaretBlinkTime();
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr6", 0xc3a4, 1)) {
         error_dc = 1;
         return;
@@ -502,7 +503,7 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
         return;
     }
     M_4A1E50(1, 0);
-    g_panel_system_66ea48.SetFocusPanel_49F850((int)this);
+    g_panel_system_66ea48.SetFocusPanel_49F850((PTRINT)this);
     SetF8_4A3410(width_14, field_18);
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
@@ -649,7 +650,7 @@ void TRIBE_Screen_Options::Draw_503FE0()
     if (render_area_20 && visible_70 && active_6c && waitingForKey_7e8 == 1 && caretOn_840)
     {
         BeginDraw_28(0);
-        int dc = render_area_20->GetDC_45FE50("TRIBE_Screen_Options::draw");
+        PTRINT dc = render_area_20->GetDC_45FE50("TRIBE_Screen_Options::draw");
         if (dc)
         {
             int old = SelectObject(dc, ((T503FE0Txt*)keyList_828)->GetFont());
@@ -739,7 +740,7 @@ int TRIBE_Screen_Options::Notify_504110(TPanel* who, int code, int id1, int id2)
                 hotkeys_83c->SetHotkey_472EF0(row, r, 0, 0, 0, 0, -1);
                 if (line != -1)
                     keyList_828->ReplaceLine_4BD2B0(
-                        line, (int)keyList_828->GetLineText_11C(line), (int)"???", nv);
+                        line, (PTRINT)keyList_828->GetLineText_11C(line), (PTRINT)"???", nv);
                 if (reactivatePanel_830)
                     reactivatePanel_830->SetActive_14(1);
             }
@@ -787,9 +788,9 @@ void TRIBE_Screen_Options::FillKeys_504560(int group)
             }
             int line = Lst504560(keyList_828)->FindValue_4BD400(v);
             if (line < 0)
-                Lst504560(keyList_828)->AppendLine_4BCFB0((int)name, (int)buf, v);
+                Lst504560(keyList_828)->AppendLine_4BCFB0((PTRINT)name, (PTRINT)buf, v);
             else
-                Lst504560(keyList_828)->ReplaceLine_4BD2B0(line, (int)name, (int)buf, v);
+                Lst504560(keyList_828)->ReplaceLine_4BD2B0(line, (PTRINT)name, (PTRINT)buf, v);
         }
     }
     Lst504560(keyList_828)->SetCurLine_4BCEB0(sel);
@@ -806,7 +807,7 @@ void TRIBE_Screen_Options::FillGroups_504720()
     groupList_81c->Clear_4BD5E0();
     for (int i = 0; i < n; i++) {
         hotkeys_83c->Name_473140(i, buf);
-        groupList_81c->AppendLine_4BCFB0((int)buf, (int)"", i);
+        groupList_81c->AppendLine_4BCFB0((PTRINT)buf, (PTRINT)"", i);
     }
     rebinding_834 = 0;
 }
@@ -944,8 +945,8 @@ void TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
             hotkeys_83c->SetHotkey_472EF0(hrow, r, 0, 0, 0, 0, -1);
             if (line != -1)
                 Lst5049E0(keyList_828)->ReplaceLine_4BD2B0(
-                    line, (int)Lst5049E0(keyList_828)->GetLineText_11C(line),
-                    (int)"???", v);
+                    line, (PTRINT)Lst5049E0(keyList_828)->GetLineText_11C(line),
+                    (PTRINT)"???", v);
             if (reactivatePanel_830)
                 reactivatePanel_830->SetActive_14(1);
         }
@@ -954,7 +955,7 @@ void TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
         strcpy(buf, g_game_6645c4->Name_5BCAD0(key, ctrl, a3, shift));
         Lst5049E0(keyList_828)->ReplaceLine_4BD2B0(Lst5049E0(keyList_828)->GetSelection_4BD3E0(),
                                        Lst5049E0(keyList_828)->GetCurLineValue_4BD490(),
-                                       (int)buf,
+                                       (PTRINT)buf,
                                        Lst5049E0(keyList_828)->GetSelectedValue_4BD5A0());
         waitingForKey_7e8 = 0;
         SetRedraw_20(1);
@@ -1002,7 +1003,7 @@ int TRIBE_Screen_Options::Key_504BB0(int key, int a5, int alt, int ctrl, int shi
             line = keyList_828->FindValue_4BD400(v);
             hotkeys_83c->SetHotkey_472EF0(hrow, r, 0, 0, 0, 0, -1);
             if (line != -1)
-                keyList_828->ReplaceLine_4BD2B0(line, (int)keyList_828->GetLineText_11C(line), (int)"???", v);
+                keyList_828->ReplaceLine_4BD2B0(line, (PTRINT)keyList_828->GetLineText_11C(line), (PTRINT)"???", v);
             if (reactivatePanel_830) {
                 reactivatePanel_830->SetActive_14(1);
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
@@ -1011,7 +1012,7 @@ int TRIBE_Screen_Options::Key_504BB0(int key, int a5, int alt, int ctrl, int shi
         hotkeys_83c->SetHotkey_472EF0(row, col, key, ctrl, alt, shift, -1);
         g_game_6645c4->Hook_421E60();
         keyList_828->ReplaceLine_4BD2B0(keyList_828->GetSelection_4BD3E0(), keyList_828->GetCurLineValue_4BD490(),
-                                          (int)buf, keyList_828->GetSelectedValue_4BD5A0());
+                                          (PTRINT)buf, keyList_828->GetSelectedValue_4BD5A0());
         waitingForKey_7e8 = 0;
         SetRedraw_20(1);
         return -1;

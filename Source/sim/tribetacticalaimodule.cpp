@@ -6,6 +6,7 @@
 // ---- from Source/sim/C_vt629C5C.cpp
 // TribeTacticalAIModule — tactical AI module (vtable 0x629C5C). Methods in address order;
 // the unit-group class itself lives in sim/C_vt629C38.cpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -463,7 +464,7 @@ public:
 };
 
 // 0x573F60 — save the module state to fd (mirror of the 0x571B70 load ctor).
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);    // write
 
 static inline void SetGroupTile(T629C5CGroup* g, float x, float y, float z)
 {
@@ -3002,7 +3003,7 @@ void TribeTacticalAIModule::Groups_5787C0()
                 p.x = s->x_8;
                 p.y = s->y_9;
                 p.z = s->z_a;
-                if (!o->Path_48D790(p, 1.0f, s->id_0, (int)&hit, -1, -1, 0)) {
+                if (!o->Path_48D790(p, 1.0f, s->id_0, (PTRINT)&hit, -1, -1, 0)) {
                     SetSub_5787C0(g, 1);
                     g = g->next_38;
                     continue;
@@ -3115,7 +3116,7 @@ void TribeTacticalAIModule::Groups_5787C0()
                     p.x = s->x_8;
                     p.y = s->y_9;
                     p.z = s->z_a;
-                    if (!((RGE_Static_Object*)o)->Path_48D790(p, 1.0f, s->id_0, (int)&hit, -1, -1, 0)) {
+                    if (!((RGE_Static_Object*)o)->Path_48D790(p, 1.0f, s->id_0, (PTRINT)&hit, -1, -1, 0)) {
                         SetSub_5787C0(g, 1);
                     } else {
                         SetTarget_5787C0(g, s->id_0);

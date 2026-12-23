@@ -1,5 +1,6 @@
 // TRIBE_Screen_Campaign_Game — panel_ez screen with vtable 0x624AF4 (87 slots). Deleting dtor
 // 0x4E8860 (slot 0) runs the dtor body 0x4E8940.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt624AF4.hpp"
@@ -45,14 +46,14 @@ class TScr4E8620 {               // local view kept: real screen base ctor/dtor 
 public:
     TScr4E8620(char* name);
     ~TScr4E8620();
-    int M_4B9B60(int dd, char* name, int id, int a4);
+    int M_4B9B60(PTRINT dd, char* name, int id, int a4);
     void SetupShadowArea_4A2D50(int force);
     void SetF8_4A3410(int a, int b);
     int M_4A4570(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     int M_4A4830(void* parent, void* out, char* text, int a4, int a5, int a6, int a7, int a8,
                  int a9, int a10, int a11);
-    int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    int M_4A3D40(void* parent, void* out, int a3, int a4, PTRINT a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     void SetInt_4A6500(void* list);
     void SetInt_4A6510(int v);
@@ -163,7 +164,7 @@ C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
     g_game_6645c4->M_421A50();
     Init_4E8880();
     M_4E8C40();
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "cam", 0xc45b, 1)) {
         error_dc = 1;
         return;
@@ -401,14 +402,14 @@ void TRIBE_Screen_Campaign_Game::M_4E8EA0()
         free_5F90B0(names[i]);
     free_5F90B0(names);
     int* font = (int*)g_game_6645c4->Font_41F6A0(6);
-    int pal = g_game_6645c4->Sound_41F6E0(0);
+    PTRINT pal = g_game_6645c4->Sound_41F6E0(0);
     Set_4A64F0();
     for (j = 0; j < 8; j++)
     {
         if (a_830[j] != -1)
         {
-            panel_button_810[j] = (TPanel*)new TRIBE_Panel_Button((int)render_area_20, (int)this, pal, font[0], font[1],
-                                                  font[2], (int)bg_pic_208);
+            panel_button_810[j] = (TPanel*)new TRIBE_Panel_Button((PTRINT)render_area_20, (PTRINT)this, pal, font[0], font[1],
+                                                  font[2], (PTRINT)bg_pic_208);
             if (panel_button_810[j])
             {
                 panel_button_810[j]->SetFixedPos_1C(a_830[j], a_850[j], a_870[j], a_890[j]);

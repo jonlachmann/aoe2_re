@@ -1,6 +1,7 @@
 // T577890Slot.hpp: TU-local records the files sim/tribetacticalaimodule.cpp, sim/tribetacticalaimodule_5795F0.cpp, sim/tribetacticalaimodule_580B60.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 #ifndef MATCHED_NATIVE
 class T577890Slot {
@@ -12,6 +13,6 @@ public:
     S577890(70) S577890(71) S577890(72) S577890(73) S577890(74) S577890(75) S577890(76)
 #undef S577890x8
 #undef S577890
-    virtual char Stance_FC(int owner);                                              // +0xFC
+    virtual char Stance_FC(PTRINT owner);                                              // +0xFC
 };
 #endif

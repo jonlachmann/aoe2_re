@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt625DA4.hpp"
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
@@ -25,7 +26,7 @@ public:
     virtual void Delete_00(int a1);
     B500940(char* name);          // 0x4B9B30
     ~B500940();                   // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     int M_4A3760(char* name, int a2);
     int M_4A3430(char* name, int a2);
     void SetF8_4A3410(int a, int b);
@@ -182,7 +183,7 @@ struct T501B10Node {
 // multimedia screen (0xB90 bytes, ctor 0x501120) and show it.
 class T501EB0Scr {
 public:
-    T501EB0Scr(int a1);           // 0x501120
+    T501EB0Scr(PTRINT a1);           // 0x501120
     char pad_00[0xb90];
 };
 
@@ -290,7 +291,7 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
         close_5FDA2B(fd);
         ((SpSI_500940)sub_5FCE14)(path, "%smedia\\backgrd%d", CFG_500940, a);
     }
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, path, -1, 1))
         goto fail;
     M_4A3760(path, -1);
@@ -437,7 +438,7 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
         close_5FDA2B(fd);
         ((SpSS_500940)sub_5FCE14)(path, "%smedia\\%s", CFG_500940, name);
     }
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, path, -1, 1)) {
         error_dc = 1;
         return;
@@ -676,7 +677,7 @@ void TRIBE_Screen_Multimedia::Step_501B10()
                 TSound_Driver* snd = g_game_6645c4->soundManager_90;
                 if (snd) {
                     sub_5FCE14(path, "campaign\\%s", n->d->name_28);
-                    int h = snd->LoadEx_521090((int)path, 0, 0, 6);
+                    int h = snd->LoadEx_521090((PTRINT)path, 0, 0, 6);
                     if (h != -1) {
                         n->d->state_08 = 2;
                         n->d->sound_30 = h;

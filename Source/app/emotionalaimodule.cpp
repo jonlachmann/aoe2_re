@@ -1,4 +1,5 @@
 // EmotionalAIModule — "Emotional AI" module (0x40D370..0x40D690).
+#include "ptrint.h"
 #include "C_vt61D4A0.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -76,7 +77,7 @@ void EmotionalAIModule::Dtor_40D640()
 }
 
 // 0x40D660 — slot +0x3C: write the six emotion levels.
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
 MATCH_FUNC(0x40D660)
 int EmotionalAIModule::Save_40D660(int fd)
 {

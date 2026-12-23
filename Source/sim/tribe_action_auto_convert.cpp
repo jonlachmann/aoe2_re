@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_cluster_53D4A0.cpp, Source/sim/C_vt6280B4.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt6280B4.cpp
+#include "ptrint.h"
 #include "sim/C_vt628448.hpp"
 #include "globals.hpp"
 #include "game/C_cluster_422A40.hpp"
@@ -18,10 +19,10 @@ extern char g_vt_6280B4;
 #ifndef MATCHED_NATIVE
 class T53CC90Action {
 public:
-    T53CC90Action(int unit, int a2);
+    T53CC90Action(PTRINT unit, int a2);
     ~T53CC90Action();
     virtual void V0();
-    void Hook_409AD0(int target);
+    void Hook_409AD0(PTRINT target);
     short code_04;                // +0x04
     char pad_06[0x30 - 0x06];
     int type_30;                  // +0x30
@@ -239,7 +240,7 @@ void TRIBE_Action_Auto_Convert::SetState_53CD90(unsigned char s)
     case 4:
     {
         subActions_34->Clear_4058C0();
-        T53CD90Action4* a = new T53CD90Action4(((RGE_Static_Object*)actor_08), targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
+        T53CD90Action4* a = new T53CD90Action4(((RGE_Static_Object*)actor_08), targetX_20, targetY_24, targetZ_28, 0, ((PTRINT)task_30->moveGfx_34));
         if (a)
         {
             subActions_34->Prepend_405F00(a);
@@ -261,7 +262,7 @@ void TRIBE_Action_Auto_Convert::SetState_53CD90(unsigned char s)
         targetZ_28 = target_10->world_z_40;
         if (actor_08->master_08->id_10 == 0x252 && target_10->master_08->type_04 == 0x50)
             range = 1.0f;
-        T53CD90Action5* a = new T53CD90Action5(((RGE_Static_Object*)actor_08), target_10, range, ((int)task_30->moveGfx_34));
+        T53CD90Action5* a = new T53CD90Action5(((RGE_Static_Object*)actor_08), target_10, range, ((PTRINT)task_30->moveGfx_34));
         if (a)
         {
             subActions_34->Prepend_405F00(a);
@@ -461,7 +462,7 @@ int TRIBE_Action_Auto_Convert::PickEnemy_53D0E0()
 }
 
 MATCH_FUNC(0x53D4A0)
-void C_cluster_53D4A0::M_53D4A0(int a1)
+void C_cluster_53D4A0::M_53D4A0(PTRINT a1)
 {
     NotifyNearby_53D4C0((T53Obj*)this->field_08, (TRIBE_Player*)a1, 1);
 }

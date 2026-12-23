@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/game/C_global_6645C4.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/game/C_global_6645C4.cpp
+#include "ptrint.h"
 #include "C_global_6645C4.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -133,8 +134,8 @@ char THotkeyTable::Name_473140(int i, char* out)
 MATCH_FUNC(0x4731E0)
 int THotkeyTable::Get_4731E0(int a2)
 {
-    int v2;
-    if (a2 >= 0 && a2 < this->rowCount_8 && (v2 = (int)this->rowCap_10) != 0)
+    PTRINT v2;
+    if (a2 >= 0 && a2 < this->rowCount_8 && (v2 = (PTRINT)this->rowCap_10) != 0)
         return *(int*)(v2 + 4 * a2);
     else
         return 0;

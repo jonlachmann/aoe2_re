@@ -1,6 +1,7 @@
 // RGE_RMM_Land_Generator — vtable class 0x62388C (anchor 0x4C25F0): constructor copies a
 // 0x50E-dword block into +0x38, or clears the +0x1454/+0x1458 tail.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -43,7 +44,7 @@ public:
     unsigned char terrain_1458;          // +0x1458
     char pad_1459[0x1470 - 0x1459];
 
-    RGE_RMM_Land_Generator* Init_4C3030(int a1, int a2, void* a3);
+    RGE_RMM_Land_Generator* Init_4C3030(PTRINT a1, int a2, void* a3);
     char Generate_4C3090();
     unsigned char DistPenalty_4C32F0(int x, int y, int idx);
     char GrowLands_4C33C0();

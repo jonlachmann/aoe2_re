@@ -3,6 +3,7 @@
 // It calls slot +0x5C with argument 2 and returns 1. Type-5 (gather) action on
 // the 0x409600 action base (layout of the former view A403FC0).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -31,6 +32,6 @@ public:
     int SetWorkTarget_405510(U403FC0* t, float x, float y, float z);
     char Update_404850();
     void SetState_4040D0(unsigned char st);
-    int M_4053A0();
-    int M_4053F0();
+    PTRINT M_4053A0();
+    PTRINT M_4053F0();
 };

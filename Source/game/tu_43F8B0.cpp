@@ -6,6 +6,7 @@
 // free_game — game-region free functions migrated from Source/simple.
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
@@ -37,7 +38,7 @@ extern int g_formation_point_count_667150;              // points in g_formation
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 extern Vector3 g_667958_43E7F0[0x200];
 #ifndef MATCHED_NATIVE
-void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_Action_Object* obj, int a6, int a7, R43E7F0* rot, Vector3 d, int mode);   // moved to Source/game/tu_43E7C0.cpp
+void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_Action_Object* obj, PTRINT a6, int a7, R43E7F0* rot, Vector3 d, int mode);   // moved to Source/game/tu_43E7C0.cpp
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -325,7 +326,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(RGE_Unit_Group* grp, int* ids, int n, RGE_Action
     R43E7F0 rot;
     rot.Reset_487580();
     Vector3 off;
-    sub_43E7F0(&lo, &hi, Spacing43FAC0(grp), range, lead, (int)g_formation_ids_669158, cnt, &rot, off, 0);
+    sub_43E7F0(&lo, &hi, Spacing43FAC0(grp), range, lead, (PTRINT)g_formation_ids_669158, cnt, &rot, off, 0);
     int start = sub_43EA90((C_cluster_5CFC50*)&c) - n / 2;
     if (start < 0) {
         start += g_formation_point_count_667150;
@@ -435,7 +436,7 @@ void T5E2CF0Obj1E4::Plan_4400F0(RGE_Unit_Group* grp, RGE_Unit_Group* tgt, S43F8C
     float step = SpacingCopy43FAC0(grp);
     int n1 = grp->count_D0;
     n2 = tgt->count_D0;
-    sub_43E7F0(&lo, &hi, step, range, lead, (int)g_formation_ids_669158,
+    sub_43E7F0(&lo, &hi, step, range, lead, (PTRINT)g_formation_ids_669158,
                n1 + n2, &rot, *tgt->Pos_04(), 1);
     int start = sub_43EA90((C_cluster_5CFC50*)&c);
     start -= grp->count_D0 / 2;

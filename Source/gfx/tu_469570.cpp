@@ -1,11 +1,12 @@
 // C_cluster_469570 — formation path list; see the header.
+#include "ptrint.h"
 #include "C_cluster_469570.hpp"
 #include "crt/crt_callees.hpp"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, fabs)
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 // 0x469570 — init: zero count, the sentinel node and the lengths; the
@@ -47,7 +48,7 @@ void C_cluster_469570::Dtor_4695B0()
 // 0x4695C0 — walk `dist` along the path from the head: the point there,
 // and the averaged/normalised +0x0C and +0x24 vectors of that node.
 MATCH_FUNC(0x4695C0)
-int C_cluster_469570::Sample_4695C0(int a1, float dist, Vector3* pos, Vector3* dir, Vector3* dir2)
+int C_cluster_469570::Sample_4695C0(PTRINT a1, float dist, Vector3* pos, Vector3* dir, Vector3* dir2)
 {
     Vector3 v;
     pos->x = 0.0f;
@@ -113,7 +114,7 @@ int C_cluster_469570::Sample_4695C0(int a1, float dist, Vector3* pos, Vector3* d
 // distance to the next node, then drop tail nodes while the length minus
 // the last segment still exceeds the limit.
 MATCH_FUNC(0x469870)
-int C_cluster_469570::Push_469870(int a1, Vector3* pos, Vector3* v0c, Vector3* v18, Vector3* v24)
+int C_cluster_469570::Push_469870(PTRINT a1, Vector3* pos, Vector3* v0c, Vector3* v18, Vector3* v24)
 {
     Vector3 d;
     TPathNode* p = new TPathNode;

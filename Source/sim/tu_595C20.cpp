@@ -1,5 +1,6 @@
 // C_vt62B024 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt62B024.hpp"
@@ -83,7 +84,7 @@ struct T595C20Player { char pad_00[0x78]; T595C20Objs* objs_78; };
 
 // 0x595E70 — save: the three header fields, then each 0x30 record of the
 // +0x08 block with its two unit references as owner player ids (-1 none).
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
 struct T595E70Owner { char pad_00[0x9c]; short id_9c; };
 struct T595E70Unit { char pad_00[0xc]; T595E70Owner* owner_c; };
 
@@ -99,7 +100,7 @@ C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
     sub_4BE980(fd, &field_10, 4);
     owner_4 = (RGE_Game_World*)owner;
     field_8 = 0;
-    int* tail = &field_8;
+    PTRINT* tail = &field_8;
     for (int i = 0; i < field_c; i++) {
         S595FC0Rec* r = (S595FC0Rec*)calloc_5F8FF0(1, 0x30);
         sub_4BE980(fd, &r->start_0, 4);
@@ -122,9 +123,9 @@ C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
             r->u24 = ((T595C20Player*)((S595FC0Player**)owner_4->players_4c)[p1])->objs_78->Find_49AA90(r->s28);
         else
             r->u24 = 0;
-        int* t2 = (int*)&r->next_2c;
+        PTRINT* t2 = (PTRINT*)&r->next_2c;
         *t2 = 0;
-        *tail = (int)r;
+        *tail = (PTRINT)r;
         tail = t2;
     }
 #endif

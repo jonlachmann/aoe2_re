@@ -235,7 +235,7 @@ extern char g_vt_621028;
 
 #include "ui/C_vt621028.hpp"
 
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 
 // 0x4771A0 — type-50 write 0x476350, then the byte at +0x16d.
 
@@ -332,7 +332,7 @@ TMasterRead30_477380::TMasterRead30_477380(void* f, int a2, int a3, int a4, int 
 #ifndef MATCHED_NATIVE
 // 0x477420 — type-30 table-load ctor (vtable 0x621110): range defaults, then load.
 MATCH_FUNC(0x477420)
-TMasterTbl30_477420::TMasterTbl30_477420(int fd, void** tbl, int a3, int a4, int ld)
+TMasterTbl30_477420::TMasterTbl30_477420(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase20(fd, tbl, a3, a4)
 {
     RGE_Master_Moving_Object* self = (RGE_Master_Moving_Object*)this;
@@ -413,7 +413,7 @@ int RGE_Master_Moving_Object::Load_477570(int fd, RGE_Sprite** tbl2, RGE_Sound**
 // 0x4776E0 — text-read the type-30 (moving) record after the type-20 read;
 // the range floats reset to their defaults and v50 recomputes them.
 MATCH_FUNC(0x4776E0)
-int RGE_Master_Moving_Object::Read_4776E0(void* f, int a2, int a3, int a4)
+int RGE_Master_Moving_Object::Read_4776E0(void* f, PTRINT a2, PTRINT a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short a, b, c, d, e;
@@ -441,7 +441,7 @@ int RGE_Master_Moving_Object::Read_4776E0(void* f, int a2, int a3, int a4)
 // fields from the same-id record in tbl (if any), reset the ranges, v50, then
 // read +0xd0.
 MATCH_FUNC(0x4777D0)
-int RGE_Master_Moving_Object::Load_4777D0(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Moving_Object::Load_4777D0(int fd, void** tbl, PTRINT a3, PTRINT a4)
 {
     Load_474A70(fd, tbl, a3, a4);
     RGE_Master_Moving_Object* src = (RGE_Master_Moving_Object*)tbl[copy_id_12];

@@ -3,6 +3,7 @@
 // the fields (and vtable slots) present are the ones those views used, placed at
 // their offsets; the rest of the layout and the base class are not modelled yet.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -10,5 +11,5 @@ class C_cluster_4B3220 {
 public:
     char pad_0[0x100];
     int field_100;   // +0x100
-    int GetText_4B32E0();
+    PTRINT GetText_4B32E0();
 };

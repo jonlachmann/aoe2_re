@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x567FC0, 0x568000.
 
 // ---- from Source/sim/C_cluster_55FA40.cpp
+#include "ptrint.h"
 #include "C_cluster_55FA40.hpp"
 #include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
@@ -233,9 +234,9 @@ public:
 // Separate block-scoped loop counters fixed the [base+index] SIB order and a
 // local for each freed pointer fixed the free() argument registers.
 #ifndef MATCHED_NATIVE
-int __cdecl sub_4BE7E0(int a1, int a2, int a3);           // open
+int __cdecl sub_4BE7E0(PTRINT a1, int a2, int a3);           // open
 int __cdecl sub_4BE860(int a1);                           // close
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n); // write
 struct ListD55FA40 : List55FA40 {       // id list with the inline dtor (out-of-line copy 0x40B4C0)
     ~ListD55FA40()
     {
@@ -380,7 +381,7 @@ public:
 
 #include "sim/S55SetBulk.hpp"
 
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write (also declared above, inside #ifndef MATCHED_NATIVE)
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n); // write (also declared above, inside #ifndef MATCHED_NATIVE)
 
 // 0x55E710 — find a free spot for object id: walk a square spiral (random
 // first direction) out from (x, y) over grid cells that are 0xFF (or 2 for
@@ -1745,7 +1746,7 @@ T_55CD10::~T_55CD10()
         free_5F90B0(p);
     }
     if (f80 == 1) {
-        int fd = sub_4BE7E0((int)name_f84, 0x8301, 0x180);
+        int fd = sub_4BE7E0((PTRINT)name_f84, 0x8301, 0x180);
         if (fd != -1) {
             int n;
             int v;
@@ -1808,7 +1809,7 @@ T_55CD10::~T_55CD10()
     }
     Res_55CD10* r = player_100->res_f0;
     if (((TRIBE_World*)r->world_8c)->field_216 == r->id_9c || ((TRIBE_World*)r->world_8c)->field_216 == 0xff) {
-        int fd2 = sub_4BE7E0((int)name_120c, 0x8301, 0x180);
+        int fd2 = sub_4BE7E0((PTRINT)name_120c, 0x8301, 0x180);
         if (fd2 != -1) {
             sub_4BEBD0(fd2, a11e0, 0x2c);
             sub_4BE860(fd2);
@@ -2678,7 +2679,7 @@ Rec55FA40* C_cluster_55FA40::Find_55F970(int id)
 }
 
 MATCH_FUNC(0x55F9B0)
-int C_cluster_55FA40::Add_55F9B0(void* obj)
+PTRINT C_cluster_55FA40::Add_55F9B0(void* obj)
 {
 #ifndef MATCHED_NATIVE
     Unit55F9B0* o = (Unit55F9B0*)obj;
@@ -2693,7 +2694,7 @@ int C_cluster_55FA40::Add_55F9B0(void* obj)
 }
 
 MATCH_FUNC(0x55FA40)
-int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x, unsigned char y,
+PTRINT C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x, unsigned char y,
                                  unsigned char z, char player, short hp, int a9, char a10,
                                  float a11, float a12, float a13, void* obj)
 {
@@ -2728,7 +2729,7 @@ int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x,
                 recs_2bc[i].f28 = 1;
             else
                 recs_2bc[i].f28 = 0;
-            return (int)&recs_2bc[i];
+            return (PTRINT)&recs_2bc[i];
         }
         if (recs_2bc[i].id_0 == -1 && free == -1)
             free = i;
@@ -2807,7 +2808,7 @@ int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x,
         recs_2bc[free].f28 = 0;
     if ((unsigned char)player != player_100->f0f0->id_9c)
         Add_567980(id);
-    return (int)&recs_2bc[free];
+    return (PTRINT)&recs_2bc[free];
 #else
     return 0;
 #endif
@@ -3486,7 +3487,7 @@ fail0:
             st->state_10c = 1;
             st->x_11c = x;
             st->rnd_120 = rnd;
-            st->u_124 = (int)u;
+            st->u_124 = (PTRINT)u;
             return 0;
         }
     }
@@ -3507,7 +3508,7 @@ fail0:
                 st->best_118 = best;
                 st->x_11c = x;
                 st->rnd_120 = rnd;
-                st->u_124 = (int)u;
+                st->u_124 = (PTRINT)u;
                 return 0;
             }
         } else
@@ -5527,7 +5528,7 @@ Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
         int y = (int)o->world_y_3c;
         if (!map->Get_5DDB50(x, y))
             continue;
-        if (((int)o->inside_obj_20))
+        if (((PTRINT)o->inside_obj_20))
             continue;
         recs_2bc[i].x_8 = (unsigned char)(int)o->world_x_38;
         recs_2bc[i].y_9 = (unsigned char)(int)o->world_y_3c;

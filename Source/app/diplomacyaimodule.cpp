@@ -4,6 +4,7 @@
 
 // ---- from Source/app/C_vt61D460.cpp
 // DiplomacyAIModule — "Diplomacy AI" module (0x40CA70..0x40D320).
+#include "ptrint.h"
 #include "C_vt61D460.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -31,7 +32,7 @@ public:
 #endif
 
 // 0x40CC70 — slot +0x3C: write the ten +0xF4 / +0x11C / +0x144 entries.
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
 
 // 0x40D320 — player record p (1..count-1) answers its slot +0x1C for this
 // player's number.
@@ -515,7 +516,7 @@ int DiplomacyAIModule::M_40D030(int a1, int a2, int a3, int a4)
             continue;
         if (!this->player_f0->V_58(i))
             continue;
-        int v = this->player_f0->world_f0->scen_8c->players_4c[i]->field_84->Get_4A2060();
+        PTRINT v = this->player_f0->world_f0->scen_8c->players_4c[i]->field_84->Get_4A2060();
         int s = this->field_f4[i];
         if (a4 > 1)
         {

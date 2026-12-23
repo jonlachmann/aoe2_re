@@ -4,6 +4,7 @@
 // +0x514 entries; a tile is passable when its cost > 0); the TZoneMapList keeps
 // one TZoneMap per distinct passability pattern.
 #pragma once
+#include "ptrint.h"
 
 struct TZoneTile {                            // 0x1C bytes
     char pad_00[5];
@@ -123,6 +124,6 @@ public:
     void Clear_5EC460();
     int Add_5EC4B0(float* costs, int n);
     TZoneMap* Get_5EC5D0(float* costs, int n, int* index);
-    int Get_5EC6E0(int index);
+    PTRINT Get_5EC6E0(int index);
     void Clear_5EC700();
 };

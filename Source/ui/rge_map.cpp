@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x47FE40.
 
 // ---- from Source/ui/C_vt6213C0.cpp
+#include "ptrint.h"
 #include "C_vt6213C0.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/T51E7F0Entry.hpp"
@@ -88,7 +89,7 @@ extern signed char g_link_nibble_653108[];
 
 // 0x47D220 — save the footprint extents: counts, the extent table and each
 // extent's edge-tile pair list (count + pairs).
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
 
 // 0x47D410 — tile-space point (x, y) to screen: clamp into the map, take
 // the tile and the in-tile fraction, interpolate the height offset from the
@@ -636,7 +637,7 @@ RGE_Map* RGE_Map::Load_47B730(int fd, int* remap, char loadTiles)
     this->cap_9040 = 0;
     this->n_9044 = 0;
     this->preload_9038 = 0;
-    int* t = (&this->tab_9048[0]);
+    PTRINT* t = (&this->tab_9048[0]);
     for (int i = 0; i < 0x11; i++) {
         t[0x33] = 0;
         t[0] = 0;
@@ -757,7 +758,7 @@ RGE_Map* RGE_Map::Ctor_47B840(char* bordName, char* terrName, int unused, short 
     cap_9040 = 0;
     n_9044 = 0;
     preload_9038 = 0;
-    int* t = tab_9048;
+    PTRINT* t = tab_9048;
     for (i = 0; i < 0x11; i++) {
         t[0x33] = 0;
         t[0] = 0;
@@ -920,7 +921,7 @@ void RGE_Map::New_47C210(S480C20Player* pl, RGE_Game_World* world, unsigned char
     Resize_47C270(w, h);
     if (world)
         world->Reset_5E3090();
-    Paint_481BA0(pl, (int)world, 0, 0, w - 1, h - 1, terr, 1, 0);
+    Paint_481BA0(pl, (PTRINT)world, 0, 0, w - 1, h - 1, terr, 1, 0);
     if (world)
         world->PlayersInit_5E4630();
 }
@@ -949,7 +950,7 @@ void RGE_Map::Resize_47C270(int w, int h)
                     M6213Tile* t = &m->rows[y][x];
                     T47C270Tobj* o = (T47C270Tobj*)t->f10;
                     if (o) {
-                        int* f10p = &t->f10;
+                        PTRINT* f10p = &t->f10;
                         o->Dtor_51EAE0();
                         free_5F90B0(o);
                         (*f10p) = 0;
@@ -1057,9 +1058,9 @@ void RGE_Map::Init_47C6B0(unsigned char terrain, unsigned char elev)
 // 0x47C740 — mark every tile in the (normalised, clamped) rectangle dirty
 // (+0x07 = 0xCC) and store v at +0x0A; nothing when it misses the map.
 MATCH_FUNC(0x47C740)
-void RGE_Map::Fill_47C740(int x0, int y0, int x1, int y1, unsigned char v)
+void RGE_Map::Fill_47C740(PTRINT x0, PTRINT y0, PTRINT x1, PTRINT y1, unsigned char v)
 {
-    int t;
+    PTRINT t;
     if (x0 > x1) {
         t = x0;
         x0 = x1;
@@ -1080,9 +1081,9 @@ void RGE_Map::Fill_47C740(int x0, int y0, int x1, int y1, unsigned char v)
         x1 = width - 1;
     if (y1 >= height)
         y1 = height - 1;
-    for (int y = y0; y <= y1; y++) {
+    for (PTRINT y = y0; y <= y1; y++) {
         M6213Tile* p = &rows[y][x0];
-        for (int x = x0; x <= x1; x++) {
+        for (PTRINT x = x0; x <= x1; x++) {
             p->f07 = 0xcc;
             p->f0a = v;
             p++;
@@ -1630,7 +1631,7 @@ void RGE_Map::LoadTiles_47D8B0(int fd, int unused)
 
 // 0x47D9E0 — map tile rows (+0x8E8C).
 MATCH_FUNC(0x47D9E0)
-int S47GetBulk::Get_47D9E0()
+PTRINT S47GetBulk::Get_47D9E0()
 {
     return *(int*)((char*)this + 0x8e8c);
 }
@@ -2702,7 +2703,7 @@ void RGE_Map::LoadTerrainObjects_480AD0(char* name)
 // list cursor in the loop; ours has tile in edx, cnt in eax, so y/d take ebx/ebp instead of ebp/ebx. 15000 joint
 // variants (declaration forms, id re-read, tile/objs spellings, rec pointer, loop forms): 51..52.
 WIP_FUNC(0x480C20)
-void RGE_Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
+void RGE_Map::PlaceUnits_480C20(S480C20Player* pl, PTRINT unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
 {
     float fx = 0.0f;
@@ -2847,7 +2848,7 @@ int RGE_Map::F_480F50(RGE_Game_World* src, short y, short x, short only, int rem
 // The placement test is an `ok` flag (setl + test in the original), not a
 // `||` condition; with `||` the whole loop's register allocation shifted.
 MATCH_FUNC(0x481100)
-void RGE_Map::F_481100(int v, RGE_Game_World* src, short y, short x, int r, int mode)
+void RGE_Map::F_481100(PTRINT v, RGE_Game_World* src, short y, short x, int r, int mode)
 {
     (void)src;
     (void)r;
@@ -3104,7 +3105,7 @@ MATCH_FUNC(0x481AA0)
 void RGE_Map::SetTerrain_481AA0(RGE_Game_World* src, short x, short y, unsigned char terr,
                                    int a5, int a6)
 {
-    int v = (int)*src->players_4c;
+    PTRINT v = (PTRINT)*src->players_4c;
     S481AA0Player* pl = ((S481AA0Player**)world_8ee8->players_4c)[world_8ee8->curr_player_94];
     M6213Tile* tile = &rows[y][x];
     short old = tile->terrain;
@@ -3131,7 +3132,7 @@ void RGE_Map::SetTerrain_481AA0(RGE_Game_World* src, short x, short y, unsigned 
 // stack slot (`mov word ptr [esp+6], cx`); a plain short local is stored as a
 // dword at [esp+4]. The two-short struct reproduces the slot.
 MATCH_FUNC(0x481BA0)
-void RGE_Map::Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1,
+void RGE_Map::Paint_481BA0(S480C20Player* pl, PTRINT a2, short x0, short y0, short x1,
                               short y1, unsigned char terr, char replace, int remove)
 {
     struct { short lo; short hi; } tv;
@@ -3642,7 +3643,7 @@ void RGE_Map::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf
                 saved = g_shape_draw_flags_74079c;
                 g_shape_draw_flags_74079c = 0;
             }
-            u->Draw(a2, a3, a4, (int)p->color_table_158);
+            u->Draw(a2, a3, a4, (PTRINT)p->color_table_158);
             if (mode != 15)
                 g_shape_draw_flags_74079c = saved;
         } else {
@@ -3651,7 +3652,7 @@ void RGE_Map::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf
                     if (((int*)(((char**)p->world_8c->players_4c)[p->world_8c->curr_player_94] + 0xfc))[p->player_id])
                         u->Draw(a2, a3, a4, u->fac);
                 } else if (kind) {
-                    u->Draw(a2, a3, a4, (int)p->color_table_158);
+                    u->Draw(a2, a3, a4, (PTRINT)p->color_table_158);
                 } else if (u->f36) {
                     u->DrawShadow_527AE0(a2, a3, a4);
                 }
@@ -3787,16 +3788,16 @@ void RGE_Map::CacheShape_483080(M6213CObj* o)
     }
     M6213CNode* n = (M6213CNode*)tab_90d0[k];
     if (n) {
-        tab_90d0[k] = (int)n->next;
+        tab_90d0[k] = (PTRINT)n->next;
         o->shape = (TShape*)n->p;
         n->p = o;
         n->next = 0;
         if (!tab_9048[k]) {
-            tab_9048[k] = (int)n;
-            tab_908c[k] = (int)n;
+            tab_9048[k] = (PTRINT)n;
+            tab_908c[k] = (PTRINT)n;
         } else {
             ((M6213CNode*)tab_908c[k])->next = n;
-            tab_908c[k] = (int)n;
+            tab_908c[k] = (PTRINT)n;
         }
         return;
     }
@@ -3806,10 +3807,10 @@ void RGE_Map::CacheShape_483080(M6213CObj* o)
         n->p = o;
         n->next = 0;
         if (!tab_9048[k])
-            tab_9048[k] = (int)n;
+            tab_9048[k] = (PTRINT)n;
         else
             ((M6213CNode*)tab_908c[k])->next = n;
-        tab_908c[k] = (int)n;
+        tab_908c[k] = (PTRINT)n;
         n_9044++;
         return;
     }
@@ -3855,36 +3856,36 @@ steal:
     return;
 spare:
     n = (M6213CNode*)tab_90d0[i];
-    tab_90d0[i] = (int)n->next;
+    tab_90d0[i] = (PTRINT)n->next;
     delete (TShape*)n->p;
     o->shape = (TShape*)new M6213Shape(((M6213View*)res_9034)->res_39c[k]);
     n->p = o;
     n->next = 0;
     if (!tab_9048[k]) {
-        tab_9048[k] = (int)n;
-        tab_908c[k] = (int)n;
+        tab_9048[k] = (PTRINT)n;
+        tab_908c[k] = (PTRINT)n;
     } else {
         ((M6213CNode*)tab_908c[k])->next = n;
-        tab_908c[k] = (int)n;
+        tab_908c[k] = (PTRINT)n;
     }
     return;
 evict:
     delete n->p->shape;
     n->p->shape = 0;
     if (!prev)
-        tab_9048[i] = (int)n->next;
+        tab_9048[i] = (PTRINT)n->next;
     else
         prev->next = n->next;
     if ((M6213CNode*)tab_908c[i] == n)
-        tab_908c[i] = (int)prev;
+        tab_908c[i] = (PTRINT)prev;
     o->shape = (TShape*)new M6213Shape(((M6213View*)res_9034)->res_39c[k]);
     n->p = o;
     n->next = 0;
     if (!tab_9048[k])
-        tab_9048[k] = (int)n;
+        tab_9048[k] = (PTRINT)n;
     else
         ((M6213CNode*)tab_908c[k])->next = n;
-    tab_908c[k] = (int)n;
+    tab_908c[k] = (PTRINT)n;
 }
 #endif
 
@@ -3906,12 +3907,12 @@ void RGE_Map::Touch_483470(M6213Tile* t)
     n->p = (M6213CObj*)o->shape;
     o->shape = 0;
     if (!prev)
-        tab_9048[k] = (int)n->next;
+        tab_9048[k] = (PTRINT)n->next;
     else
         prev->next = n->next;
     if ((M6213CNode*)tab_908c[k] == n)
-        tab_908c[k] = (int)prev;
+        tab_908c[k] = (PTRINT)prev;
     n->next = (M6213CNode*)tab_90d0[k];
-    tab_90d0[k] = (int)n;
+    tab_90d0[k] = (PTRINT)n;
 }
 #endif

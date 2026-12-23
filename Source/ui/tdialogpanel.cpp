@@ -6,6 +6,7 @@
 //   +0x7E4, +0x7E8 (panel focused before this screen), +0x7EC (0x5C07A0
 //   object), +0x7F0/+0x7F4/+0x7F8 (default 11), +0x7FC.
 // Guest-only: the ctor/dtor carry the guest layout (vptr shadow bases).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt6225E0.hpp"
@@ -101,7 +102,7 @@ int TDialogPanel::Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,
         ow = area->Width;
         oh = area->Height;
     }
-    if (!M_4A23E0((int)area, (int)owner, pic, picId, 0, ow / 2 - w / 2,
+    if (!M_4A23E0((PTRINT)area, (PTRINT)owner, pic, picId, 0, ow / 2 - w / 2,
                   oh / 2 - h / 2, w, h, a7)) {
         error_dc = 1;
         return 0;
@@ -112,7 +113,7 @@ int TDialogPanel::Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,
         parent_40->SetCurrChild_4A1DD0(this);
     }
     ((S4A1E50*)this)->M_4A1E50(1, 0);
-    g_panel_system_66ea48.SetFocusPanel_49F850((int)this);
+    g_panel_system_66ea48.SetFocusPanel_49F850((PTRINT)this);
     return 1;
 }
 
@@ -131,14 +132,14 @@ int TDialogPanel::Setup_4B10C0(TDrawArea* area, TPanel* owner, int w, int h,
         ow = area->Width;
         oh = area->Height;
     }
-    if (!M_4A23E0((int)area, (int)owner, 0, -1, 0, ow / 2 - w / 2,
+    if (!M_4A23E0((PTRINT)area, (PTRINT)owner, 0, -1, 0, ow / 2 - w / 2,
                   oh / 2 - h / 2, w, h, a6)) {
         error_dc = 1;
         return 0;
     }
     SetColor_10(*(unsigned char*)&a5);
     ((S4A1E50*)this)->M_4A1E50(1, 0);
-    g_panel_system_66ea48.SetFocusPanel_49F850((int)this);
+    g_panel_system_66ea48.SetFocusPanel_49F850((PTRINT)this);
     if (parent_40) {
         prev_focus_7e8 = parent_40->curr_child_3c;
         parent_40->SetCurrChild_4A1DD0(this);

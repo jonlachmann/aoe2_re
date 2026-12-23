@@ -1,5 +1,6 @@
 // TRIBE_Dialog_Player_Name — vtable class 0x61F900: a panel_ez game screen (base dtor
 // 0x4B11A0); children at +0x80C and +0x818..+0x820.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "gfx/C_vt61F900.hpp"
@@ -41,7 +42,7 @@ public:
                     int a9, int a10, int a11);
     int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
                      int a9, int a10, int a11);
-    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, int x, int y, int w,
+    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, PTRINT x, int y, int w,
                    int h, int a9, int a10, int id);
     int Edit_4A4CE0(void* parent, TEditPanel** out, char* font, int len, int a5, int x, int y,
                     int w, int h, int a10, int a11, int a12, int a13);

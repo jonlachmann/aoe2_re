@@ -2,6 +2,7 @@
 // byte-verified two-table setter (0x4AF4D0): int table +0x158, short table
 // +0x17C, and the shared self-refresh slot +0x20.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -20,7 +21,7 @@ public:
     char pad_4[0x144];
     int buttonType_148;   // +0x148
     char pad_14c[0xc];
-    int shapes_158[9];             // +0x158, int values
+    PTRINT shapes_158[9];             // +0x158, int values
     short shapeFrames_17c[10];          // +0x17C, short flags
     int centerShape_190;                // +0x190
     int shapeX_194;                // +0x194
@@ -29,8 +30,8 @@ public:
     char pad_1a0[0x60];
     short stateCount_200;   // +0x200
 
-    void M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6);
-    void SetShape_4AF4D0(short index, int value, short flag);
+    void M_4AF360(PTRINT a1, int a2, int a3, int a4, int a5, int a6);
+    void SetShape_4AF4D0(short index, PTRINT value, short flag);
     void SetMultiState_4AF490(short v);
 };
 

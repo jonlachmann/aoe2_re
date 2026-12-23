@@ -3,6 +3,7 @@
 // type 50 (RGE_Master_Combat_Object). Ctors: copy 0x476B30, load 0x476BB0, text-read 0x476C20,
 // table-load 0x476CA0 (views in the cluster TU); size 0x178 (0x477040).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt620E50.hpp"
@@ -23,7 +24,7 @@ public:
     int Copy_476D20(RGE_Master_Missile_Object* src);
     int Load_476D90(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
     int Read_476E20(void* f, int a2, int a3, int a4);
-    int Load_476EC0(int fd, void** tbl, int a3, int a4);
+    int Load_476EC0(int fd, void** tbl, PTRINT a3, PTRINT a4);
     void Dtor_476F60();
     void* Make_476F70(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
     RGE_Master_Missile_Object* Clone_477040();

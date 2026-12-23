@@ -6,6 +6,7 @@
 // free_gfx — gfx-region free functions migrated from Source/simple.
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
+#include "ptrint.h"
 #include "app/C_vt61DA40.hpp"
 #include "ui/C_TribePopUpHelp.hpp"
 #include "Function.hpp"
@@ -46,7 +47,7 @@ public:
     int Get_440730();
     int GetDesignH_4474F0();
     int GetDesignW_447500();
-    int Get_44B9E0();
+    PTRINT Get_44B9E0();
 };
 
 #include "gfx/S45SetBulk.hpp"

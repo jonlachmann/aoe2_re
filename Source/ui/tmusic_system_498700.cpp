@@ -1,5 +1,6 @@
 // C_cluster_498AD0 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -23,7 +24,7 @@
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 MATCH_FUNC(0x498700)
-TMusic_System* TMusic_System::Init_498700(char mode, int a2, int a3, int a4, int a5)
+TMusic_System* TMusic_System::Init_498700(char mode, PTRINT a2, int a3, int a4, int a5)
 {
     mode_104 = mode;
     ctor_arg4_108 = a4;
@@ -104,14 +105,14 @@ int TMusic_System::Open_4988E0()
     switch ((unsigned char)mode_104) {
     case 1:
         open.type = 0x204;
-        if (mciSendCommandA(0, 0x803, 0x3102, (int)&open) != 0)
+        if (mciSendCommandA(0, 0x803, 0x3102, (PTRINT)&open) != 0)
             return 0;
         active_114 = 1;
         device_118 = open.dev;
         set.fmt = 10;
-        mciSendCommandA(open.dev, 0x80d, 0x402, (int)&set);
+        mciSendCommandA(open.dev, 0x80d, 0x402, (PTRINT)&set);
         status.item = 3;
-        if (mciSendCommandA(device_118, 0x814, 0x102, (int)&status) == 0)
+        if (mciSendCommandA(device_118, 0x814, 0x102, (PTRINT)&status) == 0)
             track_count_248 = status.ret;
         if (OpenMixer_498BF0()) {
             mixer_slot_250 = (unsigned int)level_3f0 * 10000

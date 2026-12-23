@@ -5,6 +5,7 @@
 // ---- from Source/ui/C_vt621F64.cpp
 // Panel system 0x66EA48 (vtable 0x621F64): constructor, list-head allocator,
 // palette cache. Class: ui/C_cluster_49F630.hpp.
+#include "ptrint.h"
 #include "C_cluster_49F630.hpp"
 #include "ui/C_vt621F6C.hpp"   // TPanel
 #include "crt/crt_callees.hpp"
@@ -84,7 +85,7 @@ struct T49FHelp {
 // 0x5BFB20 (it stores the value at its own +0x08) first.
 class T49F8E0Obj {
 public:
-    void SetInt_5BFB20(int v);
+    void SetInt_5BFB20(PTRINT v);
 };
 
 // 0x49FA50 — walk the +0x14 circular list comparing node names to the given
@@ -150,25 +151,25 @@ public:
     virtual void Vt_50();
     virtual void Vt_51();
     virtual void Vt_52(int a1);
-    void SetIndex_5BE8D0(int a1); // shared 0x5BE8D0 setter
+    void SetIndex_5BE8D0(PTRINT a1); // shared 0x5BE8D0 setter
 };
 
 // Folded 0x5BE8D0 setter of +0x04. Under VC6 the bodies only have to stay out of line at
 // the call sites (a plain store would be inlined); natively they store the class's own member.
 #ifdef MATCHED_NATIVE
-void T49F650Key::SetIndex_5BE8D0(int index) { *(int*)&((TPanel*)this)->prev_panel_04 = index; }
-void T49FB00Obj::SetIndex_5BE8D0(int index) { *(int*)&((TPanel*)this)->prev_panel_04 = index; }
-void TPanelSystem::SetCapturePanel_5BE8D0(int index) { capturePanel_04 = index; }
+void T49F650Key::SetIndex_5BE8D0(PTRINT index) { *(int*)&((TPanel*)this)->prev_panel_04 = index; }
+void T49FB00Obj::SetIndex_5BE8D0(PTRINT index) { *(int*)&((TPanel*)this)->prev_panel_04 = index; }
+void TPanelSystem::SetCapturePanel_5BE8D0(PTRINT index) { capturePanel_04 = index; }
 #else
-void T49F650Key::SetIndex_5BE8D0(int index)
+void T49F650Key::SetIndex_5BE8D0(PTRINT index)
 {
     SetIndex_5BE8D0(index);
 }
-void T49FB00Obj::SetIndex_5BE8D0(int index)
+void T49FB00Obj::SetIndex_5BE8D0(PTRINT index)
 {
     SetIndex_5BE8D0(index);
 }
-void TPanelSystem::SetCapturePanel_5BE8D0(int index)
+void TPanelSystem::SetCapturePanel_5BE8D0(PTRINT index)
 {
     SetCapturePanel_5BE8D0(index);
 }
@@ -202,7 +203,7 @@ public:
 #include "C_cluster_49F630.hpp"
 
 extern void (*g_pfn_61c0a8)();
-extern int __stdcall sub_5ED9D6(int a1, int a2);   // unresolved callee at 0x5ED9D6
+extern int __stdcall sub_5ED9D6(PTRINT a1, int a2);   // unresolved callee at 0x5ED9D6
 
 // 0x49F4E0 — vtable constructor clearing the four ten-entry record arrays.
 MATCH_FUNC(0x49F4E0)
@@ -265,7 +266,7 @@ void TPanelSystem::Destroy_49F570()
 }
 
 MATCH_FUNC(0x49F620)
-int TPanelSystem::GetCurrentPanel_49F620()
+PTRINT TPanelSystem::GetCurrentPanel_49F620()
 {
     return current_10;
 }
@@ -304,7 +305,7 @@ int TPanelSystem::AddPanel_49F650(T49F650Key* key, int a2, int a3)
         count_18 = 1 + count_18;
     }
     if (a2 != 0)
-        SwitchPanel_49FB00((int)key, a3);
+        SwitchPanel_49FB00((PTRINT)key, a3);
     return 1;
 }
 
@@ -328,7 +329,7 @@ int TPanelSystem::UnlinkPanel_49F6E0(const char* name)
 // 0x49F730 — clear every slot word that still names the given panel:
 // +0x10 first, then +0x04/+0x08/+0x0C/+0x1C.
 MATCH_FUNC(0x49F730)
-void TPanelSystem::ForgetPanel_49F730(int panel)
+void TPanelSystem::ForgetPanel_49F730(PTRINT panel)
 {
     if (current_10 == panel)
         current_10 = 0;
@@ -352,7 +353,7 @@ int TPanelSystem::SetCurrentPanel_49F770(const char* name, int a2)
             ((T4A1CD0_49F770*)capturePanel_04)->Other_4A1CD0();
         focusPanel_0c = 0;
         field_08 = 0;
-        SwitchPanel_49FB00((int)p->panel_0, a2);
+        SwitchPanel_49FB00((PTRINT)p->panel_0, a2);
         return 1;
     }
     return 0;
@@ -375,7 +376,7 @@ int TPanelSystem::ReturnFromPanel_49F7C0(int a1)
                     p->Set_5BE8D0(0);
                 DestroyPanel_49F960((const char*)((TPanel*)cur)->Get_4A2060());
             }
-            current_10 = (int)p;
+            current_10 = (PTRINT)p;
             p->Vt_52(1);
             ((T49FPanel*)current_10)->Vt_08(2);
             g_iat_UpdateWindow_61C2CC((void*)g_main_hwnd_664528);
@@ -389,7 +390,7 @@ int TPanelSystem::ReturnFromPanel_49F7C0(int a1)
 // (0x5BFB20), drop the old tooltip binding (+0x1C via its help owner's
 // 0x4A1DD0), then bind the new panel's help owner or activate it (+0xD0).
 MATCH_FUNC(0x49F850)
-void TPanelSystem::SetFocusPanel_49F850(int panel)
+void TPanelSystem::SetFocusPanel_49F850(PTRINT panel)
 {
     T49FPanel* p = (T49FPanel*)panel;
     if (focusPanel_0c && p)
@@ -403,7 +404,7 @@ void TPanelSystem::SetFocusPanel_49F850(int panel)
         ((TPanel*)old->help_40)->SetCurrChild_4A1DD0((TPanel*)field_1c);
     }
     field_1c = 0;
-    focusPanel_0c = (int)p;
+    focusPanel_0c = (PTRINT)p;
     if (p && p != (T49FPanel*)current_10) {
         T49FHelp* h = p->help_40;
         if (h) {
@@ -437,7 +438,7 @@ int TPanelSystem::FocusChild_49F910()
     p->Vt_52(1);
     ((T49FPanel*)this)->Set_5BE8D0(p);
     ((T49FPanel*)this)->SetInt_5BFB20(p);
-    focusPanel_0c = (int)p;
+    focusPanel_0c = (PTRINT)p;
     return 1;
 }
 
@@ -511,13 +512,13 @@ S49FA50Node* TPanelSystem::FindNode_49FA50(const char* name)
 
 #pragma function(strcmp)
 MATCH_FUNC(0x49FB00)
-void TPanelSystem::SwitchPanel_49FB00(int panel, int a2)
+void TPanelSystem::SwitchPanel_49FB00(PTRINT panel, int a2)
 {
     T49FB00Obj* obj = (T49FB00Obj*)panel;
     obj->SetIndex_5BE8D0(current_10);
     if (current_10)
         ((T49FB00Obj*)current_10)->Vt_52(0);
-    current_10 = (int)obj;
+    current_10 = (PTRINT)obj;
     obj->Vt_52(1);
     ((T49FB00Obj*)current_10)->Vt_08(2);
     g_iat_UpdateWindow_61C2CC((void*)g_main_hwnd_664528);
@@ -534,7 +535,7 @@ void TPanelSystem::SwitchPanel_49FB00(int panel, int a2)
 // load of the same palette. part[] is 10 entries: the original frame has the
 // extra 4 bytes. Matches only after other functions in this TU (VC6 file state).
 MATCH_FUNC(0x49FB60)
-int TPanelSystem::GetPalette_49FB60(char* name, int id, int flag)
+PTRINT TPanelSystem::GetPalette_49FB60(char* name, int id, int flag)
 {
     PaletteEntry part[10];
     char path[260];
@@ -562,7 +563,7 @@ int TPanelSystem::GetPalette_49FB60(char* name, int id, int flag)
     }
     if (slot == -1)
         return 0;
-    palettes_20[slot] = (int)sub_4461F0(path, id, flag);
+    palettes_20[slot] = (PTRINT)sub_4461F0(path, id, flag);
     if (palettes_20[slot] == 0)
         return 0;
     TDrawSystem* draw = g_game_6645c4->drawSystem_68;
@@ -595,7 +596,7 @@ int TPanelSystem::GetPalette_49FB60(char* name, int id, int flag)
 
 // 0x49FE00 — drop one reference from the indexed +0x20/+0xA70 record pair.
 MATCH_FUNC(0x49FE00)
-void TPanelSystem::ReleasePalette_49FE00(int a1)
+void TPanelSystem::ReleasePalette_49FE00(PTRINT a1)
 {
     for (int i = 0; i < 10; i++) {
         if (palettes_20[i] == a1) {

@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "sim/C_cluster_524360.hpp"
 #include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62D238.hpp"
@@ -226,9 +227,9 @@ void C_cluster_524360::Move_5247B0(T524Node* n, float x, float y, int a3)
 }
 
 MATCH_FUNC(0x5247E0)
-int __stdcall sub_5247E0(int a1, int a2)
+PTRINT __stdcall sub_5247E0(PTRINT a1, int a2)
 {
-    int result = a1;
+    PTRINT result = a1;
     if (a1) {
         unsigned char* p = (unsigned char*)(a1 + 64);
         if (a2)
@@ -310,7 +311,7 @@ void C_cluster_524360::Clear_5249A0()
 
 // 0x5249E0 — save: the bucket clock, the live entry count, then each live
 // entry's time, frame, count, sprite id, position, +0x24 and flags.
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);   // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);   // write
 MATCH_FUNC(0x5249E0)
 void C_cluster_524360::Save_5249E0(int fd)
 {

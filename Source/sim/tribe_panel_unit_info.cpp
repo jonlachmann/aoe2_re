@@ -1,4 +1,5 @@
 // TRIBE_Panel_Object bodies, moved out of sim/free_sim.cpp (cycle 54).
+#include "ptrint.h"
 #include "C_tpnl_obj.hpp"
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
@@ -45,7 +46,7 @@ void TRIBE_Panel_Unit_Info::Dtor_523AC0()
 
 // 0x523AD0 — set the shown unit and its player (+0x96C = player +0xA1 byte).
 MATCH_FUNC(0x523AD0)
-void TRIBE_Panel_Unit_Info::Set_523AD0(int unit, int player)
+void TRIBE_Panel_Unit_Info::Set_523AD0(int unit, PTRINT player)
 {
     type_968 = unit;
     player_850 = (O5AADPlr*)player;
@@ -77,9 +78,9 @@ extern "C" void __cdecl sub_619860(int pal);
 class T523B10Area {
 public:
     void Fill_460180(void* rect, int a2);
-    int Lock_45FD90(const char* who, int flags);
+    PTRINT Lock_45FD90(const char* who, int flags);
     void Unlock_45FE10(const char* who);
-    int GetDC_45FE50(const char* who);
+    PTRINT GetDC_45FE50(const char* who);
     void ReleaseDC_45FEA0(const char* who);
     char pad_00[0x38];
     void* dc_38;                  // +0x38
@@ -197,7 +198,7 @@ __forceinline void T523B10::DrawBody_inl(int& full)
         SelectClipRgn(area_20->dc_38, clip_8c);
         void* old = SelectObject(area_20->dc_38, font_f8);
         if (player_850) {
-            g_game_6645c4->GetMessageText_028(0x69, player_850->id_9c, 0, (int)name, 100);
+            g_game_6645c4->GetMessageText_028(0x69, player_850->id_9c, 0, (PTRINT)name, 100);
             if (strcmp(name, "Unknown") == 0)
                 strcpy(name, "Gaia");
             TextOutA(area_20->dc_38, x_0c + 2, y_10, name, strlen(name));
@@ -379,7 +380,7 @@ int TRIBE_Panel_Object::M_524300(int a1, int a2, int a3, int a4)
 {
     (void)a1; (void)a2; (void)a3; (void)a4;
     Hook_4A1CD0();
-    int comm = (int)g_game_6645c4;
+    PTRINT comm = (PTRINT)g_game_6645c4;
     comm = *(volatile int*)((char*)comm + 0x1d8);
     return 1;
 }

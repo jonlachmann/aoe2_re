@@ -2,6 +2,7 @@
 // Regenerate instead of editing; field comments list the other names views used.
 // 1 conflicts (docs/type_layouts.md)
 #pragma once
+#include "ptrint.h"
 
 class TRIBE_Player;
 class EJ_Item552;
@@ -18,7 +19,7 @@ public:
     // 0x58F260 Load_58F260: C_cluster_58F260 *(int, C_cluster_58F260_Owner *) __attribute__((thiscall)) (types not canonical)
     // 0x58F65D LoadText_58F65D: C_cluster_58F260 *(char *) __attribute__((thiscall)) (types not canonical)
     void Free_58FA2F();
-    bool Forward_58FAA3(short, int);
+    bool Forward_58FAA3(short, PTRINT);
     void Save_58FB0F(int);
     int M_58FE5A(short);
     int M_58FE93(short);

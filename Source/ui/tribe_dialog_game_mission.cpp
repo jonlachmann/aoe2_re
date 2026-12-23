@@ -1,5 +1,6 @@
 // TRIBE_Dialog_Game_Mission — panel_ez screen with vtable 0x624CD0 (87 slots). Deleting dtor
 // 0x4E95B0 (slot 0) runs the dtor body 0x4E95D0.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt624CD0.hpp"
@@ -25,12 +26,12 @@ class TScr4E91A0 {               // local view kept: real screen base ctor/dtor 
 public:
     TScr4E91A0(char* name);
     ~TScr4E91A0();
-    int M_4B9B60(int dd, char* name, int id, int a4);
+    int M_4B9B60(PTRINT dd, char* name, int id, int a4);
     void SetupShadowArea_4A2D50(int force);
     void SetF8_4A3410(int a, int b);
     int M_4A4570(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
-    int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    int M_4A3D40(void* parent, void* out, int a3, int a4, PTRINT a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     int M_4A4ED0(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
     void M_4A1FF0(TPanel** list, short n);
@@ -68,7 +69,7 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     ReadButtonTable_4E9F80();
     int camp = g_game_6645c4->Get_5B4560();
     sprintf(name, "cam%d", camp);
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, name, camp + 0xc44a, 1)) {
         error_dc = 1;
         return;
@@ -402,7 +403,7 @@ void TRIBE_Dialog_Game_Mission::Init_4E9BD0()
 static inline int Missions_4E9C20(RGE_Game_Info* t, char*** out, int* sel)
 {
     *out = 0;
-    return t->ScenarioNames_464F00((int)out, sel);
+    return t->ScenarioNames_464F00((PTRINT)out, sel);
 }
 // wave 3 2026-12-21 (blk 42 -> 38): the player profile through an inline accessor at all three sites.
 static inline RGE_Game_Info* PP_4E9C20() { return g_game_6645c4->playerProfile_1C; }
@@ -430,14 +431,14 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
     if (camp == 8)
         count = 7;
     int* font = (int*)g_game_6645c4->Font_41F6A0(6);
-    int pal = g_game_6645c4->Sound_41F6E0(0);
+    PTRINT pal = g_game_6645c4->Sound_41F6E0(0);
     int shape = ((S4AGetBulk*)this)->Get_4A3CD0();
     PP_4E9C20()->GetScenario_464F50();
     i = 0;
     if (i < count) {
         int frame = 2;
         for (; i < count; i++, frame += 4) {
-            panel_button_828[i] = (TPanel*)new TRIBE_Panel_Button((int)render_area_20, (int)this, pal, font[0], font[1],
+            panel_button_828[i] = (TPanel*)new TRIBE_Panel_Button((PTRINT)render_area_20, (PTRINT)this, pal, font[0], font[1],
                                                   font[2], shape);
             if (camp == 8)
             {

@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x4BD5E0, 0x4BD5F0, 0x4BD680, 0x4BD6A0, 0x4BD710, 0x4BD760, 0x4BD7A0, 0x4BD7C0, 0x4BD7E0, 0x4BD830.
 
 // ---- from Source/ui/C_vt621F6C.cpp
+#include "ptrint.h"
 #include "C_vt621F6C.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
@@ -81,7 +82,7 @@ typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 // 0x4A2F30 — thiscall forwarder to 0x4A0C10.
 #include "ui/S4A0C10.hpp"   // T4A0C10
 
-extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
+extern PTRINT __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 extern int __cdecl sub_5FCD56(char* str, char* fmt, ...);
 extern int __cdecl sub_5FDCD4(char* path, int flags);
 
@@ -168,9 +169,9 @@ class C_pnl_txt_4BA100 {
 public:
     ~C_pnl_txt_4BA100();
     char pad_00[0x15c];
-    int bgShape_15c;                 // +0x15C (guest pointer)
+    PTRINT bgShape_15c;                 // +0x15C (guest pointer)
     char pad_160[0x194 - 0x160];
-    int gdiObject_194;                 // +0x194 (guest handle)
+    PTRINT gdiObject_194;                 // +0x194 (guest handle)
 };
 #endif
 
@@ -495,7 +496,7 @@ struct T4BD030Node {
     char* text_0;                 // +0x00
     char* text_4;                 // +0x04
     int value_8;                  // +0x08
-    int value_c;                  // +0x0C
+    PTRINT value_c;                  // +0x0C
     unsigned char flag_10;        // +0x10
     char pad_11[0x24 - 0x11];
     T4BD030Node* next_24;         // +0x24
@@ -639,8 +640,8 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
 // field stores, then the +0xFC slot with (a16,0) instead of the +0xF4 slot,
 // zero arguments for 0x4BB9E0, and 0x4BBAE0(a10,-1).
 MATCH_FUNC(0x4BA190)
-int TListPanel::Setup16_4BA190(int a1, int a2, int a3, int a4, int a5, int a6, int* a7,
-                        int a8, int a9, int a10, int a11, int a12, int a13,
+int TListPanel::Setup16_4BA190(int a1, PTRINT a2, int a3, int a4, int a5, int a6, int* a7,
+                        PTRINT a8, PTRINT a9, int a10, int a11, int a12, int a13,
                         int a14, int a15, int a16)
 {
     Setup_4A0460(a1, a2, a3, a4, a5, a6, 0);
@@ -829,10 +830,10 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
             short n = (short)(nl - a1);
             strncpy_5FCB40(buf, a1, n);
             buf[n] = 0;
-            ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)buf, 0, 0);
+            ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)buf, 0, 0);
             a1 = nl + 1;
         }
-        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)a1, 0, (int)a2);
+        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)a1, 0, (PTRINT)a2);
         return;
     }
     WordWrapAppend_4BA810(a1, a2, 0);
@@ -851,7 +852,7 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
 // 2026-12-23 wave 11: MATCH (4 -> 0). `tail = head` after the three head stores, and the loop steps with
 // `tail->next = New(); if (tail->next == 0) return 0; tail = tail->next;` (no nn local).
 MATCH_FUNC(0x4BA6E0)
-int TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int offset)
+PTRINT TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, PTRINT a2, int offset)
 {
     T4BAFB0Run* src = (T4BAFB0Run*)a2;
     if (src != 0)
@@ -909,7 +910,7 @@ int TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int o
                     return 0;
                 }
             }
-            return (int)head;
+            return (PTRINT)head;
         }
     }
     return 0;
@@ -934,7 +935,7 @@ int TInputPanel::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
 // Left: hdc and `j` are in ebp and the cached SelectObject in esi in the original; ours has ebx, ebx and ebp
 // (`xor esi,esi` lives on to the a2 test). prioscan: hdc coloured last gives 39. ~9000 more bodies (declaration
 // order, zero order, exits, separate `i` for the second loop, dllimport GDI calls): nothing below 53.
-extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(PTRINT dc, PTRINT obj);
 // 2026-12-23 wave 12 (53, unchanged): 1587 joint bodies (measure and break-test inlines, font select, dbcs, hdc and
 // walk-back loop forms): nothing below 53.
 WIP_FUNC(0x4BA810)
@@ -958,9 +959,9 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     else
         width = I32(0x14) - 10;
     char ownDC = 0;
-    int hdc = ((TDrawArea*)I32(0x20))->GetDC_45FE50("pnl_txt::word_wrap_append");
+    PTRINT hdc = ((TDrawArea*)I32(0x20))->GetDC_45FE50("pnl_txt::word_wrap_append");
     if (hdc == 0) {
-        hdc = (int)g_iat_GetDC_61C2B0(0);
+        hdc = (PTRINT)g_iat_GetDC_61C2B0(0);
         if (hdc == 0)
             return 0;
         ownDC = 1;
@@ -1100,13 +1101,13 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
                     *c = ' ';
         }
         int t = (int)timeGetTime();
-        int r = SliceStyleRuns_4BA6E0(a1, s, k, (int)a2, offset);
+        PTRINT r = SliceStyleRuns_4BA6E0(a1, s, k, (PTRINT)a2, offset);
         g_wrap_time_sum_73F360 += (int)timeGetTime() - t;
         if (a3) {
-            ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (int)buf, 0, r);
+            ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (PTRINT)buf, 0, r);
             cnt++;
         } else
-            ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)buf, 0, r);
+            ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)buf, 0, r);
         s = mbsninc_5FD7A5(s, k);
         offset += k;
         if (cr) {
@@ -1120,12 +1121,12 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     }
     }
     int t = (int)timeGetTime();
-    int r = SliceStyleRuns_4BA6E0(a1, s, n, (int)a2, offset);
+    PTRINT r = SliceStyleRuns_4BA6E0(a1, s, n, (PTRINT)a2, offset);
     g_wrap_time_sum_73F360 += (int)timeGetTime() - t;
     if (a3)
-        ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (int)s, 0, r);
+        ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (PTRINT)s, 0, r);
     else
-        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)s, 0, r);
+        ((C_cluster_4BAE20*)this)->AddLine_4BCF90((PTRINT)s, 0, r);
     SelectObject(hdc, oldFont);
     if (ownDC)
         g_iat_ReleaseDC_61C2B4(0, (void*)hdc);
@@ -1178,14 +1179,14 @@ void TInputPanel::SetMarkupText_4BAE80(char* text, int id, int mode)
     int len = strlen(text) * 2;
     if (len < 0x1000)
     {
-        int runs = ExpandMarkup_4BAFB0(text, g_markup_buf_73E358, id, mode);
+        PTRINT runs = ExpandMarkup_4BAFB0(text, g_markup_buf_73E358, id, mode);
         SetTextLines_FC(g_markup_buf_73E358, runs);
         return;
     }
     char* buf = (char*)New_5F8F60_inp(len);
     if (buf != 0)
     {
-        int runs = ExpandMarkup_4BAFB0(text, buf, id, mode);
+        PTRINT runs = ExpandMarkup_4BAFB0(text, buf, id, mode);
         SetTextLines_FC(buf, runs);
         free_5F90B0(buf);
     }
@@ -1228,7 +1229,7 @@ void __cdecl Append_4BAF80(char** out, char* s)
 // puts it in "b", but then `cur` (prio -190) outranks `style` for ebx (144..157). Case order in the two
 // switches (random sample of ~2000 with the other choices): no effect on it.
 WIP_FUNC(0x4BAFB0)
-int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
+PTRINT TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {
     char* out;
     short amount[3];
@@ -1516,7 +1517,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
         free_5F90B0(head);
         head = 0;
     }
-    return (int)head;
+    return (PTRINT)head;
 }
 
 #ifndef MATCHED_NATIVE
@@ -1547,7 +1548,7 @@ void TTextPanel::SetFontId_4BB930(int index)
 // 0x4BB990 — copy four dwords into +0x108, store the +0x118/+0x11C pair,
 // then drive 0x4BBD30 and vtable slot 0x20 with the constant one.
 MATCH_FUNC(0x4BB990)
-void TTextPanel::SetFont_4BB990(int* a1, int a2, int a3)
+void TTextPanel::SetFont_4BB990(int* a1, PTRINT a2, PTRINT a3)
 {
     int i;
     for (i = 0; i < 4; i++)
@@ -1620,7 +1621,7 @@ void S4BBA00::SetBackground_4BBAC0(int a, unsigned char b)
 
 #pragma function(strcmp)
 MATCH_FUNC(0x4BBAE0)
-void TListPanel::SetBackgroundShape_4BBAE0(int a1, int a2)
+void TListPanel::SetBackgroundShape_4BBAE0(PTRINT a1, int a2)
 {
     TShape* old = bgShape_15c;
     if (old != 0)
@@ -1906,7 +1907,7 @@ void TTextPanel::ForceDraw_4BC170()
     if (visible_70 == 0)
         return;
     BeginDraw_28(i);
-    int dc = render_area_20->GetDC_45FE50("pnl_txt::force_draw");
+    PTRINT dc = render_area_20->GetDC_45FE50("pnl_txt::force_draw");
     if (dc != 0)
     {
         g_iat_SelectClipRgn_61C06C(dc, clip_rgn_8c);
@@ -1949,7 +1950,7 @@ void TTextPanel::draw_4BC260()
         return;
     BeginDraw_28(i);
     DrawBackground_4BC360();
-    int dc = render_area_20->GetDC_45FE50("pnl_txt::draw");
+    PTRINT dc = render_area_20->GetDC_45FE50("pnl_txt::draw");
     if (dc != 0)
     {
         g_iat_SelectClipRgn_61C06C(dc, clip_rgn_8c);
@@ -1984,9 +1985,9 @@ void TTextPanel::DrawBackground_4BC360()
     if (bgShape_15c != 0)
     {
         int c0 = render_area_20->ClipLeft;
-        int c1 = render_area_20->ClipTop;
+        PTRINT c1 = render_area_20->ClipTop;
         int c2 = render_area_20->ClipRight;
-        int c3 = render_area_20->ClipBottom;
+        PTRINT c3 = render_area_20->ClipBottom;
         render_area_20->SetClipBounds_460740(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1);
         if (render_area_20->Lock_45FD90("pnl_txt::draw_background", 1))
         {
@@ -2090,7 +2091,7 @@ extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn
 // 0..3 is plain, shadow, inverse shadow, outline. The GDI calls are dllimport ones: an import address is a constant
 // for the compiler and counts as a live range, a call through a g_iat_ variable does not (y / x order in ebx).
 MATCH_FUNC(0x4BC750)
-void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
+void TInputPanel::DrawRow_4BC750(PTRINT dc, int a2, short row, unsigned char flag)
 {
     int c1;
     int c2;
@@ -2238,7 +2239,7 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
 // The unused second _mbslen result is kept as a local (the original calls it).
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4BCBC0)
-void TInputPanel::MeasureRow_4BCBC0(int dc, short a2, short row, void* rect, int a5, int a6)
+void TInputPanel::MeasureRow_4BCBC0(PTRINT dc, short a2, short row, void* rect, PTRINT a5, int a6)
 {
     int mode;
     char* str;
@@ -2361,7 +2362,7 @@ int __stdcall sub_4BCE70(__int16 a1)
 
 // 0x4BCE80 — alternate entry thunk: tail-jump to the 0x4BD490 slot dispatcher.
 MATCH_FUNC(0x4BCE80)
-int TListPanel::GetCurLineValueThunk_4BCE80()
+PTRINT TListPanel::GetCurLineValueThunk_4BCE80()
 {
     return GetCurLineValue_4BD490();
 }
@@ -2389,11 +2390,11 @@ void TListPanel::SetCurLine_4BCEB0(short v)
 }
 
 MATCH_FUNC(0x4BCED0)
-void TListPanel::SelectByText_4BCED0(int a1)
+void TListPanel::SelectByText_4BCED0(PTRINT a1)
 {
     int sel = curLine_104;
     int i = 0;
-    for (int n = lines_f8; n; n = *(int*)(n + 0x24), i++)
+    for (PTRINT n = lines_f8; n; n = *(int*)(n + 0x24), i++)
     {
         if (strcmp(*(char**)n, (char*)a1) == 0)
         {
@@ -2416,7 +2417,7 @@ MATCH_FUNC(0x4BCF50)
 int TListPanel::FindValueIndex_4BCF50(int a2)
 {
     int i = 0;
-    for (int n = lines_f8; n; n = *(int*)(n + 0x24), i++)
+    for (PTRINT n = lines_f8; n; n = *(int*)(n + 0x24), i++)
     {
         if (*(int*)(n + 8) == a2)
         {
@@ -2429,7 +2430,7 @@ int TListPanel::FindValueIndex_4BCF50(int a2)
 
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x4BCF90)
-void C_cluster_4BAE20::AddLine_4BCF90(int a1, int a2, int a3)
+void C_cluster_4BAE20::AddLine_4BCF90(PTRINT a1, int a2, PTRINT a3)
 {
     InsertLineText_4BD000(lineCount_fc, a1, a2, a3);
 }
@@ -2437,7 +2438,7 @@ void C_cluster_4BAE20::AddLine_4BCF90(int a1, int a2, int a3)
 #pragma function(strcmp)
 // 0x4BCFB0 — append a line: slot +0x118 at index +0xFC (the line count).
 MATCH_FUNC(0x4BCFB0)
-int TListPanel::AppendLine_4BCFB0(int text, int a2, int a3)
+int TListPanel::AppendLine_4BCFB0(PTRINT text, PTRINT a2, int a3)
 {
     return InsertLine_118(lineCount_fc, text, a2, a3, 0);
 }
@@ -2452,7 +2453,7 @@ int C_cluster_4BAE20::AppendLineId_4BCFE0(int a1, int a2)
 }
 
 MATCH_FUNC(0x4BD000)
-void C_cluster_4BAE20::InsertLineText_4BD000(int a, int b, int c, int d)
+void C_cluster_4BAE20::InsertLineText_4BD000(int a, PTRINT b, int c, PTRINT d)
 {
     InsertLine_118(a, b, 0, c, d);
 }
@@ -2564,7 +2565,7 @@ int C_cluster_4BAE20::InsertLineId_4BD260(int a1, int a2, int a3, int a4)
 {
     char buffer[0x100];
     Other_4A2140(a2, buffer, 0x100);
-    InsertLineText_4BD000(a1, (int)buffer, a3, a4);
+    InsertLineText_4BD000(a1, (PTRINT)buffer, a3, a4);
 }
 
 #pragma function(strcmp)
@@ -2572,7 +2573,7 @@ int C_cluster_4BAE20::InsertLineId_4BD260(int a1, int a2, int a3, int a4)
 // the +0x174 bulk flag cleared for the call) and remove the old one now at
 // index + 1; the flag is restored either way.
 MATCH_FUNC(0x4BD2B0)
-int TListPanel::ReplaceLine_4BD2B0(int index, int text, int a3, int a4)
+int TListPanel::ReplaceLine_4BD2B0(int index, PTRINT text, PTRINT a3, int a4)
 {
     int saved = bulkAdd_174;
     bulkAdd_174 = 0;
@@ -2597,7 +2598,7 @@ int TListPanel::RemoveLine_4BD310(int index)
     if (index == 0)
     {
         n = (TLstNode*)lines_f8;
-        lines_f8 = (int)n->next_24;
+        lines_f8 = (PTRINT)n->next_24;
     }
     else
     {
@@ -2670,9 +2671,9 @@ int TListPanel::FindText_4BD430(char* text)
 #pragma function(strcmp)
 // 0x4BD490 — dispatch the +0x104 row word through virtual slot +0x11C.
 MATCH_FUNC(0x4BD490)
-int TListPanel::GetCurLineValue_4BD490()
+PTRINT TListPanel::GetCurLineValue_4BD490()
 {
-    return (int)GetLineText_11C(curLine_104);
+    return (PTRINT)GetLineText_11C(curLine_104);
 }
 
 #pragma intrinsic(strcmp)
@@ -2725,14 +2726,14 @@ void TInputPanel::GetLineInfo_4BD4E0(int index, void* a2, void* a3, int* a4, int
 }
 
 MATCH_FUNC(0x4BD560)
-int C_cluster_4BD5A0::GetLineText2_4BD560(int a1)
+PTRINT C_cluster_4BD5A0::GetLineText2_4BD560(int a1)
 {
     int i = 0;
     for (T4BD560Node* n = (*(T4BD560Node **)&list_F8); n; n = n->next, i++)
         if (i == a1)
             return n->field_04;
     g_str_empty_73e354[0] = 0;
-    return (int)g_str_empty_73e354;
+    return (PTRINT)g_str_empty_73e354;
 }
 
 MATCH_FUNC(0x4BD5A0)

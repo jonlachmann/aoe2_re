@@ -1,5 +1,6 @@
 // RGE_Master_Static_Object (was S4781E0) — type-10 master record, vtable 0x621200 (the generated types/ui/C_vt621200.h duplicate is gone)
 #pragma once
+#include "ptrint.h"
 #include "ui/S4781E0Entry.hpp"
 #include "guest_ptr.hpp"
 
@@ -104,9 +105,9 @@ public:
     RGE_Master_Static_Object* Ctor_477DA0(RGE_Master_Static_Object* src, int copy);  // copy ctor (vtable 0x621200)
     RGE_Master_Static_Object* Ctor_477DF0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);  // load ctor (vtable 0x621200)
     RGE_Master_Static_Object* Ctor_477E20(void* f, int a2, int a3, int a4, int rd);     // text-read ctor
-    RGE_Master_Static_Object* Ctor_477E60(int fd, void** tbl, int a3, int a4, int ld);  // table-load ctor
-    int Read_4788C0(void* f, int a2, int a3, int a4);
-    int Load_478DD0(int fd, void** tbl, int a3, int a4);
+    RGE_Master_Static_Object* Ctor_477E60(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);  // table-load ctor
+    int Read_4788C0(void* f, PTRINT a2, PTRINT a3, int a4);
+    int Load_478DD0(int fd, void** tbl, PTRINT a3, PTRINT a4);
     void Dtor_4791D0();
     void* Make_479210(void* world, int a2, int a3, int a4);
     void* Clone_4792E0();

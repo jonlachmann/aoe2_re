@@ -2,6 +2,7 @@
 // C_vt61C800_61C800.h). This TU carries the 29-byte guard 0x403A20. It compares
 // the raw int at +0x20 with the bit pattern of -1.0f and dispatches slot +0x5C.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -24,7 +25,7 @@ public:
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T61C800Move {               // 0x44-byte move action, ctor 0x4073F0
 public:
-    T61C800Move(RGE_Static_Object* u, float x, float y, float z, int a5, int a6);
+    T61C800Move(RGE_Static_Object* u, float x, float y, float z, int a5, PTRINT a6);
     void SetByte_409E10(int v);
     char pad_00[0x44];
 };
@@ -38,7 +39,7 @@ public:
 
 
     RGE_Action_Explore* Init_4039B0(int a1, int a2);   // 0x4039B0 load-ctor body (type 4)
-    RGE_Action_Explore* Init_4039E0(int a1, int a2, float a3, float a4, float a5);   // 0x4039E0 ctor body
+    RGE_Action_Explore* Init_4039E0(int a1, PTRINT a2, float a3, float a4, float a5);   // 0x4039E0 ctor body
     void M_403A20(int unused);
     void SetState_403A40(unsigned char s);
     char Update_403BD0();

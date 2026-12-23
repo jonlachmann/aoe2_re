@@ -3,6 +3,7 @@
 // slot +0xD0 is the per-frame world update 0x5E5CF0. Slots are placeholders
 // except the ones 0x5E5CF0 calls on itself (+0xB0, +0xD4, +0xDC).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -51,8 +52,8 @@ public:
     virtual void LoadMap_04c(int fd, int a2);   // +0x4C 0x5E42B0
     virtual void Load58_050(int fd);            // +0x50 0x5E4320
     virtual void Load_054(int fd);              // +0x54
-    virtual void LoadSim_058(int fd, int a2);   // +0x58 0x5E4390
-    virtual void Load_05c(int fd, int a2, int a3); // +0x5C 0x5E43F0
+    virtual void LoadSim_058(int fd, PTRINT a2);   // +0x58 0x5E4390
+    virtual void Load_05c(int fd, int a2, PTRINT a3); // +0x5C 0x5E43F0
     virtual void InitGaia_060();                // +0x60 0x5E5170
     virtual void slot_064();
     virtual void InitPlayers_068(struct TWorldScen* setup); // +0x68 0x5E5200
@@ -62,17 +63,17 @@ public:
     virtual void Load_078(int fd);              // +0x78 0x5E7CB0
     virtual char Load_07c(struct TWorldScen* scen); // +0x7C 0x5E7A00
     virtual char Load_080(int scen, struct TWorldScen* setup); // +0x80 0x5E7710
-    virtual void Load_084(int fd, int setup);   // +0x84 0x5E7CD0 v1.01 save
-    virtual void Load_088(int fd, int setup);   // +0x88 0x5E7FA0 v1.02/1.03
-    virtual void Load_08c(int fd, int setup);   // +0x8C 0x5E8290 v1.04
-    virtual void Load_090(int fd, int setup);   // +0x90 0x5E85D0 v1.05
-    virtual void Load_094(int fd, int setup);   // +0x94 0x5E88C0 v1.06
-    virtual void Load_098(int fd, int setup);   // +0x98 0x5E8C20 v1.07
-    virtual void Load_09c(int fd, int setup);   // +0x9C 0x5E8F80 v1.08
-    virtual void Load_0a0(int fd, int setup);   // +0xA0 0x5E92E0 v1.09-1.11
-    virtual void Load_0a4(int fd, int setup);   // +0xA4 0x5E9640 v1.12
-    virtual void Load_0a8(int fd, int setup);   // +0xA8 0x5E9990 v1.13
-    virtual void Load_0ac(int fd, int setup, int ver); // +0xAC 0x5E9D50 v1.14+
+    virtual void Load_084(int fd, PTRINT setup);   // +0x84 0x5E7CD0 v1.01 save
+    virtual void Load_088(int fd, PTRINT setup);   // +0x88 0x5E7FA0 v1.02/1.03
+    virtual void Load_08c(int fd, PTRINT setup);   // +0x8C 0x5E8290 v1.04
+    virtual void Load_090(int fd, PTRINT setup);   // +0x90 0x5E85D0 v1.05
+    virtual void Load_094(int fd, PTRINT setup);   // +0x94 0x5E88C0 v1.06
+    virtual void Load_098(int fd, PTRINT setup);   // +0x98 0x5E8C20 v1.07
+    virtual void Load_09c(int fd, PTRINT setup);   // +0x9C 0x5E8F80 v1.08
+    virtual void Load_0a0(int fd, PTRINT setup);   // +0xA0 0x5E92E0 v1.09-1.11
+    virtual void Load_0a4(int fd, PTRINT setup);   // +0xA4 0x5E9640 v1.12
+    virtual void Load_0a8(int fd, PTRINT setup);   // +0xA8 0x5E9990 v1.13
+    virtual void Load_0ac(int fd, PTRINT setup, int ver); // +0xAC 0x5E9D50 v1.14+
     virtual void WriteStatus_0b0(void* f, int full);
     virtual void Destroy_0b4(int flag);     // +0xB4 deleting destructor (0x5B57F0)
     virtual void slot_0b8();
@@ -120,7 +121,7 @@ public:
     void LoadMap_5E42B0(int fd, int a2); // 0x5E42B0 (slot +0x4C)
     void Load58_5E4320(int fd);          // 0x5E4320 (slot +0x50)
     void LoadSim_5E4390(int fd, int a2); // 0x5E4390 (slot +0x58)
-    void Load_5E43F0(int fd, int a2, int a3); // 0x5E43F0 (slot +0x5C)
+    void Load_5E43F0(int fd, int a2, PTRINT a3); // 0x5E43F0 (slot +0x5C)
     char Load_5E4520(char* dir, int a, int b); // 0x5E4520 (slot +0xC4)
     void Shutdown_5E4660();            // 0x5E4660 (slot +0xCC)
     void InitGaia_5E5170();            // 0x5E5170 (slot +0x60)
@@ -133,11 +134,11 @@ public:
     char LoadSoundsText_5E3140(char* name);  // 0x5E3140 (slot +0x14)
     char LoadTablesText_5E3280(char* name);  // 0x5E3280 (slot +0x04)
     void Timeout_5E6850();             // 0x5E6850 (slot +0xD4)
-    char Load_5E7710(int a1, int a2);  // 0x5E7710 (slot +0x80)
-    char Load_5E7A00(int a1);          // 0x5E7A00 (slot +0x7C)
-    char Start_5E5A00(int a1, int a2); // 0x5E5A00 (slot +0xEC)
-    char Start_5E5450(int a1, int a2); // 0x5E5450 (slot +0xE8)
-    void Load_5E9D50(int fd, int a2, int ver); // 0x5E9D50 (slot +0xAC)
+    char Load_5E7710(PTRINT a1, PTRINT a2);  // 0x5E7710 (slot +0x80)
+    char Load_5E7A00(PTRINT a1);          // 0x5E7A00 (slot +0x7C)
+    char Start_5E5A00(PTRINT a1, int a2); // 0x5E5A00 (slot +0xEC)
+    char Start_5E5450(PTRINT a1, int a2); // 0x5E5450 (slot +0xE8)
+    void Load_5E9D50(int fd, PTRINT a2, int ver); // 0x5E9D50 (slot +0xAC)
     void Save_5E6A70(int fd, int a2);  // 0x5E6A70 (slot +0x70)
     char Save_5E6E50(char* name, int mode, char a3); // 0x5E6E50 (slot +0xF0)
     void Save_5E7330(int fd, char* name); // 0x5E7330 (slot +0x100)
@@ -150,7 +151,7 @@ public:
     class T5E5CF0Effect* FindEffect_5EB0F0(int id);  // 0x5EB0F0
     int Get194_5EA3A0();                             // 0x5EA3A0
     int M_5EA410(int unused);                        // 0x5EA410
-    class RGE_Action_Object* GetObject_5EA420(int id);      // 0x5EA420
+    class RGE_Action_Object* GetObject_5EA420(PTRINT id);      // 0x5EA420
     int NextId_5EA470();                             // 0x5EA470
     int NextNegId_5EA4D0();                          // 0x5EA4D0
     int Add_5EA510(class RGE_Static_Object* o);         // 0x5EA510 (slot +0x114)
@@ -184,14 +185,14 @@ public:
     class TWorldPath* AddPath_5EACE0();          // 0x5EACE0
     int RemovePath_5EAD90(class TWorldPath* p);  // 0x5EAD90
     void ClearPaths_5EADE0();                    // 0x5EADE0
-    char PushList_5EA770(unsigned char which, int v);      // 0x5EA770
+    char PushList_5EA770(unsigned char which, PTRINT v);      // 0x5EA770
     class TWorldPath* FindPath_5EACB0(int id);   // 0x5EACB0
     void SaveEffects_5EAE40(int fd);             // 0x5EAE40
     void LoadEffects_5EAEA0(int fd);             // 0x5EAEA0
     class T5E5CF0Effect* NewEffect_5EB120(int assign); // 0x5EB120
     int DeleteEffect_5EB210(int id);             // 0x5EB210
     int CommonGroup_5EB290(int* ids, int n);     // 0x5EB290
-    void SetGame_5E4610(int a1);                 // 0x5E4610
+    void SetGame_5E4610(PTRINT a1);                 // 0x5E4610
     void SetSpeed_5E5160(int v);                 // 0x5E5160
     int IsTurn_5E68A0(int v);                    // 0x5E68A0
     int PlayerTime_5E68C0(int index);            // 0x5E68C0
@@ -228,7 +229,7 @@ public:
     short entry_count_50;                     // +0x50
     short pad_052;
     class TWorldEntry** entries_54;           // +0x54 (filled by slot +0x30)
-    int tech_58;                             // +0x58
+    PTRINT tech_58;                             // +0x58
     short tbl_rows_5c;                        // +0x5C
     short tbl_cols_5e;                        // +0x5E
     int** tbl_60;                             // +0x60 [rows][cols] dwords
@@ -256,7 +257,7 @@ public:
     E5E2Obj** ids_ac;                              // +0xAC
     int id_used_b0;                             // +0xB0 registered ids (0x5EA510)
     int id_count_b4;                          // +0xB4 capacity of ids_ac
-    int* neg_ids_b8;                          // +0xB8
+    PTRINT* neg_ids_b8;                          // +0xB8
     int neg_id_used_bc;                             // +0xBC registered negative ids
     int neg_id_count_c0;                      // +0xC0 capacity of neg_ids_b8
     int field_c4;                             // +0xC4 (0x5E68E0: -1 = none)

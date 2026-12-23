@@ -1,6 +1,7 @@
 // RGE_RMM_Terrain_Generator — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); authoritative header now
 // derives from the RGE_RANDOM_MAP_MODULE grid base (vtable 0x623B20).
+#include "ptrint.h"
 #include "ui/C_vt623B20.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -8,7 +9,7 @@
 class S5ECB623B20 {
 public:
     int Add_5EC4B0(int* a1, int a2);
-    int M_5EC6E0(int a1);
+    PTRINT M_5EC6E0(int a1);
     char M_5EC090(int x, int y);
 };
 #include "ui/S47E630.hpp"
@@ -39,7 +40,7 @@ extern "C" double __cdecl sqrt(double);
 // literal vtable store, copy the 0x5CF-dword block from src into +0x38, +0x24
 // = 2.0f, return this. Caller allocates 0x1778 (class size).
 MATCH_FUNC(0x4CAE20)
-RGE_RMM_Terrain_Generator* RGE_RMM_Terrain_Generator::Init_4CAE20(int a1, int a2, void* src)
+RGE_RMM_Terrain_Generator* RGE_RMM_Terrain_Generator::Init_4CAE20(PTRINT a1, int a2, void* src)
 {
     Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x623b20;

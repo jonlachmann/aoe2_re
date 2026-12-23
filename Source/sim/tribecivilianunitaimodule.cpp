@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_vt62A0C0.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt62A0C0.cpp
+#include "ptrint.h"
 #include "C_vt62A0C0.hpp"
 #include "crt/crt_callees.hpp"
 #include "app/C_vt61D890.hpp"   // UnitAIModule
@@ -13,7 +14,7 @@
 #ifndef MATCHED_NATIVE
 class C_vt62A0C0_584C90 : public C_cluster_411D20 {
 public:
-    C_vt62A0C0_584C90(int a, int b);
+    C_vt62A0C0_584C90(PTRINT a, int b);
     virtual void vslot_00();
 };
 
@@ -67,7 +68,7 @@ public:
 #ifndef MATCHED_NATIVE
 // 0x584C90 — TribeCivilianUnitAIModule constructor: 37-entry type table.
 MATCH_FUNC(0x584C90)
-C_vt62A0C0_584C90::C_vt62A0C0_584C90(int a, int b) : C_cluster_411D20(a, b)
+C_vt62A0C0_584C90::C_vt62A0C0_584C90(PTRINT a, int b) : C_cluster_411D20(a, b)
 {
     count_164 = 0x25;
     types_160 = new int[0x25];

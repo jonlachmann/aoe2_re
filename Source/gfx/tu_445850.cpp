@@ -32,11 +32,11 @@ extern TPalFix446D50 g_6521d8_446D50[];   // = g_palette_fixes_6521d8 (typed TPa
 // 0x445850..0x446090: 8-bit DIB blit helpers (bitmap header: +4 width,
 // +8 height, negative = top-down; 0x446050 gives stride/height/direction).
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h, int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);   // defined below
-int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h,
+int __cdecl Clip_445E70(PTRINT bmp, TRect* clip, int* x, int* y, int* w, int* h, int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);   // defined below
+int __cdecl Clip_445E70(PTRINT bmp, TRect* clip, int* x, int* y, int* w, int* h,
                         int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);
-int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);   // defined below
-int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);
+PTRINT __cdecl sub_446050(PTRINT a1, unsigned int* a2, PTRINT* a3, int* a4);   // defined below
+PTRINT __cdecl sub_446050(PTRINT a1, unsigned int* a2, PTRINT* a3, int* a4);
 
 // Per-row opaque span of an 8-bit mask image (built by 0x446090).
 struct Span446090 {
@@ -172,10 +172,10 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int
                          int doclip, int flipx, int flipy)
 {
     unsigned int dstride;
-    int dheight;
+    PTRINT dheight;
     int ddir;
     unsigned int sstride;
-    int sheight;
+    PTRINT sheight;
     int sdir;
     if (doclip && !Clip_445E70(dbmp, clip, &x, &y, &w, &h, &sx, &sy, &sw, &sh, flipx, flipy))
         return;
@@ -247,10 +247,10 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, 
                                    int transp)
 {
     unsigned int dstride;
-    int dheight;
+    PTRINT dheight;
     int ddir;
     unsigned int sstride;
-    int sheight;
+    PTRINT sheight;
     int sdir;
     if (mask && !mask->any_clear) {
         Blit_445850(dbmp, dbits, clip, x, y, w, h, sbmp, sbits, sx, sy, sw, sh, doclip, flipx, flipy);
@@ -342,7 +342,7 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, 
 // (inclusive right/bottom) or the bitmap, trimming the source rect by the
 // 8.8 scale (mirrored edges with flipx/flipy). 0 when nothing is left.
 MATCH_FUNC(0x445E70)
-int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h,
+int __cdecl Clip_445E70(PTRINT bmp, TRect* clip, int* x, int* y, int* w, int* h,
                         int* sx, int* sy, int* sw, int* sh, int flipx, int flipy)
 {
     int left, top, right, bottom;
@@ -416,15 +416,15 @@ int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h,
 }
 
 MATCH_FUNC(0x446050)
-int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4)
+PTRINT __cdecl sub_446050(PTRINT a1, unsigned int* a2, PTRINT* a3, int* a4)
 {
-    int result;
+    PTRINT result;
     *a2 = (*(int*)(a1 + 4) + 3) & 0xFFFFFFFC;
     result = *(int*)(a1 + 8);
     *a3 = result;
     if (result < 0) {
         *a3 = -result;
-        result = (int)a4;
+        result = (PTRINT)a4;
         *a4 = 1;
     } else {
         *a4 = -1;
@@ -438,10 +438,10 @@ int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4)
 // 2026-12-23 (wave 11, 34 -> 0): row pointer in full per direction arm, width read before the malloc and
 // any = 0 after the null test, `empty = 0` before `first = x`, span stores straight through out->rows[row].
 MATCH_FUNC(0x446090)
-int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
+int __cdecl sub_446090(PTRINT bmp, Mask446090* out, unsigned char* bits)
 {
     unsigned int stride;
-    int height;
+    PTRINT height;
     int dir;
     sub_446050(bmp, &stride, &height, &dir);
     int width = *(int*)(4 + bmp);
@@ -705,7 +705,7 @@ TBmpInfoHdr* __cdecl ReadDibBitmapInfo_446610(int fh)
 // map to 0 get the first non-zero index found by stepping off colour 0.
 // The GlobalReAlloc'd block is assumed not to move (the lock is dropped).
 MATCH_FUNC(0x446840)
-void __cdecl sub_446840(void* dib, int pal, int remap, int keep0)
+void __cdecl sub_446840(void* dib, PTRINT pal, int remap, int keep0)
 {
     TBmpInfoHdr* lpbi = (TBmpInfoHdr*)dib;
     void* hpal = (void*)pal;

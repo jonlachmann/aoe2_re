@@ -3,19 +3,20 @@
 // Assembled by Scripts/tu_move.py from Source/game/C_cluster_438A00.cpp, Source/game/C_cluster_438ED0.cpp, Source/game/C_cluster_438F10.cpp, Source/game/C_cluster_439840.cpp, Source/game/S438120.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/game/S438120.cpp
+#include "ptrint.h"
 #include "game/S438120.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "game/C_global_66451C.hpp"
 #include "matched_mem.h"
 
-extern int __cdecl sub_5FCE14(char* dst, char* fmt, int, int, int, int, int);
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, int, int, int, int, PTRINT);
 extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, int, int);
 extern int __cdecl sub_5FCE14_2(char* dst, char* fmt);
 extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, int);
 extern int __cdecl sub_5FCE14_5(char* dst, char* fmt, int, int, int);
 extern int __cdecl sub_5FCE14_6(char* dst, char* fmt, int, int, int, int);
-extern void __cdecl sub_4378C0_8(int, int, char*, int, int, int, int, int);
+extern void __cdecl sub_4378C0_8(PTRINT, int, char*, int, int, int, int, int);
 extern "C" int __cdecl abs(int);
 
 #pragma intrinsic(strcpy, strcat)
@@ -49,7 +50,7 @@ extern "C" int __cdecl abs(int);
 #include "globals.hpp"
 #include "matched_mem.h"
 
-extern void __cdecl sub_4378C0_3(int, char*, int);
+extern void __cdecl sub_4378C0_3(PTRINT, char*, PTRINT);
 
 // ---- from Source/game/C_cluster_438F10.cpp
 #include "C_cluster_438F10.hpp"
@@ -513,7 +514,7 @@ char* TCommSpeedControl::BufText_438A40(int player)
         return 0;
     int b = gran_12c;
     int a = buf_11c;
-    int elapsed = frameTimer_104->Stats_4BF130(0x32);
+    PTRINT elapsed = frameTimer_104->Stats_4BF130(0x32);
     int prod = a * b;
     int rem = bufLeft_124;
     sub_5FCE14(g_comm_turn_text_6654A0, g_str_buf_d_d_gran_d_ms_turn_d_ms_65103C,
@@ -697,7 +698,7 @@ int TCommSpeedControl::AdjustSpeed_438C50(int* a1, int* a2, int a3)
 // 0x438EB0 — log one integer through the 0x6510D0 format; the caller enters
 // this through the object's member ABI but the body ignores `this`.
 MATCH_FUNC(0x438EB0)
-void C_cluster_438ED0::M_438EB0(int a1)
+void C_cluster_438ED0::M_438EB0(PTRINT a1)
 {
     sub_4378C0_3(g_debug_log_669558, g_str_speed_set_v1_d_6510D0, a1);
 }
@@ -727,7 +728,7 @@ void TSavedGameList::M_438F10()
     {
         for (int i = 0; i < count_E58; i++)
         {
-            int p = (int)records_E54[i].fileName_0;
+            PTRINT p = (PTRINT)records_E54[i].fileName_0;
             if (p != 0)
                 free_5F90B0((void*)p);
             records_E54[i].fileName_0 = 0;

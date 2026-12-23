@@ -4,6 +4,7 @@
 // priority list (sorted by key, +0x0C) hanging off a head node.
 // The class map also names 0x4BF790..0x4BF810 C_cluster_4BF790; same object.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -35,7 +36,7 @@ struct GridLink4BF6B0 {
 // was C_cluster_4BF6B0
 class RGE_RANDOM_MAP_MODULE {
 public:
-    int field_00;                // +0x00
+    PTRINT field_00;                // +0x00
     RGE_RANDOM_MAP_MODULE* field_04;                // +0x04
     GridLink4BF6B0* children;    // +0x08
     void* map;                   // +0x0C
@@ -50,7 +51,7 @@ public:
     int* cells_30;               // +0x30
     GridNode4BF6B0** rows;       // +0x34
 
-    RGE_RANDOM_MAP_MODULE* Init_4BF1C0(int a1, int a2, char a3);
+    RGE_RANDOM_MAP_MODULE* Init_4BF1C0(PTRINT a1, PTRINT a2, char a3);
     void GetPools_4BF670(int** a1, int** a2, int** a3, GridNode4BF6B0*** a4);
     RGE_RANDOM_MAP_MODULE* D_4BF280(int flags);
     void D_4BF2A0();
@@ -69,14 +70,14 @@ public:
     void Unlink_4BF810(GridNode4BF6B0* n);
     void ClearLinks_4BF840();
     void Detach_4BF6E0(GridNode4BF6B0* n);
-    char FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5);
-    char FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a5);
+    char FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, PTRINT a3, PTRINT a4, PTRINT a5);
+    char FindPathOnce_4BF980(int a1, int a2, PTRINT a3, PTRINT a4, PTRINT a5);
     char CheckBox_4C26C0(int x, int y, unsigned char terrain, unsigned char elevation, int radius);
     void CollectCells_4C2A20(GridNode4BF6B0* head, unsigned char terrain, unsigned char elevation);
     void UnlinkSquare_4C2AD0(int x, int y, int r);
     void UnlinkSquare2_4C4100(int a1, int a2, int a3);
     void CollectOccupied_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, int a5);
-    void M_4C4C00(int a1, int a2, int a3, int a4);
-    void PlaceClump_4C4DD0(int a1, int a2, int a3, int a4);
+    void M_4C4C00(PTRINT a1, int a2, int a3, PTRINT a4);
+    void PlaceClump_4C4DD0(PTRINT a1, int a2, int a3, PTRINT a4);
     void TestShuffle_4BF890(GridNode4BF6B0* a1);
 };

@@ -33,7 +33,7 @@ public:
 // Record returned by 0x41CB00 (defined where it is used, sim/C_vt62C1E0.cpp).
 class T41CB00Saved;
 // Object returned by 0x41F840 (current player); +0xA2 is its type byte.
-class T41F840Player { public: char pad_00[0x70]; int field_70; char pad_74[0x9c - 0x74]; int player_id_9c; char pad_a0[0xa2 - 0xa0]; unsigned char field_a2; char pad_a3[0xa8 - 0xa3]; float* attrs_a8; char pad_ac[0x1a4 - 0xac]; int field_1a4; };
+class T41F840Player { public: char pad_00[0x70]; int field_70; char pad_74[0x9c - 0x74]; int player_id_9c; char pad_a0[0xa2 - 0xa0]; unsigned char field_a2; char pad_a3[0xa8 - 0xa3]; float* attrs_a8; char pad_ac[0x1a4 - 0xac]; PTRINT field_1a4; };
 
 // 32-byte per-slot timing record at +0x554 + 32*slot (0x41C800 accumulates,
 // 0x41C860 writes +0x14, 0x41C880/0x41C8A0/0x41C8C0 read).
@@ -71,11 +71,11 @@ public:
     virtual void GetError_018();
     virtual void GetMessage_01C(int type, int id, char* buf, int len);  // +0x1C string by type/id
     virtual char* GetStringStatic_020(int id);    // +0x20 string by id (alias GetStringStatic_41C900)
-    virtual char* GetString_41C920(int id, char* buf, int len);  // +0x24
-    virtual char* GetMessageText_028(int a, int b, int e, int c, int d);   // +0x28 string by type/id into buffer c
+    virtual char* GetString_41C920(PTRINT id, char* buf, int len);  // +0x24
+    virtual char* GetMessageText_028(int a, int b, int e, PTRINT c, int d);   // +0x28 string by type/id into buffer c
     virtual void* slot_011();               // +0x2C sound player object
     virtual void* slot_012();               // +0x30 (0x5EA9D0: object, slot +0x20 refresh)
-    virtual void* slot_013(int a1);         // +0x34 object factory (0x41CCC0)
+    virtual void* slot_013(PTRINT a1);         // +0x34 object factory (0x41CCC0)
     virtual void slot_014();
     virtual void slot_015();
     virtual void Notify_40(int msg, int player, int a, int b, int c);  // +0x40
@@ -140,9 +140,9 @@ public:
     virtual void OnActivateApp_0F0();
     virtual void OnInitMenu_0F4();
     virtual void OnExitMenuLoop_0F8();
-    virtual int OnSize_420D10(int a1, int a2, int a3, int a4);
+    virtual int OnSize_420D10(PTRINT a1, int a2, int a3, int a4);
     virtual void OnPaletteChanged_100();
-    virtual void OnQueryNewPalette_104(int a1, int a2, int a3, int a4);   // +0x104
+    virtual void OnQueryNewPalette_104(PTRINT a1, int a2, int a3, int a4);   // +0x104
     virtual void OnClose_108();
     virtual void OnDestroy_10C();
     virtual void slot_068();
@@ -179,8 +179,8 @@ public:
     void* hwnd_28;               // +0x28 window handle (HWND)
     int window_active_2C;                 // +0x2C window active
     int appActive_30;                 // +0x30
-    int palette_34;                 // +0x34, result of the 0x49FB60 build
-    int instanceMutex_38;         // +0x38 single-instance mutex (0x41F3A0)
+    PTRINT palette_34;                 // +0x34, result of the 0x49FB60 build
+    PTRINT instanceMutex_38;         // +0x38 single-instance mutex (0x41F3A0)
     int field_3C;                 // +0x3C
     int field_40;                 // +0x40
     int seed_44;                  // +0x44 fixed world random seed (-1 = pick one, 0x5E5450)
@@ -233,9 +233,9 @@ public:
     int msync_1F0;                // +0x1F0 "MSYNC" command line option (0x41D070)
     int cursor_enabled_1f4;                // +0x1F4 cursor enable
     int field_1f8;                // +0x1F8
-    int cursor_1fc;                // +0x1FC current cursor
+    PTRINT cursor_1fc;                // +0x1FC current cursor
     int active_200;                // +0x200 active flag
-    int early_exit_204;                // +0x204 early-exit flag
+    PTRINT early_exit_204;                // +0x204 early-exit flag
     short fontCount_208;          // +0x208 entries of fonts_20C
     char pad_20a[0x20C - 0x20A];
     PTRINT fonts_20C;                // +0x20C 12-byte record table (0x41F6A0)
@@ -317,7 +317,7 @@ public:
 
     // Base methods matched in sim/C_vt62C1E0.cpp / game/free_game.cpp.
     RGE_Base_Game* M_41B760(void* parent, int flag);  // base constructor body 0x41B760
-    void SetCursor_41FA40(int a1);        // 0x41FA40 set cursor
+    void SetCursor_41FA40(PTRINT a1);        // 0x41FA40 set cursor
     float Get924_421750();
     int Get928_421760();
     int Get9D4_421780();
@@ -405,8 +405,8 @@ public:
     void M_41CE70(int v);
     char SelectProfiles_41CF10(int a1, int a2, int a3);
     void M_41CF60();
-    int CreateFont_41EEE0(int a1, int a2, int a3);
-    int CreateFontEx_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6);
+    int CreateFont_41EEE0(PTRINT a1, int a2, int a3);
+    int CreateFontEx_41EFE0(PTRINT a1, char* a2, int a3, int a4, int a5, int a6);
     void* Font_41F6A0(int index);  // 12-byte record at fonts_20C + 12*index
     PTRINT Shape_41F6C0(int index);
     PTRINT Sound_41F6E0(int i);
@@ -445,7 +445,7 @@ public:
     void Mark_422420();           // 0x422420 (game/free_game.cpp)
 
     bool OnCommand_4208B0(int a, int b, int c, int d);
-    char* GetStringStatic_41C900(int id);
+    char* GetStringStatic_41C900(PTRINT id);
     void GetMessage_41C950(int a, int b, int c, int d);
     void SetGameMode_41BC00(int v);
     void M_41BC10(int a, int b, int c, int d, int e);
@@ -460,13 +460,13 @@ public:
     void Init_41EB30();
     void Set_41F610(int a, int b);
     bool OnMciNotify_4208D0(int a, int b, int c, int d);
-    int OnPaint_4208F0(int a1, int a2, int a3, int a4);
+    int OnPaint_4208F0(PTRINT a1, int a2, int a3, int a4);
     void M_420FA0();
     bool OnInitMenu_420CD0(int a, int b, int c, int d);
     bool OnExitMenuLoop_420CF0(int a, int b, int c, int d);
     void SetText_4213B0();
     void Wrap_4213D0();
-    void GetOptions_4215B0(int a1);        // 0x4215B0 read the +0x924 options back into a 0xB0 block
+    void GetOptions_4215B0(PTRINT a1);        // 0x4215B0 read the +0x924 options back into a 0xB0 block
     char* ClearGlobal_421A40();
     void M_5E2CC0(int a, int b);
     void UnpackMouse_41F780(int keys, int lParam, TMousePt41F780* pt, int* left, int* right,
@@ -480,9 +480,9 @@ public:
     int ApplyMusicSettings_41EDE0();
     void ShutdownMusic_41EE80();
     void LoadOptions_4213F0();
-    void ApplyOptions_421430(int rec);
-    int OnPaletteChanged_420DB0(int a1, int a2, int a3, int a4);
-    int OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4);
+    void ApplyOptions_421430(PTRINT rec);
+    int OnPaletteChanged_420DB0(PTRINT a1, int a2, int a3, int a4);
+    int OnQueryNewPalette_420E40(PTRINT hwnd, int a2, int a3, int a4);
     int OnClose_420F20(int a1, int a2, int a3, int a4);
     int OnDestroy_420F60(int a1, int a2, int a3, int a4);
     int OnMouseWheel_420590(int hwnd, int msg, unsigned int wParam, int lParam);

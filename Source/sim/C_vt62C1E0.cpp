@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt62C1E0.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -14,9 +15,9 @@
 
 extern unsigned char g_str_empty_75fdc4;
 
-extern int g_cursor_id_66459C;
+extern PTRINT g_cursor_id_66459C;
 extern void __stdcall Hook_421FC0(int a1, int a2);
-extern int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5);
+extern int __stdcall sub_41FAC0(TRIBE_Game* a1, PTRINT a2, int a3, int a4, PTRINT a5);
 
 // Menu-idle tick 0x5BB2D0 (vtable slot +0xD0) dependencies.
 #include "ui/S50GetBulk.hpp"
@@ -30,7 +31,7 @@ extern int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5);
 #include "crt/win32_imports.hpp"
 
 extern "C" void __stdcall Receive_433ED0(void* obj);
-extern "C" void __stdcall MessageBox_4A5D40(int obj, char* text, int a3, int a4, int a5);
+extern "C" void __stdcall MessageBox_4A5D40(PTRINT obj, char* text, int a3, int a4, int a5);
 extern "C" int __stdcall Hook_42F640(void* obj);
 extern "C" void __stdcall Hook_5B9DF0(void* obj);
 extern "C" int __stdcall IsHumanPlayer_42D610(void* obj, int index);
@@ -43,15 +44,15 @@ extern "C" void __stdcall InitScripts_5C9A50(void* obj);
 extern "C" void __stdcall ResetScripts_5C9DC0();
 extern "C" void __stdcall Tick_4DB890();
 extern "C" void __stdcall Hook_Vt16(void* obj);
-extern "C" int __stdcall Hook_SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
+extern "C" int __stdcall Hook_SendMessageA(void* hwnd, unsigned msg, int wp, PTRINT lp);
 
 #ifdef MATCHED_NATIVE
 extern "C" int g_cvt_idle_hits = 0;
 #endif
 
-static void* GuestPtr(unsigned va)
+static void* GuestPtr(UPTRINT va)
 {
-    unsigned v = *(unsigned int*)ADDR(va);
+    UPTRINT v = *(unsigned int*)ADDR(va);
     return v == 0 ? 0 : ADDR((void*)(unsigned long)v);
 }
 
@@ -192,7 +193,7 @@ extern char g_title_75fcc4[0x100];
 #ifndef MATCHED_NATIVE
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #define DRAW_5BC550 ((TDrawSystem*)drawSystem_68)
 #undef DRAW_5BC550
@@ -243,8 +244,8 @@ extern "C" int g_cvt_slot18_hits = 0;
 extern "C" int g_cvt_slot24_hits = 0;
 extern "C" int g_cvt_slot00_hits = 0;
 #endif
-extern int g_debug_log_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
-extern int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);
+extern PTRINT g_debug_log_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
+extern int __stdcall Hook_473AE0(int a1, PTRINT a2, char* a3, int a4);
 
 #ifdef MATCHED_NATIVE
 // Native vtable replica for the slots the matched bodies dispatch: +0x00
@@ -338,8 +339,8 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 // Unresolved callees (lifted only).
 #include "types/ui/C_cluster_4A5CE0.h"
 
-extern int g_664514, g_664518, g_66452c;
-extern int g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
+extern PTRINT g_664514, g_664518, g_66452c;
+extern PTRINT g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
 extern unsigned char g_75ff35;
 extern int g_notified_d_75fe04[9];
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
@@ -382,7 +383,7 @@ void __cdecl sub_4BE300(char* name);
 // line, expands it through 0x41B700, writes a "c:\\<n>.id" marker on a hidden
 // switch, NOTERRAINSOUND -> 0x75FF18, a "...=N" speed clamped to 25..200 into
 // 0x5BB200, then runs the base parser.
-extern int __cdecl sub_41B700(char* a1, char* a2, int a3);
+extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // fopen
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 
@@ -414,9 +415,9 @@ TRIBE_Game* TRIBE_Game::NewApp(void* parent, int flag)
 #include "sim/C_cluster_520720.hpp"
 #include "sim/C_cluster_5207B0.hpp"
 #include "app/T5B1EB0Sound.hpp"   // T5B1EB0Sound
-T5B1EB0Sound::T5B1EB0Sound(int a1, const char* a2, int a3)
+T5B1EB0Sound::T5B1EB0Sound(PTRINT a1, const char* a2, int a3)
 {
-    ((C_cluster_520720*)this)->M_520720(a1, (int)(size_t)a2, a3);
+    ((C_cluster_520720*)this)->M_520720(a1, (PTRINT)(size_t)a2, a3);
 }
 
 // 0x5B1EA0 — nonzero test on the helper result.
@@ -524,7 +525,7 @@ extern int g_comm_quiet_75ff38;
 extern int g_comm_quiet_75ff38;
 extern int g_io_check_off_6539ac;
 extern int g_path_search_budget_64d4c8;
-extern int g_6645b0, g_6645b4;
+extern PTRINT g_6645b0, g_6645b4;
 extern unsigned char g_75ff35;
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
 #endif // !MATCHED_NATIVE
@@ -534,7 +535,7 @@ extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_
 // 0x64D4C0 flag over to 0x65D3F8. Try 0x5B8260, then 0x5BA080, then the
 // scenario editor menu (0x5B50D0); if all fail, 0x41F5F0.
 #ifndef MATCHED_NATIVE
-extern int g_65d3f8;
+extern PTRINT g_65d3f8;
 #endif // !MATCHED_NATIVE
 
 // 0x5B8260 — start a single-player scenario <name>.scn: reset the game
@@ -610,7 +611,7 @@ extern unsigned char g_66bda4;
 // returns 1. The first code and the 0x69..0x71 group need option +0x9A9;
 // nothing works unless option +0x9AE (cheats) is set.
 #ifndef MATCHED_NATIVE
-int __cdecl sub_41B700(char* a1, char* a2, int a3);
+PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 #endif // !MATCHED_NATIVE
 
 // 0x5B9DF0 — leave a game for the menus: show the blank screen, restore the
@@ -673,7 +674,7 @@ typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int 
 // message box (0x25C9 / 0x25F6); in game modes 4/5/6 it routes chat, sync and
 // player-drop notifications to the +0x149C game screen.
 #ifndef MATCHED_NATIVE
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 typedef int (__cdecl *Fn5BBD40Sprintf)(char* dst, char* fmt, char* a);
 typedef void (__cdecl *Fn5BBD40Log)(int h, char* fmt, char* a);
 #include "types/game/C_global_664524.h"

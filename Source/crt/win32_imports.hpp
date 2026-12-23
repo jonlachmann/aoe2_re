@@ -10,6 +10,7 @@
 // Real `extern "C" __declspec(dllimport)` prototypes: VC6 calls through the IAT slot and
 // caches it in a register (docs/agent_brief.md, proven fixes).
 #pragma once
+#include "ptrint.h"
 
 extern "C" __declspec(dllimport) int __stdcall BringWindowToTop(int hwnd);
 extern "C" __declspec(dllimport) long __stdcall CallWindowProcA(void* prev, void* hwnd, unsigned msg, unsigned wp, long lp);
@@ -25,19 +26,19 @@ extern "C" __declspec(dllimport) int __stdcall CompareStringA(unsigned long lcid
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* name, unsigned long access, unsigned long share, void* sa, unsigned long disp, unsigned long flags, void* tmpl);
 extern "C" __declspec(dllimport) void* __stdcall CreateFileMappingA(void* file, void* sa, unsigned long prot, unsigned long hi, unsigned long lo, const char* name);
 extern "C" __declspec(dllimport) void* __stdcall CreateICA(const char* d, const char* dev, const char* o, const void* dm);
-extern "C" __declspec(dllimport) int __stdcall CreateMutexA(int attrs, int owner, int name);
+extern "C" __declspec(dllimport) int __stdcall CreateMutexA(int attrs, int owner, PTRINT name);
 extern "C" __declspec(dllimport) void* __stdcall CreatePalette(const void* pal);
 extern "C" __declspec(dllimport) void* __stdcall CreatePen(int style, int width, unsigned long color);
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* sa, long init, long max, const char* name);
 extern "C" __declspec(dllimport) void* __stdcall CreateWindowExA(unsigned long ex, const char* cls, const char* name, unsigned long style, int x, int y, int w, int h, void* parent, void* menu, void* inst, void* param);
-extern "C" __declspec(dllimport) int __stdcall DefWindowProcA(void* hwnd, unsigned msg, int wp, int lp);
+extern "C" __declspec(dllimport) int __stdcall DefWindowProcA(void* hwnd, unsigned msg, int wp, PTRINT lp);
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* dc);
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char* a1);
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* h);
 extern "C" __declspec(dllimport) int __stdcall DestroyWindow(void* hwnd);
 extern "C" __declspec(dllimport) int __stdcall DispatchMessageA(void* msg);
 extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* rc, unsigned fmt);
-extern "C" __declspec(dllimport) int __stdcall DrawTextExA(int dc, char* text, int n, void* r, unsigned fmt, void* params);
+extern "C" __declspec(dllimport) int __stdcall DrawTextExA(PTRINT dc, char* text, int n, void* r, unsigned fmt, void* params);
 extern "C" __declspec(dllimport) int __stdcall FindClose(void* h);
 extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* name, void* data);
 extern "C" __declspec(dllimport) int __stdcall FindNextFileA(void* h, void* data);
@@ -61,7 +62,7 @@ extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
 extern "C" __declspec(dllimport) int __stdcall GetKeyNameTextA(long lparam, char* buf, int size);
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
-extern "C" __declspec(dllimport) int __stdcall GetLastActivePopup(int hwnd);
+extern "C" __declspec(dllimport) int __stdcall GetLastActivePopup(PTRINT hwnd);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);
 extern "C" __declspec(dllimport) int __stdcall GetMessageA(void* msg, void* hwnd, unsigned lo, unsigned hi);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void* mod, char* buf, unsigned long size);
@@ -98,10 +99,10 @@ extern "C" __declspec(dllimport) int __stdcall IsWindow(void* hwnd);
 extern "C" __declspec(dllimport) int __stdcall KillTimer(void* hwnd, unsigned id);
 extern "C" __declspec(dllimport) int __stdcall LineTo(void* dc, int x, int y);
 extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
-extern "C" __declspec(dllimport) int __stdcall LoadIconA(int inst, void* name);
+extern "C" __declspec(dllimport) PTRINT __stdcall LoadIconA(PTRINT inst, void* name);
 extern "C" __declspec(dllimport) int __stdcall LoadLibraryA(const char* name);
 extern "C" __declspec(dllimport) void* __stdcall LoadResource(void* mod, void* res);
-extern "C" __declspec(dllimport) int __stdcall LoadStringA(int a1, unsigned a2, char* a3, int a4);
+extern "C" __declspec(dllimport) int __stdcall LoadStringA(int a1, UPTRINT a2, char* a3, int a4);
 extern "C" __declspec(dllimport) void* __stdcall LockResource(void* h);
 extern "C" __declspec(dllimport) void* __stdcall MapViewOfFile(void* map, unsigned long access, unsigned long hi, unsigned long lo, unsigned long n);
 extern "C" __declspec(dllimport) unsigned __stdcall MapVirtualKeyA(unsigned code, unsigned type);
@@ -120,19 +121,19 @@ extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(void* key, const
 extern "C" __declspec(dllimport) long __stdcall RegQueryValueExA(void* key, const char* name, unsigned long* res, unsigned long* type, unsigned char* data, unsigned long* cb);
 extern "C" __declspec(dllimport) short __stdcall RegisterClassA(void* wc);
 extern "C" __declspec(dllimport) int __stdcall ReleaseDC(void* hwnd, void* dc);
-extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(int h);
+extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(PTRINT h);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* h, long n, long* prev);
 extern "C" __declspec(dllimport) int __stdcall ResizePalette(void* pal, unsigned n);
 extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* hwnd, void* pt);
 extern "C" __declspec(dllimport) void* __stdcall SelectPalette(void* dc, void* pal, int bg);
-extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, unsigned wp, int lp);
+extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, unsigned wp, PTRINT lp);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetBkColor(void* dc, unsigned long c);
 extern "C" __declspec(dllimport) void* __stdcall SetCapture(void* hwnd);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetClassLongA(void* hwnd, int index, long v);
 extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
-extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
+extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, PTRINT y);
 extern "C" __declspec(dllimport) void* __stdcall SetFocus(void* hwnd);
-extern "C" __declspec(dllimport) int __stdcall SetForegroundWindow(int hwnd);
+extern "C" __declspec(dllimport) int __stdcall SetForegroundWindow(PTRINT hwnd);
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long a1);
 extern "C" __declspec(dllimport) unsigned __stdcall SetPaletteEntries(void* pal, unsigned start, unsigned count, void* entries);
 extern "C" __declspec(dllimport) int __stdcall SetPriorityClass(void* process, unsigned long cls);
@@ -145,7 +146,7 @@ extern "C" __declspec(dllimport) int __stdcall SetWindowPos(void* hwnd, void* af
 extern "C" __declspec(dllimport) int __stdcall SetWindowTextA(void* hwnd, const char* text);
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(void* hwnd, int cmd);
 extern "C" __declspec(dllimport) int __stdcall SystemParametersInfoA(unsigned a, unsigned b, void* c, unsigned d);
-extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
+extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, PTRINT y, const char* s, int n);
 extern "C" __declspec(dllimport) int __stdcall TranslateMessage(void* msg);
 extern "C" __declspec(dllimport) int __stdcall UnmapViewOfFile(const void* p);
 extern "C" __declspec(dllimport) int __stdcall UpdateWindow(void* hwnd);
@@ -157,7 +158,7 @@ extern "C" __declspec(dllimport) long __stdcall _hread(int fh, void* buf, long n
 extern "C" __declspec(dllimport) int __stdcall _lclose(int fh);
 extern "C" __declspec(dllimport) long __stdcall _llseek(int fh, long off, int origin);
 extern "C" __declspec(dllimport) unsigned __stdcall mciGetErrorStringA(int err, char* buf, unsigned len);
-extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned a2, unsigned a3, int a4);
+extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned a2, unsigned a3, PTRINT a4);
 extern "C" __declspec(dllimport) unsigned __stdcall mixerClose(int hmx);
 extern "C" __declspec(dllimport) int __stdcall mixerGetControlDetailsA(int a1, void* a2, int a3);
 extern "C" __declspec(dllimport) int __stdcall mixerGetLineControlsA(int a1, void* a2, int a3);

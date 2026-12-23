@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_pnl_pic.cpp, Source/ui/C_vt6251E4.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_pnl_pic.cpp
+#include "ptrint.h"
 #include "C_pnl_pic.hpp"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
@@ -15,7 +16,7 @@
 // sets +0x208 and clears +0x20C, else it is deleted. Returns 1 on success.
 class T4B81C0Bitmap {
 public:
-    int buffer_00;
+    PTRINT buffer_00;
     char pad_04[0x24 - 0x04];
     T4B81C0Bitmap(char* name, int a2, int a3, int a4, int a5);
     ~T4B81C0Bitmap();
@@ -147,7 +148,7 @@ public:
     int M_4AF9F0();
     int FindText_4BD430(char* text);
     void SetCurLine_4BCEB0(int i);
-    void AddLine_4BCF90(char* text, int a2, int a3);
+    void AddLine_4BCF90(char* text, int a2, PTRINT a3);
 };
 #define CTL340(p) ((T4EE340Ctl*)(p))
 
@@ -315,8 +316,8 @@ struct Alias_4F1F50
     void Set9BF_421710(int v);              // = RGE_Base_Game::Set9BF_421710
     int Show_49F770(const char* n, int a2); // = TPanelSystem::SetCurrentPanel_49F770
     int Kill_49F960(const char* n);         // = TPanelSystem::DestroyPanel_49F960
-    void Box_4A5D40(char* t, int a2, int a3, int a4, int a5); // = MessageBox_4A5D40
-    void Box_4A5CE0(int t, int a2, int a3, int a4, int a5);   // = MessageBoxId_4A5CE0
+    void Box_4A5D40(char* t, PTRINT a2, int a3, int a4, int a5); // = MessageBox_4A5D40
+    void Box_4A5CE0(int t, PTRINT a2, int a3, int a4, int a5);   // = MessageBoxId_4A5CE0
 };
 #define AL4F1F50(p) ((Alias_4F1F50*)(p))
 #endif
@@ -378,7 +379,7 @@ C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
 }
 
 MATCH_FUNC(0x4B8040)
-int T6251Pic::Setup_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6,
+int T6251Pic::Setup_4B8040(PTRINT a1, void* a2, int a3, int a4, int a5, int a6,
                        char* a7, int a8, int a9, int a10)
 {
     T6251PicF* f = (T6251PicF*)this;
@@ -413,7 +414,7 @@ int T6251Pic::Setup_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6,
         if (f->field_204 == 0)
             ((TPicturePanel*)this)->FreePicture_4B83D0();
     }
-    ((TRIBE_Screen_Options*)this)->Setup_4A0460(a1, (int)a2, a3, a4, a5, a6, 0);
+    ((TRIBE_Screen_Options*)this)->Setup_4A0460(a1, (PTRINT)a2, a3, a4, a5, a6, 0);
     return 1;
 }
 
@@ -422,7 +423,7 @@ int T6251Pic::Setup_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6,
 // 0x4B8160 — release the old picture and adopt the external shape a1 with
 // resource id a2 (owned-gate +0x208 clear), then redraw.
 MATCH_FUNC(0x4B8160)
-void T4A5920Ctl::M_4B8160(int a1, int a2)
+void T4A5920Ctl::M_4B8160(PTRINT a1, int a2)
 {
     FreePicture_4B83D0();
     shape_valid_20c = 1;

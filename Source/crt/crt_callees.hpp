@@ -9,20 +9,21 @@
 // pending stack pops; docs/agent_brief.md, proven fixes), so one variadic prototype would
 // move them.
 #pragma once
+#include "ptrint.h"
 
 // struct tm (localtime / mktime / asctime) and struct hostent (gethostbyname)
 struct TTm { int sec, min, hour, mday, mon, year, wday, yday, isdst; };
 struct THostent { char* h_name; char** h_aliases; short h_addrtype; short h_length; unsigned char** h_addr_list; };   // address bytes read unsigned
 
 // 0x5F8F60 (??2@YAPAXI@Z)
-void* __cdecl new_5F8F60(unsigned int);
+void* __cdecl new_5F8F60(UPTRINT);
 // 0x5F8F80 (_malloc)
 void* __cdecl malloc_5F8F80(unsigned int);
 // 0x5F8FF0 (_calloc)
 void* __cdecl calloc_5F8FF0(unsigned int, unsigned int);
 // 0x5F90B0 (_free)
 void __cdecl free_5F90B0(void*);
-void __cdecl free_5F90B0(int p);         // int-pointer form (ui/tu_4BE0F0.cpp keeps its buffers as ints)
+void __cdecl free_5F90B0(PTRINT p);         // int-pointer form (ui/tu_4BE0F0.cpp keeps its buffers as ints)
 // 0x5F9200 (__heapchk)
 void __cdecl heapchk_5F9200(void);
 // 0x5F94D0 (@_shi_initPageHeaders@4)
@@ -111,7 +112,7 @@ long __cdecl tell_5FDFA4(int fh);
 // 0x5FDFB5 (__lseek)
 long __cdecl lseek_5FDFB5(int, long, int);
 // 0x5FE04F (__write)
-int __cdecl write_5FE04F(int, void*, int);
+int __cdecl write_5FE04F(PTRINT, void*, int);
 // 0x5FE261 (_doexit)
 void __cdecl doexit_5FE261(int, int, int);
 // 0x5FE314 (__commit)
@@ -159,7 +160,7 @@ double __cdecl ceil_5FF348(double);
 // 0x5FF460 (__strcmpi)
 int __cdecl strcmpi_5FF460(const char*, const char*);
 // 0x5FF4EC (__mbschr)
-char* __cdecl mbschr_5FF4EC(const char*, unsigned int);
+char* __cdecl mbschr_5FF4EC(const char*, UPTRINT);
 // 0x5FF55F (__mbscmp)
 int __cdecl mbscmp_5FF55F(const char*, const char*);
 // 0x5FF5E6 (__mbsinc)
@@ -207,7 +208,7 @@ void __cdecl setdefaultprecision_600E98(void);
 // 0x600EE8 (__ms_p5_mp_test_fdiv)
 int __cdecl ms_p5_mp_test_fdiv_600EE8(void);
 // 0x602730 (__filbuf)
-int __cdecl filbuf_602730(int);
+int __cdecl filbuf_602730(PTRINT);
 // 0x602809 (__openfile)
 void* __cdecl openfile_602809(const char* name, const char* mode, int share, void* stream);
 // 0x602979 (__getstream)
@@ -241,7 +242,7 @@ int __stdcall sub_6087EC(char* name, int len);   // gethostname thunk
 // 0x6087F2 (gethostbyname)
 THostent* __stdcall sub_6087F2(const char* name);   // gethostbyname thunk
 // 0x6087FE (__itoa)
-char* __cdecl itoa_6087FE(int, char*, int);
+char* __cdecl itoa_6087FE(PTRINT, char*, int);
 // 0x608887 (__strupr)
 char* __cdecl strupr_608887(char*);
 // 0x608925 (__strlwr)

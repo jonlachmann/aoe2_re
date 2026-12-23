@@ -3,6 +3,7 @@
 // getter, body in C_vt621F6C.cpp) and the int-returning panel-system view
 // T4A5C10Panels (0x49FE60/0x49FE90 as 0x4A5C10 calls them).
 #pragma once
+#include "ptrint.h"
 
 class S4A2060 {
 public:
@@ -10,6 +11,6 @@ public:
 };
 class T4A5C10Panels {
 public:
-    int M_49FE60();
-    int ReleaseHandle_49FE90();
+    PTRINT M_49FE60();
+    PTRINT ReleaseHandle_49FE90();
 };

@@ -6,6 +6,7 @@
 // appended by 0x5397F0), +0x08 owner (resource totals at +0xA8).
 // Methods 0x538660..0x539980.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -71,7 +72,7 @@ public:
     char pad_00[4];
     int* head;                    // self[1]
 
-    char Find_539890(int a2, int* a3);
+    char Find_539890(int a2, PTRINT* a3);
 };
 
 class S5398D0 {
@@ -79,5 +80,5 @@ public:
     char pad_00[4];
     int* head;                    // self[1]
 
-    char Find_5398D0(int a2, int* a3);
+    char Find_5398D0(int a2, PTRINT* a3);
 };

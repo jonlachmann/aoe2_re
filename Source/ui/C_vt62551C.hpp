@@ -2,6 +2,7 @@
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt622060.hpp"
@@ -27,5 +28,5 @@ public:
     void Fill_4F30F0();
     void Load_4F3190();
     int Notify_4F31E0(TPanel* who, int code, int a3, int a4);   // slot +0xC4
-    void Show_4F2A70(int name);
+    void Show_4F2A70(PTRINT name);
 };

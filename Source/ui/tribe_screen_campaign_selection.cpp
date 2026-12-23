@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt6244B8.hpp"
 #include "crt/crt_callees.hpp"
 #include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
@@ -55,7 +56,7 @@ class TScr4D53F0 {
 public:
     TScr4D53F0(char* name);       // 0x4B9B30
     ~TScr4D53F0();                // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
@@ -65,7 +66,7 @@ public:
     int CreateList_4A5230(void* parent, P4D53F0** out, int x, int y, int w, int h, int font);
     int M_4A4ED0(void* parent, P4D53F0** out, int a3, int a4, int x, int y, int w,
                  int h, int font);
-    int M_4A3D40(void* parent, P4D53F0** out, int id, int a4, int x, int y, int w,
+    int M_4A3D40(void* parent, P4D53F0** out, int id, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
     void M_4A1FF0(P4D53F0** list, int n);
     void SetCurrChild_4A1DD0(P4D53F0* p);
@@ -101,7 +102,7 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
 {
     P4D53F0* tab[5];
     int d;
-    int dd;
+    PTRINT dd;
     P4D53F0* b;
 
     *(void**)this = &g_vt_6244B8;
@@ -355,7 +356,7 @@ void TRIBE_Screen_Campaign_Selection::FillPlayers_4D5C20()
         for (i = 0; i < n; i++)
         {
             if (strncmp_5FF7F0(names[i], "cam", 3) != 0 || strlen(names[i]) != 4)
-                player_list_7fc->AddLine_4BCF90((int)names[i], i, 0);
+                player_list_7fc->AddLine_4BCF90((PTRINT)names[i], i, 0);
         }
         player_list_7fc->SetCurLine_4BCEB0(player_list_7fc->FindValue_4BD400(sel));
         for (i = 0; i < n; i++)
@@ -384,7 +385,7 @@ void TRIBE_Screen_Campaign_Selection::FillCampaigns_4D5D40()
     if (n != 0)
     {
         for (i = 0; i < n; i++)
-            campaign_list_818->AddLine_4BCF90((int)names[i], i, 0);
+            campaign_list_818->AddLine_4BCF90((PTRINT)names[i], i, 0);
         campaign_list_818->SetCurLine_4BCEB0(campaign_list_818->FindValue_4BD400(sel));
         for (i = 0; i < n; i++)
             free_5F90B0(names[i]);

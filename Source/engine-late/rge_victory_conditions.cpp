@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_cluster_5C30C0.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -156,7 +157,7 @@ void RGE_Victory_Conditions::Reset_5D03A0()
 // The pid/o24/o28 locals are function-scope: their address, taken by the
 // writes of the previous iteration, then aliases n->obj_28, so VC6 reloads it
 // after the o28 store like the original (block-scope locals: no reload).
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 MATCH_FUNC(0x5D03F0)
 void RGE_Victory_Conditions::Save_5D03F0(int fd)
 {
@@ -337,7 +338,7 @@ void RGE_Victory_Conditions::Update_5D07A0(ScoreItem5C30C0* it)
 
 // 0x5D0820 — vslot 1: settle one condition node by its type (cases in
 // the original's body order; type 11 has no handler).
-int __stdcall sub_5D0C60(int a1);
+PTRINT __stdcall sub_5D0C60(PTRINT a1);
 MATCH_FUNC(0x5D0820)
 void RGE_Victory_Conditions::Check_5D0820(ScoreNode5C30C0* n)
 {
@@ -345,7 +346,7 @@ void RGE_Victory_Conditions::Check_5D0820(ScoreNode5C30C0* n)
     case 0: Destroy_5D08E0(n); return;
     case 1: Count_5D09A0(n); return;
     case 8: CountArea_5D0AC0(n); return;
-    case 2: sub_5D0C60((int)n); return;
+    case 2: sub_5D0C60((PTRINT)n); return;
     case 3: Lost_5D0C80(n); return;
     case 9: NoneLeft_5D0D60(n); return;
     case 10: Defeated_5D0E60(n); return;
@@ -476,9 +477,9 @@ void RGE_Victory_Conditions::CountArea_5D0AC0(ScoreNode5C30C0* n)
 // 0x5D0C60 — stdcall: when the node's +0x28 object is gone (state 7), mark
 // the node met (+0x2E = 2) and drop the object.
 MATCH_FUNC(0x5D0C60)
-int __stdcall sub_5D0C60(int a1)
+PTRINT __stdcall sub_5D0C60(PTRINT a1)
 {
-    int result = *(int*)(a1 + 40);
+    PTRINT result = *(int*)(a1 + 40);
     if (result) {
         if (*(unsigned char*)(result + 72) == 7) {
             *(unsigned char*)(a1 + 46) = 2;
@@ -687,7 +688,7 @@ void RGE_Victory_Conditions::Score_5D1170(ScoreNode5C30C0* n)
 {
     if (owner_C == 0)
         return;
-    int total = total_1C;
+    PTRINT total = total_1C;
     int cnt = 1;
     if (n->allied_2d && owner_C->allied_victory) {
         ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
@@ -1028,7 +1029,7 @@ ScoreItem5C30C0* RGE_Victory_Conditions::NewItem_5D17E0(unsigned char tag2, unsi
         it->next_24 = items_14;
         it->tag_2 = tag2;
         it->tag_4 = tag4;
-        items_14 = (ScoreItem5C30C0*)(int)it;
+        items_14 = (ScoreItem5C30C0*)(PTRINT)it;
         field_18++;
     }
     return it;

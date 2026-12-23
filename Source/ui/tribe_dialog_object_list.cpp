@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt6234C8.hpp"
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
@@ -25,8 +26,8 @@ public:
 #ifndef MATCHED_NATIVE   // probe TU: must link natively on its own
 class T44BAB0Dlg {
 public:
-    int Setup_44BAB0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                 int a8, int a9, int a10, int a11, int a12, int a13, int a14,
+    int Setup_44BAB0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
+                 int a8, int a9, PTRINT a10, int a11, int a12, int a13, int a14,
                  char** a15, short a16, short a17, int a18, int a19, int a20,
                  int a21, int a22);
 };
@@ -90,7 +91,7 @@ TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::D_4BD990(int flags)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strlen, strcpy)
 MATCH_FUNC(0x4BD9B0)
-int TRIBE_Dialog_Object_List::Setup_4BD9B0(int a1, int a2, int a3, int a4, int a5)
+int TRIBE_Dialog_Object_List::Setup_4BD9B0(PTRINT a1, PTRINT a2, int a3, int a4, PTRINT a5)
 {
     mode_81c = a4;
     records_824 = 0;

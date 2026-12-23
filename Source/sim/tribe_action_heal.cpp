@@ -1,4 +1,5 @@
 // TRIBE_Action_Heal — see C_vt6287CC.hpp.
+#include "ptrint.h"
 #include "C_vt6287CC.hpp"
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
@@ -24,7 +25,7 @@ public:
 };
 class T542A80Action {
 public:
-    T542A80Action(int unit, int a2);
+    T542A80Action(PTRINT unit, int a2);
     ~T542A80Action();
     virtual void V0();
     void Hook_409AD0(T542A80Target* target);
@@ -37,10 +38,10 @@ public:
 };
 class C_vt6287CC_542A80 : public T542A80Action {
 public:
-    C_vt6287CC_542A80(int unit, int type, T542A80Target* target);
+    C_vt6287CC_542A80(PTRINT unit, int type, T542A80Target* target);
 };
 MATCH_FUNC(0x542A80)
-C_vt6287CC_542A80::C_vt6287CC_542A80(int unit, int type, T542A80Target* target)
+C_vt6287CC_542A80::C_vt6287CC_542A80(PTRINT unit, int type, T542A80Target* target)
     : T542A80Action(unit, 1)
 {
     type_30 = type;
@@ -55,7 +56,7 @@ C_vt6287CC_542A80::C_vt6287CC_542A80(int unit, int type, T542A80Target* target)
 // 0x542B00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6287CCf;
 MATCH_FUNC(0x542B00)
-TRIBE_Action_Heal* TRIBE_Action_Heal::Init_542B00(int a1, int a2, float a3, float a4, float a5)
+TRIBE_Action_Heal* TRIBE_Action_Heal::Init_542B00(int a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -95,13 +96,13 @@ class T542B80Res { public: char pad_000[0x168]; float range_168; };
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T542B80Move3 {
 public:
-    T542B80Move3(RGE_Action_Object* unit, float x, float y, float z, int a5, int a6);
+    T542B80Move3(RGE_Action_Object* unit, float x, float y, float z, int a5, PTRINT a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T542B80Move {
 public:
-    T542B80Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, int a4);
+    T542B80Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -114,10 +115,10 @@ void TRIBE_Action_Heal::SetState_542B80(unsigned char s)
     case 3:
         actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25b, 0, 0);
     case 2:
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((PTRINT)actor_08->master_08->standing_graphic_18));
         return;
     case 11: {
-        T542B80Move3* a = new T542B80Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
+        T542B80Move3* a = new T542B80Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((PTRINT)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -134,7 +135,7 @@ void TRIBE_Action_Heal::SetState_542B80(unsigned char s)
         T542B80Res* r = ((T542B80Res*)((RGE_Static_Object*)actor_08)->owner_0c->attrs);
         if (r->range_168 != 0.0f)
             range = r->range_168;
-        T542B80Move* a = new T542B80Move(actor_08, ((RGE_Action_Object*)target_10), range, ((int)task_30->moveGfx_34));
+        T542B80Move* a = new T542B80Move(actor_08, ((RGE_Action_Object*)target_10), range, ((PTRINT)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -147,10 +148,10 @@ void TRIBE_Action_Heal::SetState_542B80(unsigned char s)
         targetX_20 = (target_10)->world_x_38;
         targetY_24 = ((RGE_Static_Object*)((RGE_Action_Object*)target_10))->world_y_3c;
         targetZ_28 = (target_10)->world_z_40;
-        actor_08->SetGraphic_52A380(((int)task_30->moveGfx_34));
+        actor_08->SetGraphic_52A380(((PTRINT)task_30->moveGfx_34));
         return;
     case 7:
-        actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
+        actor_08->SetGraphic_52A380(((PTRINT)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;

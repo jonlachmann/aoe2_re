@@ -3,6 +3,7 @@
 // This TU carries the single byte-verified list dispatch (0x41AAC0). The node
 // object dispatches through slot +0x28, so that slot is declared.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -14,13 +15,13 @@ public:
     virtual void Save_08(int fd);              // +0x08
     virtual void Update_0C(float dt, float speed);  // +0x0C
     virtual void Draw_10(short facing, int x, int y, int a4, int a5, int a6,
-                         int a7, int view);    // +0x10
-    virtual void Vt_14(int a1, int x, int y, int a4, int a5, int view);  // +0x14
+                         int a7, PTRINT view);    // +0x10
+    virtual void Vt_14(int a1, int x, int y, int a4, int a5, PTRINT view);  // +0x14
     virtual void Vt_18(int a1, int x, int y, int a4, int a5, char a6);  // +0x18
     virtual short Get_1C();                    // +0x1C
     virtual char Get_20();                     // +0x20
     virtual void Set_24(int v);                // +0x24
-    virtual void Vat_28(int a, int b);         // +0x28
+    virtual void Vat_28(int a, PTRINT b);         // +0x28
     virtual char M_2C(int v);                  // +0x2C
     virtual bool Done_30();                    // +0x30
     virtual short Get_34(int v);               // +0x34
@@ -28,7 +29,7 @@ public:
     int M_41B010();                            // 0x41B010 (graphic +0x04 int value)
     unsigned char M_41B000();                  // 0x41B000 (graphic +0x04 byte value)
 
-    int id_04;                    // +0x04 graphic pointer, used as the lookup key
+    PTRINT id_04;                    // +0x04 graphic pointer, used as the lookup key
     char pad_08[4];
     int x_0c;                     // +0x0C draw offset x
     int y_10;                     // +0x10 draw offset y
@@ -67,7 +68,7 @@ public:
     N41AAC0* list_4;              // +0x04
     RGE_Static_Object* object_8;                  // +0x08 owner (T52C130), handed to the draws
 
-    RGE_Active_Sprite_List* Init_41A420(int v);   // 0x41A420 ctor
+    RGE_Active_Sprite_List* Init_41A420(PTRINT v);   // 0x41A420 ctor
     void Dtor_41A460();
     void Load_41A480(int fd, int a2);
     char Load_41A4E0(int fd, unsigned char flag, int a2);   // slot +0x30
@@ -75,7 +76,7 @@ public:
     void Clear_41A690();
     N41AAC0* Rebuild_41A6F0();
     void Add_41A760(RGE_Sprite* g, unsigned char group, int a3, int a4, int a5);
-    void Remove_41A820(int id);
+    void Remove_41A820(PTRINT id);
     void Update_41A890(float dt, float speed);
     void Draw_41A910(short facing, short x, short y, short a4, short a5, int a6,
                      int a7);

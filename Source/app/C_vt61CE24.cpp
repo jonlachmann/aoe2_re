@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "sim/C_vt62983C.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61D4E8.hpp"
@@ -14,7 +15,7 @@
 
 extern float g_flt_1_61c598;
 extern float g_flt_neg1_61c5a8;
-extern void __stdcall sub_48CB50(int a1);
+extern void __stdcall sub_48CB50(PTRINT a1);
 extern void __stdcall sub_48C860(void* a1);
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 
@@ -112,7 +113,7 @@ extern int g_skip_id_66dfcc;
 // 0x48D790 — vtable +0x1C0: path from the unit's position (+0xE4) to the tile
 // point (a1, 0, a2) through the cdecl pathfinder 0x4A7900 (a3 unused).
 extern int __cdecl Path_4A7900(RGE_Action_Object* u, int a5, Vector3 from, Vector3 to,
-                               float a4, int a6, int a7, int a8, int one, int a9, char flag);
+                               float a4, PTRINT a6, int a7, int a8, int one, int a9, char flag);
 
 #ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
@@ -227,7 +228,7 @@ void Scan_48BAF0(RGE_Action_Object* obj, const Vector3& p0, const Vector3& p1, i
 int __cdecl sub_4A7720(const Vector3& from, const Vector3& to, float radius, float range,
                        int targetId, int* ids, int nids, int* blk, int nblk, T48EAE0Pts* path,
                        int* weights, char keepBounds, int a12);
-int __cdecl sub_48BF10(int a1);
+PTRINT __cdecl sub_48BF10(PTRINT a1);
 #define P48 ((C_cluster_4A6990*)path_108)
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)
 #define CLS48(o) (((RGE_Master_Static_Object*)(o)->master_08)->cls_16)
@@ -263,10 +264,10 @@ class TRIBE_Combat_Object;
 // virtual slot 4 of the +0x18 object with field_10 and returns its short; else 0.
 
 MATCH_FUNC(0x52C6A0)
-int RGE_Action_Object::AttachedCount_52C6A0()
+PTRINT RGE_Action_Object::AttachedCount_52C6A0()
 {
     int* result = (int*)this->objects_24;
     if (!result)
-        return (int)result;
+        return (PTRINT)result;
     return *(int*)((char*)result + 4);
 }

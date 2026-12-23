@@ -4,6 +4,7 @@
 // (TRegistry, TRegistry, TRegistry, TRegistry, TRegistry here; T6251Reg, T4EE340Reg, T446EA0Reg,
 // T4D6120Reg, T4F0D70Reg, T4302F0Reg in the callers) into this one class.
 #pragma once
+#include "ptrint.h"
 
 class TRegistry {
 public:
@@ -15,7 +16,7 @@ public:
 
     TRegistry(const char* key);                                            // 0x4BDE90 open the three keys
     ~TRegistry();                                                          // 0x4BDF10 close them
-    int WriteInt_4BDF50(int user, const char* name, int value);            // 0x4BDF50 REG_DWORD (user: HKCU)
+    int WriteInt_4BDF50(int user, const char* name, PTRINT value);            // 0x4BDF50 REG_DWORD (user: HKCU)
     int WriteString_4BDFB0(int user, const char* name, const char* value, int len);  // 0x4BDFB0 REG_SZ
     char* ReadString_4BE010(int user, const char* name);                   // 0x4BE010 value_10 or 0
     int ReadInt_4BE080(int user, const char* name);                        // 0x4BE080 the DWORD or -1

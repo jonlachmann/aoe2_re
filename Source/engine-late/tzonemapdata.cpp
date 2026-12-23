@@ -1,5 +1,6 @@
 // C_zonemap — terrain connectivity zones (0x5EB500..0x5EC754). The layout and
 // declarations live in the authoritative header.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_zonemap.hpp"
@@ -51,7 +52,7 @@ void TZoneMapData::Push_5EB360(TZoneNode** head, TZoneNode** tail, int a, int b)
 }
 
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int size);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int size);
 extern float g_save_version_6611fc;                        // data file version
 
 // 0x5EB3A0 — load a zone map from a saved game: the zone table, counts, grid
@@ -537,10 +538,10 @@ TZoneMap* TZoneMapList::Get_5EC5D0(float* costs, int n, int* index)
 
 // 0x5EC6E0 — bounds-checked dword table lookup: zero outside [0, count).
 MATCH_FUNC(0x5EC6E0)
-int TZoneMapList::Get_5EC6E0(int index)
+PTRINT TZoneMapList::Get_5EC6E0(int index)
 {
     if (index < count_4 && index >= 0)
-        return (int)maps_0[index];
+        return (PTRINT)maps_0[index];
     return 0;
 }
 

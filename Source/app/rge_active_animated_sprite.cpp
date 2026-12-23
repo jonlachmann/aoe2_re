@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61DE70.cpp, Source/app/C_vt61DEB8.cpp, Source/sim/C_vt62C1E0.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61DEB8.cpp
+#include "ptrint.h"
 #include "C_vt61DEB8.hpp"
 #include "sim/C_cluster_525610.hpp"   // RGE_Sprite
 #include "crt/crt_callees.hpp"
@@ -43,7 +44,7 @@ public:
 #endif
 
 // 0x41B250 — save: the base sprite (0x41ADD0), then the animation state.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 #undef G41B020
 
@@ -259,7 +260,7 @@ extern int g_64d3f4[];
 // destructor keeps the `new` EH frame below.
 #include "sim/C_539A60.hpp"
 
-extern int __cdecl sub_41B700(char* a1, char* a2, int a3);
+extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 
 // 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
 // (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
@@ -411,7 +412,7 @@ typedef int (__cdecl* FnSpr5B9240_5)(char* dst, const char* fmt, char* a, char* 
 // returns 1. The first code and the 0x69..0x71 group need option +0x9A9;
 // nothing works unless option +0x9AE (cheats) is set.
 #ifndef MATCHED_NATIVE
-int __cdecl sub_41B700(char* a1, char* a2, int a3);
+PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 #endif // !MATCHED_NATIVE
 
 // 0x5B9DF0 — leave a game for the menus: show the blank screen, restore the
@@ -469,7 +470,7 @@ int __cdecl sub_41B700(char* a1, char* a2, int a3);
 
 #define G41B020 ((C_vt61DEB8_Gfx*)sprite_04)
 MATCH_FUNC(0x41B020)
-RGE_Active_Animated_Sprite* RGE_Active_Animated_Sprite::Ctor_41B020(int gfx, int a2, int a3)
+RGE_Active_Animated_Sprite* RGE_Active_Animated_Sprite::Ctor_41B020(int gfx, int a2, PTRINT a3)
 {
     ((RGE_Active_Sprite*)this)->Ctor_41AC60(gfx, a2, a3, 0);
     speed_28 = 0;
@@ -660,7 +661,7 @@ void RGE_Active_Animated_Sprite::M_41B600(short v)
 MATCH_FUNC(0x41B610)
 bool RGE_Active_Animated_Sprite::Check_41B610()
 {
-    int v1 = this->sprite_04;
+    PTRINT v1 = this->sprite_04;
     if (!v1)
         return false;
     return this->play_mode_24 != 0 && (*(unsigned char*)(v1 + 0x70) & 1) != 0;
@@ -710,7 +711,7 @@ void RGE_Active_Animated_Sprite::Move_41B6E0()
 }
 
 MATCH_FUNC(0x41B700)
-int __cdecl sub_41B700(char* a1, char* a2, int a3)
+PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3)
 {
     char* sp = a1;
     char* dp = a2;
@@ -730,5 +731,5 @@ int __cdecl sub_41B700(char* a1, char* a2, int a3)
         c = *sp++;
     }
     *dp = 0;
-    return (int)dp;
+    return (PTRINT)dp;
 }

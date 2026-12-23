@@ -1,5 +1,6 @@
 // TRIBE_Screen_Edit_Scenario — panel_ez screen with vtable 0x626614 (87 slots). Deleting dtor
 // 0x51BE20 (slot 0) runs the dtor body 0x51BE40.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
@@ -17,7 +18,7 @@ public:
     virtual void Delete_00(int a1);
     B51BB40(char* name);          // 0x4B9B30
     ~B51BB40();                   // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
@@ -25,7 +26,7 @@ public:
     int M_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
     int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
-    int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
+    int M_4A3D40(void* parent, void* out, int text, int text2, PTRINT x, int y, int w, int h,
                  int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(void* child);
     void M_4A1FF0(void** list, short n);
@@ -58,7 +59,7 @@ C_vt626614_51BB40::C_vt626614_51BB40()
     ok_btn_7f4 = 0;
     cancel_btn_7f8 = 0;
     delete_btn_7fc = 0;
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         error_dc = 1;
         return;
@@ -184,7 +185,7 @@ void TRIBE_Screen_Edit_Scenario::Fill_51BEE0()
             int len = strlen(fd.name) - 4;
             strncpy_5FCB40(buf, fd.name, len);
             buf[len] = 0;
-            list_7ec->AddLine_4BCF90((int)buf, 0, 0);
+            list_7ec->AddLine_4BCF90((PTRINT)buf, 0, 0);
         } while (findnext_5FEBDF(h, &fd) != -1);
     }
 }

@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_scr_game.hpp"
 #include "globals.hpp"
 #include "game/C_cluster_422A40.hpp"
@@ -52,17 +53,17 @@ public:
     void SetTextId_5A5D90(int id);
     void SetE8_4A21B0(int a, int b);
     void SetInt_5AED50(int v);
-    void M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6);
+    void M_4AF360(PTRINT a1, int a2, int a3, int a4, int a5, int a6);
     void Set_4AF930(int a, int b, int c, int d, int e, int f, int g);
     void Set_5A6790();
-    void SetShape_4AF4D0(short index, int value, short flag);
+    void SetShape_4AF4D0(short index, PTRINT value, short flag);
     void SetRadioGroup_4AF400(int* group, short n);
     void SelectRadio_4AF870();
     void M_4B6C30(int a, int b, int c);
     void SetTextColors_4BBA80(int color, int shadow);
     void SetBackground_4BBAC0(int a, int b);
     void SetBackgroundShape_4BBAE0(char* name, int id);
-    void SetFont_4BB990(int* a1, int a2, int a3);
+    void SetFont_4BB990(int* a1, PTRINT a2, PTRINT a3);
     void SetAlign_4BB9E0(int a1, int a2);
     int M_4BA310(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11, int a12, int a13, int a14, int a15, int a16);
@@ -74,7 +75,7 @@ public:
     int Setup_5D2410(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, char* a9);
     void SetTable_5D4000(void* t);
     void SetWorld_5D40C0(void* p);
-    int Setup_443B00(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+    int Setup_443B00(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, PTRINT a9);
     void SetWorld_443D90(void* w);
     void     SetPlayer_4441C0(void* p);
 
@@ -115,7 +116,7 @@ public:
 };
 class G4D70Btn : public G4D70Pnl {                                             // 0x5A5C50
 public:
-    G4D70Btn(int a1, void* a2, int a3, int a4, int a5, int a6, TShape* a7);
+    G4D70Btn(int a1, void* a2, PTRINT a3, int a4, int a5, int a6, TShape* a7);
     char pad_e0[0x2e4 - 0xe0];
     unsigned char f_2e4;          // +0x2E4
     char pad_2e5[0x2e8 - 0x2e5];
@@ -135,7 +136,7 @@ public:
 class G4D70Unit : public G4D70Pnl {                                            // 0x4CC540
 public:
     G4D70Unit(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
-              int a10, void* a11, G4D70Pnl* a12, G4D70Pnl* a13);
+              PTRINT a10, void* a11, G4D70Pnl* a12, G4D70Pnl* a13);
     char pad_e0[0x124 - 0xe0];
 };
 class G4D70Drop : public G4D70Pnl {                                            // 0x4A4ED0 result
@@ -153,7 +154,7 @@ public:
     TScr4D70(char* name);         // 0x4B9B30
     ~TScr4D70();                  // 0x4B9B50
 
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     int M_4A4830(G4D70Pnl* parent, G4D70Pnl** out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
     int M_4A4570(void* parent, G4D70Pnl** out, int id, int x, int y, int w, int h,
@@ -522,7 +523,7 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 // args fixes the rest: byte-exact.
 #ifndef MATCHED_NATIVE
 // copy-through getter: the soundSystem arg then reuses the base register (W11)
-static inline int SndSys_4DB890() { int s = (int)g_game_6645c4->soundSystem_80; return s; }
+static inline PTRINT SndSys_4DB890() { PTRINT s = (PTRINT)g_game_6645c4->soundSystem_80; return s; }
 #endif
 
 // 0x4DC440 — slot +0x80 WM_MOUSEWHEEL: a wheel turn bound as hotkey 2/3/0/1
@@ -702,7 +703,7 @@ struct SGSortRec_4E0330 { int f0; int f4; int f8; int fc; int f10; };
 // "[ally][enemy] name: score/team" (strings 0xC22/0xC23 by 0x4E8230/0x4E8270),
 // the player colour, font 8 (or 0xB) and the ovl2 lag icons (0x11 slowest,
 // 0x13/0x14 for a 0x42D690 lag over 500/1100); the rows above are hidden.
-struct SGScoreRec_4E03B0 { int slot_0; int player_4; int team_8; int score_c; int team_score_10; };
+struct SGScoreRec_4E03B0 { int slot_0; int player_4; int team_8; PTRINT score_c; PTRINT team_score_10; };
 extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
 
 // 0x4E0A40 — minimap mode 2 info: count the current player's objects by
@@ -1165,7 +1166,7 @@ int SGPnl::M_4B28B0(int a)
     {
         if (child_f8 != 0)
             ((TListPanel*)child_f8)->SetTextLines_FC(
-                (int)row_owner_100->GetLineText_11C(
+                (PTRINT)row_owner_100->GetLineText_11C(
                     row_owner_100->GetCurLine_4BCE60()), 0);
         return 1;
     }
@@ -1185,9 +1186,9 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     int col[4];
     G4D70Btn* grp[4];
     char name[0x200];
-    int hk;
+    PTRINT hk;
     int i;
-    int v;
+    PTRINT v;
     int count;
     RGE_Game_World* world;
     int mode;
@@ -1358,7 +1359,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     f_1814 = mode;
     f_1814 = mode;
     f_1818 = 1;
-    hk = (int)g_game_6645c4->drawArea_6C;
+    hk = (PTRINT)g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(hk, "game.sin", 0xc388, 1))
         goto fail;
 
@@ -1428,7 +1429,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
         error_dc = 1;
         return;
     }
-    v = ((int)g_game_6645c4->mapSaveArea_10A0);
+    v = ((PTRINT)g_game_6645c4->mapSaveArea_10A0);
     if (!map_1068->Setup_443B00(render_area_20, this, 0, 0, 0, 0, 0, 0, v))
     {
         error_dc = 1;
@@ -1463,7 +1464,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70Btn* b = btn_1074[27]; b->f_2e4 = 100; }
     btn_1074[27]->SetInt_5AED50(6);
     { G4D70Btn* b = btn_1074[27]; b->bg_shape_2e8 = 0; }
-    btn_1074[27]->M_4AF360((int)f_1044, 8, 0, 0, 1, 0);
+    btn_1074[27]->M_4AF360((PTRINT)f_1044, 8, 0, 0, 1, 0);
     btn_1074[27]->Set_4AF930(3, 0x85, 0x83, 0x83, 0x80, 0x80, 0xce);
     SetButton_4DFDB0(btn_1074[27], 0, 0xa8, 0, g_game_6645c4->GetStringStatic_020(0x1031), 0);
 
@@ -1473,7 +1474,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70Btn* b = btn_1074[15]; b->f_2e4 = 100; }
     btn_1074[15]->SetInt_5AED50(6);
     { G4D70Btn* b = btn_1074[15]; b->bg_shape_2e8 = 0; }
-    btn_1074[15]->M_4AF360((int)f_1044, 2, 0, 0, 1, 0);
+    btn_1074[15]->M_4AF360((PTRINT)f_1044, 2, 0, 0, 1, 0);
     btn_1074[15]->Set_4AF930(3, 0x85, 0x83, 0x83, 0x80, 0x80, 0xce);
     SetButton_4DFDB0(btn_1074[15], 0, 0xd, 0, g_game_6645c4->GetStringStatic_020(0x1011), 0);
 
@@ -1483,7 +1484,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70Btn* b = btn_1074[16]; b->f_2e4 = 100; }
     btn_1074[16]->SetInt_5AED50(6);
     { G4D70Btn* b = btn_1074[16]; b->bg_shape_2e8 = 0; }
-    btn_1074[16]->M_4AF360((int)f_1044, 6, 0, 0, 1, 0);
+    btn_1074[16]->M_4AF360((PTRINT)f_1044, 6, 0, 0, 1, 0);
     btn_1074[16]->Set_4AF930(3, 0x85, 0x83, 0x83, 0x80, 0x80, 0xce);
     SetButton_4DFDB0(btn_1074[16], 0, 0xe, 0, g_game_6645c4->GetStringStatic_020(0x1012), 0);
 
@@ -1493,7 +1494,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70Btn* b = btn_1074[17]; b->f_2e4 = 100; }
     btn_1074[17]->SetInt_5AED50(6);
     { G4D70Btn* b = btn_1074[17]; b->bg_shape_2e8 = 0; }
-    btn_1074[17]->M_4AF360((int)f_1044, 0, 0, 0, 1, 0);
+    btn_1074[17]->M_4AF360((PTRINT)f_1044, 0, 0, 0, 1, 0);
     btn_1074[17]->Set_4AF930(3, 0x85, 0x83, 0x83, 0x80, 0x80, 0xce);
     SetButton_4DFDB0(btn_1074[17], 0, 0xf, 0, g_game_6645c4->GetStringStatic_020(0x1013), 0);
 
@@ -1503,7 +1504,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70Btn* b = btn_1074[20]; b->f_2e4 = 100; }
     btn_1074[20]->SetInt_5AED50(6);
     { G4D70Btn* b = btn_1074[20]; b->bg_shape_2e8 = 0; }
-    btn_1074[20]->M_4AF360((int)f_1044, 4, 0, 0, 1, 0);
+    btn_1074[20]->M_4AF360((PTRINT)f_1044, 4, 0, 0, 1, 0);
     btn_1074[20]->Set_4AF930(3, 0x85, 0x83, 0x83, 0x80, 0x80, 0xce);
     SetButton_4DFDB0(btn_1074[20], 0, 0x95, 0, g_game_6645c4->GetStringStatic_020(0x9ca5), 0);
 
@@ -1512,7 +1513,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[19]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[19]; b->bg_shape_2e8 = 0; }
     btn_1074[19]->Set_5A6790();
-    btn_1074[19]->SetShape_4AF4D0(0, (int)f_1048, 6);
+    btn_1074[19]->SetShape_4AF4D0(0, (PTRINT)f_1048, 6);
     if (!((TRIBE_World*)game_1200)->field_214)
     {
         SetButton_4DFDB0(btn_1074[19], 0, 0x18, 0, g_game_6645c4->GetStringStatic_020(0x1014), 0);
@@ -1532,8 +1533,8 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[22]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[22]; b->bg_shape_2e8 = 0; }
     btn_1074[22]->Set_5A6790();
-    btn_1074[22]->SetShape_4AF4D0(0, (int)f_1048, 8);
-    btn_1074[22]->SetShape_4AF4D0(1, (int)f_1048, 8);
+    btn_1074[22]->SetShape_4AF4D0(0, (PTRINT)f_1048, 8);
+    btn_1074[22]->SetShape_4AF4D0(1, (PTRINT)f_1048, 8);
     SetButton_4DFDB0(btn_1074[22], 0, 0x28, 0, g_game_6645c4->GetStringStatic_020(0x9c72), 0);
 
     btn_1074[23]->Set_4AF4B0(0, 0x29, 0);
@@ -1544,8 +1545,8 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[23]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[23]; b->bg_shape_2e8 = 0; }
     btn_1074[23]->Set_5A6790();
-    btn_1074[23]->SetShape_4AF4D0(0, (int)f_1048, 4);
-    btn_1074[23]->SetShape_4AF4D0(1, (int)f_1048, 4);
+    btn_1074[23]->SetShape_4AF4D0(0, (PTRINT)f_1048, 4);
+    btn_1074[23]->SetShape_4AF4D0(1, (PTRINT)f_1048, 4);
     SetButton_4DFDB0(btn_1074[23], 0, 0x29, 0, g_game_6645c4->GetStringStatic_020(0x9c73), 0);
 
     btn_1074[24]->Set_4AF4B0(0, 0x2a, 0);
@@ -1556,8 +1557,8 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[24]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[24]; b->bg_shape_2e8 = 0; }
     btn_1074[24]->Set_5A6790();
-    btn_1074[24]->SetShape_4AF4D0(0, (int)f_1048, 10);
-    btn_1074[24]->SetShape_4AF4D0(1, (int)f_1048, 10);
+    btn_1074[24]->SetShape_4AF4D0(0, (PTRINT)f_1048, 10);
+    btn_1074[24]->SetShape_4AF4D0(1, (PTRINT)f_1048, 10);
     SetButton_4DFDB0(btn_1074[24], 0, 0x2a, 0, g_game_6645c4->GetStringStatic_020(0x9c75), 0);
 
     for (i = 0; i < 3; i++)
@@ -1572,7 +1573,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[25]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[25]; b->bg_shape_2e8 = 0; }
     btn_1074[25]->Set_5A6790();
-    btn_1074[25]->SetShape_4AF4D0(0, (int)f_1048, 12);
+    btn_1074[25]->SetShape_4AF4D0(0, (PTRINT)f_1048, 12);
     SetButton_4DFDB0(btn_1074[25], 0, 0xa1, 0, g_game_6645c4->GetStringStatic_020(0x9cac), 0);
 
     btn_1074[26]->Set_4AF4B0(0, 0x32, 0);
@@ -1582,7 +1583,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[26]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[26]; b->bg_shape_2e8 = 0; }
     btn_1074[26]->Set_5A6790();
-    btn_1074[26]->SetShape_4AF4D0(0, (int)f_1048, 14);
+    btn_1074[26]->SetShape_4AF4D0(0, (PTRINT)f_1048, 14);
     SetButton_4DFDB0(btn_1074[26], 0, 0x32, 0, g_game_6645c4->GetStringStatic_020(0x102c), 0);
 
     v = g_game_6645c4->helpMode_B48;
@@ -1604,7 +1605,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[18]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[18]; b->bg_shape_2e8 = 0; }
     btn_1074[18]->Set_5A6790();
-    btn_1074[18]->SetShape_4AF4D0(0, (int)f_1048, 0);
+    btn_1074[18]->SetShape_4AF4D0(0, (PTRINT)f_1048, 0);
 
     if (g_game_6645c4->field_1C8C)
     {
@@ -1624,7 +1625,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     btn_1074[28]->SetInt_5AED50(7);
     { G4D70Btn* b = btn_1074[28]; b->bg_shape_2e8 = 0; }
     btn_1074[28]->Set_5A6790();
-    btn_1074[28]->SetShape_4AF4D0(0, (int)f_1048, 16);
+    btn_1074[28]->SetShape_4AF4D0(0, (PTRINT)f_1048, 16);
 
     pal = (int*)g_game_6645c4->Font_41F6A0(0xb);
     pnl_1128 = new G4D70Msg(pal[0], pal[1], pal[2]);
@@ -1884,19 +1885,19 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     for (i = 0; i < 4; i++)
         grp[i]->SetRadioGroup_4AF400((int*)grp, 4);
     pnl_1104->SelectRadio_4AF870();
-    pnl_10e8->SetShape_4AF4D0(0, (int)shape_110c, 0);
+    pnl_10e8->SetShape_4AF4D0(0, (PTRINT)shape_110c, 0);
     pnl_10e8->SetInt_5AED50(2);
-    pnl_10f8->SetShape_4AF4D0(0, (int)shape_110c, 2);
-    pnl_10f8->SetShape_4AF4D0(1, (int)shape_110c, 2);
+    pnl_10f8->SetShape_4AF4D0(0, (PTRINT)shape_110c, 2);
+    pnl_10f8->SetShape_4AF4D0(1, (PTRINT)shape_110c, 2);
     pnl_10f8->SetInt_5AED50(2);
-    pnl_1100->SetShape_4AF4D0(0, (int)shape_110c, 4);
-    pnl_1100->SetShape_4AF4D0(1, (int)shape_110c, 4);
+    pnl_1100->SetShape_4AF4D0(0, (PTRINT)shape_110c, 4);
+    pnl_1100->SetShape_4AF4D0(1, (PTRINT)shape_110c, 4);
     pnl_1100->SetInt_5AED50(2);
-    pnl_1104->SetShape_4AF4D0(0, (int)shape_110c, 6);
-    pnl_1104->SetShape_4AF4D0(1, (int)shape_110c, 6);
+    pnl_1104->SetShape_4AF4D0(0, (PTRINT)shape_110c, 6);
+    pnl_1104->SetShape_4AF4D0(1, (PTRINT)shape_110c, 6);
     pnl_1104->SetInt_5AED50(2);
-    pnl_10fc->SetShape_4AF4D0(0, (int)shape_110c, 8);
-    pnl_10fc->SetShape_4AF4D0(1, (int)shape_110c, 8);
+    pnl_10fc->SetShape_4AF4D0(0, (PTRINT)shape_110c, 8);
+    pnl_10fc->SetShape_4AF4D0(1, (PTRINT)shape_110c, 8);
     pnl_10fc->SetInt_5AED50(2);
     pnl_1118->M_4BBA40(3);
     pnl_111c->M_4BBA40(3);
@@ -2170,17 +2171,17 @@ int TRIBE_Screen_Game::M_4DA600(int w, int h)
                 (*p)->SetFrame_5A6870(0x24);
                 p++;
             }
-        btn_1074[18]->SetShape_4AF4D0(0, (int)shape_1060, 0);
-        btn_1074[26]->SetShape_4AF4D0(0, (int)shape_1060, 2);
-        btn_1074[23]->SetShape_4AF4D0(0, (int)shape_1060, 4);
-        btn_1074[19]->SetShape_4AF4D0(0, (int)shape_1060, 6);
-        btn_1074[22]->SetShape_4AF4D0(0, (int)shape_1060, 8);
-        btn_1074[24]->SetShape_4AF4D0(0, (int)shape_1060, 0xa);
-        btn_1074[25]->SetShape_4AF4D0(0, (int)shape_1060, 0xc);
-        btn_1074[28]->SetShape_4AF4D0(0, (int)shape_1060, 0xe);
-        btn_1074[24]->SetShape_4AF4D0(1, (int)shape_1060, 0xa);
-        btn_1074[22]->SetShape_4AF4D0(1, (int)shape_1060, 8);
-        btn_1074[23]->SetShape_4AF4D0(1, (int)shape_1060, 4);
+        btn_1074[18]->SetShape_4AF4D0(0, (PTRINT)shape_1060, 0);
+        btn_1074[26]->SetShape_4AF4D0(0, (PTRINT)shape_1060, 2);
+        btn_1074[23]->SetShape_4AF4D0(0, (PTRINT)shape_1060, 4);
+        btn_1074[19]->SetShape_4AF4D0(0, (PTRINT)shape_1060, 6);
+        btn_1074[22]->SetShape_4AF4D0(0, (PTRINT)shape_1060, 8);
+        btn_1074[24]->SetShape_4AF4D0(0, (PTRINT)shape_1060, 0xa);
+        btn_1074[25]->SetShape_4AF4D0(0, (PTRINT)shape_1060, 0xc);
+        btn_1074[28]->SetShape_4AF4D0(0, (PTRINT)shape_1060, 0xe);
+        btn_1074[24]->SetShape_4AF4D0(1, (PTRINT)shape_1060, 0xa);
+        btn_1074[22]->SetShape_4AF4D0(1, (PTRINT)shape_1060, 8);
+        btn_1074[23]->SetShape_4AF4D0(1, (PTRINT)shape_1060, 4);
         btn_1074[27]->slot_007(0x3d2, 6, 0x32, 0x11);
         btn_1074[20]->slot_007(0x40e, 6, 0x32, 0x11);
         btn_1074[15]->slot_007(0x44a, 6, 0x32, 0x11);
@@ -2212,17 +2213,17 @@ int TRIBE_Screen_Game::M_4DA600(int w, int h)
                 (*p)->SetFrame_5A6870(0x24);
                 p++;
             }
-        btn_1074[18]->SetShape_4AF4D0(0, (int)shape_105c, 0);
-        btn_1074[26]->SetShape_4AF4D0(0, (int)shape_105c, 2);
-        btn_1074[23]->SetShape_4AF4D0(0, (int)shape_105c, 4);
-        btn_1074[19]->SetShape_4AF4D0(0, (int)shape_105c, 6);
-        btn_1074[22]->SetShape_4AF4D0(0, (int)shape_105c, 8);
-        btn_1074[24]->SetShape_4AF4D0(0, (int)shape_105c, 0xa);
-        btn_1074[25]->SetShape_4AF4D0(0, (int)shape_105c, 0xc);
-        btn_1074[28]->SetShape_4AF4D0(0, (int)shape_105c, 0xe);
-        btn_1074[24]->SetShape_4AF4D0(1, (int)shape_105c, 0xa);
-        btn_1074[22]->SetShape_4AF4D0(1, (int)shape_105c, 8);
-        btn_1074[23]->SetShape_4AF4D0(1, (int)shape_105c, 4);
+        btn_1074[18]->SetShape_4AF4D0(0, (PTRINT)shape_105c, 0);
+        btn_1074[26]->SetShape_4AF4D0(0, (PTRINT)shape_105c, 2);
+        btn_1074[23]->SetShape_4AF4D0(0, (PTRINT)shape_105c, 4);
+        btn_1074[19]->SetShape_4AF4D0(0, (PTRINT)shape_105c, 6);
+        btn_1074[22]->SetShape_4AF4D0(0, (PTRINT)shape_105c, 8);
+        btn_1074[24]->SetShape_4AF4D0(0, (PTRINT)shape_105c, 0xa);
+        btn_1074[25]->SetShape_4AF4D0(0, (PTRINT)shape_105c, 0xc);
+        btn_1074[28]->SetShape_4AF4D0(0, (PTRINT)shape_105c, 0xe);
+        btn_1074[24]->SetShape_4AF4D0(1, (PTRINT)shape_105c, 0xa);
+        btn_1074[22]->SetShape_4AF4D0(1, (PTRINT)shape_105c, 8);
+        btn_1074[23]->SetShape_4AF4D0(1, (PTRINT)shape_105c, 4);
         btn_1074[27]->slot_007(0x2d1, 4, 0x32, 0x11);
         btn_1074[20]->slot_007(0x30d, 4, 0x32, 0x11);
         btn_1074[15]->slot_007(0x349, 4, 0x32, 0x11);
@@ -2254,17 +2255,17 @@ int TRIBE_Screen_Game::M_4DA600(int w, int h)
                 (*p)->SetFrame_5A6870(0x24);
                 p++;
             }
-        btn_1074[18]->SetShape_4AF4D0(0, (int)shape_1058, 0);
-        btn_1074[26]->SetShape_4AF4D0(0, (int)shape_1058, 2);
-        btn_1074[23]->SetShape_4AF4D0(0, (int)shape_1058, 4);
-        btn_1074[19]->SetShape_4AF4D0(0, (int)shape_1058, 6);
-        btn_1074[22]->SetShape_4AF4D0(0, (int)shape_1058, 8);
-        btn_1074[24]->SetShape_4AF4D0(0, (int)shape_1058, 0xa);
-        btn_1074[25]->SetShape_4AF4D0(0, (int)shape_1058, 0xc);
-        btn_1074[28]->SetShape_4AF4D0(0, (int)shape_1058, 0xe);
-        btn_1074[24]->SetShape_4AF4D0(1, (int)shape_1058, 0xa);
-        btn_1074[22]->SetShape_4AF4D0(1, (int)shape_1058, 8);
-        btn_1074[23]->SetShape_4AF4D0(1, (int)shape_1058, 4);
+        btn_1074[18]->SetShape_4AF4D0(0, (PTRINT)shape_1058, 0);
+        btn_1074[26]->SetShape_4AF4D0(0, (PTRINT)shape_1058, 2);
+        btn_1074[23]->SetShape_4AF4D0(0, (PTRINT)shape_1058, 4);
+        btn_1074[19]->SetShape_4AF4D0(0, (PTRINT)shape_1058, 6);
+        btn_1074[22]->SetShape_4AF4D0(0, (PTRINT)shape_1058, 8);
+        btn_1074[24]->SetShape_4AF4D0(0, (PTRINT)shape_1058, 0xa);
+        btn_1074[25]->SetShape_4AF4D0(0, (PTRINT)shape_1058, 0xc);
+        btn_1074[28]->SetShape_4AF4D0(0, (PTRINT)shape_1058, 0xe);
+        btn_1074[24]->SetShape_4AF4D0(1, (PTRINT)shape_1058, 0xa);
+        btn_1074[22]->SetShape_4AF4D0(1, (PTRINT)shape_1058, 8);
+        btn_1074[23]->SetShape_4AF4D0(1, (PTRINT)shape_1058, 4);
         btn_1074[27]->slot_007(0x1fa, 3, 0x32, 0x11);
         btn_1074[20]->slot_007(0x236, 3, 0x32, 0x11);
         btn_1074[15]->slot_007(0x272, 3, 0x32, 0x11);
@@ -2616,7 +2617,7 @@ void TRIBE_Screen_Game::Tick_4DB890()
             total += game_1200->f18;
         }
     }
-    if (g_panel_system_66ea48.GetCurrentPanel_49F620() != (int)this)
+    if (g_panel_system_66ea48.GetCurrentPanel_49F620() != (PTRINT)this)
         return;
     unsigned now = timeGetTime();
     if (total > 0) {
@@ -2688,7 +2689,7 @@ int TRIBE_Screen_Game::Mouse_4DC330(char a1, int a2, int a3, int a4, int a5)
     if (a1 == 3)
     {
         this->Key_58(0xfd, 0, 0, a4, a5);
-        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfd, 0);
+        TPanel::HandleMessage_4A0CD0((PTRINT)render_area_20->Wnd_4, 0x101, 0xfd, 0);
         return 1;
     }
     return M_4A3370(a1, a2, a3, a4, a5);
@@ -2708,13 +2709,13 @@ int TRIBE_Screen_Game::Wheel_4DC3D0(int a1, int a2, int a3)
     if ((short)a2 == 0x20)
     {
         this->Key_58(0xfc, 0, 0, 0, 0);
-        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfc, 0);
+        TPanel::HandleMessage_4A0CD0((PTRINT)render_area_20->Wnd_4, 0x101, 0xfc, 0);
         return 1;
     }
     if ((short)a2 == 0x40)
     {
         this->Key_58(0xfb, 0, 0, 0, 0);
-        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfb, 0);
+        TPanel::HandleMessage_4A0CD0((PTRINT)render_area_20->Wnd_4, 0x101, 0xfb, 0);
         return 1;
     }
     return 0;
@@ -2799,15 +2800,15 @@ int TRIBE_Screen_Game::MouseWheel_4DC440(unsigned msg, unsigned wp, int lp)
     if (delta > 0)
     {
         this->OwnKey_BC(0xff, 0, 0, (short)wp & 8, (short)wp & 4);
-        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x100, 0xff, 0);
-        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xff, 0);
+        TPanel::HandleMessage_4A0CD0((PTRINT)render_area_20->Wnd_4, 0x100, 0xff, 0);
+        TPanel::HandleMessage_4A0CD0((PTRINT)render_area_20->Wnd_4, 0x101, 0xff, 0);
         return 1;
     }
     if (delta < 0)
     {
         this->OwnKey_BC(0xfe, 0, 0, (short)wp & 8, (short)wp & 4);
-        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x100, 0xfe, 0);
-        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfe, 0);
+        TPanel::HandleMessage_4A0CD0((PTRINT)render_area_20->Wnd_4, 0x100, 0xfe, 0);
+        TPanel::HandleMessage_4A0CD0((PTRINT)render_area_20->Wnd_4, 0x101, 0xfe, 0);
         return 1;
     }
     return 0;
@@ -2910,7 +2911,7 @@ void TRIBE_Screen_Game::Sound_4DCB10(char* a1, int a2)
 // 0x4DCB30 — show `text` in message line idx (0..2), timed for `secs`
 // seconds when positive; an empty text clears the line.
 MATCH_FUNC(0x4DCB30)
-void TRIBE_Screen_Game::SetMessage_4DCB30(char* text, int a2, int secs, int idx)
+void TRIBE_Screen_Game::SetMessage_4DCB30(char* text, PTRINT a2, int secs, int idx)
 {
     if (idx < 0 || idx > 2)
         return;
@@ -3840,21 +3841,21 @@ char* TRIBE_Screen_Game::M_4DFA70(char* out, void* rec, int type, int id)
         SGCost3* r = (SGCost3*)rec;
         if (r->c[0].type != -1 && r->c[0].type <= 3)
         {
-            g_game_6645c4->GetMessageText_028(100, r->c[0].type, 0, (int)tmp, 0x200);
+            g_game_6645c4->GetMessageText_028(100, r->c[0].type, 0, (PTRINT)tmp, 0x200);
             sprintf(s1, "%s: %d", tmp, (int)r->c[0].amount);
         }
         else
             s1[0] = 0;
         if (r->c[1].type != -1 && r->c[1].type <= 3)
         {
-            g_game_6645c4->GetMessageText_028(100, r->c[1].type, 0, (int)tmp, 0x200);
+            g_game_6645c4->GetMessageText_028(100, r->c[1].type, 0, (PTRINT)tmp, 0x200);
             sprintf(s2, "  %s: %d", tmp, (int)r->c[1].amount);
         }
         else
             s2[0] = 0;
         if (r->c[2].type != -1 && r->c[2].type <= 3)
         {
-            g_game_6645c4->GetMessageText_028(100, r->c[2].type, 0, (int)tmp, 0x200);
+            g_game_6645c4->GetMessageText_028(100, r->c[2].type, 0, (PTRINT)tmp, 0x200);
             sprintf(s3, "  %s: %d", tmp, (int)r->c[2].amount);
         }
         else
@@ -3962,7 +3963,7 @@ int TRIBE_Screen_Game::SetButton_4DFDB0(TRIBE_Panel_Button* btn, int a2, int typ
     if (text && *text)
         strcpy(name, text);
     else
-        g_game_6645c4->GetMessageText_028(a2, type, a4, (int)name, 0x100);
+        g_game_6645c4->GetMessageText_028(a2, type, a4, (PTRINT)name, 0x100);
     int v = self->TypeName_4DFCC0(id, type, extra);
     if (v & 0x40000000)
         a = 1;
@@ -4160,9 +4161,9 @@ void TRIBE_Screen_Game::ShowScores_4E03B0()
     int slowest;
     int first;
     int* font;
-    int lagIcon;
+    PTRINT lagIcon;
     int lagFrame;
-    int slowIcon;
+    PTRINT slowIcon;
     int slowFrame;
     int row;
     for (i = 0; i < 9; i++) {
@@ -4288,15 +4289,15 @@ void TRIBE_Screen_Game::ShowScores_4E03B0()
         if (g_game_6645c4->Get9AA_4217C0() && g_comm_handler_664520->PlayerState_42D580(recs[i].slot_0) == 2) {
             unsigned lag = g_comm_handler_664520->M_42D690(recs[i].slot_0);
             if (recs[i].slot_0 == slowest) {
-                slowIcon = (int)shape_1054;
+                slowIcon = (PTRINT)shape_1054;
                 slowFrame = 0x11;
             }
             if (lag > 500) {
                 if (lag > 1100) {
-                    lagIcon = (int)shape_1054;
+                    lagIcon = (PTRINT)shape_1054;
                     lagFrame = 0x14;
                 } else {
-                    lagIcon = (int)shape_1054;
+                    lagIcon = (PTRINT)shape_1054;
                     lagFrame = 0x13;
                 }
             }
@@ -4546,7 +4547,7 @@ void TRIBE_Screen_Game::RefreshResource_4E1850(int res)
     int v = pl->Count_5A4E00(res, 2);
     pnl->SetCount_5A6720(v, 0);
     pnl->SetDisabled_4AF980(!pl->Has_5A4D40(res, 0, 0));
-    pnl->SetText_5A5DD0(g_game_6645c4->GetMessageText_028(0x66, n + 0x7e, v, (int)tip, 0xc8));
+    pnl->SetText_5A5DD0(g_game_6645c4->GetMessageText_028(0x66, n + 0x7e, v, (PTRINT)tip, 0xc8));
     sprintf(help, GetString_4A2180(n + 0xa06f), v);
     pnl->SetName_5A5E10(help);
     if (pnl->HitTest_CC(tip_x_12d8, tip_y_12dc))
@@ -4563,7 +4564,7 @@ void TRIBE_Screen_Game::RefreshResource_4E1850(int res)
     int price = pl->Count_5A4E00(res, 1);
     pnl->SetCount_5A6720(price, game_1200->GetLimit_5CE640(res));
     pnl->SetDisabled_4AF980(r == 0);
-    pnl->SetText_5A5DD0(g_game_6645c4->GetMessageText_028(0x66, n + 0x82, price, (int)tip, 0xc8));
+    pnl->SetText_5A5DD0(g_game_6645c4->GetMessageText_028(0x66, n + 0x82, price, (PTRINT)tip, 0xc8));
     pnl->SetShape_4AF4D0(0, f101c, shape);
     sprintf(help, GetString_4A2180(n + 0xa073), price);
     pnl->SetName_5A5E10(help);
@@ -5002,7 +5003,7 @@ void TRIBE_Screen_Game::M_4E2A50(int id)
         return;
     }
     g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-    g_game_6645c4->GetMessageText_028(0x67, 1, need, (int)buf, 0x200);
+    g_game_6645c4->GetMessageText_028(0x67, 1, need, (PTRINT)buf, 0x200);
     pnl_1164->M_4B6C60(1, buf, 0x24, 0, 0, 0, 0, -1, 0, -1);
 #endif
 }
@@ -5032,7 +5033,7 @@ void TRIBE_Screen_Game::MenuKey_4E2C00()
         g_game_6645c4->slot_004(0, 0);
         return;
     }
-    int s = f17c4;
+    PTRINT s = f17c4;
     if (s != 3 && s != 4 && s != 5 && s != 0x11)
     {
         M_4E4080();
@@ -5444,7 +5445,7 @@ void TRIBE_Screen_Game::M_4E39D0(int id)
         pnl_1070->SetMode_5A7920(1);
     if (((SGPly_4E39D0*)g_game_6645c4->CurrentPlayer_41F840())->M_59FA60(id, &need, 0, 0) == 0) {
         g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-        g_game_6645c4->GetMessageText_028(0x67, 1, need, (int)buf, 0x200);
+        g_game_6645c4->GetMessageText_028(0x67, 1, need, (PTRINT)buf, 0x200);
         pnl_1164->M_4B6C60(1, buf, 0x24, 0, 0, 0, 0, -1, 0, -1);
         return;
     }
@@ -5548,7 +5549,7 @@ void TRIBE_Screen_Game::M_4E3D00(int id, short n)
             g_game_6645c4->PlaySound_4222C0(0x24, 0, 0);
         else
             g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-        g_game_6645c4->GetMessageText_028(0x67, 1, need, (int)buf, 0x200);
+        g_game_6645c4->GetMessageText_028(0x67, 1, need, (PTRINT)buf, 0x200);
         pnl_1164->M_4B6C60(1, buf, 0x24, 0, 0, 0, 0, -1, 0, -1);
         if (!ok)
             return;
@@ -6602,7 +6603,7 @@ void TRIBE_Screen_Game::M_4E6680()
             short sel = SlotIndex_4DFC90(id);
             short h = (*plist)[i].f6 + obj->f1c2;
             SetupButton_4DFF50(arr_1028[limit], sel, h, 0x13, (*plist)[i].idx_4,
-                     obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, 0);
+                     obj->f_e + 0x4e20, 0, obj->f_ac, 0, (PTRINT)buf, (PTRINT)row, 0);
             int v = (*plist)[i].idx_4;
             TRIBE_Panel_Button* b = btn_1074[sel];
             b->overrideId1_140 = 0x13;
@@ -6657,7 +6658,7 @@ void TRIBE_Screen_Game::M_4E68A0()
             short sel = SlotIndex_4DFC90(id);
             short h = (*plist)[i].f6 + obj->f1c2;
             SetupButton_4DFF50(arr_1028[limit], sel, h, 0x13, (*plist)[i].idx_4,
-                     obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, 0);
+                     obj->f_e + 0x4e20, 0, obj->f_ac, 0, (PTRINT)buf, (PTRINT)row, 0);
             int v = (*plist)[i].idx_4;
             TRIBE_Panel_Button* b = btn_1074[sel];
             b->overrideId1_140 = 0x13;
@@ -6758,7 +6759,7 @@ void TRIBE_Screen_Game::M_4E6C30()
                     M_4DFA70(row, &records_1220[i], 0x12, obj->f_e);
                     k = SlotIndex_4DFC90(id);
                     k = SetupButton_4DFF50(train_shape_1024, k, records_1220[i].f6, 0x12, records_1220[i].idx_4,
-                        obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, queue);
+                        obj->f_e + 0x4e20, 0, obj->f_ac, 0, (PTRINT)buf, (PTRINT)row, queue);
                     int idx = records_1220[i].idx_4;
                     TRIBE_Panel_Button* bt = btn_1074[k];
                     bt->overrideId1_140 = 0x71;
@@ -6794,7 +6795,7 @@ void TRIBE_Screen_Game::M_4E6C30()
                         M_4DFA70(row, &records_121c[i], 0x11, pic);
                         k = SlotIndex_4DFC90(id);
                         SetupButton_4DFF50(research_shape_1020, k, records_121c[i].f6, 0x11, records_121c[i].idx_4, pic2, 0,
-                            player->tech_102c->M_591B47(records_121c[i].idx_4), 0, (int)buf, (int)row,
+                            player->tech_102c->M_591B47(records_121c[i].idx_4), 0, (PTRINT)buf, (PTRINT)row,
                             flag);
                     }
                 }
@@ -6827,7 +6828,7 @@ void TRIBE_Screen_Game::M_4E6C30()
                             k = SlotIndex_4DFC90(player->tech_102c->M_59181A(records_121c->idx_4));
                             SetupButton_4DFF50(research_shape_1020, k, records_121c->f6, 0x11, records_121c->idx_4,
                                 player->tech_102c->M_5917DC(records_121c->idx_4) + 0x4e20, 0,
-                                player->tech_102c->M_591B47(records_121c->idx_4), 0, (int)buf, (int)row, 1);
+                                player->tech_102c->M_591B47(records_121c->idx_4), 0, (PTRINT)buf, (PTRINT)row, 1);
                         }
                     }
                 }
@@ -7202,7 +7203,7 @@ void TRIBE_Screen_Game::TechTree_4E80B0()
 MATCH_FUNC(0x4E8180)
 void TRIBE_Screen_Game::M_4E8180()
 {
-    int v = g_game_6645c4->CurrentPlayer_41F840()->field_1a4;
+    PTRINT v = g_game_6645c4->CurrentPlayer_41F840()->field_1a4;
     player_1214 = v;
     if (!v)
         f17c4 = v;
@@ -7234,7 +7235,7 @@ char TRIBE_Screen_Game::Check_4E8230(int a2)
 MATCH_FUNC(0x4E8270)
 int TRIBE_Screen_Game::Get_4E8270(int index)
 {
-    int* p = ((int *)game_1200->objs_4c);
+    PTRINT* p = ((PTRINT *)game_1200->objs_4c);
     return *(short*)((char*)p[index] + 0x4f8);
 }
 
@@ -7339,19 +7340,19 @@ void TRIBE_Screen_Game::SetPanelMode_4E84C0(char on)
 }
 
 MATCH_FUNC(0x4E8510)
-int TRIBE_Screen_Game::M_4E8510()
+PTRINT TRIBE_Screen_Game::M_4E8510()
 {
     return arr_1028[((T4E8510Player*)g_game_6645c4->CurrentPlayer_41F840())->field_a1];
 }
 
 MATCH_FUNC(0x4E8530)
-int TRIBE_Screen_Game::Get_4E8530()
+PTRINT TRIBE_Screen_Game::Get_4E8530()
 {
     return this->research_shape_1020;
 }
 
 MATCH_FUNC(0x4E8540)
-int TRIBE_Screen_Game::Get_4E8540()
+PTRINT TRIBE_Screen_Game::Get_4E8540()
 {
     return this->train_shape_1024;
 }

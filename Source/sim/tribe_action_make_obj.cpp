@@ -1,4 +1,5 @@
 // TRIBE_Action_Make_Obj — see C_vt628B7C.hpp.
+#include "ptrint.h"
 #include "C_vt628B7C.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -128,7 +129,7 @@ C_vt628B7C_546900::~C_vt628B7C_546900()
 // 0x5469F0 — vtable +0x14 save: base 0x4098D0, then +0x40 (2) / +0x44 / +0x48.
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 MATCH_FUNC(0x5469F0)
 void TRIBE_Action_Make_Obj::Save_5469F0(int file)
 {

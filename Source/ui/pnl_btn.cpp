@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/game/C_global_6645C4.cpp, Source/ui/C_cluster_4AF360.cpp, Source/ui/C_cluster_4AF870.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_pnl_btn.cpp
+#include "ptrint.h"
 #include "C_pnl_btn.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt621F6C.hpp"
@@ -113,18 +114,18 @@ extern void __cdecl sub_446090(void* a1, void* a2, void* a3);
 #include "ui/S4A9F20.hpp"
 extern void __cdecl FreeGlobal_446E70(void* p);
 extern void* __cdecl sub_4464E0(void* p);
-extern void __cdecl sub_446840(void* a1, int a2, int a3, int a4);
+extern void __cdecl sub_446840(void* a1, PTRINT a2, int a3, int a4);
 #include "ui/tu_4BE0F0.hpp"
 
 // 0x4A9D00 — save counterpart of 0x4A9B30: mode, width, height, sign word,
 // then the 0x428-byte header/palette and the rows when the size is positive.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 // 0x4A9F30 — blit the whole bitmap to dst at (x, y) through the software
 // blitters: 0x445AC0 when the +0x0C detail record exists, else 0x445850.
 #include "gfx/TDrawArea.hpp"
 extern "C" void sub_445AC0(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
-                           int w, int h, int* sblk, unsigned char* sbits, int a10,
+                           int w, int h, int* sblk, unsigned char* sbits, PTRINT a10,
                            int sl, int st, int sw, int sh, int a15, int a16, int a17,
                            int a18);
 extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
@@ -341,8 +342,8 @@ void TButtonPanel::Destroy_4AF270()
 }
 
 MATCH_FUNC(0x4AF2E0)
-int S4AF2E0::Setup_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                      int a8, int a9, int a10)
+int S4AF2E0::Setup_4AF2E0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
+                      PTRINT a8, int a9, int a10)
 {
     Setup_4A0460(a1, a2, a3, a4, a5, a6, 0);
     drawMode_14c = a7;
@@ -360,7 +361,7 @@ void TButtonPanel::SetBevelStyle_4AF350(int v)
 }
 
 MATCH_FUNC(0x4AF360)
-void C_cluster_4AF360::M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6)
+void C_cluster_4AF360::M_4AF360(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
 {
     shapeX_194 = a3;
     shapeY_198 = a4;
@@ -370,7 +371,7 @@ void C_cluster_4AF360::M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6)
 }
 
 MATCH_FUNC(0x4AF3A0)
-void S4AF3A0::Setup_4AF3A0(int a1, int a2, int a3, int a4, int a5, int a6)
+void S4AF3A0::Setup_4AF3A0(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
 {
     SetTextPos_4AF3E0(a5, a6);
     SetText_4AF510(0, a1);
@@ -420,7 +421,7 @@ void S4AF4B0::SetNotifyIds_4AF4B0(short index, int a, int b)
 }
 
 MATCH_FUNC(0x4AF4D0)
-void C_cluster_4AF360::SetShape_4AF4D0(short index, int value, short flag)
+void C_cluster_4AF360::SetShape_4AF4D0(short index, PTRINT value, short flag)
 {
     if (shapes_158[index] != value || shapeFrames_17c[index] != flag) {
         shapes_158[index] = value;
@@ -463,7 +464,7 @@ int TPicturePanel::SetText_4AF510_4AF510(__int16 a2, char* Source)
             v6 = (__int16)strlen(Source);
         size_t v7 = v6;
         char* v8 = (char*)calloc_5F8FF0(v6 + 1, 1);
-        ((int*)this)[a2 + 105] = (int)v8;
+        ((int*)this)[a2 + 105] = (PTRINT)v8;
         if (v8 != 0)
         {
             strncpy_5FCB40(v8, Source, (int)v7);
@@ -472,7 +473,7 @@ int TPicturePanel::SetText_4AF510_4AF510(__int16 a2, char* Source)
             {
                 char* v9 = v5 + 1;
                 char* v10 = (char*)calloc_5F8FF0(strlen(v9) + 1, 1);
-                ((int*)this)[a2 + 114] = (int)v10;
+                ((int*)this)[a2 + 114] = (PTRINT)v10;
                 if (v10 != 0)
                     strcpy(v10, v9);
             }
@@ -570,7 +571,7 @@ void TButtonPanel::SetHiTextColors_4AF830(int index, int a, int b)
 }
 
 MATCH_FUNC(0x4AF860)
-void TButtonPanel::SetSound_4AF860(int v)
+void TButtonPanel::SetSound_4AF860(PTRINT v)
 {
     sound_154 = v;
 }
@@ -781,7 +782,7 @@ void TButtonPanel::draw_4AFAC0()
 
     if (drawMode_14c == 3 || drawMode_14c == 4 || drawMode_14c == 5 || drawMode_14c == 10)
     {
-        int dc = render_area_20->GetDC_45FE50("pnl_btn::draw");
+        PTRINT dc = render_area_20->GetDC_45FE50("pnl_btn::draw");
         if (dc != 0)
         {
             g_iat_SelectClipRgn_61C06C(dc, clip_rgn_8c);

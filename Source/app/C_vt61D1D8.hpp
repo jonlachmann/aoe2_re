@@ -3,6 +3,7 @@
 // the fields (and vtable slots) present are the ones those views used, placed at
 // their offsets; the rest of the layout and the base class are not modelled yet.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -21,6 +22,6 @@ public:
     virtual int Reached_4093F0();                                       // +0x60
 
     RGE_Action_Transport* Init_408ED0(int a1, int a2);
-    RGE_Action_Transport* Init_408F00(int a1, int a2, float a3, float a4, float a5);
+    RGE_Action_Transport* Init_408F00(int a1, PTRINT a2, float a3, float a4, float a5);
     int M_409560();
 };

@@ -1,6 +1,7 @@
 // TRIBE_Panel_Timeline — the 0x62C064 screen: its small methods 0x5AD410..0x5AED60 and
 // the record helpers 0x5B0800..0x5B08F0, moved out of free_sim.cpp. Layout and
 // notes: sim/C_vt62C064.hpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62B5A0.hpp"   // downcasts of folded views
@@ -149,7 +150,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, 
 class T5AE770View {
 public:
     int GetX_47DA00();   // +0x0C x
-    int GetCurrentPanel_49F620();   // +0x10 y
+    PTRINT GetCurrentPanel_49F620();   // +0x10 y
 };
 #endif
 
@@ -161,7 +162,7 @@ public:
     int GetX_47DA00();   // +0x0C
     int Get_5C07A0();   // +0x14
     int Get_5C05A0();   // +0x18
-    int GetCurrentPanel_49F620();   // +0x10
+    PTRINT GetCurrentPanel_49F620();   // +0x10
 };
 
 // 0x5AED70 — palette index for player's graph colour (which 1 = edge, else
@@ -472,20 +473,20 @@ C_vt62C064_5AD430::~C_vt62C064_5AD430()
 
 MATCH_FUNC(0x5AD5E0)
 int TRIBE_Panel_Timeline::Setup_5AD5E0(void* area, void* parent, int a3, int a4, int a5, int a6,
-                             void* c7, void* c8, void* c9, void* c10, int z11, int z12,
+                             void* c7, void* c8, void* c9, void* c10, PTRINT z11, PTRINT z12,
                              int z13, int z14, int z15, int z16, int z17)   // z15 later holds the row y (its dead home)
 {
 #ifndef MATCHED_NATIVE
-    Setup_4A0460((int)area, (int)parent, a3, a4, a5, a6, 0);
+    Setup_4A0460((PTRINT)area, (PTRINT)parent, a3, a4, a5, a6, 0);
     fillColor_16c = z14;
     field_170 = (unsigned char)z15;
     field_174 = z16;
     frameColor_178 = (unsigned char)z17;
     if (z16)
         frameMode_180 = 1;
-    line_140 = GetNearestPaletteIndex(*(void**)(((int)render_area_20->DrawSystem_0) + 8), 0);
-    line_141 = GetNearestPaletteIndex(*(void**)(((int)render_area_20->DrawSystem_0) + 8), 0xffffff);
-    line_142 = GetNearestPaletteIndex(*(void**)(((int)render_area_20->DrawSystem_0) + 8), 0x646464);
+    line_140 = GetNearestPaletteIndex(*(void**)(((PTRINT)render_area_20->DrawSystem_0) + 8), 0);
+    line_141 = GetNearestPaletteIndex(*(void**)(((PTRINT)render_area_20->DrawSystem_0) + 8), 0xffffff);
+    line_142 = GetNearestPaletteIndex(*(void**)(((PTRINT)render_area_20->DrawSystem_0) + 8), 0x646464);
     line_140 = 0;
     line_141 = 0xff;
     SetFont1_5AE440((void*)((int*)c7)[0], ((int*)c7)[1], ((int*)c7)[2]);
@@ -895,19 +896,19 @@ void TRIBE_Panel_Timeline::DrawAxis_5AE770()
         void* old = SelectObject(b->render_area_20->DC_38, f->font_100);
         if (Hook_4A2140(0x2c57, buf, 100)) {
             int x = v->GetX_47DA00() + 8;
-            int y = v->GetCurrentPanel_49F620() + height_1a0 + 0x1d;
+            PTRINT y = v->GetCurrentPanel_49F620() + height_1a0 + 0x1d;
             SetTextColor(b->render_area_20->DC_38, text_color_144);
             TextOutA(b->render_area_20->DC_38, x, y, buf, strlen(buf));
         }
         if (Hook_4A2140(0x2c56, buf, 100)) {
             int x = v->GetX_47DA00() + 8;
-            int y = v->GetCurrentPanel_49F620() + height_1a0 + 0x2c;
+            PTRINT y = v->GetCurrentPanel_49F620() + height_1a0 + 0x2c;
             SetTextColor(b->render_area_20->DC_38, text_color_144);
             TextOutA(b->render_area_20->DC_38, x, y, buf, strlen(buf));
         }
         if (Hook_4A2140(0x2c64, buf, 100)) {
             int x = v->GetX_47DA00() + 0xa;
-            int y = v->GetCurrentPanel_49F620() + 6;
+            PTRINT y = v->GetCurrentPanel_49F620() + 6;
             SetTextColor(b->render_area_20->DC_38, text_color_144);
             TextOutA(b->render_area_20->DC_38, x, y, buf, strlen(buf));
         }
@@ -983,7 +984,7 @@ void TRIBE_Panel_Timeline::M_5AEC30()
         return;
     int x = v->GetX_47DA00() + 17;
     int step = (v->Get_5C07A0() - 27) / 7;
-    int y = v->Get_5C05A0() + v->GetCurrentPanel_49F620() - 26;
+    PTRINT y = v->Get_5C05A0() + v->GetCurrentPanel_49F620() - 26;
     shape_15c->Draw_51EFF0(b->render_area_20, x, y, 0, 0);
     shape_15c->Draw_51EFF0(b->render_area_20, x + step, y, 1, 0);
     shape_15c->Draw_51EFF0(b->render_area_20, x + step * 2, y, 2, 0);
@@ -1014,7 +1015,7 @@ unsigned int TRIBE_Panel_Timeline::PalColor_5AED70(int player, int which, int a3
     TPanel* b = this;
     int fill;
     int edge;
-    unsigned int r = GetNearestPaletteIndex(*(void**)(((int)b->render_area_20->DrawSystem_0) + 8), 0xffffff);
+    unsigned int r = GetNearestPaletteIndex(*(void**)(((PTRINT)b->render_area_20->DrawSystem_0) + 8), 0xffffff);
     if (player >= 0 && player <= lastPlayer_1c8) {
         RGE_Player* p = g_game_6645c4->world_41C->players_4c[player];
         if (p) {
@@ -1031,7 +1032,7 @@ unsigned int TRIBE_Panel_Timeline::PalColor_5AED70(int player, int which, int a3
                 c = fill;
                 break;
             }
-            r = GetNearestPaletteIndex(*(void**)(((int)b->render_area_20->DrawSystem_0) + 8), c);
+            r = GetNearestPaletteIndex(*(void**)(((PTRINT)b->render_area_20->DrawSystem_0) + 8), c);
         }
     }
     return r;
@@ -1045,7 +1046,7 @@ unsigned int TRIBE_Panel_Timeline::PalColor_5AED70(int player, int which, int a3
 MATCH_FUNC(0x5AEE00)
 void TRIBE_Panel_Timeline::FillColumns_5AEE00()
 {
-    int out;
+    PTRINT out;
     float skipf = 0.0f;
     int skipped = 0;
     int skipping = 0;
@@ -1152,7 +1153,7 @@ void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
             if (pl->res_1674->Count_539910(entry, &start, (char*)&n) == 1) {
                 for (int k = 0; k < n; k++) {
                     S539870Node* e;
-                    if (((S539890*)pl->res_1674)->Find_539890(start + k, (int*)&e) == 1) {
+                    if (((S539890*)pl->res_1674)->Find_539890(start + k, (PTRINT*)&e) == 1) {
                         if (e->key_0 == 11 && e->f14 != 1.0f)
                             continue;
                         if (e->key_0 == 12 && e->f14 != 1.0f)
@@ -1777,10 +1778,10 @@ void TRIBE_Panel_Timeline::DrawSpecialEvent_5B0220()
                 int dy = m->rec_00->f08 ? -2 : 5;
                 SetTextColor(b->render_area_20->DC_38, text_color_144);
                 int x = m->x_08 - strlen(m->text_40) / 2 * line_h_104 + dy;
-                int y = b->GetY_49F620() + height_1a0 + 0x1d;
+                PTRINT y = b->GetY_49F620() + height_1a0 + 0x1d;
                 if (x > 0xb0) {
                     TextOutA(b->render_area_20->DC_38, x, y, m->text_40, strlen(m->text_40));
-                    int y2 = b->GetY_49F620() + height_1a0 + 0x2c;
+                    PTRINT y2 = b->GetY_49F620() + height_1a0 + 0x2c;
                     TextOutA(b->render_area_20->DC_38, x, y2, m->text_78, strlen(m->text_78));
                 }
             }
@@ -1835,7 +1836,7 @@ void TRIBE_Panel_Timeline::Rebuild_5B0530()
     right_194 = width_19c - 6;
     max_1b0 = 0;
     for (int k = 1; k < lastPlayer_1c8; k++) {
-        int n = ((TPanel*)((TRIBE_Player*)T5AEE00W()->players_4c[k])->res_1674)->GetY_49F620();
+        PTRINT n = ((TPanel*)((TRIBE_Player*)T5AEE00W()->players_4c[k])->res_1674)->GetY_49F620();
         if (max_1b0 < n)
             max_1b0 = n;
     }
@@ -2096,7 +2097,7 @@ void TRIBE_Panel_Timeline::PlaceNames_5B0C30()
         name[0] = 0;
         RGE_Player* p = g_game_6645c4->world_41C->players_4c[i];
         if (p) {
-            g_game_6645c4->GetMessageText_028(0x69, p->civ_155, 0, (int)civ, 0x80);
+            g_game_6645c4->GetMessageText_028(0x69, p->civ_155, 0, (PTRINT)civ, 0x80);
             strcpy(name, p->str_98);
             S5B0910* r = items_1e0[cols_1d8 * (i - 1)];
             int h = r->rec_20->field_8;

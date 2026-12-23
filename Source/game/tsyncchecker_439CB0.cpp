@@ -8,6 +8,7 @@
 // TCommunications_Handler (comm object) methods (0x4316A0 calls 0x428470 with
 // ecx = this; the app calls 0x428460 on its +0x1B0 comm object). 0x669558 is the
 // logger handle passed to 0x4378C0.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/win32_imports.hpp"
 #include "matched_mem.h"
@@ -19,10 +20,10 @@
 // logger by the two wrappers below.
 
 // 0x439CB0 — constructor seeding the 0x37 0x24-stride records.
-extern void __cdecl Hook_439CB0_log(int a1, int a2, int a3);
+extern void __cdecl Hook_439CB0_log(PTRINT a1, int a2, int a3);
 
 MATCH_FUNC(0x439CB0)
-TSyncChecker* TSyncChecker::Init_439CB0(int a1)
+TSyncChecker* TSyncChecker::Init_439CB0(PTRINT a1)
 {
     comm_0 = (TCommunications_Handler*)a1;
     field_4 = 0x3e8;

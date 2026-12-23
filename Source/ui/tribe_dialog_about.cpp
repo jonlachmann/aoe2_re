@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_TRIBE_Screen_Options.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
+#include "ptrint.h"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
@@ -126,7 +127,7 @@ public:
                      int font, int a9, int a10, int a11);
     int Pic_4A5920(void* parent, T446EA0Pic** out, char* name, int id, int x, int y, int w,
                    int h, int a9, int a10, int a11, int a12, int a13);
-    int Add_4A3D40(void* parent, T446EA0Panel** out, int text, int text2, int x, int y, int w,
+    int Add_4A3D40(void* parent, T446EA0Panel** out, int text, int text2, PTRINT x, int y, int w,
                    int h, int a9, int a10, int id);
     char* GetString_4A2180(int id);
     void GetString_4A2140(int id, char* buf, int len);

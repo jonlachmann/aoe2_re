@@ -1,6 +1,7 @@
 // Clipped horizontal span fill on a draw surface (the software font renderer's
 // glyph path — see docs/bringup_log.md). Field names are provisional until the
 // owning class is decompiled.
+#include "ptrint.h"
 #include <string.h>
 #include "crt/crt_callees.hpp"
 #include <stdlib.h>
@@ -123,7 +124,7 @@ static inline int SpanRows_460740(TClipSpan* s) { return s->height_50; }
 // 0x445AC0 (transparent when field_EC && trans); otherwise both surfaces are
 // clipped by hand and IDirectDrawSurface::Blt'd (DDBLT_WAIT, +KEYSRC).
 extern "C" void sub_445AC0(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
-                           int w, int h, int* sblk, unsigned char* sbits, int a10,
+                           int w, int h, int* sblk, unsigned char* sbits, PTRINT a10,
                            int sl, int st, int sw, int sh, int a15, int a16, int a17,
                            int a18);
 extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
@@ -142,7 +143,7 @@ struct TSpan {
 
 // 0x460FC0 — Bresenham line from (x0,y0) to (x1,y1) in `color`, drawn as
 // horizontal runs through the span filler 0x619A00 (x_from, x_to, y, color).
-extern "C" void __cdecl sub_619A00(int x0, int x1, int y, int color);
+extern "C" void __cdecl sub_619A00(PTRINT x0, PTRINT x1, int y, int color);
 
 // 0x461CE0 — take_snapshot: find the first free "C:\AOE_%03d.BMP" (or
 // fmt % *counter) name, then write the surface as an 8-bit bottom-up BMP.
@@ -170,7 +171,7 @@ struct DABmpFile { unsigned short bfType; unsigned int bfSize; unsigned short r1
 
 // 0x462090 — save the translucency tables (version 1.0f, then 20x256 rows).
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);    // rge open (write)
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);          // rge write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);          // rge write
 extern void __cdecl sub_4BE860(int fd);                            // rge close
 
 // 0x462110 — load the translucency tables from `name` (remembered at +0x104).
@@ -359,14 +360,14 @@ char TDrawArea::Restore_45FC30()
 // DDSURFACEDESC at +0x40 (its lpSurface at +0x64 becomes Bits). Then the
 // pitch/row pointers are refreshed.
 MATCH_FUNC(0x45FD90)
-int TDrawArea::Lock_45FD90(const char* who, int flags)
+PTRINT TDrawArea::Lock_45FD90(const char* who, int flags)
 {
     (void)who;
     if (!(DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1)) {
         if (Surface_3C == 0)
             return 0;
         if (Bits != 0)
-            return (int)Bits;
+            return (PTRINT)Bits;
         if (DC_38 != 0)
             return 0;
         // Two call sites, not one call with `flags != 0`: VC6 cross-jumps the
@@ -384,7 +385,7 @@ int TDrawArea::Lock_45FD90(const char* who, int flags)
         if (Bits != RowBase_B4)
             BuildRowPtrs_460490();
     }
-    return (int)Bits;
+    return (PTRINT)Bits;
 }
 
 // Unlocks the draw area's pixel buffer: releases the Lock (secondary-surface
@@ -407,20 +408,20 @@ void TDrawArea::Unlock_45FE10(const char* who)
 // the secondary surface (field_3C) gets the DC through its vtable slot +0x44.
 // A locked pixel buffer (Bits) means software drawing, so no HDC (0).
 MATCH_FUNC(0x45FE50)
-int TDrawArea::GetDC_45FE50(const char* who)
+PTRINT TDrawArea::GetDC_45FE50(const char* who)
 {
     (void)who;
     if (DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1)
-        return (int)DC_38;
+        return (PTRINT)DC_38;
     if (Surface_3C == 0)
         return 0;
     if (DC_38 == 0) {
         if (Bits != 0)
             return 0;
         Surface_3C->lpVtbl->fn_44(Surface_3C, (int*)&DC_38);
-        return (int)DC_38;
+        return (PTRINT)DC_38;
     }
-    return (int)DC_38;
+    return (PTRINT)DC_38;
 }
 
 // Releases the HDC a GetDC call left at +0x38 (secondary-surface vtable slot
@@ -431,7 +432,7 @@ void TDrawArea::ReleaseDC_45FEA0(const char* who)
     (void)who;
     if (DrawSystem_0 == 0 || DrawSystem_0->type_3C != 1) {
         if (Surface_3C != 0 && DC_38 != 0) {
-            Surface_3C->lpVtbl->fn_68(Surface_3C, (int)DC_38);
+            Surface_3C->lpVtbl->fn_68(Surface_3C, (PTRINT)DC_38);
             DC_38 = 0;
         }
     }
@@ -784,7 +785,7 @@ void TDrawArea::SetClipRect_460660(const int* rect)
             ClipLeft = t;
         }
         if (ClipBottom < ClipTop) {
-            int t = ClipBottom;
+            PTRINT t = ClipBottom;
             ClipBottom = ClipTop;
             ClipTop = t;
         }
@@ -798,7 +799,7 @@ void TDrawArea::SetClipRect_460660(const int* rect)
 }
 
 MATCH_FUNC(0x460740)
-void TDrawArea::SetClipBounds_460740(int left, int top, int right, int bottom)
+void TDrawArea::SetClipBounds_460740(int left, PTRINT top, int right, PTRINT bottom)
 {    ClipLeft = left;
     ClipTop = top;
     ClipRight = right;
@@ -811,7 +812,7 @@ void TDrawArea::SetClipBounds_460740(int left, int top, int right, int bottom)
         ClipSpans_CC = new TClipSpan(Width, Height);
     ClipSpans_CC->Begin_523060();
     ClipSpans_CC->SetRect_522FF0(ClipLeft, ClipTop, ClipRight, ClipBottom);
-    for (int y = ClipTop; y <= ClipBottom; y++)
+    for (PTRINT y = ClipTop; y <= ClipBottom; y++)
         ClipSpans_CC->ClipSpan_5230F0(ClipLeft, ClipRight, y);
     CurClipSpans_D0 = ClipSpans_CC;
 
@@ -895,7 +896,7 @@ void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
         s.left += o;
     }
     if (d.top < dst->ClipTop) {
-        int o = dst->ClipTop - d.top;
+        PTRINT o = dst->ClipTop - d.top;
         d.top += o;
         s.top += o;
     }
@@ -1281,7 +1282,7 @@ void TDrawArea::FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char c
 // both endpoints to the clip rect, order them top-down, and fill one run of
 // round(|dx|/dy) pixels per row, stepping the start column by dx/dy.
 MATCH_FUNC(0x4611D0)
-void TDrawArea::SpanLine_4611D0(int x0, int y0, int x1, int y1, unsigned char color)
+void TDrawArea::SpanLine_4611D0(PTRINT x0, PTRINT y0, PTRINT x1, PTRINT y1, unsigned char color)
 {
     if (x0 == x1) {
         VLine_461400(x0, y0, y1 - y0 + 1, color);
@@ -1305,7 +1306,7 @@ void TDrawArea::SpanLine_4611D0(int x0, int y0, int x1, int y1, unsigned char co
         y0 = ClipBottom;
     y1 = (y1 < ClipTop) ? ClipTop : ((y1 > ClipBottom) ? ClipBottom : y1);
     if (y0 > y1) {
-        int t = y0;
+        PTRINT t = y0;
         y0 = y1;
         y1 = t;
         t = x0;
@@ -1313,7 +1314,7 @@ void TDrawArea::SpanLine_4611D0(int x0, int y0, int x1, int y1, unsigned char co
         x1 = t;
     }
     int dx = abs(x1 - x0) + 1;
-    int dy = y1 - y0 + 1;
+    PTRINT dy = y1 - y0 + 1;
     if (dx < 1 || dy < 1)
         return;
     unsigned char* p;
@@ -1332,7 +1333,7 @@ void TDrawArea::SpanLine_4611D0(int x0, int y0, int x1, int y1, unsigned char co
     int run = (int)(step + 0.5f);
     if (run == 0)
         run = 1;
-    for (int n = dy; n > 0; n--) {
+    for (PTRINT n = dy; n > 0; n--) {
         memset(p + (int)pos, (unsigned char)color, run);
         pos += step;
         p += stride;
@@ -1343,7 +1344,7 @@ void TDrawArea::SpanLine_4611D0(int x0, int y0, int x1, int y1, unsigned char co
 // [ClipLeft,ClipRight]x[ClipTop,ClipBottom]. Returns void: the eax the original
 // leaves behind is memset's result or clip-test garbage.
 MATCH_FUNC(0x461370)
-void TDrawArea::HLine_461370(int x, int y, int len, unsigned char color)
+void TDrawArea::HLine_461370(PTRINT x, PTRINT y, PTRINT len, unsigned char color)
 {
     if (!Bits)
         return;
@@ -1370,7 +1371,7 @@ void TDrawArea::HLine_461370(int x, int y, int len, unsigned char color)
 // Fills `len` pixels of `color` down column x from row y, clipped to
 // [ClipLeft,ClipRight]x[ClipTop,ClipBottom]. Returns void.
 MATCH_FUNC(0x461400)
-void TDrawArea::VLine_461400(int x, int y, int len, unsigned char color)
+void TDrawArea::VLine_461400(PTRINT x, PTRINT y, PTRINT len, unsigned char color)
 {
     if (!Bits)
         return;
@@ -1403,16 +1404,16 @@ void TDrawArea::VLine_461400(int x, int y, int len, unsigned char color)
 }
 
 MATCH_FUNC(0x461490)
-void TDrawArea::FillRect_461490(int x0, int y0, int x1, int y1, unsigned char color)
+void TDrawArea::FillRect_461490(PTRINT x0, PTRINT y0, PTRINT x1, PTRINT y1, unsigned char color)
 {    if (!Bits)
         return;
     if (x0 > x1) {
-        int t = x0;
+        PTRINT t = x0;
         x0 = x1;
         x1 = t;
     }
     if (y0 > y1) {
-        int t = y0;
+        PTRINT t = y0;
         y0 = y1;
         y1 = t;
     }
@@ -1426,8 +1427,8 @@ void TDrawArea::FillRect_461490(int x0, int y0, int x1, int y1, unsigned char co
         y0 = ClipTop;
     if (y1 > ClipBottom)
         y1 = ClipBottom;
-    int w = x1 - x0 + 1;
-    int h = y1 - y0 + 1;
+    PTRINT w = x1 - x0 + 1;
+    PTRINT h = y1 - y0 + 1;
     if (w < 1)
         return;
     if (h < 1)
@@ -1583,7 +1584,7 @@ void TDrawArea::Bevel5_4619E0(int x0, int y0, int x1, int y1, unsigned char c0, 
 
 // Stores one dword at +0xC8 (a mode/index setter). No calls.
 MATCH_FUNC(0x461B40)
-void TDrawArea::Set_461B40(int v)
+void TDrawArea::Set_461B40(PTRINT v)
 {
     field_C8 = v;
 }
@@ -1595,7 +1596,7 @@ void TDrawArea::Set_461B40(int v)
 // function at the row-loop head (0x461C40, "sub_461C40"); data/size_overrides
 // gives the full 275 bytes (through the ret at 0x461C60), all checked.
 MATCH_FUNC(0x461B50)
-void TDrawArea::RemapRect_461B50(int left, int top, int right, int bottom)
+void TDrawArea::RemapRect_461B50(int left, PTRINT top, int right, PTRINT bottom)
 {
     if (field_C8 == 0)
         return;
@@ -1629,8 +1630,8 @@ void TDrawArea::RemapRect_461B50(int left, int top, int right, int bottom)
     else
         row = Bits + stride * top + left;
     unsigned char* rowEnd = row - left + right;
-    unsigned char* table = *(unsigned char**)((char*)(unsigned int)field_C8 + 8);
-    for (int y = top; y <= bottom; y++)
+    unsigned char* table = *(unsigned char**)((char*)(UPTRINT)field_C8 + 8);
+    for (PTRINT y = top; y <= bottom; y++)
     {
         for (unsigned char* p = row; p <= rowEnd; p++)
             *p = table[*p];

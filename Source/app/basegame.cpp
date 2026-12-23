@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_cluster_41F470.cpp, Source/app/C_cluster_48B300_member_1E8.cpp, Source/app/C_vt61DF78.cpp, Source/game/C_cluster_421430.cpp, Source/game/C_cluster_421820.cpp, Source/game/C_cluster_421880.cpp, Source/sim/C_vt62C1E0.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt62C1E0.cpp
+#include "ptrint.h"
 #include "vtable.h"
 #include "sim/C_vt62C1E0.hpp"
 #include "crt/crt_callees.hpp"
@@ -20,7 +21,7 @@
 
 extern unsigned char g_str_empty_75fdc4;
 
-extern int g_cursor_id_66459C;
+extern PTRINT g_cursor_id_66459C;
 
 // Menu-idle tick 0x5BB2D0 (vtable slot +0xD0) dependencies.
 #include "ui/S50GetBulk.hpp"
@@ -165,7 +166,7 @@ extern char g_title_75fcc4[0x100];
 #ifndef MATCHED_NATIVE
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #define DRAW_5BC550 ((TDrawSystem*)drawSystem_68)
 #undef DRAW_5BC550
@@ -214,7 +215,7 @@ extern "C" int g_cvt_slot18_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 extern "C" int g_cvt_slot24_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 extern "C" int g_cvt_slot00_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 #endif
-extern int g_debug_log_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
+extern PTRINT g_debug_log_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
 
 // 0x41B700 — copy a string while expanding each 0x41..0x5F byte through the
 // 0x64D3F4 word table until the destination count reaches the limit.
@@ -240,8 +241,8 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 // Unresolved callees (lifted only).
 #include "types/ui/C_cluster_4A5CE0.h"
 
-extern int g_664514, g_664518, g_66452c;
-extern int g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
+extern PTRINT g_664514, g_664518, g_66452c;
+extern PTRINT g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
 extern unsigned char g_75ff35;
 extern int g_notified_d_75fe04[9];
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
@@ -384,7 +385,7 @@ extern int g_comm_quiet_75ff38;
 #ifndef MATCHED_NATIVE
 #include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
 extern int g_path_search_budget_64d4c8;
-extern int g_6645b0, g_6645b4;
+extern PTRINT g_6645b0, g_6645b4;
 extern unsigned char g_75ff35;
 #endif // !MATCHED_NATIVE
 
@@ -393,7 +394,7 @@ extern unsigned char g_75ff35;
 // 0x64D4C0 flag over to 0x65D3F8. Try 0x5B8260, then 0x5BA080, then the
 // scenario editor menu (0x5B50D0); if all fail, 0x41F5F0.
 #ifndef MATCHED_NATIVE
-extern int g_65d3f8;
+extern PTRINT g_65d3f8;
 #endif // !MATCHED_NATIVE
 
 // 0x5B8260 — start a single-player scenario <name>.scn: reset the game
@@ -642,8 +643,8 @@ extern "C" int cv_cfg_sound;   // defined in Source/app/C_vt61DF78.cpp
 #include "sim/C_cluster_520CE0.hpp"
 #include "ui/C_cluster_4BDE90.hpp"   // TRegistry
 extern void __cdecl sub_520120();
-extern int __cdecl sub_5E4610(int a1);
-extern int __cdecl sub_42FD00(int a1);
+extern int __cdecl sub_5E4610(PTRINT a1);
+extern int __cdecl sub_42FD00(PTRINT a1);
 
 extern "C" int Native_CreateWindow(int clsId);
 extern "C" int Native_RegisterClass(void* wc);
@@ -656,7 +657,7 @@ extern "C" int Native_SetTimer(int hwnd, int id, int ms, void* proc);
 extern "C" int Native_GlobalMemoryStatus(void* mem);
 
 extern int __cdecl sub_465270();
-extern int g_664518;
+extern PTRINT g_664518;
 
 #include "gfx/C_cluster_462B50.hpp"
 
@@ -667,7 +668,7 @@ extern int g_6645c8;
 
 #include "crt/win32_imports.hpp"
 extern unsigned char g_str_empty_6642f0;
-extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unresolved callee at 0x473AE0
+extern "C" int __stdcall Hook_473AE0(int a1, PTRINT a2, char* a3, int a4);   // unresolved callee at 0x473AE0
 
 // 0x41C330 — base game destructor body: save the options to the registry,
 // close the profile log, delete the owned subsystems, restore the screen-saver
@@ -695,14 +696,14 @@ public:
     ProgInfo* cfg_24;           // +0x24
     void* hwnd_28;                // +0x28
     char pad_2c[0x34 - 0x2c];
-    int pal_34;                   // +0x34
+    PTRINT pal_34;                   // +0x34
     void* handle_38;              // +0x38
     char pad_3c[0x54 - 0x3c];
     int spi_54;                   // +0x54
     int spi_58;                   // +0x58
     char pad_5c[0x68 - 0x5c];
     TDrawSystem* map_68;           // +0x68
-    int dd_6c;                    // +0x6C
+    PTRINT dd_6c;                    // +0x6C
     char pad_70[0x78 - 0x70];
     short nsnd_78;                // +0x78
     char pad_7a[0x7c - 0x7a];
@@ -720,7 +721,7 @@ public:
     char pad_1ec[0x208 - 0x1ec];
     short nrec_208;               // +0x208
     char pad_20a[0x20c - 0x20a];
-    int rec_20c;                  // +0x20C 12-byte records {obj, ?, ?}
+    PTRINT rec_20c;                  // +0x20C 12-byte records {obj, ?, ?}
     char pad_210[0x41c - 0x210];
     RGE_Game_World* world_41c;      // +0x41C
     char pad_420[0x9cc - 0x420];
@@ -733,7 +734,7 @@ public:
     char pad_1094[0x10a0 - 0x1094];
     T41C330Help* help_10a0;       // +0x10A0
     int M_409A10();               // 0x409A10 (RGE_Action_Bird method)
-    char* Str_41C920(int id, char* buf, int len);   // 0x41C920 (slot +0x24, called directly)
+    char* Str_41C920(PTRINT id, char* buf, int len);   // 0x41C920 (slot +0x24, called directly)
     void Dtor_41C330();
 };
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
@@ -758,7 +759,7 @@ public:
     virtual void GetStringStatic_020(); virtual void s9(); virtual void GetMessageText_028(); virtual void s11();
     virtual void s12(); virtual void s13();
     virtual void* Load_38(int fd);
-    virtual int Load_3C(int fd);
+    virtual PTRINT Load_3C(int fd);
 };
 // 0x41CB00 — load a saved game: same file lookup as 0x41CC10, skip the
 // version dword and the size-prefixed header block, read one dword and let
@@ -872,8 +873,8 @@ public:
     ~T41EB60Mgr();                                      // 0x520CE0
     int M_520FB0(int max, char (*names)[0x104], int* vals);
 };
-class T41EB60Scr { public: ~T41EB60Scr(); int Get_4A2060(); };   // 0x520120
-class T41EB60Reg { public: void WriteInt_4BDF50(int a, const char* s, int v); };
+class T41EB60Scr { public: ~T41EB60Scr(); PTRINT Get_4A2060(); };   // 0x520120
+class T41EB60Reg { public: void WriteInt_4BDF50(int a, const char* s, PTRINT v); };
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -898,7 +899,7 @@ public:
     ~T41ED90Gate();               // 0x4988D0
 };
 #include "app/T41ED90Fields.hpp"   // T41ED90Fields
-class TReg41EE80 { public: void WriteInt_4BDF50(int a, const char* s, int v); };
+class TReg41EE80 { public: void WriteInt_4BDF50(int a, const char* s, PTRINT v); };
 #define F41ED90 ((T41ED90Fields*)this)
 
 #undef F41ED90
@@ -1142,7 +1143,7 @@ public:
 extern void __cdecl Hook_41DAA0Ctor(void* p, int a1);
 #include "app/basegame_rge_game_world_shared.hpp"   // T48A410, T422980, T51E7F0, T41E5D0Entry, T41EA60Dialog, TTextMetric41E, T422340Screen
 
-extern void __cdecl Hook_422980Init(void* p, int a1);
+extern void __cdecl Hook_422980Init(void* p, PTRINT a1);
 
 // 0x41DBA0 (slot +0x098) — allocate the 0x12C object and construct it with the
 // window handle at +0x28, store the constructed pointer at 0x664524, and report
@@ -1183,7 +1184,7 @@ class T425750_41E000 { public: ~T425750_41E000(); };     // 0x426110
 class T498700 {
 public:
     char pad0[0x114]; int f114; char pad1[0x248 - 0x118]; int f248; char pad2[0x3fc - 0x24c];
-    T498700(char mode, int a, void* hwnd, void* p80, char* path);   // 0x498700
+    T498700(char mode, PTRINT a, void* hwnd, void* p80, char* path);   // 0x498700
     ~T498700();                                                      // 0x4988D0
     int SetMode_498DC0(int a);
     void SetVolume_498E00(int vol, int a);
@@ -1217,7 +1218,7 @@ extern void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2);
 // is still lifted and gets a no-op stub.
 #include "sim/C_cluster_520720.hpp"
 #include "sim/C_cluster_5207B0.hpp"
-extern void __cdecl Hook_41E5D0Ctor(void* p, int a1, char* a2, int a3);
+extern void __cdecl Hook_41E5D0Ctor(void* p, PTRINT a1, char* a2, int a3);
 // Native-only: a body visible to VC6 lets it prove the 0x41E5D0 cleanup loop
 // cannot throw and drop the original's final EH-state (-1) store.
 
@@ -1245,8 +1246,8 @@ extern void __cdecl Hook_41EA60Ctor(void* p, char* a1);
 #ifndef MATCHED_NATIVE
 #include "gfx/TDrawArea.hpp"
 struct TFontEntry41E { int font; int aveWidth; int height; };
-extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
-extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(int dc, TTextMetric41E* tm);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(PTRINT dc, PTRINT obj);
+extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(PTRINT dc, TTextMetric41E* tm);
 #endif
 
 // 0x420D10 — window child/scroll init. WIP success contract.
@@ -1474,7 +1475,7 @@ class TRIBE_Game;   // sim/C_vt62C1E0.hpp (derives from RGE_Base_Game)
 // crt/win32_imports.hpp (the VC6 body calls them through the IAT and caches the
 // GetWindowThreadProcessId slot in ebp, so they are dllimport).
 extern "C" void __stdcall sub_48A610(void);
-extern "C" void __stdcall sub_461CE0(int a1, int a2);
+extern "C" void __stdcall sub_461CE0(PTRINT a1, PTRINT a2);
 
 // vtable target reached through the 0x66EA48 accessor's +0x48 slot and the
 // occasional key notification at +0xEC.
@@ -1498,7 +1499,7 @@ public:
     virtual void Vt_15();
     virtual void Vt_16();
     virtual void Vt_17();
-    virtual int Vt_18(int hwnd, int msg, int wp, int lp);   // +0x48
+    virtual int Vt_18(PTRINT hwnd, int msg, int wp, PTRINT lp);   // +0x48
     virtual void Vt_19();
     virtual void Vt_20();
     virtual void Vt_21();
@@ -1600,21 +1601,21 @@ public:
     virtual void Vt_50();
     virtual void Vt_51();
     virtual void Vt_52();   // +0xD0 no-arg refresh
-    virtual int Vt_53(int hwnd, int msg, int wp, int lp);  // +0xD4 mouse
-    virtual int Vt_54(int hwnd, int msg, int wp, int lp);  // +0xD8
-    virtual int Vt_55(int hwnd, int msg, int wp, int lp);  // +0xDC key/char
-    virtual int Vt_56(int hwnd, int msg, int wp, int lp);  // +0xE0
-    virtual int Vt_57(int hwnd, int msg, int wp, int lp);  // +0xE4
-    virtual int Vt_58(int hwnd, int msg, int wp, int lp);  // +0xE8
-    virtual int Vt_59(int hwnd, int msg, int wp, int lp);  // +0xEC focus
-    virtual int Vt_60(int hwnd, int msg, int wp, int lp);  // +0xF0 activate
-    virtual int Vt_61(int hwnd, int msg, int wp, int lp);  // +0xF4
-    virtual int Vt_62(int hwnd, int msg, int wp, int lp);  // +0xF8
-    virtual int Vt_63(int hwnd, int msg, int wp, int lp);  // +0xFC size
-    virtual int Vt_64(int hwnd, int msg, int wp, int lp);  // +0x100
-    virtual int Vt_65(int hwnd, int msg, int wp, int lp);  // +0x104
-    virtual int Vt_66(int hwnd, int msg, int wp, int lp);  // +0x108 close
-    virtual int Vt_67(int hwnd, int msg, int wp, int lp);  // +0x10C destroy
+    virtual int Vt_53(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0xD4 mouse
+    virtual int Vt_54(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0xD8
+    virtual int Vt_55(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0xDC key/char
+    virtual int Vt_56(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0xE0
+    virtual int Vt_57(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0xE4
+    virtual int Vt_58(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0xE8
+    virtual int Vt_59(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0xEC focus
+    virtual int Vt_60(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0xF0 activate
+    virtual int Vt_61(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0xF4
+    virtual int Vt_62(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0xF8
+    virtual int Vt_63(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0xFC size
+    virtual int Vt_64(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0x100
+    virtual int Vt_65(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0x104
+    virtual int Vt_66(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0x108 close
+    virtual int Vt_67(PTRINT hwnd, int msg, int wp, PTRINT lp);  // +0x10C destroy
 };
 
 static int WinTime() { return g_iat_timeGetTime_61C3C8 != 0 ? (int)g_iat_timeGetTime_61C3C8() : 0; }
@@ -1634,7 +1635,7 @@ static int WinTime() { return g_iat_timeGetTime_61C3C8 != 0 ? (int)g_iat_timeGet
 // call on the left (that is what caches the IAT slot in ebp and spills hwnd),
 // and the shared single epilogue only appears when compiled in this full TU
 // (a one-function scratch TU clones the EH epilogue into every return).
-class T461CE0 { public: void Snapshot_461CE0(int a1, int a2); };
+class T461CE0 { public: void Snapshot_461CE0(PTRINT a1, PTRINT a2); };
 class TDraw41FA {
 public:
     void Restore_45E930();
@@ -1657,7 +1658,7 @@ class T48A610w { public: void Detach_48A610(); };
 
 #include "ui/C_vt622368.hpp"   // folded: T4207F0Player
 #include "game/C_global_66451C.hpp"
-extern int g_6645b0;
+extern PTRINT g_6645b0;
 
 // ---- RGE_Base_Game members moved from app/free_app.cpp (address order) ----
 
@@ -2178,7 +2179,7 @@ int RGE_Base_Game::Setup_41BC80()
     if (!this->SetupBlankScreen_41EA60()) { this->errorCode_60 = 0xd; return 0; }
     this->SetGameMode_00C(0);
     this->slot_045();
-    this->OnSize_420D10((int)(PTRINT)this->hwnd_28, 0, 0, 0);
+    this->OnSize_420D10((PTRINT)(PTRINT)this->hwnd_28, 0, 0, 0);
     this->window_active_2C = 1;
     ShowWindow(this->hwnd_28, 5);
     UpdateWindow(this->hwnd_28);
@@ -2189,7 +2190,7 @@ int RGE_Base_Game::Setup_41BC80()
         sub_5FCE14_sprintf(buf, g_str_player_d_nfo_64D5E4, v);
     else
         strcpy(buf, g_str_player_nfo_64D5D8);
-    int k160c = g_comm_handler_664520->log_160c;   // a local: eax, not edx
+    PTRINT k160c = g_comm_handler_664520->log_160c;   // a local: eax, not edx
     sub_4378C0(k160c, 5, g_str_creating_new_rge_game_info_64D5BC);
     this->playerProfile_1C = (RGE_Game_Info*)new T4647C0(buf);
     sub_5FCE14_sprintf(buf, g_str_s_scenario_inf_64D5AC, this->progInfo_24->dir_d44);
@@ -2458,14 +2459,14 @@ int RGE_Base_Game::GetError_41C8F0()
 
 extern char g_string_buf_664308[0x200];
 MATCH_FUNC(0x41C900)
-char* RGE_Base_Game::GetStringStatic_41C900(int id)
+char* RGE_Base_Game::GetStringStatic_41C900(PTRINT id)
 {
     GetString_41C920(id, g_string_buf_664308, 0x200);
     return g_string_buf_664308;
 }
 
 MATCH_FUNC(0x41C920)
-char* RGE_Base_Game::GetString_41C920(int id, char* buf, int len)
+char* RGE_Base_Game::GetString_41C920(PTRINT id, char* buf, int len)
 {
     if (!Hook_473AE0(g_lang_dll_664510, id, buf, len))
         buf[0] = 0;
@@ -2584,7 +2585,7 @@ void* RGE_Base_Game::M_41CC10(char* name, int a2)
 MATCH_FUNC(0x41CCC0)
 void RGE_Base_Game::Save_41CCC0(int fd)
 {
-    T41CCC0Obj* o = (T41CCC0Obj*)slot_013(((int)world_41C->obj_6c));
+    T41CCC0Obj* o = (T41CCC0Obj*)slot_013(((PTRINT)world_41C->obj_6c));
     if (o)
     {
         o->Save_08(fd);
@@ -2899,7 +2900,7 @@ int RGE_Base_Game::CreateMainWindow_41D6A0()
         UpdateWindow(hwnd_28);
         SetFocus(hwnd_28);
     }
-    g_main_hwnd_664528 = (int)hwnd_28;
+    g_main_hwnd_664528 = (PTRINT)hwnd_28;
     g_panel_system_66ea48.M_49FE60();
     return 1;
 }
@@ -2954,7 +2955,7 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
     }
     cfg = this->progInfo_24;
     if (!(((T41D7F0Draw *)this->drawSystem_68))->Open_45E4C0(
-            cfg->hInstance_410, ((int)this->hwnd_28), palette_34,
+            cfg->hInstance_410, ((PTRINT)this->hwnd_28), palette_34,
             m1, m2, cfg->width_8e4, cfg->height_8e8, f))
         return 0;
     g_panel_system_66ea48.ReleasePalette_49FE00(palette_34);
@@ -2971,7 +2972,7 @@ MATCH_FUNC(0x41DA70)
 int RGE_Base_Game::SetupPalette_41DA70()
 {
     TPanelSystem* build = &g_panel_system_66ea48;
-    int r = build->GetPalette_49FB60((progInfo_24->palette_66e), 0xc544, 1);
+    PTRINT r = build->GetPalette_49FB60((progInfo_24->palette_66e), 0xc544, 1);
     palette_34 = r;
     return r != 0;
 }
@@ -3010,7 +3011,7 @@ int RGE_Base_Game::SetupMouse_41DAA0()
     if (p == 0)
         return 0;
     if (!p->M_48A6F0(this->customMouse_74, this->drawArea_6C,
-                     (int)this->progInfo_24->str_773, 0xc738, 0x13))
+                     (PTRINT)this->progInfo_24->str_773, 0xc738, 0x13))
         return 0;
     M_41F920();
     return 1;
@@ -3019,8 +3020,8 @@ int RGE_Base_Game::SetupMouse_41DAA0()
 MATCH_FUNC(0x41DBA0)
 int RGE_Base_Game::slot38_41DBA0()
 {
-    T422980* p = new T422980(((int)this->hwnd_28));
-    *(int*)&g_chat_log_664524 = (int)(size_t)p;
+    T422980* p = new T422980(((PTRINT)this->hwnd_28));
+    *(int*)&g_chat_log_664524 = (PTRINT)(size_t)p;
     return p != 0;
 }
 
@@ -3092,9 +3093,9 @@ MATCH_FUNC(0x41DE50)
 int RGE_Base_Game::SetupComm_41DE50()
 {
 #ifndef MATCHED_NATIVE
-    APPV->screen_1b0 = new T425750((int)APPV->hwnd_28, APPV->cfg_24->opt_878,
+    APPV->screen_1b0 = new T425750((PTRINT)APPV->hwnd_28, APPV->cfg_24->opt_878,
         *(int*)&g_chat_log_664524, APPV->cfg_24->r900);
-    APPV->screen_1b0->M_408650((int)APPV->blk_1078);
+    APPV->screen_1b0->M_408650((PTRINT)APPV->blk_1078);
     if (APPV->screen_1b0 == 0)
         return 0;
     *(T438ED0**)&g_saved_game_list_66450c = new T438ED0(APPV->screen_1b0);
@@ -3115,7 +3116,7 @@ int RGE_Base_Game::SetupComm_41DE50()
 #ifdef MATCHED_NATIVE
     ++cv_de50_hits;
     char* cfg = (char*)cv_config_ptr;
-    int hwnd = ((int)this->hwnd_28);
+    PTRINT hwnd = ((PTRINT)this->hwnd_28);
 #else
     char* cfg = (char*)(size_t)*(int*)((char*)this + 0x24);
     int hwnd = (int)(size_t)*(int*)((char*)this + 0x28);
@@ -3135,11 +3136,11 @@ int RGE_Base_Game::SetupComm_41DE50()
         b2 = *(int*)(cfg + 0x908);
         b3 = *(int*)(cfg + 0x90c);
     }
-    ((S47C4Screen*)p)->Init_425750(hwnd, (int)(size_t)cfg,
+    ((S47C4Screen*)p)->Init_425750(hwnd, (PTRINT)(size_t)cfg,
         *(int*)&g_chat_log_664524, b0, b1, b2, b3);
     this->comm_1B0 = p;
     ((S408650Nop*)p)->M_408650(
-        (int)(size_t)(this->block_1078));
+        (PTRINT)(size_t)(this->block_1078));
     ((TCommunications_Handler*)p)->M_425650(this->field_1B4);
     ((TCommunications_Handler*)p)->M_425680(this->field_1BC);
     ((S408650Nop*)p)->M_408650(this->field_1C0);
@@ -3163,12 +3164,12 @@ int RGE_Base_Game::SetupComm_41DE50()
         cv_screen47_pop = pop;
     }
 #endif
-    if (((int)this->world_41C) != 0)
-        sub_5E4610((int)(size_t)p);
+    if (((PTRINT)this->world_41C) != 0)
+        sub_5E4610((PTRINT)(size_t)p);
     if (g_6645A0 != 0)
-        sub_42FD00((int)(size_t)p);
+        sub_42FD00((PTRINT)(size_t)p);
     if (g_6645A4 != 0)
-        sub_42FD00((int)(size_t)p);
+        sub_42FD00((PTRINT)(size_t)p);
     return 1;
 #endif
 }
@@ -3210,7 +3211,7 @@ int RGE_Base_Game::SetupSound_41E070()
     int i;
     if (APPV->cfg_24->f8a8)
     {
-        APPV->soundSystem_80 = new T5200F0((int)APPV->hwnd_28, APPV->cfg_24->name_f4e);
+        APPV->soundSystem_80 = new T5200F0((PTRINT)APPV->hwnd_28, APPV->cfg_24->name_f4e);
         if (APPV->soundSystem_80 && !APPV->soundSystem_80->M_520400())
         {
             delete APPV->soundSystem_80;
@@ -3227,7 +3228,7 @@ int RGE_Base_Game::SetupSound_41E070()
     APPV->v24();
     if (APPV->cfg_24->f8a8)
     {
-        APPV->soundManager_90 = new TSound_Driver(APPV->cfg_24->hInstance_410, (int)APPV->hwnd_28);
+        APPV->soundManager_90 = new TSound_Driver(APPV->cfg_24->hInstance_410, (PTRINT)APPV->hwnd_28);
         if (APPV->soundManager_90)
         {
             APPV->soundManager_90->CopyName_520DD0(APPV->cfg_24->name_f4e);
@@ -3240,7 +3241,7 @@ int RGE_Base_Game::SetupSound_41E070()
             {
                 if (APPV->preset_b50[i][0])
                 {
-                    int id = APPV->soundManager_90->LoadEx_521090((int)APPV->preset_b50[i], 1, 0, 6);
+                    int id = APPV->soundManager_90->LoadEx_521090((PTRINT)APPV->preset_b50[i], 1, 0, 6);
                     if (id != -1)
                     {
                         APPV->soundManager_90->Seek_520F70(id, APPV->f1064[i]);
@@ -3260,7 +3261,7 @@ int RGE_Base_Game::SetupSound_41E070()
 #ifdef MATCHED_NATIVE
     ++cv_e070_hits;
     char* cfg = (char*)cv_config_ptr;
-    int hwnd = ((int)this->hwnd_28);
+    PTRINT hwnd = ((PTRINT)this->hwnd_28);
 #else
     char* cfg = (char*)(size_t)*(int*)((char*)this + 0x24);
     int hwnd = (int)(size_t)*(int*)((char*)this + 0x28);
@@ -3275,14 +3276,14 @@ int RGE_Base_Game::SetupSound_41E070()
         if (s1 != 0)
         {
             ((TSoundMixer*)s1)->M_5200F0(
-                hwnd, (int)(size_t)(cfg + 0xf4e));
+                hwnd, (PTRINT)(size_t)(cfg + 0xf4e));
             this->soundSystem_80 = s1;
 #ifdef MATCHED_NATIVE
             cv_s47_80 = s1;
 #endif
             if (((TSoundMixer*)s1)->Get_520400() != 0)
             {
-                g_664518 = (int)(size_t)s1;
+                g_664518 = (PTRINT)(size_t)s1;
                 int r = Regctx()->ReadInt_4BE080(
                     1, g_str_sound_volume_64D844);
                 int v = -1;
@@ -3356,7 +3357,7 @@ int RGE_Base_Game::SetupSound_41E070()
                 {
                     ++cv_e070_preset_entries;
                     int id = s2->LoadEx_521090(
-                        (int)(size_t)preset, 1, 0, 6);
+                        (PTRINT)(size_t)preset, 1, 0, 6);
                     if (id != -1)
                     {
                         // 0x520F70/0x5215F0 remain lifted; not entered in the
@@ -3490,17 +3491,17 @@ int RGE_Base_Game::LoadSounds_41E5D0()
             *(PTRINT*)((char*)this->sounds_8C + i * (int)sizeof(void*)) = 0;
     }
     {
-        T41E5D0Entry* a = new T41E5D0Entry(((int)this->soundSystem_80),
+        T41E5D0Entry* a = new T41E5D0Entry(((PTRINT)this->soundSystem_80),
                                            g_str_button1_wav_64D8B4, 0xc47c);
         *(PTRINT*)((char*)this->sounds_8C) = (PTRINT)a;
     }
     {
-        T41E5D0Entry* b = new T41E5D0Entry(((int)this->soundSystem_80),
+        T41E5D0Entry* b = new T41E5D0Entry(((PTRINT)this->soundSystem_80),
                                            g_str_button2_wav_64D8A8, 0xc47d);
         *(PTRINT*)((char*)this->sounds_8C + sizeof(void*)) = (PTRINT)b;
     }
     {
-        T41E5D0Entry* c = new T41E5D0Entry(((int)this->soundSystem_80),
+        T41E5D0Entry* c = new T41E5D0Entry(((PTRINT)this->soundSystem_80),
                                            g_str_chatrcvd_wav_64D898, 0xc47e);
         *(PTRINT*)((char*)this->sounds_8C + 2 * sizeof(void*)) = (PTRINT)c;
     }
@@ -3528,10 +3529,10 @@ int RGE_Base_Game::SetupFonts_41E760()
     this->fontCount_208 = 0x24;
     // calloc(count, sizeof entry): VC6 still pushes 0x24/0xC, but reading the
     // count field here is what makes the table stores below encode [off+base].
-    this->fonts_20C = (int)(size_t)calloc_5F8FF0(this->fontCount_208, sizeof(TFontEntry41E));
+    this->fonts_20C = (PTRINT)(size_t)calloc_5F8FF0(this->fontCount_208, sizeof(TFontEntry41E));
     if (this->fonts_20C == 0)
         return 0;
-    int dc = (((TDrawArea*)this->drawArea_6C))->GetDC_45FE50(g_str_basegame_setup_fonts_64D8C0);
+    PTRINT dc = (((TDrawArea*)this->drawArea_6C))->GetDC_45FE50(g_str_basegame_setup_fonts_64D8C0);
     if (dc == 0)
         return 0;
     for (i = 0; i < this->fontCount_208; i++)
@@ -3703,7 +3704,7 @@ int RGE_Base_Game::M_41ECF0()
         g_panel_system_66ea48.Slot01_4A0000();
         TChatLog* o = g_chat_log_664524;
         if (o)
-            o->M_422DE0((int)soundSystem_80);
+            o->M_422DE0((PTRINT)soundSystem_80);
         slot_049();
     }
     return 1;
@@ -3766,7 +3767,7 @@ void RGE_Base_Game::ShutdownMusic_41EE80()
 // contains "I"/"i", then run the 0x41EFE0 font setup with
 // (a1, firstfield, converted, size, a3, italic).
 MATCH_FUNC(0x41EEE0)
-int RGE_Base_Game::CreateFont_41EEE0(int a1, int a2, int a3)
+int RGE_Base_Game::CreateFont_41EEE0(PTRINT a1, int a2, int a3)
 {
     char field3[0xc];
     char field2[0xc];
@@ -3786,7 +3787,7 @@ int RGE_Base_Game::CreateFont_41EEE0(int a1, int a2, int a3)
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x41EFE0)
-int RGE_Base_Game::CreateFontEx_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6)
+int RGE_Base_Game::CreateFontEx_41EFE0(PTRINT a1, char* a2, int a3, int a4, int a5, int a6)
 {
     T41EFE0Font font;
     char buf[0x100];
@@ -3918,15 +3919,15 @@ int RGE_Base_Game::CheckExpiry_41F200()
 MATCH_FUNC(0x41F3A0)
 int RGE_Base_Game::M_41F3A0()
 {
-    int cfg = (int)this->progInfo_24;
+    PTRINT cfg = (PTRINT)this->progInfo_24;
     int version;
     this->instanceMutex_38 =
         CreateMutexA(0, 1, cfg);
     version = GetLastError();
     if (version == 0xb7)
     {
-        int found;
-        cfg = (int)this->progInfo_24;
+        PTRINT found;
+        cfg = (PTRINT)this->progInfo_24;
         // 0x61C2F0 = the IAT entry of USER32!FindWindowA (declared above with pointer parameters)
         found = (*(int (__stdcall**)(int, char*))ADDR(0x61c2f0))(
             cfg, (char*)(cfg + 0x7a));
@@ -3969,7 +3970,7 @@ int RGE_Base_Game::M_41F470()
         g_iat_ValidateRect_61C298(hwnd_28, 0);
         return 0;
     }
-    if (g_iat_IsIconic_61C2A0((int)hwnd_28) != 0)
+    if (g_iat_IsIconic_61C2A0((PTRINT)hwnd_28) != 0)
     {
         g_iat_ValidateRect_61C298(hwnd_28, 0);
         return 0;
@@ -4060,7 +4061,7 @@ int RGE_Base_Game::Hook_41F660(int a1)
 MATCH_FUNC(0x41F6A0)
 void* RGE_Base_Game::Font_41F6A0(int index)
 {
-    int v2 = this->fonts_20C;
+    PTRINT v2 = this->fonts_20C;
     if (!v2)
         return 0;
     return (void*)(v2 + 12 * index);
@@ -4148,7 +4149,7 @@ void RGE_Base_Game::M_41F7F0(TMousePt41F780* pt)
 MATCH_FUNC(0x41F840)
 T41F840Player* RGE_Base_Game::CurrentPlayer_41F840()
 {
-    int v1 = ((int)this->world_41C);
+    PTRINT v1 = ((PTRINT)this->world_41C);
     if (v1) {
         short count = *(short*)(v1 + 0x48);
         if (count >= 1) {
@@ -4239,7 +4240,7 @@ void RGE_Base_Game::M_41F980(int show)
 }
 
 MATCH_FUNC(0x41FA40)
-void RGE_Base_Game::SetCursor_41FA40(int a1)
+void RGE_Base_Game::SetCursor_41FA40(PTRINT a1)
 {
     cursor_1fc = a1;
     if (a1 != 0)
@@ -4261,7 +4262,7 @@ void RGE_Base_Game::SetCursor_41FAA0(int a1)
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x41FAC0)
-int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
+int __stdcall sub_41FAC0(TRIBE_Game* a1, PTRINT hwnd, int msg, int wp, PTRINT lp)
 {
     int v17;
     if (a1->soundSystem_80 != 0)
@@ -4297,7 +4298,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
                 if (GetWindowThreadProcessId((void*)lp, 0) == GetWindowThreadProcessId(a1->hwnd_28, 0))
                     g_6645C0 = lp;
             }
-            if (hwnd == (int)(PTRINT)a1->hwnd_28 && lo != 0 && hi != 0 && g_6645C0 != 0)
+            if (hwnd == (PTRINT)(PTRINT)a1->hwnd_28 && lo != 0 && hi != 0 && g_6645C0 != 0)
                 g_6645C0 = 0;
         }
         break;
@@ -4344,7 +4345,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
                     }
                 }
                 ((T461CE0*)a1->drawSystem_68->back_area_0c)->Snapshot_461CE0(
-                    (int)g_str_aoe_d_bmp_64D8F0, (int)g_screenshot_info_64D4EC);
+                    (PTRINT)g_str_aoe_d_bmp_64D8F0, (PTRINT)g_screenshot_info_64D4EC);
                 if (dlg != 0)
                     delete dlg;
             }
@@ -4504,7 +4505,7 @@ int RGE_Base_Game::Idle_420450()
     {
         int t = tick();
         ((TButtonPanel*)(this->soundSystem_80))->RightDblClick_5C6880(
-            (int)hwnd_28, 0x113, 0, 0);
+            (PTRINT)hwnd_28, 0x113, 0, 0);
         g_game_6645c4->Add_41C800(0xf, tick() - t);
         int t2 = tick();
         if (this->soundManager_90 != 0)
@@ -4593,12 +4594,12 @@ int RGE_Base_Game::OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam)
     g_6642fc_4206A0 = GetKeyState(0x11) < 0;
     g_6642f8_4206A0 = GetKeyState(0x12) < 0;
     g_6642f4_4206A0 = GetKeyState(0x10) < 0;
-    if (hwnd == (int)hwnd_28 && msg == 0x104 &&
+    if (hwnd == (PTRINT)hwnd_28 && msg == 0x104 &&
         (g_664304_4206A0 == 0x12 || g_664304_4206A0 == 0x20 || g_664304_4206A0 == 0x79) &&
         progInfo_24->field_894 && !IsIconic(hwnd_28))
         return 0;
     if (g_664304_4206A0 == 0x1b) {
-        int p = (int)g_panel_system_66ea48.FindPanel_49F630("Status Screen");
+        PTRINT p = (PTRINT)g_panel_system_66ea48.FindPanel_49F630("Status Screen");
         if (g_panel_system_66ea48.GetCurrentPanel_49F620() == p) {
             g_panel_system_66ea48.ReturnFromPanel_49F7C0(1);
             if (comm_1B0) {
@@ -4652,7 +4653,7 @@ bool RGE_Base_Game::OnMciNotify_4208D0(int a, int b, int c, int d)
 }
 
 MATCH_FUNC(0x4208F0)
-int RGE_Base_Game::OnPaint_4208F0(int a1, int a2, int a3, int a4)
+int RGE_Base_Game::OnPaint_4208F0(PTRINT a1, int a2, int a3, int a4)
 {
     (void)a2; (void)a3; (void)a4;
     unsigned long t = timeGetTime();
@@ -4827,7 +4828,7 @@ bool RGE_Base_Game::OnExitMenuLoop_420CF0(int a, int b, int c, int d)
 // and when the 0x49F620 global object exists, passes the pair to its +0x50
 // virtual slot. The +0x138 base slot is then dispatched and the call returns 1.
 MATCH_FUNC(0x420D10)
-int RGE_Base_Game::OnSize_420D10(int a1, int a2, int a3, int a4)
+int RGE_Base_Game::OnSize_420D10(PTRINT a1, int a2, int a3, int a4)
 {
     if (a3 == 1)
         return 1;
@@ -4863,7 +4864,7 @@ int RGE_Base_Game::OnSize_420D10(int a1, int a2, int a3, int a4)
 // flags +0x3C/+0x3D set, or no device) or, outside game mode 1, reload the
 // device palette +0xB8 (0x45F6F0(0, 0x100, ...)).
 MATCH_FUNC(0x420DB0)
-int RGE_Base_Game::OnPaletteChanged_420DB0(int a1, int a2, int a3, int a4)
+int RGE_Base_Game::OnPaletteChanged_420DB0(PTRINT a1, int a2, int a3, int a4)
 {
     if (drawSystem_68)
         drawSystem_68->PaletteChanged_45EE50((void*)a1, a2, a3, a4);
@@ -4882,7 +4883,7 @@ int RGE_Base_Game::OnPaletteChanged_420DB0(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x420E40)
-int RGE_Base_Game::OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4)
+int RGE_Base_Game::OnQueryNewPalette_420E40(PTRINT hwnd, int a2, int a3, int a4)
 {
     TDrawSystem* d = drawSystem_68;
     if (d && d->draw_type_3c != 1 && d->screen_mode_3d != 1) {
@@ -5068,7 +5069,7 @@ void RGE_Base_Game::LoadOptions_4213F0()
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x421430)
-void RGE_Base_Game::ApplyOptions_421430(int a1)
+void RGE_Base_Game::ApplyOptions_421430(PTRINT a1)
 {
     T4215B0Opts* s = (T4215B0Opts*)a1;
     Set924Raw_421A70(*(int*)&s->f00);
@@ -5098,7 +5099,7 @@ void RGE_Base_Game::ApplyOptions_421430(int a1)
 #endif
 
 MATCH_FUNC(0x4215B0)
-void RGE_Base_Game::GetOptions_4215B0(int a1)
+void RGE_Base_Game::GetOptions_4215B0(PTRINT a1)
 {
     T4215B0Opts* s = (T4215B0Opts*)a1;
     s->f00 = Get924_421750();
@@ -5484,7 +5485,7 @@ void RGE_Base_Game::Hook_421E60()
     if (cursor_enabled_1f4)
         SetCursor_41FA40(g_iat_LoadCursorA_61C308(0, 0x7f02));
     g_panel_system_66ea48.Clear_49FFC0();
-    int v = early_exit_204;
+    PTRINT v = early_exit_204;
     active_200 = 0;
     if (v != 0)
     {
@@ -5703,7 +5704,7 @@ int RGE_Base_Game::SetupMapSaveArea_422340()
     this->mapSaveArea_10A0 = (TDrawArea*)p;
     if (p == 0)
         return 0;
-    if (!p->M_45FB60(((int)this->drawSystem_68), 0x18a, 0xc6, 0, 0))
+    if (!p->M_45FB60(((PTRINT)this->drawSystem_68), 0x18a, 0xc6, 0, 0))
     {
         T422340Screen* old = (T422340Screen*)this->mapSaveArea_10A0;
         if (old != 0)

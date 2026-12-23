@@ -1,6 +1,7 @@
 // TRIBE_Panel_Inven — class; layout promoted from the TU-local view TRIBE_Panel_Inven
 // (sim/C_tpnl_inv.cpp) by the S6 structure pass.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -80,7 +81,7 @@ public:
     char pad_74[0x8c - 0x74];
     int background_mode_8c;                  // +0x8C background mode
     char pad_90[0xf8 - 0x90];
-    int field_f8;                  // +0xF8
+    PTRINT field_f8;                  // +0xF8
     C_tpnl_inv_Player* player_fc;   // +0xFC
     float res_cache_100;               // +0x100 cached resources
     float res_cache_104;               // +0x104

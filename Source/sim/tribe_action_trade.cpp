@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt6291AC.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt6291AC.cpp
+#include "ptrint.h"
 #include "C_vt6291AC.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -75,7 +76,7 @@ public:
 // else code 3.
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 
 // 0x54B2B0 — vtable +0x5C SetState: 3 plays 0x202 and sets the 0x54BDE0
 // task; 2 idles (targets cleared, point -1); 11 / 4 queue a 0x44 move to
@@ -100,13 +101,13 @@ class T54B2B0Map { public: RGE_Action_Object* NearestReachable_49A6F0(int type, 
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T54B2B0Move {
 public:
-    T54B2B0Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, int a4);
+    T54B2B0Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T54B2B0Move3 {
 public:
-    T54B2B0Move3(RGE_Action_Object* unit, float x, float y, float z, float range, int a6);
+    T54B2B0Move3(RGE_Action_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -340,7 +341,7 @@ C_vt6291AC_54B0F0::C_vt6291AC_54B0F0(T54AFE0Unit* unit, int target, T54AFE0Obj* 
 #endif
 
 MATCH_FUNC(0x54B1A0)
-TRIBE_Action_Trade* TRIBE_Action_Trade::Init_54B1A0(int a1, int a2, float a3, float a4, float a5)
+TRIBE_Action_Trade* TRIBE_Action_Trade::Init_54B1A0(int a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -381,7 +382,7 @@ void TRIBE_Action_Trade::Activate_54B270(char a)
     if (a) {
         if (target_10)
             SetState_4015F0(4);
-        else if (((int)this->target2_14))
+        else if (((PTRINT)this->target2_14))
             SetState_4015F0(8);
         else
             SetState_4015F0(2);
@@ -446,7 +447,7 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
     case 100:
         world_x_40 = target_10->world_x_38;
         field_44 = ((RGE_Action_Object*)target_10)->world_y_3c;
-        actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
+        actor_08->SetGraphic_52A380(((PTRINT)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         actor_08->attribute_type_held_4c = 3;

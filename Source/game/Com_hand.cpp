@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/game/C_cluster_42A9F0.cpp, Source/game/C_cluster_42AEE0.cpp, Source/game/C_cluster_4328E0.cpp, Source/game/C_global_66451C.cpp, Source/game/C_global_669558.cpp, Source/game/free_game.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/game/C_global_66451C.cpp
+#include "ptrint.h"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "globals.hpp"
 #include "game/C_cluster_422A40.hpp"
@@ -56,7 +57,7 @@ struct D433750 { ~D433750(); };
 struct D4382B0 { ~D4382B0(); };
 struct D439D40 { ~D439D40(); };
 struct D4378C0 { ~D4378C0(); };
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 typedef void (__cdecl *Log13Fn_426110)(int h, const char* s, int i, int ser, int len,
     int a, int b, int c, int d, int e, int f, int g, int h2);
 
@@ -74,7 +75,7 @@ struct IDP4262E0 {
     virtual long __stdcall GetPlayerName(int id, void* buf, unsigned long* size);
 };
 #define DP_4262E0 (*(IDP4262E0**)&g_direct_play_665340)
-extern int g_direct_play_665340;
+extern PTRINT g_direct_play_665340;
 typedef void (__cdecl *Log3Fn_4262E0)(int h, int lvl, const char* s);
 struct Msg4262E0 {
     int slot;
@@ -89,7 +90,7 @@ struct Msg4262E0 {
 // player 0x665348; an error goes to the +0x1604 reporter as "MsgWait"), then
 // flush (0x42B3F0, +0x1DCC) and run 0x427410(0).
 extern int g_dp_player_id_665348;              // DirectPlay local player id
-extern int g_direct_play_665340;              // IDirectPlay interface
+extern PTRINT g_direct_play_665340;              // IDirectPlay interface
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_424BC0.hpp"
 struct IDP427120 {
@@ -120,7 +121,7 @@ typedef void (__cdecl *Log6Fn_426740)(int, int, int, int, int, int);
 class T426740Panel;
 class T426740Com {
 public:
-    T426740Com(T426740Panel* w, int a, int b, int c);
+    T426740Com(T426740Panel* w, int a, PTRINT b, int c);
     char pad_00[0xa50];
     void Tick_45C100();
     int DropRecommended_45BEE0(unsigned int i);
@@ -341,7 +342,7 @@ extern int g_msg_length_66535c;                   // current message length
 // 0x45B600 — the 0xA50-byte close-game-screens dialog.
 class T45B600Dlg {
 public:
-    T45B600Dlg(void* parent, int a2, int a3, int a4); // 0x45B600
+    T45B600Dlg(void* parent, int a2, PTRINT a3, int a4); // 0x45B600
     void SetVote_45C2F0(int player, int state);             // 0x45C2F0
     char pad_0[0xa50];
 };
@@ -549,7 +550,7 @@ static inline unsigned char Lost_429A50(TCommunications_Handler* c)
 // or after the a3 store, `5 == x`, `!(x != 5 && ...)`, `*&x`, `*(int*)(buf+8)`.
 // 2026-12-21 wave 6 (92 -> 50): the "Rejecting player" log handle read through an inline accessor
 // (accgreedy, one site).
-static inline int Log429A50(TCommunications_Handler* p) { return p->log_160c; }
+static inline PTRINT Log429A50(TCommunications_Handler* p) { return p->log_160c; }
 
 // 0x42A6E0 — chat: flag each live addressee, run taunts locally (a numeric
 // text plays taunt n), echo into the local chat log, then send message 0x43
@@ -596,7 +597,7 @@ struct Msg42AB80 {
 };
 #endif
 
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 #ifndef MATCHED_NATIVE
 typedef void (__cdecl *Log4Fn_42AC10)(int h, int lvl, const char* s, int v);
 static inline void ClearRow_42AC10(R42AE50Row18* e)
@@ -1253,7 +1254,7 @@ extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 
 // 0x432970 — fill the +0x1FF0 block from the 0x66450C object (0x438FA0) and
 // return its last dword.
-class T438FA0_432970 { public: void M_438FA0(int a1, int* block); };
+class T438FA0_432970 { public: void M_438FA0(PTRINT a1, int* block); };
 #endif
 
 typedef void (__cdecl *Log4Fn_4329C0)(int h, int lvl, const char* fmt, int v);
@@ -1353,7 +1354,7 @@ extern int g_formation_point_count_667150;              // points in g_formation
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 extern Vector3 g_667958_43E7F0[0x200];
 #ifndef MATCHED_NATIVE
-void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_Action_Object* obj, int a6, int a7, R43E7F0* rot, Vector3 d, int mode);   // moved to Source/game/tu_43E7C0.cpp
+void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_Action_Object* obj, PTRINT a6, int a7, R43E7F0* rot, Vector3 d, int mode);   // moved to Source/game/tu_43E7C0.cpp
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -1421,8 +1422,8 @@ class C43E740 { public: char pad[0x10fc]; C43E740(); };
 class C437100 { public: char pad[0x990]; C437100(int n); void M_437410(); };
 class C426070 { public: char pad[0x38]; C426070(); ~C426070(); };
 class C4260C0 { public: char pad[0x18]; C4260C0(); ~C4260C0(); };
-class C424BC0 { public: char pad[8]; C424BC0(int hwnd); };
-class C433550 { public: char pad[0x190]; C433550(int hwnd, C43E740* p); };
+class C424BC0 { public: char pad[8]; C424BC0(PTRINT hwnd); };
+class C433550 { public: char pad[0x190]; C433550(PTRINT hwnd, C43E740* p); };
 class C438120 { public: char pad[0x1168]; C438120(void* owner); };
 class C439CB0 { public: char pad[0x7f4]; C439CB0(void* owner); };
 class C423A70 { public: char pad[0x54c]; C423A70(); };
@@ -1449,7 +1450,7 @@ struct Name80 { char s[0x80]; Name80() { strcpy(s, ""); } };
 // MATCHED_NATIVE keeps the previous boot-proof body (7-int signature, cv_s47_*
 // bookkeeping) because the faithful one needs ctor symbols the boot lacks.
 #ifdef MATCHED_NATIVE
-int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
+int S47C4Screen::Init_425750(PTRINT hwnd, PTRINT cfg, int obj664524,
                           int b0, int b1, int b2, int b3)
 {
     char* self = (char*)this;
@@ -1507,7 +1508,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     void* o7d0 = 0;
     if (a != 0)
         o7d0 = ((TCommandQueue*)a)->Init_437100(0x7d0);
-    *(int*)(self + 0x15e8) = (int)(size_t)o7d0;
+    *(int*)(self + 0x15e8) = (PTRINT)(size_t)o7d0;
 #ifdef MATCHED_NATIVE
     cv_s47_15e8 = o7d0;
 #endif
@@ -1515,7 +1516,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     void* o8 = 0;
     if (b != 0)
         o8 = ((TDPlayErrorReporter*)b)->Init_424BC0(hwnd);
-    *(int*)(self + 0x1604) = (int)(size_t)o8;
+    *(int*)(self + 0x1604) = (PTRINT)(size_t)o8;
 #ifdef MATCHED_NATIVE
     cv_s47_1604 = o8;
 #endif
@@ -1523,15 +1524,15 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     void* o1168 = 0;
     if (c != 0)
         o1168 = ((TCommSpeedControl*)c)->Init_438120((TCommunications_Handler*)self);
-    *(int*)(self + 0x15f8) = (int)(size_t)o1168;
+    *(int*)(self + 0x15f8) = (PTRINT)(size_t)o1168;
 #ifdef MATCHED_NATIVE
     cv_s47_15f8 = o1168;
 #endif
     void* d = new_5F8F60(0x7f4);
     void* o7f4 = 0;
     if (d != 0)
-        o7f4 = ((TSyncChecker*)d)->Init_439CB0((int)(size_t)self);
-    *(int*)(self + 0x15fc) = (int)(size_t)o7f4;
+        o7f4 = ((TSyncChecker*)d)->Init_439CB0((PTRINT)(size_t)self);
+    *(int*)(self + 0x15fc) = (PTRINT)(size_t)o7f4;
 #ifdef MATCHED_NATIVE
     cv_s47_15fc = o7f4;
 #endif
@@ -1539,7 +1540,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     void* o54c = 0;
     if (e != 0)
         o54c = ((S423A70*)e)->Init_423A70();
-    *(int*)(self + 0x1610) = (int)(size_t)o54c;
+    *(int*)(self + 0x1610) = (PTRINT)(size_t)o54c;
 #ifdef MATCHED_NATIVE
     cv_s47_1610 = o54c;
 #endif
@@ -1661,7 +1662,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
 // logger by the two wrappers below.
 
 // 0x439CB0 — constructor seeding the 0x37 0x24-stride records.
-extern void __cdecl Hook_439CB0_log(int a1, int a2, int a3);
+extern void __cdecl Hook_439CB0_log(PTRINT a1, int a2, int a3);
 
 // ---- from Source/game/C_cluster_42AEE0.cpp
 // Comm-object (TCommunications_Handler) row-table bodies; the class-map cluster
@@ -1834,7 +1835,7 @@ int TCommunications_Handler::UpdatePlayerRange_4256C0()
 #pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x425750)
-S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj664524, R16 rect)
+S47C4Screen* S47C4Screen::Init_425750(PTRINT hwnd, unsigned char nplayers, int obj664524, R16 rect)
 {
     char buf[0x20];
     int i;
@@ -2151,7 +2152,7 @@ void TCommunications_Handler::KillAnyMissingPlayers_4262E0()
                 msg.slot = i;
                 msg.id = dpId_1e44[i];
                 msg.turn = turn_10c8;
-                TxMessage_42BAF0(0, 0x4b, (int)&msg, 0x10, 0);
+                TxMessage_42BAF0(0, 0x4b, (PTRINT)&msg, 0x10, 0);
                 if (!stopTurn_13bc[i]) {
                     DropPlayer_429770(i, dpId_1e44[i]);
                     ((Log3Fn_4262E0)sub_4378C0)(log_160c, 1, "DropDeadPlayer() called from KillAnyMissingPlayers()");
@@ -2164,7 +2165,7 @@ void TCommunications_Handler::KillAnyMissingPlayers_4262E0()
 
 // 0x4263E0 — forward to the +0x15E8 record table (0x437520).
 MATCH_FUNC(0x4263E0)
-int TCommunications_Handler::QueueCommand_4263E0(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
+int TCommunications_Handler::QueueCommand_4263E0(int a1, PTRINT a2, int a3, int a4, unsigned char a5, int a6, int a7)
 {
     return cmdQueue_15e8->Add_437520(a1, a2, a3, a4, a5, a6, a7);
 }
@@ -2177,10 +2178,10 @@ int TCommunications_Handler::QueueCommand_4263E0(int a1, int a2, int a3, int a4,
 // 0x4243A0 rejects resets the settings (0x4241B0) and shows string 0x2333.
 // Stores the world time at +0x1614 and returns the result.
 MATCH_FUNC(0x426420)
-int TCommunications_Handler::CheckSettings_426420()
+PTRINT TCommunications_Handler::CheckSettings_426420()
 {
 #ifndef MATCHED_NATIVE
-    int result = 0;
+    PTRINT result = 0;
     int b = 1;
     unsigned int t = g_game_6645c4->world_41C->world_time_10;
     char buf[260];
@@ -2195,16 +2196,16 @@ int TCommunications_Handler::CheckSettings_426420()
                 if (p)
                     p->MessageBoxId_4A5CE0(0x2336, 0, 0x1c2, 0x64, 1);
                 cmdLog_1610->ClosePlayback_4242F0();
-                gameScreen_4700 = (char*)(int)g_game_6645c4->screen_game_149c;
+                gameScreen_4700 = (char*)(PTRINT)g_game_6645c4->screen_game_149c;
                 if (gameScreen_4700)
                     *(int*)(gameScreen_4700 + 0x17a8) = 1;
             } else if (r == 0) {
-                gameScreen_4700 = (char*)(int)g_game_6645c4->screen_game_149c;
+                gameScreen_4700 = (char*)(PTRINT)g_game_6645c4->screen_game_149c;
                 if (gameScreen_4700)
                     *(int*)(gameScreen_4700 + 0x17a8) = 1;
             } else if (r != 4) {
                 s->ClosePlayback_4242F0();
-                gameScreen_4700 = (char*)(int)g_game_6645c4->screen_game_149c;
+                gameScreen_4700 = (char*)(PTRINT)g_game_6645c4->screen_game_149c;
                 if (gameScreen_4700)
                     *(int*)(gameScreen_4700 + 0x17a8) = 1;
             }
@@ -2246,7 +2247,7 @@ int TCommunications_Handler::NewCommand_426600(int a1, int a2, int a3)
 // the +0x15E8 table for turn +0x10C8 + the +0x1E70 offset (0x4263E0). The
 // turn local keeps its sum ahead of the 0x437880 call, as in the original.
 MATCH_FUNC(0x426620)
-int TCommunications_Handler::NewCommand_426620(int a1, int a2, int a3, int a4)
+int TCommunications_Handler::NewCommand_426620(PTRINT a1, int a2, int a3, int a4)
 {
     if (multiplayer_10e4) {
         long hr = TxMessage_42BAF0(0, 0x3e, a1, a2, 0);
@@ -2886,7 +2887,7 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
             g_last_recv_time_772a80 = timeGetTime();
             pkt.type = 0x44;
             pkt.v = v;
-            TxMessage_42BAF0(0, 0x44, (int)&pkt, 12, 0);
+            TxMessage_42BAF0(0, 0x44, (PTRINT)&pkt, 12, 0);
         }
         R427600 r;
         r.t = 0x32;
@@ -2951,7 +2952,7 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
             g_last_recv_time_772a80 = timeGetTime();
             pkt.type = 0x44;
             pkt.v = v;
-            TxMessage_42BAF0(0, 0x44, (int)&pkt, 12, 0);
+            TxMessage_42BAF0(0, 0x44, (PTRINT)&pkt, 12, 0);
         }
         ((LL5_427600)sub_4378C0)(log_160c, 7, "RX PONG P#%d (Elapsed=%d msec)", p, el);
         if (turn_20f4)
@@ -3031,7 +3032,7 @@ void TCommunications_Handler::PostNotify_428460(int a1)
 MATCH_FUNC(0x428470)
 void TCommunications_Handler::PostToWindow_428470(int a1, int a2)
 {
-    int hwnd = hwnd_130c;
+    PTRINT hwnd = hwnd_130c;
     g_iat_PostMessageA_61C32C((void*)hwnd, 0x400, a1, a2);
     sub_4378C0(g_debug_log_669558, 0x64db80, a1, a2);
 }
@@ -3091,7 +3092,7 @@ int TCommunications_Handler::EvaluatePlayerMessage_4284B0(unsigned long size, in
         break;
     }
     case '>':
-        QueueCommand_4263E0(a3, (int)data, size, player, sub, 0, -1);
+        QueueCommand_4263E0(a3, (PTRINT)data, size, player, sub, 0, -1);
         break;
     case 'S':
         turnTiming_15f8->ScheduleSpeed_4385F0(*(unsigned short*)data, *(unsigned short*)(data + 2),
@@ -3201,7 +3202,7 @@ void TCommunications_Handler::CheckPlayerStopTurn_428AF0(int turn)
             pending = 1;
         if (stopTurn_13bc[i] == turn) {
             ((Log4Fn_428AF0)sub_4378C0)(g_debug_log_669558, "CheckPlayerStopTurn: Drop player %d on turn %d", i, turn);
-            InitPlayer_42DEC0(i, 0, (int)"Resigned", (int)" ");
+            InitPlayer_42DEC0(i, 0, (PTRINT)"Resigned", (PTRINT)" ");
             SetPlayerState_42D5B0(i, 3);
             M_433500(i, 2);
             PostToWindow_428470(0x17bd, i);
@@ -3517,7 +3518,7 @@ void TCommunications_Handler::DropPlayer_429770(int slot, int id)
     if (!IsHumanPlayer_42D610(slot)) {
         PostToWindow_428470(0x17be, slot);
         ((Log2Fn_427550)sub_4378C0)(g_debug_log_669558, "Player was defeated, was computer, or is invalid.");
-        InitPlayer_42DEC0(slot, 0, (int)"Defeated", (int)"No Other Information");
+        InitPlayer_42DEC0(slot, 0, (PTRINT)"Defeated", (PTRINT)"No Other Information");
         UpdateAllPlayers_42F0E0();
         UpdatePlayerRange_4256C0();
         return;
@@ -3528,7 +3529,7 @@ void TCommunications_Handler::DropPlayer_429770(int slot, int id)
         g_game_6645c4->GetString_41C920(0x4bd, fmt, 0x32);
         ((Sprintf3_429770)sub_5FCE14)(text_fc5, fmt, slot, names_12c8 + slot * 0x80);
         ((Log2Fn_427550)sub_4378C0)(g_debug_log_669558, text_fc5);
-        InitPlayer_42DEC0(slot, 0, (int)"Dropped", (int)" ");
+        InitPlayer_42DEC0(slot, 0, (PTRINT)"Dropped", (PTRINT)" ");
         SetPlayerState_42D5B0(slot, 0);
         UpdateAllPlayers_42F0E0();
         UpdatePlayerRange_4256C0();
@@ -3536,7 +3537,7 @@ void TCommunications_Handler::DropPlayer_429770(int slot, int id)
             PostToWindow_428470(0x17bc, slot);
     } else {
         ((Log2Fn_427550)sub_4378C0)(g_debug_log_669558, "Player dropped before game start");
-        InitPlayer_42DEC0(slot, 0, (int)"Dropped", (int)"No Other Information");
+        InitPlayer_42DEC0(slot, 0, (PTRINT)"Dropped", (PTRINT)"No Other Information");
         SetPlayerState_42D5B0(slot, 0);
         UpdateAllPlayers_42F0E0();
         UpdatePlayerRange_4256C0();
@@ -3555,7 +3556,7 @@ void TCommunications_Handler::SendChat_429930(char* text)
 {
     Msg429930 m;
     if (isHost_1c) {
-        int log = APP_LOG_429930;
+        PTRINT log = APP_LOG_429930;
         if (log)
             ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", PlayerName_42DB70(me_10e0), text);
         return;
@@ -3573,7 +3574,7 @@ void TCommunications_Handler::SendChat_429930(char* text)
 MATCH_FUNC(0x429A10)
 void TCommunications_Handler::LogChat_429A10(int player, char* msg)
 {
-    int log = APP_LOG_429930;
+    PTRINT log = APP_LOG_429930;
     if (log && isHost_1c)
         ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", PlayerName_42DB70(player), msg + 0x11);
 }
@@ -3659,7 +3660,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
     found:
             if (!slot || programState_1e38 != 3)
                 goto reject;
-            InitPlayer_42DEC0(slot, msg->id, (int)msg->shortName, (int)msg->longName);
+            InitPlayer_42DEC0(slot, msg->id, (PTRINT)msg->shortName, (PTRINT)msg->longName);
             dpId_1e44[slot] = a3;
             playerState_1fb4[slot] = 2;
             sharedDirty_1e30 = 1;
@@ -3724,7 +3725,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
         m.id = msg->id;
         m.turn = turn_10c8;
         ((Log4Fn_429A50)sub_4378C0)(g_debug_log_669558, "HOST Send to all - drop player %d ID=%d ", slot, msg->id);
-        TxMessage_42BAF0(0, 0x4b, (int)&m, 0x10, 0);
+        TxMessage_42BAF0(0, 0x4b, (PTRINT)&m, 0x10, 0);
         if (slot > 0 && !stopTurn_13bc[m.slot]) {
             DropPlayer_429770(slot, a3);
             ((Log5Fn_429A50)sub_4378C0)(log_160c, 1,
@@ -3804,7 +3805,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
 // 0x42A630 — 'Y'/'N' per slot from the +0x18 table (0x422D70), to 0x42A6E0.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x42A630)
-void TCommunications_Handler::ChatToSelected_42A630(int a1)
+void TCommunications_Handler::ChatToSelected_42A630(PTRINT a1)
 {
     char flags[10];
     memset(flags, 'N', 10);
@@ -3871,7 +3872,7 @@ long TCommunications_Handler::TXChat_42A6E0(unsigned int from, char* flags, char
     strncpy_5FCB40(msg.text, text, msg.len + 1);
     msg.team = programState_1e38 == 3;
     msg.text[0xff] = 0;
-    long hr = TxMessage_42BAF0(0, 0x43, (int)&msg, msg.len + 0x16, 0);
+    long hr = TxMessage_42BAF0(0, 0x43, (PTRINT)&msg, msg.len + 0x16, 0);
     errors_1604->ReportError_424C20(hr, "TXChat()");
     return hr;
 }
@@ -3888,7 +3889,7 @@ void TCommunications_Handler::M_42A930(short a, short b, int turn)
         if (!turn)
             turn = cmdTurnOffset_1e70 + turn_10c8;
         m.turn = turn;
-        TxMessage_42BAF0(0, 0x53, (int)&m, 6, 0);
+        TxMessage_42BAF0(0, 0x53, (PTRINT)&m, 6, 0);
     }
 }
 #endif
@@ -3921,16 +3922,16 @@ void TCommunications_Handler::M_42A9F0()
         return;
     M_433500(GetMe_42D470(), 2);
     t = cmdTurnOffset_1e70 + turn_10c8;
-    TxMessage_42BAF0(0, 0x51, (int)&t, 4, 0);
+    TxMessage_42BAF0(0, 0x51, (PTRINT)&t, 4, 0);
     m.a = (char)turnTiming_15f8->M_438880();
     m.b = (char)((S438C00*)turnTiming_15f8)->M_438C00();
     m.turn = cmdTurnOffset_1e70 + turn_10c8 + 1;
     m.id = 0x44;
-    TxMessage_42BAF0(0, 0x44, (int)&m, 0xc, 0);
+    TxMessage_42BAF0(0, 0x44, (PTRINT)&m, 0xc, 0);
     m.turn = cmdTurnOffset_1e70 + turn_10c8 + 2;
-    TxMessage_42BAF0(0, 0x44, (int)&m, 0xc, 0);
+    TxMessage_42BAF0(0, 0x44, (PTRINT)&m, 0xc, 0);
     m.turn = cmdTurnOffset_1e70 + turn_10c8 + 3;
-    TxMessage_42BAF0(0, 0x44, (int)&m, 0xc, 0);
+    TxMessage_42BAF0(0, 0x44, (PTRINT)&m, 0xc, 0);
 }
 #endif
 
@@ -3968,7 +3969,7 @@ long TCommunications_Handler::SendChecksum_42AB80(int a1, int a2, int a3, int a4
     m.a7 = a7;
     m.a2 = a2;
     m.time = timeGetTime();
-    long hr = TxMessage_42BAF0(0, 0x4d, (int)&m, 0x24, 0);
+    long hr = TxMessage_42BAF0(0, 0x4d, (PTRINT)&m, 0x24, 0);
     errors_1604->ReportError_424C20(hr, "SendChecksum");
     return hr;
 }
@@ -4135,7 +4136,7 @@ int TCommunications_Handler::StoreGtd_42AFB0(int id, void* data, unsigned int si
         if (rows[i].field_8 == 0 && size) {
             rows[i].field_8 = size;
             R42AE50Row18* e = &rows_1DDC[i];
-            e->field_0 = (void*)(int)new_5F8F60(e->field_8);
+            e->field_0 = (void*)(PTRINT)new_5F8F60(e->field_8);
             if (e->field_0) {
                 memcpy(e->field_0, data, e->field_8);
                 e->field_8 = size;
@@ -4166,7 +4167,7 @@ int TCommunications_Handler::QueueGtd_42B0B0(int id, void* data, unsigned int si
                     rows_1DD8[i].field_c = size;
                     if (size) {
                         S42AF60Row* e = &rows_1DD8[i];
-                        e->field_8 = (void*)(int)new_5F8F60(e->field_c);
+                        e->field_8 = (void*)(PTRINT)new_5F8F60(e->field_c);
                         if (e->field_8) {
                             memcpy(e->field_8, data, e->field_c);
                             e->field_c = size;
@@ -4484,7 +4485,7 @@ unsigned char TCommunications_Handler::CommandsPerTurn_42BA80(int seq)
 // MATCH 2026-12-23 (wave 11): `live` is tested again after the two send arms; C2 threads that test (known in every
 // arm) after the block order is fixed, which puts the tag join right behind QueueGtd.
 MATCH_FUNC(0x42BAF0)
-long TCommunications_Handler::TxMessage_42BAF0(int to, int cmd, int data, int len, int unused)
+long TCommunications_Handler::TxMessage_42BAF0(int to, int cmd, PTRINT data, int len, int unused)
 {
     char tag[12];
     if (!multiplayer_10e4)
@@ -4667,7 +4668,7 @@ void TCommunications_Handler::M_42BF00()
     F42BF00(int, 0x1294) = 0;
     ((Log2Fn_42BF00)sub_4378C0)(g_debug_log_669558, "Initialize Player List");
     for (int p = 1; p <= count_12d8; p++)
-        InitPlayer_42DEC0(p, 0, (int)" ", (int)" ");
+        InitPlayer_42DEC0(p, 0, (PTRINT)" ", (PTRINT)" ");
     F42BF00(char, 0x1e30) = 0;
     F42BF00(int, 0x1e34) = 0;
     int k;
@@ -5511,7 +5512,7 @@ int TCommunications_Handler::CheckLobbyLaunch_42DBC0()
         return -1;
     if (r) {
         Release_42DBC0(this, (IUnk42DBC0*)g_direct_play_665340);
-        g_direct_play_665340 = (int)dp;
+        g_direct_play_665340 = (PTRINT)dp;
         if (!dp) {
             ((Log3LFn_42DBC0)sub_4378C0)(log_160c, 8, "!glpIDC");
             return 0;
@@ -5525,8 +5526,8 @@ int TCommunications_Handler::CheckLobbyLaunch_42DBC0()
         ((TLobbyHandler*)lobby_15f0)->Get_433E70((int*)&name, (int*)&formal);
         SetMyName_42E2F0(name);
         M_42E2C0(formal);
-        ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby name passed is %s", (int)name);
-        ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby formal name passed is %s", (int)formal);
+        ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby name passed is %s", (PTRINT)name);
+        ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby formal name passed is %s", (PTRINT)formal);
         programState_1e38 = 3;
         AddSelfPlayer_42EB70();
         isHost_1c = ((TLobbyHandler*)lobby_15f0)->IsHost_433E50();
@@ -5558,7 +5559,7 @@ void TCommunications_Handler::InitPlayerList_42DE50()
 {
     ((Log2Fn_42DE50)sub_4378C0)(g_debug_log_669558, "Initialize Player List");
     for (int i = 1; i <= count_12d8; i++)
-        InitPlayer_42DEC0(i, 0, (int)g_str_x_64DB20, (int)g_str_x_64DB20);
+        InitPlayer_42DEC0(i, 0, (PTRINT)g_str_x_64DB20, (PTRINT)g_str_x_64DB20);
     int* p = (&this->array_46bc[1]);
     sharedDirty_1e30 = 0;
     this->sharedSentTime_1e34 = 0;
@@ -5573,7 +5574,7 @@ void TCommunications_Handler::InitPlayerList_42DE50()
 // the +0x15E8 object's matched FlushPlayer_437490(a1) and log through the empty 0x4378C0
 // variadic helper with the 0x64F860 format.
 MATCH_FUNC(0x42DEC0)
-void TCommunications_Handler::InitPlayer_42DEC0(unsigned int a1, int a2, int a3, int a4)
+void TCommunications_Handler::InitPlayer_42DEC0(unsigned int a1, int a2, PTRINT a3, PTRINT a4)
 {
     if (a1 < 1)
         return;
@@ -5705,7 +5706,7 @@ void TCommunications_Handler::SetName_42E360(int id, char* name)
 
 // 0x42E3D0 — set the +0x130C window handle.
 MATCH_FUNC(0x42E3D0)
-void TCommunications_Handler::SetWindow_42E3D0(int v)
+void TCommunications_Handler::SetWindow_42E3D0(PTRINT v)
 {
     this->hwnd_130c = v;
 }
@@ -5719,7 +5720,7 @@ void TCommunications_Handler::SetWindow_42E3D0(int v)
 // separate symbol), and the Lobby Create failure is its own early return:
 // that splits hr's web so `this` outranks it for esi.
 MATCH_FUNC(0x42E3E0)
-long TCommunications_Handler::LobbyConnect_42E3E0(int addr)
+long TCommunications_Handler::LobbyConnect_42E3E0(PTRINT addr)
 {
     IUnk42E3E0* lobby;
     unsigned long size;
@@ -5898,7 +5899,7 @@ void TCommunications_Handler::M_42E920()
                     time_1344[i] = time_1344[j];
                     ((Log4Fn_42E920)sub_4378C0)(g_debug_log_669558, "Moved %d->%d", j, i);
                     ((Log4sFn_42E920)sub_4378C0)(g_debug_log_669558, "Position %d *LOCKED*.   Plr=%s", i, PlayerName_42DB70(i));
-                    InitPlayer_42DEC0(j, 0, (int)" ", (int)" ");
+                    InitPlayer_42DEC0(j, 0, (PTRINT)" ", (PTRINT)" ");
                     break;
                 }
             }
@@ -5943,7 +5944,7 @@ int TCommunications_Handler::AddSelfPlayer_42EB70()
 // clear the host/session fields, then host (0x42E3E0(a2) or (0) when a1) or
 // join (0x42E650).
 MATCH_FUNC(0x42EC50)
-void TCommunications_Handler::M_42EC50(int host, int a2)
+void TCommunications_Handler::M_42EC50(int host, PTRINT a2)
 {
     chatLog_18->ClearLines_422D00();
     multiplayer_10e4 = 1;
@@ -6082,7 +6083,7 @@ long TCommunications_Handler::GetPlayerCaps_42EFD0()
 
 #pragma function(memset)
 MATCH_FUNC(0x42F0A0)
-int Get_42F0A0()
+PTRINT Get_42F0A0()
 {
     return g_direct_play_665340;
 }
@@ -6378,7 +6379,7 @@ int TCommunications_Handler::Kick_42F940(unsigned int p)
         msg.id = id;
         msg.turn = turn_10c8;
         ((Log4Fn_42F940)sub_4378C0)(g_debug_log_669558, "Sent to all - drop player %d ID=%d ", p, id);
-        TxMessage_42BAF0(0, 0x4b, (int)&msg, 0x10, 0);
+        TxMessage_42BAF0(0, 0x4b, (PTRINT)&msg, 0x10, 0);
         if (!stopTurn_13bc[p]) {
             DropPlayer_429770(p, dpId_1e44[p]);
             ((Log3Fn_4262E0)sub_4378C0)(log_160c, 1, "DropDeadPlayer() called from Kick()");
@@ -6467,7 +6468,7 @@ int TCommunications_Handler::GetHostPlayer_42FBC0()
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42FBD0)
-long TCommunications_Handler::M_42FBD0(int dp, int a2)
+long TCommunications_Handler::M_42FBD0(PTRINT dp, int a2)
 {
     if (!dp)
         return 0x80070057;
@@ -6504,7 +6505,7 @@ int TCommunications_Handler::SendZoneMessage_42FC30(void* data, unsigned int len
 }
 
 MATCH_FUNC(0x42FD00)
-void TCommunications_Handler::M_42FD00(int a1)
+void TCommunications_Handler::M_42FD00(PTRINT a1)
 {
     (*(C_global_669558**)((char*)this + 0x15f8))->Other_438EB0(a1);
 }
@@ -7405,7 +7406,7 @@ long TCommunications_Handler::M_431D60(char* msg)
 {
     msg[0] = 0x38;
     *(int*)(msg + 4) = voteCount_46b8;
-    return TxMessage_42BAF0(0, 0x38, (int)msg, 0x10, 0);
+    return TxMessage_42BAF0(0, 0x38, (PTRINT)msg, 0x10, 0);
 }
 #endif
 
@@ -7422,7 +7423,7 @@ void TCommunications_Handler::Clear206C_431D90()
 // 0x431DA0 — open (once) the close-game dialog over the game screen and
 // report every player's state to it; with the dialog open just update `player`.
 MATCH_FUNC(0x431DA0)
-void TCommunications_Handler::CloseGameScreens_431DA0(int a1, int a2, int player)
+void TCommunications_Handler::CloseGameScreens_431DA0(PTRINT a1, int a2, int player)
 {
     if (closeDlg_206c == 0)
     {
@@ -7753,7 +7754,7 @@ void TCommunications_Handler::M_4328E0(int flag)
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x432970)
-void TCommunications_Handler::M_432970(int a1, int* out)
+void TCommunications_Handler::M_432970(PTRINT a1, int* out)
 {
     if (g_saved_game_list_66450c)
     {
@@ -7789,13 +7790,13 @@ void TCommunications_Handler::M_4329F0(int a1, char* a2)
 {
     if (g_game_6645c4->CurrentPlayer_41F840()->field_a2)
         return;
-    gameScreen_4700 = (char*)(int)g_game_6645c4->screen_game_149c;
+    gameScreen_4700 = (char*)(PTRINT)g_game_6645c4->screen_game_149c;
     if (gameScreen_4700)
         ((T4DB790Scr*)gameScreen_4700)->ShowPause_4DB790(1, a2);
     if (a1)
     {
         char c = 0x30;
-        TxMessage_42BAF0(0, 0x7d, (int)&c, 1, 0);
+        TxMessage_42BAF0(0, 0x7d, (PTRINT)&c, 1, 0);
     }
     g_game_6645c4->M_41F8A0();
 }
@@ -7817,7 +7818,7 @@ int TCommunications_Handler::IssueSave_432A60(char* name, int a1)
         msg.a1_1 = (char)a1;
         msg.player_2 = (char)GetMe_42D470();
         strcpy(msg.name_3, name);
-        NewCommand_426620((int)&msg, 0x10c, 0, -1);
+        NewCommand_426620((PTRINT)&msg, 0x10c, 0, -1);
     }
     return 1;
 }
@@ -7846,7 +7847,7 @@ void TCommunications_Handler::M_432B70(char kind, int player)
 {
     if (kind == 0x30 && !g_game_6645c4->CurrentPlayer_41F840()->field_a2)
     {
-        gameScreen_4700 = (char*)(int)g_game_6645c4->screen_game_149c;
+        gameScreen_4700 = (char*)(PTRINT)g_game_6645c4->screen_game_149c;
         if (gameScreen_4700)
             ((T4DB790Scr*)gameScreen_4700)->ShowPause_4DB790(1, PlayerName_42DB70(player));
     }

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_4A6040.cpp, Source/ui/C_scr_game.cpp, Source/ui/C_scr_sed.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_scr_sed.cpp
+#include "ptrint.h"
 #include "C_scr_sed.hpp"
 #include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
@@ -107,7 +108,7 @@ public:
     virtual void vslot_00(int a1);
     B505C60(char* name);          // 0x4B9B30
     ~B505C60();                   // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void SetupShadowArea_4A2D50(int force);
     void SetCurrChild_4A1DD0(void* child);
     char pad_04[0x20 - 4];
@@ -132,7 +133,7 @@ public:
 class T505C60Mini {               // minimap (ctor 0x5C3170, 0x228 bytes)
 public:
     T505C60Mini();
-    int M_443B00(void* area, void* parent, int a3, int a4, int a5, int a6, int a7, int a8, int pal);
+    int M_443B00(void* area, void* parent, int a3, int a4, int a5, int a6, int a7, int a8, PTRINT pal);
     void LoadMask_443B50(char* pic, int id);
     char pad_00[0xdc];
     int error_dc;
@@ -323,10 +324,10 @@ public:
     char* M_4CE6B0();
     char* M_4CE6C0();
     char* M_4CE6D0();
-    void SetName156c_4CE3C0(int v);         // 0x4CE3C0..0x4CE480 their setters
-    void SetName164c_4CE400(int v);
-    void SetName172c_4CE440(int v);
-    void SetName180c_4CE480(int v);
+    void SetName156c_4CE3C0(PTRINT v);         // 0x4CE3C0..0x4CE480 their setters
+    void SetName164c_4CE400(PTRINT v);
+    void SetName172c_4CE440(PTRINT v);
+    void SetName180c_4CE480(PTRINT v);
     char pad_00[0x61f0];
     int view_x_61f0;              // +0x61F0
     int view_y_61f4;              // +0x61F4
@@ -385,7 +386,7 @@ public:
     TSedTrig* Eff_5BF970(int i);
     void Reset_5BDBD0();
     void Reset_5BE880();
-    void SetType_5BE8D0(int v);
+    void SetType_5BE8D0(PTRINT v);
     int Get_47D9F0();
     int GetId_48F970();
     int Count_460650();
@@ -454,13 +455,13 @@ public:
     int CreateList_4A5230(TPanel* parent, void* out, int x, int y, int w, int h,
                  int font);
     int CreateButton_4A3DE0(TPanel* parent, void* out, const char* text,
-                            int text2, int x, int y, int w, int h, int style,
+                            int text2, PTRINT x, int y, int w, int h, int style,
                             int font, int id);
 };
 class T506290Ctl : public TPanel {
 public:
     void M_4A1E50(int a1, short a2);
-    void SetText_4AF510_4AF510(int a1, int text2);
+    void SetText_4AF510_4AF510(int a1, PTRINT text2);
     void SetBevel_4AF930(int n, int c0, int c1, int c2, int c3, int c4, int c5);
     void Clear_4BD5E0();
 };
@@ -519,14 +520,14 @@ public:
     int M_4B2AB0(int a);
     int M_4B2A30(char* text);
     void Set_4B3160(char* t);
-    int SetCapacity_4B36D0(int max);    // 0x4B36D0 edit length
+    PTRINT SetCapacity_4B36D0(int max);    // 0x4B36D0 edit length
     char* Get_4B32E0();
     void SetInt_4B67D0(int a);
     int M_4B67E0();
     int M_4BCE40();
     int GetCurLine_4BCE60();
     void SetCurLine_4BCEB0(short v);
-    void Add_4BCF90(char* t, int v, int a);
+    void Add_4BCF90(char* t, int v, PTRINT a);
     void RemoveLine_4BD310(int a);
     int M_4BD3E0();
     int M_4BD5A0();
@@ -926,7 +927,7 @@ public:
 };
 class T50A2A0Txt : public TPanel {
 public:
-    void M_4B6C60(int a, char* text, int c, int d, int e, int f, int g, int h, int i, int j);
+    void M_4B6C60(int a, char* text, int c, int d, int e, int f, int g, int h, PTRINT i, int j);
 };
 
 // 0x50A3E0 — key handler (slot +0x58): ignored while a panel slot is open
@@ -1198,7 +1199,7 @@ class T518110Trig {
 public:
     void SetName_5BFAF0(char* name);
     void SetByte_5BFB10(int v);
-    void SetInt_5BFB20(int v);
+    void SetInt_5BFB20(PTRINT v);
     void SetText_5BFB30(char* text, int v);
     void SetState_5BFB50(int v);
     void SetByte_5BFBA0(int v);
@@ -1225,7 +1226,7 @@ public:
     void Clear_4BD5E0();
     int AppendLineId_4BCFE0(int text, int v);
     void SetCurLine_4BCEB0(short v);
-    void Add_4BCF90(char* t, int v, int a);
+    void Add_4BCF90(char* t, int v, PTRINT a);
     void SetColors_4BD710(int row, int a, int b, int c, int d);
     int GetVisibleLines_4BCE50();
     int M_4BCE40();
@@ -1972,7 +1973,7 @@ int TRIBE_Screen_Sed::MakeDropDown_5064B0(TPanel* parent, void* out)
         w = 0x96;
     else
         w = 0x82;
-    if (!CreateDropDown_4A4ED0((int)parent, (T4A4ED0Drop**)out, w, 100, 0, 0, w, 0x16, 0xa))
+    if (!CreateDropDown_4A4ED0((PTRINT)parent, (T4A4ED0Drop**)out, w, 100, 0, 0, w, 0x16, 0xa))
         return 0;
     ((T506290Ctl*)*o)->M_4A1E50(1, 0);
     (*o)->SetActive_14(0);
@@ -2780,9 +2781,9 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
             else
             {
                 world_eb4->scn_6c->SetName156c_4CE3C0(drop_downs_c08[0]->M_4B27A0());
-                { int res = drop_downs_c08[1]->M_4B27A0(); world_eb4->scn_6c->SetName164c_4CE400(res); }
-                { int res = drop_downs_c08[2]->M_4B27A0(); world_eb4->scn_6c->SetName172c_4CE440(res); }
-                { int res = drop_downs_c08[3]->M_4B27A0(); world_eb4->scn_6c->SetName180c_4CE480(res); }
+                { PTRINT res = drop_downs_c08[1]->M_4B27A0(); world_eb4->scn_6c->SetName164c_4CE400(res); }
+                { PTRINT res = drop_downs_c08[2]->M_4B27A0(); world_eb4->scn_6c->SetName172c_4CE440(res); }
+                { PTRINT res = drop_downs_c08[3]->M_4B27A0(); world_eb4->scn_6c->SetName180c_4CE480(res); }
             }
             break;
         case 5:
@@ -3535,8 +3536,8 @@ int TRIBE_Screen_Sed::Tick_50A1F0()
 {
     if (g_game_6645c4->gameMode_1D8 == 7)
     {
-        int obj = g_game_6645c4->CurrentPlayer_41F840()->field_1a4;
-        if (obj != (int)field_b24)
+        PTRINT obj = g_game_6645c4->CurrentPlayer_41F840()->field_1a4;
+        if (obj != (PTRINT)field_b24)
         {
             field_b24 = (struct TSed515120*)obj;
             M_515120();
@@ -3785,7 +3786,7 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
 // whose [code 0 .. `sel = 8`] run was then moved up. That form alone has 230 instead of 308 different instructions
 // with [esp+X] masked, but blk 161 to 164. About 1300 bodies (name test x arm order x loop form) never moved the run.
 WIP_FUNC(0x50A8A0)
-int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
+int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id2)
 {
 #ifndef MATCHED_NATIVE
     char buf[24];
@@ -6411,60 +6412,60 @@ void TRIBE_Screen_Sed::Layout_511830()
     if (!panel_908)
         return;
     for (i = 0; i < 5; i++)
-        buttons_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 0 ? 0 : (int)buttons_918[i - 1], 0, 0, 0);
+        buttons_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 0 ? 0 : (PTRINT)buttons_918[i - 1], 0, 0, 0);
     for (i = 5; i < 10; i++)
-        buttons_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 5 ? 0 : (int)buttons_918[i - 1], (int)buttons_918[i - 5], 0, 0);
+        buttons_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 5 ? 0 : (PTRINT)buttons_918[i - 1], (PTRINT)buttons_918[i - 5], 0, 0);
     button_940->SetPositioning_18(9, 2, 5, 3, 3, 58, 58, 20, 40, 0, 0, 0, 0);
     button_944->SetPositioning_18(10, 5, 5, 5, 5, 20, 20, 20, 20, 0, 0, 0, 0);
     panel_90c->SetPositioning_18(10, 0, 2, 0, 2, 230, 230, 135, 135, 0, 0, 0, 0);
-    ctl_parent_914->SetPositioning_18(8, 2, 2, 2, 2, 0, 0, 150, 150, 0, 0, (int)panel_90c, 0);
-    field_b14[0]->SetPositioning_18(8, 1, 1, 0, 1, 113, 113, 23, 23, 0, 0, 0, (int)field_b14[2]);
-    field_b14[1]->SetPositioning_18(8, 1, 1, 1, 2, 114, 114, 23, 23, (int)field_b14[0], 0, 0, (int)field_b14[2]);
-    field_b14[2]->SetPositioning_18(8, 1, 0, 0, 1, 113, 113, 23, 23, 0, (int)field_b14[0], 0, (int)ctl_parent_914);
-    field_b14[3]->SetPositioning_18(8, 1, 0, 1, 2, 114, 114, 23, 23, (int)field_b14[2], (int)field_b14[0], 0, (int)ctl_parent_914);
-    button_d88->SetPositioning_18(8, 1, 0, 1, 3, 225, 225, 22, 22, 0, 0, 0, (int)ctl_parent_914);
-    button_d80->SetPositioning_18(8, 1, 0, 0, 1, 112, 112, 22, 22, 0, 0, 0, (int)button_d88);
-    button_d84->SetPositioning_18(8, 1, 0, 0, 1, 112, 112, 22, 22, (int)button_d80, 0, 0, (int)button_d88);
+    ctl_parent_914->SetPositioning_18(8, 2, 2, 2, 2, 0, 0, 150, 150, 0, 0, (PTRINT)panel_90c, 0);
+    field_b14[0]->SetPositioning_18(8, 1, 1, 0, 1, 113, 113, 23, 23, 0, 0, 0, (PTRINT)field_b14[2]);
+    field_b14[1]->SetPositioning_18(8, 1, 1, 1, 2, 114, 114, 23, 23, (PTRINT)field_b14[0], 0, 0, (PTRINT)field_b14[2]);
+    field_b14[2]->SetPositioning_18(8, 1, 0, 0, 1, 113, 113, 23, 23, 0, (PTRINT)field_b14[0], 0, (PTRINT)ctl_parent_914);
+    field_b14[3]->SetPositioning_18(8, 1, 0, 1, 2, 114, 114, 23, 23, (PTRINT)field_b14[2], (PTRINT)field_b14[0], 0, (PTRINT)ctl_parent_914);
+    button_d88->SetPositioning_18(8, 1, 0, 1, 3, 225, 225, 22, 22, 0, 0, 0, (PTRINT)ctl_parent_914);
+    button_d80->SetPositioning_18(8, 1, 0, 0, 1, 112, 112, 22, 22, 0, 0, 0, (PTRINT)button_d88);
+    button_d84->SetPositioning_18(8, 1, 0, 0, 1, 112, 112, 22, 22, (PTRINT)button_d80, 0, 0, (PTRINT)button_d88);
     below = 0;
     if (tab_8d8 == 4) {
-        list_ad0->SetPositioning_18(7, 0, 6, 0, 0, 250, 250, 0, 0, 0, (int)button_940, 0, (int)field_b14[0]);
+        list_ad0->SetPositioning_18(7, 0, 6, 0, 0, 250, 250, 0, 0, 0, (PTRINT)button_940, 0, (PTRINT)field_b14[0]);
         below = list_ad0;
         vis = ((S4BCE50*)below)->GetVisibleLines_4BCE50();
         if (list_ad0->GetLineCount_4BCE40() > vis) {
-            list_ad0->SetPositioning_18(7, 0, 6, 0, 1, 230, 230, 0, 0, 0, (int)button_940, 0, (int)field_b14[0]);
-            panel_ad4->SetPositioning_18(7, 1, 1, 1, 0, 20, 20, 0, 0, (int)list_ad0, (int)button_940, 0, (int)field_b14[0]);
+            list_ad0->SetPositioning_18(7, 0, 6, 0, 1, 230, 230, 0, 0, 0, (PTRINT)button_940, 0, (PTRINT)field_b14[0]);
+            panel_ad4->SetPositioning_18(7, 1, 1, 1, 0, 20, 20, 0, 0, (PTRINT)list_ad0, (PTRINT)button_940, 0, (PTRINT)field_b14[0]);
             below = panel_ad4;
         }
     } else if (tab_8d8 == 10) {
         h = GetHeight_5C05A0() - 190;
-        panel_d54->SetPositioning_18(7, 0, 10, 2, 0, 225, 225, 22, 22, 0, (int)button_940, 0, 0);
+        panel_d54->SetPositioning_18(7, 0, 10, 2, 0, 225, 225, 22, 22, 0, (PTRINT)button_940, 0, 0);
         below = panel_d54;
-        list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, (h - 66) / 3, 0, (int)below, 0, 0);
+        list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, (h - 66) / 3, 0, (PTRINT)below, 0, 0);
         half = list_d4c->GetHeight_5C05A0();
-        button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, (int)list_d4c, (int)panel_d54, 0, (int)button_d68);
-        button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half / 2, half / 2, (int)list_d4c, (int)button_d64, 0, (int)button_d5c);
+        button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, (PTRINT)list_d4c, (PTRINT)panel_d54, 0, (PTRINT)button_d68);
+        button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half / 2, half / 2, (PTRINT)list_d4c, (PTRINT)button_d64, 0, (PTRINT)button_d5c);
         if (list_d4c->GetLineCount_4BCE40() > ((S4BCE50*)list_d4c)->GetVisibleLines_4BCE50()) {
-            list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, (h - 66) / 3, 0, (int)panel_d54, 0, 0);
-            panel_d50->SetPositioning_18(7, 1, 0, 1, 0, 20, 20, 100, (h - 66) / 3, (int)list_d4c, (int)panel_d54, 0, 0);
-            button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, (int)panel_d50, (int)panel_d54, 0, (int)button_d68);
-            button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half / 2, half / 2, (int)panel_d50, (int)button_d64, 0, (int)button_d5c);
+            list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, (h - 66) / 3, 0, (PTRINT)panel_d54, 0, 0);
+            panel_d50->SetPositioning_18(7, 1, 0, 1, 0, 20, 20, 100, (h - 66) / 3, (PTRINT)list_d4c, (PTRINT)panel_d54, 0, 0);
+            button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, (PTRINT)panel_d50, (PTRINT)panel_d54, 0, (PTRINT)button_d68);
+            button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half / 2, half / 2, (PTRINT)panel_d50, (PTRINT)button_d64, 0, (PTRINT)button_d5c);
         }
-        button_d58->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, 0, (int)list_d4c, 0, 0);
-        button_d5c->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, (int)button_d58, (int)list_d4c, 0, 0);
-        button_d60->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, (int)button_d5c, (int)list_d4c, 0, 0);
-        panel_d74->SetPositioning_18(7, 0, 5, 0, 0, 225, 225, 22, 22, 0, (int)button_d58, 0, 0);
-        list_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (int)panel_d74, 0, (int)button_d80);
+        button_d58->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, 0, (PTRINT)list_d4c, 0, 0);
+        button_d5c->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, (PTRINT)button_d58, (PTRINT)list_d4c, 0, 0);
+        button_d60->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, (PTRINT)button_d5c, (PTRINT)list_d4c, 0, 0);
+        panel_d74->SetPositioning_18(7, 0, 5, 0, 0, 225, 225, 22, 22, 0, (PTRINT)button_d58, 0, 0);
+        list_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (PTRINT)panel_d74, 0, (PTRINT)button_d80);
         int half2 = list_d6c->GetHeight_5C05A0();
-        button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, (int)list_d6c, (int)panel_d74, 0, (int)button_d7c);
-        button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half2 / 2, half2 / 2, (int)list_d6c, (int)button_d78, 0, (int)button_d80);
+        button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, (PTRINT)list_d6c, (PTRINT)panel_d74, 0, (PTRINT)button_d7c);
+        button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half2 / 2, half2 / 2, (PTRINT)list_d6c, (PTRINT)button_d78, 0, (PTRINT)button_d80);
         if (list_d6c->GetLineCount_4BCE40() > ((S4BCE50*)list_d6c)->GetVisibleLines_4BCE50()) {
-            list_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (int)panel_d74, 0, (int)button_d80);
-            panel_d70->SetPositioning_18(7, 1, 0, 1, 1, 20, 20, 100, h, (int)list_d6c, (int)panel_d74, 0, (int)button_d80);
-            button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, (int)panel_d70, (int)panel_d74, 0, (int)button_d7c);
-            button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half2 / 2, half2 / 2, (int)panel_d70, (int)button_d78, 0, (int)button_d80);
+            list_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (PTRINT)panel_d74, 0, (PTRINT)button_d80);
+            panel_d70->SetPositioning_18(7, 1, 0, 1, 1, 20, 20, 100, h, (PTRINT)list_d6c, (PTRINT)panel_d74, 0, (PTRINT)button_d80);
+            button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, (PTRINT)panel_d70, (PTRINT)panel_d74, 0, (PTRINT)button_d7c);
+            button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half2 / 2, half2 / 2, (PTRINT)panel_d70, (PTRINT)button_d78, 0, (PTRINT)button_d80);
         }
     }
-    panel_908->SetPositioning_18(7, 1, 6, 0, 3, 0, 0, 0, 0, (int)below, (int)button_940, 0, (int)ctl_parent_914);
+    panel_908->SetPositioning_18(7, 1, 6, 0, 3, 0, 0, 0, 0, (PTRINT)below, (PTRINT)button_940, 0, (PTRINT)ctl_parent_914);
     panel_908->SetRedraw_20(2);
     help_text_910->SetPositioning_18(8, 4, 4, 4, 4, 0, 0, 50, 50, 0, 0, 0, 0);
     panel_960->SetFixedPos_1C(4, 4, 120, 22);
@@ -7486,7 +7487,7 @@ void TRIBE_Screen_Sed::M_515120()
             g_game_6645c4->GetString_41C920(e->info_8->id_c, text, 0x80);
             if (!text[0])
                 strcpy(text, e->info_8->name_8);
-            list_ae0->AddLine_4BCF90((int)text, e->value_4, 0);
+            list_ae0->AddLine_4BCF90((PTRINT)text, e->value_4, 0);
         }
         list_ae0->SetRedraw_20(1);
     }
@@ -7799,7 +7800,7 @@ void TRIBE_Screen_Sed::FillList_515F40(int mode)
         for (i = 0; i < 7; i++)
         {
             sub_5FCE14(text, "%s %d", name, i + 1);
-            list_9f0->AddLine_4BCF90((int)text, 0, 0);
+            list_9f0->AddLine_4BCF90((PTRINT)text, 0, 0);
         }
         list_9f0->SetCurLine_4BCEB0(0);
         break;
@@ -7878,7 +7879,7 @@ int TRIBE_Screen_Sed::M_5162E0(int sel)
             S5BFBB0* e = (S5BFBB0*)((S5C06B0*)W5162E0()->trig_298)->Get_5C06B0(id);
             if (e)
             {
-                int name;
+                PTRINT name;
                 e->Get_5BFBB0(&name);
                 list_d4c->AddLine_4BCF90(name, id, 0);
                 if (((T516Entry*)e)->Check_5BFC40() == 1)
@@ -7950,7 +7951,7 @@ void TRIBE_Screen_Sed::M_516540(int sel)
                 S5BFBB0* e = (S5BFBB0*)((S5C06B0*)w2->obj_298)->Get_5C06B0(i);
                 if (e)
                 {
-                    int name;
+                    PTRINT name;
                     e->Get_5BFBB0(&name);
                     drop_down_panel_e5c->AddText_4B2910((char*)name, i);
                 }
@@ -9684,7 +9685,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
 // SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
+enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

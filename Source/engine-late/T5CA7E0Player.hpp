@@ -1,6 +1,7 @@
 // T5CA7E0Player.hpp: TU-local records the files engine-late/rge_game_world.cpp, engine-late/tribe_world.cpp, engine-late/tribe_world_5CE750.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 #ifndef MATCHED_NATIVE
 class T5CA7E0Player {             // local view kept: players_4c entries with the slots this body calls
@@ -17,7 +18,7 @@ public:
     virtual void Reveal_A4(int type, float x, float y, float z, int a5);   // +0xA4
 #undef V5CA
     char pad_04[0x74 - 4];
-    int* masters_74;              // +0x74
+    PTRINT* masters_74;              // +0x74
     T5CA7E0List* list_78;         // +0x78
     char pad_7c[0x84 - 0x7c];
     RGE_Victory_Conditions* score_84;   // +0x84

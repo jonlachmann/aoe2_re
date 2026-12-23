@@ -2,6 +2,7 @@
 // carries the byte-verified toggle (0x4A1E20): outer slot +0x20 and the +0xD0
 // slot of the subobject at +0x3C. Fields +0x3C and +0x78 are proven there.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -100,14 +101,14 @@ public:
 
     int field_f8;                 // +0xF8
     int field_fc;                 // +0xFC
-    struct Spot { int a, b, c, d, e; } spot_100[4];   // +0x100 hot spots
-    int pic_150;                // +0x150
-    int pic_154;                // +0x154
-    int pic_158;                // +0x158
-    int node_15c;                // +0x15C
+    struct Spot { PTRINT a, b, c, d, e; } spot_100[4];   // +0x100 hot spots
+    PTRINT pic_150;                // +0x150
+    PTRINT pic_154;                // +0x154
+    PTRINT pic_158;                // +0x158
+    PTRINT node_15c;                // +0x15C
     int h_160[6];             // +0x160
-    int field_178;                // +0x178
-    int lineh_17c;                // +0x17C
+    PTRINT field_178;                // +0x178
+    PTRINT lineh_17c;                // +0x17C
     int font_180;                // +0x180
     int width_184;                // +0x184 text width
     class TTextPanel* txt_188;     // +0x188 text panel
@@ -120,20 +121,20 @@ public:
     void SetFocus_4A1E20(int v);
     TribePopUpHelp* Init_45A510();   // 0x45A510 ctor body
     void SetRect_45AB50(int a1, int a2, int w, int h);   // slot +0x1C
-    void SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons);
+    void SetIcons_45ABD0(int x, PTRINT y, int w, int h, HelpIcons_45ABD0* icons);
     void SetStyle_45ADD0(int style, unsigned char c0, unsigned char c1, unsigned char c2,
                          unsigned char c3, unsigned char c4, unsigned char c5);
     int Lines_45AF20();
     void SetColor_45AF40(int color, int shadow);
     void SetStyle_45AF70(int style);
-    int Create_45A820(int parent, int out, int a3, int a4, int w, int h, int font, int a8,
+    int Create_45A820(PTRINT parent, PTRINT out, int a3, int a4, int w, int h, int font, int a8,
                       int a9, int a10, int a11, int a12, int a13);   // 0x45A820 new popup into *out
     int* Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6);   // 0x45AB10 outer size
-    void Set_45AE80(int a, int b, int c, int d, int e, int f);    // 0x45AE80 +0x150..+0x174
-    void SetMarkupText_45AEF0(int a, int b, int c);   // 0x45AEF0 text panel slot +0x108
+    void Set_45AE80(PTRINT a, PTRINT b, PTRINT c, PTRINT d, int e, int f);    // 0x45AE80 +0x150..+0x174
+    void SetMarkupText_45AEF0(PTRINT a, int b, int c);   // 0x45AEF0 text panel slot +0x108
     void M_45B520(int a1);        // 0x45B520 text panel 0x4BD7A0
     int M_4A1440();
-    int Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7, int a8, int a9,
+    int Setup_45A670(PTRINT a1, PTRINT a2, int a3, int a4, int w, int h, PTRINT a7, PTRINT a8, PTRINT a9,
                      int a10, int a11, int a12, int a13, int a14);   // 0x45A670
     void DrawBorder_45B330();     // 0x45B330 border by style +0x18C
     TribePopUpHelp* D_45A5C0(int flags);   // 0x45A5C0 scalar deleting dtor (slot 0)

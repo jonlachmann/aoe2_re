@@ -9,6 +9,7 @@
 // +0x15F8/+0x15FC forwarders (0x425650..0x4266B0) views.
 // Guest pointer fields use GPTR() so the native host keeps guest offsets.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "guest_ptr.hpp"
@@ -175,7 +176,7 @@ public:
     unsigned char guid_12dc[0x10]; // +0x12DC GUID (0x42D0D0)
     char pad_12ec[0x12fc - 0x12ec];
     unsigned char guid_12fc[0x10]; // +0x12FC GUID (0x42D0D0)
-    int hwnd_130c;               // +0x130C window handle (0x428470)
+    PTRINT hwnd_130c;               // +0x130C window handle (0x428470)
     int field_1310;               // +0x1310
     char pad_1314[0x1318 - 0x1314];
     unsigned char guid_1318[0x10]; // +0x1318 GUID compared with +0x12FC/+0x12DC (0x42D0D0)
@@ -212,7 +213,7 @@ public:
     char pad_1600[0x1604 - 0x1600];
     GPTR(TDPlayErrorReporter) errors_1604;     // +0x1604 0x8 error reporter (0x424BC0)
     char pad_1608[0x160c - 0x1608];
-    int log_160c;               // +0x160C log handle (0x4378C0)
+    PTRINT log_160c;               // +0x160C log handle (0x4378C0)
     GPTR(TCommandLog) cmdLog_1610; // +0x1610 command log / replay recorder (0x423AC0) [mD]
     unsigned int last_settings_check_1614;      // +0x1614 world time of the last settings check (0x426420)
     unsigned char field_1618;     // +0x1618
@@ -372,11 +373,11 @@ public:
     void M_4256A0(int a1);        // 0x4256A0
     int UpdatePlayerRange_4256C0();               // 0x4256C0 first/last player slot
     void KillAnyMissingPlayers_4262E0();              // 0x4262E0
-    int QueueCommand_4263E0(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7); // 0x4263E0 -> +0x15E8 0x437520
-    int CheckSettings_426420();               // 0x426420 settings check
+    int QueueCommand_4263E0(int a1, PTRINT a2, int a3, int a4, unsigned char a5, int a6, int a7); // 0x4263E0 -> +0x15E8 0x437520
+    PTRINT CheckSettings_426420();               // 0x426420 settings check
     int NewCommand_426600(int a1, int a2, int a3);          // 0x426600 -> 0x426620(a1, a2, 0, a3)
-    int NewCommand_426620(int a1, int a2, int a3, int a4);  // 0x426620 queue/send a command
-    long TxMessage_42BAF0(int a, int b, int p, int n, int c); // 0x42BAF0 send message
+    int NewCommand_426620(PTRINT a1, int a2, int a3, int a4);  // 0x426620 queue/send a command
+    long TxMessage_42BAF0(int a, int b, PTRINT p, int n, int c); // 0x42BAF0 send message
     void M_4266B0(int a1);        // 0x4266B0
     int StartTurn_426740(unsigned int t); // 0x426740
     void IncrementVoteCount_426F10();              // 0x426F10
@@ -402,7 +403,7 @@ public:
     void SelfDropped_429700();              // 0x429700 "I Dropped."
     void SendChat_429930(char* text);    // 0x429930 send chat '{'
     void LogChat_429A10(int player, char* msg); // 0x429A10 show chat
-    void ChatToSelected_42A630(int a1);        // 0x42A630
+    void ChatToSelected_42A630(PTRINT a1);        // 0x42A630
     long TXChat_42A6E0(unsigned int from, char* flags, char* text); // 0x42A6E0 chat
     void M_42A930(short a, short b, int turn); // 0x42A930 message 0x53
     void SendHostExit_42A990();              // 0x42A990 send '5''8' three times
@@ -413,11 +414,11 @@ public:
     int SendGtdAck_42B1C0(int v, int player); // 0x42B1C0 send GTD ack 'A'
     void UpdateAllPlayers_42F0E0();              // 0x42F0E0
     void M_433500(int player, int v); // 0x433500
-    void Nop_408650(int v);       // 0x408650 COMDAT-folded empty `ret 4`
+    void Nop_408650(PTRINT v);       // 0x408650 COMDAT-folded empty `ret 4`
     void PostNotify_428460(int a1);        // 0x428460
     void DropPlayer_429770(int slot, int id); // 0x429770 drop a player
     void PostToWindow_428470(int a1, int a2);// 0x428470
-    long M_42FBD0(int dp, int a2); // 0x42FBD0
+    long M_42FBD0(PTRINT dp, int a2); // 0x42FBD0
     long GetCaps_42F7A0();              // 0x42F7A0 query DirectPlay caps
     void M_426110();              // 0x426110 teardown
     void M_42BF00();              // 0x42BF00
@@ -462,7 +463,7 @@ public:
     int CheckLobbyLaunch_42DBC0();               // 0x42DBC0 start from a lobby launch
     void SetMyName_42E2F0(char* name);    // 0x42E2F0 own name
     void SetName_42E360(int id, char* name); // 0x42E360
-    void SetWindow_42E3D0(int v);         // 0x42E3D0
+    void SetWindow_42E3D0(PTRINT v);         // 0x42E3D0
     void ResetSaveChecksum_4266D0();              // 0x4266D0
     int AllReady_42F680();               // 0x42F680 [mD]
     void M_433320();              // 0x433320
@@ -483,10 +484,10 @@ public:
     void InitPlayerList_42DE50();              // 0x42DE50 initialize the player list
     void M_42E2C0(char* name);    // 0x42E2C0
     int JoinSession_42ECB0(struct TCommGuid* inst); // 0x42ECB0 join a session
-    void M_42EC50(int host, int a2); // 0x42EC50
+    void M_42EC50(int host, PTRINT a2); // 0x42EC50
     void StartGameSession_42EE70();              // 0x42EE70 start the game session (serials, acks)
     void M_42E920();              // 0x42E920
-    long LobbyConnect_42E3E0(int addr);      // 0x42E3E0 connect DirectPlay through the lobby address addr (char*)
+    long LobbyConnect_42E3E0(PTRINT addr);      // 0x42E3E0 connect DirectPlay through the lobby address addr (char*)
     long CreateDirectPlay_42E650();              // 0x42E650 create DirectPlay
     int AddSelfPlayer_42EB70();               // 0x42EB70 create own player
     int SetSessionName_42E1E0(char* name, char* given); // 0x42E1E0 session name
@@ -498,10 +499,10 @@ public:
                       unsigned char seq);  // 0x427080
     char* Stats_4270D0();         // 0x4270D0
     void M_4328E0(int flag);      // 0x4328E0
-    void M_432970(int a1, int* out); // 0x432970
+    void M_432970(PTRINT a1, int* out); // 0x432970
     int IsComputerPlayer_42D650(unsigned int i); // 0x42D650
     void ClearReceivingFile_430A70();              // 0x430A70
-    void InitPlayer_42DEC0(unsigned int a1, int a2, int a3, int a4); // 0x42DEC0
+    void InitPlayer_42DEC0(unsigned int a1, int a2, PTRINT a3, PTRINT a4); // 0x42DEC0
     void UpdatePlayer_42F130(int a1, int a2);// 0x42F130
     int SetMyReadiness_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10); // 0x42F3E0 set my readiness
     int GetHostPlayer_42FBC0();
@@ -515,7 +516,7 @@ public:
     void M_4254D0();              // 0x4254D0 +0x1528 defaults to 1
     int Get_428AE0(int index);    // 0x428AE0 +0x13BC[index]
     void SetGuid_42F0B0(struct TCommGuid r); // 0x42F0B0 +0x12DC
-    void M_42FD00(int a1);        // 0x42FD00 +0x15F8 forward (0x438EB0)
+    void M_42FD00(PTRINT a1);        // 0x42FD00 +0x15F8 forward (0x438EB0)
     int Cmp_42F620();             // 0x42F620 +0x10C8 > 6
     void Clear1E30_428C10();      // 0x428C10
     void Clear_42C270();          // 0x42C270 nine dwords at +0x13C0
@@ -557,7 +558,7 @@ public:
     void SendNextFilePacket_4317A0(int player, int a2); // 0x4317A0 send the next file packet
     void TimeoutNoRoute_431CE0();              // 0x431CE0 time out unrouted players
     long M_431D60(char* msg);     // 0x431D60 send message 0x38
-    void CloseGameScreens_431DA0(int a1, int a2, int player); // 0x431DA0 close game screens
+    void CloseGameScreens_431DA0(PTRINT a1, int a2, int player); // 0x431DA0 close game screens
     void M_431F50(char* name, int checksum);   // 0x431F50 save the multiplayer game
     void M_42A9F0();              // 0x42A9F0 send the 0x51/0x44 turn messages
     int M_432070(int player);     // 0x432070

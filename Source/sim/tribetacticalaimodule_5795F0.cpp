@@ -6,6 +6,7 @@
 // ---- from Source/sim/C_vt629C5C.cpp
 // TribeTacticalAIModule — tactical AI module (vtable 0x629C5C). Methods in address order;
 // the unit-group class itself lives in sim/C_vt629C38.cpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "globals.hpp"
 #include "crt/crt_callees.hpp"
@@ -80,7 +81,7 @@ static inline RGE_Game_World* W573CC0() { return g_game_6645c4->world_41C; }
 #include "ui/C_vt621200.hpp"   // folded: T575660Type, S574CA0Type
 
 // 0x573F60 — save the module state to fd (mirror of the 0x571B70 load ctor).
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);    // write
 
 static inline void SetGroupTile(T629C5CGroup* g, float x, float y, float z)
 {
@@ -1771,7 +1772,7 @@ int TribeTacticalAIModule::Assign_57D730(int id, int b, float x, float y)
 // 2026-12-23 wave 11: MATCH (3 -> 0): waypoints read as p[i] (not a walked pointer) and the percentage in a `pct` local, as in
 // 0x57DBE0; plain list_cc8.AddUnique like the siblings (the old AddU/Grow helpers were not needed).
 MATCH_FUNC(0x57D850)
-int TribeTacticalAIModule::Order_57D850(int id, float x, float y, int target, int owner, int a, int b,
+int TribeTacticalAIModule::Order_57D850(int id, float x, float y, int target, int owner, PTRINT a, int b,
     int c, int d, int e)
 {
 #ifndef MATCHED_NATIVE

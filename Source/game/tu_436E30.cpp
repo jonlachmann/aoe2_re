@@ -1,5 +1,6 @@
 // C_cluster_436E30 — bodies moved out of free_game.cpp / the RGE_Combat_Object probe
 // TU by owner evidence (class map or same-class address neighbours).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -10,7 +11,7 @@
 // 0x436E30 — init: adopt the owner pointer, clear capacity/count/storage and
 // grow to 0x100 entries.
 MATCH_FUNC(0x436E30)
-C_cluster_436E30* C_cluster_436E30::Init_436E30(int a1)
+C_cluster_436E30* C_cluster_436E30::Init_436E30(PTRINT a1)
 {
     field_0 = (void*)a1;
     count_8 = 0;

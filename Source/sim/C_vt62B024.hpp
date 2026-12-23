@@ -2,6 +2,7 @@
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -12,7 +13,7 @@ class C_vt62B024 {
 public:
     int vtbl_0;                   // +0x00
     RGE_Game_World* owner_4;                // +0x04 world (time +0x10, players +0x4C)
-    int field_8;                  // +0x08 record chain
+    PTRINT field_8;                  // +0x08 record chain
     short field_c;                // +0x0C
     short field_e;                // +0x0E
     float field_10;               // +0x10

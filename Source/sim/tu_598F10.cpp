@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt62B224.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_vt621200.hpp"
@@ -55,14 +56,14 @@ public:
 // is set the type-10 table load 478DD0 and +4=0xF.
 class TBase62B224Tbl {
 public:
-    TBase62B224Tbl(int fd, void** tbl, int a3, int a4)
+    TBase62B224Tbl(int fd, void** tbl, PTRINT a3, PTRINT a4)
         { ((RGE_Master_Static_Object*)this)->Ctor_477E60(fd, tbl, a3, a4, 0); }
     ~TBase62B224Tbl();
 };
 TBase62B224Tbl::~TBase62B224Tbl() {}
 class TTbl62B224_5990B0 : public TBase62B224Tbl {
 public:
-    TTbl62B224_5990B0(int fd, void** tbl, int a3, int a4, int ld);
+    TTbl62B224_5990B0(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
 };
 
 // 0x599130 — slot factory: allocate a guest 0xA4-byte object and run its
@@ -135,7 +136,7 @@ TRead62B224_599030::TRead62B224_599030(void* f, int a2, int a3, int a4, int rd)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5990B0)
-TTbl62B224_5990B0::TTbl62B224_5990B0(int fd, void** tbl, int a3, int a4, int ld)
+TTbl62B224_5990B0::TTbl62B224_5990B0(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TBase62B224Tbl(fd, tbl, a3, a4)
 {
     *(int*)this = 0x62b224;

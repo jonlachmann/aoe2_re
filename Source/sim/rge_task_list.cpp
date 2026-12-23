@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt62AA3C.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -9,7 +10,7 @@
 // through slot 0 (0x58A350) and let it load itself (0x589B70).
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 
 #endif

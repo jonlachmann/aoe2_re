@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/engine-late/C_cluster_5C30C0.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/engine-late/C_cluster_5C30C0.cpp
+#include "ptrint.h"
 #include "C_cluster_5C30C0.hpp"
 
 // 0x5C30C0 — construct via helper then install vtable 0x62C5A4.
@@ -14,7 +15,7 @@ public:
 // 0x5C3090 — 4-arg ctor: base 0x5CFFB0 then vtable 0x62C5A4.
 class Tc5CFFB0 {
 public:
-    void Load_5CFFB0(int a1, int a2, int a3, int a4);
+    void Load_5CFFB0(int a1, int a2, PTRINT a3, int a4);
 };
 
 // 0x5C30E0..0x5C3140 — TRIBE_Victory_Conditions (the tribe score object): node type 100

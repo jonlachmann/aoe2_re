@@ -3,6 +3,7 @@
 // thiscall constructor at 0x4057D0 (writes vtable 0x61CAB4). The target is a
 // placeholder until its class TU carries the body.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -24,7 +25,7 @@ public:
 
 class T53D900 : public TObj545850 {
 public:
-    T53D900(int, TKey545850 *, int);
+    T53D900(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x44 - 4];
 };
 
@@ -36,7 +37,7 @@ public:
 
 class T53F470 : public TObj545850 {
 public:
-    T53F470(int, TKey545850 *, int);
+    T53F470(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x60 - 4];
 };
 
@@ -48,7 +49,7 @@ public:
 
 class T542A80 : public TObj545850 {
 public:
-    T542A80(int, TKey545850 *, int);
+    T542A80(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x40 - 4];
 };
 
@@ -108,13 +109,13 @@ public:
 
 class T549350 : public TObj545850 {
 public:
-    T549350(int, TKey545850 *, int);
+    T549350(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x40 - 4];
 };
 
 class T543310 : public TObj545850 {
 public:
-    T543310(int, TKey545850 *, int);
+    T543310(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x58 - 4];
 };
 
@@ -126,7 +127,7 @@ public:
 
 class T548640 : public TObj545850 {
 public:
-    T548640(int, TKey545850 *, int);
+    T548640(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x48 - 4];
 };
 
@@ -138,7 +139,7 @@ public:
 
 class T54B0F0 : public TObj545850 {
 public:
-    T54B0F0(int, TKey545850 *, int);
+    T54B0F0(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x54 - 4];
 };
 
@@ -174,7 +175,7 @@ public:
 
 class T54C060 : public TObj545850 {
 public:
-    T54C060(int, int, int, int, int);
+    T54C060(PTRINT, PTRINT, int, int, int);
     ~T54C060();
     char pad_[0x4C - 4];
 };

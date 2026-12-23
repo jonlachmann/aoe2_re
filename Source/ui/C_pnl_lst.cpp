@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_pnl_lst.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_pnl_txt.hpp"
@@ -54,8 +55,8 @@ public:
 class T4B1390Btn {
 public:
     T4B1390Btn(void* owner);
-    int Setup_4AF2E0(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10);
+    int Setup_4AF2E0(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7,
+                     PTRINT a8, int a9, int a10);
     char pad_00[0x2d8];
 };
 class T4B1390Lst {
@@ -240,7 +241,7 @@ public:
     virtual void slot_48();
     virtual void slot_49(void* from, int a2, int a3, int a4);
     int GetX_47DA00();
-    int GetY_49F620();
+    PTRINT GetY_49F620();
     int GetW_5C07A0();
     int GetH_5C05A0();
     int M_4BCE40();
@@ -390,7 +391,7 @@ C_vt622744_4B1310::~C_vt622744_4B1310()
 // scroll bar (+0x104), link the scroll bar to the list and lay them out with
 // 0x4B1E60(1). Returns 1, 0 when any allocation/setup fails.
 MATCH_FUNC(0x4B1390)
-int TDropDownPanel::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+int TDropDownPanel::Setup_4B1390(int a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8,
                          unsigned char a9, int a10, int a11, int a12, int a13, int a14,
                          short a15, int a16, int a17, int a18, int a19, int a20,
                          int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
@@ -551,7 +552,7 @@ int TDropDownPanel::Notify_4B1970(TPanel* who, int code, int id1, int id2)
         if (code == 3 || (code == 2 && id2 == 1)) {
             row_base_10c = (short)id1;
             ((TListPanel*)text_f8)->SetTextLines_FC(
-                (int)list_100->GetLineText_11C(row_base_10c), 0);
+                (PTRINT)list_100->GetLineText_11C(row_base_10c), 0);
             SetDropState_4B1E60(1);
             if (parent_40)
                 parent_40->Notify_C4(this, 0, 0, 0);
@@ -689,7 +690,7 @@ void TDropDownPanel::SetColorScheme_4B1B80(int mode, int a2, int a3, int a4,
 }
 
 MATCH_FUNC(0x4B1E00)
-void TDropDownPanel::M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6)
+void TDropDownPanel::M_4B1E00(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
 {
     if (button_fc != 0)
     {
@@ -739,7 +740,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
         return;
     T4B1E60Pnl* parent = (T4B1E60Pnl*)parent_40;
     int px;
-    int py;
+    PTRINT py;
     int pw;
     int ph;
     if (parent != 0)
@@ -854,7 +855,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
         if (list_100->GetHeight_5C05A0() + list_100->GetY_49F620() >
             render_area_20->Height - 4)
         {
-            int over = list_100->GetHeight_5C05A0() +
+            PTRINT over = list_100->GetHeight_5C05A0() +
                        list_100->GetY_49F620() -
                        render_area_20->Height + 4;
             int room = list_100->GetHeight_5C05A0() - y_10 + 4;
@@ -935,7 +936,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
         ((T4B1E60Pnl*)this)->slot_08(1);
         ((T4B1E60Pnl*)this)->M_4A1E50(1, 0);
         this->SetCurrChild_4A1DD0(list_100);
-        g_panel_system_66ea48.SetFocusPanel_49F850((int)this);
+        g_panel_system_66ea48.SetFocusPanel_49F850((PTRINT)this);
         if (parent_40 != 0)
             ((T4B1E60Pnl*)parent_40)->slot_49(this, 1, 0, 0);
     }
@@ -976,13 +977,13 @@ void TDropDownPanel::M_4B2740(int a1)
         row_base_10c = v;
         if (text_f8 != 0)
             ((TListPanel*)text_f8)->SetTextLines_FC(
-                (int)list_100->GetLineText_11C(v), 0);
+                (PTRINT)list_100->GetLineText_11C(v), 0);
     }
 }
 
 // 0x4B27A0 — the list's 0x4BCE80 value, or 0 when there is no list.
 MATCH_FUNC(0x4B27A0)
-int TDropDownPanel::M_4B27A0()
+PTRINT TDropDownPanel::M_4B27A0()
 {
     if (list_100 != 0)
         return list_100->GetCurLineValueThunk_4BCE80();
@@ -995,7 +996,7 @@ int TDropDownPanel::M_4B27A0()
 MATCH_FUNC(0x4B27C0)
 void TDropDownPanel::SetTabLinks_4B27C0(TPanel* prev, TPanel* next)
 {
-    SetTabLinks_4A2040((int)prev, (int)next);
+    SetTabLinks_4A2040((PTRINT)prev, (PTRINT)next);
     if (text_f8 != 0)
         text_f8->SetTabLinks_D4(0, 0);
 }
@@ -1020,7 +1021,7 @@ void TDropDownPanel::SelectByValue_4B2810(int v)
         list_100->SetCurLine_4BCEB0((short)v);
         if (text_f8 != 0)
             ((TListPanel*)text_f8)->SetTextLines_FC(
-                (int)list_100->GetLineText_11C(v), 0);
+                (PTRINT)list_100->GetLineText_11C(v), 0);
     }
 }
 
@@ -1032,7 +1033,7 @@ void TDropDownPanel::SelectByText_4B2860(char* a1)
 {
     if (list_100 != 0)
     {
-        list_100->SelectByText_4BCED0((int)a1);
+        list_100->SelectByText_4BCED0((PTRINT)a1);
         if (text_f8 != 0)
             ((TListPanel*)text_f8)->SetTextLines_FC(
                 list_100->GetCurLineValue_4BD490(), 0);
@@ -1043,7 +1044,7 @@ MATCH_FUNC(0x4B2910)
 int TDropDownPanel::AddText_4B2910(char* a1, int a2)
 {
     if (list_100 != 0)
-        list_100->AddLine_4BCF90((int)a1, a2, 0);
+        list_100->AddLine_4BCF90((PTRINT)a1, a2, 0);
     else
         return 0;
 }
@@ -1061,7 +1062,7 @@ int TDropDownPanel::AddString_4B2940(int a1, int a2)
 // 0x4B2970 — dispatch the three args (plus a 0) to the +0x100 owner's
 // 0x4BD000 path, or 0 when no owner.
 MATCH_FUNC(0x4B2970)
-int TDropDownPanel::M_4B2970(int a1, int a2, int a3)
+int TDropDownPanel::M_4B2970(int a1, PTRINT a2, int a3)
 {
     if (list_100 != 0)
         return list_100->InsertLineText_4BD000(a1, a2, a3, 0);
@@ -1118,10 +1119,10 @@ char* TDropDownPanel::GetSelectedText_4B2A50()
 
 // 0x4B2A70 — call the +0x100 row owner's slot +0x11C with a1, or 0.
 MATCH_FUNC(0x4B2A70)
-int TDropDownPanel::M_4B2A70(int a1)
+PTRINT TDropDownPanel::M_4B2A70(int a1)
 {
     if (list_100 != 0)
-        return (int)list_100->GetLineText_11C(a1);
+        return (PTRINT)list_100->GetLineText_11C(a1);
     return 0;
 }
 
@@ -1155,9 +1156,9 @@ void TDropDownPanel::Clear_4B2AD0()
 // show the button and restore the +0x14C mode, +0x158/+0x15C colours, +0x168
 // value and the text width.
 MATCH_FUNC(0x4B2AF0)
-void TDropDownPanel::SetHighlight_4B2AF0(int v)
+void TDropDownPanel::SetHighlight_4B2AF0(PTRINT v)
 {
-    if (v == (int)highlight_148)
+    if (v == (PTRINT)highlight_148)
         return;
     highlight_148 = (void*)v;
     if (v)

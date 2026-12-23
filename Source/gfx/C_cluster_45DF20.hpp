@@ -209,5 +209,5 @@ public:
     char pad_34[0x3c - 0x34];       // +0x34..+0x3C
     unsigned char draw_type_3c;         // +0x3C mode
     unsigned char screen_mode_3d;         // +0x3D mode
-    void Resize_45EDE0(int a1, int a2, int a3, int a4);
+    void Resize_45EDE0(PTRINT a1, int a2, int a3, int a4);
 };

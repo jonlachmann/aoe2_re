@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61DDB0.cpp, Source/app/C_vt61DE70.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61DE70.cpp
+#include "ptrint.h"
 #include "C_vt61DE70.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61DEB8.hpp"
@@ -20,7 +21,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 // 0x41ADD0 — save: kind byte, the graphic's id (+0x72, -1 without one), the
 // draw offset, frame and owner-only flag.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 struct G41ADD0 { char pad_00[0x72]; short id_72; };
 
 // ---- from Source/app/C_vt61DDB0.cpp
@@ -50,7 +51,7 @@ extern float g_save_version_6611fc;
 // wave 7 2026-12-22 (8 -> MATCH): no g local; every gfx read is `((C_vt61DEB8_Gfx*)field_04)->`
 // (the member's CSE web gives the eax load and the in-branch `mov edi,eax` copy).
 MATCH_FUNC(0x41AC60)
-RGE_Active_Sprite* RGE_Active_Sprite::Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow)
+RGE_Active_Sprite* RGE_Active_Sprite::Ctor_41AC60(PTRINT gfx, int a2, PTRINT a3, unsigned char shadow)
 {
     *(int*)this = 0x61de70;
     *((unsigned char*)this + 8) = 1;
@@ -80,7 +81,7 @@ RGE_Active_Sprite* RGE_Active_Sprite::D_41AD00(int flags)
 }
 
 MATCH_FUNC(0x41AD20)
-RGE_Active_Sprite* RGE_Active_Sprite::Load_41AD20(int fd, int* gfx_table)
+RGE_Active_Sprite* RGE_Active_Sprite::Load_41AD20(int fd, PTRINT* gfx_table)
 {
     short id;
     *(int*)this = 0x61de70;

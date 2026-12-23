@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_pnl_edit.hpp"
 #include "crt/win32_imports.hpp"
 
@@ -31,7 +32,7 @@ public:
 #endif
     void* field_f8;               // +0xF8 edit HWND
     char pad_fc[0x100 - 0xfc];
-    int field_100;                // +0x100 text buffer
+    PTRINT field_100;                // +0x100 text buffer
     char pad_104[0x108 - 0x104];
     int field_108;                // +0x108
     char pad_10c[0x164 - 0x10c];
@@ -96,7 +97,7 @@ void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4);   // moved to Sourc
 // 0x4B2F30 — free helper: look the input up through 0x5ED9FA and, when it is
 // non-null, notify the 0x61C2F4 callback with kind 0x282 and count
 // (a2 != 0) + 1.
-extern int __stdcall sub_5ED9FA(int a1);
+extern PTRINT __stdcall sub_5ED9FA(PTRINT a1);
 void __cdecl sub_4B2F30(void* a1, int a2);   // moved to Source/ui/pnl_edit.cpp
 
 // 0x4B3330 — slot +0xD0 (focus): remember the IME open state when losing
@@ -107,7 +108,7 @@ void __cdecl sub_4B2F30(void* a1, int a2);   // moved to Source/ui/pnl_edit.cpp
 // notify the parent (slot +0xC4, code 3 gained / 4 lost).
 extern int __stdcall sub_5ED9E8(int himc);                  // ImmGetOpenStatus
 extern int __stdcall sub_5ED9E2(void* hwnd);                // ImmGetContext
-extern int __stdcall sub_5ED9D6(int hwnd, int himc);        // ImmAssociateContext
+extern int __stdcall sub_5ED9D6(PTRINT hwnd, int himc);        // ImmAssociateContext
 extern int __stdcall sub_5ED9DC(int himc, int open);        // ImmSetOpenStatus
 extern void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4);
 extern int g_73E344;
@@ -185,8 +186,8 @@ extern char s_10_653700[];                                  // "10"
 #ifndef MATCHED_NATIVE
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(int pal, unsigned int color);
-extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(int dc, int rgn);
-extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
-extern "C" __declspec(dllimport) int __stdcall SetBkMode(int dc, int mode);
-extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(int dc, unsigned int color);
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(PTRINT dc, PTRINT rgn);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(PTRINT dc, PTRINT obj);
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(PTRINT dc, int mode);
+extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(PTRINT dc, unsigned int color);
 #endif  // MATCHED_NATIVE

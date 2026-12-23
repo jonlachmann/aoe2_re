@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt62B0A8.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -15,7 +16,7 @@ public:
 // Scalar deleting destructor wrappers.
 
 // 0x53DA60 — helper call then three-argument call on the subobject at +0x40.
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 
 // 0x596C50 — helper call then three-argument call on the subobject at +0x1c2.
 #include "sim/C_vt62B198.hpp"
@@ -61,9 +62,9 @@ public:
 class T80CtorCalls {
 public:
     void ReadCtor70(void* f, int a2, int a3, int a4, int rd);
-    void TblCtor70(int fd, void** tbl, int a3, int a4, int ld);
-    int Read_596720(void* f, int a2, int a3, int a4);
-    int Load_5968C0(int fd, void** tbl, int a3, int a4);
+    void TblCtor70(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
+    int Read_596720(void* f, PTRINT a2, PTRINT a3, int a4);
+    int Load_5968C0(int fd, void** tbl, PTRINT a3, PTRINT a4);
 };
 class TMasterReadBase70 {
 public:
@@ -77,13 +78,13 @@ public:
 };
 class TMasterTblBase70 {
 public:
-    TMasterTblBase70(int fd, void** tbl, int a3, int a4) { ((T80CtorCalls*)this)->TblCtor70(fd, tbl, a3, a4, 0); }
+    TMasterTblBase70(int fd, void** tbl, PTRINT a3, PTRINT a4) { ((T80CtorCalls*)this)->TblCtor70(fd, tbl, a3, a4, 0); }
     ~TMasterTblBase70();
 };
 TMasterTblBase70::~TMasterTblBase70() {}
 class TMasterTbl80_5962A0 : public TMasterTblBase70 {
 public:
-    TMasterTbl80_5962A0(int fd, void** tbl, int a3, int a4, int ld);
+    TMasterTbl80_5962A0(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
 };
 #endif
 
@@ -195,7 +196,7 @@ TMasterRead80_596220::TMasterRead80_596220(void* f, int a2, int a3, int a4, int 
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5962A0)
-TMasterTbl80_5962A0::TMasterTbl80_5962A0(int fd, void** tbl, int a3, int a4, int ld)
+TMasterTbl80_5962A0::TMasterTbl80_5962A0(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase70(fd, tbl, a3, a4)
 {
     *(int*)this = 0x62b0a8;
@@ -301,7 +302,7 @@ int TRIBE_Master_Building_Object::Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sou
 }
 
 MATCH_FUNC(0x596720)
-int TRIBE_Master_Building_Object::Read_596720(void* f, int a2, int a3, int a4)
+int TRIBE_Master_Building_Object::Read_596720(void* f, PTRINT a2, PTRINT a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short s1c0;
@@ -338,7 +339,7 @@ int TRIBE_Master_Building_Object::Read_596720(void* f, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x5968C0)
-int TRIBE_Master_Building_Object::Load_5968C0(int fd, void** tbl, int a3, int a4)
+int TRIBE_Master_Building_Object::Load_5968C0(int fd, void** tbl, PTRINT a3, PTRINT a4)
 {
     Load_5981A0(fd, tbl, a3, a4);
     TRIBE_Master_Building_Object* src = (TRIBE_Master_Building_Object*)tbl[this->copy_id_12];

@@ -1,4 +1,5 @@
 // TRIBE_Action_Hunt — see C_vt6288B8.hpp.
+#include "ptrint.h"
 #include "C_vt6288B8.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 
@@ -141,7 +142,7 @@ TRIBE_Action_Hunt* TRIBE_Action_Hunt::Init_5433C0(int a1, RGE_Task* a2, float a3
 // (2 bytes) / +0x50 / +0x54 / +0x48.
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 MATCH_FUNC(0x543420)
 void TRIBE_Action_Hunt::Save_543420(int file)
 {
@@ -279,7 +280,7 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
     }
     case 12: {
         timer_2C = 0;
-        T6288B8Attack* a = new T6288B8Attack(actor_08, ((RGE_Action_Object*)target_10), M_544960(), ((int)task_30->procGfx_38), 0,
+        T6288B8Attack* a = new T6288B8Attack(actor_08, ((RGE_Action_Object*)target_10), M_544960(), ((PTRINT)task_30->procGfx_38), 0,
             ((T6288B8Master*)actor_08->master_08)->f134, *(float*)&((T6288B8Master*)actor_08->master_08)->f158,
             ((T6288B8Master*)actor_08->master_08)->w144, ((T6288B8Master*)actor_08->master_08)->w14a);
         if (!a) {
@@ -372,7 +373,7 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
         short r = task_30->resIn_14;
         if (actor_08->attribute_type_held_4c != r)
             actor_08->SetHeldAttribute_52B330(r, 0);
-        actor_08->SetGraphic_52A380(((int)task_30->workGfx_3c));
+        actor_08->SetGraphic_52A380(((PTRINT)task_30->workGfx_3c));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
@@ -894,13 +895,13 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
 // 0x544960 — the type's +0x40 value while the unit works on this task with a
 // positive work rate, else its +0x34 value.
 MATCH_FUNC(0x544960)
-int TRIBE_Action_Hunt::M_544960()
+PTRINT TRIBE_Action_Hunt::M_544960()
 {
     RGE_Task* t = task_30;
     if (t->resIn_14 != -1 && t->resIn_14 == actor_08->attribute_type_held_4c
-        && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
-        return ((int)t->carryGfx_40);
-    return ((int)t->moveGfx_34);
+        && (int)actor_08->attribute_amount_held_44 > 0 && ((PTRINT)t->carryGfx_40))
+        return ((PTRINT)t->carryGfx_40);
+    return ((PTRINT)t->moveGfx_34);
 }
 
 // 0x544990 — vtable +0x2C: code 1 when the player's 0x48F970 is set, else 2.

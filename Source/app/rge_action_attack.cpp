@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61C524.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61C524.cpp
+#include "ptrint.h"
 #include "C_vt61CB58.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -84,9 +85,9 @@ public:
     float field_24;               // +0x24
     float field_28;               // +0x28
     char pad_2c[0x40 - 0x2c];
-    int move_graphic_40;                 // +0x40
-    int attack_graphic_44;                 // +0x44
-    int idle_graphic_48;                 // +0x48
+    PTRINT move_graphic_40;                 // +0x40
+    PTRINT attack_graphic_44;                 // +0x44
+    PTRINT idle_graphic_48;                 // +0x48
     float range_4c;               // +0x4C
     float field_50;               // +0x50 (x87 in 0x402230)
     short field_54;               // +0x54
@@ -99,7 +100,7 @@ public:
     float world_y_60;               // +0x60
     float world_z_64;               // +0x64
 
-    T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4, int a5, float a6,
+    T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, PTRINT a3, PTRINT a4, int a5, float a6,
              float a7, short a8, short a9);
     void M_402960(RGE_Action_Object* t);
 };
@@ -108,7 +109,7 @@ public:
 #ifndef MATCHED_NATIVE
 // 0x4013F0 — vtable +0x14 save: base 0x4098D0, the saved fields, and the ids
 // (+0x72) of the three master-object references (-1 when unset).
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 #include "app/C_vt61C62C.hpp"   // folded: Ta4098D0_4013F0
 struct Id72_4013F0 { char pad[0x72]; short id_72; };
 #endif
@@ -278,7 +279,7 @@ RGE_Action_Attack* RGE_Action_Attack::D_401150(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x401170)
-T_401170::T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4, int a5, float a6,
+T_401170::T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, PTRINT a3, PTRINT a4, int a5, float a6,
                    float a7, short a8, short a9)
     : B401170(unit, 1)
 {
@@ -318,20 +319,20 @@ T_401170::T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, i
     if (!a3)
     {
         RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
-        if (((int)m->run_graphic_CC))
-            this->move_graphic_40 = ((int)m->run_graphic_CC);
+        if (((PTRINT)m->run_graphic_CC))
+            this->move_graphic_40 = ((PTRINT)m->run_graphic_CC);
         else
-            this->move_graphic_40 = ((int)m->walk_graphic_C8);
+            this->move_graphic_40 = ((PTRINT)m->walk_graphic_C8);
     }
     if (!a4)
     {
         RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
-        this->attack_graphic_44 = ((int)m->attack_graphic_11c);
+        this->attack_graphic_44 = ((PTRINT)m->attack_graphic_11c);
     }
     if (!a5)
     {
         RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
-        this->idle_graphic_48 = ((int)m->standing_graphic_18);
+        this->idle_graphic_48 = ((PTRINT)m->standing_graphic_18);
     }
     if (a6 == 0.0f)
     {
@@ -369,20 +370,20 @@ T_4012F0::T_4012F0(RGE_Action_Object* unit, float x, float y, float z, int a5, i
     if (!a5)
     {
         RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
-        if (((int)m->run_graphic_CC))
-            this->field_40 = ((int)m->run_graphic_CC);
+        if (((PTRINT)m->run_graphic_CC))
+            this->field_40 = ((PTRINT)m->run_graphic_CC);
         else
-            this->field_40 = ((int)m->walk_graphic_C8);
+            this->field_40 = ((PTRINT)m->walk_graphic_C8);
     }
     if (!a6)
     {
         RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
-        this->field_44 = ((int)m->attack_graphic_11c);
+        this->field_44 = ((PTRINT)m->attack_graphic_11c);
     }
     if (!a7)
     {
         RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
-        this->field_48 = ((int)m->standing_graphic_18);
+        this->field_48 = ((PTRINT)m->standing_graphic_18);
     }
     if (a8 == 0.0f)
     {
@@ -499,7 +500,7 @@ void RGE_Action_Attack::SetState_4015F0(unsigned char st)
         else if (st == 11)
             a = new N4073F0(actor_08, world_x_5c, world_y_60, world_z_64, 0, move_graphic_40);
         else if (target_10 != 0)
-            a = (N4073F0*)new N407460(actor_08, (int)target_10, range_4c, move_graphic_40);
+            a = (N4073F0*)new N407460(actor_08, (PTRINT)target_10, range_4c, move_graphic_40);
         else if (targetX_20 != -1.0f)
             a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, range_4c, move_graphic_40);
         else if (world_x_5c != -1.0f)
@@ -1029,8 +1030,8 @@ void RGE_Action_Attack::Remap_402890(RGE_Master_Combat_Object* m, E_402890* from
     {
         if (from && to && move_graphic_40 == from->f34)
             move_graphic_40 = to->f34;
-        else if (move_graphic_40 == ((int)(RGE_Sprite*)((RGE_Master_Combat_Object*)actor_08->master_08)->walk_graphic_C8))
-            move_graphic_40 = ((int)(RGE_Sprite*)m->walk_graphic_C8);
+        else if (move_graphic_40 == ((PTRINT)(RGE_Sprite*)((RGE_Master_Combat_Object*)actor_08->master_08)->walk_graphic_C8))
+            move_graphic_40 = ((PTRINT)(RGE_Sprite*)m->walk_graphic_C8);
     }
     if (attack_graphic_44)
     {
@@ -1038,8 +1039,8 @@ void RGE_Action_Attack::Remap_402890(RGE_Master_Combat_Object* m, E_402890* from
             attack_graphic_44 = to->f38;
         else if (from && to && attack_graphic_44 == from->f3c)
             attack_graphic_44 = to->f3c;
-        else if (attack_graphic_44 == ((int)(RGE_Sprite*)((RGE_Master_Combat_Object*)actor_08->master_08)->attack_graphic_11c))
-            attack_graphic_44 = ((int)(RGE_Sprite*)m->attack_graphic_11c);
+        else if (attack_graphic_44 == ((PTRINT)(RGE_Sprite*)((RGE_Master_Combat_Object*)actor_08->master_08)->attack_graphic_11c))
+            attack_graphic_44 = ((PTRINT)(RGE_Sprite*)m->attack_graphic_11c);
     }
     if (idle_graphic_48)
     {
@@ -1047,8 +1048,8 @@ void RGE_Action_Attack::Remap_402890(RGE_Master_Combat_Object* m, E_402890* from
             idle_graphic_48 = to->f38;
         else if (from && to && idle_graphic_48 == from->f3c)
             idle_graphic_48 = to->f3c;
-        else if (idle_graphic_48 == ((int)(RGE_Sprite*)actor_08->master_08->standing_graphic_18))
-            idle_graphic_48 = ((int)(RGE_Sprite*)m->standing_graphic_18);
+        else if (idle_graphic_48 == ((PTRINT)(RGE_Sprite*)actor_08->master_08->standing_graphic_18))
+            idle_graphic_48 = ((PTRINT)(RGE_Sprite*)m->standing_graphic_18);
     }
 }
 
@@ -1057,7 +1058,7 @@ void RGE_Action_Attack::SetTarget_402960(RGE_Static_Object* a1)
 {
     if (a1 != this->target_10)
     {
-        int p = (int)this->actor_08;
+        PTRINT p = (PTRINT)this->actor_08;
         *(int*)((char*)p + 0x164) = 0;
     }
     this->SetTarget_409AD0(a1);

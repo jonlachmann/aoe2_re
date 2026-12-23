@@ -5,6 +5,7 @@
 // ---- from Source/game/C_cluster_422A40.cpp
 // TChatLog — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_cluster_422A40.hpp"
@@ -88,13 +89,13 @@ typedef int (__cdecl *Fscanf8Fn_423380)(void* f, const char* fmt, int* a, int* b
                                         int* d, int* e, int* g, int* h, int* k);
 
 // 0x4235F0 — write the nine dwords +0x04, +0x0C..+0x28 (rge_write 0x4BEBD0).
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 #pragma intrinsic(memset)
 // The 0x58A780 ctor argument must come through an inline const getter: a plain
 // ->field_80 read makes VC6 load it into edx instead of the original's ecx.
 MATCH_FUNC(0x422980)
-TChatLog* TChatLog::Init_422980(int a1)
+TChatLog* TChatLog::Init_422980(PTRINT a1)
 {
     memset(chatTo_04, 0, sizeof(chatTo_04));
     memset(hidden_2c, 0, sizeof(hidden_2c));
@@ -197,7 +198,7 @@ void TChatLog::ClearLines_422D00()
 
 // 0x422D40 — set +0x00 (the window that receives the chat notifications).
 MATCH_FUNC(0x422D40)
-void TChatLog::SetWindow_422D40(int v)
+void TChatLog::SetWindow_422D40(PTRINT v)
 {
     window_00 = v;
 }
@@ -241,7 +242,7 @@ void TChatLog::M_422DD0()
 }
 
 MATCH_FUNC(0x422DE0)
-int TChatLog::M_422DE0(int a)
+int TChatLog::M_422DE0(PTRINT a)
 {
     if (display_128)
         return display_128->M_58A9D0(a);

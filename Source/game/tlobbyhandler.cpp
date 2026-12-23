@@ -2,6 +2,7 @@
 // matched below as T433550_433550, teardown 0x433750; the comm object keeps it
 // at +0x15F0, see S434530). Bodies 0x433550..0x434640; the TLobbyHandler layout
 // is the ctor's (T433550_433550) with the fields these bodies use.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_lobby_433550.hpp"
@@ -59,7 +60,7 @@ class T433550Node {
 public:
     int field_0;
     int field_4;
-    T433550Node(int v);           // 0x424BC0 (matched as TDPlayErrorReporter::Init_424BC0)
+    T433550Node(PTRINT v);           // 0x424BC0 (matched as TDPlayErrorReporter::Init_424BC0)
 };
 struct T433550Opts {
     unsigned char f0[15];         // +0x00 all 1
@@ -94,7 +95,7 @@ struct T433550Opts {
 };
 class T433550_433550 {
 public:
-    int field_0;
+    PTRINT field_0;
     int field_4;
     int field_8;
     int field_c;
@@ -109,10 +110,10 @@ public:
     int field_180;
     int field_184;
     int field_188;
-    T433550_433550(int a1, int a2);
+    T433550_433550(PTRINT a1, int a2);
 };
 MATCH_FUNC(0x433550)
-T433550_433550::T433550_433550(int a1, int a2)
+T433550_433550::T433550_433550(PTRINT a1, int a2)
 {
     field_0 = a1;
     field_1c = new T433550Node(a1);
@@ -203,7 +204,7 @@ int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name,
                                 unsigned int flags, void* ctx)
 {
     ((Log3iFn_433550)sub_4378C0)(g_debug_log_669558, "ENUMPLAYER: DPID = %ld", dpid);
-    ((Log3iFn_433550)sub_4378C0)(g_debug_log_669558, "ENUMPLAYER: NAME = %s", (int)name->short_8);
+    ((Log3iFn_433550)sub_4378C0)(g_debug_log_669558, "ENUMPLAYER: NAME = %s", (PTRINT)name->short_8);
     ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "+++ Enumeration not done");
     if (flags & 0x10)
         ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Remote Player");
@@ -230,7 +231,7 @@ public:
     virtual long __stdcall QueryInterface(void* iid, void* out);   // +0x00
     virtual long __stdcall AddRef();                               // +0x04
     virtual long __stdcall Release();                              // +0x08
-    virtual long __stdcall Connect(int flags, int* dp, void* outer); // +0x0C
+    virtual long __stdcall Connect(int flags, PTRINT* dp, void* outer); // +0x0C
     virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
     virtual long __stdcall GetConnectionSettings(int app, void* data, unsigned long* size); // +0x20
     virtual void s24(); virtual void s28(); virtual void s2c();
@@ -310,7 +311,7 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
         ((Log4Fn_433550)sub_4378C0)(log_c, 8, "GetConnectionSettings (first call) failed (%ld)", hr);
         return 0;
     }
-    connSettings_14 = (int*)new_5F8F60(size + 1);
+    connSettings_14 = (PTRINT*)new_5F8F60(size + 1);
     hr = ((ILobby433890*)lobby_8)->GetConnectionSettings(0, connSettings_14, &size);
     if (hr == 0x8877042e) {
         field_18c = 1;

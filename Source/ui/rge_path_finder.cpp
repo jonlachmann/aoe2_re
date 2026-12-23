@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_vt6222D4.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt6222D4.cpp
+#include "ptrint.h"
 #include "C_vt6222D4.hpp"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
@@ -234,7 +235,7 @@ extern int g_path_cost_table_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_galloc_buf_66db6c;
+extern PTRINT g_galloc_buf_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -312,7 +313,7 @@ void RGE_Path_Finder::SetVt_4A8310()
 // 0x4A8320 — initializer: store the passed extent/step pair, derive +4/+8 from
 // the optional subobject (a3), then clear the three regions and set the tail.
 MATCH_FUNC(0x4A8320)
-bool RGE_Path_Finder::Init_4A8320(int a1, int a2, int a3, int a4)
+bool RGE_Path_Finder::Init_4A8320(int a1, int a2, PTRINT a3, PTRINT a4)
 {
     field_0c = a3;
     field_10 = (RGE_Game_World*)a4;

@@ -2,6 +2,7 @@
 // most inherited from the panel base in ui/). This TU carries its scalar
 // deleting destructor 0x58EE40, moved out of sim/free_sim.cpp; the real
 // destructor 0x58EE60 is still lifted.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
@@ -52,7 +53,7 @@ public:
     void M_4BBA40(int v);
     void M_4BBA60(int v);
     void M_4BBAA0(int a1, int a2);
-    void SetFont_4BB990(int* a1, int a2, int a3);
+    void SetFont_4BB990(int* a1, PTRINT a2, PTRINT a3);
 };
 class T58EA60Obj6C { public: char* GetStr_4CFA00(int which); };
 #include "engine-late/C_vt62D238.hpp"   // folded: T58EA60World, T58EF30World
@@ -79,7 +80,7 @@ public:
     int Text_4A4830(void* parent, T58EA60List** out, char* text, int x, int y, int w, int h, int a8,
                     int a9, int a10, int a11);
     int Scroll_4A55F0(void** out, T58EA60List* list, int w);
-    int Add_4A3D40(void* parent, T58EA60Btn** out, int text, int text2, int x, int y, int w,
+    int Add_4A3D40(void* parent, T58EA60Btn** out, int text, int text2, PTRINT x, int y, int w,
                    int h, int a9, int a10, int id);
     void M_58EF30(int mode);
     void Tabs_4A1FF0(void** list, short n);

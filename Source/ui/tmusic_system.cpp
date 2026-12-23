@@ -6,6 +6,7 @@
 // ---- from Source/ui/C_cluster_498E00.cpp
 // C_cluster_498E00 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -195,7 +196,7 @@ int TMusic_System::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
         if ((unsigned int)a5 > 0) {
             seek.callback = 0;
             seek.to = a5;
-            mciSendCommandA(device_118, 0x807, 10, (int)&seek);
+            mciSendCommandA(device_118, 0x807, 10, (PTRINT)&seek);
         } else {
             flags = 5;
             play_parms_11c[1] = (unsigned char)field_244;
@@ -204,7 +205,7 @@ int TMusic_System::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
             flags |= 8;
             play_parms_11c[2] = (unsigned char)(a2 + 1);
         }
-        int r = mciSendCommandA(device_118, 0x806, flags, (int)play_parms_11c);
+        int r = mciSendCommandA(device_118, 0x806, flags, (PTRINT)play_parms_11c);
         if (r == 0) {
             playing_128 = 1;
             play_count_24c++;
@@ -230,7 +231,7 @@ int TMusic_System::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
         close_5FDA2B(fd);
         open.type = 0x20b;
         open.element = path;
-        int r = mciSendCommandA(0, 0x803, 0x3200, (int)&open);
+        int r = mciSendCommandA(0, 0x803, 0x3200, (PTRINT)&open);
         if (r != 0) {
             char err[0x100];
             if (mciGetErrorStringA(r, err, 0x100) == 0)
@@ -241,10 +242,10 @@ int TMusic_System::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
         if ((unsigned int)a5 > 0) {
             seek.callback = 0;
             seek.to = a5;
-            mciSendCommandA(device_118, 0x807, 8, (int)&seek);
+            mciSendCommandA(device_118, 0x807, 8, (PTRINT)&seek);
         }
         play_parms_11c[0] = hwnd_110;
-        if (mciSendCommandA(device_118, 0x806, 1, (int)play_parms_11c) == 0) {
+        if (mciSendCommandA(device_118, 0x806, 1, (PTRINT)play_parms_11c) == 0) {
             playing_128 = 1;
             play_count_24c++;
         }
@@ -256,7 +257,7 @@ int TMusic_System::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
             break;
         sub_5FCE14(path, "stream\\music%d.wav", field_244);
         obj->Release_521470(lookup_key_258);
-        int key = obj->LoadEx_521090((int)path, 1, 0, 6);
+        int key = obj->LoadEx_521090((PTRINT)path, 1, 0, 6);
         lookup_key_258 = key;
         if (key != -1) {
             obj->Play_5215F0(key);
@@ -272,7 +273,7 @@ int TMusic_System::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
             break;
         sub_5FCE14(path, "stream\\music%d.mp3", field_244);
         obj->Release_521470(lookup_key_258);
-        int key = obj->LoadEx_521090((int)path, 1, 0, 6);
+        int key = obj->LoadEx_521090((PTRINT)path, 1, 0, 6);
         lookup_key_258 = key;
         if (key != -1) {
             obj->Play_5215F0(key);
@@ -334,11 +335,11 @@ int TMusic_System::Resume_4995B0()
     }
     switch ((unsigned char)mode_104) {
     case 2:
-        if (mciSendCommandA(device_118, 0x806, 0, (int)play_parms_11c) == 0)
+        if (mciSendCommandA(device_118, 0x806, 0, (PTRINT)play_parms_11c) == 0)
             play_count_24c++;
         break;
     case 1:
-        if (mciSendCommandA(device_118, 0x806, 0, (int)play_parms_11c) == 0)
+        if (mciSendCommandA(device_118, 0x806, 0, (PTRINT)play_parms_11c) == 0)
             play_count_24c++;
         break;
     }
@@ -435,7 +436,7 @@ void TMusic_System::EndFade_499850()
 // the +0x24C counter, and when it reaches 0 with +0x25C clear, clear +0x128 for
 // state 1 and run 0x4999B0. Everything else returns 0.
 MATCH_FUNC(0x4998B0)
-int C_cluster_498F00::HandleMessage_4998B0(int a1, int a2, int a3, int a4)
+int C_cluster_498F00::HandleMessage_4998B0(PTRINT a1, int a2, int a3, PTRINT a4)
 {
     switch (a2)
     {
@@ -558,12 +559,12 @@ int TMusic_System::GetState_499A60(char* mode, int* a2, int* a3, int* a4, char* 
         switch ((unsigned char)mode_104) {
         case 2:
             st.item = 2;
-            if (mciSendCommandA(device_118, 0x814, 0x102, (int)&st) == 0)
+            if (mciSendCommandA(device_118, 0x814, 0x102, (PTRINT)&st) == 0)
                 *a7 = st.ret;
             break;
         case 1:
             st.item = 2;
-            if (mciSendCommandA(device_118, 0x814, 0x102, (int)&st) == 0)
+            if (mciSendCommandA(device_118, 0x814, 0x102, (PTRINT)&st) == 0)
                 *a7 = st.ret;
             break;
         }

@@ -1,6 +1,7 @@
 // C_cluster_520720 — cluster anchored at 0x520720 (sim region).
 // This TU carries the single byte-verified field initializer (method 0x520750).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -32,5 +33,5 @@ public:
     int IsPlaying_520C40();
     void Stop_520BA0();
     int Play_520C90(int a);
-    C_cluster_520720* M_520720(int a1, int a2, int a3);
+    C_cluster_520720* M_520720(PTRINT a1, PTRINT a2, int a3);
 };

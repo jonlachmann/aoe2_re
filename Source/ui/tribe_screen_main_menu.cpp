@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_4ED280.cpp, Source/ui/C_cluster_4EE210.cpp, Source/ui/C_vt6251E4.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt6251E4.cpp
+#include "ptrint.h"
 #include "C_vt6251E4.hpp"
 #include "game/C_cluster_422A40.hpp"
 #include "ui/C_cluster_4BDE90.hpp"
@@ -56,7 +57,7 @@ extern unsigned char g_64d4ac;
 // 0x624-byte button (ctor 0x5A5C50).
 class T6251Button : public T6251Panel {
 public:
-    T6251Button(int a1, void* a2, int a3, int a4, int a5, int a6, void* a7);
+    T6251Button(PTRINT a1, void* a2, PTRINT a3, int a4, int a5, int a6, void* a7);
     char pad_178[0x624 - 0x178];
 };
 
@@ -112,7 +113,7 @@ public:
     TScreen6251(char* name);
     ~TScreen6251();
 
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetF8_4A3410(int a, int b);
@@ -122,9 +123,9 @@ public:
                  int font, int a9, int a10, int a11);
     int M_4A4570(void* parent, T6251Panel** out, int id, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A3D40(void* parent, T6251Panel** out, int id, int a4, int a5, int a6, int a7,
+    int M_4A3D40(void* parent, T6251Panel** out, int id, int a4, PTRINT a5, int a6, int a7,
                  int a8, int a9, int a10, int a11);
-    int M_4A3DE0(void* parent, T6251Panel** out, char* text, int id, int x, int y, int w,
+    int M_4A3DE0(void* parent, T6251Panel** out, char* text, int id, PTRINT x, int y, int w,
                  int h, int font, int a10, int a11);
     int M_4A4CE0(void* parent, T6251Panel** out, char* text, int len, int a5, int x, int y,
                  int w, int h, int font, int a11, int a12, int a13);
@@ -141,9 +142,9 @@ public:
     char pad_00[0xc];
     int field_c;                  // +0x0C
     char pad_10[0x20 - 0x10];
-    int render_area_20;                 // +0x20
+    PTRINT render_area_20;                 // +0x20
     char pad_24[0xdc - 0x24];
-    int error_dc;                 // +0xDC
+    PTRINT error_dc;                 // +0xDC
     char pad_e0[0x328 - 0xe0];
     unsigned char bevel_328;      // +0x328
     unsigned char field_329;
@@ -230,7 +231,7 @@ struct F6251E4Fields {
     T6251Panel* field_9e8;        // +0x9E8
     T6251Panel* field_9ec;
     T6251Panel* field_9f0;
-    int field_9f4;
+    PTRINT field_9f4;
     T6251Obj9F8* field_9f8;
     int field_9fc;
     int field_a00;
@@ -380,7 +381,7 @@ public:
     int M_4AF9F0();
     int FindText_4BD430(char* text);
     void SetCurLine_4BCEB0(int i);
-    void AddLine_4BCF90(char* text, int a2, int a3);
+    void AddLine_4BCF90(char* text, int a2, PTRINT a3);
 };
 #define CTL340(p) ((T4EE340Ctl*)(p))
 
@@ -585,7 +586,7 @@ public:
 class T4F0D70List {
 public:
     void Clear_4BD5E0();
-    void Add_4BCF90(char* s, int a2, int a3);
+    void Add_4BCF90(char* s, int a2, PTRINT a3);
     void SetText_4BCFE0(int id, int a2);
     short FindValue_4BD400(int v);
     void SetCurLine_4BCEB0(short v);
@@ -664,8 +665,8 @@ struct Alias_4F1F50
     void Set9BF_421710(int v);              // = RGE_Base_Game::Set9BF_421710
     int Show_49F770(const char* n, int a2); // = TPanelSystem::SetCurrentPanel_49F770
     int Kill_49F960(const char* n);         // = TPanelSystem::DestroyPanel_49F960
-    void Box_4A5D40(char* t, int a2, int a3, int a4, int a5); // = MessageBox_4A5D40
-    void Box_4A5CE0(int t, int a2, int a3, int a4, int a5);   // = MessageBoxId_4A5CE0
+    void Box_4A5D40(char* t, PTRINT a2, int a3, int a4, int a5); // = MessageBox_4A5D40
+    void Box_4A5CE0(int t, PTRINT a2, int a3, int a4, int a5);   // = MessageBoxId_4A5CE0
 };
 #define AL4F1F50(p) ((Alias_4F1F50*)(p))
 #endif
@@ -805,7 +806,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     field_9a4 = 0;
 
     T6251Pal* pal;
-    int x;
+    PTRINT x;
     HKEY_ key;
     unsigned long type;
     unsigned long cb;
@@ -825,7 +826,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     for (i = 0; i < 19; i++)
         field_854[i] = 0;
 
-    int a6c = g_game_6645c4->drawArea_6C;
+    PTRINT a6c = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(a6c, "main", 0xc3a1, 1))
     {
         error_dc = 1;
@@ -1319,7 +1320,7 @@ void T4ED280Self::BuildPanel948_4ED180()
 MATCH_FUNC(0x4ED280)
 void T4ED280Self::BuildOptions_4ED280()
 {
-    if (Vt_67((int)this, (int*)&field_97c, 0x24E, 0x181, 0x1C, 0x1C, 0, 0) == 0)
+    if (Vt_67((PTRINT)this, (int*)&field_97c, 0x24E, 0x181, 0x1C, 0x1C, 0, 0) == 0)
         return;
     if (Vt_72((__int16**)this, (__int16**)field_978, 0x2536, 0x272, 0x17E, 0x9E, 0x26, 0xB,
               0, 1, 1) == 0)
@@ -1629,7 +1630,7 @@ int TRIBE_Screen_Main_Menu::RefreshSessions_4EDD40()
         if (!join_list_9f4)
         {
             GetString_4A2140(0x2401, fmt, 0x400);
-            game_list_8e8->SetPicture_FC((int)fmt, 0);
+            game_list_8e8->SetPicture_FC((PTRINT)fmt, 0);
             return 1;
         }
         session_list_active_a00 = 1;
@@ -1699,9 +1700,9 @@ int TRIBE_Screen_Main_Menu::RefreshSessions_4EDD40()
         {
             GetString_4A2140(0x2403, fmt, 0x400);
             if (field_c25)
-                game_list_8e8->SetPicture_FC((int)fmt, 0);
+                game_list_8e8->SetPicture_FC((PTRINT)fmt, 0);
             else
-                game_list_8e8->SetPicture_FC((int)g_str_empty_662BE0, 0);
+                game_list_8e8->SetPicture_FC((PTRINT)g_str_empty_662BE0, 0);
         }
         if (sel[0])
         {
@@ -1817,7 +1818,7 @@ MATCH_FUNC(0x4EE340)
 int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
 {
     TSound_Driver* sub = g_game_6645c4->soundManager_90;
-    int musicVol = 0;
+    PTRINT musicVol = 0;
     int i;
 
     if (from == 0)
@@ -1874,7 +1875,7 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
                 g_game_6645c4->M_41CE70(sel);
                 g_game_6645c4->M_5B1CD0();
             }
-            ((T6251Ctl*)field_8f4)->SetPicture_FC((int)g_game_6645c4->M_41CE60(), 0);
+            ((T6251Ctl*)field_8f4)->SetPicture_FC((PTRINT)g_game_6645c4->M_41CE60(), 0);
             if (code == 3)
                 new T44CBD0_4EE340(this, GetString_4A2180(0x2404), 2, -1);
             return 1;
@@ -2179,13 +2180,13 @@ void TRIBE_Screen_Main_Menu::FillNameList_4EF0D0()
     list_988->bulkAdd_174 = 1;
     int i;
     for (i = 0; i < n; i++)
-        list_988->AddLine_4BCF90((int)names[i], i, 0);
+        list_988->AddLine_4BCF90((PTRINT)names[i], i, 0);
     list_988->SetCurLine_4BCEB0(list_988->FindValue_4BD400(sel));
     list_988->MoveSelection_4B60B0(1, list_988->GetSelection_4BD3E0(), 1);
     for (i = 0; i < n; i++)
         free_5F90B0(names[i]);
     free_5F90B0(names);
-    field_8f4->SetPicture_FC((int)g_game_6645c4->M_41CE60(), 0);
+    field_8f4->SetPicture_FC((PTRINT)g_game_6645c4->M_41CE60(), 0);
 }
 
 #ifndef MATCHED_NATIVE
@@ -2458,7 +2459,7 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
         EnableRowButton_4F22F0(submenu_854[i], 0);
     if (mode != 0xff && ((T4EFD70Game*)g_game_6645c4->playerProfile_1C)->Get_5BFBF0() != -1)
     {
-        field_8f4->SetPicture_FC((int)g_game_6645c4->M_41CE60(), 0);
+        field_8f4->SetPicture_FC((PTRINT)g_game_6645c4->M_41CE60(), 0);
         field_8f4->SetActive_14(1);
     }
     single_player_btn_80c->Switch_5A67D0(0);
@@ -2914,7 +2915,7 @@ void TRIBE_Screen_Main_Menu::JoinNamed_4F1280(char* name)
     else
         g_comm_handler_664520->SetGuid_42F0B0(
             services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()));
-    g_comm_handler_664520->M_42EC50(0, (int)name);
+    g_comm_handler_664520->M_42EC50(0, (PTRINT)name);
     RefreshSessions_4EDD40();
 }
 #pragma function(strcpy)
@@ -2922,7 +2923,7 @@ void TRIBE_Screen_Main_Menu::JoinNamed_4F1280(char* name)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F1390)
-void TRIBE_Screen_Main_Menu::Join_4F1390(int a1)
+void TRIBE_Screen_Main_Menu::Join_4F1390(PTRINT a1)
 {
     LeaveSession_4ECE90();
     if (CTL340(service_list_9e8)->M_4BD5A0() != -1) {
@@ -2972,7 +2973,7 @@ int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
     }
     g_comm_handler_664520->SetMyName_42E2F0(g_game_6645c4->M_41CE60());
     if (field_c28 > 0) {
-        int h;
+        PTRINT h;
         if (join_list_9f4->M_437CA0(sel)) {
             strcpy(buf, join_list_9f4->M_437C60(sel));
             buf[strlen(buf) - 4] = 0;
@@ -3116,7 +3117,7 @@ int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F1C80)
-int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(int a1)
+int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(PTRINT a1)
 {
     T6251Guid cur;
     R439840Hdr hdr;
@@ -3186,7 +3187,7 @@ int TRIBE_Screen_Main_Menu::Msg_4F1F50(unsigned msg, int wp)
             int v;
             G4396F0 guid;
             char name[0x104];
-            g_comm_handler_664520->M_432970((int)&guid, &v);
+            g_comm_handler_664520->M_432970((PTRINT)&guid, &v);
             if (g_saved_game_list_66450c->FindGuid_439460(&guid, v, name))
             {
                 R439840Hdr hdr;

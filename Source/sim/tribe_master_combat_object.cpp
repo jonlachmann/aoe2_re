@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x598360.
 
 // ---- from Source/sim/C_vt62B198.cpp
+#include "ptrint.h"
 #include "C_vt62B198.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -29,13 +30,13 @@ TMasterCopyBase50s::~TMasterCopyBase50s() {}
 #include "types/sim/TMasterLoad50_474D90.h"
 class TMasterLoadBase50s {
 public:
-    TMasterLoadBase50s(int a1, int a2, int a3) { ((TMasterLoadCall50_474D90*)this)->Ctor50_474D90(a1, a2, a3, 0); }
+    TMasterLoadBase50s(int a1, PTRINT a2, PTRINT a3) { ((TMasterLoadCall50_474D90*)this)->Ctor50_474D90(a1, a2, a3, 0); }
     ~TMasterLoadBase50s();
 };
 TMasterLoadBase50s::~TMasterLoadBase50s() {}
 class TMasterLoad70_597A40 : public TMasterLoadBase50s {
 public:
-    TMasterLoad70_597A40(int a1, int a2, int a3, int load);
+    TMasterLoad70_597A40(int a1, PTRINT a2, PTRINT a3, int load);
 };
 #endif
 
@@ -46,7 +47,7 @@ public:
 class T70CtorCalls {
 public:
     void ReadCtor50(void* f, int a2, int a3, int a4, int rd);
-    void TblCtor50(int fd, void** tbl, int a3, int a4, int ld);
+    void TblCtor50(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
 };
 class TMasterReadBase50s {
 public:
@@ -60,13 +61,13 @@ public:
 };
 class TMasterTblBase50s {
 public:
-    TMasterTblBase50s(int fd, void** tbl, int a3, int a4) { ((T70CtorCalls*)this)->TblCtor50(fd, tbl, a3, a4, 0); }
+    TMasterTblBase50s(int fd, void** tbl, PTRINT a3, PTRINT a4) { ((T70CtorCalls*)this)->TblCtor50(fd, tbl, a3, a4, 0); }
     ~TMasterTblBase50s();
 };
 TMasterTblBase50s::~TMasterTblBase50s() {}
 class TMasterTbl70_597B30 : public TMasterTblBase50s {
 public:
-    TMasterTbl70_597B30(int fd, void** tbl, int a3, int a4, int ld);
+    TMasterTbl70_597B30(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
 };
 #endif
 
@@ -91,7 +92,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n);
 // the base load 0x476350 on the parent part, then stream the three 6-byte
 // entries at +0x16C, the word at +0x17E, the float at +0x194 and the byte at
 // +0x198 through cdecl 0x4BEBD0(a1, dst, size).
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 
 // ---- from Source/sim/S7CE0.cpp
 // Type-70 (0x46, creatable) master record copy/load pair (TRIBE_Master_Combat_Object, formerly
@@ -121,7 +122,7 @@ TRIBE_Master_Combat_Object* TRIBE_Master_Combat_Object::D_597A20(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x597A40)
-TMasterLoad70_597A40::TMasterLoad70_597A40(int a1, int a2, int a3, int load)
+TMasterLoad70_597A40::TMasterLoad70_597A40(int a1, PTRINT a2, PTRINT a3, int load)
     : TMasterLoadBase50s(a1, a2, a3)
 {
     *(int*)this = 0x62b198;
@@ -143,7 +144,7 @@ TMasterRead70_597AB0::TMasterRead70_597AB0(void* f, int a2, int a3, int a4, int 
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x597B30)
-TMasterTbl70_597B30::TMasterTbl70_597B30(int fd, void** tbl, int a3, int a4, int ld)
+TMasterTbl70_597B30::TMasterTbl70_597B30(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase50s(fd, tbl, a3, a4)
 {
     *(int*)this = 0x62b198;
@@ -258,7 +259,7 @@ int TRIBE_Master_Combat_Object::Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound
 }
 
 MATCH_FUNC(0x597FC0)
-int TRIBE_Master_Combat_Object::Read_597FC0(void* f, int a2, int a3, int a4)
+int TRIBE_Master_Combat_Object::Read_597FC0(void* f, PTRINT a2, PTRINT a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short c182;
@@ -311,7 +312,7 @@ int TRIBE_Master_Combat_Object::Read_597FC0(void* f, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x5981A0)
-int TRIBE_Master_Combat_Object::Load_5981A0(int fd, void** tbl, int a3, int a4)
+int TRIBE_Master_Combat_Object::Load_5981A0(int fd, void** tbl, PTRINT a3, PTRINT a4)
 {
     Load_475720(fd, tbl, a3, a4);
     TRIBE_Master_Combat_Object* src = (TRIBE_Master_Combat_Object*)tbl[this->copy_id_12];

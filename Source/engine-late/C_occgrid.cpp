@@ -3,6 +3,7 @@
 // (0x772260 / counts 0x77224C) and a 32x32 distance table. Ctor 0x5DCC40,
 // free 0x5DCD10, reset 0x5DCDD0, update 0x5DCEF0, gather 0x5DD0B0 (moved out of
 // free_engine-late.cpp).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -178,7 +179,7 @@ void OccGrid::Update_5DCEF0(int id, int b5, int b6, int b7,
 // x_lo is computed before x_hi: that alone gives the original's prologue
 // registers (zero in edx, rows_00 in edi; Scripts/permute.py).
 MATCH_FUNC(0x5DD0B0)
-int OccGrid::Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, int* kinds)
+int OccGrid::Gather_5DD0B0(int x, int y, int range, PTRINT row, int* cols, int n, int* kinds)
 {
 #ifndef MATCHED_NATIVE
     int count = 0;
@@ -196,7 +197,7 @@ int OccGrid::Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, i
         range = 15;
     OccCell** rows = rows_00;
     rowp = rows[row];
-    row = (int)dist_20;
+    row = (PTRINT)dist_20;
     g_occ_counts_77224c[0] = 0;
     g_occ_counts_77224c[1] = 0;
     g_occ_counts_77224c[2] = 0;

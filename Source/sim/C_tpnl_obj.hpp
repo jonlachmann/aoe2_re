@@ -2,6 +2,7 @@
 // derivative. Authoritative header for the class; the bodies live in
 // sim/C_tpnl_obj.cpp.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -19,7 +20,7 @@ class O5AADObj;
 class O5AADGrp { public: char pad_0[0xc4]; int fc4; };
 #include "game/C_vt61E15C.hpp"   // folded: O5AADPal, TTechCiv
 class O5AADFound { public: char pad_0[0x38]; float f38; float f3c; };
-class O5AADList { public: O5AADFound* Find_49A920(int type, float a, float b, int c, int d, int e); };
+class O5AADList { public: O5AADFound* Find_49A920(int type, float a, float b, int c, int d, PTRINT e); };
 class O5AADAttr { public: char pad_0[0xc]; float fc; float f10; char pad_14[0x2c - 0x14]; float f2c; };
 class O5AADObj;
 class O5AADPlr {
@@ -183,7 +184,7 @@ public:
     virtual void v_20c();
     virtual void PathTime_48E9F0();
     virtual void v_214();
-    virtual int AttachedCount_52C6A0();
+    virtual PTRINT AttachedCount_52C6A0();
     virtual void v_21c();
     virtual void v_220();
     virtual void v_224();
@@ -310,7 +311,7 @@ public:
     short Hp_52F7A0();
     int Busy_531380(short* a, short* b);
 };
-class O5AADPc { public: int Get_4A2060(); };
+class O5AADPc { public: PTRINT Get_4A2060(); };
 // Player diplomacy slots used by 0x5A7950 (the O5AADPlr view has no vptr).
 class O5AADPlrVt {
 public:
@@ -384,7 +385,7 @@ public:
     int f4;                  // +0x04
     int f8;                  // +0x08
     int fc;                  // +0x0C
-    int f10;                 // +0x10
+    PTRINT f10;                 // +0x10
     int f14;                 // +0x14
     int f18;                 // +0x18
     int f1c;                 // +0x1C
@@ -405,8 +406,8 @@ public:
     class TShape* health_shp_104; // +0x104 "health.shp"
     class TShape* itemicon_shp_108; // +0x108 "itemicon.shp"
     int field_10c;                // +0x10C
-    int field_110;                // +0x110
-    int shape_114;                // +0x114
+    PTRINT field_110;                // +0x110
+    PTRINT shape_114;                // +0x114
     class TShape* sundial_shp_118; // +0x118 "sundial.shp"
     class TShape* unithalo_shp_11c; // +0x11C "unithalo.shp"
     S5ABD60Rec rec[0x29]; // 0x120, 0x29 records of 0x2C bytes
@@ -456,7 +457,7 @@ public:
     char pad_924[0x4];
     unsigned char b928; // 0x928
     char pad_929[0x3];
-    int f92c[9]; // 0x92c
+    PTRINT f92c[9]; // 0x92c
     int f950; // 0x950
     char b954; // 0x954
     char b955; // 0x955
@@ -469,7 +470,7 @@ public:
     short cls_964; // 0x964
     char pad_966[0x2];
     virtual int slot_61(int a1, int a2, int* a3, int* a4, int* a5, int* a6, int* a7, char* a8, int a9); // +0xF4 (0x5ABE20)
-    virtual void AddRow_f8(int row, int icon, int mode, int a, int b, int c, int d, int str); // +0xF8 (0x5A92C0)
+    virtual void AddRow_f8(int row, int icon, int mode, PTRINT a, int b, int c, int d, int str); // +0xF8 (0x5A92C0)
     void Draw_5A7950();           // slot +0x30
     void DrawScore_5A9040();
     void AddRow_5A92C0(int row, int icon, int mode, int a, int b, int c, int d, int str); // body of slot +0xF8
@@ -502,7 +503,7 @@ public:
 // vtable 0x626E04 (was C_vt626E04)
 class TRIBE_Panel_Unit_Info : public TRIBE_Panel_Object {
 public:
-    int type_968;                 // +0x968 shown unit's type (master) record
+    PTRINT type_968;                 // +0x968 shown unit's type (master) record
     int field_96c;                // +0x96C player +0xA1 byte
     TRIBE_Panel_Unit_Info* Base_5A7420(int a1, int a2, int a3, int a4, int a5, int a6,
                             int a7, int a8, int a9);   // the TRIBE_Panel_Object ctor
@@ -510,7 +511,7 @@ public:
                             int a7, int a8);
     TRIBE_Panel_Unit_Info* D_523AA0(int flags);   // 0x523AA0 scalar deleting dtor
     void Dtor_523AC0();                   // 0x523AC0 dtor
-    void Set_523AD0(int unit, int player);
+    void Set_523AD0(int unit, PTRINT player);
     void DrawLine_524130(int row, int icon, int mode, int a, int b); // slot +0xFC
     int Lookup_524320();
 };

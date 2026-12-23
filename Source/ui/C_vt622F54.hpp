@@ -1,5 +1,6 @@
 // TScreenPanel — panel_ez screen, vtable 0x622F54 (was view S4B9BB0; 0x4B9BB0 palette redraw; +0x20 draw area, +0x78 active, +0x210 HPALETTE).
 #pragma once
+#include "ptrint.h"
 
 class T4B9BB0Area;   // ui/C_vt622F54.cpp
 
@@ -25,6 +26,6 @@ public:
     TScreenPanel* D_4B9B10(int flags);   // 0x4B9B10 scalar deleting dtor (slot 0)
     TScreenPanel* Init_4B9B30(int a1);
     void Dtor_4B9B50();
-    int Setup_4B9B60(int a1, int a2, int a3, int a4);
+    int Setup_4B9B60(PTRINT a1, PTRINT a2, int a3, int a4);
     int M_4B9BA0();
 };

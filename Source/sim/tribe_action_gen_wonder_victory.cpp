@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt629458.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -19,7 +20,7 @@ extern float g_save_version_6611fc;                // data file version
 class T54CC60Unit { public: char pad_00[0x0c]; RGE_Player* owner_0c; };
 class T54CC60Action {
 public:
-    T54CC60Action(int unit, int a2);
+    T54CC60Action(PTRINT unit, int a2);
     T54CC60Action(int file, int unit, int a3);
     ~T54CC60Action();
     virtual void V0();

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61C524.cpp, Source/app/C_vt61C62C.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61C524.cpp
+#include "ptrint.h"
 #include "C_vt61CB58.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -56,7 +57,7 @@ extern float g_save_version_6611fc;
 #ifndef MATCHED_NATIVE
 // 0x4013F0 — vtable +0x14 save: base 0x4098D0, the saved fields, and the ids
 // (+0x72) of the three master-object references (-1 when unset).
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 #include "app/C_vt61C62C.hpp"   // folded: Ta4098D0_4013F0
 #endif
 #ifndef MATCHED_NATIVE
@@ -171,7 +172,7 @@ public:
 // ids loaded into them (unit 0x529B40), refresh their ids, and relink the
 // +0x34 list (0x405860).
 #ifndef MATCHED_NATIVE
-class R409880 { public: RGE_Action_Object* Relink_529B40(int id); };
+class R409880 { public: RGE_Action_Object* Relink_529B40(PTRINT id); };
 class L409880 { public: void Relink_405860(); };
 
 // 0x409A80 — Check_409A40, then the +0x34 sub-action list's slot +0x10 while
@@ -195,7 +196,7 @@ struct E_409BD0 {
     short id_06;                  // +0x06
     char pad_08[0x34 - 8];
     int f34, f38, f3c, f40;       // +0x34..+0x40
-    int Match(int d)
+    int Match(PTRINT d)
     {
         if (d == f34) return f34;
         if (d == f38) return f38;
@@ -272,7 +273,7 @@ RGE_Action* RGE_Action::D_4095E0(int flags)
 }
 
 MATCH_FUNC(0x409600)
-RGE_Action* RGE_Action::Init_409600(int a1, int a2)
+RGE_Action* RGE_Action::Init_409600(PTRINT a1, int a2)
 {
     this->targetId_18 = -1;
     this->target2Id_1C = -1;
@@ -297,7 +298,7 @@ void RGE_Action::Dtor_409630()
 }
 
 MATCH_FUNC(0x409660)
-int RGE_Action::Load_409660(int fd, int a2)
+int RGE_Action::Load_409660(int fd, PTRINT a2)
 {
     short idx;
     this->actionType_04 = 0;
@@ -349,7 +350,7 @@ int RGE_Action::Init_4097C0(RGE_Action_Object* a1)
     this->targetZ_28 = 0;
     this->timer_2C = 0;
     this->task_30 = 0;
-    this->subActions_34 = MakeActionList_409810((int)a1);
+    this->subActions_34 = MakeActionList_409810((PTRINT)a1);
     this->sprite_38 = 0;
     this->field_3c = 0;
     this->field_3d = 0;
@@ -357,7 +358,7 @@ int RGE_Action::Init_4097C0(RGE_Action_Object* a1)
 }
 
 MATCH_FUNC(0x409810)
-RGE_Action_List* RGE_Action::MakeActionList_409810(int a1)
+RGE_Action_List* RGE_Action::MakeActionList_409810(PTRINT a1)
 {
 #ifndef MATCHED_NATIVE
     return (RGE_Action_List*)new N409810(this->actor_08);
@@ -371,12 +372,12 @@ MATCH_FUNC(0x409880)
 void RGE_Action::Relink_409880()
 {
     if (target_10) {
-        target_10 = ((R409880*)actor_08)->Relink_529B40((int)target_10);
+        target_10 = ((R409880*)actor_08)->Relink_529B40((PTRINT)target_10);
         if (target_10)
             targetId_18 = target_10->id_04;
     }
     if (target2_14) {
-        target2_14 = ((R409880*)actor_08)->Relink_529B40((int)target2_14);
+        target2_14 = ((R409880*)actor_08)->Relink_529B40((PTRINT)target2_14);
         if (target2_14)
             target2Id_1C = target2_14->id_04;
     }
@@ -533,7 +534,7 @@ void RGE_Action::M_409BD0(O_409BD0* o)
             return;
         E_409BD0* e = items[i];
         RGE_Static_Object* u = actor_08;
-        int v = e->Match(((int)u->sprite_10));
+        int v = e->Match(((PTRINT)u->sprite_10));
         if (v)
             u->SetGraphic_52A380(v);
         V_44(o, (E_409BD0*)task_30, items[i]);
@@ -547,7 +548,7 @@ void RGE_Action::M_409BD0(O_409BD0* o)
 #endif
 
 MATCH_FUNC(0x409CB0)
-void RGE_Action_Bird::Remap_409CB0(int a, int b, int c)
+void RGE_Action_Bird::Remap_409CB0(PTRINT a, int b, int c)
 {
     (void)a; (void)b; (void)c;
 }

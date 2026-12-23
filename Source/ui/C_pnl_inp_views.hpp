@@ -6,10 +6,11 @@
 //   on the parent panel (+0x10 y), not the 0x66EA48 panel system that owns the
 //   name (TPanelSystem::GetY_49F620).
 #pragma once
+#include "ptrint.h"
 
 class T4BD6A0Registry {
 public:
     void* GetDC_45FE50(const char* who);
     void ReleaseDC_45FEA0(const char* who);
 };
-class TPnlInpParent49F620 { public: int GetY_49F620(); };
+class TPnlInpParent49F620 { public: PTRINT GetY_49F620(); };

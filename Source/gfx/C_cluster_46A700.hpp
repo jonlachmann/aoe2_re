@@ -1,6 +1,7 @@
 // C_cluster_46A700 — cluster anchored at 0x46A700 (gfx region). It owns the
 // nested initializer 0x46A260, which embeds a C_cluster_469D80 at +4.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "C_cluster_469D80.hpp"
@@ -12,7 +13,7 @@ public:
 
     S46A260* Init_46A260();
     int Add_46A300(int id, int targetId);
-    int Remove_46A3D0(int a1, int id);
+    int Remove_46A3D0(PTRINT a1, int id);
     void Prune_46A460();
     C_cluster_469D80* GroupOf_46A4B0(int id);
     C_cluster_469D80* Find_46A500(int rank);

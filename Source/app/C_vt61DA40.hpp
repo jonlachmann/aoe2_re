@@ -4,6 +4,7 @@
 // are thiscall methods returning a 12-byte float triple by value (hidden
 // return pointer); the named local + return copy gives the original temp.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include <math.h>
@@ -60,7 +61,7 @@ public:
     void M_41A030(int a, int b, int c, int d);
     static int __stdcall M_41A040(int a1, int a2, int a3, int a4, int* out);
     bool M_41A050(int a, int b, int c, int d);
-    int Get_41A060(int a, int b, int c, int d);
+    PTRINT Get_41A060(int a, int b, int c, int d);
     int M_41A070(int a, int b, int c, int d, int e, int f, int g, int h, int i);
     int M_41A080(int a, int b, int c, int d, int e, int f, int g, int h,
                  int i, int j, int k, int l);
@@ -78,21 +79,21 @@ public:
     float Get_474810();
     S41A0D0Triple Copy_52C430();
     void SetFacing_52C200(int facing);
-    void Face_52C470(const V3_52C470& dir, int unused);
+    void Face_52C470(const V3_52C470& dir, PTRINT unused);
     float Get_52C610();
     bool M_547EE0();
     void AddWorker_41A3F0(int a, int b, int c);
     void AddWorker_52B400(int a, int b, int c);   // 0x52B400, RGE_Static_Object slot +0xCC
     RGE_Animated_Object* D_45D0F0(int flags);   // 0x45D0F0 scalar deleting dtor (slot 0)
-    void SetType_41A3E0(int a1);
+    void SetType_41A3E0(PTRINT a1);
     void Save_41A3B0(int a1);
     void Reinit_526B00(int a1, int a2, int a3, int a4, int a5);
     void SetSleep_52C190(int v);
     void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);
     void Load_526FD0(int fd, int a2);
     int Load_41A280(int fd, int a2);
-    int Init_526E10(int a1, int a2, int a3, int a4, int a5);   // base init (slot +0x2E8)
-    int Init_41A210(int a1, int a2, int a3, int a4, int a5);   // 0x41A210 slot +0x2E8
+    int Init_526E10(PTRINT a1, PTRINT a2, int a3, int a4, int a5);   // base init (slot +0x2E8)
+    int Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a5);   // 0x41A210 slot +0x2E8
     unsigned char Update_529640();                                // base update (slot +0x24)
     unsigned char Update_41A2C0();                              // 0x41A2C0 slot +0x24
 };

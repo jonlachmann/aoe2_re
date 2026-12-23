@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt624100.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -35,7 +36,7 @@ class TScr4D3C60 {
 public:
     TScr4D3C60(char* name);       // 0x4B9B30
     ~TScr4D3C60();                // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
@@ -43,7 +44,7 @@ public:
                  int font, int a9, int a10, int a11);
     int M_4A4830(void* parent, P4D3C60** out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A3D40(void* parent, P4D3C60** out, int id, int a4, int x, int y, int w,
+    int M_4A3D40(void* parent, P4D3C60** out, int id, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(P4D3C60* p);
     char pad_00[0xdc];
@@ -69,7 +70,7 @@ static inline W4D3C60W* W4D3C60() { return (W4D3C60W*)g_game_6645c4->world_41C; 
 MATCH_FUNC(0x4D3C60)
 C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
 {
-    int dd;
+    PTRINT dd;
     char* text;
 
     *(void**)this = &g_vt_624100;

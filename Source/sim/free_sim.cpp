@@ -1,6 +1,7 @@
 // free_sim — sim-region free functions migrated from Source/simple.
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
@@ -14,7 +15,7 @@
 // 0x5CF9B0 — order the rect corners, reject it when it misses the bounds,
 // else clamp it to them (int corners).
 MATCH_FUNC(0x5CF9B0)
-bool ClipRect_5CF9B0(int* x0, int* y0, int* x1, int* y1, int minx, int miny, int maxx, int maxy)
+bool ClipRect_5CF9B0(int* x0, PTRINT* y0, int* x1, PTRINT* y1, int minx, int miny, int maxx, PTRINT maxy)
 {
     if (*x0 > *x1) {
         int t = *x0;
@@ -22,7 +23,7 @@ bool ClipRect_5CF9B0(int* x0, int* y0, int* x1, int* y1, int minx, int miny, int
         *x1 = t;
     }
     if (*y0 > *y1) {
-        int t = *y0;
+        PTRINT t = *y0;
         *y0 = *y1;
         *y1 = t;
     }

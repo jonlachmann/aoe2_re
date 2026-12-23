@@ -2,6 +2,7 @@
 // players (one 0x1E-pixel row each) with their civ icon drawn by the +0x9A8
 // shape (0x51EFF0).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt622060.hpp"
@@ -10,7 +11,7 @@
 
 class T44B330Shape {
 public:
-    void Draw_51EFF0(void* area, int x, int y, int a4, int a5);
+    void Draw_51EFF0(void* area, int x, PTRINT y, int a4, int a5);
 };
 
 // vtable 0x61F084 (was C_vt61F084)
@@ -56,7 +57,7 @@ public:
                     int font, int a9, int a10, int a11);   // panel_ez 0x4A4570
     int Text_4A4830(TPanel* parent, TTextPanel** out, char* text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);   // panel_ez 0x4A4830
-    int Button_4A3D40(TPanel* parent, TButtonPanel** out, int text, int text2, int x, int y,
+    int Button_4A3D40(TPanel* parent, TButtonPanel** out, int text, int text2, PTRINT x, int y,
                       int w, int h, int a9, int a10, int a11);   // panel_ez 0x4A3D40
     int Button_4A4270(TPanel* parent, TButtonPanel** out, int x, int y, int w, int h,
                       int font, int id);                     // panel_ez 0x4A4270

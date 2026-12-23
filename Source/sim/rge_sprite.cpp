@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_cluster_525610.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_cluster_51FB60.hpp"
@@ -217,12 +218,12 @@ void RGE_Sprite::Link_525610(RGE_Sprite** sprites)
                 d->sprite_04 = sprites[d->id_00];
         }
     }
-    Set_525870((int)sprites);
+    Set_525870((PTRINT)sprites);
 }
 
 // 0x525670 — save the record (the layout 0x525080 loads): palette refs are
 // written as their +0x0C ids (-1 none).
-void __cdecl sub_4BEBD0(int fd, void* p, int n);     // write n bytes to fd
+void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);     // write n bytes to fd
 MATCH_FUNC(0x525670)
 void RGE_Sprite::Save_525670(int fd)
 {
@@ -271,7 +272,7 @@ void RGE_Sprite::Save_525670(int fd)
 }
 
 MATCH_FUNC(0x525870)
-void RGE_Sprite::Set_525870(int unused)
+void RGE_Sprite::Set_525870(PTRINT unused)
 {
     this->entry_1c = 0;
     this->is_loaded_14 = 1;
@@ -765,10 +766,10 @@ char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
 // bytes, 0x41AC60, shadow on). The players take (record, a2, a1). The
 // stand-in ctors give the original's EH states; bodies are VC6-only.
 #ifndef MATCHED_NATIVE
-class T526710Anim { public: T526710Anim(RGE_Sprite* g, int a2, int a3); char pad_00[0x2c]; };
-class T526710Static { public: T526710Static(RGE_Sprite* g, int a2, int a3, unsigned char shadow); char pad_00[0x18]; };
+class T526710Anim { public: T526710Anim(RGE_Sprite* g, int a2, PTRINT a3); char pad_00[0x2c]; };
+class T526710Static { public: T526710Static(RGE_Sprite* g, int a2, PTRINT a3, unsigned char shadow); char pad_00[0x18]; };
 MATCH_FUNC(0x526710)
-void* RGE_Sprite::MakeSprite_526710(int a1, int a2)
+void* RGE_Sprite::MakeSprite_526710(PTRINT a1, int a2)
 {
     if (sequence_type_70 & 1)
         return new T526710Anim(this, a2, a1);

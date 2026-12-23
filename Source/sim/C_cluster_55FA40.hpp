@@ -2,6 +2,7 @@
 // vtable). Holds three int id lists at +0x2060/+0x2070/+0x2080 and the owning
 // player at +0x100.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -109,7 +110,7 @@ public:
 };
 class World55FA40 {
 public:
-    Obj55FA40* Find_5EA420(int id);
+    Obj55FA40* Find_5EA420(PTRINT id);
     char pad_00[0x34];
     Map55FA40* map_34;          // +34
     char pad_38[0x48 - 0x38];
@@ -135,7 +136,7 @@ struct Place55FA40 {
     int best_118;          // +118 best score
     int x_11c;             // +11C next column
     int rnd_120;           // +120
-    int u_124;             // +124
+    PTRINT u_124;             // +124
     int zone_128;          // +128
     int zone_12c;          // +12C
     int cx_130;            // +130 search centre
@@ -420,8 +421,8 @@ public:
     int Count_55F5E0(int v, class TZoneMapData* grid);
     int Nearest_55F700(int x, int y);
     int Near_55F850(int x, int y, int v);
-    int Add_55F9B0(void* obj);
-    int Add_55FA40(int id, short type, short cls, unsigned char x, unsigned char y,
+    PTRINT Add_55F9B0(void* obj);
+    PTRINT Add_55FA40(int id, short type, short cls, unsigned char x, unsigned char y,
                    unsigned char z, char player, short hp, int a9, char a10, float a11,
                    float a12, float a13, void* obj);
     int NoteObject_55FF90(Obj55FA40* o, int flag);
@@ -454,7 +455,7 @@ public:
     Rec55FA40* Find_55F970(int id);
     int Land_565E30(XY55FA40 at, int* out, int id, int r, int unit, int target);
     void RefreshNearest_566E60(int k);
-    void Nop_408650(int v);      // 0x408650: COMDAT-folded empty `ret 4`
+    void Nop_408650(PTRINT v);      // 0x408650: COMDAT-folded empty `ret 4`
     int Clamp_564E20(int* pt);
     int Near_564EA0(int* a, int* b, int mode);
     int Dir_564EF0(int* a, int* b);

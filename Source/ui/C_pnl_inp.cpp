@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_pnl_inp.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -138,14 +139,14 @@ void TTextPanel::M_4BD680(int v)
 // 0x4BD6A0 (pnl_txt) — get the +0x20 area's DC (0x6538D4), select the +0x108 font,
 // run the 0x4BCBC0 row draw with six arguments, then restore and release.
 MATCH_FUNC(0x4BD6A0)
-int TTextPanel::GetTextRect_4BD6A0(int a1)
+int TTextPanel::GetTextRect_4BD6A0(PTRINT a1)
 {
     void* found = ((T4BD6A0Registry*)render_area_20)->GetDC_45FE50("pnl_txt::get_text_rect");
     if (found != 0)
     {
         int (__stdcall *fn)(void*, int) = g_iat_SelectObject_61C038;
         int saved = fn(found, font_108);
-        MeasureRow_4BCBC0((int)found, 0, 0, (void*)a1, 0, 0);
+        MeasureRow_4BCBC0((PTRINT)found, 0, 0, (void*)a1, 0, 0);
         fn(found, saved);
         render_area_20->ReleaseDC_45FEA0("pnl_txt::get_text_rect");
         return 1;

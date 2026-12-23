@@ -3,6 +3,7 @@
 // TPanel. Overrides of base slots are plain address-named members
 // (slot 8: 0x4B3690, slot 28: 0x4B4520). 0x4378C0 is a plain static entry.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -16,7 +17,7 @@ public:
     char* text_100;              // +0x100 text buffer
     int textLen_104;                // +0x104 text length
     int field_108;                // +0x108
-    int stock_object_10C;                // +0x10C
+    PTRINT stock_object_10C;                // +0x10C
     char pad_110[0x114 - 0x110];
     int field_114[6];             // +0x114..+0x12C
     int editStyle_12c;                // +0x12C edit style (7 = multi-line)
@@ -45,15 +46,15 @@ public:
     void ImmGetDefaultIMEWnd_5ED9FA();
     void SetActive_4B32F0(int a1);
     void Focus_4B3330(int on);   // 0x4B3330 slot +0xD0 override (focus)
-    int HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4);
-    int WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam);   // edit subclass proc
+    PTRINT HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4);
+    int WndProc_4B3950(void* hwnd, unsigned int msg, PTRINT wparam, unsigned int lparam);   // edit subclass proc
     int Split_4A1C10(int wparam, unsigned int lparam, int* pt, int* a4, int* a5);
     void ReadWindowText_4B3220();
     char* GetText_4B32E0();       // 0x4B32E0 current text
     int GetImeOpenStatus_4B4550();               // 0x4B4550 (body named C_cluster_4B4550::GetImeOpenStatus_4B4550)
     char* GetTrimmed_4B4400(char* out, int n);
     void SyncFocus_4B44F0();
-    int FilterChar_4B3DB0(int ch);
+    int FilterChar_4B3DB0(PTRINT ch);
     TEditPanel* Init_4B2D50();
     void SetText_4B3160(char* text);    // set text 0x4B3160
     int Setup_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,

@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt628F04.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
@@ -10,7 +11,7 @@ public:
 };
 
 // 0x53DA60 — helper call then three-argument call on the subobject at +0x40.
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 
 // 0x548810 — helper then appends at +0x40 (size 1) and +0x44 (size 4).
@@ -63,7 +64,7 @@ public:
 };
 class T5485A0Action {
 public:
-    T5485A0Action(int unit, int a2);
+    T5485A0Action(PTRINT unit, int a2);
     T5485A0Action(int file, int unit, int a3);
     ~T5485A0Action();
     virtual void V0();
@@ -91,7 +92,7 @@ public:
 #ifndef MATCHED_NATIVE
 class C_vt628F04_548640 : public T5485A0Action {
 public:
-    C_vt628F04_548640(int unit, int target, T5485A0Obj* obj);
+    C_vt628F04_548640(PTRINT unit, int target, T5485A0Obj* obj);
 };
 #endif
 // 0x548720 — dtor: release the resource claim at +0x44, then the base
@@ -107,7 +108,7 @@ public:
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;                // data file version
 extern void __cdecl sub_4BE980(int file, void* buf, int len);
-class T548790Base { public: int Load_409660(int file, int unit); };
+class T548790Base { public: int Load_409660(int file, PTRINT unit); };
 #endif
 
 // 0x548870 — vtable +0x5C: release the resource claim (+0x44), store the
@@ -154,13 +155,13 @@ public:
 };
 class T548870Move {
 public:
-    T548870Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, int a4);
+    T548870Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T548870Move3 {
 public:
-    T548870Move3(RGE_Action_Object* unit, float x, float y, float z, float range, int a6);
+    T548870Move3(RGE_Action_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -233,7 +234,7 @@ TRIBE_Action_Repair* TRIBE_Action_Repair::D_548620(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548640)
-C_vt628F04_548640::C_vt628F04_548640(int unit, int target, T5485A0Obj* obj)
+C_vt628F04_548640::C_vt628F04_548640(PTRINT unit, int target, T5485A0Obj* obj)
     : T5485A0Action(unit, 1)
 {
     target_30 = target;
@@ -251,7 +252,7 @@ C_vt628F04_548640::C_vt628F04_548640(int unit, int target, T5485A0Obj* obj)
 #endif
 
 MATCH_FUNC(0x5486D0)
-TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(int a1, int a2, float a3, float a4, float a5)
+TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(int a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -330,7 +331,7 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
         actor_08->SetGraphic_52A380(((T548870Obj*)actor_08)->master_08->task_18);
         return;
     case 11: {
-        T548870Move3* a = new T548870Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
+        T548870Move3* a = new T548870Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((PTRINT)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -345,7 +346,7 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
             targetY_24 = ((T548870Obj*)target_10)->y_3c;
             targetZ_28 = target_10->world_z_40;
         }
-        T548870Move* a = new T548870Move(actor_08, ((RGE_Action_Object*)target_10), ((T548870Obj*)actor_08)->master_08->range_134, ((int)task_30->moveGfx_34));
+        T548870Move* a = new T548870Move(actor_08, ((RGE_Action_Object*)target_10), ((T548870Obj*)actor_08)->master_08->range_134, ((PTRINT)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -371,10 +372,10 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
         targetX_20 = target_10->world_x_38;
         targetY_24 = ((T548870Obj*)target_10)->y_3c;
         targetZ_28 = target_10->world_z_40;
-        actor_08->SetGraphic_52A380(((int)task_30->moveGfx_34));
+        actor_08->SetGraphic_52A380(((PTRINT)task_30->moveGfx_34));
         return;
     case 7:
-        actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
+        actor_08->SetGraphic_52A380(((PTRINT)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (!counted_user_44) {

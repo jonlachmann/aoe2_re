@@ -2,6 +2,7 @@
 // This TU carries the single byte-verified array/flag reset; the method lives
 // at sim address 0x5C53B0.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -38,5 +39,5 @@ public:
     void Hook_4B9F70();
     C_cluster_443970* Ctor_4B5950();
     void Reset_5C53B0();
-    int Ctor_4B9E20();
+    PTRINT Ctor_4B9E20();
 };

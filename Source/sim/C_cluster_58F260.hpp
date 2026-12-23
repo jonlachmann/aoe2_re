@@ -4,6 +4,7 @@
 // This module was built without optimisation (ebp frames, `this` spilled to
 // the stack), so its TU compiles with optimisation off.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -38,7 +39,7 @@ class C_cluster_58F260_Sink {
 public:
     virtual void v00();
     virtual void v04();
-    virtual void Put_08(short id, int a);   // +0x08
+    virtual void Put_08(short id, PTRINT a);   // +0x08
 };
 struct C_cluster_58F260_Owner {
     char pad_00[0x58];
@@ -53,7 +54,7 @@ public:
     C_cluster_58F260* Load_58F260(int fd, C_cluster_58F260_Owner* owner);
     C_cluster_58F260* LoadText_58F65D(char* path);
     void Free_58FA2F();
-    bool Forward_58FAA3(short i, int a);
+    bool Forward_58FAA3(short i, PTRINT a);
     void Save_58FB0F(int fd);
     // Record accessors read by the tech-tree wrappers 0x591AD5/0x591B0E/
     // 0x591B47/0x591B80 (valid indexes include i == count_4).

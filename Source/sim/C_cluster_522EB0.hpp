@@ -6,6 +6,7 @@
 // .cpp, sim/C_cluster_522E90.cpp), C_cluster_522E90 and the derived half of
 // C_cluster_522CD0. (engine-late V5D_Clip / RGE_View ViewList remain views.)
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/C_cluster_522D20.hpp"
@@ -40,9 +41,9 @@ public:
     ~TClipSpan();                                // 0x522F90
     void Free_522F90();                                    // 0x522F90 same body, named
     int FreeSpans_522E30(T5230F0Span* first, T5230F0Span* last); // 0x522E30 free a chain to the pool
-    void SetRect_522FF0(int l, int t, int r, int b);    // 0x522FF0
+    void SetRect_522FF0(int l, PTRINT t, int r, PTRINT b);    // 0x522FF0
     void Begin_523060();                                // 0x523060
-    void ClipSpan_5230F0(int x0, int x1, int y);        // 0x5230F0
+    void ClipSpan_5230F0(int x0, int x1, PTRINT y);        // 0x5230F0
     void AddShape_5234B0(int off, T5234B0Shape* s, int dx, int dy, int mirror); // 0x5234B0
     void AddLine_5235A0(int x0, int y0, int x1, int y1); // 0x5235A0
     void AddRuns_523700(unsigned char* p, int dx, int dy);   // 0x523700

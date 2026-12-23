@@ -12,7 +12,7 @@
 // 0x51EAE0 — dispose a 0x51Exx state object: conditional release of +0x0C,
 // a possible 0x4BE6D0 transfer, then per-index 0x51FA10 resets over +0x18 and
 // the +0x08 buffer release.
-extern void __cdecl sub_4BE6D0(int a1, int a2);
+extern void __cdecl sub_4BE6D0(PTRINT a1, int a2);
 #include "ui/tshape_tshape_51E7F0_shared.hpp"   // TShpRow51E, TShapeComment51E, TSpan51F
 // The draw-area object 0x51EFF0 clips against (+0xC0 surface, +0xCC/+0xD0
 // clip descriptors).
@@ -87,7 +87,7 @@ void TShape::Dtor_51EAE0()
         if (malloced_00 == 1)
             free_5F90B0(slp_0c);
         if (malloced_00 == 0)
-            sub_4BE6D0((int)slp_0c, size_04);
+            sub_4BE6D0((PTRINT)slp_0c, size_04);
     }
     if (frame_buf_08)
     {
@@ -306,9 +306,9 @@ extern int __cdecl sub_6198E0();
 extern void __cdecl sub_619780(int a1, int a2, int a3, int a4);
 extern void __cdecl sub_619820(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7);
 extern void __cdecl sub_6199C0(PTRINT a1);
-extern void __cdecl sub_619BC0(void* data, int x, int y, int w, int h, int a6, int a7, int a8);
+extern void __cdecl sub_619BC0(void* data, int x, PTRINT y, int w, int h, int a6, int a7, int a8);
 MATCH_FUNC(0x51EFF0)
-char TShape::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, PTRINT color)
+char TShape::Draw_51EFF0(TDrawArea* draw_area, int x, PTRINT y, int frame, PTRINT color)
 {
     TDrawArea* area = draw_area;
     char restore = 0;

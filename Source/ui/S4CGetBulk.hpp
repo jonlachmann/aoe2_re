@@ -2,6 +2,7 @@
 // two owned strings at +0x1050/+0x1054 and four inline path buffers at
 // +0x156c/+0x164c/+0x172c/+0x180c (proven by the 4CE680..4CE6D0 getters).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -68,8 +69,8 @@ public:
     int GetStrId_4CFA60(int which);
     void Close_4CFB00();
     void Save_4CFB70();
-    int Get_4CE680();
-    int Get_4CE690();
+    PTRINT Get_4CE680();
+    PTRINT Get_4CE690();
     char* Get_4CE6A0();
     char* Get_4CE6B0();
     char* Get_4CE6C0();

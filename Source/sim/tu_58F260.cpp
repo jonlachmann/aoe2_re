@@ -13,6 +13,7 @@
 // built without optimisation (ebp frames, `this` spilled to the stack), so the
 // TU compiles with optimisation off. Its authoritative header is
 // Source/sim/C_cluster_58F260.hpp.
+#include "ptrint.h"
 #include "sim/C_cluster_58F260.hpp"
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
@@ -27,7 +28,7 @@ extern "C" unsigned int __cdecl strlen(const char* s);
 
 // 0x58FB0F — write the table in the 0x58F260 layout (name last, with its
 // length + 1 as a short).
-void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 // ---- from Source/sim/C_vt62B5A0.cpp
 #include "C_vt62B5A0.hpp"
@@ -40,7 +41,7 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern float g_flt_100_61d990;          // 0.0f
 #include "globals.hpp"
 extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 
@@ -371,7 +372,7 @@ void C_cluster_58F260::Free_58FA2F()
 // 0x58FAA3 — range-check record i and forward its id (+0x28, if set) to the
 // owner's +0x58 sink (slot +0x08).
 MATCH_FUNC(0x58FAA3)
-bool C_cluster_58F260::Forward_58FAA3(short i, int a)
+bool C_cluster_58F260::Forward_58FAA3(short i, PTRINT a)
 {
 #ifndef MATCHED_NATIVE
     if (i < 0 || i > count_4)
@@ -660,7 +661,7 @@ char TB5Tech::Research_5904DD(short idx)
         ((short*)(table_00 + (idx << 4)))[2] > -1)
     {
         ((short*)(table_00 + (idx << 4)))[2] = 3;
-        src_08->Forward_58FAA3(idx, (int)field_0c);
+        src_08->Forward_58FAA3(idx, (PTRINT)field_0c);
         Sweep_591290();
         if (idx < src_08->count_4)
         {

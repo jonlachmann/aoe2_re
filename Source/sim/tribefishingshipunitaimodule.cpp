@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt62A460.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_cluster_411D20.hpp"
@@ -6,7 +7,7 @@
 #ifndef MATCHED_NATIVE
 class C_vt62A460_587300 : public C_cluster_411D20 {
 public:
-    C_vt62A460_587300(int a, int b);
+    C_vt62A460_587300(PTRINT a, int b);
     virtual void vslot_00();
 };
 
@@ -16,7 +17,7 @@ public:
 #ifndef MATCHED_NATIVE
 // 0x587300 — TribeFishingShipUnitAIModule constructor: 13-entry type table.
 MATCH_FUNC(0x587300)
-C_vt62A460_587300::C_vt62A460_587300(int a, int b) : C_cluster_411D20(a, b)
+C_vt62A460_587300::C_vt62A460_587300(PTRINT a, int b) : C_cluster_411D20(a, b)
 {
     count_164 = 0xd;
     types_160 = new int[0xd];

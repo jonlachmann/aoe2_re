@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt628528.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -12,10 +13,10 @@ class T540C10Unit { public: char pad_00[0xc]; T540C10Owner* owner_0c; };
 class T540C10Action {
 public:
     T540C10Action(int file, int unit, int a3);
-    T540C10Action(int unit, int a2);
+    T540C10Action(PTRINT unit, int a2);
     ~T540C10Action();
     virtual void V0();
-    void Hook_409AD0(int target);
+    void Hook_409AD0(PTRINT target);
     short code_04;                // +0x04
     short pad_06;
     T540C10Unit* unit_08;         // +0x08
@@ -56,7 +57,7 @@ C_vt628528_540CA0::C_vt628528_540CA0(int unit, int type, int target)
 // 0x540D30 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628528f;
 MATCH_FUNC(0x540D30)
-TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(int a1, int a2, float a3, float a4, float a5)
+TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(int a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -65,14 +66,14 @@ TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(int a1, int a2, floa
     this->actionType_04 = 0x6c;
     this->targetY_24 = a4;
     this->targetZ_28 = a5;
-    this->seen_40 = (char*)calloc_5F8FF0(*(short*)((char*)((int)this->actor_08->owner_0c->world_8c) + 0x48), 1);
+    this->seen_40 = (char*)calloc_5F8FF0(*(short*)((char*)((PTRINT)this->actor_08->owner_0c->world_8c) + 0x48), 1);
     return this;
 }
 
 // 0x540D90 — vtable +0x14 save: base 0x4098D0, then the per-player flags.
 #ifndef MATCHED_NATIVE
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 MATCH_FUNC(0x540D90)
 void TRIBE_Action_Discovery::Save_540D90(int file)
 {

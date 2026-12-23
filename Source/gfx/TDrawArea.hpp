@@ -17,16 +17,16 @@ public:
     void* Wnd_4;            // 0x04  copy of the draw system's +0x04
     unsigned char* Bits;      // 0x08
     int* BitmapInfo_C;             // 0x0C  descriptor block ([blk+4] gets the pitch)
-    int Bitmap_10;             // 0x10
-    int OldBitmap_14;             // 0x14
+    PTRINT Bitmap_10;             // 0x10
+    PTRINT OldBitmap_14;             // 0x14
     int Width;                // 0x18
     int Height;               // 0x1C
     int Pitch;                // 0x20
     int Orientation;          // 0x24  1 = top-down rows, else bottom-up
     int ClipLeft;             // 0x28
-    int ClipTop;              // 0x2C
+    PTRINT ClipTop;              // 0x2C
     int ClipRight;            // 0x30
-    int ClipBottom;           // 0x34
+    PTRINT ClipBottom;           // 0x34
     void* DC_38;             // 0x38  cached DC, for a GDI draw area (type 1)
     DDObj* Surface_3C;          // 0x3C  DirectDraw surface (back buffer)
     char SurfDesc_40[0x50 - 0x40];  // 0x40  DDSURFACEDESC (0x6C bytes) filled by Lock
@@ -42,7 +42,7 @@ public:
     unsigned char** RowPtrs_BC;            // 0xBC  cached row-pointer array (Height entries)
     PTRINT* CurRowPtrs_C0;            // 0xC0  copy of the active row-pointer array
     PTRINT* RotRowPtrs_C4;            // 0xC4  rotated row-pointer array
-    int field_C8;             // 0xC8  value from Set_461B40
+    PTRINT field_C8;             // 0xC8  value from Set_461B40
     TClipSpan* ClipSpans_CC;      // 0xCC  clip-span builder (see SetClipBounds_460740)
     TClipSpan* CurClipSpans_D0;      // 0xD0  copy of ClipSpans_CC
     int LastDx_D4;             // 0xD4  last dx
@@ -73,15 +73,15 @@ public:
     void BuildRowPtrs_460490();
     void SetMode_460EC0(int mode, unsigned char flag);
     void SetClipRect_460660(const int* rect);
-    void SetClipBounds_460740(int left, int top, int right, int bottom);
+    void SetClipBounds_460740(int left, PTRINT top, int right, PTRINT bottom);
     void Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int yoff);
     // `who` is the caller's debug tag (a "class::method" string)
-    int Lock_45FD90(const char* who, int flags);
+    PTRINT Lock_45FD90(const char* who, int flags);
     void CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpan** spans);
-    int GetDC_45FE50(const char* who);
+    PTRINT GetDC_45FE50(const char* who);
     void Unlock_45FE10(const char* who);
     void ReleaseDC_45FEA0(const char* who);
-    void Set_461B40(int v);
+    void Set_461B40(PTRINT v);
     void CopyPalette_461C70(int* dest);
     void SetPalette_461CA0(char* pal);
 
@@ -91,11 +91,11 @@ public:
     void SetPixel_460F20(int x, int y, unsigned char color);
     unsigned char* GetPixelPtr_460F80(int x, int y);
     void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
-    void SpanLine_4611D0(int x0, int y0, int x1, int y1, unsigned char color);
-    void HLine_461370(int x, int y, int len, unsigned char color);
-    void VLine_461400(int x, int y, int len, unsigned char color);
-    void FillRect_461490(int x0, int y0, int x1, int y1, unsigned char color);
-    void RemapRect_461B50(int left, int top, int right, int bottom);
+    void SpanLine_4611D0(PTRINT x0, PTRINT y0, PTRINT x1, PTRINT y1, unsigned char color);
+    void HLine_461370(PTRINT x, PTRINT y, PTRINT len, unsigned char color);
+    void VLine_461400(PTRINT x, PTRINT y, PTRINT len, unsigned char color);
+    void FillRect_461490(PTRINT x0, PTRINT y0, PTRINT x1, PTRINT y1, unsigned char color);
+    void RemapRect_461B50(int left, PTRINT top, int right, PTRINT bottom);
     void Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans);
     void Bevel4_461640(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1, unsigned char c2, unsigned char c3);
     void Bevel6_461760(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,

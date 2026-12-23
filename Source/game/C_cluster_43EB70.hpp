@@ -4,6 +4,7 @@
 // per-group sizes (+0xAC) and 40-id group rows (+0x14C, 0xA0 bytes each).
 // Clear 0x43EB70/0x43EB80/0x43EB90, accessors 0x43EBB0..0x43EC20.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -22,7 +23,7 @@ public:
 
     void Other_43EB90();
     void Other_43EB80();
-    int Other_43EB70();
+    PTRINT Other_43EB70();
     int Unit_43EBB0(int i);
     int Add_43EBD0(int v);
     int Count_43EC00(int g);

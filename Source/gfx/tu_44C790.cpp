@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt61F71C.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -97,7 +98,7 @@ int C_vt61F71C::Setup_44C870(TPanel* parent, char* pic, int pal, int w, int h, c
     Set_4A39C0(c1, c2);
     SetInt_4A39E0(((S4AGetBulk*)parent_40)->Get_4A3D10());
     button_set_800 = mode;
-    if (!slot_74((int)this, (int)&text_804, text, 3, 3, width_14 - 3, height_18 - bh - 6, 0xb,
+    if (!slot_74((PTRINT)this, (PTRINT)&text_804, text, 3, 3, width_14 - 3, height_18 - bh - 6, 0xb,
                  font, font, 1))
         return 0;
     int n;
@@ -125,7 +126,7 @@ int C_vt61F71C::Setup_44C870(TPanel* parent, char* pic, int pal, int w, int h, c
     int y = height_18 - bh - 7;
     int x = gap;
     for (int i = 0; i < n; i++) {
-        if (!CreateButton_108((int)this, (int)&buttons_808[i], (int)g_str_empty_662BE0, (int)g_str_empty_662BE0, x, y, bw, bh,
+        if (!CreateButton_108((PTRINT)this, (PTRINT)&buttons_808[i], (PTRINT)g_str_empty_662BE0, (PTRINT)g_str_empty_662BE0, x, y, bw, bh,
                      0, 0, 0))
             return 0;
         x += gap + bw;

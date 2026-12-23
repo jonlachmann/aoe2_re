@@ -1,4 +1,5 @@
 // TribeSiegeWeaponUnitAIModule — AI expert-family class (vtable 0x62A7F0, base C_cluster_411D20).
+#include "ptrint.h"
 #include "C_vt62A7F0.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -35,7 +36,7 @@ public:
 // 0x588CF0 — TribeSiegeWeaponUnitAIModule constructor: 39-entry type table, 1 s period; mode
 // 1 except for the 0x48F970 player and classes 0x36/0x33, types 0x117/0x21E.
 MATCH_FUNC(0x588CF0)
-C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(RGE_Action_Object* a, int b) : C_cluster_411D20((int)a, b)
+C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(RGE_Action_Object* a, int b) : C_cluster_411D20((PTRINT)a, b)
 {
     count_164 = 0x27;
     types_160 = new int[0x27];

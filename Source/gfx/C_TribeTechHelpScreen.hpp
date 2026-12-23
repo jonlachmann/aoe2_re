@@ -6,6 +6,7 @@
 // (count +0x7F8) and the row table at +0x804 (count +0x800).
 // Panel base fields (0..0x7F8) are not modelled here.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/C_cluster_5942E0.hpp"
@@ -83,7 +84,7 @@ struct TTechCell {
     char pad_20d[3];
     int ids_210[5];               // +0x210 link ids
     int kinds_224[5];             // +0x224 link kinds
-    int res_238[5];               // +0x238 0x459C90 results
+    PTRINT res_238[5];               // +0x238 0x459C90 results
     int f24c;                     // +0x24C (node-B t270)
     int f250;                     // +0x250 (node-B t39c)
     int f254;                     // +0x254 (node-B t338)
@@ -147,7 +148,7 @@ struct TTechCol {
     char pad_21d[3];
     int ids_220[5];               // +0x220 link ids
     int kinds_234[5];             // +0x234 link kinds
-    int res_248[5];               // +0x248 0x459C90 results
+    PTRINT res_248[5];               // +0x248 0x459C90 results
     int f25c;                     // +0x25C
     int f260;                     // +0x260
     int f264;                     // +0x264
@@ -270,7 +271,7 @@ public:
     int parent_width_db8;                     // +0xDB8 parent width
     int parent_height_dbc;                     // +0xDBC parent height
     int fdc0;                     // +0xDC0 x
-    int fdc4;                     // +0xDC4 y
+    PTRINT fdc4;                     // +0xDC4 y
     int fdc8;                     // +0xDC8
     int fdcc;                     // +0xDCC
     int fdd0;                     // +0xDD0
@@ -291,7 +292,7 @@ public:
     int fe0c;                     // +0xE0C
     float fe10;                   // +0xE10
     float fe14;                   // +0xE14
-    int hovered_item_e18;                     // +0xE18 hovered item
+    PTRINT hovered_item_e18;                     // +0xE18 hovered item
     int fe1c;                     // +0xE1C
     int popup_armed_e20;                     // +0xE20 hover popup armed
     unsigned long time_e24;           // +0xE24 hover start time
@@ -380,8 +381,8 @@ public:
     int color_1d64[13];           // +0x1D64 copies of color_1cf0 entries
     // sizeof == 0x1D98
 
-    int Setup_4B9B60(int a1, int a2, int a3, int a4);   // panel_ez forwarder
-    int Button_4A3D40(TPanel* parent, TButtonPanel** out, int text, int text2, int x, int y,
+    int Setup_4B9B60(PTRINT a1, PTRINT a2, int a3, int a4);   // panel_ez forwarder
+    int Button_4A3D40(TPanel* parent, TButtonPanel** out, int text, int text2, PTRINT x, int y,
                       int w, int h, int a9, int a10, int a11);   // panel_ez 0x4A3D40 (slot +0x108 result)
     int Text_4A4570(TPanel* parent, void* out, int text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);         // panel_ez 0x4A4570 (slot +0x128 result)
@@ -397,11 +398,11 @@ public:
     int Move_4518E0(int x, int y, int a3, int a4);            // 0x4518E0
     int Key_451970(int key, int a2, int alt, int ctrl, int shift);   // 0x451970
     int Notify_451440(TPanel* who, int code, int a3, int a4);   // 0x451440
-    int HitTest_4596A0(int x, int y);
+    PTRINT HitTest_4596A0(int x, int y);
     int M_4598F0(int x, int y);
     int SelectCiv_451DE0();
     void M_459E20(int a1);
-    int M_451DC0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    int M_451DC0(PTRINT a1, PTRINT a2, int a3, int a4, PTRINT a5, int a6, int a7);
     int Rebuild_4520E0();
     int Reset_4521E0();
     int M_4522D0();
@@ -411,13 +412,13 @@ public:
     void SplitLabels_4556E0();
     void M_455930();
     void AlignColumns_455D00();
-    int FindItem_459C90(int id, int kind);
+    PTRINT FindItem_459C90(int id, int kind);
     int SumBoxes_456310(TTechReqList* list);
     int BoxCount_456360(int id);
     void InsertNodeA_4563C0(TTechNodeA* prev, TTechNodeA* node);
     void InsertNodeB_456410(TTechNodeB* prev, TTechNodeB* node);
-    TTechNodeA* BuildBoxes_456470(int a1, int* a2, TTechNodeA* prev, S5953D0Rec* rec, int a5);
-    TTechNodeA* NewNodeA_456540(int a1, int a2, S5953D0Rec* rec, int kind, int a5);
+    TTechNodeA* BuildBoxes_456470(int a1, int* a2, TTechNodeA* prev, S5953D0Rec* rec, PTRINT a5);
+    TTechNodeA* NewNodeA_456540(int a1, int a2, S5953D0Rec* rec, int kind, PTRINT a5);
     TTechNodeB* NewNodeB_456650(int a1, S5953D0Rec* rec, TTechNodeA* parent, int a4);
     int InTable908_456730(int v);
     int InTableB60_456760(int v);

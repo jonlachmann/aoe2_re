@@ -2,6 +2,7 @@
 // Slot array at +0x0C (0x48-byte records), a column x row grid (+0x14/+0x18)
 // and an array of 0x14-byte TFormTable (gfx/C_cluster_465940.cpp) at +0x28.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "app/C_vt61CE24.hpp"   // Vector3, unit objects
@@ -114,7 +115,7 @@ public:
     C_cluster_465B10* Init_465B10();
     void Clear_465B50();
     int Box_466430(TFormGroup* g);
-    int Load_466730(TFormGroup* g, TFormSaved* L, int a3);
+    int Load_466730(TFormGroup* g, TFormSaved* L, PTRINT a3);
     int Build_4668F0(TFormGroup* g);
     int Loose_466B00(TFormGroup* g);
     int Build_466D00(TFormGroup* g, C_cluster_465B10* prev);  // 0x466D00
@@ -124,7 +125,7 @@ public:
     int Find_465BB0(int id);
     int Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int a5, int a6);
     void Refill_4677C0(TFormGroup* g);
-    int Place_467D60(int a1, Matrix3* rot, Vector3* center, int idx, int a5, int a6, int mode);
+    int Place_467D60(PTRINT a1, Matrix3* rot, Vector3* center, int idx, PTRINT a5, PTRINT a6, int mode);
     void MinRange_467EB0();
     void Save_467F70(int fd);
     void Load_468110(int fd);

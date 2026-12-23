@@ -4,15 +4,16 @@
 // victory screen +0x804. 0x4A9F20 (row pitch, S4A9F20 in ui/free_ui.cpp) is a
 // method of the same object.
 #pragma once
+#include "ptrint.h"
 
 class TDrawArea;
 
 class C_cluster_4A9AE0 {
 public:
-    int buffer_00;                 // +0x00 bitmap handle / buffer
-    int bmi_04;                 // +0x04 header + palette (0x428 bytes)
-    int rows_08;                 // +0x08 pixel rows
-    int detail_0c;                 // +0x0C 0x18-byte detail record (0x446090)
+    PTRINT buffer_00;                 // +0x00 bitmap handle / buffer
+    PTRINT bmi_04;                 // +0x04 header + palette (0x428 bytes)
+    PTRINT rows_08;                 // +0x08 pixel rows
+    PTRINT detail_0c;                 // +0x0C 0x18-byte detail record (0x446090)
     int mode_10;                 // +0x10 mode (2 = heap buffer)
     int width_14;                 // +0x14 width
     int height_18;                 // +0x18 height
@@ -24,6 +25,6 @@ public:
     C_cluster_4A9AE0* Init_4A9B30(int a1, int a2);   // load from fd a1
     void Destroy_4A9CA0();                                  // release
     void Save_4A9D00(int fd);
-    void Load_4A9D80(int a1, int a2, int a3, int a4, int a5);
+    void Load_4A9D80(PTRINT a1, int a2, int a3, int a4, int a5);
     void Draw_4A9F30(TDrawArea* dst, int x, int y, int a4, int a5);
 };

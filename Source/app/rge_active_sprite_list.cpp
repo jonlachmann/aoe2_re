@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt61DDB0.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -6,7 +7,7 @@
 
 // 0x41A420 — ctor: vtable 0x61DDB0, empty list, owner v (caller 0x527500).
 MATCH_FUNC(0x41A420)
-RGE_Active_Sprite_List* RGE_Active_Sprite_List::Init_41A420(int v)
+RGE_Active_Sprite_List* RGE_Active_Sprite_List::Init_41A420(PTRINT v)
 {
     *(int*)this = 0x61ddb0;
     list_4 = 0;
@@ -36,7 +37,7 @@ void RGE_Active_Sprite_List::Dtor_41A460()
 // 0x41A480 — load: read a flag byte and hand it to slot +0x30 until that
 // returns 0, then reverse the list (records were prepended).
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 MATCH_FUNC(0x41A480)
 void RGE_Active_Sprite_List::Load_41A480(int fd, int a2)
 {
@@ -167,7 +168,7 @@ void RGE_Active_Sprite_List::Add_41A760(RGE_Sprite* g, unsigned char group, int 
     N41AAC0** link = &list_4;
     N41AAC0* p;
     for (p = list_4; p; p = p->next_8) {
-        if (p->obj_0->id_04 == (int)g) {
+        if (p->obj_0->id_04 == (PTRINT)g) {
             p->count_6++;
             return;
         }
@@ -180,7 +181,7 @@ void RGE_Active_Sprite_List::Add_41A760(RGE_Sprite* g, unsigned char group, int 
         p = p->next_8;
     }
     N41AAC0* node = (N41AAC0*)calloc_5F8FF0(0xc, 1);
-    node->obj_0 = ((T41AAC0*)g->MakeSprite_526710((int)object_8, a5));
+    node->obj_0 = ((T41AAC0*)g->MakeSprite_526710((PTRINT)object_8, a5));
     node->obj_0->Init_04(a3, a4);
     node->group_4 = group;
     node->next_8 = *link;
@@ -191,7 +192,7 @@ void RGE_Active_Sprite_List::Add_41A760(RGE_Sprite* g, unsigned char group, int 
 // Drop one reference to the sprite with key `id`; the last one unlinks and
 // deletes it.
 MATCH_FUNC(0x41A820)
-void RGE_Active_Sprite_List::Remove_41A820(int id)
+void RGE_Active_Sprite_List::Remove_41A820(PTRINT id)
 {
     N41AAC0** link = &list_4;
     for (N41AAC0* n = *link; n; n = n->next_8) {
@@ -247,7 +248,7 @@ void RGE_Active_Sprite_List::Draw_41A910(short facing, short x, short y, short a
                 continue;
             skip = 0;
         }
-        n->obj_0->Draw_10(facing, x, y, a4, a5, a6, a7, (int)object_8);
+        n->obj_0->Draw_10(facing, x, y, a4, a5, a6, a7, (PTRINT)object_8);
         if ((n->flags_5 & 2) == 2) {
             skip = 1;
             group = n->group_4;
@@ -259,7 +260,7 @@ MATCH_FUNC(0x41A9A0)
 void RGE_Active_Sprite_List::M_41A9A0(int a1, short x, short y, int a4, int a5)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
-        n->obj_0->Vt_14(a1, x, y, a4, a5, (int)object_8);
+        n->obj_0->Vt_14(a1, x, y, a4, a5, (PTRINT)object_8);
 }
 
 MATCH_FUNC(0x41A9F0)
@@ -300,7 +301,7 @@ void RGE_Active_Sprite_List::M_41AAC0(int arg, int unused1, int unused2)
 {
     (void)unused1; (void)unused2;
     for (N41AAC0* n = list_4; n; n = n->next_8)
-        n->obj_0->Vat_28(arg, (int)object_8);
+        n->obj_0->Vat_28(arg, (PTRINT)object_8);
 }
 
 MATCH_FUNC(0x41AAF0)

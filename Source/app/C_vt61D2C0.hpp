@@ -5,6 +5,7 @@
 // 0x68 bytes) and RGE_Action_Guard (0x40) derive from it here. The virtual slots are named after the
 // bodies the source has (several after the move-to override that defines them).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -22,8 +23,8 @@ class RGE_Action {
 public:
     virtual RGE_Action* Delete_00(int flags);  // slot +0x00 scalar deleting dtor (0x4095E0)
     virtual int Init_4097C0(RGE_Action_Object* a1);  // slot +0x04
-    virtual int Load_409660(int fd, int a2);   // slot +0x08 (0x409660)
-    virtual RGE_Action_List* MakeActionList_409810(int a1);  // slot +0x0C
+    virtual int Load_409660(int fd, PTRINT a2);   // slot +0x08 (0x409660)
+    virtual RGE_Action_List* MakeActionList_409810(PTRINT a1);  // slot +0x0C
     virtual void Vt_4();
     virtual void Vt_5();
     virtual short Type_18();   // slot +0x18 (0x409A00: the +0x04 action type)
@@ -81,6 +82,6 @@ public:
     float TargetZ_409E00();
     void StateName_409CC0(char* buf);
     RGE_Action* Init_4095A0(int a1, int a2, int a3);   // 0x4095A0 base-action load ctor body (vptr 0x61D2C0)
-    RGE_Action* Init_409600(int a1, int a2);           // 0x409600 base-action ctor body (vptr 0x61D2C0)
+    RGE_Action* Init_409600(PTRINT a1, int a2);           // 0x409600 base-action ctor body (vptr 0x61D2C0)
     RGE_Action* D_4095E0(int flags);   // 0x4095E0 scalar deleting dtor (slot 0)
 };

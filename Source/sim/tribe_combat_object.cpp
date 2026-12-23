@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61CE24.cpp, Source/sim/C_vt627428.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt627428.cpp
+#include "ptrint.h"
 #include "C_vt627428.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_vt6213C0.hpp"
@@ -207,7 +208,7 @@ public:
 #define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 
 #include "game/Map531550.hpp"   // Map531550
-extern void __cdecl sub_5CF9B0(int* x0, int* y0, int* x1, int* y1, int minx, int miny, int maxx, int maxy);
+extern void __cdecl sub_5CF9B0(int* x0, PTRINT* y0, int* x1, PTRINT* y1, int minx, int miny, int maxx, PTRINT maxy);
 extern double g_dbl_0_001_61deb0;  // 0.001
 
 // 0x534E10 — vtable +0x??; ...
@@ -223,7 +224,7 @@ public:
 class V78I534E10 {
 public:
     VS10_627428(a) VS10_627428(b) VS10_627428(c)
-    virtual void V78(int a1, int a2, int a3, void* a4, int a5, int a6);  // +0x78
+    virtual void V78(int a1, PTRINT a2, int a3, void* a4, int a5, int a6);  // +0x78
 };
 
 // 0x534580 — change owner (TRIBE_Combat_Object slot +0x4C): recolour the attached
@@ -305,7 +306,7 @@ class Load6C533170 { public: virtual void v0(); virtual void v1(); virtual void 
 
 // 0x533570 — save (TRIBE_Combat_Object slot +0x30): base 0x434B20, then the +0x170..
 // state; the +0x195 own-master flag saves the master, +0x6C AI saves itself.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
 class SaveV08 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void Save(int fd); };
 class SaveV6C { public: virtual void v0(); virtual void Save(int fd); };
 
@@ -525,7 +526,7 @@ struct M5377F0 { char pad_00[0x1b0]; unsigned char kind_1b0; };
 class T537CD0Acts {
 public:
     void Clear_4058C0();
-    void Prepend_405F00(int a1);
+    void Prepend_405F00(PTRINT a1);
 };
 class T54C740 {
 public:
@@ -1481,7 +1482,7 @@ void TRIBE_Building_Object::SetState_533B00(unsigned char state)
             sprite_list_18->Remove_41A820(snd);
         if (sprite_list_18) {
             for (int i = 0; i < master_08->damage_graphic_count_9b; i++)
-                sprite_list_18->Remove_41A820(((int)(void*)master_08->damage_graphics_9c[i].graphic_00));
+                sprite_list_18->Remove_41A820(((PTRINT)(void*)master_08->damage_graphics_9c[i].graphic_00));
         }
         hp_30 = 0.0f;
         if (master_08->cls_16 == 0x2b) {
@@ -1601,7 +1602,7 @@ void TRIBE_Building_Object::Damage_533FF0(int a1, int a2, float a3, Owner531120*
             if (att->master_08->type_04 == 0x46 && att->M_537770())
                 dmg = dmg * 4.0f;
             M533FF0* m = (M533FF0*)master_08;
-            ((Vt531120*)att)->V78(m->field_128, m->field_12c, dmg, owner_0C, (int)this, 1);
+            ((Vt531120*)att)->V78(m->field_128, m->field_12c, dmg, owner_0C, (PTRINT)this, 1);
             if (att->hp_30 <= 1.0)
                 a3 = 0.0f;
         }
@@ -1920,7 +1921,7 @@ char TRIBE_Building_Object::HitTarget_534E10(TRIBE_Building_Object* a1, int a2, 
             void* own = owner_0C;
             TRIBE_Master_Building_Object* g = (TRIBE_Master_Building_Object*)master_08;
             float r = f * a6;
-            ((V78I534E10*)a1)->V78(g->attack_count_128, ((int)(TMasterAttack*)g->attacks_12c), *(int*)&r, own, a2, 1);
+            ((V78I534E10*)a1)->V78(g->attack_count_128, ((PTRINT)(TMasterAttack*)g->attacks_12c), *(int*)&r, own, a2, 1);
         }
         return true;
     }
@@ -2111,7 +2112,7 @@ int TRIBE_Building_Object::OrderHunt_5354D0(int id, int a2)
     TKey545850* r = ((Vt531120*)this)->V_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, -1);
     if (!r)
         return 0;
-    T543310* task = new T543310((int)this, r, (int)target);
+    T543310* task = new T543310((PTRINT)this, r, (PTRINT)target);
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
@@ -2135,7 +2136,7 @@ int TRIBE_Building_Object::OrderConvert_535660(int id, int a2)
     TKey545850* r = ((Vt531120*)this)->V_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, -1);
     if (!r)
         return 0;
-    T53F470* task = new T53F470((int)this, r, (int)target);
+    T53F470* task = new T53F470((PTRINT)this, r, (PTRINT)target);
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
@@ -2159,7 +2160,7 @@ int TRIBE_Building_Object::OrderHeal_5357F0(int id, int a2)
     TKey545850* r = ((Vt531120*)this)->V_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, -1);
     if (!r)
         return 0;
-    T542A80* task = new T542A80((int)this, r, (int)target);
+    T542A80* task = new T542A80((PTRINT)this, r, (PTRINT)target);
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
@@ -2187,7 +2188,7 @@ int TRIBE_Building_Object::OrderRepair_535980(int id, int a2)
     TKey545850* r = ((Vt531120*)this)->V_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, 0x6a);
     if (!r)
         return 0;
-    T548640* task = new T548640((int)this, r, (int)target);
+    T548640* task = new T548640((PTRINT)this, r, (PTRINT)target);
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
@@ -2211,7 +2212,7 @@ int TRIBE_Building_Object::OrderBuild_535B50(int id, int a2)
     TKey545850* r = ((Vt531120*)this)->V_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, -1);
     if (!r)
         return 0;
-    T53D900* task = new T53D900((int)this, r, (int)target);
+    T53D900* task = new T53D900((PTRINT)this, r, (PTRINT)target);
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
@@ -2235,7 +2236,7 @@ int TRIBE_Building_Object::OrderTrade_535CE0(int id, int a2)
     TKey545850* r = ((Vt531120*)this)->V_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, -1);
     if (!r)
         return 0;
-    T54B0F0* task = new T54B0F0((int)this, r, (int)target);
+    T54B0F0* task = new T54B0F0((PTRINT)this, r, (PTRINT)target);
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
@@ -2287,39 +2288,39 @@ void TRIBE_Building_Object::MakeAI_535EE0()
     if (cls == 0x36 || cls == 0x33 || m->id_10 == 0x23 || m->id_10 == 0x1a6 || m->id_10 == 0x224 ||
         m->id_10 == 0x118 || m->id_10 == 0x226 || m->id_10 == 0x24c || m->id_10 == 0x24 ||
         m->id_10 == 0x117 || m->id_10 == 0x21e) {
-        ai_int_6c = (int)new C_vt62A7F0_588CF0((RGE_Action_Object*)this, 10);
+        ai_int_6c = (PTRINT)new C_vt62A7F0_588CF0((RGE_Action_Object*)this, 10);
     } else {
         switch (cls) {
         case 1:
-            ai_int_6c = (int)new C_vt62A628_588330((int)this, 5);
+            ai_int_6c = (PTRINT)new C_vt62A628_588330((PTRINT)this, 5);
             break;
         case 4:
-            ai_int_6c = (int)new C_vt62A0C0_584C90((int)this, 10);
+            ai_int_6c = (PTRINT)new C_vt62A0C0_584C90((PTRINT)this, 10);
             break;
         case 0x12:
         case 0x2b:
         case 0x35:
-            ai_int_6c = (int)new C_vt62A1AC_585DE0((int)this, 10);
+            ai_int_6c = (PTRINT)new C_vt62A1AC_585DE0((PTRINT)this, 10);
             break;
         case 9:
         case 0x3b:
-            ai_int_6c = (int)new C_vt629E10_583FA0(this, 10);
+            ai_int_6c = (PTRINT)new C_vt629E10_583FA0(this, 10);
             break;
         case 0xa:
             if (m->id_10 == 0x30)
-                ai_int_6c = (int)new C_vt629EF4_584580(this, 10);
+                ai_int_6c = (PTRINT)new C_vt629EF4_584580(this, 10);
             else
-                ai_int_6c = (int)new C_vt629FD8_584870((int)this, 10);
+                ai_int_6c = (PTRINT)new C_vt629FD8_584870((PTRINT)this, 10);
             break;
         case 0x15:
-            ai_int_6c = (int)new C_vt62A460_587300((int)this, 10);
+            ai_int_6c = (PTRINT)new C_vt62A460_587300((PTRINT)this, 10);
             break;
         case 2:
         case 0x13:
-            ai_int_6c = (int)new C_vt62A298_586A00((int)this, 10);
+            ai_int_6c = (PTRINT)new C_vt62A298_586A00((PTRINT)this, 10);
             break;
         case 0x14:
-            ai_int_6c = (int)new C_vt62A37C_586FC0((int)this, 10);
+            ai_int_6c = (PTRINT)new C_vt62A37C_586FC0((PTRINT)this, 10);
             break;
         case 3:
         case 0x1b:
@@ -2328,15 +2329,15 @@ void TRIBE_Building_Object::MakeAI_535EE0()
         case 0x33:
         case 0x34:
             if (cls == 0x34 || m->secondary_projectile_1a8 >= 0)
-                ai_int_6c = (int)new C_vt62A70C_5888D0((int)this, 10);
+                ai_int_6c = (PTRINT)new C_vt62A70C_5888D0((PTRINT)this, 10);
             else
-                ai_int_6c = (int)new C_vt62A8D8_589520((int)this, 10);
+                ai_int_6c = (PTRINT)new C_vt62A8D8_589520((PTRINT)this, 10);
             break;
         case 5: case 7: case 8: case 0xb: case 0xe: case 0xf: case 0x10:
         case 0x1d: case 0x1e: case 0x1f: case 0x20: case 0x21: case 0x22: case 0x3a:
             break;
         default:
-            ai_int_6c = (int)new C_vt62A544_5876D0((T62A544Unit*)this, 10);
+            ai_int_6c = (PTRINT)new C_vt62A544_5876D0((T62A544Unit*)this, 10);
             break;
         }
     }
@@ -2953,7 +2954,7 @@ MATCH_FUNC(0x537710)
 void TRIBE_Building_Object::SetGraphic_537710(int a1)
 {
 #ifndef MATCHED_NATIVE
-    if (((int)this->sprite_10) == a1)
+    if (((PTRINT)this->sprite_10) == a1)
         return;
     if (overlayShown_19D) {
         int idx = ((S537710Master*)master_08)->f1ac;
@@ -3029,7 +3030,7 @@ void TRIBE_Building_Object::Order_537880(void* a1, float a2, float a3, float a4,
             return;
         }
         if (master_08->cls_16 == 0x33 && r != 0) {
-            T54C060* p = new T54C060((int)this, (int)t,
+            T54C060* p = new T54C060((PTRINT)this, (PTRINT)t,
                 *(int*)&world_x_38, *(int*)&world_y_3c, -1);
             if (p)
                 this->SetAction_408850(p);
@@ -3148,7 +3149,7 @@ void TRIBE_Building_Object::Transform_537CD0(int a1)
     acts_130->Clear_4058C0();
     T54C740* n = new T54C740(this, a1);
     if (n)
-        ((T537CD0Acts*)acts_130)->Prepend_405F00((int)n);
+        ((T537CD0Acts*)acts_130)->Prepend_405F00((PTRINT)n);
 }
 
 MATCH_FUNC(0x537D50)
@@ -3204,7 +3205,7 @@ int TRIBE_Building_Object::Task_537DE0(int id, int a2)
     TKey545850* r = ((Vt531120*)this)->V_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, -1);
     if (!r)
         return 0;
-    T549350* task = new T549350((int)this, r, (int)target);
+    T549350* task = new T549350((PTRINT)this, r, (PTRINT)target);
     if (!task)
         return 0;
     acts_130->Clear_4058C0();
@@ -3334,7 +3335,7 @@ int TRIBE_Building_Object::UseUnit_5382B0(int id, int a2)
                         return 0;
                     }
                 } else if (master_08->cls_16 == 0x33) {
-                    T54C060* p = new T54C060((int)this, (int)t,
+                    T54C060* p = new T54C060((PTRINT)this, (PTRINT)t,
                         *(int*)&world_x_38, *(int*)&world_y_3c, -1);
                     if (p)
                         this->SetAction_408850(p);

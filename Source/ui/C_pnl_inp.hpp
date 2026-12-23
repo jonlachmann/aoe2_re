@@ -4,6 +4,7 @@
 // 0x4B0BA0) whose +0x100 text buffer disagrees with TTextPanel's shorts, so it
 // derives straight from the panel base TPanel and declares slots 61..72.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -41,7 +42,7 @@ class TInputPanel : public TPanel {
 public:
     virtual void SetTextArray_F4(int a, int b);
     virtual void Vat_f8();
-    virtual void SetTextLines_FC(char* a1, int a2);
+    virtual void SetTextLines_FC(char* a1, PTRINT a2);
     virtual void slot_064();
     virtual void slot_065();
     virtual void SetMarkupText_108(char* a1, int a2, int a3);   // slot +0x108 (0x4BAE80)
@@ -70,7 +71,7 @@ public:
             short caretColumn_106;     // +0x106 caret column
         };
     };
-    int font_108;                // +0x108 font
+    PTRINT font_108;                // +0x108 font
     int f_10c;  // +0x10C
     char pad_110[0x10];
     int f_120;  // +0x120
@@ -98,7 +99,7 @@ public:
     unsigned char bevelColor4_190;      // +0x190
     unsigned char bevelColor5_191;      // +0x191
     char pad_192[0x194 - 0x192];  // +0x192..+0x194
-    int field_194;                // +0x194
+    PTRINT field_194;                // +0x194
     int borderWidth_198;                // +0x198
     int field_19c;                // +0x19C
     char pad_1A0[0x4];
@@ -109,7 +110,7 @@ public:
     int editTime_1b0;                // +0x1B0 time of the last edit (timeGetTime)
     int edited_1b4;                // +0x1B4 edited since the last check
     C_cluster_520720* fullSound_1b8;  // +0x1B8 "full" sound (else MessageBeep)
-    int inputMode_1bc;                // +0x1BC input mode (7 = no length limit)
+    PTRINT inputMode_1bc;                // +0x1BC input mode (7 = no length limit)
     char* text_1c0;              // +0x1C0 current text buffer (+0x1C4 or +0x1C8)
     char* textA_1c4;              // +0x1C4 text buffer A
     char* textB_1c8;              // +0x1C8 text buffer B
@@ -128,10 +129,10 @@ public:
     int WordWrapAppendId_4BA7C0(int a1, void* a2, int a3);        // string-id word_wrap_append
     int WordWrapAppend_4BA810(char* text, void* a2, int a3);   // pnl_txt::word_wrap_append
     int CharClass_4BA580(char* p);        // DBCS class of *p (body: free_ui sub_4BA580; original loads ecx)
-    int SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int offset);
-    void DrawRow_4BC750(int dc, int a2, short row, unsigned char flag);   // slot +0x114 draw row
+    PTRINT SliceStyleRuns_4BA6E0(char* text, char* s, int n, PTRINT a2, int offset);
+    void DrawRow_4BC750(PTRINT dc, int a2, short row, unsigned char flag);   // slot +0x114 draw row
     char* GetLineText2_4BD560(int index);    // body: free_ui S4BD560::GetLineText2_4BD560
-    void MeasureRow_4BCBC0(int dc, short a2, short row, void* rect, int a5, int a6);
+    void MeasureRow_4BCBC0(PTRINT dc, short a2, short row, void* rect, PTRINT a5, int a6);
     void SetTextLinesId_4BADD0(int a1);
     char* GetLineText_4BD4B0(int index);
     void GetLineInfo_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5, unsigned char flag);
@@ -143,9 +144,9 @@ public:
     void SetTextArrayFwd_4BAF60(int a, int b, int c, int d);
     void SetMarkupText_4BAE80(char* text, int id, int mode);
     void SetMarkupTextId_4BAF10(int a1, int a2, int a3);
-    int ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode);
+    PTRINT ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode);
     int LeftDown_4BCE20(int a, int b, int c, int d);
-    int SetCapacity_4B36D0(int a2);
+    PTRINT SetCapacity_4B36D0(int a2);
     int InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5);   // slot +0x118: insert row
     int Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                      int a8, int a9, int a10, int a11, int a12, int a13, int a14,

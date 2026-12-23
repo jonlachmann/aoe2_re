@@ -9,6 +9,7 @@
 // 0x4B9B10 (slot 0). The remaining bodies 0x4B9B60..0x4B9BB0 sit in the same
 // address run; 0x4B9B90/0x4B9BA0/0x4B9BB0 are slots that many later screens
 // inherit (0x4B9BB0 is slot 52, the fading set-active override).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/win32_imports.hpp"
 #include "C_vt622F54.hpp"
@@ -71,7 +72,7 @@ void TScreenPanel::Dtor_4B9B50()
 // (ecx is never touched), returns the nonzero flag. The callee is the
 // TEasy_Panel info-script setup (C_vt621F6C.cpp).
 MATCH_FUNC(0x4B9B60)
-int TScreenPanel::Setup_4B9B60(int a1, int a2, int a3, int a4)
+int TScreenPanel::Setup_4B9B60(PTRINT a1, PTRINT a2, int a3, int a4)
 {
     return ((TEasy_Panel*)this)->M_4A23E0(a1, 0, (char*)a2, a3, 1, 0, 0, 0, 0, a4) != 0;
 }

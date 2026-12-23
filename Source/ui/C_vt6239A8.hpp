@@ -2,6 +2,7 @@
 // 0x4BF1C0 and base dtor 0x4BF2A0 of RGE_RANDOM_MAP_MODULE). The 0x38 grid prefix is
 // the inherited RGE_RANDOM_MAP_MODULE layout; own fields start at +0x38.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "C_cluster_4BF6B0.hpp"
@@ -111,12 +112,12 @@ public:
     char buf_38[0x104];          // +0x38..+0x13C string buffer
     int script_id_13c;               // +0x13C
     RGE_Game_World* world_140;   // +0x140 game world
-    int elev_gen_144;               // +0x144
-    int connect_gen_148;               // +0x148
-    int terrain_gen_14c;               // +0x14C
-    int object_gen_150;               // +0x150
-    int cliff_gen_154;               // +0x154
-    int land_gen_158;               // +0x158
+    PTRINT elev_gen_144;               // +0x144
+    PTRINT connect_gen_148;               // +0x148
+    PTRINT terrain_gen_14c;               // +0x14C
+    PTRINT object_gen_150;               // +0x150
+    PTRINT cliff_gen_154;               // +0x154
+    PTRINT land_gen_158;               // +0x158
     // +0x15C..+0x2691B: the first parser block (0xF80 bytes) and the
     // +0x10DC/+0x23C34/+0x25370 memset regions of Init_4C5A50.
     RmsElev6239A8 elev_15c[99];       // +0x15C
@@ -198,12 +199,12 @@ public:
     void DefineCommands_4C65B0();
     void LoadScript_4C6DE0(int a, char* s);
     int ParseText_4C6E50(char* s, char a);
-    char ReadWord_4C70C0(int tok, char* out);
+    char ReadWord_4C70C0(PTRINT tok, char* out);
     char ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out);
-    char ReadInt_4C7190(int tok, int* out);
-    char ReadString_4C7220(int tok, char* out);
-    char ReadName_4C7420(int tok, char* out);
-    char ReadCommand_4C74C0(int tok, RmsCmd_4C7900** out);
+    char ReadInt_4C7190(PTRINT tok, int* out);
+    char ReadString_4C7220(PTRINT tok, char* out);
+    char ReadName_4C7420(PTRINT tok, char* out);
+    char ReadCommand_4C74C0(PTRINT tok, RmsCmd_4C7900** out);
     void DefineLabel_4C7540(char* s, int a, int b, int c, int d, int e, int f);
     void AddCommand_4C7620(int a, int b, int c, int d, int e, int f);
     void InsertSorted_4C7660(char* s, int a, int b, int c, int d, int e, int f);
@@ -211,7 +212,7 @@ public:
     int CompareNames_4C77F0(char* a, char* b);
     RmsCmd_4C7900* FindCommand_4C7870(char* s);
     void FreeTree_4C78B0(RmsCmd_4C7900** pp);
-    char ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd);
+    char ParseCommand_4C7900(PTRINT tok, RmsCmd_4C7900* cmd);
     void SetFrame_4C81C0(int id);
     char PlayerSetup_4C82B0(RmsCmd_4C7900* a1);
     char LandGeneration_4C82E0(RmsCmd_4C7900* c);    // slot +0x14

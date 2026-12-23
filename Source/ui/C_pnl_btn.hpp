@@ -4,6 +4,7 @@
 // and the fields from +0xF8 are pnl_btn's own. Overrides of base slots are
 // plain address-named members (slot 3: 0x4AF9D0, slot 12: 0x4AFAC0).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -22,7 +23,7 @@ public:
     int buttonType_148;                // +0x148 state
     int drawMode_14c;                // +0x14C display mode
     int field_150;                // +0x150
-    int sound_154;                // +0x154 click sound (C_cluster_520720)
+    PTRINT sound_154;                // +0x154 click sound (C_cluster_520720)
     TShape* shapes_158[9];   // +0x158 per-state shapes
     short shapeFrames_17c[9];           // +0x17C per-state shape frame
     char pad_18e[0x190 - 0x18e];
@@ -92,7 +93,7 @@ public:
     void ForceCancel_4B0E70();
 
     void SetBevelStyle_4AF350(int v);    // bevel style (+0x2B8)
-    void SetSound_4AF860(int v);    // +0x154
+    void SetSound_4AF860(PTRINT v);    // +0x154
     void SetState_4AF8D0(short v);
     void Destroy_4AF270();              // 0x4AF270 release per-state text lines and +0x208
     int SelectById_4AF8F0(int v);
@@ -104,7 +105,7 @@ public:
     void SetInt_5AED50(int v);         // 0x5AED50 (ret 4)
     void SetShape_4AF4D0(short index, TShape* shape, short frame);   // 0x4AF4D0 state shape
     void ReleaseSound_4B0EE0();
-    int RightDblClick_5C6880(int a, int b, int c, int d);
+    int RightDblClick_5C6880(PTRINT a, int b, int c, PTRINT d);
     int HandleInput_4B0AE0(int a1, int a2, int a3, int a4);
     int HitTest_4B0BA0(int x, int y);   // 0x4B0BA0 hit test (body named TInputPanel::HitTest_4B0BA0)
     TButtonPanel* D_4AF250(int flags);   // 0x4AF250 scalar deleting dtor

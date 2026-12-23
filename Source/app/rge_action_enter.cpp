@@ -7,6 +7,7 @@
 // lives here: it must be the first function compiled in its TU to get the
 // original's separate EH epilogue on the read branch (see C_vt61C524.cpp for
 // the class's other bodies).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61C71C.hpp"
@@ -79,7 +80,7 @@ extern void sub_409630();
 #ifndef MATCHED_NATIVE
 // 0x4013F0 — vtable +0x14 save: base 0x4098D0, the saved fields, and the ids
 // (+0x72) of the three master-object references (-1 when unset).
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 #include "app/C_vt61C62C.hpp"   // folded: Ta4098D0_4013F0
 #endif
 #ifndef MATCHED_NATIVE
@@ -393,7 +394,7 @@ void RGE_Action_Enter::SetState_402F50(unsigned char st)
     case 11:
     {
         TargetPoint_403740(&targetX_20, &targetY_24);
-        N4073F0* a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
+        N4073F0* a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((PTRINT)task_30->moveGfx_34));
         if (a == 0)
         {
             SetState_4015F0(0xd);
@@ -426,11 +427,11 @@ void RGE_Action_Enter::SetState_402F50(unsigned char st)
         int r = 0;
         N4073F0* a;
         if (is50)
-            a = (N4073F0*)new N407460(actor_08, (int)target_10, task_30->workRange_24, ((int)task_30->moveGfx_34));
+            a = (N4073F0*)new N407460(actor_08, (PTRINT)target_10, task_30->workRange_24, ((PTRINT)task_30->moveGfx_34));
         else
         {
             r = TargetPoint_403740(&targetX_20, &targetY_24);
-            a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
+            a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((PTRINT)task_30->moveGfx_34));
         }
         if (a == 0)
         {
@@ -451,14 +452,14 @@ void RGE_Action_Enter::SetState_402F50(unsigned char st)
     }
     case 2:
         timer_2C = 1.0f;
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((PTRINT)actor_08->master_08->standing_graphic_18));
         return;
     case 1:
     case 13:
     case 14:
         if (subActions_34 != 0)
             subActions_34->Clear_4058C0();
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((PTRINT)actor_08->master_08->standing_graphic_18));
         return;
     }
 #endif

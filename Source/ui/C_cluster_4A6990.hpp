@@ -1,6 +1,7 @@
 // C_cluster_4A6990 - path object (S4A69F0 is a narrower view of the same object:
 // +0x04 list, +0x10/+0x14; held at +0x108 by app/C_vt61CE24.cpp callers).
 #pragma once
+#include "ptrint.h"
 
 class S4A69F0 {
 public:
@@ -11,7 +12,7 @@ public:
     int entryId_14;             // +0x14
 
     int M_4A69F0();
-    int M_4A6A10();
+    PTRINT M_4A6A10();
 };
 
 // The path-follow state object (reset 0x4A6990, save/load 0x4A6BF0/0x4A6C90):
@@ -50,7 +51,7 @@ public:
     int M_4A6A90(int v);
     void M_4A6AC0(S4A6Child* obj, int a2, int a3);
     void M_4A6B10(S4A6Child* obj);
-    void M_4A6B50(int a, int b);          // store +0x04/+0x08
+    void M_4A6B50(PTRINT a, int b);          // store +0x04/+0x08
     int M_4A6B70();
     void SetCategory_4A6B90(int a, int b);
     void Save_4A6BF0(int fd);

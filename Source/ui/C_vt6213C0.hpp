@@ -3,6 +3,7 @@
 // The game map: slots 0x47ECA0/0x47F030 use the 0x1C-byte tile rows at
 // +0x8E8C, and the view keeps it at view+0x110 (callers of 0x482BB0).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -21,7 +22,7 @@ struct M6213Tile {              // 0x1C bytes
     unsigned char objCount;     // +0x0D objects on the tile
     unsigned char f0e;          // +0x0E (0xFF after 0x47C800)
     unsigned char f0f;          // +0x0F
-    int f10;                    // +0x10
+    PTRINT f10;                    // +0x10
     class RGE_Static_Object** objs;    // +0x14
     char pad_18[4];
 };
@@ -43,7 +44,7 @@ public:
     virtual ~M6213Unit();       // slot 0: scalar deleting dtor
     virtual void v1();
     virtual void v2();
-    virtual void Draw(int a, int b, int c, int d);  // +0x0C
+    virtual void Draw(int a, int b, int c, PTRINT d);  // +0x0C
     int f4;
     RGE_Master_Static_Object* type;            // +0x08
     RGE_Player* owner;         // +0x0C
@@ -59,7 +60,7 @@ public:
     char pad_b0[0xac];
     int mask;                   // +0x15C
     char f160;                  // +0x160
-    void DrawShadow_527AE0(int a, int b, int c);
+    void DrawShadow_527AE0(PTRINT a, int b, int c);
 };
 struct M6213Sub8eec { void Save_5EC470(int fd); };
 struct M6213Sub8ef0 { void Save_5DE760(int fd); };
@@ -113,7 +114,7 @@ struct M6213ShapeHdr {
     char name[13];              // +0x0F
     int slp_1c;                  // +0x1C resource id
     TShape* shape_20;     // +0x20
-    int sound_24;                 // +0x24 sound, remapped through the caller's table
+    PTRINT sound_24;                 // +0x24 sound, remapped through the caller's table
 };
 // Shape frame run: count a x b, ofs = running frame offset (0x480430).
 struct M6213Frames {
@@ -271,9 +272,9 @@ public:
     M6213CNode* cache_903c;           // +0x903C shape cache (cap_9040 x 8 bytes)
     int cap_9040;               // +0x9040
     int n_9044;                 // +0x9044
-    int tab_9048[17];           // +0x9048
-    int tab_908c[17];           // +0x908C
-    int tab_90d0[17];           // +0x90D0
+    PTRINT tab_9048[17];           // +0x9048
+    PTRINT tab_908c[17];           // +0x908C
+    PTRINT tab_90d0[17];           // +0x90D0
     TShape* shapes_9114[17]; // +0x9114 (block ends at 0x9158)
 
     RGE_Map* Load_47B730(int fd, int* remap, char loadTiles);
@@ -292,7 +293,7 @@ public:
     char Copy_47F3F0(int x0, int y0, int x1, int y1);
     bool BrushLine_47F260(int x0, int y0, int x1, int y1);  // slot +0x28
     char Project_47D410(float x, float y, int* sx, int* sy, char rel);
-    void Fill_47C740(int x0, int y0, int x1, int y1, unsigned char v);
+    void Fill_47C740(PTRINT x0, PTRINT y0, PTRINT x1, PTRINT y1, unsigned char v);
     bool Place_47CB80(int x0, int y0, int x1, int y1);
     bool Place_47C990(int x, int y, int x0, int y0, int x1, int y1);
     bool Root_47CC40(int x, int y, int* ox, int* oy);
@@ -310,15 +311,15 @@ public:
     // 0x47C210..0x481DA0 (bodies: ui/C_cluster_480C20.cpp)
     int F_480F50(RGE_Game_World* src, short y, short x, short only, int remove, int keepMin,
                  int keepMax);
-    void F_481100(int v, RGE_Game_World* src, short y, short x, int r, int mode);
+    void F_481100(PTRINT v, RGE_Game_World* src, short y, short x, int r, int mode);
     char Slope_481DA0(short x, short y);
     void New_47C210(class S480C20Player* pl, RGE_Game_World* world, unsigned char terr, int w, int h);
     void Resize_47C270(int w, int h);
     void RefreshAll_47C850();
-    void Paint_481BA0(class S480C20Player* pl, int a2, short x0, short y0, short x1, short y1,
+    void Paint_481BA0(class S480C20Player* pl, PTRINT a2, short x0, short y0, short x1, short y1,
                       unsigned char terr, char replace, int remove);
     unsigned char TerrainAt_481740(short x, short y);
-    void PlaceUnits_480C20(class S480C20Player* pl, int unused, short y, short x, short only,
+    void PlaceUnits_480C20(class S480C20Player* pl, PTRINT unused, short y, short x, short only,
                            int remove, int keepMin, int keepMax);
     void Project_481410(short px, short py, struct S481410Tile* tile, float* outX, float* outY);
     void Load_47C120(int fd);

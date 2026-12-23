@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_cluster_473C10.cpp
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -446,7 +447,7 @@ extern char g_vt_621028;
 
 #include "ui/C_vt621028.hpp"
 
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 
 // 0x4771A0 — type-50 write 0x476350, then the byte at +0x16d.
 
@@ -501,7 +502,7 @@ TMasterCopy20_474790::TMasterCopy20_474790(void* src, int copy) : TMasterCopyBas
 #endif
 
 MATCH_FUNC(0x4747F0)
-float RGE_Action_Object::Get_4747F0(int unused)
+float RGE_Action_Object::Get_4747F0(PTRINT unused)
 {
     (void)unused;
     return g_flt_0_61c584;
@@ -555,7 +556,7 @@ TMasterRead20_4748B0::TMasterRead20_4748B0(void* f, int a2, int a3, int a4, int 
 #ifndef MATCHED_NATIVE
 // 0x474930 — type-20 table-load ctor (vtable 0x620D6C).
 MATCH_FUNC(0x474930)
-TMasterTbl20_474930::TMasterTbl20_474930(int fd, void** tbl, int a3, int a4, int ld)
+TMasterTbl20_474930::TMasterTbl20_474930(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase10(fd, tbl, a3, a4)
 {
     *(int*)this = 0x620d6c;
@@ -586,7 +587,7 @@ int RGE_Master_Animated_Object::Load_4749E0(int fd, RGE_Sprite** tbl2, RGE_Sound
 
 // 0x474A20 — text-read the type-20 record: base read, then the float at +0xc4.
 MATCH_FUNC(0x474A20)
-int RGE_Master_Animated_Object::Read_474A20(void* f, int a2, int a3, int a4)
+int RGE_Master_Animated_Object::Read_474A20(void* f, PTRINT a2, PTRINT a3, int a4)
 {
     Read_4788C0(f, a2, a3, a4);
     type = 20;
@@ -596,7 +597,7 @@ int RGE_Master_Animated_Object::Read_474A20(void* f, int a2, int a3, int a4)
 
 // 0x474A70 — table-load the type-20 record: base load, then the float at +0xc4.
 MATCH_FUNC(0x474A70)
-int RGE_Master_Animated_Object::Load_474A70(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Animated_Object::Load_474A70(int fd, void** tbl, PTRINT a3, PTRINT a4)
 {
     Load_478DD0(fd, tbl, a3, a4);
     type = 20;

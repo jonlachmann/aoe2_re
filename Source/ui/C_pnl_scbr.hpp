@@ -2,6 +2,7 @@
 // The ctor 0x4B8730 calls the panel-base ctor 0x4A0270: derives from
 // TPanel. 0x4B8CC0 overrides slot 19 (+0x4C).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -11,7 +12,7 @@ class TShape;
 // vtable 0x622E60 (was C_pnl_scbr)
 class TScrollBarPanel : public TPanel {
 public:
-    int target_f8;      // +0xF8
+    PTRINT target_f8;      // +0xF8
     int range_fc;      // +0xFC
     int lineStep_100;     // +0x100
     int pageStep_104;     // +0x104

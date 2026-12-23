@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_vt62AAE0.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt62AAE0.cpp
+#include "ptrint.h"
 #include "C_vt62AAE0.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -207,7 +208,7 @@ int S58A780::Play_58A8B0(int n)
             sub_5FCE14(buf, "%s%s", name_113, fd.name);
             TSound_Driver* s = g_game_6645c4->soundManager_90;
             if (s)
-                return s->Play_5215F0(s->LoadEx_521090((int)buf, 1, 1, 2));
+                return s->Play_5215F0(s->LoadEx_521090((PTRINT)buf, 1, 1, 2));
         }
     }
     return 0;
@@ -237,12 +238,12 @@ void S58A780::Free_58A9A0()
 }
 
 MATCH_FUNC(0x58A9D0)
-int S58A780::M_58A9D0(int a1)
+int S58A780::M_58A9D0(PTRINT a1)
 {
     for (int i = 0; i < 4; i++)
     {
         S58AObj* p = new S58AObj(a1, 0x659e78, -1);
-        *(int*)((char*)this + i * 4) = (int)p;
+        *(PTRINT*)((char*)this + i * sizeof(void*)) = (PTRINT)p;
     }
     return 1;
 }

@@ -2,6 +2,7 @@
 // RGE_Combat_Object object (0x434740 ctor). Deleting dtor 0x487950 and the slot
 // forwarders 0x487A30/0x487BD0/0x487C40 sit outside the native guard. Projectile
 // methods 0x487C50-0x488120 use the RGE_Missile_Object view below.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt621518.hpp"
@@ -154,7 +155,7 @@ void __cdecl sub_487BD0()
 // 0x487BE0 — save: base save 0x434B20, +0x170, the target id, the private-
 // master flag and, when set, the master record itself (its slot +0x18).
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 class T487BE0Master {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -211,7 +212,7 @@ public:
 class RGE_Missile_Object;
 class T621518Task {             // 0x406550 (RGE_Action_Missile target task)
 public:
-    T621518Task(RGE_Missile_Object* unit, RGE_Missile_Object* a2, int a3, float x, float y, float z);
+    T621518Task(RGE_Missile_Object* unit, RGE_Missile_Object* a2, PTRINT a3, float x, float y, float z);
     char body[0x60];
 };
 class T621518List {             // 0x52BC00 object list
@@ -232,7 +233,7 @@ MATCH_FUNC(0x487C50)
 void RGE_Missile_Object::TargetObj_487C50(RGE_Missile_Object* a1, RGE_Missile_Object* a2, int a3, int a4)
 {
     field_164 = a4;
-    T621518Task* t = new T621518Task(this, a1, (int)a2, a2->x_38, a2->y_3c, a2->z_40);
+    T621518Task* t = new T621518Task(this, a1, (PTRINT)a2, a2->x_38, a2->y_3c, a2->z_40);
     if (t)
         queue_130->Prepend_405F00(t);
     field_170 = a3;

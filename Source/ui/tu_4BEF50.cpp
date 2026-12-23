@@ -2,6 +2,7 @@
 // (0x438120 news it and runs the ctor 0x4BEF50, 0x4382B0 runs 0x4BEFB0 on
 // teardown, 0x438730/0x438820 use 0x4BF020/0x4BF110). +0x2A4 is the
 // timeGetTime baseline (0x4BF110 restamps it, 0x4BF020 returns the elapsed ms).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "globals.hpp"
 #include "game/C_global_66451C.hpp"
@@ -12,7 +13,7 @@
 #include "ui/S4BEF50.hpp"
 
 // 0x4BEFB0 — call the helper on the nonzero field at +0x2b0.
-extern void __cdecl sub_5FCD00v(int a1);
+extern void __cdecl sub_5FCD00v(PTRINT a1);
 
 // 0x4BF040 — frame tick: the ms since the last tick into +0x108 and the
 // ring, min/max at +0x100/+0x104, logged to the +0x2B0 file when open.
@@ -111,7 +112,7 @@ void S4BEF50::Restamp_4BF110()
 }
 
 MATCH_FUNC(0x4BF130)
-int S4BEF50::Stats_4BF130(int n)
+PTRINT S4BEF50::Stats_4BF130(int n)
 {
     unsigned int lo = 0;
     unsigned int hi = 0;
@@ -140,5 +141,5 @@ int S4BEF50::Stats_4BF130(int n)
         lo = mn;
     }
     ((Sprintf4_4BF130)sub_5FCE14)((char*)this, "%d %d %d %d", lo, avg, hi, n);
-    return (int)this;
+    return (PTRINT)this;
 }

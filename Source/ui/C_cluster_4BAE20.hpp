@@ -2,6 +2,7 @@
 // This TU carries the single byte-verified slot forwarder (method 0x4BD000).
 // Slot +0x118 sits after 70 placeholder entries, so placeholders precede it.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -77,13 +78,13 @@ public:
     virtual void Vt_67();
     virtual void Vt_68();
     virtual void Vt_69();
-    virtual void InsertLine_118(int a, int b, int zero, int c, int d);
+    virtual void InsertLine_118(int a, PTRINT b, int zero, int c, PTRINT d);
 
     char pad_04[0xfc - 4];
     short lineCount_fc;               // +0xFC
 
-    void InsertLineText_4BD000(int a, int b, int c, int d);
-    void AddLine_4BCF90(int a1, int a2, int a3);
+    void InsertLineText_4BD000(int a, PTRINT b, int c, PTRINT d);
+    void AddLine_4BCF90(PTRINT a1, int a2, PTRINT a3);
     void Other_4A2140(int a1, char* a2, int a3);
     int AppendLineId_4BCFE0(int a1, int a2);
     int InsertLineId_4BD260(int a1, int a2, int a3, int a4);

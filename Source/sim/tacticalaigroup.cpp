@@ -1,5 +1,6 @@
 // TacticalAIGroup — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt629C38.hpp"
@@ -94,7 +95,7 @@ C_vt629C38_56FAF0::~C_vt629C38_56FAF0()
 extern float g_save_version_6611fc;
 extern int g_group_load_buf_75faf0[60];
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x56FB00)
 int TacticalAIGroup::Load_56FB00(int fd)

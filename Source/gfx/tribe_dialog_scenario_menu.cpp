@@ -1,5 +1,6 @@
 // TRIBE_Dialog_Scenario_Menu — vtable class 0x61FB64: a panel_ez game screen (base dtor
 // 0x4B11A0) that owns the "Open Dialog" / "New Dialog" popups.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "gfx/C_vt61FB64.hpp"
@@ -24,7 +25,7 @@ public:
     TButtonPanel* buttons_808[7];    // +0x808
     C_vt61FB64_44D1B0(TPanel* parent);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
-    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, int x, int y, int w,
+    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, PTRINT x, int y, int w,
                    int h, int a9, int a10, int id);
 };
 MATCH_FUNC(0x44D1B0)

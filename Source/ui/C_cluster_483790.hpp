@@ -2,6 +2,7 @@
 // cells over a w x h grid (4 levels, 8x8-tile cells at the top) plus a sorted
 // list of 0x2C-byte search nodes (pathing). Layout from 0x4837C0, 0x4845F0-0x4861C0.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -48,7 +49,7 @@ struct C_cluster_483790_Obj {
 
 struct C_cluster_483790_Res {                // 0x485620 result, one per player
     int a;
-    int b;
+    PTRINT b;
 };
 
 // Output waypoint list (TPtList 0x4A6E60): 12-byte points (x, 0, z).
@@ -106,7 +107,7 @@ public:
     void Update_4838A0(int a, int b, int c, int d);           // 0x4838A0
     unsigned char Build_4837C0(unsigned char level, int x, int y);
     char FindPath_483F00(struct C_cluster_483790_Path* path, float sx, float sy, float gx,
-                         float gy, float r1, float r2, int unused, int nblk, int* blk);
+                         float gy, float r1, float r2, PTRINT unused, int nblk, int* blk);
     void Block_484290(int x0, int y0, int x1, int y1, char set);
     void BlockCell_484350(int level, int x, int y, char set);
     C_cluster_483790_Node* Search_484430(int level, int x, int y, int cx, int cy);

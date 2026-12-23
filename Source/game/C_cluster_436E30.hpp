@@ -6,6 +6,7 @@
 // local S437030 view in the game/C_vt61E328 probe TU; this header is the
 // authoritative declaration.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "game/C_vt61E328.hpp"
@@ -39,7 +40,7 @@ public:
     int count_8;                  // +0x08
     S437030Ent* ents_c;           // +0x0C, entries (0x10 bytes each)
     unsigned char* block_10;      // +0x10 per entry: use the 2x2 block
-    C_cluster_436E30* Init_436E30(int a1);
+    C_cluster_436E30* Init_436E30(PTRINT a1);
     void Grow_436E70(int n);
     void Add_436F10(RGE_Combat_Object* o);
     void Remove_436FC0(RGE_Combat_Object* o);

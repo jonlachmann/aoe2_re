@@ -4,6 +4,7 @@
 // panel (ctor 0x4B8730) sharing the 0x4B8C30 shape / 0x4B8C70 bevel setters
 // (ui/C_TRIBE_Screen_Options.cpp creates both).
 #pragma once
+#include "ptrint.h"
 
 class T4A5480Scroll {
 public:
@@ -11,7 +12,7 @@ public:
     int Setup_4B88B0(void* a1, int a2, int x, int y, int w, int h, int a7,
                      int a8, int a9, int a10, int a11, int a12, void* a13,
                      int a14, int a15);
-    void SetFrames_4B8C30(int shape, int a2, int a3, int a4, int a5);
+    void SetFrames_4B8C30(PTRINT shape, int a2, int a3, int a4, int a5);
     void SetBevel_4B8C70(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     char pad_00[0xdc];
     int error_dc;                 // +0xDC error flag

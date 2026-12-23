@@ -9,6 +9,7 @@
 // +0x430/+0x149c/+0x19b8 forwarding bytes of 0x5B5C50 stay raw to avoid
 // overlapping the accessor block.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "app/C_vt61DF78.hpp"
@@ -215,8 +216,8 @@ public:
     char* M_5BB060(int index);
     int M_5BC3A0(int civ);
     int Cheat_5B9740(int player, char* text); // 0x5B9740 chat cheat codes
-    void M_5BAB10(int a1);
-    void ReadSettings_5BAC30(int a1);       // 0x5BAC30 (read-back counterpart of 0x5BAB10)
+    void M_5BAB10(PTRINT a1);
+    void ReadSettings_5BAC30(PTRINT a1);       // 0x5BAC30 (read-back counterpart of 0x5BAB10)
     RGE_Game_World* NewWorld_5B2C60(); // 0x5B2C60 slot +0xC8 override (new 0x2A8 world)
     void Set_5B2CC0(int a, int b); // 0x5B2CC0 slot +0x10 override
     char* Text_5B2F20(int kind, int id, int a3, char* buf, int len); // slot +0x28 override
@@ -243,13 +244,13 @@ public:
     unsigned char Get_5BB140();
     unsigned char Get_5BB150();
     unsigned char Get_5BB160();
-    int Get_5BC9B0();
+    PTRINT Get_5BC9B0();
     // Batch 30 (h2): slot overrides 0x5B42F0.. and their callees.
     void* New_5B42F0(int a1);     // slot +0x38: new 0x1C object (0x5C09E0)
     void* New_5B4350(int a1);     // slot +0x34: new 0x1C object (0x5C0950)
     void* New_5B43B0(int a1);     // slot +0x3C: new 0x61F8 object (0x5C0BB0)
     void M_5B7B60(int a1, int player); // slot +0x44
-    int OnQueryNewPalette_420E40(int a1, int a2, int a3, int a4); // base slot +0x104 body
+    int OnQueryNewPalette_420E40(PTRINT a1, int a2, int a3, int a4); // base slot +0x104 body
     int Repaint_5BB840(int a1, int a2, int a3, int a4); // slot +0x104
     int HandleKey_5BC2E0(int key, int a2, int a3, int a4, int a5); // slot +0x118
     int M_5BC320();               // slot +0x13C

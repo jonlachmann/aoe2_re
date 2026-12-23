@@ -53,7 +53,7 @@ struct TDrawRow5DC {
 
 struct TDrawNode5DC {
     TDrawNode5DC* next;           // +0x00
-    int f4;                       // +0x04
+    PTRINT f4;                       // +0x04
     int f8;                       // +0x08
     TDrawRow5DC* row;             // +0x0c
     int f10;                      // +0x10
@@ -96,7 +96,7 @@ public:
     int lay_min;                  // +0x50
     int lay_max;                  // +0x54
     TDrawNode5DC** buckets;       // +0x58
-    int* arr_5c;                  // +0x5c per-layer array (nlayers + 1)
+    PTRINT* arr_5c;                  // +0x5c per-layer array (nlayers + 1)
     int* arr_60;                  // +0x60 per-layer array (nlayers + 1)
     int base;                     // +0x64
     int nbuckets;                 // +0x68
@@ -116,6 +116,6 @@ public:
                                  int flags, int id);
     void Scroll_5DCA40(int dx, int dy);
     void Clear_5DCBB0();
-    void Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y, int flags, int color,
+    void Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, PTRINT y, int flags, int color,
                     int a8, int a9, int a10, void* shape, int frame);
 };

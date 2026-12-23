@@ -3,6 +3,7 @@
 // teardown). +0x2A4 is the timeGetTime baseline (0x4BF110 restamps it,
 // 0x4BF020 returns the elapsed ms). Bodies: ui/C_cluster_4BEF50.cpp.
 #pragma once
+#include "ptrint.h"
 
 class S4BEF50 {
 public:
@@ -15,7 +16,7 @@ public:
     int baseline_2a4;                // +0x2A4
     int field_2a8;                // +0x2A8
     int field_2ac;                // +0x2AC
-    int log_file_2b0;                // +0x2B0
+    PTRINT log_file_2b0;                // +0x2B0
     int field_2b4;                // +0x2B4
     int average_2b8;                // +0x2B8
     // sizeof == 0x2BC
@@ -26,7 +27,7 @@ public:
     int Elapsed_4BF020();
     int Tick_4BF040();               // 0x4BF040 frame tick
     void Restamp_4BF110();
-    int Stats_4BF130(int a1);
+    PTRINT Stats_4BF130(int a1);
     int M_4BFD0(int a1);
     int Avg_4BEFD0(int n);        // 0x4BEFD0
 };

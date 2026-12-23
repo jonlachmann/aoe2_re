@@ -1,5 +1,6 @@
 // TRIBE_Dialog_Mission — the scr_vc panel_ez screen, vtable 0x626B28 (87 slots). Deleting
 // dtor 0x51E500 (slot 0) runs the dtor body 0x51E520.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_scr_vc.hpp"
@@ -25,12 +26,12 @@ public:
     virtual void Delete_00(int a1);
     B51E060(char* name);          // 0x4B9B30
     ~B51E060();                   // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     void SetupShadowArea_4A2D50(int force);
     char* Str_4A2180(int id);
     int M_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
+    int M_4A3D40(void* parent, void* out, int text, int text2, PTRINT x, int y, int w, int h,
                  int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(void* child);
     char pad_04[0xdc - 4];
@@ -75,7 +76,7 @@ C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
     for (int i = 0; i < 3; i++)
         page_btns_7f4[i] = 0;
     strcpy(bg, "scr9");
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, bg, 0xc38c, 1)) {
         error_dc = 1;
         return;

@@ -3,6 +3,7 @@
 // This TU carries the 5 byte-verified methods; all offsets they touch are
 // reconstructed below.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -34,7 +35,7 @@ class TDrawArea;
 class RGE_Active_Animated_Sprite {
 public:
     char pad_00[4];
-    int sprite_04;                 // +0x04, base pointer stored as int
+    PTRINT sprite_04;                 // +0x04, base pointer stored as int
     unsigned char kind_08;       // +0x08 sprite kind (1 base, 2 animated)
     char pad_09[3];
     int x_0c;                     // +0x0c draw offset x (Draw_41B4D0)
@@ -51,7 +52,7 @@ public:
     char pad_25[3];
     float speed_28;               // +0x28
 
-    RGE_Active_Animated_Sprite* Ctor_41B020(int gfx, int a2, int a3);
+    RGE_Active_Animated_Sprite* Ctor_41B020(int gfx, int a2, PTRINT a3);
     void Init_41B240();
     void Save_41B250(int fd);
     void Update_41B2C0(float dt, float speed);

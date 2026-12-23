@@ -5,6 +5,7 @@
 // three large regions at +0x14, +0xfe18 and +0x4f61c, then sets the four
 // tail fields at +0xce62c..+0xce638.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -65,7 +66,7 @@ public:
                               TPtList_4A6E60* path, char a12);   // A* tile search
     bool Trace_4A9710(RGE_Static_Object* u, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
     void SetVt_4A8310();
-    bool Init_4A8320(int a1, int a2, int a3, int a4);
+    bool Init_4A8320(int a1, int a2, PTRINT a3, PTRINT a4);
     RGE_Path_Finder* Hook_4A8240(int a1, int a2, int a3, int a4, int a5);
     bool Blocked_4A9680(int x, int y, int* ids, int n);
     void CopyIds_4A9A00(TIdSet_4A9A00* set);
@@ -73,7 +74,7 @@ public:
     int vtbl_00;
     int field_04;
     int field_08;
-    int field_0c;
+    PTRINT field_0c;
     RGE_Game_World* field_10;
     union {
         char region_14[0xfe04];   // 0x14..0xfe18

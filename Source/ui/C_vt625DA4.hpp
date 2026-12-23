@@ -3,6 +3,7 @@
 // (0xB90 bytes, one arg), dtor 0x501790, field reset 0x5018A0. Plays a
 // "Multimedia"/"Custom" sequence; +0xAFC is the done flag.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt622060.hpp"
@@ -22,7 +23,7 @@ struct T501EB0Data {
     int h_18;                     // +0x18 height
     char pad_1c[0x24 - 0x1c];
     int frame_24;                 // +0x24 shape frame / font style
-    int text_28;                 // +0x28 ctor argument / owned buffer (text)
+    PTRINT text_28;                 // +0x28 ctor argument / owned buffer (text)
     int color_2c;                 // +0x2C text colour
     int sound_30;                 // +0x30 sound id (-1 = none)
     int fade_34;                 // +0x34 fade level (0..100)

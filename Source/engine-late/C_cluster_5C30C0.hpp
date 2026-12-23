@@ -2,6 +2,7 @@
 // This TU carries the single byte-verified initializer (method 0x5D0370).
 // vtbl_0 stores the vtable constant; owner_c is kept as a pointer field.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -163,7 +164,7 @@ public:
     int Sum_5D1ED0(unsigned char tag);
     int Last_5D1F00(char a2);
     int Best_5D1F20(unsigned char tag);
-    int Get_4A2060();             // +0x1C total (ui/C_vt621F6C.cpp)
+    PTRINT Get_4A2060();             // +0x1C total (ui/C_vt621F6C.cpp)
     RGE_Victory_Conditions* Init_5C3090(int a1, int a2, int a3, int a4);
     RGE_Victory_Conditions* Init_5C30C0(int a1);
 };

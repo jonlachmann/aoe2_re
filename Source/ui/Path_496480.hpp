@@ -5,6 +5,7 @@
 // vectors, ignore list, hit list and search bounds. Node 0x28-byte open-list
 // node; NodeVec_4954F0 growable node-pointer array.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/Obs_496480.hpp"
@@ -156,7 +157,7 @@ public:
     float hi_d0;            // +0xd0
     float hi_d4;            // +0xd4
 
-    int Radius_494DA0(float r);
+    PTRINT Radius_494DA0(float r);
     bool Check_494DE0(float x, float y);
     void Clear_494D00(int n);
     bool Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id, float r, Path_496480* path, int p10, int p11, int p12);
@@ -167,9 +168,9 @@ public:
     void AddIgnore_494BF0(int id);
     void ReserveObs_494C80(int n);
     Obs_496480* NewObs_495A40(int* idx);
-    void Prep_494E40(int p7, float r, int p10, int p11, int p12);
+    void Prep_494E40(int p7, float r, int p10, PTRINT p11, int p12);
     void Ring_495100(float r);
-    char Grow_495260(int unused, int mask, float r, int p10, int p11, int p12);
+    char Grow_495260(int unused, int mask, float r, int p10, PTRINT p11, int p12);
     void Block_4954F0(int x, int y, int x0, int y0, int x1, int y1, float r, int mask, int* idx, int a9, int* list, int cnt);
     void BlockIf_4956A0(int x, int y, float r);
     void BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9, int* list, int cnt);
@@ -180,7 +181,7 @@ public:
     void Reset_497D60();
     void Remove_495F80(int a, Node_496480* n);
     bool Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496480* out, int* obs, int* vert);
-    bool Expand_495260(int a, int p7, float r, int p10, int p11, int p12);
+    bool Expand_495260(int a, int p7, float r, int p10, PTRINT p11, int p12);
     void Build_497C80(Path_496480* path, Node_496480* n, int p7, int p10, int p11, int p12);
 
     bool Near_(Node_496480* n, Pt2_496480* g, float r)

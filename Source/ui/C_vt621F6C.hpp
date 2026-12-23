@@ -9,6 +9,7 @@
 // their names so the VC6 constructor symbols are byte-comparable and the
 // vtable install stays a literal store.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -45,8 +46,8 @@ public:
     virtual void SetPosSize_0C(int x, int y, int w, int h);                // +0x0C set position/size
     virtual void SetColor_10(unsigned char a1);
     virtual void SetActive_14(int active);                                // +0x14 set active (0x4A07A0)
-    virtual void SetPositioning_18(int z0, int a1, int a2, int z1, int z2, int a3, int a3b, int a4, int a4b, int z3, int z4, int z5, int z6);
-    virtual void SetFixedPos_1C(int a1, int a2, int a3, int a4);           // +0x1C (0x4A0890)
+    virtual void SetPositioning_18(int z0, int a1, PTRINT a2, int z1, int z2, int a3, int a3b, int a4, int a4b, PTRINT z3, PTRINT z4, PTRINT z5, PTRINT z6);
+    virtual void SetFixedPos_1C(int a1, PTRINT a2, int a3, int a4);           // +0x1C (0x4A0890)
     virtual int SetRedraw_20(int v);                                      // +0x20 set redraw
     virtual void RedrawOverlaps_24(TPanel* item, TPanel* skip, int arg); // +0x24 (0x4A0920)
     virtual void BeginDraw_28(int a1);                                    // +0x28 pre-draw
@@ -57,23 +58,23 @@ public:
     virtual void DrawBackground_3C(int* rect);                       // +0x3C
     virtual void DrawOffsetAlt_40();
     virtual void Present_44();
-    virtual int HandleMessage_4A0CD0(int a2, unsigned a3, unsigned a4, int a5);  // +0x48 input dispatcher
+    virtual int HandleMessage_4A0CD0(PTRINT a2, unsigned a3, UPTRINT a4, int a5);  // +0x48 input dispatcher
     virtual int Idle_4C();
     virtual int Resize_50(int w, int h);                               // +0x50 resize (0x4A11F0)
     virtual void Paint_54();
-    virtual int Key_58(unsigned a4, int a5, int alt, int ctrl, int shift); // +0x58 key
-    virtual int Char_5C(unsigned a4, short a5);                      // +0x5C char
-    virtual int Command_60(unsigned a4, int a5);                        // +0x60 WM_COMMAND
-    virtual int User_64(unsigned a4, int a5);                        // +0x64 WM_USER
-    virtual int Timer_68(unsigned a4, int a5);                        // +0x68 WM_TIMER
-    virtual int Scroll_6C(int x, int y);                               // +0x6C
+    virtual int Key_58(UPTRINT a4, int a5, int alt, int ctrl, int shift); // +0x58 key
+    virtual int Char_5C(UPTRINT a4, short a5);                      // +0x5C char
+    virtual int Command_60(UPTRINT a4, int a5);                        // +0x60 WM_COMMAND
+    virtual int User_64(UPTRINT a4, int a5);                        // +0x64 WM_USER
+    virtual int Timer_68(UPTRINT a4, int a5);                        // +0x68 WM_TIMER
+    virtual int Scroll_6C(PTRINT x, int y);                               // +0x6C
     virtual int MouseDown_70(char button, int x, int y, int ctrl, int shift); // +0x70 mouse down
     virtual int MouseMove_74(int x, int y, int ctrl, int shift);          // +0x74 mouse move
     virtual int MouseUp_78(int button, int x, int y, int ctrl, int shift); // +0x78 mouse up
     virtual int DblClick_7C(char button, int x, int y, int ctrl, int shift); // +0x7C double click
-    virtual int Wheel_80(unsigned msg, unsigned w, int l);            // +0x80 wheel
+    virtual int Wheel_80(unsigned msg, UPTRINT w, int l);            // +0x80 wheel
     virtual int OwnWheel_84(int a1, int a2, int a3);                     // +0x84
-    virtual int ExtraButton_88(unsigned msg, unsigned w, int l);            // +0x88
+    virtual int ExtraButton_88(unsigned msg, UPTRINT w, int l);            // +0x88
     virtual int OwnExtraButton_8C(unsigned msg, unsigned w, int l);            // +0x8C
     virtual int Move_90(int x, int y, int ctrl, int shift);          // +0x90
     virtual int LeftDown_94(int x, int y, int ctrl, int shift);          // +0x94
@@ -101,7 +102,7 @@ public:
     virtual void slot_59();
     virtual void QueryPoint_F0();
 
-    int prev_panel_04;                 // +0x04
+    PTRINT prev_panel_04;                 // +0x04
     int prev_modal_08;                 // +0x08
     int x_0c;                 // +0x0C x
     int y_10;                 // +0x10 y
@@ -114,15 +115,15 @@ public:
     int need_redraw_38;                 // +0x38 redraw state (2 = full)
     TPanel* curr_child_3c;               // +0x3C suspended by 0x4A1EA0
     TPanel* parent_40;         // +0x40 parent panel
-    int left_border_44;                 // +0x44
-    int top_border_48;                 // +0x48
-    int right_border_4c;                 // +0x4C
-    int bottom_border_50;                 // +0x50
+    PTRINT left_border_44;                 // +0x44
+    PTRINT top_border_48;                 // +0x48
+    PTRINT right_border_4c;                 // +0x4C
+    PTRINT bottom_border_50;                 // +0x50
     T4A2280Node* node_54;        // +0x54 own node in the parent chain
     T4A2280Node* first_child_58;        // +0x58 child chain head
     T4A2280Node* last_child_5c;        // +0x5C child chain tail
-    int tab_prev_60;                 // +0x60
-    int tab_next_64;                 // +0x64
+    PTRINT tab_prev_60;                 // +0x60
+    PTRINT tab_next_64;                 // +0x64
     int mouse_captured_68;                 // +0x68
     int active_6c;                 // +0x6C active
     int visible_70;                 // +0x70 visible
@@ -132,7 +133,7 @@ public:
     int handle_mouse_80;                 // +0x80 mouse enable
     int just_drawn_84;                 // +0x84
     int active_88;                 // +0x88 active
-    int clip_rgn_8c;                 // +0x8C clip region
+    PTRINT clip_rgn_8c;                 // +0x8C clip region
     int rect_l_90;                 // +0x90
     int rect_t_94;                 // +0x94
     int rect_r_98;                 // +0x98
@@ -168,7 +169,7 @@ public:
     // sizeof == 0xF8
 
     void Hook_4A0270();           // the base ctor 0x4A0270 called as a plain method
-    int Setup_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    int Setup_4A0460(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7);
     T4A2280Node* Insert_4A0530(T4A2280Node* node, T4A2280Node* at, int after);
     void Unlink_4A05D0(T4A2280Node* node);
     void SetPosSize_4A0630(int a1, int a2, int a3, int a4);
@@ -188,7 +189,7 @@ public:
     void Present_4A0C90();              // slot +0x44: present + ValidateRect the +0x24 rect
     int GetWidth_5C07A0();                // tiny COMDAT getter: returns [this+0x14]
     int GetX_47DA00();                // tiny COMDAT getter: returns [this+0x0C] (x)
-    int GetY_49F620();                // tiny COMDAT getter: returns [this+0x10] (y)
+    PTRINT GetY_49F620();                // tiny COMDAT getter: returns [this+0x10] (y)
     int GetHeight_5C05A0();                // tiny COMDAT getter: returns [this+0x18] (height)
     void* GetRenderArea_460650();              // tiny COMDAT getter: returns [this+0x20] (draw area)
     int Idle_4A1160();               // hold-repeat tick + child slot-19 scan (body in ui/C_pnl_pic.cpp)
@@ -210,7 +211,7 @@ public:
     int Clamp_4A1D80(int* x, int* y);       // 0x4A1D80 clamp inside the +0x24 rect
     void SetCurrChild_4A1DD0(TPanel* child);
     void SetChildOrder_4A1EA0(TPanel* child, unsigned char mode, short pos);
-    void SetTabLinks_4A2040(int a, int b);
+    void SetTabLinks_4A2040(PTRINT a, PTRINT b);
     void SetName_4A2070(char* a1);
     int Hook_4A2140(int a1, void* a2, int a3); // string lookup, unresolved callee at 0x4A2140
     char* GetString_4A2180(int id);
@@ -224,7 +225,7 @@ public:
     TPanel* D_4A0250(int flags);   // 0x4A0250 scalar deleting dtor
     void M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3);
     void M_4A05D0(T4A2280Node* node);
-    int Get_4A2060();   // moved from S4A2060 (rename.py)
+    PTRINT Get_4A2060();   // moved from S4A2060 (rename.py)
 };
 
 class C_vt621F6C_4A0270 {
@@ -304,18 +305,18 @@ public:
 // constructor symbol is byte-comparable.
 class C_pnl_txt_4B9F70 : public C_vt621F6C_4A0270 {
 public:
-    int lines_f8;                  // +0xF8
+    PTRINT lines_f8;                  // +0xF8
     short lineCount_fc;                // +0xFC
     short visibleLines_fe;                // +0xFE
     short topLine_100;               // +0x100
     short bottomLine_102;               // +0x102
     short curLine_104;               // +0x104
     short field_106;               // +0x106
-    int font_108;                 // +0x108
+    PTRINT font_108;                 // +0x108
     int field_10c;                 // +0x10C
     int field_110;                 // +0x110
     int field_114;                 // +0x114
-    int field_118;                 // +0x118
+    PTRINT field_118;                 // +0x118
     int lineHeight_11c;                 // +0x11C
     int field_120;                 // +0x120
     int field_124;                 // +0x124
@@ -327,12 +328,12 @@ public:
     int shadowColor_13c;                 // +0x13C
     int field_140;                 // +0x140 default 0xFFFF
     int field_144;                 // +0x144
-    int scrollbar_148;                 // +0x148
+    PTRINT scrollbar_148;                 // +0x148
     int field_14c;                 // +0x14C
     short field_150;               // +0x150
     int field_154;                 // +0x154
     int field_158;                 // +0x158
-    int bgShape_15c;                 // +0x15C
+    PTRINT bgShape_15c;                 // +0x15C
     short bgTileW_160;               // +0x160
     short bgTileH_162;               // +0x162
     int bgMode_164;                 // +0x164
@@ -344,7 +345,7 @@ public:
     int field_174;                 // +0x174
     int field_178;                 // +0x178
     int field_17c;                 // +0x17C
-    int field_180;                 // +0x180
+    PTRINT field_180;                 // +0x180
     int field_184;                 // +0x184
     int bevelType_188;                 // +0x188
     unsigned char bevelColor0_18c;       // +0x18C
@@ -354,7 +355,7 @@ public:
     unsigned char bevelColor4_190;       // +0x190
     unsigned char bevelColor5_191;       // +0x191
     char pad_192[0x194 - 0x192];
-    int gdiObject_194;                 // +0x194
+    PTRINT gdiObject_194;                 // +0x194
     int borderWidth_198;                 // +0x198
     int field_19c;                 // +0x19C
     char pad_1a0[0x1a4 - 0x1a0];
@@ -369,28 +370,28 @@ public:
 class C_vt621F6C_4A00E0 {
 public:
     int field_00;                  // +0x00 vtable word (raw, no virtual decl)
-    int prev_panel_04;
+    PTRINT prev_panel_04;
     int prev_modal_08;
     int x_0c;
     int y_10;
     int width_14;
     int height_18;
-    int name_1c;                  // name buffer pointer checked at the end
-    int render_area_20;
+    PTRINT name_1c;                  // name buffer pointer checked at the end
+    PTRINT render_area_20;
     char pad_24[0x34 - 0x24];
     int position_mode_34;
     int need_redraw_38;                  // default 2
-    int curr_child_3c;
-    int parent_40;
-    int left_border_44;
-    int top_border_48;
-    int right_border_4c;
-    int bottom_border_50;
-    int node_54;
-    int first_child_58;
-    int last_child_5c;
-    int tab_prev_60;
-    int tab_next_64;
+    PTRINT curr_child_3c;
+    PTRINT parent_40;
+    PTRINT left_border_44;
+    PTRINT top_border_48;
+    PTRINT right_border_4c;
+    PTRINT bottom_border_50;
+    PTRINT node_54;
+    PTRINT first_child_58;
+    PTRINT last_child_5c;
+    PTRINT tab_prev_60;
+    PTRINT tab_next_64;
     int mouse_captured_68;
     int active_6c;                  // default 1
     int visible_70;
@@ -400,7 +401,7 @@ public:
     int handle_mouse_80;                  // default 1
     int just_drawn_84;
     int active_88;                  // default 1
-    int clip_rgn_8c;
+    PTRINT clip_rgn_8c;
     int rect_l_90;
     int rect_t_94;
     int rect_r_98;

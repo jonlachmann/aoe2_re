@@ -2,6 +2,7 @@
 // methods are declared here as their bodies are folded out of TU-local views;
 // base: the unit action (0x61D2C0 layout, sim/TActionView.hpp); code 0x65.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/TActionView.hpp"
@@ -12,7 +13,7 @@ class TRIBE_Action_Build : public RGE_Action {
 public:
     int counted_worker_40;                      // +0x40 1: counted in the target's +0x194 workers
     TRIBE_Action_Build* D_53D8E0(int flags);   // 0x53D8E0 scalar deleting dtor (slot 0)
-    TRIBE_Action_Build* Init_53D9A0(int a1, int a2, float x, float y, float z);
+    TRIBE_Action_Build* Init_53D9A0(int a1, PTRINT a2, float x, float y, float z);
     void Save_53DA60(int a1);
     void Slot_53DA90(char a1);                   // slot +0x1C
     void SetState_53DAC0(unsigned char s);       // slot +0x5C

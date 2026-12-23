@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt6286E8.cpp
 // TRIBE_Action_Loot — see C_vt6286E8.hpp.
+#include "ptrint.h"
 #include "C_vt6286E8.hpp"
 #include "crt/crt_callees.hpp"
 #ifndef MATCHED_NATIVE
@@ -39,7 +40,7 @@ public:
 class T541250Action {
 public:
     T541250Action(int file, int unit, int a3);
-    T541250Action(int unit, int a2);
+    T541250Action(PTRINT unit, int a2);
     ~T541250Action();
     virtual void V0();
     void Hook_409AD0(T541250Target* target);
@@ -213,8 +214,8 @@ class T5415A0Sites { public: RGE_Static_Object* NearestReachable_49A6F0(int type
 #include "sim/C_vt627094.hpp"   // folded: T5415A0Obj
 class T5415A0Move {
 public:
-    T5415A0Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, int a4);   // 0x407460 move to an object (any object)
-    T5415A0Move(RGE_Action_Object* unit, float x, float y, float z, float range, int a6);
+    T5415A0Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);   // 0x407460 move to an object (any object)
+    T5415A0Move(RGE_Action_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -534,7 +535,7 @@ void TRIBE_Action_Loot::SetState_5415A0(unsigned char s)
             timer_2C = 0;
         this->Release_5429A0(0);
         if (task_30->gatherType_30 == 1)
-            actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
+            actor_08->SetGraphic_52A380(((PTRINT)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         break;

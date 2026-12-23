@@ -1,4 +1,5 @@
 // TRIBE_Panel_Time — in-game timer/clock panel (tpnl_tim). Idle tick at 0x5ACC70.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
@@ -37,7 +38,7 @@ public:
     C_tpnl_tim_Base();            // 0x4A0270
     ~C_tpnl_tim_Base();
     virtual void Delete_00();
-    int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    int M_4A0460(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7);
     char pad_04[0x80 - 4];
     int field_80;                 // +0x80
     char pad_84[0xdc - 0x84];
@@ -123,7 +124,7 @@ public:
     ~C_tpnl_tim_5AC410();
     virtual void Delete_00();
     char pad_f8[0x134 - 0xf8];
-    int old_draw_134;                // +0x134
+    PTRINT old_draw_134;                // +0x134
     TDrawArea* draw_area_138;         // +0x138
 };
 MATCH_FUNC(0x5AC410)
@@ -149,7 +150,7 @@ MATCH_FUNC(0x5AC4A0)
 void TRIBE_Panel_Time::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
 {
     SetPosSize_4A0630(a1, a2, a3, a4);
-    int old;
+    PTRINT old;
     S5AC4Area208* p;
     if (width_14 <= edge_x_170 && height_18 <= edge_y_174 &&
         edge_x_170 + a1 < render_area_20->Width)
@@ -158,7 +159,7 @@ void TRIBE_Panel_Time::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
         g_iat_DeleteObject_61C098((void*)old_draw_134);
         old_draw_134 = 0;
     }
-    old = (int)draw_area_138;
+    old = (PTRINT)draw_area_138;
     if (old != 0) {
         ((TDrawArea*)old)->Destroy_45FA20();
         free_5F90B0((void*)old);
@@ -166,7 +167,7 @@ void TRIBE_Panel_Time::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
     }
     p = new S5AC4Area208((char*)0x65D2B0, 0);
     draw_area_138 = (TDrawArea*)p;
-    ((TDrawArea*)p)->Attach_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
+    ((TDrawArea*)p)->Attach_45FB60(((PTRINT)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
     edge_x_170 = width_14;
     edge_y_174 = height_18;
     rect_x_13c = 0;

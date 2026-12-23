@@ -2,6 +2,7 @@
 // +0x30 = target record; 0x547EF0 / 0x547F20 pick the record's alternate
 // value while the unit carries the matching resource.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/TActionView.hpp"
@@ -22,8 +23,8 @@ public:
     void Save_547900(int a1);
     void Activate_547930(char a);                       // slot +0x1C
     void SetState_547980(unsigned char s);       // slot +0x5C
-    int Value_547EF0();
-    int Value_547F20();
+    PTRINT Value_547EF0();
+    PTRINT Value_547F20();
     int MoveTo_547F60(U628D40Obj* o, float x, float y, float z);   // slot +0x30
     int Work_548060(U628D40Obj* o, float x, float y, float z);   // slot +0x34
     void SetInt_548110(int v);    // +0x40

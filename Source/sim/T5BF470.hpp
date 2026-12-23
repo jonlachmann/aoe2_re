@@ -7,6 +7,7 @@
 // +0x28/+0x2C/+0x30 effect array / order / count (S5BE940 items),
 // +0x3C owning trigger system. Methods 0x5BEF30..0x5BFC40.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "guest_ptr.hpp"
@@ -18,7 +19,7 @@ public:
     unsigned char loop_4;      // +0x04
     unsigned char active_5;      // +0x05 active
     char pad_06[2];
-    int order_8;                // +0x08 objective order / time
+    PTRINT order_8;                // +0x08 objective order / time
     void* text_c;                // +0x0C description text
     int textId_10;               // +0x10 description string id
     void* name_14;               // +0x14 name string
@@ -37,14 +38,14 @@ public:
     T5BF470* Init_5BEF30(S5BFCC0* owner);   // 0x5BEF30 (body: S5BEF30 view)
     void Free_5BF270();                         // 0x5BF270 teardown
     void* AddCond_5BF570(int a1);            // 0x5BF570 append a new condition
-    int Get_5BF6B0(int index);               // condition by index
+    PTRINT Get_5BF6B0(int index);               // condition by index
     int Get_5BF820();                        // +0x30 (code-folded)
     void* AddEff_5BF830(int a1);             // 0x5BF830 append a new effect
-    int Get_5BF970(int index);               // effect by index
+    PTRINT Get_5BF970(int index);               // effect by index
     int* Get_5BFA50();                       // +0x2C effect order (code-folded)
     void SetName_5BFAF0(int a1);                   // assign the +0x14 name
     void SetByte_5BFB10(unsigned char v);    // +0x05
-    void SetInt_5BFB20(int v);               // +0x08 (code-folded)
+    void SetInt_5BFB20(PTRINT v);               // +0x08 (code-folded)
     void SetByte_5BFBA0(unsigned char v);    // +0x04
     char Get_5BFBC0();                       // 0x5BFBC0 +0x05 active
     void M_5BFBD0(char** text, int* id);     // 0x5BFBD0 +0x0C / +0x10
@@ -99,7 +100,7 @@ class S5BFBB0 {
 public:
     char pad_00[0x14];
     int field_14;
-    void Get_5BFBB0(int* out);
+    void Get_5BFBB0(PTRINT* out);
 };
 class S5BFBD0 {
 public:

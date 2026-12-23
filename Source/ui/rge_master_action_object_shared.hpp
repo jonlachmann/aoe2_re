@@ -1,6 +1,7 @@
 // rge_master_action_object_shared.hpp: TU-local records the files ui/rge_master_action_object.cpp, ui/rge_master_animated_object.cpp, ui/rge_master_combat_object.cpp, ui/rge_master_doppelganger_object.cpp, ui/rge_master_missile_object.cpp, ui/rge_master_moving_object.cpp, ui/rge_master_static_object.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 #ifndef MATCHED_NATIVE
 // The chain's constructors, written as real C++ constructors so VC6 emits the
@@ -39,10 +40,10 @@ public:
     void ReadCtor30(void* f, int a2, int a3, int a4, int rd);
     void ReadCtor40(void* f, int a2, int a3, int a4, int rd);
     void ReadCtor50(void* f, int a2, int a3, int a4, int rd);
-    void TblCtor10(int fd, void** tbl, int a3, int a4, int ld);
-    void TblCtor20(int fd, void** tbl, int a3, int a4, int ld);
-    void TblCtor30(int fd, void** tbl, int a3, int a4, int ld);
-    void TblCtor40(int fd, void** tbl, int a3, int a4, int ld);
-    void TblCtor50(int fd, void** tbl, int a3, int a4, int ld);
+    void TblCtor10(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
+    void TblCtor20(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
+    void TblCtor30(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
+    void TblCtor40(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
+    void TblCtor50(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld);
 };
 #endif

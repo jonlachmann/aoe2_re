@@ -1,10 +1,11 @@
+#include "ptrint.h"
 #include "C_cluster_43EB70.hpp"
 #include "crt/crt_callees.hpp"
 
-int __cdecl sub_43EB40();   // defined below
+PTRINT __cdecl sub_43EB40();   // defined below
 // 0x43EB30..0x43EB60 — static construction of the 0x665660 instance: 0x43EB30
 // runs the ctor (0x43EB40 -> 0x43EB70) and registers the atexit thunk 0x43EB60.
-int __cdecl sub_43EB40();
+PTRINT __cdecl sub_43EB40();
 void __cdecl sub_43EB50();   // defined below
 void __cdecl sub_43EB50();
 
@@ -46,7 +47,7 @@ void __cdecl sub_43EB30()
 }
 
 MATCH_FUNC(0x43EB40)
-int __cdecl sub_43EB40()
+PTRINT __cdecl sub_43EB40()
 {
     return ((T43EB70*)&g_unit_grouper_665660)->Other_43EB70();
 }
@@ -65,10 +66,10 @@ void sub_43EB60()
 
 // 0x43EB70 — clear the object through its init helper and return itself.
 MATCH_FUNC(0x43EB70)
-int T43EB70::Other_43EB70()
+PTRINT T43EB70::Other_43EB70()
 {
     Other_43EB90();
-    return (int)this;
+    return (PTRINT)this;
 }
 
 MATCH_FUNC(0x43EB80)
@@ -334,7 +335,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
 MATCH_FUNC(0x43F460)
 void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable, TribeTacticalAIModule* ai)
 {
-    int list[40];
+    PTRINT list[40];
     int group[40];
     int i, j;
     RGE_Action_Object* a;
@@ -344,7 +345,7 @@ void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable
         return;
     if (units->cap_0c - 1 < 0)
         units->Grow_440A20(1);
-    a = W43ECC0()->GetObject_5EA420((int)units->data_00[0]);
+    a = W43ECC0()->GetObject_5EA420((PTRINT)units->data_00[0]);
     if (!a)
         return;
     RGE_Player* player = a->owner_0c;
@@ -357,7 +358,7 @@ void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable
             break;
         if (i > units->cap_0c - 1)
             units->Grow_440A20(i + 1);
-        a = W43ECC0()->GetObject_5EA420((int)units->data_00[i]);
+        a = W43ECC0()->GetObject_5EA420((PTRINT)units->data_00[i]);
         if (!a)
             list[i] = -1;
         else if (usable == 1 && !ai->Usable_5812A0(a))

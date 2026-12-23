@@ -1,8 +1,9 @@
 // tribe_player_tu_551480_shared.hpp: TU-local records the files sim/tribe_player.cpp, sim/tu_551480.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
-class EJ_Obj84 { public: int Get_4A2060(); };
+class EJ_Obj84 { public: PTRINT Get_4A2060(); };
 
 struct EJ_Match552 { int player; int value; };
 

@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/gfx/C_cluster_443970.cpp, Source/ui/C_pnl_lst.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/gfx/C_cluster_443970.cpp
+#include "ptrint.h"
 #include "gfx/C_cluster_443970.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -401,7 +402,7 @@ int TListPanel::Char_4B5F60(int ch, int count)
 {
     int up = toupper(ch);
     int i = 0;
-    int n;
+    PTRINT n;
     for (n = lines_f8; n; n = *(int*)(n + 0x24), i++)
     {
         if (i > curLine_104 && toupper(**(char**)n) == up)
@@ -531,7 +532,7 @@ void TListPanel::Draw_4B6330()
         return;
     ((TTextPanel*)this)->DrawBackground_4BC360();
     BeginDraw_28(i);
-    int dc = render_area_20->GetDC_45FE50("pnl_lst::draw");
+    PTRINT dc = render_area_20->GetDC_45FE50("pnl_lst::draw");
     if (dc != 0)
     {
         g_iat_SelectClipRgn_61C06C(dc, clip_rgn_8c);
@@ -601,7 +602,7 @@ void TListPanel::DrawHighlightBar_4B6560()
     int rect[4];
     if (drawHighlight_1bc && curLine_104 >= topLine_100 && curLine_104 <= bottomLine_102)
     {
-        int dc = render_area_20->GetDC_45FE50("pnl_lst::draw_highlight_bar");
+        PTRINT dc = render_area_20->GetDC_45FE50("pnl_lst::draw_highlight_bar");
         if (dc)
         {
             MeasureRow_4BCBC0(dc, curLine_104 - topLine_100, curLine_104, rect, 0, 0);

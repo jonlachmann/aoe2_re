@@ -1,5 +1,6 @@
 // S5BE940 — scenario trigger effect (methods 0x5BE8D0..0x5BEC40), moved out
 // of free_sim.cpp. Layout and notes: sim/S5BE940.hpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "globals.hpp"
 #include "game/C_cluster_422A40.hpp"
@@ -11,7 +12,7 @@ extern void __cdecl sub_499C40(void** dst, char* src);   // replace heap string
 
 extern double g_scenario_version_65dcf8;                                   // scenario file version
 extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);    // write
 
 // 0x5BDDB0 — ctor: field table, +0x08, no type / texts / units, fields -1.
 MATCH_FUNC(0x5BDDB0)
@@ -55,12 +56,12 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
     int len;
     sub_4BE980(fd, &len, 4);
     if (len > 0) {
-        field_6c = (void*)(int)calloc_5F8FF0(1, len);
+        field_6c = (void*)(PTRINT)calloc_5F8FF0(1, len);
         sub_4BE980(fd, field_6c, len);
     }
     sub_4BE980(fd, &len, 4);
     if (len > 0) {
-        field_70 = (void*)(int)calloc_5F8FF0(1, len);
+        field_70 = (void*)(PTRINT)calloc_5F8FF0(1, len);
         sub_4BE980(fd, field_70, len);
     }
     if (g_scenario_version_65dcf8 <= 1.1f) {
@@ -69,7 +70,7 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
             numSelected_1c = 1;
         }
     } else if (numSelected_1c > 0) {
-        field_68 = (void*)(int)new_5F8F60(numSelected_1c * 4);
+        field_68 = (void*)(PTRINT)new_5F8F60(numSelected_1c * 4);
         sub_4BE980(fd, field_68, numSelected_1c * 4);
     }
     return this;
@@ -188,11 +189,11 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
         TSound_Driver* snd = g_game_6645c4->soundManager_90;
         if (!snd || !field_70)
             return 1;
-        ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", (int)field_70);
-        int idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
+        ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", (PTRINT)field_70);
+        int idx = snd->LoadEx_521090((PTRINT)buf, 1, 0, 6);
         if (idx == -1) {
-            ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", (int)field_70);
-            idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
+            ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", (PTRINT)field_70);
+            idx = snd->LoadEx_521090((PTRINT)buf, 1, 0, 6);
         }
         if (idx > -1)
             snd->Play_5215F0(idx);
@@ -204,11 +205,11 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
         TSound_Driver* snd = g_game_6645c4->soundManager_90;
         if (!snd || !field_70)
             return 1;
-        ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", (int)field_70);
-        int idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
+        ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", (PTRINT)field_70);
+        int idx = snd->LoadEx_521090((PTRINT)buf, 1, 0, 6);
         if (idx == -1) {
-            ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", (int)field_70);
-            idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
+            ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", (PTRINT)field_70);
+            idx = snd->LoadEx_521090((PTRINT)buf, 1, 0, 6);
         }
         if (idx > -1)
             snd->Play_5215F0_alias(idx);
@@ -315,7 +316,7 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
         int line = 0;
         if (panel_64 >= 0 && panel_64 <= 2)
             line = panel_64;
-        scr->SetMessage_4DCB30(text, (int)field_70, displayTime_3c, line);
+        scr->SetMessage_4DCB30(text, (PTRINT)field_70, displayTime_3c, line);
         return 1;
     }
     case 21: {
@@ -364,7 +365,7 @@ void S5BE940::Reset_5BE880()
 }
 
 MATCH_FUNC(0x5BE8D0)
-void S5BE940::SetIndex_5BE8D0(int index)
+void S5BE940::SetIndex_5BE8D0(PTRINT index)
 {
     type_4 = index;
 }
@@ -465,7 +466,7 @@ char S5BE940::AddUnit_5BEA60(int id)
     }
     a[n - 1] = id;
     numSelected_1c = n;
-    field_68 = (void*)(int)a;
+    field_68 = (void*)(PTRINT)a;
     return 1;
 }
 #endif
@@ -505,34 +506,34 @@ bool S5BE940::Get4_5BEB70(int* a, int* b, int* c, int* d)
 }
 
 MATCH_FUNC(0x5BEBB0)
-bool S5BE940::GetFlags_5BEBB0(int* a, int* b)
+bool S5BE940::GetFlags_5BEBB0(PTRINT* a, int* b)
 {
     S5BEItem* item = array_0[type_4];
     if (item->flag_a == 0)
         return false;
-    *a = (int)field_6c;
+    *a = (PTRINT)field_6c;
     *b = stringId_34;
     return true;
 }
 
 MATCH_FUNC(0x5BEBE0)
-bool S5BE940::Get2_5BEBE0(int* a, int* b)
+bool S5BE940::Get2_5BEBE0(PTRINT* a, int* b)
 {
     S5BEItem* item = array_0[type_4];
     if (item->flag_b == 0)
         return false;
-    *a = (int)field_70;
+    *a = (PTRINT)field_70;
     *b = field_38;
     return true;
 }
 
 MATCH_FUNC(0x5BEC10)
-bool S5BE940::GetFlag4_5BEC10(int* a, int* b)
+bool S5BE940::GetFlag4_5BEC10(PTRINT* a, int* b)
 {
     S5BEItem* item = array_0[type_4];
     if (item->flag_4 == 0)
         return false;
-    *a = (int)field_68;
+    *a = (PTRINT)field_68;
     *b = numSelected_1c;
     return true;
 }

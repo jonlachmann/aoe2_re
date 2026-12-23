@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_cluster_45DF20.hpp"
 
 extern void (*g_pfn_61c014)();
@@ -606,7 +607,7 @@ int TDrawSystem::CreateSurfaces_45EAE0()
 }
 
 MATCH_FUNC(0x45EDE0)
-void S45EDE0::Resize_45EDE0(int a1, int a2, int a3, int a4)
+void S45EDE0::Resize_45EDE0(PTRINT a1, int a2, int a3, int a4)
 {
     if (back_area_0c == 0)
         return;

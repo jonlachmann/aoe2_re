@@ -3,6 +3,7 @@
 // HKCU/HKLM keys through the ADVAPI32 import slots (0x61C008 RegCreateKeyExA)
 // into +0x00/+0x04/+0x08, then 0x4BDF50 writes (0x61C000 RegSetValueExA) and
 // 0x4BE010/0x4BE080 read values (0x61C004 RegQueryValueExA).
+#include "ptrint.h"
 #include "Function.hpp"
 
 // 0x4BDE90 — zero the three +0x00..+0x08 handles, then run the three 9-argument
@@ -53,7 +54,7 @@ extern int (__stdcall *g_iat_RegSetValueExA_61C000)(void* key, const char* name,
                                  int size);   // RegSetValueExA
 
 MATCH_FUNC(0x4BDF50)
-int TRegistry::WriteInt_4BDF50(int a1, const char* a2, int a3)
+int TRegistry::WriteInt_4BDF50(int a1, const char* a2, PTRINT a3)
 {
     int result;
     if (a1 != 0)

@@ -3,6 +3,7 @@
 // thiscall target at 0x4A22A0. The target is a placeholder until its class TU
 // carries the body.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "guest_ptr.hpp"
@@ -45,7 +46,7 @@ struct SGPlayer {
     char pad_156[0x158 - 0x156];
     struct { int f0; int id_4; }* color_158; // +0x158 player colour (+4 = colour index, 0x4E1060)
     char pad_15c[0x1a4 - 0x15c];
-    int id_1a4;                   // +0x1A4
+    PTRINT id_1a4;                   // +0x1A4
     GPTR(struct SGSelObj) grp_1a8[41]; // +0x1A8 selected objects
     int val_24c;                  // +0x24C selection count
     char pad_250[0x102c - 0x250];
@@ -102,7 +103,7 @@ struct SEntry68A0 {
 
 class SGSound {
 public:
-    SGSound(int a, const char* name, int id);   // 0x520720
+    SGSound(PTRINT a, const char* name, int id);   // 0x520720
     ~SGSound();                           // 0x520740
     void Play_5207B0(int a, int b, int c);
     void Set_520A80(int a);
@@ -125,9 +126,9 @@ struct SGPoint { int x; int y; };
 #include "game/C_cluster_423AC0.hpp"   // its +0x1610 object (SGPly2 view merged)
 #include "game/S438120.hpp"            // its +0x15F8 object (SGTbl view merged)
 
-class SGScore { public: int Get_4A2060(); };   // the player's +0x84 score object (0x4A2060: +0x1C)
+class SGScore { public: PTRINT Get_4A2060(); };   // the player's +0x84 score object (0x4A2060: +0x1C)
 class SGObj { public: char Stance_4AD440(int index); char pad[0x84]; SGScore* score_84; char pad_88[0x98 - 0x88];
-    int name_98; char pad_9c[0xa2 - 0x9c]; char state_a2;
+    PTRINT name_98; char pad_9c[0xa2 - 0x9c]; char state_a2;
     char pad_a3[0x154 - 0xa3]; char b154; char pad_155[0x158 - 0x155];
     struct { int f0; int id_4; }* color_158;   // +0x158 player colour (+4 = colour index)
     char pad_15c[0xa1c - 0x15c]; short sa1c; char pad_a1e[0x166c - 0xa1e]; float f166c; float f1670; };
@@ -142,12 +143,12 @@ public:
     void SetSpeed_58DF50(float speed);
     void Poll_43A720();
     void M_58E590(void* obj, int id, short n);
-    void M_58E990(int obj);
+    void M_58E990(PTRINT obj);
 };
 class SGCmdMap {
 public:
     void Move_5247B0(int a, int x, int y, int z);
-    void M_5247E0(int a, int on);
+    void M_5247E0(PTRINT a, int on);
     void Remove_5246F0(int id);   // 0x5246F0
 };
 // The player's selected object as 0x4DF6B0 reads it.
@@ -262,7 +263,7 @@ public:
     virtual void s100();
     virtual void V_104();
     virtual void V_108(char* text, int id, int flag);
-    void M_4B6C60(int a, char* text, int c, int d, int e, int f, int g, int h, int i, int j);
+    void M_4B6C60(int a, char* text, int c, int d, int e, int f, int g, int h, PTRINT i, int j);
     int M_4B7830();
     void Scroll_5C81F0(int cmd);
     void JumpPing_5C3660();       // 0x5C3660 (C_diam_map, the +0x1068 map)
@@ -272,7 +273,7 @@ public:
     int M_40B630();
     void SetDisabled_4AF980(int a);
     void Hide_4B70F0();
-    void SetObj_5A78A0(int a);
+    void SetObj_5A78A0(PTRINT a);
     void M_4A1CD0();
     void M_4A1E50(int a, int b);
     void LoadMask_443B50(char* name, int id);
@@ -282,7 +283,7 @@ public:
     int GetState_4AF9F0();
     void SelectRadio_4AF870();
     void Clear_4B2AD0();
-    void AddText_4B2910(int a, int b);
+    void AddText_4B2910(PTRINT a, int b);
     int M_4B28B0(int a);
     void SetWorld_5D40C0(void* p);
     void SetPlayer_4441C0(void* p);
@@ -293,7 +294,7 @@ public:
     void SetTextColors_4AF800(int index, int color, int a3);
     int Mode_5C47D0();
     void SetPlayer_5AC660(int kind, int id);
-    void ShowMessage_4B6F80(int a, char* text, int id, int flags, int r, int g, int b, int c, int d, int e, int f);
+    void ShowMessage_4B6F80(int a, char* text, int id, int flags, int r, int g, int b, PTRINT c, int d, PTRINT e, int f);
     void SetInt_5C47C0(int v);
     void Reset_5C53B0();
     void SetMode_5A7920(int a);
@@ -398,13 +399,13 @@ public:
     void HideChat_4DC820();
     void AddChat_4DC860(int idx);
     void Sound_4DCB10(char* text, int priv);   // 0x4DCB10 add a line to the chat log
-    void SetMessage_4DCB30(char* text, int a2, int secs, int idx);
+    void SetMessage_4DCB30(char* text, PTRINT a2, int secs, int idx);
     void ClearMessage_4DCBD0(int idx);
     int KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift);  // key_down_action
     int Action_4DD780(SGPnl* who, int code, int a, int b);  // slot +0xC4
     void Command_4DE050(int cmd, int a, int b);
     void M_4378C0();              // 0x4378C0 (empty, folded)
-    void M_408650(int a);         // 0x408650 (empty, folded)
+    void M_408650(PTRINT a);         // 0x408650 (empty, folded)
     void YesNoBoxId_4A5E50(int str, const char* name, int a, int b);
     int M_4A6360(SGPnl* who, int code, int a, int b);  // 0x4A6360 panel_ez action
     void M_4E36B0();
@@ -433,7 +434,7 @@ public:
     void M_4E6520();
     void M_4E65D0();
     void SetPanelMode_4E84C0(char on);
-    int M_4E8510();
+    PTRINT M_4E8510();
     void BusyOff_4A6240();
     void SetMode_4E3F50(char mode);
     void M_4E6160(int a1);
@@ -495,7 +496,7 @@ public:
     void M_4E6BA0();
     void M_4E6C30();
     void ResetButtons_4E6C10();
-    short SetupButton_4DFF50(int a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
+    short SetupButton_4DFF50(int a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, PTRINT a10, PTRINT a11, int a12);
     void M_4E8570();
 
     char pad_484[0x490 - 0x484];
@@ -523,7 +524,7 @@ public:
     int research_shape_1020;                    // +0x1020 research button shape (0x4E6C30)
     int train_shape_1024;                    // +0x1024 train button shape
     int arr_1028[6];              // +0x1028 (0x4E68A0 button index table)
-    int btn_bg_shape_1040;                    // +0x1040 button background shape
+    PTRINT btn_bg_shape_1040;                    // +0x1040 button background shape
     int f1044;                    // +0x1044 (0x4E6480 button value)
     char pad_1048[0x104c - 0x1048];
     int f104c;                    // +0x104C (0x4E4CE0 button shape)
@@ -582,7 +583,7 @@ public:
     unsigned last_1208;           // +0x1208
     unsigned interval_120c;       // +0x120C
     unsigned last_1210;           // +0x1210
-    int player_1214;              // +0x1214
+    PTRINT player_1214;              // +0x1214
     short val_1218;               // +0x1218
     char pad_121a[0x121c - 0x121a];
     SRec1224* records_121c;              // +0x121C record list (0x4E6C30)
@@ -648,7 +649,7 @@ public:
     char pad_17b9[0x17bc - 0x17b9];
     unsigned last_toggle_17bc;               // +0x17BC last 0x4E6430 toggle
     unsigned flash_17c0;          // +0x17C0 last button flash (0x4E6480)
-    int f17c4;                    // +0x17C4
+    PTRINT f17c4;                    // +0x17C4
     int chat_end_17c8;            // +0x17C8 scrolled to the end (0x4E82B0)
     int chat_reset_17cc;          // +0x17CC
     char pad_17d0[0x17d4 - 0x17d0];
@@ -682,8 +683,8 @@ public:
     int Resize_4A11F0(int w, int h);
     int M_4DA600(int w, int h);  // slot +0x50 resize
     void M_4DC7B0(int a1, int a2);
-    int Get_4E8530();
-    int Get_4E8540();
+    PTRINT Get_4E8530();
+    PTRINT Get_4E8540();
     int Get_4E8550();
     void SetInt_4E8610(int v);
     int Get_4E8270(int index);

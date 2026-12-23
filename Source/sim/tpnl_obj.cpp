@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_tpnl_obj.cpp
 // TRIBE_Panel_Object bodies, moved out of sim/free_sim.cpp (cycle 54).
+#include "ptrint.h"
 #include "C_tpnl_obj.hpp"
 #include "globals.hpp"
 #include "game/C_global_66451C.hpp"
@@ -190,7 +191,7 @@ typedef int (__cdecl *Sprintf5A9580)(char* dst, const char* fmt, double v);
 #ifndef MATCHED_NATIVE
 #include "types/sim/T59C600Tech.h"
 #include "sim/T5A9780Wld.hpp"   // T5A9780Wld
-class T5A9780Scr { public: int Get_4E8530(); int Get_4E8550(); };
+class T5A9780Scr { public: PTRINT Get_4E8530(); int Get_4E8550(); };
 static inline T5A9780Wld* W_5A9780() { return (T5A9780Wld*)g_game_6645c4->world_41C; }
 class T5A9780Plr { public: char pad_0[0x74]; TRIBE_Master_Building_Object** f74; };
 typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b);
@@ -204,7 +205,7 @@ typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b)
 // when squeezed; then the sundial progress frame (or 0x507F/0x5080 for states
 // 4/0x20) and "<verb> - y%" plus the item name through GDI.
 #ifndef MATCHED_NATIVE
-class T5A9C40Scr { public: int Get_4E8540(); };
+class T5A9C40Scr { public: PTRINT Get_4E8540(); };
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 #include "sim/C_vt627428.hpp"   // folded: T5A9C40Obj
 typedef int (__cdecl *Sprintf5A9C40a)(char* dst, const char* fmt);
@@ -219,7 +220,7 @@ typedef int (__cdecl *Sprintf5A9C40d)(char* dst, const char* fmt, int a);
 // with its hp bar; the help string is 0xA488 for one unit, 0xA489 when all
 // share a type (or are all class 3), else 0xA48A.
 #ifndef MATCHED_NATIVE
-class T5AA4C0Scr { public: int M_4E8510(); int Get_4E8540(); };
+class T5AA4C0Scr { public: PTRINT M_4E8510(); PTRINT Get_4E8540(); };
 #endif
 
 // 0x5AA870 — garrison page: the units inside the selected object (+0x854
@@ -229,7 +230,7 @@ class T5AA4C0Scr { public: int M_4E8510(); int Get_4E8540(); };
 // one unit / all of one type / mixed, the even ones for type 20 holders.
 // Returns 0 when there is nothing to show.
 #ifndef MATCHED_NATIVE
-class T5AA870Scr { public: int Get_4E8540(); };
+class T5AA870Scr { public: PTRINT Get_4E8540(); };
 class T5AA870List { public: O5AADObj** items; int count; };
 class T5AA870Obj {
 public:
@@ -543,7 +544,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
         short frame = o->master_08->icon_id_54;
         if (frame != -1) {
             int off = 0;
-            int shape;
+            PTRINT shape;
             if (o->master_08->interface_kind_97 == 2 || o->master_08->interface_kind_97 == 0xa) {
                 shape = ((int*)field_110)[o->b250];
                 off++;
@@ -598,7 +599,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
         if (!g->debugInfo_1498 && obj_854->owner_0c->f9c && !stack) {
             O5AADPlr* owner = obj_854->owner_0c;
             if (owner != player_850 || (!busy && !idle)) {
-                g->GetMessageText_028(0x69, owner->b155, 0, (int)name, 100);
+                g->GetMessageText_028(0x69, owner->b155, 0, (PTRINT)name, 100);
                 TextOutA(render_area_20->DC_38, x_0c + 0x96, y_10 + 0x22, name, strlen(name));
                 ((Sprintf5A7950a)sub_5FCE14)(name, "%s", obj_854->owner_0c->f98);
                 TextOutA(render_area_20->DC_38, x_0c + 0x96, y_10 + 0x36, name, strlen(name));
@@ -1135,7 +1136,7 @@ void TRIBE_Panel_Object::DrawProgress_5A9780(int act, int x, int y)
 {
 #ifndef MATCHED_NATIVE
     int frame;
-    int shape;
+    PTRINT shape;
     int yoff = 0;
     char name[100];
     char verb[256];
@@ -1253,7 +1254,7 @@ have:
     if (height_18 > 0x8c)
         yoff = 0xc;
     if (render_area_20->Lock_45FD90("tpnl_obj::draw_research", 1)) {
-        int shape = ((T5A9C40Scr*)parent_40)->Get_4E8540();
+        PTRINT shape = ((T5A9C40Scr*)parent_40)->Get_4E8540();
         int last = obj->carriedTotal_1E4 - 1;
         i = max - 1;
         if (i >= last)
@@ -1423,8 +1424,8 @@ void TRIBE_Panel_Object::DrawGroup_5AA4C0()
         float b = (float)(per - 1);
         step = 41.0f * a / b;
     }
-    int shape1 = ((T5AA4C0Scr*)parent_40)->Get_4E8540();
-    int shape2 = ((T5AA4C0Scr*)parent_40)->M_4E8510();
+    PTRINT shape1 = ((T5AA4C0Scr*)parent_40)->Get_4E8540();
+    PTRINT shape2 = ((T5AA4C0Scr*)parent_40)->M_4E8510();
     O5AADPlr* pl = player_850;
     int skip = 0;
     int cnt = pl->f24c;
@@ -1479,7 +1480,7 @@ void TRIBE_Panel_Object::DrawGroup_5AA4C0()
         O5AADObj* o = player_850->sel_1a8[j];
         if (!o)
             continue;
-        int shape = o->master_08->interface_kind_97 == 2 || o->master_08->interface_kind_97 == 0xa ? shape2 : shape1;
+        PTRINT shape = o->master_08->interface_kind_97 == 2 || o->master_08->interface_kind_97 == 0xa ? shape2 : shape1;
         int x = (int)(col * step + 8.0f);
         AddCell_5ABB40(k, x, y, 0x28, 0x28, (TShape*)shape, o->master_08->icon_id_54, o->owner_0c, -2, o->id_04, str, o->master_08->lang_name_0c);
         if (!(o->master_08->selection_effect_b4 & 2)) {
@@ -1519,11 +1520,11 @@ int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    int n = obj_854->AttachedCount_52C6A0();
+    PTRINT n = obj_854->AttachedCount_52C6A0();
     float step = 41.0f;
     int cols = width_14 < 0x136 ? 4 : 6;
     int cell = 0x28;
-    int skip = 0;
+    PTRINT skip = 0;
     int rows = 3;
     if (obj_854->owner_0c != player_850) {
         n = 0;
@@ -1557,8 +1558,8 @@ int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
         float b = (float)(per - 1);
         step = a * 41.0f / b;
     }
-    int shape = ((T5AA870Scr*)parent_40)->Get_4E8540();
-    int row, col;
+    PTRINT shape = ((T5AA870Scr*)parent_40)->Get_4E8540();
+    PTRINT row, col;
     if (n <= per) {
         row = 0;
         col = n - 1;
@@ -2058,7 +2059,7 @@ void TRIBE_Panel_Object::AddCell_5ABB40(int idx, int x, int y, int w, int h, TSh
     rec[idx].f4 = y;
     rec[idx].f8 = w;
     rec[idx].fc = h;
-    rec[idx].f10 = (int)shape;
+    rec[idx].f10 = (PTRINT)shape;
     rec[idx].f14 = frame;
     rec[idx].f20 = v20;
     rec[idx].f24 = v24;
@@ -2075,7 +2076,7 @@ void TRIBE_Panel_Object::AddCell_5ABB40(int idx, int x, int y, int w, int h, TSh
         sub_619860(player->f158->f_0C);
     int p = idx == pressed_82c && hover_found_830 ? 1 : 0;
     int d = 1;
-    if ((int)shape == field_10c)
+    if ((PTRINT)shape == field_10c)
         d = 2;
     render_area_20->SetClipBounds_460740(x_0c + p + x + 2, y_10 + p + y + 2, x_0c + x + w - 3,
                                    y_10 + y + h - 3);

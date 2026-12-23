@@ -1,5 +1,6 @@
 // S5BFCC0 — scenario trigger system (methods 0x5BFCC0..0x5C0850), moved out
 // of free_sim.cpp. Layout and notes: sim/S5BFCC0.hpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -108,7 +109,7 @@ void S5BFCC0::Free_5BFE70()
 }
 
 // 0x5BFF00 — save: version 1.6, the +0x04 flag, the triggers and the order.
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);    // write
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BFF00)
 void S5BFCC0::Save_5BFF00(int fd)
@@ -340,7 +341,7 @@ T5BF470* S5BFCC0::Add_5C05B0()
 }
 
 MATCH_FUNC(0x5C06B0)
-int S5C06B0::Get_5C06B0(int index)
+PTRINT S5C06B0::Get_5C06B0(int index)
 {
     if (index >= count_18 || index < 0)
         return 0;
@@ -380,7 +381,7 @@ void S5BFCC0::Remove_5C06D0(int index)
 }
 
 MATCH_FUNC(0x5C07A0)
-int S5C07A0::Get_5C07A0()
+PTRINT S5C07A0::Get_5C07A0()
 {
     return *(int*)((char*)this + 0x14);
 }

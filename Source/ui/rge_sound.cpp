@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_cluster_51FB60.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_cluster_520720.hpp"
@@ -10,9 +11,9 @@ void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
 class TWave51F {
 public:
     char pad_00[0x20];
-    TWave51F(int a1, int a2, int a3);
+    TWave51F(PTRINT a1, PTRINT a2, int a3);
 };
-TWave51F::TWave51F(int a1, int a2, int a3)
+TWave51F::TWave51F(PTRINT a1, PTRINT a2, int a3)
 {
     ((C_cluster_520720*)this)->M_520720(a1, a2, a3);
 }
@@ -65,7 +66,7 @@ RGE_Sound* RGE_Sound::Init_51FB60(int fd, int a2)
             sub_4BE980(fd, &items_04[i].prob_14, 2);
             sub_4BE980(fd, &items_04[i].civ_16, 2);
             sub_4BE980(fd, &items_04[i].player_18, 2);
-            items_04[i].wave_1c = (C_cluster_520720*)new TWave51F(a2, (int)&items_04[i], items_04[i].resource_10);
+            items_04[i].wave_1c = (C_cluster_520720*)new TWave51F(a2, (PTRINT)&items_04[i], items_04[i].resource_10);
             items_04[i].state_20 = 2;
         }
     } else {
@@ -98,7 +99,7 @@ void RGE_Sound::Free_51FCB0()
 
 // 0x51FD20 — write the record to fd (header, then each item's name, resource,
 // probability and filters).
-extern void __cdecl sub_4BEBD0(int fd, void* data, int size);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* data, int size);
 MATCH_FUNC(0x51FD20)
 void RGE_Sound::Save_51FD20(int fd)
 {
@@ -129,7 +130,7 @@ void RGE_Sound::Reload_51FDD0(int a2)
             free_5F90B0(w);
         }
         if (a2)
-            items_04[i].wave_1c = (C_cluster_520720*)new TWave51F(a2, (int)&items_04[i],
+            items_04[i].wave_1c = (C_cluster_520720*)new TWave51F(a2, (PTRINT)&items_04[i],
                                                                   items_04[i].resource_10);
         else
             items_04[i].wave_1c = 0;

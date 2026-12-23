@@ -1,6 +1,7 @@
 // C_cluster_4B7720 — cluster anchored at 0x4B7720 (ui region).
 // This TU carries the single byte-verified pointer-deref getter at +0x38C.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -52,8 +53,8 @@ public:
     int blitBottom_364;                 // +0x364 blit bottom
     char pad_368[0x370 - 0x368];
     int field_370;                 // +0x370 (cleared by 0x4B70F0)
-    int field_374;                 // +0x374
-    int field_378;                 // +0x378
+    PTRINT field_374;                 // +0x374
+    PTRINT field_378;                 // +0x378
     int field_37c;                 // +0x37C
     int field_380;                 // +0x380
     int soundId_384;                 // +0x384 pending id, -1 = none
@@ -62,7 +63,7 @@ public:
     C_cluster_4B7720* sibling1_390;   // +0x390 sibling message panel
     C_cluster_4B7720* sibling2_394;   // +0x394 sibling message panel
     void ShowMessage_4B6F80(int state, char* text, int color, int shadow, int font,
-                    int a6, int a7, int a8, int a9, int a10, int a11);
+                    int a6, int a7, PTRINT a8, int a9, PTRINT a10, int a11);
     int RenderToImageBuffer_4B7850();
     void Draw_4B7170();
     int Tick_4B7650();

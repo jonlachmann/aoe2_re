@@ -3,6 +3,7 @@
 // state, +0x10 target, +0x20.. goal, +0x44 range, +0x4C target-engaged flag,
 // +0x54/+0x58 last seen target position, +0x5C target id.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/TActionView.hpp"   // TActList
@@ -10,7 +11,7 @@
 #define T628368_PAD4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 
 #include "ui/C_vt621200.hpp"   // folded: T628368Master
-class T628368Vis { public: char M_416E20(int a1, int x, int y); };
+class T628368Vis { public: char M_416E20(PTRINT a1, int x, int y); };
 class RGE_Static_Object;
 #include "engine-late/C_vt62D238.hpp"   // folded: T628368World
 #include "ui/C_vt622368.hpp"   // folded: T628368Owner
@@ -39,5 +40,5 @@ public:
     int Engage_540700();
     void Release_540730();
     TRIBE_Action_Convert* D_53F450(int flags);   // 0x53F450 scalar deleting dtor
-    TRIBE_Action_Convert* Init_53F520(int a1, int a2, int a3, int a4, int a5);
+    TRIBE_Action_Convert* Init_53F520(int a1, PTRINT a2, int a3, int a4, int a5);
 };

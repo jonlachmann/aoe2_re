@@ -5,6 +5,7 @@
 // structure pass from the per-function views of C_cluster_4378D0.cpp.
 // The screen at ui/C_vt6251E4 keeps one at +0x9F8 (its T4F0D70Svc view).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -29,7 +30,7 @@ public:
     int* Get_437970(int a2);
     int SetName_437990(int i, char* name);
     G4379E0 GetGuid_4379E0(int i);
-    void SetGuid_437A40(int i, int v);
+    void SetGuid_437A40(int i, PTRINT v);
     int GetUsable_437A70(int i);
     void SetUsable_437AA0(int i, int v);
 };

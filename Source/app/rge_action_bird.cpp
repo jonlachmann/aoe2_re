@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61C62C.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61C62C.cpp
+#include "ptrint.h"
 #include "C_vt61C62C.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -28,7 +29,7 @@ RGE_Action_Bird* RGE_Action_Bird::Init_402990(int a1, int a2)
 }
 
 MATCH_FUNC(0x4029C0)
-RGE_Action_Bird* RGE_Action_Bird::Init_4029C0(int a1, int a2, int a3, int a4, int a5)
+RGE_Action_Bird* RGE_Action_Bird::Init_4029C0(int a1, PTRINT a2, int a3, int a4, int a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -62,24 +63,24 @@ MATCH_FUNC(0x402A40)
 void RGE_Action_Bird::M_402A40(unsigned char state)
 {
     state_0c = state;
-    int v;
+    PTRINT v;
     switch (state)
     {
     case 6:
         timer_2C = (float)(rand_5FCA45() * 10 / 32767 + 5);
-        v = ((int)task_30->procGfx_38);
+        v = ((PTRINT)task_30->procGfx_38);
         if (v)
             ((T402AUnitVt*)actor_08)->U_40(v);
         else
-            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((int)actor_08->master_08) + 0x18));
+            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((PTRINT)actor_08->master_08) + 0x18));
         break;
     case 4:
         timer_2C = (float)(rand_5FCA45() * 10 / 32767 + 5);
-        v = ((int)task_30->moveGfx_34);
+        v = ((PTRINT)task_30->moveGfx_34);
         if (v)
             ((T402AUnitVt*)actor_08)->U_40(v);
         else
-            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((int)actor_08->master_08) + 0x18));
+            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((PTRINT)actor_08->master_08) + 0x18));
         break;
     default:
         subActions_34->Clear_4058C0();

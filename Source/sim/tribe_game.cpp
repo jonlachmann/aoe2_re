@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x5BD500, 0x5BD510.
 
 // ---- from Source/sim/C_vt62C1E0.cpp
+#include "ptrint.h"
 #include "vtable.h"
 #include "C_vt62C1E0.hpp"
 #include "game/C_global_66451C.hpp"
@@ -24,9 +25,9 @@
 
 extern unsigned char g_str_empty_75fdc4;
 
-extern int g_cursor_id_66459C;
+extern PTRINT g_cursor_id_66459C;
 extern void __stdcall Hook_421FC0(int a1, int a2);
-extern int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5);
+extern int __stdcall sub_41FAC0(TRIBE_Game* a1, PTRINT a2, int a3, int a4, PTRINT a5);
 
 // Menu-idle tick 0x5BB2D0 (vtable slot +0xD0) dependencies.
 #include "ui/S50GetBulk.hpp"
@@ -39,7 +40,7 @@ extern int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5);
 #include "app/S48F970Get.hpp"
 
 extern "C" void __stdcall Receive_433ED0(void* obj);
-extern "C" void __stdcall MessageBox_4A5D40(int obj, char* text, int a3, int a4, int a5);
+extern "C" void __stdcall MessageBox_4A5D40(PTRINT obj, char* text, int a3, int a4, int a5);
 extern "C" int __stdcall Hook_42F640(void* obj);
 extern "C" void __stdcall Hook_5B9DF0(void* obj);
 extern "C" int __stdcall IsHumanPlayer_42D610(void* obj, int index);
@@ -52,15 +53,15 @@ extern "C" void __stdcall InitScripts_5C9A50(void* obj);
 extern "C" void __stdcall ResetScripts_5C9DC0();
 extern "C" void __stdcall Tick_4DB890();
 extern "C" void __stdcall Hook_Vt16(void* obj);
-extern "C" int __stdcall Hook_SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
+extern "C" int __stdcall Hook_SendMessageA(void* hwnd, unsigned msg, int wp, PTRINT lp);
 
 #ifdef MATCHED_NATIVE
 extern "C" int g_cvt_idle_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 #endif
 
-static void* GuestPtr(unsigned va)
+static void* GuestPtr(UPTRINT va)
 {
-    unsigned v = *(unsigned int*)ADDR(va);
+    UPTRINT v = *(unsigned int*)ADDR(va);
     return v == 0 ? 0 : ADDR((void*)(unsigned long)v);
 }
 
@@ -274,7 +275,7 @@ extern char g_title_75fcc4[0x100];
 #ifndef MATCHED_NATIVE
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #define DRAW_5BC550 ((TDrawSystem*)drawSystem_68)
 #undef DRAW_5BC550
@@ -381,8 +382,8 @@ extern "C" int g_cvt_slot18_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 extern "C" int g_cvt_slot24_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 extern "C" int g_cvt_slot00_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 #endif
-extern int g_debug_log_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
-extern int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);
+extern PTRINT g_debug_log_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
+extern int __stdcall Hook_473AE0(int a1, PTRINT a2, char* a3, int a4);
 
 
 // 0x41B700 — copy a string while expanding each 0x41..0x5F byte through the
@@ -409,16 +410,16 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 // Unresolved callees (lifted only).
 #include "types/ui/C_cluster_4A5CE0.h"
 class T42DBC0 { public: int CheckLobbyLaunch_42DBC0(); };                        // [this+0x1B0] screen manager
-class T51D140 { public: char pad_00[0x840]; T51D140(int a1, int a2, int a3, int a4, int a5); };
+class T51D140 { public: char pad_00[0x840]; T51D140(PTRINT a1, int a2, PTRINT a3, int a4, int a5); };
 class T4F2390 { public: char pad_00[0xdc]; int field_dc; char pad_e0[0x7f0 - 0xe0]; T4F2390(); };
-class T4A5D40 { public: void MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5); };
+class T4A5D40 { public: void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5); };
 class T4F4920 : public T4A5D40 { public: char pad_00[0xdbc]; T4F4920(); };
 class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(int a1); };
 class T15F0 { public: char pad_00[0x17c]; int field_17c; };
 class T1B0 { public: char pad_00[0x15f0]; T15F0* lobby_15f0; T15F0* Get15F0() { return lobby_15f0; } };
 
-extern int g_664514, g_664518, g_66452c;
-extern int g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
+extern PTRINT g_664514, g_664518, g_66452c;
+extern PTRINT g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
 extern unsigned char g_75ff35;
 extern int g_notified_d_75fe04[9];
 extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
@@ -477,7 +478,7 @@ public:
 // line, expands it through 0x41B700, writes a "c:\\<n>.id" marker on a hidden
 // switch, NOTERRAINSOUND -> 0x75FF18, a "...=N" speed clamped to 25..200 into
 // 0x5BB200, then runs the base parser.
-extern int __cdecl sub_41B700(char* a1, char* a2, int a3);
+extern PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // fopen
 
 // 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
@@ -573,7 +574,7 @@ public:
 // Guest-only (Win32 IAT, guest globals/screens): the native build keeps the
 // weak no-op stub for Hook_5B4B10 from Scripts/matched_stubs.cpp.
 #ifndef MATCHED_NATIVE
-class T5B4B10View { public: void Clear_45E8F0(); void SetPalette_45F5C0(int a1); };   // [this+0x68]
+class T5B4B10View { public: void Clear_45E8F0(); void SetPalette_45F5C0(PTRINT a1); };   // [this+0x68]
 #include "app/T5B4B10Obj.hpp"   // T5B4B10Obj
 class T5B4B10Scen {                                                       // [+0x41C]+0x6C
 public:
@@ -606,7 +607,7 @@ public:
     char pad_04[0xdc - 0x04];
     int field_dc;                  // +0xDC construction error
     char* M_4A2060();
-    void MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5);
+    void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5);
 };
 class T5B50D0Menu : public T5B50D0Screen { public: char pad_e0[0xd2c - 0xe0]; T5B50D0Menu(); };      // 0x4EB4B0
 class T5B50D0Open : public T5B50D0Screen { public: char pad_e0[0x98c - 0xe0]; T5B50D0Open(); };      // 0x4E8620
@@ -651,7 +652,7 @@ extern int g_comm_quiet_75ff38;
 class T5B7D90Panel { public: char* M_4A2060(); };
 class T5B7D90Snd { public: char pad_00[5]; unsigned char busy_5; };
 extern int g_path_search_budget_64d4c8;
-extern int g_6645b0, g_6645b4;
+extern PTRINT g_6645b0, g_6645b4;
 extern unsigned char g_75ff35;
 #endif // !MATCHED_NATIVE
 
@@ -660,7 +661,7 @@ extern unsigned char g_75ff35;
 // 0x64D4C0 flag over to 0x65D3F8. Try 0x5B8260, then 0x5BA080, then the
 // scenario editor menu (0x5B50D0); if all fail, 0x41F5F0.
 #ifndef MATCHED_NATIVE
-extern int g_65d3f8;
+extern PTRINT g_65d3f8;
 #endif // !MATCHED_NATIVE
 
 // 0x5B8260 — start a single-player scenario <name>.scn: reset the game
@@ -845,7 +846,7 @@ class T5B9430Slots { public: int M_42F640(); };
 // returns 1. The first code and the 0x69..0x71 group need option +0x9A9;
 // nothing works unless option +0x9AE (cheats) is set.
 #ifndef MATCHED_NATIVE
-int __cdecl sub_41B700(char* a1, char* a2, int a3);
+PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 #endif // !MATCHED_NATIVE
 
 // 0x5B9DF0 — leave a game for the menus: show the blank screen, restore the
@@ -1301,7 +1302,7 @@ int TRIBE_Game::SetupGame_5B17D0()
     return 1;   // the screens (panels, fonts, movies) come next in the port: docs/sdl3_port_plan.md
 #endif
     this->early_exit_204 = g_iat_CreateWindowExA_61C398(0, g_str_static_65D5BC, g_str_inputdisabledwindow_65D5C4, 0x40000000,
-                             0, 0, 1, 1, (int)(PTRINT)this->hwnd_28, 0, this->progInfo_24->hInstance_410, 0);
+                             0, 0, 1, 1, (PTRINT)(PTRINT)this->hwnd_28, 0, this->progInfo_24->hInstance_410, 0);
     g_have_codec_75ff44 = ICInfo_5ECE38(0x63646976, 0x30357669, info);
     if (CV_REGCTX()->ReadInt_4BE080(1, g_str_advanced_buttons_65D570) == 1)
         this->field_1C8C = 1;
@@ -1323,7 +1324,7 @@ int TRIBE_Game::SetupGame_5B17D0()
     }
     if (M_422180(g_str_lobby_64D8E8))
     {
-        new T51D140((int)(size_t)g_str_status_screen_64D90C, 0x4bf, (int)(size_t)g_str_scr1_6547AC, 0xc383, 0);
+        new T51D140((PTRINT)(size_t)g_str_status_screen_64D90C, 0x4bf, (PTRINT)(size_t)g_str_scr1_6547AC, 0xc383, 0);
         g_panel_system_66ea48.SetCurrentPanel_49F770(g_str_status_screen_64D90C, 0);
         r = ((T42DBC0*)this->comm_1B0)->CheckLobbyLaunch_42DBC0();
         if (r == -1)
@@ -2161,7 +2162,7 @@ int TRIBE_Game::StartMovie_5B4590(int id, char* name)
     if (videoWnd_1460 != 0)
     {
         char buf[100];
-        SendMessageA(videoWnd_1460, 0x46a, 100, (int)buf);
+        SendMessageA(videoWnd_1460, 0x46a, 100, (PTRINT)buf);
         if (buf[0] != 0 && strcmp(buf, "stopped") != 0)
             SendMessageA(videoWnd_1460, 0x808, 0, 0);
         SendMessageA(videoWnd_1460, 0x10, 0, 0);
@@ -2289,7 +2290,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
     this->movieId_1464 = -1;
     if (videoWnd_1460 != 0)
     {
-        SendMessageA(videoWnd_1460, 0x46a, 100, (int)buf);
+        SendMessageA(videoWnd_1460, 0x46a, 100, (PTRINT)buf);
         if (buf[0] != 0 && strcmp(buf, "stopped") != 0)
             SendMessageA(videoWnd_1460, 0x808, 0, 0);
         SendMessageA(videoWnd_1460, 0x10, 0, 0);
@@ -2891,7 +2892,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         o = world_41C->GetObject_5EA420(a4);
         if (player == world_41C->curr_player_94 && screen_game_149c != 0) {
             PlaySound_4222C0(3, 0, 0);
-            GetMessageText_028(0x67, 0x6e, a3, (int)buf, 0x100);
+            GetMessageText_028(0x67, 0x6e, a3, (PTRINT)buf, 0x100);
             SCR_5B5D00->SetStatusText_4DF960(1, buf, g_color_background_65e3c7, g_status_color_772224);
             if (o && SCR_5B5D00->map_1068)
                 SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
@@ -2902,7 +2903,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         o = world_41C->GetObject_5EA420(a4);
         if (player == world_41C->curr_player_94 && screen_game_149c != 0) {
             PlaySound_4222C0(3, 0, 0);
-            GetMessageText_028(0x67, 0x3e8, a3, (int)buf, 0x100);
+            GetMessageText_028(0x67, 0x3e8, a3, (PTRINT)buf, 0x100);
             SCR_5B5D00->SetStatusText_4DF960(1, buf, g_color_background_65e3c7, g_status_color_772224);
             if (o && SCR_5B5D00->map_1068)
                 SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
@@ -3362,7 +3363,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         if (player != world_41C->curr_player_94 || screen_game_149c == 0)
             break;
         PlaySound_4222C0(3, 0, 0);
-        GetMessageText_028(0x67, 1, 1, (int)buf, 0x100);
+        GetMessageText_028(0x67, 1, 1, (PTRINT)buf, 0x100);
         SCR_5B5D00->SetStatusText_4DF960(1, buf, g_color_background_65e3c7, g_status_color_772224);
         return;
     case 140:
@@ -3461,7 +3462,7 @@ fail:
     SetName_5B2EE0(0);
     if (a1 != 0)
         return M_5B9430();
-    StartMovie_5B4590(3, (char*)(((int)world_41C->obj_6c) + 0x156c));
+    StartMovie_5B4590(3, (char*)(((PTRINT)world_41C->obj_6c) + 0x156c));
     return 1;
 }
 #pragma function(strcpy)
@@ -3798,9 +3799,9 @@ void TRIBE_Game::QuitGame_5B8800()
             g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
             M_421F40();
             if (CurrentPlayer_41F840()->field_a2 == 1)
-                StartMovie_5B4590(4, (char*)(((int)world_41C->obj_6c) + 0x164c));
+                StartMovie_5B4590(4, (char*)(((PTRINT)world_41C->obj_6c) + 0x164c));
             else
-                StartMovie_5B4590(4, (char*)(((int)world_41C->obj_6c) + 0x172c));
+                StartMovie_5B4590(4, (char*)(((PTRINT)world_41C->obj_6c) + 0x172c));
         }
     }
 }
@@ -4499,8 +4500,8 @@ void TRIBE_Game::PackOptions_5BA220()
     T5BA220Read r;
     if (comm_1B0 == 0)
         return;
-    GetOptions_4215B0((int)&r.o);
-    ReadSettings_5BAC30((int)&r.s);
+    GetOptions_4215B0((PTRINT)&r.o);
+    ReadSettings_5BAC30((PTRINT)&r.s);
     p.b04 = r.o.b04;
     p.b8a = r.o.b8a;
     p.b9a = r.o.b9a;
@@ -4689,7 +4690,7 @@ void TRIBE_Game::ApplyOptions_5BA5C0()
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5BAB10)
-void TRIBE_Game::M_5BAB10(int a1)
+void TRIBE_Game::M_5BAB10(PTRINT a1)
 {
     T5BAB10Settings* s = (T5BAB10Settings*)a1;
     M_5BAD80(s->f00);
@@ -4719,7 +4720,7 @@ void TRIBE_Game::M_5BAB10(int a1)
 
 // 0x5BAC30 — read the game settings back into a 0x5BAB10 block via the getters.
 MATCH_FUNC(0x5BAC30)
-void TRIBE_Game::ReadSettings_5BAC30(int a1)
+void TRIBE_Game::ReadSettings_5BAC30(PTRINT a1)
 {
     T5BAB10Settings* s = (T5BAB10Settings*)a1;
     s->f00 = Get_5BAD70();
@@ -5173,8 +5174,8 @@ int TRIBE_Game::Idle_5BB2D0()
             {
                 if (g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
                 {
-                    char* v3 = ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::GetStringStatic_41C900((int)(size_t)this);
-                    MessageBox_4A5D40((int)(size_t)v3, (char*)ADDR(0x7df), 0, 400, 190);
+                    char* v3 = ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::GetStringStatic_41C900((PTRINT)(size_t)this);
+                    MessageBox_4A5D40((PTRINT)(size_t)v3, (char*)ADDR(0x7df), 0, 400, 190);
                 }
                 g_low_memory_664538 = 0;
             }
@@ -5216,7 +5217,7 @@ int TRIBE_Game::Idle_5BB2D0()
                     } while (v2 < 9);
                     void* v7 = FindPanel_49F630(*(int*)g_str_multiplayer_wait_screen_655084);
                     if (v7 != 0)
-                        ((S4FFDE0*)v7)->SetText_4FFDE0((int)(size_t)v17);
+                        ((S4FFDE0*)v7)->SetText_4FFDE0((PTRINT)(size_t)v17);
                     g_idle_time_75ff50 = (int)g_iat_timeGetTime_61C3C8();
                 }
             }
@@ -5229,11 +5230,11 @@ int TRIBE_Game::Idle_5BB2D0()
                     TCommunications_Handler* base = g_comm_handler_664520;
                     if (base != 0 && base->IsHost_42D490() != 0)
                     {
-                        int v8 = *(int*)(self + 0x41c);
+                        PTRINT v8 = *(int*)(self + 0x41c);
                         if (v8 != 0 && *(int*)(v8 + 504) == 0)
                         {
                             Hook_421E60();
-                            int v9 = *(int*)(self + 0x41c);
+                            PTRINT v9 = *(int*)(self + 0x41c);
                             if (*(short*)(v9 + 72) > 1)
                             {
                                 do
@@ -5251,7 +5252,7 @@ int TRIBE_Game::Idle_5BB2D0()
                                                 if (v12 != 0 && IsPlaying_520C40(v12) != 0)
                                                     Stop_520BA0(v12);
                                             }
-                                            int v13 = *(int*)(self + 0x41c);
+                                            PTRINT v13 = *(int*)(self + 0x41c);
                                             int j;
                                             for (j = 0; j < *(short*)(v13 + 56); ++j)
                                             {
@@ -5282,7 +5283,7 @@ int TRIBE_Game::Idle_5BB2D0()
             {
                 char lParam[100];
                 void* hwnd = *(void**)(self + 0x1460);
-                Hook_SendMessageA(hwnd, 0x46a, 0x64, (int)(size_t)lParam);
+                Hook_SendMessageA(hwnd, 0x46a, 0x64, (PTRINT)(size_t)lParam);
                 char* expect = (char*)GuestPtr(0x65d8bc);
                 if (lParam[0] == 0 || strcmp(lParam, expect) == 0)
                 {
@@ -5354,7 +5355,7 @@ int TRIBE_Game::Idle_5BB2D0()
         if (timeGetTime() - pollStamp_1470 >= 1000)
         {
             char reply[100];
-            SendMessageA(videoWnd_1460, 0x46a, 100, (int)reply);
+            SendMessageA(videoWnd_1460, 0x46a, 100, (PTRINT)reply);
             if (reply[0] == 0 || strcmp(reply, g_str_stopped_65D8BC) == 0)
                 Hook_5B4B10(1);
             else if (field_146c == 0 && strcmp(reply, g_str_paused_65DBC8) == 0)
@@ -5992,9 +5993,9 @@ void TRIBE_Game::LeaveSession_5BC8A0()
 }
 
 MATCH_FUNC(0x5BC9B0)
-int TRIBE_Game::Get_5BC9B0()
+PTRINT TRIBE_Game::Get_5BC9B0()
 {
-    return ((int)this->hotkeys_10A4);
+    return ((PTRINT)this->hotkeys_10A4);
 }
 
 #ifndef MATCHED_NATIVE
@@ -6026,13 +6027,13 @@ unsigned char TRIBE_Game::Get_5BCA00()
 MATCH_FUNC(0x5BCA10)
 void TRIBE_Game::M_5BCA10(int a1, int a2)
 {
-    int e = this->drawArea_6C;
+    PTRINT e = this->drawArea_6C;
     int b = *(int*)(e + 0x18);
     int c = *(int*)(e + 0x1c);
     Hook_421FC0(a1, a2);
     if (a1 != b || a2 != c)
     {
-        int o = ((int)this->screen_game_149c);
+        PTRINT o = ((PTRINT)this->screen_game_149c);
         if (o != 0)
             ((T5BCA10Sub*)o)->slot_020(a1, a2);
     }

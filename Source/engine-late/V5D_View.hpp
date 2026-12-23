@@ -1,5 +1,6 @@
 // V5D_View — local view of the RGE_View (0x62CC3C) used only by 0x5D6B70 in engine-late/C_cluster_5D3A00.cpp (0x5D8280/0x5D8340/0x5D8B30 are ported RGE_View methods)
 #pragma once
+#include "ptrint.h"
 #include "engine-late/V5D_AnimNode.hpp"
 #include "engine-late/V5D_Clip.hpp"
 #include "engine-late/V5D_DrawArea.hpp"
@@ -93,7 +94,7 @@ public:
     char pad_2f0[0x48];
     V5D_Surface* f338;            // +0x338
     int f33c;                     // +0x33c
-    int rows_340;                     // +0x340 row pointer table
+    PTRINT rows_340;                     // +0x340 row pointer table
     int row_count_344;                     // +0x344 its row count
     V5D_List* f348;               // +0x348
     V5D_List* draw_list_34c;               // +0x34c
@@ -130,7 +131,7 @@ public:
     void Draw_5D9410(int x, int y, V5D_Pic* pic, int frame, unsigned char vis, unsigned char flags, int a7, int a8);
     short Frame_5DA280(unsigned char terrain, unsigned char h, short c, short r);
     void Run_5D5050(unsigned char fn, V5D_DrawArea* area);
-    int Pick_5D6140(unsigned char fn, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+    int Pick_5D6140(unsigned char fn, int a2, int a3, PTRINT a4, int a5, int a6, int a7, int a8, int a9);
     int DrawTerrain_5D6B70(unsigned char flag, TRect r);
     int Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int* y1);
     int Hit_5DA370(V5D_Tile* tile, short sx, short sy, short tx, short ty, int* pt);

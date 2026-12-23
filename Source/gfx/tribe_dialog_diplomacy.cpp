@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/gfx/C_vt61F084.cpp, Source/gfx/C_vt61F268.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/gfx/C_vt61F084.cpp
+#include "ptrint.h"
 #include "C_vt61F084.hpp"
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
@@ -28,7 +29,7 @@ extern "C" void __cdecl sub_619860(int a1);
 #include "types/sim/T59C600Tech.h"   // folded: EJ_List552, T449290Tree, T514980Tech, T514Tech, Tech52DD40
 class T449290Obj78 {
 public:
-    int M_49A920(int a1, float a2, float a3, int a4, int a5, int a6);
+    int M_49A920(int a1, float a2, float a3, int a4, int a5, PTRINT a6);
 };
 class T449290Player {
 public:
@@ -307,7 +308,7 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
             if (!s->Text_4A4830(s, &s->name_82c[i], w->players_4c[i + 1]->str_98,
                 0x25, y, 0x82, 0x1e, color, 0, 1, 0))
                 return;
-            g_game_6645c4->GetMessageText_028(0x69, w->players_4c[i + 1]->civ_155, 0, (int)buf, 100);
+            g_game_6645c4->GetMessageText_028(0x69, w->players_4c[i + 1]->civ_155, 0, (PTRINT)buf, 100);
             if (!s->Text_4A4830(s, &s->civ_86c[i], buf, 0xa9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
                 return;
             if (!s->Text_4A4570(s, &s->stance_88c[i], -1, 0xf9, y, 0x50, 0x1e, 0xb, 0, 1, 0))

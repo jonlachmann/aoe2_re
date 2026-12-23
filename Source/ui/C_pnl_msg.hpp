@@ -2,6 +2,7 @@
 // TPanel plus its own fields from +0xF8. Ctor 0x4B6890 and dtor body
 // 0x4B69C0 stay on address-named ctor/dtor classes in ui/C_pnl_msg.cpp.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -24,8 +25,8 @@ public:
     int field_324;                // +0x324 default 2
     int field_328;                // +0x328
     int field_32c;                // +0x32C
-    int gdiObject_330;                // +0x330 GDI object
-    int drawArea_334;                // +0x334 0x208 draw area
+    PTRINT gdiObject_330;                // +0x330 GDI object
+    PTRINT drawArea_334;                // +0x334 0x208 draw area
     int rect_338;                // +0x338 rect (l, t, r, b)
     int field_33c;                // +0x33C
     int field_340;                // +0x340

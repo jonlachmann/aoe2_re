@@ -10,6 +10,7 @@
 //   S5B0870 — 0xB0 record new'd by 0x5AF540 (ctor 0x5B0870);
 //   S5B08F0 — 0x14 record new'd by the 0x5B0910 container ctor into its +0x20.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -178,7 +179,7 @@ public:
     // sizeof == 0x27C (operator new in 0x4A6730)
     TRIBE_Panel_Timeline();                      // 0x5AD270 constructor (0x27C bytes, new'd by 0x4A6730)
     int Setup_5AD5E0(void* area, void* parent, int a3, int a4, int a5, int a6,
-                     void* c7, void* c8, void* c9, void* c10, int z11, int z12,
+                     void* c7, void* c8, void* c9, void* c10, PTRINT z11, PTRINT z12,
                      int z13, int z14, int z15, int z16, int z17); // 0x5AD5E0
     void Rebuild_5B0530();                   // 0x5B0530
     TRIBE_Panel_Timeline* D_5AD410(int flags);   // 0x5AD410 scalar deleting dtor (slot 0)

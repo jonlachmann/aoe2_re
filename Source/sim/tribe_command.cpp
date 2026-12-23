@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt62AAE0.hpp"
 #include "game/C_cluster_422A40.hpp"
 #include "crt/crt_callees.hpp"
@@ -24,7 +25,7 @@ extern "C" int __cdecl sub_5FD067_atoi(const char* s);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 
 #include "sim/S58AObj.hpp"   // S58AObj
-S58AObj::S58AObj(int a1, int a2, int a3)
+S58AObj::S58AObj(PTRINT a1, PTRINT a2, int a3)
 {
     ((C_cluster_520720*)this)->M_520720(a1, a2, a3);
 }
@@ -33,7 +34,7 @@ S58AObj::S58AObj(int a1, int a2, int a3)
 extern char g_vt_62AAE0;
 #include "game/C_vt61E8A0.hpp"   // base command object (ctor 0x43A380, dtor 0x43A3F0)
 MATCH_FUNC(0x58AA50)
-TRIBE_Command* TRIBE_Command::Init_58AA50(int a1, int a2)
+TRIBE_Command* TRIBE_Command::Init_58AA50(PTRINT a1, PTRINT a2)
 {
     ((RGE_Command*)this)->Init_43A380((RGE_Game_World*)a1, (TCmdComm*)a2);
     *(void**)this = &g_vt_62AAE0;

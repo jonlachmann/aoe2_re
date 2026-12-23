@@ -3,6 +3,7 @@
 // tail-jump into 0x497F40 (method 0x59B890). The target is a placeholder until
 // its class TU carries the body.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -12,9 +13,9 @@
 
 // Objects built by Make_59B8A0 (type 0x46 / 0x50 / 0x0F).
 class TObj59B8A0 { public: char pad_[4]; };
-class T597A40 : public TObj59B8A0 { public: T597A40(int, int, int, int); char p_[0x1b8 - 4]; };
-class T5961B0 : public TObj59B8A0 { public: T5961B0(int, int, int, int); char p_[0x214 - 4]; };
-class T598FB0 : public TObj59B8A0 { public: T598FB0(int, int, int, int); char p_[0xc4 - 4]; };
+class T597A40 : public TObj59B8A0 { public: T597A40(int, PTRINT, PTRINT, int); char p_[0x1b8 - 4]; };
+class T5961B0 : public TObj59B8A0 { public: T5961B0(int, PTRINT, PTRINT, int); char p_[0x214 - 4]; };
+class T598FB0 : public TObj59B8A0 { public: T598FB0(int, PTRINT, PTRINT, int); char p_[0xc4 - 4]; };
 
 // vtable 0x62B450 (was C_vt62B450)
 class TRIBE_Master_Player {

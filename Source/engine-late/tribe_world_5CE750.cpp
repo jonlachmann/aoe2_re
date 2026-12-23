@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x5CF9B0, 0x5CFA40.
 
 // ---- from Source/engine-late/C_vt62C9CC.cpp
+#include "ptrint.h"
 #include "C_vt62C9CC.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62B5A0.hpp"   // downcasts of folded views
@@ -18,7 +19,7 @@
 
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
 extern float g_flt_1_62c984, g_flt_0_01_62c988, g_flt_0_2_62c98c, g_flt_99_99_62c990, g_flt_1_62c9bc, g_flt_1_62c9c0, g_flt_1_3_62c9c4, g_flt_1_62c9c8;
-void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T5CC840Player, TTribeLoadedPlayer, Fg5CCPlayer
@@ -31,7 +32,7 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 // plain loop (folded [esi+0x28B] stores).
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern int g_64d4c0;
+extern PTRINT g_64d4c0;
 #include "game/C_global_66451C.hpp"
 
 #include "engine-late/tribe_world_tribe_world_5CE750_shared.hpp"   // T5C92D0Obj298, T5C9E10Type, T5C9E10Obj, T5C9E10Tile, T5C9E10Terrain, T5CF1F0List, T5C9E10Player
@@ -56,7 +57,7 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* s);
 
 #include "types/ui/C_cluster_4873F0.h"
 extern float g_save_version_6611fc;                    // save-game version
-extern "C" void sub_556D50(int a1, int a2, int a3);
+extern "C" void sub_556D50(int a1, int a2, PTRINT a3);
 
 // 0x5CA7E0 — slot +0xE8: start a new game world. Reset the rate table and the
 // +0x238 block, rebuild the +0x2A0 object, run the base start 0x5E5450, set
@@ -102,7 +103,7 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 #define O6C ((TRIBE_Scenario*)obj_6c)
 #endif
 
-void __cdecl sub_556D50(int a, int b, int c);
+void __cdecl sub_556D50(int a, int b, PTRINT c);
 
 // 0x5CD1C0 — cheat codes for a player (sim command 0x58BA90 path), code 100..124:
 // kill units, spawn a unit at the town centre, resources, reveal map, etc.
@@ -161,7 +162,7 @@ extern int g_ai_file_count_7715e4;
 extern int g_ai_file_cap_7715e8;
 extern int g_664578;
 char* __cdecl AiPath_5CEC20(char* out, char* name);
-void __cdecl sub_556D50(int skip, int useTable, int table);
+void __cdecl sub_556D50(int skip, int useTable, PTRINT table);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 // WIP: frame, flow and registers match; only diff: the `size = 0` arm after a
 // failed fseek(f,0,SEEK_SET) is jump-threaded into the else write block (ours
@@ -269,7 +270,7 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
                 else
                     ctx[i] = -1;
             }
-            sub_556D50(0, 1, (int)ctx);
+            sub_556D50(0, 1, (PTRINT)ctx);
             for (i = 1; i < player_count_48; i++) {
                 if (ctx[i] != -1)
                     if (!((T5CE750Script*)script_1f8)->Parse_40EEA0(ctx[i], ((T5CE750Obj6C*)obj_6c)->names_139c[i - 1], AiPath_5CEC20, &buf))

@@ -2,6 +2,7 @@
 // C_vt628F04_628F04.h holds all slots and lifted methods).
 // Base: the unit action (0x61D2C0 layout, sim/TActionView.hpp); code 0x6A.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/TActionView.hpp"
@@ -19,7 +20,7 @@ public:
     int counted_user_44;                      // +0x44 1: counted in the resource's users
 
     TRIBE_Action_Repair* D_548620(int flags);   // 0x548620 scalar deleting dtor
-    TRIBE_Action_Repair* Init_5486D0(int a1, int a2, float x, float y, float z);
+    TRIBE_Action_Repair* Init_5486D0(int a1, PTRINT a2, float x, float y, float z);
     int Load_548790(int file, int unit);
     void Save_548810(int a1);
     void Activate_548840(unsigned char v);

@@ -1,6 +1,7 @@
 // TRIBE_Screen_Select_Scenario — panel_ez screen with vtable 0x6267F0 (87 slots). Deleting dtor
 // 0x51C770 (slot 0) runs the dtor body 0x51C810; 0x51CE40 is called by its
 // 0x51C990/0x51CA70 methods.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_vt6267F0.hpp"
@@ -75,7 +76,7 @@ public:
     virtual void Delete_00(int a1);
     B51C320(char* name);          // 0x4B9B30
     ~B51C320();                   // 0x4B9B50
-    int M_4A23E0(int dd, int a2, char* name, int id, int a5, int a6, int a7, int a8, int a9, int a10);
+    int M_4A23E0(PTRINT dd, PTRINT a2, char* name, int id, int a5, int a6, int a7, int a8, int a9, int a10);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
@@ -83,7 +84,7 @@ public:
     int M_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
     int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
-    int M_4A3D40(void* parent, void* out, int text, int text2, int x, int y, int w, int h,
+    int M_4A3D40(void* parent, void* out, int text, int text2, PTRINT x, int y, int w, int h,
                  int a9, int a10, int a11);
     int M_4A4ED0(void* parent, void* out, int a3, int a4, int x, int y, int w, int h, int font);
     void SetCurrChild_4A1DD0(void* child);
@@ -134,7 +135,7 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
     Reset_51C790();
     relookup_850 = 0;
     mp_setup_834 = g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr2", 0xc384, 1, 0, 0, 0, 0, 1)) {
         error_dc = 1;
         return;
@@ -449,7 +450,7 @@ void TRIBE_Screen_Select_Scenario::Fill_51CD10()
             strncpy_5FCB40(buf, fd.name, len);
             buf[len] = 0;
             if (strcmp(buf, "aoecomb") && strncmp_5FF7F0(buf, "default", 7))
-                scenario_list_800->AddLine_4BCF90((int)buf, 0, 0);
+                scenario_list_800->AddLine_4BCF90((PTRINT)buf, 0, 0);
         } while (findnext_5FEBDF(h, &fd) != -1);
     }
 }

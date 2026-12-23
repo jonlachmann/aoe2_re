@@ -2,14 +2,15 @@
 // Bodies moved out of gfx/free_gfx.cpp by owner evidence: the constructor
 // 0x440A90 writes the literal vtable and every body below is called on the
 // same object. Raw vtbl_00 stays an int so the native layout is unchanged.
+#include "ptrint.h"
 #include "C_vt61E948.hpp"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
-extern void __cdecl Hook_4378C0(void* a1, int a2, void* a3);
-extern void __cdecl Hook_4378C0_2Arg(void* a1, int a2);
+extern void __cdecl Hook_4378C0(void* a1, PTRINT a2, void* a3);
+extern void __cdecl Hook_4378C0_2Arg(void* a1, PTRINT a2);
 
 // 0x440B30 — install the vtable at 0x61E948 and forward to the 0x440F00 body.
 #include "game/T440B30.hpp"
@@ -22,7 +23,7 @@ public:
 
 // 0x440B40..0x440CC0 — five toggle setters on the same object: when the +0x2C
 // logger is absent, report the new state through the empty 0x4378C0 stub.
-extern "C" int* __stdcall sub_440F70(int flag);
+extern "C" int* __stdcall sub_440F70(PTRINT flag);
 
 // 0x440C40 — report elapsed milliseconds through the +0x2C logger slot. Read
 // timeGetTime, seed a time_t through 0x5FD3A5 and resolve the struct tm through
@@ -30,7 +31,7 @@ extern "C" int* __stdcall sub_440F70(int flag);
 // float. When +0x2C is clear, format the tm through 0x5FD16F (or use the 0x651400
 // fallback when it is null) and log this object, format 0x6513D8, that string,
 // and the elapsed float as a double through the empty 0x4378C0 logger.
-extern void __cdecl Hook_4378C0_V(int a1, ...);
+extern void __cdecl Hook_4378C0_V(PTRINT a1, ...);
 
 // Native scaffolding for the two still-lifted 0x440A90 tail calls: the empty
 // logger 0x440D40(0,1) and the 0x440C40 finaliser.
@@ -51,8 +52,8 @@ extern int g_str_has_been_deactivated_6514E4;
 MATCH_FUNC(0x440A90)
 TDebugLog* TDebugLog::Init_440A90()
 {
-    int zero = 0;
-    int* f = (int*)this;
+    PTRINT zero = 0;
+    PTRINT* f = (PTRINT*)this;
     f[0x24 / 4] = zero;
     f[0x28 / 4] = zero;
     f[0] = 0x61e948;
@@ -69,7 +70,7 @@ TDebugLog* TDebugLog::Init_440A90()
     SetDateTime_440C00(zero);
     SetFlush_440CC0(zero);
     Open_440D40((char*)zero, 1);
-    Hook_4378C0_2Arg(this, (int)g_str_logging_65136C);
+    Hook_4378C0_2Arg(this, (PTRINT)g_str_logging_65136C);
     LogTime_440C40();
     return this;
 }
@@ -114,7 +115,7 @@ void TDebugLog::SetToOutput_440B80(int a1)
 }
 
 MATCH_FUNC(0x440BC0)
-void TDebugLog::SetTimestamp_440BC0(int a1)
+void TDebugLog::SetTimestamp_440BC0(PTRINT a1)
 {
     if (logger_2c == 0)
         Hook_4378C0(this, 0x6513a8, sub_440F70(a1));
@@ -125,7 +126,7 @@ void TDebugLog::SetTimestamp_440BC0(int a1)
 }
 
 MATCH_FUNC(0x440C00)
-void TDebugLog::SetDateTime_440C00(int a1)
+void TDebugLog::SetDateTime_440C00(PTRINT a1)
 {
     if (logger_2c == 0)
         Hook_4378C0(this, 0x6513c4, sub_440F70(a1));
@@ -152,12 +153,12 @@ void TDebugLog::LogTime_440C40()
         date = g_str_x_651400;
     else
         date = asctime_5FD16F(v3);
-    Hook_4378C0_V((int)this, (int)g_str_time_s_f_sec_elapsed_6513D8, (int)date,
+    Hook_4378C0_V((PTRINT)this, (PTRINT)g_str_time_s_f_sec_elapsed_6513D8, (PTRINT)date,
                   (double)elapsed);
 }
 
 MATCH_FUNC(0x440CC0)
-void TDebugLog::SetFlush_440CC0(int a1)
+void TDebugLog::SetFlush_440CC0(PTRINT a1)
 {
     if (logger_2c == 0)
         Hook_4378C0(this, 0x651404, sub_440F70(a1));
@@ -168,7 +169,7 @@ void TDebugLog::SetFlush_440CC0(int a1)
 }
 
 MATCH_FUNC(0x440D00)
-void TDebugLog::SetSequence_440D00(int a1)
+void TDebugLog::SetSequence_440D00(PTRINT a1)
 {
     if (a1 != 0)
     {
@@ -231,8 +232,8 @@ void TDebugLog::Open_440D40(char* a1, int a2)
             if (p != 0)
             {
                 opened_1c = 1;
-                sub_4378C0((int)this, (int)g_str_log_file_s_is_opened_651454,
-                           (int)ADDR((char*)this + 0xbe8));
+                sub_4378C0((PTRINT)this, (PTRINT)g_str_log_file_s_is_opened_651454,
+                           (PTRINT)ADDR((char*)this + 0xbe8));
                 LogTime_440C40();
                 return;
             }
@@ -248,8 +249,8 @@ void TDebugLog::Open_440D40(char* a1, int a2)
             if (p != 0)
             {
                 opened_1c = 1;
-                sub_4378C0((int)this, (int)g_str_log_file_s_is_opened_651454,
-                           (int)ADDR((char*)this + 0xbe8));
+                sub_4378C0((PTRINT)this, (PTRINT)g_str_log_file_s_is_opened_651454,
+                           (PTRINT)ADDR((char*)this + 0xbe8));
                 LogTime_440C40();
                 return;
             }
@@ -269,10 +270,10 @@ void TDebugLog::Close_440F00()
     if (to_file_0c)
     {
         if (probe_path && !logger_2c)
-            Hook_4378C0(this, (int)g_str_closing_debug_log_file_s_6514C4, probe_path);
+            Hook_4378C0(this, (PTRINT)g_str_closing_debug_log_file_s_6514C4, probe_path);
         LogTime_440C40();
         if (!logger_2c)
-            Hook_4378C0_2Arg(this, (int)g_str_log_file_is_closed_6514B0);
+            Hook_4378C0_2Arg(this, (PTRINT)g_str_log_file_is_closed_6514B0);
         if (file_ce8)
         {
             fclose_5FCD00(file_ce8);
@@ -283,7 +284,7 @@ void TDebugLog::Close_440F00()
 }
 
 MATCH_FUNC(0x440F70)
-extern "C" int* __stdcall sub_440F70(int flag)
+extern "C" int* __stdcall sub_440F70(PTRINT flag)
 {
     return flag ? &g_str_is_now_active_6514FC : &g_str_has_been_deactivated_6514E4;
 }

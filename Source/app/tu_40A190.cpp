@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61D324.cpp, Source/app/C_vt61D328.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61D324.cpp
+#include "ptrint.h"
 #include "C_vt61D324.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61D320.hpp"
@@ -39,7 +40,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 // (count, and per entry its name and every field through its getters).
 #ifndef MATCHED_NATIVE
 #include "C_vt61D324.hpp"
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
 #endif
 
 // 0x40B060 — log the plan name and every build-list entry (two formats by

@@ -1,15 +1,16 @@
 // tribe_action_deposit_tribe_action_pickup_shared.hpp: TU-local records the files sim/tribe_action_deposit.cpp, sim/tribe_action_pickup.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 #ifndef MATCHED_NATIVE
 class T5461F0Action {
 public:
     T5461F0Action(int file, int unit, int a3);
-    T5461F0Action(int unit, int a2);
+    T5461F0Action(PTRINT unit, int a2);
     ~T5461F0Action();
     virtual void V0();
-    void Hook_409AD0(int target);
+    void Hook_409AD0(PTRINT target);
     short code_04;                // +0x04
     short pad_06;
     RGE_Static_Object* unit_08;         // +0x08

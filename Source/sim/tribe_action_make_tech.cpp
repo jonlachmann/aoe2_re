@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt6290C4.cpp
 // TRIBE_Action_Make_Tech — see C_vt6290C4.hpp.
+#include "ptrint.h"
 #include "C_vt6290C4.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -50,7 +51,7 @@ public:
 };
 #endif
 
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+extern void __cdecl sub_4BEBD0(PTRINT a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 
 // ---- from Source/sim/C_vt61C9D4.cpp

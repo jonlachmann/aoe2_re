@@ -1,6 +1,7 @@
 // pnl_pic_tribe_screen_main_menu_shared.hpp: TU-local records the files ui/pnl_pic.cpp, ui/tribe_screen_main_menu.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 // Child panel interface used by the screen (vtable slots used here only).
 class T6251Panel {
@@ -80,7 +81,7 @@ public:
     void SetBackground_4BBAC0(int a1, unsigned char a2);
     int GetTextRect_4BD6A0(TRect* r);
     void SetNotifyIds_4AF4B0(short a1, int a2, int a3);
-    void SetSound_4AF860(int a1);
+    void SetSound_4AF860(PTRINT a1);
     void Sound_4B0EA0(int a1);
     void M_5A6780();
     void M_5A67A0();
@@ -102,7 +103,7 @@ public:
 class T6251Pic : public T6251Panel {
 public:
     T6251Pic();
-    int Setup_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6, char* a7,
+    int Setup_4B8040(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, char* a7,
                  int a8, int a9, int a10);
     int GetX_47DA00();
     int Get_5C07A0();

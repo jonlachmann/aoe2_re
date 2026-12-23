@@ -3,6 +3,7 @@
 // RGE_Animated_Object update 0x41A2C0 directly, so it derives from that class.
 // Partial layout from 0x48D490.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include <math.h>
@@ -90,8 +91,8 @@ public:
     int count_128;                  // +0x128
 
     unsigned char Update_41A2C0();
-    void Base_41A3E0(int a1);       // RGE_Animated_Object slot +0x5C
-    void Set_48CB50(int a1);        // slot +0x5C
+    void Base_41A3E0(PTRINT a1);       // RGE_Animated_Object slot +0x5C
+    void Set_48CB50(PTRINT a1);        // slot +0x5C
     void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);   // RGE_Animated_Object base init
     void Init_48C240(int a1, int a2, int a3, int a4, int a5);
     unsigned char Update_48D490();

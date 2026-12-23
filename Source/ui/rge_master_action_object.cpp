@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_cluster_473C10.cpp
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -18,7 +19,7 @@
 // 0x597CE0.
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
 typedef int (__cdecl* TMasterScanF1)(void* f, char* fmt, float* a);
 typedef int (__cdecl* TMasterScan8)(void* f, char* fmt, short*, short*, float*, short*, short*, short*, float*, short*);
@@ -341,7 +342,7 @@ TMasterRead40_473D40::TMasterRead40_473D40(void* f, int a2, int a3, int a4, int 
 #ifndef MATCHED_NATIVE
 // 0x473DC0 — type-40 table-load ctor (vtable 0x620C7C).
 MATCH_FUNC(0x473DC0)
-TMasterTbl40_473DC0::TMasterTbl40_473DC0(int fd, void** tbl, int a3, int a4, int ld)
+TMasterTbl40_473DC0::TMasterTbl40_473DC0(int fd, void** tbl, PTRINT a3, PTRINT a4, int ld)
     : TMasterTblBase30(fd, tbl, a3, a4)
 {
     *(int*)this = 0x620c7c;
@@ -409,7 +410,7 @@ int RGE_Master_Action_Object::Load_473EE0(int fd, RGE_Sprite** tbl2, RGE_Sound**
 }
 
 MATCH_FUNC(0x474050)
-int RGE_Master_Action_Object::Read_474050(void* f, int a2, int a3, int a4)
+int RGE_Master_Action_Object::Read_474050(void* f, PTRINT a2, PTRINT a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short c10c, a, b, c118;
@@ -438,7 +439,7 @@ int RGE_Master_Action_Object::Read_474050(void* f, int a2, int a3, int a4)
 // fields from the same-id record in tbl (if any), action list from the world
 // table, then read +0x100 and +0x104.
 MATCH_FUNC(0x474160)
-int RGE_Master_Action_Object::Load_474160(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Action_Object::Load_474160(int fd, void** tbl, PTRINT a3, PTRINT a4)
 {
     Load_4777D0(fd, tbl, a3, a4);
     RGE_Master_Action_Object* src = (RGE_Master_Action_Object*)tbl[copy_id_12];
@@ -624,7 +625,7 @@ void RGE_Master_Action_Object::Save_474610(int fd)
 // play item 1 (mode 1, pan 0, volume 0) with civ/player bytes from the arg or
 // -1/-1 when there is no arg.
 MATCH_FUNC(0x4746F0)
-void RGE_Master_Action_Object::PlayAttackSound_4746F0(int a1)
+void RGE_Master_Action_Object::PlayAttackSound_4746F0(PTRINT a1)
 {
     if (!attack_sound_110)
         return;
@@ -637,7 +638,7 @@ void RGE_Master_Action_Object::PlayAttackSound_4746F0(int a1)
 
 // 0x474740 — vtable +0x34 override: same gate on the +0x114 sound manager.
 MATCH_FUNC(0x474740)
-void RGE_Master_Action_Object::PlayMoveSound_474740(int a1)
+void RGE_Master_Action_Object::PlayMoveSound_474740(PTRINT a1)
 {
     if (!move_sound_114)
         return;

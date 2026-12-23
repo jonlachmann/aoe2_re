@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt61FD48.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"          // g_game_6645c4
@@ -67,7 +68,7 @@ public:
     void M_4A0890(int x, int y, int w, int h);
     int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
                      int a9, int a10, int a11);
-    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, int x, int y, int w,
+    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, PTRINT x, int y, int w,
                    int h, int a9, int a10, int id);
     int Text_4A4830(void* parent, void** out, char* text, int x, int y, int w, int h, int a8,
                     int a9, int a10, int a11);
@@ -185,7 +186,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
                              y, 0xbe, 0x1e, color, 0, 1, 0))
                 return;
         }
-        g_game_6645c4->GetMessageText_028(0x69, w->players_4c[p]->civ_155, 0, (int)civ, 100);
+        g_game_6645c4->GetMessageText_028(0x69, w->players_4c[p]->civ_155, 0, (PTRINT)civ, 100);
         if (!Text_4A4830(this, &col_824[row], civ, 0x120, y, 0x78, 0x1e, 0xb, 0, 1, 0))
             return;
         if (i != g_comm_handler_664520->GetMe_42D470()
@@ -264,7 +265,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
                     name[len] = 0;
                 }
                 sprintf(line, "%3d) %s", id, name);
-                taunts_8c0->AddLine_4BCF90((int)line, id, 0);
+                taunts_8c0->AddLine_4BCF90((PTRINT)line, id, 0);
             }
         } while (_findnext(h, &fd) != -1);
     }
@@ -435,7 +436,7 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
                             else {
                                 g_game_6645c4->PlaySound_4222C0(2, 0, 0);
                                 Send_44ED50(buf);
-                                chat_8ac->AddLine_4BCF90((int)buf, 0, 0);
+                                chat_8ac->AddLine_4BCF90((PTRINT)buf, 0, 0);
                                 chat_8ac->Scroll_4BBF20(7, 0, 1);
                             }
                         }
@@ -478,7 +479,7 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
                         return 1;
                     }
                     Send_44ED50(buf);
-                    g_comm_handler_664520->ChatToSelected_42A630((int)buf);
+                    g_comm_handler_664520->ChatToSelected_42A630((PTRINT)buf);
                 }
                 return 1;
             }
@@ -683,10 +684,10 @@ void TRIBE_Dialog_Send_Message::Send_44ED50(char* text)
             if (id > 0)
                 g_chat_log_664524->SetChatTo_422D50(i, ((T44ED50Player*)g_game_6645c4->CurrentPlayer_41F840())->IsAlly_1C(id));
         }
-        g_comm_handler_664520->ChatToSelected_42A630((int)text);
+        g_comm_handler_664520->ChatToSelected_42A630((PTRINT)text);
         for (i = 0; i < 9; i++)
             g_chat_log_664524->SetChatTo_422D50(i, saved[i]);
         return;
     }
-    g_comm_handler_664520->ChatToSelected_42A630((int)text);
+    g_comm_handler_664520->ChatToSelected_42A630((PTRINT)text);
 }

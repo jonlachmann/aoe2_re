@@ -6,6 +6,7 @@
 // free_game — game-region free functions migrated from Source/simple.
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
@@ -122,7 +123,7 @@ void sub_43E7D0()
 // edge are still needed (the earlier wave notes are in git history).
 MATCH_FUNC(0x43E7F0)
 void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_Action_Object* obj,
-                        int a6, int a7, R43E7F0* rot, Vector3 d, int mode)
+                        PTRINT a6, int a7, R43E7F0* rot, Vector3 d, int mode)
 {
     float half = step * 0.5f;
     g_formation_point_count_667150 = 0;

@@ -1,6 +1,7 @@
 // rge_combat_object_shared.hpp: TU-local records the files game/rge_combat_object.cpp, sim/stat_obj.cpp, sim/tribe_building_object.cpp, sim/tribe_combat_object.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 #include "sim/TResourceCost.hpp"
 
@@ -39,7 +40,7 @@ public:
 
 struct Map52DD40 { void Place_47CB80(int x0, int y0, int x1, int y1); };
 
-struct Count52DD40 { int M_49A920(int type, float x, float y, int a4, int a5, int a6); };
+struct Count52DD40 { int M_49A920(int type, float x, float y, int a4, int a5, PTRINT a6); };
 
 // 0x537880 — vtable +0x308 override: gate on master class/active action, then
 // either publish a 0x48 0x548220 node (class 0x36) or a 0x4C 0x54C060 node

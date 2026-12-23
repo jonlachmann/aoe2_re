@@ -4,6 +4,7 @@
 // per-item virtual call 0x49A670 is matched in ui/C_vt621ECC.cpp (S49A670 view).
 // Authoritative header; the bodies live in ui/C_vt621ECC.cpp.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -50,7 +51,7 @@ public:
 class TArrPathMap {
 public:
     unsigned char FindPath_483F00(TArrPath* path, float sx, float sy, float gx, float gy,
-                         float r1, float r2, int unused, int nblk, int* blk);
+                         float r1, float r2, PTRINT unused, int nblk, int* blk);
 };
 class TArrPathRes {
 public:

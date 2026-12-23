@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt62388C.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_cluster_4BF6B0.hpp"
@@ -10,7 +11,7 @@
 // by the caller).
 class T4C3090World {
 public:
-    void Paint_481BA0(int a1, int a2, int a3, int a4, unsigned short a5,
+    void Paint_481BA0(PTRINT a1, PTRINT a2, int a3, PTRINT a4, unsigned short a5,
                   unsigned short a6, char a7, int a8, int a9);
     void GrowTerrain_47E630(int a1, int a2, int a3, int a4, char a5);
 };
@@ -20,7 +21,7 @@ public:
 // and +0x1458 byte instead), +0x24 = 1.0f, literal vtable store.
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C3030)
-RGE_RMM_Land_Generator* RGE_RMM_Land_Generator::Init_4C3030(int a1, int a2, void* a3)
+RGE_RMM_Land_Generator* RGE_RMM_Land_Generator::Init_4C3030(PTRINT a1, int a2, void* a3)
 {
     ((RGE_RANDOM_MAP_MODULE*)this)->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x62388c;

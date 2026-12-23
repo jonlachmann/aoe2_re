@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt621E20.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -21,7 +22,7 @@ public:
 // when the data-version float is not below 10.38, allocate the +0x24 count*4
 // int array from +0x20 when positive and read it, then read the +0x28 byte.
 
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 
 // Object view for the +0x18 load slot.
 class S498630Obj {

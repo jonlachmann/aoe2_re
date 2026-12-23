@@ -7,6 +7,7 @@
 // 0x66DB74 (every call site passes it as `this`). This TU carries the free
 // cdecl helper 0x48BAF0 that drives it; the map's own methods are declared
 // here as externs only.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/win32_imports.hpp"
 struct S48BHit;
@@ -130,7 +131,7 @@ extern int g_path_cost_table_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_galloc_buf_66db6c;
+extern PTRINT g_galloc_buf_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -278,7 +279,7 @@ void Smooth_48BD90(S48BObj* obj, S48BPath* path)
 }
 
 MATCH_FUNC(0x48BF10)
-int __cdecl sub_48BF10(int a1)
+PTRINT __cdecl sub_48BF10(PTRINT a1)
 {
     if (!a1)
         return 0;

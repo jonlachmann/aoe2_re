@@ -4,6 +4,7 @@
 // 0x417A40 and 0x418930 still read this object through their own views
 // (S412C30AI / S417A40AI / S418930AI in app/C_vt61D890.cpp).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -87,7 +88,7 @@ public:
     int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);
     int FindNearbyOfClass_415160(int kind, int id, int maxv, int* out);
     int PickExploreTile_4153F0(int* outx, int* outy, int checkVisited);
-    unsigned char TileVisibility_416E20(int a, int x, int y);
+    unsigned char TileVisibility_416E20(PTRINT a, int x, int y);
     int F_418880_418880(int a);   // 0x418880
     int AddVisited_4156B0(int a1, int a2);
     int WasVisited_415700(int a1, int a2);
@@ -163,7 +164,7 @@ public:
     int BackAway_419B20(int id, float r, int f);   // 0x419B20 back away from id
 
     // 0x412BC0..0x412C20 accessors (were views S412BD0/S412BE0/S412C00/S412C10/S412C20)
-    int GetOwner_412BC0();             // unit +0x0C
+    PTRINT GetOwner_412BC0();             // unit +0x0C
     int Order_412BD0();             // +0x28
     void SetOrder_412BE0(int v);         // save +0x28 into +0x50, set +0x28
     int Target_412C00();             // +0x34

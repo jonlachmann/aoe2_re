@@ -3,6 +3,7 @@
 // sim/C_vt62C1E0.cpp: the T5BB_* set (scene at +0x41C, menu at +0x1B0) and the
 // duplicate T5BBD40World/T5BBD40Player views, which are merged here.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "globals.hpp"
@@ -30,7 +31,7 @@ public:
     char pad_04[0x98 - 0x04];
     char* field_98;               // +0x98 (session player name)
 };
-extern "C" void sub_556D50(int a1, int a2, int a3);
+extern "C" void sub_556D50(int a1, int a2, PTRINT a3);
 class T5BB_Unit { public: int IsPlaying_520C40(); void Stop_520BA0(); };
 #include "ui/C_cluster_51FB60.hpp"   // folded: T5BB_Obj
 class T5BB_Scene {

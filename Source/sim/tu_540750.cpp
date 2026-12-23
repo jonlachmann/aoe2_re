@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_cluster_403DC0.cpp, Source/sim/C_vt628448.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt628448.cpp
+#include "ptrint.h"
 #include "C_vt628448.hpp"
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
 
@@ -16,10 +17,10 @@ extern char g_vt_628448;
 #ifndef MATCHED_NATIVE
 class T540790Action {
 public:
-    T540790Action(int unit, int a2);
+    T540790Action(PTRINT unit, int a2);
     ~T540790Action();
     virtual void V0();
-    void Hook_409AD0(int target);
+    void Hook_409AD0(PTRINT target);
     short code_04;                // +0x04
     short pad_06;
     char pad_08[0x20 - 0x08];
@@ -39,7 +40,7 @@ public:
 #include "app/C_vt61CE24.hpp"   // folded: T540820Obj
 class T540820Move {
 public:
-    T540820Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, int a4);
+    T540820Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };

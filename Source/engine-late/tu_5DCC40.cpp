@@ -3,6 +3,7 @@
 // ratio 0x5DDCF0), the tile visibility query 0x5DDB50 and the global
 // visibility bit words VisBits (0x5DE630, flag setter 0x5DE800). Moved out of
 // free_engine-late.cpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -62,13 +63,13 @@ public:
 extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
 
 // 0x5DE690 — load: width, height and the bit words (reallocated when the
 // size changed); an empty size clears the block.
 extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* p, int n);
 
 #pragma intrinsic(memset)
 // 0x5DD890 — per-player counter grid (0xFF = never seen) and the player's

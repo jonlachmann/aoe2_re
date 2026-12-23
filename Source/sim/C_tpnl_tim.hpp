@@ -4,6 +4,7 @@
 // width/height at +0x14/+0x18, the draw area at +0x20, timer fields from
 // +0x104). Derives from the panel base TPanel (fields below +0xF8).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"   // panel base (sizeof 0xF8)
@@ -40,7 +41,7 @@ struct C_tpnl_tim_Player {
 class TRIBE_Panel_Time : public TPanel {
 public:
     struct C_tpnl_tim_Rect { int x, y, w, h; };   // the base +0x90 rect / +0x15C copy
-    int font_f8;                   // +0xF8 font
+    PTRINT font_f8;                   // +0xF8 font
     int color_fc;                  // +0xFC color
     int shade_100;                 // +0x100 shade
     int display_mode_104;                 // +0x104 display mode
@@ -55,7 +56,7 @@ public:
     int shown_value_128;                 // +0x128 shown value
     unsigned draw_value_12c;       // +0x12C value to draw (rounded to 5 unless icon state 1)
     unsigned shown_draw_130;       // +0x130 value last rendered (default -1)
-    int old_draw_134;                 // +0x134 old draw handle (released via 0x61C098)
+    PTRINT old_draw_134;                 // +0x134 old draw handle (released via 0x61C098)
     TDrawArea* draw_area_138;      // +0x138 owned 0x208 draw area
     int rect_x_13c;                 // +0x13C rect x
     int rect_y_140;                 // +0x140 rect y

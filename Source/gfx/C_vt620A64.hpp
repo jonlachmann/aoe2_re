@@ -4,6 +4,7 @@
 // by 0x4886F0 (+0x28 and +0x4C) are declared here; the rest stay in the
 // evidence skeleton. The +0x64/+0x70 regions are 3-int subobjects (Three46).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "crt/Three46.hpp"
@@ -197,7 +198,7 @@ public:
     int RecField8_46C690(int id);
     Vector3 RecPos_46C6C0(int id);
     int Clear_46C730(int i);
-    int* Count_46C750(int i);
+    int* Count_46C750(PTRINT i);
     int InRange_46C770(int id, int targetId);
     void AdoptStance_46C910(int stance);
     void ClearStance_46C950();
@@ -253,8 +254,8 @@ public:
     int SetRadii_4885E0(float a, float b);
     void SetPeriod_488640(float v);
     void ResetOrder_488710();
-    int Tick_488850(int a, int b);
-    int M_488930(int a, int b);         // 0x488930 per-tick path following of the +0xA8 orders
+    int Tick_488850(int a, PTRINT b);
+    int M_488930(int a, PTRINT b);         // 0x488930 per-tick path following of the +0xA8 orders
     // 0x489C60..0x48A260 (frame/mover helpers on this object): bodies are
     // C_cluster_489C60 methods (ui/C_cluster_489C60.cpp, typed frame view).
     void M_4886F0();

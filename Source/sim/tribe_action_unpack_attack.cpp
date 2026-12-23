@@ -1,5 +1,6 @@
 // Function order: not address order on purpose (structure pass 5, decision 4): 0x54C040 stays
 // before the EH constructor 0x54BF70; this is the order in which every function here matches.
+#include "ptrint.h"
 #include "C_vt629294.hpp"
 #include "crt/crt_callees.hpp"
 #ifndef MATCHED_NATIVE
@@ -138,7 +139,7 @@ C_vt629294_54C110::~C_vt629294_54C110()
 // +0x48 / +0x2C.
 #include "sim/TActionView.hpp"
 #include "sim/Ta4098D0.hpp"
-extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
+extern void __cdecl sub_4BEBD0(PTRINT file, void* buf, int len);
 MATCH_FUNC(0x54C1A0)
 void TRIBE_Action_Unpack_Attack::Save_54C1A0(int file)
 {
@@ -162,7 +163,7 @@ void TRIBE_Action_Unpack_Attack::Activate_54C1F0(unsigned char v)
 // +0x5C, keeping the +0x130 stack position) and sets the task (+0x1BC).
 // State 0xD when either cannot be done.
 #ifndef MATCHED_NATIVE
-class T54C210Stack { public: int M_406020(); void M_406060(int a); };
+class T54C210Stack { public: int M_406020(); void M_406060(PTRINT a); };
 class T54C210Master {
 public:
     char pad_000[0xc8];
@@ -191,13 +192,13 @@ public:
 };
 class T54C210Move {
 public:
-    T54C210Move(T54C210Unit* unit, T54C210Unit* target, float range, int a4);
+    T54C210Move(T54C210Unit* unit, T54C210Unit* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T54C210Move3 {
 public:
-    T54C210Move3(T54C210Unit* unit, float x, float y, float z, float range, int a6);
+    T54C210Move3(T54C210Unit* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -351,7 +352,7 @@ unsigned char TRIBE_Action_Unpack_Attack::Update_54C3D0()
         timer_2C += d;
         if (timer_2C < (float)((T54C3D0Unit*)actor_08)->master_08->train_time_17e)
             break;
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((PTRINT)actor_08->master_08->standing_graphic_18));
         TRIBE_Master_Building_Object* m = ((T54C3D0Unit*)actor_08)->master_08;
         for (int i = 0; i < 4; i++) {
             if (m->annex_unit_1d0[i] != -1) {

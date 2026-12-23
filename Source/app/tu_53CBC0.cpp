@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61CE24.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61CE24.cpp
+#include "ptrint.h"
 #include "sim/C_vt62983C.hpp"
 #include "C_vt61D4E8.hpp"
 #include "sim/C_vt629C5C.hpp"
@@ -229,10 +230,10 @@ class TRIBE_Combat_Object;
 #ifndef MATCHED_NATIVE
 class B53CBC0 {
 public:
-    B53CBC0(int a1, int a2, int a3, int a4, int a5, int a6);   // 0x526890
+    B53CBC0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);   // 0x526890
     ~B53CBC0();
     virtual void V0();
-    void Init_526E10(int a1, int a2, int a3, int a4, int a5);
+    void Init_526E10(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
 class T_53CBC0 : public B53CBC0 {
 public:

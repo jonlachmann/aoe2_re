@@ -4,6 +4,7 @@
 // TTextPanel at +0x158/+0x160, so it derives straight from the panel base
 // TPanel (slots 0..60, fields to +0xF8) and declares slots 61..72 itself.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -16,25 +17,25 @@ class TListPanel : public TPanel {
 public:
     virtual void SetTextArray_F4(int a1, int a2);  // slot +0x0F4
     virtual void slot_62();  // slot +0x0F8
-    virtual void SetTextLines_FC(int a1, int a2);  // slot +0x0FC
+    virtual void SetTextLines_FC(PTRINT a1, int a2);  // slot +0x0FC
     virtual void slot_64();  // slot +0x100
     virtual void slot_65();  // slot +0x104
     virtual void slot_66();  // slot +0x108
     virtual void SetBevel_10C(int mode, int c0, int c1, int c2, int c3, int c4, int c5);  // slot +0x10C colours
     virtual void slot_68();  // slot +0x110
-    virtual void DrawRow_114(int dc, int a2, short row, int flag);  // slot +0x114 draw row
-    virtual int InsertLine_118(int index, int text, int a3, int a4, int a5);  // slot +0x118 insert line
+    virtual void DrawRow_114(PTRINT dc, int a2, short row, int flag);  // slot +0x114 draw row
+    virtual int InsertLine_118(int index, PTRINT text, PTRINT a3, int a4, int a5);  // slot +0x118 insert line
     virtual unsigned char* GetLineText_11C(int a1);  // slot +0x11C
     virtual void ClearLines_120();  // slot +0x120
 
-    int lines_f8;                 // +0xF8 node chain head
+    PTRINT lines_f8;                 // +0xF8 node chain head
     short lineCount_fc;               // +0xFC clamp bound
     short visibleLines_fe;               // +0xFE
     short topLine_100;              // +0x100
     short bottomLine_102;              // +0x102
     short curLine_104;              // +0x104
     char pad_106[0x108 - 0x106];  // +0x106..+0x108
-    int font_108;                // +0x108 font (0x4D6B20)
+    PTRINT font_108;                // +0x108 font (0x4D6B20)
     char pad_10c[0x11c - 0x10c];  // +0x10C..+0x11C
     int lineHeight_11c;                // +0x11C line height (0x4D6C00)
     char pad_120[0x138 - 0x120];  // +0x120..+0x138
@@ -60,7 +61,7 @@ public:
     int bulkAdd_174;                // +0x174 bulk-add (no redraw) flag
     char pad_178_2[0x4];
     int f_17c;  // +0x17C
-    int f_180;  // +0x180
+    PTRINT f_180;  // +0x180
     int f_184;  // +0x184
     int bevelType_188;                // +0x188
     unsigned char bevelColor0_18c;      // +0x18C
@@ -87,16 +88,16 @@ public:
 
     int UpdateScroll_4BBD30(int v);
     void SetBevel_4BBC20(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void AddLine_4BCF90(int a1, int a2, int a3);
+    void AddLine_4BCF90(PTRINT a1, int a2, PTRINT a3);
 
     int HasValue_4B6840(int v);
     int GetSelection_4BD3E0();
-    void SelectByText_4BCED0(int a1);
-    int GetCurLineValue_4BD490();
+    void SelectByText_4BCED0(PTRINT a1);
+    PTRINT GetCurLineValue_4BD490();
     void SetCurLine_4BCEB0(short v);
     int GetCurLine_4BCE60();
-    int GetCurLineValueThunk_4BCE80();
-    int InsertLineText_4BD000(int a, int b, int c, int d);
+    PTRINT GetCurLineValueThunk_4BCE80();
+    int InsertLineText_4BD000(int a, PTRINT b, int c, PTRINT d);
     int InsertLineId_4BD260(int a1, int a2, int a3, int a4);
     void SetTextArray_4BAE20(int* a1, short a2);
     __int16 MoveSelection_4B60B0(int a1, short a2, int a3); // unresolved callee at 0x4B60B0
@@ -104,17 +105,17 @@ public:
 
     void ResyncLines_4B5690();
     void DrawHighlightBar_4B6560();
-    void MeasureRow_4BCBC0(int dc, short line, short row, int* rect, int a5, int a6);
+    void MeasureRow_4BCBC0(PTRINT dc, short line, short row, int* rect, PTRINT a5, int a6);
     int Notify_4B6090(int a1, int a2, int a3, int a4);
     int Notify_4BC0B0(int a1, int a2, int a3, int a4);
     void Scroll_4BBF20(int a1, short a2, int a3);
     int Key_4BBFE0(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0x58
-    void SetFont_4BB990(int* a1, int a2, int a3);
+    void SetFont_4BB990(int* a1, PTRINT a2, PTRINT a3);
     void SetAlign_4BB9E0(int a1, int a2);
-    void SetBackgroundShape_4BBAE0(int a1, int a2);
+    void SetBackgroundShape_4BBAE0(PTRINT a1, int a2);
     void SetFrame_4BBBD0(int a1, unsigned char a2);
-    int Setup16_4BA190(int a1, int a2, int a3, int a4, int a5, int a6, int* a7,
-                 int a8, int a9, int a10, int a11, int a12, int a13, int a14,
+    int Setup16_4BA190(int a1, PTRINT a2, int a3, int a4, int a5, int a6, int* a7,
+                 PTRINT a8, PTRINT a9, int a10, int a11, int a12, int a13, int a14,
                  int a15, int a16);
     int Setup17_4BA250(int a1, int a2, int a3, int a4, int a5, int a6, int* a7,
                      int a8, int a9, int a10, int a11, int a12, int a13,
@@ -138,8 +139,8 @@ public:
     void Clear_4BD5E0();              // clear (used by 0x4D47E0/0x4D4710)
     int GetLineCount_4BCE40();               // line count
     int WordWrapAppend_4BA810(char* text, void* a2, int a3);   // 0x4BA810 append text (pnl_txt::word_wrap_append)
-    int AppendLine_4BCFB0(int text, int a2, int a3);   // append line
-    int ReplaceLine_4BD2B0(int index, int text, int a3, int a4);  // replace line
+    int AppendLine_4BCFB0(PTRINT text, PTRINT a2, int a3);   // append line
+    int ReplaceLine_4BD2B0(int index, PTRINT text, PTRINT a3, int a4);  // replace line
     int RemoveLine_4BD310(int index);      // remove line
     int GetLineValue_4BD5B0(int index);      // line value (0x4BD5B0)
     void SetLineColors_4BD710(int row, int a1, int a2, int a3, int a4);  // line colours

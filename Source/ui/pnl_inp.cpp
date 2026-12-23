@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_lst.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_pnl_inp.cpp
+#include "ptrint.h"
 #include "C_pnl_inp.hpp"
 #include "crt/crt_callees.hpp"
 
@@ -624,12 +625,12 @@ void TInputPanel::Draw_4B5040()
         && caretLine_104 >= topLine_100 && caretLine_104 <= bottomLine_102)
     {
         BeginDraw_28(0);
-        int dc = render_area_20->GetDC_45FE50("pnl_inp::draw");
+        PTRINT dc = render_area_20->GetDC_45FE50("pnl_inp::draw");
         if (dc)
         {
             int (__stdcall *fn)(void*, int) = g_iat_SelectObject_61C038;
-            int old = fn((void*)dc, (int)&font_108);
-            MeasureRow_4BCBC0(dc, caretLine_104 - topLine_100, caretLine_104, rect, (int)&w, 0);
+            int old = fn((void*)dc, (PTRINT)&font_108);
+            MeasureRow_4BCBC0(dc, caretLine_104 - topLine_100, caretLine_104, rect, (PTRINT)&w, 0);
             fn((void*)dc, old);
             render_area_20->ReleaseDC_45FEA0("pnl_inp::draw");
             if (render_area_20->Lock_45FD90("pnl_inp::draw", 1))

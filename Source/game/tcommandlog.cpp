@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_cluster_423AC0.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -344,7 +345,7 @@ int TCommandLog::ReadSeq_424350()
 }
 
 MATCH_FUNC(0x4243A0)
-int TCommandLog::WriteCommand_4243A0(int a1, int a2, unsigned int a3)
+int TCommandLog::WriteCommand_4243A0(PTRINT a1, int a2, unsigned int a3)
 {
     int r;
     int type;
@@ -366,7 +367,7 @@ int TCommandLog::WriteCommand_4243A0(int a1, int a2, unsigned int a3)
 }
 
 MATCH_FUNC(0x424430)
-int TCommandLog::ReadCommand_424430(int* a1, int* a2, int* a3)
+int TCommandLog::ReadCommand_424430(PTRINT* a1, int* a2, int* a3)
 {
     int r;
     int type;
@@ -385,7 +386,7 @@ int TCommandLog::ReadCommand_424430(int* a1, int* a2, int* a3)
         return r;
     if ((r = read_5FDADE(file_8, a2, 4)) <= 0)
         return r;
-    *a1 = (int)calloc_5F8FF0(1, *a2);
+    *a1 = (PTRINT)calloc_5F8FF0(1, *a2);
     if ((r = read_5FDADE(file_8, (void*)*a1, *a2)) <= 0) {
         free_5F90B0((void*)*a1);
         *a1 = 0;

@@ -1,6 +1,7 @@
 // RGE_Object_Manager — class; layout promoted from the TU-local view RGE_Object_Manager
 // (ui/C_cluster_49B030.cpp) by the S6 structure pass.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -114,7 +115,7 @@ public:
     void Mark_49BD80(int x, int y);
     char MarkRect_49BF00(float x0, float y0, float x1, float y1, int mask);
     int Mask_49C070(float* w);
-    void SetCallback_49C1B0(TObCallback cb, int ctx);      // 0x49C1B0 cb/ctx setters
+    void SetCallback_49C1B0(TObCallback cb, PTRINT ctx);      // 0x49C1B0 cb/ctx setters
     void SetHits_49C2C0(TObHit* hits, int* count, int max); // 0x49C2C0 hit slots
     void SetMargin_49C2F0(unsigned char a, float b); // 0x49C2F0 margin setters
     int CellOf4(int x0, int y0, int x1, int y1)

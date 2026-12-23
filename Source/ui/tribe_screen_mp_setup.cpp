@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_vt6256F8.cpp, Source/ui/C_vt6258F8.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt6258F8.cpp
+#include "ptrint.h"
 #include "ui/C_vt6258F8.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -119,7 +120,7 @@ public:
 };
 class T4920Per : public T4920Ctl {
 public:
-    T4920Per(int dd, void* parent, int x, int y, int w, int h, unsigned char color); // 0x5AC0F0
+    T4920Per(PTRINT dd, void* parent, int x, int y, int w, int h, unsigned char color); // 0x5AC0F0
     void M_4A1E50(int a1, int a2);
     char pad_04[0x100 - 4];
 };
@@ -145,8 +146,8 @@ public:
     virtual void vs_56(); virtual void vs_57(); virtual void vs_58(); virtual void vs_59(); virtual void vs_60();
     virtual void vs_61(); virtual void vs_62(); virtual void vs_63();
     virtual void SetF8_4A3410(int a, int b);
-    virtual int M_4A3D40(void* parent, void* out, int id, int a4, int x, int y, int w, int h, int a9, int a10, int a11);
-    virtual int M_4A3DE0(void* parent, void* out, char* text, int id, int x, int y, int w, int h, int font, int a10, int a11);
+    virtual int M_4A3D40(void* parent, void* out, int id, int a4, PTRINT x, int y, int w, int h, int a9, int a10, int a11);
+    virtual int M_4A3DE0(void* parent, void* out, char* text, int id, PTRINT x, int y, int w, int h, int font, int a10, int a11);
     virtual int M_4A4010(void* parent, void* out, int x, int y, int w, int h, int a7, int a8);
     virtual void vs_68(); virtual void vs_69(); virtual void vs_70(); virtual void vs_71();
     virtual int M_4A4570(void* parent, void* out, int id, int x, int y, int w, int h, int font, int a9, int a10, int a11);
@@ -166,7 +167,7 @@ public:
     TScreen4F4920(char* name);    // 0x4B9B30
     ~TScreen4F4920();             // 0x4B9B50
 
-    int M_4A23E0(int a1, int a2, char* a3, int a4, int a5, int a6, int a7, int a8,
+    int M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5, int a6, int a7, int a8,
                  int a9, int a10);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
@@ -265,7 +266,7 @@ public:
     void* field_d94;              // +0xD94
     char pad_d98[0xd9c - 0xd98];
     int field_d9c;                // +0xD9C
-    int field_da0;                // +0xDA0
+    PTRINT field_da0;                // +0xDA0
     int field_da4;                // +0xDA4
     char pad_da8[0xdb8 - 0xda8];
     int field_db8;                // +0xDB8
@@ -286,7 +287,7 @@ public:
 // blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 10 (baseline), no drop.
 // Tried scoped T4920Per* p around new expression (37), p only around following calls (37),
 // scoped loop counter ii for T4920Per loop (10, shifted diff from register roles to frame slots).
-static inline int DA_4F4920() { return g_game_6645c4->drawArea_6C; }
+static inline PTRINT DA_4F4920() { return g_game_6645c4->drawArea_6C; }
 #endif
 
 class Td4f6080 {
@@ -669,7 +670,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     g_chat_log_664524->ClearLines_422D00();
     for (i = 1; i < 9; i++)
         g_chat_log_664524->SetChatTo_422D50(i, 1);
-    int dd = g_game_6645c4->drawArea_6C;
+    PTRINT dd = g_game_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr3", 0xc385, 1, 0, 0, 0, 0, 1)) {
         error_dc = 1;
         return;
@@ -1276,7 +1277,7 @@ int TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610()
     }
     if (field_ba0 == -1) {
         field_ba0 = civ_drop_9c0[p]->M_4B2A90();
-        sound_b9c = Snd_4F6610()->LoadEx_521090((int)buf, 1, 0, 6);
+        sound_b9c = Snd_4F6610()->LoadEx_521090((PTRINT)buf, 1, 0, 6);
         Snd_4F6610()->Play_5215F0(sound_b9c);
         return 0;
     } else if (field_ba0 != civ_drop_9c0[p]->M_4B2A90()) {
@@ -1285,14 +1286,14 @@ int TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610()
             Snd_4F6610()->Release_521470(sound_b9c);
         }
         field_ba0 = civ_drop_9c0[p]->M_4B2A90();
-        sound_b9c = Snd_4F6610()->LoadEx_521090((int)buf, 1, 0, 6);
+        sound_b9c = Snd_4F6610()->LoadEx_521090((PTRINT)buf, 1, 0, 6);
         Snd_4F6610()->Play_5215F0(sound_b9c);
         return 0;
     } else {
         if (Snd_4F6610()->IsPlaying_5217F0(sound_b9c))
             return 0;
     }
-    sound_b9c = Snd_4F6610()->LoadEx_521090((int)buf, 1, 0, 6);
+    sound_b9c = Snd_4F6610()->LoadEx_521090((PTRINT)buf, 1, 0, 6);
     Snd_4F6610()->Play_5215F0(sound_b9c);
     return 0;
 }
@@ -1428,7 +1429,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                 TSound_Driver* snd = g_game_6645c4->soundManager_90;
                 void* mus = g_game_6645c4->soundSystem_80;
                 if (snd || mus) {
-                    int vol = -10000;
+                    PTRINT vol = -10000;
                     if (mus)
                         vol = ((TPanel*)mus)->Get_4A2060();
                     if (!music_pending_7e4 && vol > -9000) {
@@ -1631,7 +1632,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                     else
                         g_chat_log_664524->SetChatTo_422D50(i + 1, 0);
                 }
-                g_comm_handler_664520->ChatToSelected_42A630((int)((TEditPanel*)chat_input_a00)->GetText_4B32E0());
+                g_comm_handler_664520->ChatToSelected_42A630((PTRINT)((TEditPanel*)chat_input_a00)->GetText_4B32E0());
             } else {
                 g_comm_handler_664520->ChatToAll_42A6A0(((TEditPanel*)chat_input_a00)->GetText_4B32E0());
             }
@@ -1852,7 +1853,7 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
             for (i = 0; i < 8; i++) {
                 if (i + 1 != g_comm_handler_664520->GetMe_42D470() && g_comm_handler_664520->PlayerState_42D580(i + 1) == 2
                     && field_d40[i] != field_bbc) {
-                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (int)g_comm_handler_664520->PlayerName_42DB70(i + 1));
+                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (PTRINT)g_comm_handler_664520->PlayerName_42DB70(i + 1));
                     M_4A5D40_alias(text, 0, 0x1c2, 0x64, 1);
                     return 0;
                 }
@@ -1862,7 +1863,7 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
             for (i = 0; i < 8; i++) {
                 if (i + 1 != g_comm_handler_664520->GetMe_42D470() && g_comm_handler_664520->PlayerState_42D580(i + 1) == 2
                     && (unsigned char)g_game_6645c4->Get_421880(i) != g_64d4ac) {
-                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e2), (int)g_comm_handler_664520->PlayerName_42DB70(i + 1));
+                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e2), (PTRINT)g_comm_handler_664520->PlayerName_42DB70(i + 1));
                     MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                     return 0;
                 }
@@ -1905,7 +1906,7 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
             for (i = 0; i < 8; i++) {
                 if (i + 1 != g_comm_handler_664520->GetMe_42D470() && g_comm_handler_664520->PlayerState_42D580(i + 1) == 2
                     && field_d40[i] != field_bbc) {
-                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (int)g_comm_handler_664520->PlayerName_42DB70(i + 1));
+                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (PTRINT)g_comm_handler_664520->PlayerName_42DB70(i + 1));
                     MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                     return 0;
                 }
@@ -2232,7 +2233,7 @@ void TRIBE_Screen_MP_Setup::ShowIP_4F8EE0()
                 strcat(text, ip->Address_423900(i));
             strcat(text, "\n");
         }
-        MessageBox_4A5D40(text, (int)"IPDialog", 0x1c2, n * 18 + 100, 1);
+        MessageBox_4A5D40(text, (PTRINT)"IPDialog", 0x1c2, n * 18 + 100, 1);
     } else
         MessageBoxId_4A5CE0(0x238d, 0, 0x1c2, 0x64, 1);
     delete ip;
@@ -2280,7 +2281,7 @@ int TRIBE_Screen_MP_Setup::Cancel_4F9170(int a)
             } else {
                 TEasy_Panel* cur = (TEasy_Panel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
                 if (cur)
-                    cur->MessageBoxId_4A5CE0(0x25ca, (int)"SessionCancelledOKDialog", 0x1c2, 0x64, 1);
+                    cur->MessageBoxId_4A5CE0(0x25ca, (PTRINT)"SessionCancelledOKDialog", 0x1c2, 0x64, 1);
             }
             return 1;
         }
@@ -2378,7 +2379,7 @@ void TRIBE_Screen_MP_Setup::ShowCountdown_4F9520(int secs)
                 }
             }
             TSound_Driver* snd = g_game_6645c4->soundManager_90;
-            sound_b9c = snd->LoadEx_521090((int)path, 1, 0, 6);
+            sound_b9c = snd->LoadEx_521090((PTRINT)path, 1, 0, 6);
             g_game_6645c4->soundManager_90->Play_5215F0(sound_b9c);
         }
     }
@@ -2925,7 +2926,7 @@ void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
             if (player_drop_9a0[i]->M_4B2AB0(0) == 2)
                 player_drop_9a0[i]->M_4B29D0(0);
             if (type == 2)
-                player_drop_9a0[i]->M_4B2970(0, (int)g_comm_handler_664520->PlayerName_42DB70(i + 1), type);
+                player_drop_9a0[i]->M_4B2970(0, (PTRINT)g_comm_handler_664520->PlayerName_42DB70(i + 1), type);
             if (type != 4)
                 player_drop_9a0[i]->SelectByValue_4B2810(player_drop_9a0[i]->M_4B2A10(type));
             else if (*g_game_6645c4->M_5BB060(i) == 0)
@@ -3428,7 +3429,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
     if (!CreateButtonFromIds_104(this, &reset_btn_d30, 0x2660, 0, 0x2a4, 0x34, 0x64, 0x1a, 0, 0, 0))
         return;
     SetHelp_4A6520(reset_btn_d30, 0x7647, -1);
-    if (!slot_74((int)this, (int)&info_text_a14, (int)g_str_empty_662BE0, 0, 0, 0x78, 0x18, 0xb, 0, 0, 1))
+    if (!slot_74((PTRINT)this, (PTRINT)&info_text_a14, (PTRINT)g_str_empty_662BE0, 0, 0, 0x78, 0x18, 0xb, 0, 0, 1))
         return;
     info_text_a14->SetFrame_4BBBD0(0, bevel_colors_328[5]);
     info_text_a14->SetBevel_10C(1, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],

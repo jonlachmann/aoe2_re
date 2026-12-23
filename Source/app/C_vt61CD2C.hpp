@@ -2,6 +2,7 @@
 // C_vt61CD2C_61CD2C.h holds all slots). Move-to action: ctor 0x4073F0
 // (Source/app/free_app.cpp, Sc4073F0), 0x44 bytes.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -33,7 +34,7 @@ class T407650Unit {
 public:
     virtual void U_000(); virtual void U_004(); virtual void U_008(); virtual void U_00C(); virtual void U_010(); virtual void U_014();
     virtual void U_018(); virtual void U_01C(); virtual void U_020(); virtual void U_024(); virtual void U_028(); virtual void U_02C();
-    virtual void U_030(); virtual void U_034(); virtual void U_038(); virtual void U_03C(); virtual void Do_040(int a); virtual void U_044();
+    virtual void U_030(); virtual void U_034(); virtual void U_038(); virtual void U_03C(); virtual void Do_040(PTRINT a); virtual void U_044();
     virtual void U_048(); virtual void U_04C(); virtual void U_050(); virtual void U_054(); virtual void U_058(); virtual void U_05C();
     virtual void U_060(); virtual void U_064(); virtual void U_068(); virtual void U_06C(); virtual void U_070(); virtual void U_074();
     virtual void U_078(); virtual void U_07C(); virtual void U_080(); virtual void U_084(); virtual void U_088(); virtual void U_08C();
@@ -88,6 +89,6 @@ public:
 
     float range_40;              // +0x40
     RGE_Action_Move_To* D_4073D0(int flags);   // 0x4073D0 scalar deleting dtor (slot 0)
-    RGE_Action_Move_To* Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6);
+    RGE_Action_Move_To* Init_4073F0(int a1, float a2, float a3, float a4, float a5, PTRINT a6);
     void Remap_407A00(M407A00* m, RGE_Task* from, RGE_Task* to);
 };

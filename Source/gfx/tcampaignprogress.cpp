@@ -1,5 +1,6 @@
 // TCampaignProgress — campaign progress record (methods 0x462C10..0x463300), moved out
 // of free_gfx.cpp. Layout and notes: gfx/T462C10.hpp.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -15,7 +16,7 @@ extern void __cdecl sub_499C40(int* slot, char* src);
 // differs, the flag array is cut down (never grown) and the cursor and
 // selection are clamped.
 MATCH_FUNC(0x462C10)
-TCampaignProgress* TCampaignProgress::Init_462C10(int fd, int a2, int a3)
+TCampaignProgress* TCampaignProgress::Init_462C10(int fd, PTRINT a2, int a3)
 {
 #ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
     TCampaignFile** list = (TCampaignFile**)a2;
@@ -56,7 +57,7 @@ TCampaignProgress* TCampaignProgress::Init_462C10(int fd, int a2, int a3)
     return this;
 }
 #ifdef MATCHED_NATIVE
-TCampaignProgress::TCampaignProgress(int fd, int a2, int a3)
+TCampaignProgress::TCampaignProgress(int fd, PTRINT a2, int a3)
 {
     Init_462C10(fd, a2, a3);
 }
@@ -110,14 +111,14 @@ void TCampaignProgress::Free_462F00()
 }
 
 // 0x462F30 — log and write the record to fd (the 0x462C10 layout).
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 MATCH_FUNC(0x462F30)
 void TCampaignProgress::Save_462F30(int fd)
 {
-    ((Fn4378C0_4)sub_4378C0)(g_debug_log_669558, (int)"  (PIF)Saving campaign - (%d) %s",
-                             unlocked_10c, (int)name_00);
+    ((Fn4378C0_4)sub_4378C0)(g_debug_log_669558, (PTRINT)"  (PIF)Saving campaign - (%d) %s",
+                             unlocked_10c, (PTRINT)name_00);
     sub_4BEBD0(fd, name_00, 0xff);
     sub_4BEBD0(fd, &selected_100, 4);
     sub_4BEBD0(fd, &scenario_count_104, 4);
@@ -133,7 +134,7 @@ void TCampaignProgress::Save_462F30(int fd)
 // 0x462FD0 — rebind to the matching scenario table in list[0..n) and resize
 // the flag array to its scenario count, clamping cursor and selection.
 MATCH_FUNC(0x462FD0)
-void TCampaignProgress::Rebind_462FD0(int a1, int a2)
+void TCampaignProgress::Rebind_462FD0(PTRINT a1, int a2)
 {
 #ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
     TCampaignFile** list = (TCampaignFile**)a1;
@@ -207,11 +208,11 @@ bool TCampaignProgress::NameIs_463180(char* a1)
 // pointer, fill entries 0..field_10c from the +0x110 string table, then report
 // the selected index (+0x100) in the other out slot and return count+1.
 MATCH_FUNC(0x4631D0)
-int TCampaignProgress::ScenarioNames_4631D0(int a1, int a2)
+int TCampaignProgress::ScenarioNames_4631D0(PTRINT a1, PTRINT a2)
 {
     if (campaign_110 != 0)
     {
-        *(int*)a1 = (int)calloc_5F8FF0(unlocked_10c + 1, 4);
+        *(int*)a1 = (PTRINT)calloc_5F8FF0(unlocked_10c + 1, 4);
         for (int i = 0; i <= unlocked_10c; i++)
         {
             char* p = campaign_110->EntryName_422960(i);

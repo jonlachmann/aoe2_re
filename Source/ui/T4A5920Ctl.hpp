@@ -3,6 +3,7 @@
 // 0x4B7F20, setup 0x4B8040; the TPicturePanel layout). The 0x4B8160..0x4B84A0
 // bodies are matched on this class in ui/C_pnl_pic.cpp.
 #pragma once
+#include "ptrint.h"
 
 class T4A5920Shape;           // ui/C_pnl_pic.cpp (0x51EB40 frame size)
 class TShape;           // ui/T51E7F0Entry.hpp
@@ -45,7 +46,7 @@ public:
     unsigned char field_23d;      // +0x23D
     char pad_23e[0x244 - 0x23e];
     void FreePicture_4B83D0();              // release (TPicturePanel)
-    void M_4B8160(int a1, int a2);
+    void M_4B8160(PTRINT a1, int a2);
     void M_4B81A0(int a1, int a2);
     void SetFrame_4B8440(int a1);
     void M_4B84A0(int a1, int a2, int a3);

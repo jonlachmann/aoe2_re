@@ -2,6 +2,7 @@
 // an oriented frame (position +0x34, axes +0x40/+0x4C/+0x58, previous copy
 // at +0x04) with vector helpers. Partial layout.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "app/C_vt61CE24.hpp"   // Vector3, Matrix3
@@ -36,9 +37,9 @@ public:
     Vector3 Advance_489C60(Vector3* p, Vector3* dir, float dt);
     int Dir_489CD0(Vector3* from, Vector3* to, Vector3* out);
     float Turn_489D40(Vector3* a1, Vector3* a2, float a3, int clamp);
-    int Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, int unused);
+    int Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, PTRINT unused);
     double MultiplyAdd_489EE0(float addend, float factorA, float factorB,
-                              int unused);
+                              PTRINT unused);
     void Move_489EF0(float d);
     void Move_489F50(float d);
     void Move_489FB0(float d);

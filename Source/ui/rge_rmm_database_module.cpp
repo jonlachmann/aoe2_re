@@ -1,5 +1,6 @@
 // RGE_RMM_Database_Module — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -30,7 +31,7 @@ struct SpotBlk_4C0AE0 { int n; S6237E0MapSpot* p; };
 #include "ui/C_cluster_4BF6B0.hpp"   // folded: T4BF1C0_4C0AE0, T4BF1C0_62388C
 
 MATCH_FUNC(0x4C0AE0)
-RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
+RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4)
 {
     void* f;
     int idx;
@@ -196,7 +197,7 @@ class B4C0F90 {
 public:
     void* vtbl_00;
     char pad_04[0x38 - 4];
-    B4C0F90(int a1, int a2, char a3);   // 0x4BF1C0
+    B4C0F90(PTRINT a1, PTRINT a2, char a3);   // 0x4BF1C0
     ~B4C0F90();                          // 0x4BF2A0
 };
 struct S4C0F90Sub2c { char b[0x2c]; };
@@ -328,7 +329,7 @@ void RGE_RMM_Database_Module::Destroy_4C1160()
 // W9-6 (opdump5): base temp 0xC5 (&maps_571c, hash 0x4007) vs SR offset
 // 0xF6 (0x3D80); needs temp id 0 mod 4 (0xC4/0xC8). Reading the pointer as
 // `*(S6237E0Map**)(&map_count_5718 + 1)` is canonicalised to the same temp.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 // WIP: 9 instructions differ (was 14; permute: declared b3 before b2). Left: record-address register roles (base temp vs SR offset).
 // wave 4 2026-12-21: MATCH like 0x4C0F90: no record local (`&maps_571c[i].n_30` per block), the
 // permuter's b3-before-b2 undone (field order h, b1, b2, b3).
@@ -369,10 +370,10 @@ char RGE_RMM_Database_Module::Save_4C1240(int fd)
 // with this grid), then run the grid (0x4BF310).
 // local view kept: `new` needs each sub-generator's size and a C++ ctor
 // (their classes keep Init_ methods for the guest-layout constructors).
-class N4C13A0Terr { public: N4C13A0Terr(int map, RGE_RMM_Database_Module* owner, void* src); char b[0x1778]; };
-class N4C13A0Land { public: N4C13A0Land(int map, RGE_RMM_Database_Module* owner, void* src); char b[0x1470]; };
-class N4C13A0Gen3 { public: N4C13A0Gen3(int map, RGE_RMM_Database_Module* owner, int a3, void* src, int a5); char b[0x1c4c]; };
-class N4C13A0Elev { public: N4C13A0Elev(int map, RGE_RMM_Database_Module* owner, void* src); char b[0xfb8]; };
+class N4C13A0Terr { public: N4C13A0Terr(PTRINT map, RGE_RMM_Database_Module* owner, void* src); char b[0x1778]; };
+class N4C13A0Land { public: N4C13A0Land(PTRINT map, RGE_RMM_Database_Module* owner, void* src); char b[0x1470]; };
+class N4C13A0Gen3 { public: N4C13A0Gen3(PTRINT map, RGE_RMM_Database_Module* owner, PTRINT a3, void* src, int a5); char b[0x1c4c]; };
+class N4C13A0Elev { public: N4C13A0Elev(PTRINT map, RGE_RMM_Database_Module* owner, void* src); char b[0xfb8]; };
 MATCH_FUNC(0x4C13A0)
 void RGE_RMM_Database_Module::Build_4C13A0()
 {
@@ -387,7 +388,7 @@ void RGE_RMM_Database_Module::Build_4C13A0()
 // 0x4C14B0 — generate: store the +0x38/+0x3C/+0x40 parameters, attach the
 // map and build the grid, then run slots +0x08 (a5), +0x0C, +0x10, +0x14.
 MATCH_FUNC(0x4C14B0)
-char RGE_RMM_Database_Module::Generate_4C14B0(int a1, int a2, char a3, int a4, char a5)
+char RGE_RMM_Database_Module::Generate_4C14B0(PTRINT a1, int a2, char a3, int a4, char a5)
 {
     world_38 = a2;
     map_type_3c = (unsigned char)a3;
@@ -438,7 +439,7 @@ struct T4C1560Rec {
     int x_14;                     // +0x14
     int y_18;                     // +0x18
 };
-extern int g_debug_log_669558;
+extern PTRINT g_debug_log_669558;
 typedef void (__cdecl* Log4C1560_2)(int, char*);
 typedef void (__cdecl* Log4C1560_3)(int, char*, int);
 typedef void (__cdecl* Log4C1560_5)(int, char*, int, int, int);

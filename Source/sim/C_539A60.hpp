@@ -3,6 +3,7 @@
 // destructor gives callers' `new` an EH frame (0x5B1CD0). Shared declaration
 // (identical copies were in sim/C_vt627D48.cpp and sim/free_sim.cpp).
 #pragma once
+#include "ptrint.h"
 
 class S472AA0Base {
 public:
@@ -13,5 +14,5 @@ public:
 class C_539A60 : public S472AA0Base {
 public:
     C_539A60(int a1, int a2);
-    void InitHotkeys_539B00(int a1);
+    void InitHotkeys_539B00(PTRINT a1);
 };

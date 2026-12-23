@@ -1,6 +1,7 @@
 // RGE_View — vtable class 0x62CC3C (skeleton: Source/skeleton/engine-late/
 // C_view_62CC3C.h holds all slots and lifted methods).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -92,7 +93,7 @@ struct ViewMap {
     int drop_tile_cache_9038;                    // +0x9038 drop cached tile images after drawing
 
     void Sub_481410(short dx, short dy, ViewTile* tile, float* fx, float* fy);
-    void Fill_47C740(int x0, int y0, int x1, int y1, int flags);
+    void Fill_47C740(PTRINT x0, PTRINT y0, PTRINT x1, PTRINT y1, int flags);
     void RefreshAll_47C850();
     void FreeShapes_483010();
     void Update_483080(ViewElevTile* t);
@@ -196,7 +197,7 @@ struct ViewPick {
     short sx;                     // +0x08
     short sy;                     // +0x0A
     ViewObject* obj;              // +0x0C
-    int f10;                      // +0x10
+    PTRINT f10;                      // +0x10
 };
 
 struct ViewPoint {
@@ -273,7 +274,7 @@ struct ViewSpan {
 };
 struct ViewSpanSet {
     ViewSpan* rows;               // +0x00
-    int f4;
+    PTRINT f4;
 };
 
 
@@ -409,9 +410,9 @@ public:
     int drag_y_174;               // +0x174
     ViewObject* preview_178;             // +0x178 (0x5D5210)
     char pad_17c[0x18c - 0x17c];
-    int clip_18c;                     // +0x18C TClipSpan* (0x5D3B30)
-    int clip_span_190;                     // +0x190
-    int clip_span_194;                     // +0x194
+    PTRINT clip_18c;                     // +0x18C TClipSpan* (0x5D3B30)
+    PTRINT clip_span_190;                     // +0x190
+    PTRINT clip_span_194;                     // +0x194
     ViewSpanSet** spans;          // +0x198 [shape][+0x1B4] tile row spans
     int** blk_19c;                // +0x19C 17 x 47 block edge offsets (0x5D25C0, BLKEDGE.DAT)
     char pad_1a0[0x1b4 - 0x1a0];
@@ -530,7 +531,7 @@ public:
     void Elev_5DC270(int* h, unsigned char** out, int* n);
     void slot08_5D3FE0(int a);   // 0x5D3FE0 shared slot +0x20 body
 
-    int Pick_5D6140(unsigned char mode, unsigned char mode2, ViewPoint* pt, int a4,
+    int Pick_5D6140(unsigned char mode, unsigned char mode2, ViewPoint* pt, PTRINT a4,
                     void** out_obj, float* out_x, float* out_y,
                     short* out_sx, short* out_sy);
     int Shape_5D8990(int c, int r, int w, int h, int mask, unsigned char edge);
@@ -541,7 +542,7 @@ public:
                            unsigned char vis, int a8, int a9);
     int Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty, int* pt);
     ViewObject* Find_5DA460(ViewTile* tile, short sx, short sy, short tx, short ty,
-                            ViewPoint* pt, int a4, short* a8, short* a9,
+                            ViewPoint* pt, PTRINT a4, short* a8, short* a9,
                             ViewObject* prev, char flag);
     int Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int* y1);
     void DrawShape_5D9410(int x, int y, TShape* shape, int frame, unsigned char vis,

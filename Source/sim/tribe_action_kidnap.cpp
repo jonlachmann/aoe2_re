@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt628280.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -48,8 +49,8 @@ class T53E9B0Sites { public: void* NearestReachable_49A6F0(int type, int a2, flo
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 class T53E9B0Move {
 public:
-    T53E9B0Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, int a4);   // 0x407460 move to an object (any object)
-    T53E9B0Move(RGE_Action_Object* unit, float x, float y, float z, float range, int a6);
+    T53E9B0Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);   // 0x407460 move to an object (any object)
+    T53E9B0Move(RGE_Action_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -189,7 +190,7 @@ public:
 class U53F200;
 class F53F200 {
 public:
-    U53F200* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
+    U53F200* Find_49A920(int type, float x, float y, int a4, int a5, PTRINT a6);
     U53F200* Find_49AAD0(int cls, float x, float y, int a4, int a5, int a6);
 };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer

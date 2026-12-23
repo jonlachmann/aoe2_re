@@ -1,6 +1,7 @@
 // U401930.hpp: TU-local records the files app/rge_action.cpp, app/rge_action_attack.cpp, app/rge_action_enter.cpp, app/rge_action_make.cpp, app/rge_action_transport.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 #ifndef MATCHED_NATIVE
 class U401930 {
@@ -52,7 +53,7 @@ public:
     char pad_14[4];
     S401930* sprite_18;           // +0x18
     char pad_1c[4];
-    int field_20;                 // +0x20
+    PTRINT field_20;                 // +0x20
     char pad_24[0x38 - 0x24];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C

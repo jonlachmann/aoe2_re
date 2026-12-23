@@ -2,6 +2,7 @@
 // C_vt6280B4_6280B4.h holds all 24 slots). A unit-task/action object: +0x0C
 // state byte, +0x34 the owning action list (0x4058C0 clear, 0x405F00 push).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -82,12 +83,12 @@ public:
 class T53CD90Action5 {
 public:
     char pad_00[0x44];
-    T53CD90Action5(RGE_Static_Object* unit, RGE_Static_Object* target, float range, int a4);
+    T53CD90Action5(RGE_Static_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);
 };
 class T53CD90Action4 {
 public:
     char pad_00[0x44];
-    T53CD90Action4(RGE_Static_Object* unit, float x, float y, float z, int a5, int a6);
+    T53CD90Action4(RGE_Static_Object* unit, float x, float y, float z, int a5, PTRINT a6);
 };
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt6280B4_Base
@@ -102,7 +103,7 @@ public:
     void SetState_53CD90(unsigned char s); // +0x5C   // slot body (the slot is the base's)
 
     int PickEnemy_53D0E0();               // find the next target (948 bytes)
-    void M_53D4A0(int a1);
+    void M_53D4A0(PTRINT a1);
 
     // +0x00 vtable
     TRIBE_Action_Auto_Convert* Init_53CC60(int a1, int a2);

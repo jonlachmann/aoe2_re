@@ -5,6 +5,7 @@
 // ---- from Source/app/C_vt61D4E0.cpp
 // C_vt61D4E0 — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61D4E0.hpp"
@@ -77,7 +78,7 @@ public:
 
 // 0x40DE50 — save: the string table (length-prefixed), the array caps, then
 // every group record with its items and every link table of a used group.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);   // write
 
 // ---- from Source/app/C_cluster_40E1C0.cpp
 #include "C_cluster_40E1C0.hpp"

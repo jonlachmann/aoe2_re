@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_cluster_4BE3B0.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -247,7 +248,7 @@ PTRINT __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4)
 // GetTempFileNameA into `name`, fopen it into *out, write the record and
 // rewind; an allocated record is freed. Returns whether the file opened.
 MATCH_FUNC(0x4BE550)
-int __cdecl sub_4BE550(int tag, int id, char* name, void** out)
+PTRINT __cdecl sub_4BE550(int tag, int id, char* name, void** out)
 {
     int flag;
     int size;
@@ -273,7 +274,7 @@ int __cdecl sub_4BE550(int tag, int id, char* name, void** out)
 }
 
 MATCH_FUNC(0x4BE650)
-int __cdecl sub_4BE650(int tag, int id, char* name)
+PTRINT __cdecl sub_4BE650(int tag, int id, char* name)
 {
     PTRINT p = sub_4BE490(tag, id, &tag, &id);
     void* f;
@@ -295,7 +296,7 @@ release:
 }
 
 MATCH_FUNC(0x4BE6D0)
-int __cdecl sub_4BE6D0(int a1, int a2)
+int __cdecl sub_4BE6D0(PTRINT a1, int a2)
 {
 #ifndef MATCHED_NATIVE   // VirtualFree(MEM_DECOMMIT) of part of a mapped view: always fails
     if (a1 && a2 > 0)
@@ -502,7 +503,7 @@ int __cdecl sub_4BEBA0(void* buf, int n)
 }
 
 MATCH_FUNC(0x4BEBD0)
-void __cdecl sub_4BEBD0(int fd, void* buf, int n)
+void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n)
 {
     if (g_io_check_off_6539ac == 0)
     {

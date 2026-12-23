@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x472E50.
 
 // ---- from Source/ui/C_cluster_472AA0.cpp
+#include "ptrint.h"
 #include "C_cluster_472AA0.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -34,7 +35,7 @@ public:
 // (ignored), the row count, then per row its cell count and 12-byte cells.
 // `count` lands in the dead fd home (edi holds fd).
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(PTRINT fd, void* buf, int n);
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
 
 // ---- from Source/ui/C_vt620B74.cpp
@@ -88,7 +89,7 @@ void C_cluster_472AA0::Clear_472B00()
 }
 
 MATCH_FUNC(0x472B20)
-char C_cluster_472AA0::LoadPlayer_472B20(int a1, int a2)
+char C_cluster_472AA0::LoadPlayer_472B20(int a1, PTRINT a2)
 {
     char Buffer[256];
     char FileName[256];

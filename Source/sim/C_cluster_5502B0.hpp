@@ -6,6 +6,7 @@
 //     sentinel +0xF4, AI player back pointer +0x314.
 // Views only (guest layout, bodies are guest-only).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -39,7 +40,7 @@ public:
     int Key_47D9F0();
     int Id_47DA00();
     int Type_48F970();
-    void SetUnit_5BFB20(int id);
+    void SetUnit_5BFB20(PTRINT id);
     void SetInt_40B650(int v);
     void Inc_40B670();
     void SetInt_43A090(int v);
@@ -47,7 +48,7 @@ public:
     T5502B0Node* next_6c;         // +0x6C
 };
 #define V5502B0(n) virtual void v5502b0_##n();
-class T5502B0Info { public: int M_5605B0(T5502B0Unit* u); void M_565100(int type, int x, int y, int a); void NoteObject_55FF90(int v, int a); void Update_5652C0(int type, int x, int y, char c); class T551330Node* Dock_55F200(int a, float x, float y, int b, int c); };
+class T5502B0Info { public: int M_5605B0(T5502B0Unit* u); void M_565100(int type, int x, int y, int a); void NoteObject_55FF90(int v, int a); void Update_5652C0(int type, int x, int y, char c); class T551330Node* Dock_55F200(PTRINT a, float x, float y, int b, int c); };
 class T5502B0Diplo {
 public:
     V5502B0(00) V5502B0(01) V5502B0(02) V5502B0(03) V5502B0(04) V5502B0(05) V5502B0(06)
@@ -100,7 +101,7 @@ public:
     int M_5509A0(T5502B0Node* u);
     void Line_550B60(class T550B60Obj* o, int x0, int y0, int x1, int y1, int* out);
     void UnitPlaced_5513B0(T5502B0Unit* u, int a);
-    class T551330Node* AddNode_551330(int a);
+    class T551330Node* AddNode_551330(PTRINT a);
     T5502B0Node* Find_40C8E0(float x, float y);
     T5502B0Node* M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a5);
     T5502B0Node* Lower_551450(T5502B0Node* a, T5502B0Node* b);

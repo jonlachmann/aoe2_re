@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_vt6256F8.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt6256F8.cpp
+#include "ptrint.h"
 #include "C_vt6256F8.hpp"
 #include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "globals.hpp"
@@ -53,7 +54,7 @@ public:
 class TPic4F3460 : public T4F6850Ctl {   // local view kept: real ctor 0x4B7F20 for the new-expression EH state
 public:
     TPic4F3460();
-    int M_4B8040(int a1, void* parent, int x, int y, int w, int h, char* file,
+    int M_4B8040(PTRINT a1, void* parent, int x, int y, int w, int h, char* file,
                  int id, int a9, int a10);
     char pad_04[0x244 - 4];
 };

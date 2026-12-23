@@ -1,6 +1,7 @@
 // TLobbyHandler — class; layout promoted from the TU-local view TLobbyHandler
 // (game/C_lobby_433550.cpp) by the S6 structure pass.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -14,11 +15,11 @@ struct G433550 {
 class TLobbyHandler {
 public:
     int field_0;                  // +0x00
-    int field_4;                  // +0x04
+    PTRINT field_4;                  // +0x04
     I433550Lobby* lobby_8;        // +0x08 IDirectPlayLobby
     int log_c;                  // +0x0C log handle
-    int field_10;                 // +0x10
-    int* connSettings_14;                // +0x14 connection settings
+    PTRINT field_10;                 // +0x10
+    PTRINT* connSettings_14;                // +0x14 connection settings
     unsigned char lobbyLaunched_18;       // +0x18 launched from a lobby
     char pad_19[3];
     T433550Rep* errors_1c;         // +0x1C error reporter

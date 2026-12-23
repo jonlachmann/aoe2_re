@@ -1,4 +1,5 @@
 // TribeTradeUnitAIModule — AI expert-family class (vtable 0x62A298, base C_cluster_411D20).
+#include "ptrint.h"
 #include "C_vt62A298.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_cluster_411D20.hpp"
@@ -9,14 +10,14 @@
 
 class C_vt62A298_586A00 : public C_cluster_411D20 {
 public:
-    C_vt62A298_586A00(int a, int b);
+    C_vt62A298_586A00(PTRINT a, int b);
     virtual void vslot_00();
 };
 
 // 0x586A00 — TribeTradeUnitAIModule constructor: 7-entry type table for class-2 units,
 // else 5 entries.
 MATCH_FUNC(0x586A00)
-C_vt62A298_586A00::C_vt62A298_586A00(int a, int b) : C_cluster_411D20(a, b)
+C_vt62A298_586A00::C_vt62A298_586A00(PTRINT a, int b) : C_cluster_411D20(a, b)
 {
     if (((RGE_Action_Object*)a)->master_08->cls_16 == 2) {
         count_164 = 7;

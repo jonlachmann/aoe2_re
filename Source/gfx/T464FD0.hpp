@@ -5,6 +5,7 @@
 // item's name (0x43FAB0), 0x464FF0 its number (0x464290); both bail out when
 // the index is negative.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -37,7 +38,7 @@ public:
         *out = 0;
         return Tables_464E80(out, sel);
     }
-    int ScenarioNames_464F00(int a1, int* sel);
+    int ScenarioNames_464F00(PTRINT a1, int* sel);
     int GetScenario_464F50();
     int CampaignIndex_464F70();
     int ScenarioCount_464F90();

@@ -17,3 +17,31 @@ typedef double FPREG;
 #else
 typedef float FPREG;
 #endif
+
+// Tables of pointers that the original reads and writes as 4-byte values. A saved value only
+// says whether the entry is there; natively each entry is widened on the way in and written
+// as a 4-byte flag on the way out.
+#ifdef MATCHED_NATIVE
+template <class Read, class P>
+inline void ReadPtrs(Read read, PTRINT fd, P* p, int n)
+{
+    for (int i = 0; i < n; i++) {
+        int v = 0;
+        read(fd, (char*)&v, 4);
+        p[i] = (P)(PTRINT)v;
+    }
+}
+template <class Write, class P>
+inline void WritePtrs(Write write, PTRINT fd, P* p, int n)
+{
+    for (int i = 0; i < n; i++) {
+        int v = p[i] != 0;
+        write(fd, (char*)&v, 4);
+    }
+}
+#define READ_PTRS(fn, fd, p, n) ReadPtrs(fn, fd, p, n)
+#define WRITE_PTRS(fn, fd, p, n) WritePtrs(fn, fd, p, n)
+#else
+#define READ_PTRS(fn, fd, p, n) fn(fd, p, (n) * 4)
+#define WRITE_PTRS(fn, fd, p, n) fn(fd, p, (n) * 4)
+#endif
