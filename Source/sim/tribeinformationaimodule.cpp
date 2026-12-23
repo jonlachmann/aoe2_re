@@ -730,7 +730,6 @@ extern char g_ai_map_grid_7519F0;
 #define MAP_5633D0 (*(Grid55FA40*)&g_ai_map_grid_7519F0)
 // WIP: 291 instructions differ (was 352; permute: if->ternary Fill_473500, field ptr fp1=&o->type_8, temp tmp1 id_0, do-while->while(1)+break, split reassigned y into y_s1/y_s1_s1; cleaned tmp1, dead restore, ternary parens and formatting; kept fp1 and y_s1 init for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/4 = codegen: 0x5050505-style values are our switch tables past the body end; -5 is add ecx,-5 vs lea [ecx-5]; -2 is `and ~1; inc` vs `and 2; dec` for the same +-1 step; call targets identical in order
-static inline Rec55FA40* Recs_5633D0(C_cluster_55FA40* p) { return p->recs_2bc; }
 
 // 0x565670 — load the learn file (learn\<name><profile>.<player>, or
 // learn\default.<player> for a null name): map size, the +0xF7C rectangles
@@ -4094,30 +4093,29 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
 }
 
 #define MAP_5633D0 (*(Grid55FA40*)&g_ai_map_grid_7519F0)
-// 2026-12-21 wave 6 (190 -> 137): the ally test's record read through the Recs_5633D0 accessor (B5's
-// accx5 this-member mode, third of three recs_2bc sites; the second too: 219).
-// 2026-12-21 wave 6 (234 -> 190): the border test re-reads width_2ac (`x > width_2ac - 5`) instead of
-// the w copy (copysub sweep; the same for h or the loop bounds is worse).
-// 2026-12-23 wave 11 (137 -> 131): the step signs as `(a < b) ? 1 : -1`. Slot map: the original keeps w in its own
-// local (offset -48, shared with a later u/v), so the border test reads w; with w, plain recs_2bc and the a/b stores
-// in x, y order the score is 242 with 14 one-pick phase breaks (first at `x > w - 5`: lea eax,[ecx-5], ours add
-// ecx,-5), so these permuter forms stay for now.
-// 2026-12-23 wave 11 (131): joint search over 18 spots (no w/h, record and class pointers inline, operand order,
-// corner loop forms): 131.
+// 2026-12-23 wave 12 (131 -> 26): plain form of the whole body: the map size is an int[2], the border test an inline per-axis
+// helper, `mode == 0 && cat == 3` one condition (its else falls to the shared last call), and the corner loop starts at
+// `e->x0 - dx`. Left: the border test: the original has `mov ecx,[w]; lea eax,[ecx-5]` and `lea eax,[ebp-5]` (one or two hidden rr
+// picks per axis), ours `add ecx,-5` / `lea edx`; that shift also swaps the registers at the head of the step 1 loop.
+static inline int NearEdge_5633D0(int v, int lim) { return v < 5 || v > lim - 5; }
 WIP_FUNC(0x5633D0)
 int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi, int full,
                                    unsigned int start, unsigned int budget, int* st)
 {
 #ifndef MATCHED_NATIVE
-    int w = width_2ac;
-    int h = height_2b0;
+    int size[2];
+    size[0] = width_2ac;
+    size[1] = height_2b0;
     if (st[0] == 0) {
-        mode == 3 || mode == 12 ? MAP_5633D0.Fill_473500(100) : MAP_5633D0.Fill_473500(60);
+        if (mode == 3 || mode == 12)
+            MAP_5633D0.Fill_473500(100);
+        else
+            MAP_5633D0.Fill_473500(60);
         MAP_5633D0.Set_473AA0(0xff);
         if (mode == 3 || mode == 12 || mode == 4 || mode == 0) {
-            for (int x = 0; x < w; x++)
-                for (int y = 0; y < h; y++)
-                    if (x < 5 || x > width_2ac - 5 || y < 5 || y > h - 5)
+            for (int x = 0; x < size[0]; x++)
+                for (int y = 0; y < size[1]; y++)
+                    if (NearEdge_5633D0(x, size[0]) || NearEdge_5633D0(y, size[1]))
                         MAP_5633D0.Lower_473930(x, y, 0x3c);
         }
         st[0] = 1;
@@ -4158,12 +4156,11 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 Clamp_564E20(c);
                 MAP_5633D0.Set_4736C0(c[0], c[1], 0xff);
                 if (mode == 1) {
-                    TRIBE_Master_Combat_Object** fp1 = &o->type_8;
-                    switch ((*fp1)->cls_16) {
+                    switch (o->type_8->cls_16) {
                     case 8:
                     case 0x20: {
                         unsigned char k = 1;
-                        if ((st[2] == 3 && (*fp1)->cls_16 == 0x20) || (st[2] == 2 && (*fp1)->cls_16 == 8))
+                        if ((st[2] == 3 && o->type_8->cls_16 == 0x20) || (st[2] == 2 && o->type_8->cls_16 == 8))
                             k = 2;
                         pt[0]--; pt[1]--;
                         Clamp_564E20(pt);
@@ -4309,8 +4306,8 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     if (t == 1 || (t > 0x15 && t <= 0x17)) {
                         int a[2];
                         int b[2];
-                        a[1] = y - 3;
                         a[0] = st[1] - 3;
+                        a[1] = y - 3;
                         b[0] = st[1] + 3;
                         b[1] = y + 3;
                         Clamp_564E20(a);
@@ -4388,11 +4385,8 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     v[0] = d + q[0];
                     v[1] = d + q[1];
                     Clamp_564E20(v);
-                    if (mode == 0) {
-                        if (cat == 3)
-                            MAP_5633D0.FillRectAt_473820(u[0], u[1], v[0], v[1], 10);
-                        else
-                            MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
+                    if (mode == 0 && cat == 3) {
+                        MAP_5633D0.FillRectAt_473820(u[0], u[1], v[0], v[1], 10);
                     } else if (mode == 3) {
                         if (cat == 3) {
                             MAP_5633D0.Decay_4739A0(u[0], u[1], v[0], v[1], 10);
@@ -4562,7 +4556,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 continue;
             if (!M_5605B0(o))
                 continue;
-            int ally = player_100->f0f0->Check_1c(Recs_5633D0(this)[i].b_b);
+            int ally = player_100->f0f0->Check_1c(recs_2bc[i].b_b);
             int cat = Category_564F60(o->type_8->id_10);
             int p[2];
             int q[2];
@@ -4601,24 +4595,18 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     continue;
                 for (int j = 0; j < slots_f20[k].count_4; j++) {
                     Entry55FA40* e = &slots_f20[k].entries_28[j];
-                    int x = e->x0_18;
-                    int x1 = e->x1_20;
-                    if (x != x1 && e->y0_1c != e->y1_24) {
-                        int y = e->y0_1c;
-                        int dx = (x < x1) ? 1 : -1;
-                        int dy = (y < e->y1_24) ? 1 : -1;
-                        x -= dx;
-                        y -= dy;
-                        int y_s1 = y;
-                        int y_s1_s1 = y_s1;
-                        while (1) {
+                    if (e->x0_18 != e->x1_20 && e->y0_1c != e->y1_24) {
+                        int dx = e->x0_18 < e->x1_20 ? 1 : -1;
+                        int dy = e->y0_1c < e->y1_24 ? 1 : -1;
+                        int x = e->x0_18 - dx;
+                        int y = e->y0_1c - dy;
+                        do {
                             x += dx;
-                            y_s1_s1 += dy;
-                            MAP_5633D0.Set_4736C0(x, y_s1_s1, 0xff);
-                        if (!(x != e->x1_20)) break;
-                        }
+                            y += dy;
+                            MAP_5633D0.Set_4736C0(x, y, 0xff);
+                        } while (x != e->x1_20);
                     } else {
-                        MAP_5633D0.FillRect_473710(x, e->y0_1c, x1, e->y1_24, 0xff);
+                        MAP_5633D0.FillRect_473710(e->x0_18, e->y0_1c, e->x1_20, e->y1_24, 0xff);
                     }
                 }
             }
