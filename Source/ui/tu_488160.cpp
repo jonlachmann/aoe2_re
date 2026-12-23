@@ -541,7 +541,9 @@ static inline TFlags20 PathFlags488930(TUGPath_488930* p) { return p->flags_20; 
 // 2026-12-22 wave 7 (224 -> 212): the permuter's fp1 slot pointer declared after the new order node, right
 // before AddPath (declmove sweep; still not in the original, which reloads ORD->kind_0c).
 // 2026-12-23 wave 10 (212 -> 189): the end-of-path `if (!nx) goto reset_ret1;` as `if (nx) {link 1/2/3
-// arms} else goto reset_ret1;` (B9 elsewrap, greedy: no second site).
+// arms} else goto reset_ret1;` (B9 elsewrap, greedy: no second site). Then (189 -> 173, gotoinl greedy) that
+// else arm and the `!no` new-order failure written out (`Reset; slot_31(); return 1;` / `Fail; Reset; slot_31();
+// return 0;`) instead of goto reset_ret1 / fail_ret0.
 #undef ORD
 #undef POS
 #endif
@@ -949,8 +951,11 @@ int RGE_Unit_Group::M_488930(int a, int b)
                     nx->field_1c = 2;
                     continue;
                 }
-            } else
-                goto reset_ret1;
+            } else {
+                ORD->Reset_4A6990();
+                slot_31();
+                return 1;
+            }
         }
         if (ORD->field_1c == 2) {
             RGE_Player* player = nearest_B8->owner_0c;
@@ -973,8 +978,12 @@ int RGE_Unit_Group::M_488930(int a, int b)
                 }
             }
             TUGOrder* no = new TUGOrder;
-            if (!no)
-                goto fail_ret0;
+            if (!no) {
+                ORD->Fail_4A6B70();
+                ORD->Reset_4A6990();
+                slot_31();
+                return 0;
+            }
             int* fp1 = &ORD->kind_0c;
             TUGPath_488930* np = (TUGPath_488930*)World()->AddPath_5EACE0();
             if (!np) {
