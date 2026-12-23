@@ -9,7 +9,7 @@
 
 class C_cluster_4B3220 {
 public:
-    char pad_0[0x100];
+    char pad_0[PAD(0x100, 336)];
     int field_100;   // +0x100
     PTRINT GetText_4B32E0();
 };

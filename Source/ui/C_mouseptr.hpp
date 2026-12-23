@@ -52,7 +52,7 @@ struct TMousePtrSys {
     char pad_08[PAD(0x18 - 0x08, 32)];
     int width_18;                 // +0x18
     int height_1c;                // +0x1C
-    char pad_20[PAD(0x3c - 0x20, 48)];
+    char pad_20[PAD(0x3c - 0x20, 32)];
     TMPSurf* field_3c;            // +0x3C
 };
 

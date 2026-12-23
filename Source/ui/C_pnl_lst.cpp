@@ -247,11 +247,11 @@ public:
     int GetVisibleLines_4BCE50();
     void SetCurrChild_4A1DD0(void* child);
     void M_4A1E50(int a1, int a2);
-    char pad_04[0x40 - 4];
+    char pad_04[PAD(0x40 - 4, 80)];
     T4B1E60Pnl* field_40;         // +0x40
-    char pad_44[0x6c - 0x44];
+    char pad_44[PAD(0x6c - 0x44, 76)];
     int next_6c;                 // +0x6C
-    char pad_70[0x198 - 0x70];
+    char pad_70[PAD(0x198 - 0x70, 344)];
     int field_198;                // +0x198
     int field_19c;                // +0x19C
 };

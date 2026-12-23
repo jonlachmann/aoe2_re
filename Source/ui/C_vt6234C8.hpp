@@ -102,7 +102,7 @@ public:
     virtual void slot_90();
     virtual int Load_16C();          // +0x16C
     virtual short CurrentId_170();        // +0x170 current entry id (0x4BDE70)
-    char pad_04[0xdc - 0x04];
+    char pad_04[PAD(0xdc - 0x04, 284)];
     int error_dc;                 // +0xDC error flag
     char pad_e0[0x814 - 0xe0];
     short selected_814;              // +0x814 selected row (-1 = none)

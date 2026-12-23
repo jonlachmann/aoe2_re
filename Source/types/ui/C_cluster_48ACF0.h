@@ -2,6 +2,7 @@
 // Regenerate instead of editing; field comments list the other names views used.
 // 4 conflicts (docs/type_layouts.md)
 #pragma once
+#include "ptrint.h"
 
 class TDrawArea;
 class TShape;   // ui/T51E7F0Entry.hpp (the 0x51F8B0 cluster)
@@ -14,7 +15,7 @@ public:
     TDrawArea *primaryArea_c;  // +0xC
     int count_10;  // +0x10
     int count_14;  // +0x14
-    char surf_18[76];  // +0x18 (TDrawArea *[19])
+    char surf_18[PAD(76, 152)];  // +0x18 (TDrawArea *[19])
     TShape *entry_64;  // +0x64
     int skipPrerender_68;  // +0x68
     int width_6c;  // +0x6C

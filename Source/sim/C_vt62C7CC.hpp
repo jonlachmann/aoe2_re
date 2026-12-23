@@ -70,10 +70,10 @@ public:
     int f30c;                     // +0x30C last drag tile y
     char pad_310[PAD(0x8b0 - 0x310, 2524)];
     C_vt62C7CC* child_8b0;        // +0x8B0 redrawn with the view
-    char pad_8b4[0x8c4 - 0x8b4];
-    unsigned long last_8c4;       // +0x8C4 last scroll time
+    char pad_8b4[PAD(0x8c4 - 0x8b4, 20)];
+    unsigned int last_8c4;        // +0x8C4 last scroll time
     int scrolling_8c8;            // +0x8C8
-    char pad_8cc[0x924 - 0x8cc];
+    char pad_8cc[PAD(0x924 - 0x8cc, 140)];
     float x_924[10];              // +0x924
     float y_94c[10];              // +0x94C
     int count_974;                // +0x974

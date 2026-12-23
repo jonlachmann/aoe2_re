@@ -77,7 +77,7 @@ class T54FED0Res { public: int CanAfford_56C560(T54FED0Cost* cost); };
 struct T54FED0Ai {
     char pad_ai[PAD(0x1030, 4224)];
     T6296A0List list_1030;        // +0x1030
-    char pad_1030[PAD(0x3720 - 0x1030 - sizeof(T6296A0List), 9460)];
+    char pad_1030[PAD(0x3720 - 0x1030 - sizeof(T6296A0List), 9400)];
     T54FED0Res res_3720;          // +0x3720
     char pad_3721[PAD(0x40e4 - 0x3721, 2591)];
     T54FED0Stats stats_40e4;      // +0x40E4

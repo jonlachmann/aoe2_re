@@ -1194,7 +1194,7 @@ typedef int (__cdecl *Sprintf2_518110)(char* dst, const char* fmt, char* a, char
 // view and show it in the editor controls. 0 without the trigger.
 class T5181C0List : public TPanel {
 public:
-    char pad_f8[0x100 - 0xf8];
+    char pad_f8[PAD(0x100 - 0xf8, 12)];
     short bot_100;
     short top_102;
     void Clear_4BD5E0();

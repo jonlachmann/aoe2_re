@@ -327,7 +327,7 @@ struct M6213CObj {
     short x;                    // +0x00
     short y;                    // +0x02
     unsigned char kind;         // +0x04 shape slot 0..16
-    char pad_05[PAD(0xb, 19)];
+    char pad_05[0xb];
     TShape* shape;        // +0x10
 };
 struct M6213CNode {

@@ -2,6 +2,7 @@
 // slot +0x20 with 1 (body ui/C_pnl_lst.cpp); also called through the +0x188
 // field of the 0x45B520 owner (gfx/free_gfx.cpp).
 #pragma once
+#include "ptrint.h"
 
 class Tc4BD7A0 {
 public:
@@ -14,7 +15,7 @@ public:
     virtual void SetPositioning_18();
     virtual void Vt_7();
     virtual void SetRedraw_20(int v);
-    char pad_04[0x1a4 - 4];
+    char pad_04[PAD(0x1a4 - 4, 524)];
     int field_1a4;
     void Other_4BD7A0(int v);
 };

@@ -114,7 +114,7 @@ TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
 // +0x11C object is saved as its +0x72 id (-1 when absent).
 struct TMasterId72 {
-    char pad_00[PAD(0x72, 162)];
+    char pad_00[PAD(0x72, 138)];
     short id_72;                  // +0x72
 };
 
@@ -181,8 +181,8 @@ public:
 // 0x479B10 — save the full base (type-10) record: the field order of the
 // loader 0x4781E0; graphic/sound pointers written as their ids (+0x72 / +0xC,
 // -1 when null), the name with its terminator.
-struct S479B10Gfx { char pad[PAD(0x72, 162)]; short id; };
-struct S479B10Snd { char pad[0xc]; short id; };
+struct S479B10Gfx { char pad[PAD(0x72, 138)]; short id; };
+struct S479B10Snd { char pad[PAD(0xc, 20)]; short id; };
 #include <string.h>
 
 #undef TMASTER_COPY_BASE
