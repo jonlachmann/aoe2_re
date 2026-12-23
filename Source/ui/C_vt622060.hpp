@@ -46,7 +46,7 @@ public:
                         int h, int font, int id);              // +0x10C (0x4A4010)
     virtual void CreateShapeButton2_110();
     virtual void CreateTextFromId_114();
-    virtual int slot_70(int a1, void* out, int a3, int a4, int x, int y, int w,
+    virtual int slot_70(PTRINT a1, void* out, PTRINT a3, int a4, int x, int y, int w,
                         int h, int* fonts, int a10, int a11, int a12, int a13); // +0x118 (0x4A4890)
     virtual int CreateText_11C(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7,
                          int* a8, int a9, int a10, int a11, int c1, int c2);
@@ -110,11 +110,11 @@ public:
     int YesNoCancel_4A6090(char* text, char* name, int w, int h);        // yes/no/cancel box
     void BusyOn_4A61E0();
     void BusyOff_4A6240();
-    void M_4A4570(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7,
+    int M_4A4570(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11);
-    void CreateButtonFromIds_4A3D40(PTRINT a1, PTRINT a2, int a3, int a4, PTRINT a5, int a6, int a7,
+    int CreateButtonFromIds_4A3D40(PTRINT a1, PTRINT a2, int a3, int a4, PTRINT a5, int a6, int a7,
                   int a8, int a9, int a10, int a11);
-    void M_4A4830(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
+    int M_4A4830(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
     void SetDesignSize_4A3410(int a, int b);
     void DrawBackground_4A2F90(int alt);
     int CreateButton_4A3DE0(PTRINT parent, T4A3DE0Button** out, PTRINT text, PTRINT text2,
@@ -124,15 +124,15 @@ public:
                  int font, int id);
     int CreateShapeButton_4A4270(PTRINT parent, T4A3DE0Button** out, int x, int y, int w, int h,
                  int font, int id);
-    int CreateText_4A4600(PTRINT parent, T4A4600Txt** out, int text, int x, int y, int w,
+    int CreateText_4A4600(PTRINT parent, T4A4600Txt** out, PTRINT text, int x, int y, int w,
                  int h, int* fonts, int a9, int a10, int a11, int a12, int a13);
     int CreateTextFromId_4A44D0(int a1, void* out, int id, int a4, int a5, int a6, int a7,
                  int* a8, int a9, int a10, int a11, int a12, int a13); // slot +0x114
-    int M_4A4890(PTRINT a1, T4A4600Txt** out, int a3, int a4, int x, int y, int w,
+    int M_4A4890(PTRINT a1, T4A4600Txt** out, PTRINT a3, int a4, int x, int y, int w,
                  int h, int* fonts, int a10, int a11, int a12, int a13); // slot +0x118
-    int M_4A4AC0(int a1, void* out, int a3, int a4, int x, int y, int w,
+    int M_4A4AC0(PTRINT a1, void* out, PTRINT a3, int a4, int x, int y, int w,
                  int h, int font, int a10, int a11);  // slot +0x124
-    int CreateInput_4A4B20(PTRINT a1, class T4A4B20Txt** out, int a3, int a4, int a5,
+    int CreateInput_4A4B20(PTRINT a1, class T4A4B20Txt** out, PTRINT a3, int a4, int a5,
                  int x, int y, int w, int h, int font); // slot +0x12C
     int CreateScrollbar_4A57B0(PTRINT a1, class T4A57B0Scroll** out, int a3, int a4, int a5,
                  int x, int y, int w, int h);         // slot +0x148

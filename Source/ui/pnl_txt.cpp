@@ -633,14 +633,14 @@ int TListPanel::Setup17_4BA250(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int
 // 0x4BA310 — sixteen-argument sibling of 0x4BA390: fill a four-int temporary
 // with a7 and forward to 0x4BA190.
 MATCH_FUNC(0x4BA310)
-void TListPanel::SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
+int TListPanel::SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                          int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                          int a14, int a15, PTRINT a16)
 {
     int tmp[4];
     for (int i = 0; i < 4; i++)
         tmp[i] = a7;
-    Setup16_4BA190(a1, a2, a3, a4, a5, a6, tmp, a8, a9, a10, a11, a12, a13,
+    return Setup16_4BA190(a1, a2, a3, a4, a5, a6, tmp, a8, a9, a10, a11, a12, a13,
              a14, a15, a16);
 }
 
@@ -648,14 +648,14 @@ void TListPanel::SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a
 // the unrolled stores schedule differently), then forward to the thiscall
 // 0x4BA250 with the temporary in place of a7 and a8..a17 unchanged.
 MATCH_FUNC(0x4BA390)
-void TListPanel::SetupColor17_4BA390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
+int TListPanel::SetupColor17_4BA390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                          int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                          int a14, int a15, PTRINT a16, int a17)
 {
     int tmp[4];
     for (int i = 0; i < 4; i++)
         tmp[i] = a7;
-    Setup17_4BA250(a1, a2, a3, a4, a5, a6, tmp, a8, a9, a10, a11, a12, a13,
+    return Setup17_4BA250(a1, a2, a3, a4, a5, a6, tmp, a8, a9, a10, a11, a12, a13,
                 a14, a15, a16, a17);
 }
 
@@ -745,7 +745,7 @@ int __stdcall sub_4BA580(unsigned char* a1)
 // last segment it feeds (remainder, 0, a2). When +0x12C is set or +0x124 is 6,
 // it word-wraps a1 through Hook_4BA810(a1, a2, 0) and frees a2's +0x08 chain.
 MATCH_FUNC(0x4BA5C0)
-void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
+void TInputPanel::SetTextLines_4BA5C0(char* a1, TTextRun* a2)
 {
     char buf[0x100];
     this->field_e4 = this->field_e4 + 1;
@@ -787,7 +787,7 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
     WordWrapAppend_4BA810(a1, a2, 0);
     while (a2 != 0)
     {
-        char* next = *(char**)(a2 + 8);
+        TTextRun* next = a2->next_8;
         free_5F90B0(a2);
         a2 = next;
     }
@@ -1099,7 +1099,7 @@ void TInputPanel::SetTextLinesId_4BADD0(int a1)
 // +0x662BE0 registration when +0x150 is clear or re-add each element of an
 // incoming array for the short count.
 MATCH_FUNC(0x4BAE20)
-void TListPanel::SetTextArray_4BAE20(int* a1, short a2)
+void TListPanel::SetTextArray_4BAE20(char** a1, short a2)
 {
     ClearLines_120();
     if (a2 == 0)
@@ -1112,7 +1112,7 @@ void TListPanel::SetTextArray_4BAE20(int* a1, short a2)
         return;
     while (a2 > 0)
     {
-        AddLine_4BCF90(*a1, 0, 0);
+        AddLine_4BCF90((PTRINT)*a1, 0, 0);
         a1++;
         a2--;
     }
@@ -1148,7 +1148,7 @@ void TInputPanel::SetMarkupTextId_4BAF10(int a1, int a2, int a3)
 }
 
 MATCH_FUNC(0x4BAF60)
-void TInputPanel::SetTextArrayFwd_4BAF60(int a, int b, int c, int d)
+void TInputPanel::SetTextArrayFwd_4BAF60(PTRINT a, int b, int c, int d)
 {
     (void)c; (void)d;
     SetTextArray_F4(a, b);

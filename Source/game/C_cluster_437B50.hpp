@@ -50,5 +50,5 @@ public:
     int Inc_437D60();
     int Add_437D90(G437B50 inst, G437B50 app, int max, PTRINT cur, char* name,
                    char* password, int u1, int u2, int u3, int u4);
-    void Enum_437FD0(int all, int fast);
+    int Enum_437FD0(int all, int fast);
 };

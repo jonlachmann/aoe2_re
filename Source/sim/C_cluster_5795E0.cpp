@@ -7,9 +7,9 @@
 
 
 // 0x5795E0 — stdcall call with a constant 0x65 argument.
-extern void __stdcall sub_580140(int a1);
+extern int __stdcall sub_580140(int a1);
 MATCH_FUNC(0x5795E0)
-void __cdecl sub_5795E0()
+int __cdecl sub_5795E0()
 {
-    sub_580140(0x65);
+    return sub_580140(0x65);
 }

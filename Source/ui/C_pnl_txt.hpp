@@ -17,7 +17,7 @@ class TTextPanel : public TPanel {
 public:
     virtual void SetTextArray_F4();
     virtual void SetTextId_F8(int id);           // +0xF8 set text by string id
-    virtual void SetTextLines_FC(char* text, int a2);   // +0xFC set text (0x4BA5C0)
+    virtual void SetTextLines_FC(char* text, PTRINT runs);   // +0xFC set text (0x4BA5C0)
     virtual void slot_64();
     virtual void SetText_104(int id, int a2, int a3);   // +0x104 set text by string id
     virtual void SetMarkupText_108(char* text, int id, int mode);   // +0x108 set markup text (0x4BAE80)

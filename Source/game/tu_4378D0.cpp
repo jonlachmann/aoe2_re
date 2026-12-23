@@ -449,7 +449,7 @@ int TSessionList::Add_437D90(G437B50 inst, G437B50 app, int max, PTRINT cur,
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x437FD0)
-void TSessionList::Enum_437FD0(int all, int fast)
+int TSessionList::Enum_437FD0(int all, int fast)
 {
     DPSESSIONDESC2_437B50 sd;
     Clear_437C10();
@@ -461,7 +461,7 @@ void TSessionList::Enum_437FD0(int all, int fast)
     unsigned long fl = 1;
     if (!all)
         fl = 0x11;
-    g_session_dp_66537c->EnumSessions(&sd, timeout, (void*)Cb_438080, this, fl);
+    return g_session_dp_66537c->EnumSessions(&sd, timeout, (void*)Cb_438080, this, fl);
 }
 
 #pragma function(memset)

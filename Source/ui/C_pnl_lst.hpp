@@ -18,7 +18,7 @@ class TListPanel : public TPanel {
 public:
     virtual void SetTextArray_F4(PTRINT a1, int a2);  // slot +0x0F4
     virtual void slot_62();  // slot +0x0F8
-    virtual void SetTextLines_FC(PTRINT a1, int a2);  // slot +0x0FC
+    virtual void SetTextLines_FC(PTRINT a1, PTRINT runs);  // slot +0x0FC
     virtual void slot_64();  // slot +0x100
     virtual void slot_65();  // slot +0x104
     virtual void slot_66();  // slot +0x108
@@ -56,7 +56,7 @@ public:
     PTRINT GetCurLineValueThunk_4BCE80();
     int InsertLineText_4BD000(int a, PTRINT b, int c, PTRINT d);
     int InsertLineId_4BD260(int a1, int a2, int a3, int a4);
-    void SetTextArray_4BAE20(int* a1, short a2);
+    void SetTextArray_4BAE20(char** a1, short a2);
     __int16 MoveSelection_4B60B0(int a1, short a2, int a3); // unresolved callee at 0x4B60B0
     int SetTextLines_4BA5C0(PTRINT a1, PTRINT a2); // unresolved callee at 0x4BA5C0
 
@@ -77,10 +77,10 @@ public:
     int Setup17_4BA250(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int* a7,
                      int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                      int a14, int a15, PTRINT a16, int a17);
-    void SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
+    int SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                   int a14, int a15, PTRINT a16);
-    void SetupColor17_4BA390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
+    int SetupColor17_4BA390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, PTRINT a10, int a11, int a12, int a13,
                   int a14, int a15, PTRINT a16, int a17);
     int Tick_4B5AB0();

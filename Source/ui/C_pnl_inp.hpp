@@ -19,7 +19,7 @@ class C_cluster_520720;         // sim/C_cluster_520720.hpp (sound)
 // vtable 0x622A28 (was C_pnl_inp)
 class TInputPanel : public TPanel {
 public:
-    virtual void SetTextArray_F4(int a, int b);
+    virtual void SetTextArray_F4(PTRINT a, int b);
     virtual void Vat_f8();
     virtual void SetTextLines_FC(char* a1, PTRINT a2);
     virtual void slot_064();
@@ -55,7 +55,7 @@ public:
     void M_408050(int a, int b);
     void SetActive_4BBCE0(int a1);
     void SetPosition_4BA410(int a1, int a2, int a3, int a4);
-    void SetTextLines_4BA5C0(char* a1, char* a2);
+    void SetTextLines_4BA5C0(char* a1, TTextRun* a2);
     int WordWrapAppendId_4BA7C0(int a1, void* a2, int a3);        // string-id word_wrap_append
     int WordWrapAppend_4BA810(char* text, void* a2, int a3);   // pnl_txt::word_wrap_append
     int CharClass_4BA580(char* p);        // DBCS class of *p (body: free_ui sub_4BA580; original loads ecx)
@@ -70,7 +70,7 @@ public:
     void UpdateScroll_4BBD30(int a1);
     void SetBevel_4BBC20(int a1, char a2, char a3, char a4, char a5, char a6, char a7);
     void ClearLines_4BD5F0();
-    void SetTextArrayFwd_4BAF60(int a, int b, int c, int d);
+    void SetTextArrayFwd_4BAF60(PTRINT a, int b, int c, int d);
     void SetMarkupText_4BAE80(char* text, int id, int mode);
     void SetMarkupTextId_4BAF10(int a1, int a2, int a3);
     PTRINT ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode);

@@ -69,7 +69,7 @@ public:
     virtual void QueryPoint_F0();
     virtual void Vt_61();
     virtual void Vt_62();
-    virtual void SetTextLines_FC(PTRINT a, int b);
+    virtual void SetTextLines_FC(PTRINT a, PTRINT b);
 };
 class S4FFDE0 {
 public:
