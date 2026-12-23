@@ -3929,49 +3929,17 @@ void TRIBE_Player::Flags_5A2640()
 }
 
 // Hover help for the object under the cursor: writes cursor id / help string id.
-// Catalog size 703 is wrong: the body runs to 0x5A3308 (+ jump tables); the
-// catalog "start" 0x5A2ABF is a chunk of this function. size_overrides.json
-// now says 2824, so the whole body is compared (ours is 3056 bytes, about 230 too long).
-// WIP: control flow and layout match; remaining diffs are register/slot choice
-// (owner gets edi instead of a stack slot, this/base slots 0x14/0x18 swapped),
-// case 0's shared "*help=h; *cursor=3" tail is not cross-jumped, and the
-// class-0x14 hp check threads one jump further than the original.
-// WIP: 106 instructions differ (was 166; permute: swapped independent field assignments, pre/post ++i, inlined c/fl reads, comm swaps bit &, if->ternary civ, swapped cursor/help stores, paren remove pass cond; cleaned tmp1, ternary parens, blank lines). Left: register/scheduling differences.
-// logic-check 2026-12-16: imms 0/1 = codegen: +0x7090609 is our switch table data disassembled past the body end
-// WIP: 104 instructions differ (was 106; permute: moved owner=obj->owner_B4 after cls/id assignments kept for gain; restored neutral paren around flags & 0x100). Left: register/scheduling differences.
-// 2026-12-17 big-WIP wave: 104 -> 85 (the count is mostly our jump table
-// disassembled past the end; one real diff left). The 0xC7 civ branch is two
-// full arms `{ *cursor = 3; *help = base + K; }`: VC6 head-merges their common
-// first instructions (base load, cursor store) above the branch like the
-// original; case 5 stores cursor before help. Left: the loop back edge reloads
-// cls (ebp) before this (edi), the original this first; `this` macro instead of
-// the self local and three loop-tail spellings: no change.
-// blk-near 2026-12-17: 18 tries, best blk 2 (baseline), no drop; guided_search no improvement.
-// Left: loop back edge reloads cls (ebp) before this (edi); orig this first. Tried loop tail/condition forms,
-// for/while/do/goto, declaration/assignment order, self alias; only swaps touching loop header/assignments worsened (4-402).
-// W13: move self decl after mode/base, swap loop-local arr/cnt decls, guided baseline --force all blk 2; drop.
-// 2026-12-23 wave 10 (2): the back-edge reloads are one scheduler window of equal priority (sched.sh: cls, this,
-// obj, then id after the flags store), so IL order decides, and that follows the split pieces' creation order
-// (priolog: cls's piece is made after colour pass 3, this's after pass 5; the original needs this's first). Not the
-// C1 counter (SymPad 0..64: 2 everywhere); prioscan 482 compiles, guided_search: no.
-// 2026-12-23 wave 11 (2): joint grid (2090 compiles, 3 seeds), hoist and split sweeps, annealed edits: always 2. Left: the
-// back edge reloads cls (ebp) before this (edi); the original reloads this first.
-// 2026-12-23 wave 12 (2): joint grid of 1700 bodies (lookup as inline helpers, table/stance selection, loop tail, self per
-// region, declaration orders) and redundant tests in most conditions: always 2.
-// 2026-12-23 wave 12, agent K (2): 6300 bodies. Ablation: removing almost any one live range (`kind = 7;` for one) flips the
-// reload order to the original's, so it is a count, not a place; neutral rewrites all give one and the same code.
-// 2026-12-23 wave 12, agent L (2): only live-range ids are left: with `this`'s third piece given the next free id (2 for 19) in C2 the
-// function is exact. Needed: one freed id less, or one web more, before that piece in the second split round. Reads through inlines (sets
-// of 1-8) and literal / local types, about 4700 bodies: 2.
-// 2026-12-23 wave 12, BB (2): about 7000 more bodies (inlines per use, tests, tails). `short mode` gives the original's reload order but
-// loads 16 bits; the original loads the dword. base before mode also gives it, with other loads at the entry.
-WIP_FUNC(0x5A2800)
+// Two spellings that leave no code of their own decide the order of the reloads at the loop's back edge (`this` before `cls`):
+// `(flags & 0x100) || (flags & 0x400)` (C2 merges it to one test of 0x500, but the two constants are live ranges until then) and
+// the game object in a local for the two reads at the entry. One without the other: blk 2.
+MATCH_FUNC(0x5A2800)
 int TRIBE_Player::GetHelp_5A2800(int a1, PTRINT a2, int a3, int a4, int a5, int* cursor, int* help)
 {
     T5A2800Self* self = (T5A2800Self*)this;
-    int mode = g_game_6645c4->game_state_1DC;
+    TRIBE_Game* game = g_game_6645c4;
+    int mode = game->game_state_1DC;
     int base = 0;
-    if (g_game_6645c4->progInfo_24->mode_8e0 != 1)
+    if (game->progInfo_24->mode_8e0 != 1)
         base = 200;
 
     switch (mode) {
@@ -4316,7 +4284,7 @@ int TRIBE_Player::GetHelp_5A2800(int a1, PTRINT a2, int a3, int a4, int a5, int*
                         if (id == 0x6D || cls == 0x34) {
                             if (extra > 0 && (self->flags_248 & 0x100))
                                 goto garrison;
-                        } else if (extra > 0 && id == 0x52 && (self->flags_248 & 0x500)) {
+                        } else if (extra > 0 && id == 0x52 && ((self->flags_248 & 0x100) || (self->flags_248 & 0x400))) {
                             goto garrison;
                         }
                     }
