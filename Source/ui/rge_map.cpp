@@ -2038,7 +2038,7 @@ bool RGE_Map::Line_47EB50(int x0, int y0, int x1, int y1, int w, int v)
 // 0x47ECA0 (slot +0x14) — set the elevation byte to v over the square of
 // half width w around (x, y), clipped to the map.
 MATCH_FUNC(0x47ECA0)
-bool RGE_Map::Elev_47ECA0(int x, int y, int w, int v)
+bool RGE_Map::Elev_47ECA0(int x, int y, int w, unsigned char v)
 {
     int x0 = x - w;
     int x1 = x + w;
@@ -2054,20 +2054,16 @@ bool RGE_Map::Elev_47ECA0(int x, int y, int w, int v)
         y1 = height - 1;
     for (int yy = y0; yy <= y1; yy++)
         for (int xx = x0; xx <= x1; xx++)
-            rows[yy][xx].elev = (unsigned char)v;
+            rows[yy][xx].elev = v;
     return true;
 }
 
 #ifndef MATCHED_NATIVE
 // 0x47ED40 (slot +0x18) — 0x47EB50 with the slot +0x14 elevation brush, then
 // settle (0x47E0D0) the bounding rect grown by the half width.
-// WIP: x swap arm stores x1 before x0 (original x0 first) and keeps the other in a
-// register; the y arm of the same shape matches. Tried 6 store/temp orders.
-// W5-04: 9 more temp/arm forms, if-swap then -=/+=, lx/hx locals, permute: best stays 7 lines.
-// ralog: ours splits x1 (reloaded); the original splits x0, as it splits y0.
-// 2026-12-23 wave 11 (4): joint search, about 3000 bodies: nothing below 4.
-WIP_FUNC(0x47ED40)
-bool RGE_Map::ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v)
+// 2026-12-23 wave 12: MATCH; v is an unsigned char, as in the TRIBE_Map override 0x599A80 (as an int its weight split x1, not x0).
+MATCH_FUNC(0x47ED40)
+bool RGE_Map::ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, unsigned char v)
 {
     w >>= 1;
     if (x0 < 0) x0 = 0;
@@ -2105,7 +2101,7 @@ bool RGE_Map::ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v)
         y0 = y1 - w;
         y1 = t + w;
     }
-    Settle_47E0D0(x0, y0, x1, y1, (unsigned char)v);
+    Settle_47E0D0(x0, y0, x1, y1, v);
     return true;
 }
 #endif

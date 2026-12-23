@@ -196,8 +196,8 @@ public:
     virtual void Make_008(int a1, int a2, int a3, int a4);              // +0x08 0x47C180
     virtual bool Brush_00c(int x, int y, int w, int v);                 // +0x0C 0x47EAC0
     virtual bool Line_010(int x0, int y0, int x1, int y1, int w, int v); // +0x10 0x47EB50
-    virtual bool Elev_014(int x, int y, int w, int v);                  // +0x14 0x47ECA0
-    virtual bool ElevLine_018(int x0, int y0, int x1, int y1, int w, int v); // +0x18 0x47ED40
+    virtual bool Elev_014(int x, int y, int w, unsigned char v);        // +0x14 0x47ECA0
+    virtual bool ElevLine_018(int x0, int y0, int x1, int y1, int w, unsigned char v); // +0x18 0x47ED40
     virtual bool Plot_01c(int x, int y, int w, int v);                  // +0x1C 0x47EED0
     virtual bool Line_020(int x0, int y0, int x1, int y1, int w, int v); // +0x20 0x47EEE0
     virtual char Paste_024(int x, int y, int* minx, int* miny, int* maxx, int* maxy); // +0x24 0x47F030
@@ -281,13 +281,13 @@ public:
                             short elev, int* remap);   // 0x47B840 ctor body
     void SetOff_4813D0(unsigned char i, short a, short b, short c);
     bool Brush_47EAC0(int x, int y, int w, int v);   // slot +0x0C
-    bool Elev_47ECA0(int x, int y, int w, int v);    // slot +0x14
+    bool Elev_47ECA0(int x, int y, int w, unsigned char v);    // slot +0x14
     void SaveBlock_4802A0(int fd);
     void SaveTiles_47D7E0(int fd);
     void LoadTiles_47D8B0(int fd, int unused);
     void RandomMap_47FC30(int w, int h, int a3, int a4);
     void RandomMap_47FD50(void* world, int w, int h, int a4, int a5);
-    bool ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v);  // slot +0x18
+    bool ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, unsigned char v);  // slot +0x18
     char Paste_47F030(int x, int y, int* minx, int* miny, int* maxx, int* maxy);  // slot +0x24
     char Copy_47F3F0(int x0, int y0, int x1, int y1);
     bool BrushLine_47F260(int x0, int y0, int x1, int y1);  // slot +0x28
