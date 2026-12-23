@@ -1476,27 +1476,15 @@ void RGE_Command::DoWaypoint_43C1A0(unsigned char* cmd)
 // (x bytes then y bytes after the ids, centred +0.5) through 0x46E1B0,
 // cross-link the touched groups, then hand every combat unit with a speed
 // the points through its owner's slot +0x48.
-// WIP (3): pt declared at the top of the unit loop body keeps the pt[2] = 0 store
-// ahead of the pushes (as 0x43C1A0; 7 -> 3). Left: the original reloads m into ebx
-// for the down-counter (mov ebx,[esp+0x10]) and forms ys - xs through eax (mov eax,esi;
-// sub ebp,eax); ours reuses the guard's eax for m and subtracts esi directly. Tried:
-// k + xs, px/py cursors, an mm copy, xs[k + m], ys stored first: no change.
-// 2026-12-17 (prio hits, 3 -> 2): ys from cmd[2] instead of m lifts this (7 -> 9) over
-// the unit counter u (8), which fixes the m reload into ebx. Left: one dead spill
-// `mov [esp+0x2c],edx` of n*4 + m before the Build pushes (stored, never read). The
-// l-loop `int id = ids[l]` flips the order too (this 11) but shifts the l-loop picks (13).
-// 2026-12-21 (wave 4, 2): twelve spellings of ys (all canonicalised to the same IL), ys = xs + m (10),
-// ys defined after Build / first / after m (21..37): the dead n*4+m spill stays.
-// 2026-12-21 wave 6 (2): the listing names the dead store's slot `8+[esp+36]` (a compiler temp homed in the
-// dead cmd slot), not a local; hoist/cmpflip/argloc/accgreedy sweeps: 2.
-// 2026-12-22 wave 7 (2): ys spellings (an int off, `ys += ..`, `off + cmd + 3`, two-step off): all 2 (canonicalised).
-WIP_FUNC(0x43C410)
+// The group lookup is the if / else of its siblings (0x43C1A0); the condensed `gid == -1 || (g = ..)`
+// form had left one dead spill before the Build pushes.
+MATCH_FUNC(0x43C410)
 void RGE_Command::Cmd_43C410(unsigned char* cmd)
 {
     int n = cmd[1];
     int m = cmd[2];
     unsigned char* xs = cmd + 3 + n * 4;
-    unsigned char* ys = cmd + 3 + n * 4 + cmd[2];
+    unsigned char* ys = cmd + 3 + n * 4 + m;
     g_order_group_ids_6670ac.count = 0;
     g_unit_grouper_665660.Build_43ECC0((int*)(cmd + 3), n, 0, -1.0f, -1.0f, 0);
     for (int i = 0; i < g_unit_grouper_665660.groupCount_A8; i++)
@@ -1507,7 +1495,13 @@ void RGE_Command::Cmd_43C410(unsigned char* cmd)
             continue;
         TCmdGroup* g;
         int gid = world_04->CommonGroup_5EB290(gids, gcnt);
-        if (gid == -1 || (g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(gid))) != 0 && g->count_d0 != gcnt)
+        if (gid != -1) {
+            g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(gid));
+            if (g == 0)
+                continue;
+            if (g->count_d0 != gcnt)
+                g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
+        } else
             g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         if (g == 0)
             continue;
@@ -1800,30 +1794,7 @@ void RGE_Command::Cmd_43CE30(TCmdPoint* cmd)
 // releasing those units again for a fresh group, hand each group *(cmd+4)
 // (0x46C910), cross-link the touched groups and refresh the game screen for
 // the local player (cmd[2]).
-// logic-check 2026-12-17: +0x8 immediate flag is codegen (original add edi,8
-// vs ours lea edi,[eax+8]); no logic difference.
-// WIP: 11 instructions differ (was 13; manual source shape: `int id = *ids;`
-// temp and `ids++` at the loop bottom keeps ids edi / o esi and the add in the
-// loop tail). Left: entry still loads cmd into eax (`lea edi,[eax+8]`, byte
-// temp ecx instead of eax) and the first-loop id load uses eax instead of ecx.
-// Tried: ids before n, pointer walk vs index, function-scope locals, struct
-// cast, pointer-declaration forms; no further gain.
-// W12: the original loads cmd straight into ids' register (pref pick) and adds 8 in place;
-// `ids = (int*)cmd; ids += 2`, a p cursor, char-offset forms: all copy-propagated to lea edi,[eax+8].
-// 2026-12-21 wave 6 (11 -> 3): the guard as `if (!ids || n <= 0)` (was `ids == 0 || 0 >= n`) gives the
-// original's entry (cmd straight into edi, add 8 in place). Left: the first loop's `push [ids]` split
-// load is eax (orig ecx; pickdiff -s: first split of the block, scan reset). Function-scope id/o, nested
-// ifs, `ids[i]`, `*ids++`, for-increment ids, assignment in the if: 3..79.
-// 2026-12-22 wave 7 (3): pickdiff -s: the id push is a split load (eax, first of its block; the original's ecx needs
-// a candidate below it ending on eax). Direct `Get(*ids)` (49), `if ((o = Get(id)) != 0 ..)`, nested ifs,
-// `!= 0` tests, a void* result copy, continue form, do/while count-down (11), accx5/self/slot/argg: 3.
-// 2026-12-22 wave 9 (3): inline Get wrapper, void* result, ids[0], count-down loop (11), armswap/contwrap: 3;
-// prioscan: no (359 compiles).
-// 2026-12-23 wave 10 (3): `Get_43A700(*ids)` also loads the id before `mov ecx,ebx` (edx, 49); the matched 0x43B150
-// has the this-load before its push like ours, the original here pushes first (split load into ecx).
-// 2026-12-23 wave 11 (3): joint search, 190 variants (loop and pointer forms, `*ids` inline, direct GetObject,
-// nested tests, declaration scopes): 3.
-WIP_FUNC(0x43CEC0)
+MATCH_FUNC(0x43CEC0)
 void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
 {
     int n = cmd[1];
@@ -1833,8 +1804,7 @@ void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
     int i;
     for (i = 0; i < n; i++)
     {
-        int id = *ids;
-        TCmdObj* o = (TCmdObj*)Get_43A700(id);
+        TCmdObj* o = (TCmdObj*)Get_43A700(ids[i]);
         if (o && o->Act_52BDA0())
         {
             int ord = o->Act_52BDA0()->Order_412BD0();
@@ -1845,7 +1815,6 @@ void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
                 o->Release_258();
             }
         }
-        ids++;
     }
     g_order_group_ids_6670ac.count = 0;
     g_unit_grouper_665660.Build_43ECC0((int*)(cmd + 8), n, 0, -1.0f, -1.0f, 1);
@@ -1857,7 +1826,13 @@ void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
             continue;
         TCmdGroup* g;
         int gid = world_04->CommonGroup_5EB290(gids, gcnt);
-        if (gid == -1 || (g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(gid))) != 0 && g->count_d0 != gcnt)
+        if (gid != -1) {
+            g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(gid));
+            if (g == 0)
+                continue;
+            if (g->count_d0 != gcnt)
+                g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
+        } else
             g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         if (g == 0)
             continue;
