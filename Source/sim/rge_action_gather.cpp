@@ -450,23 +450,7 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
 #endif
 
 #ifndef MATCHED_NATIVE
-// 2026-12-21 wave 6 (61 -> 43): one owner Active test through an inline accessor (E5's accgreedy).
-// 2026-12-22 wave 7 (43): case 6's 0xF2/3 test negated (`!(..)`, De Morgan, split ifs): 43, byte-identical.
-// 2026-12-22 wave 8 (43): the three SetState(0xF2) copies: the original keeps the case-6 !t inline copy (edx
-// vptr), the case-6 end copy (eax) and set_f2a; status 4 of 0xB/0xF/0xF2 jumps into the case-6 end copy. Ours
-// picks edx for the case-6 end copy (pickdiff: phase break at SetState(7), IL order L605/L602/L595), so it
-// merges into the !t copy and status 4 keeps its own. pickwhatif --scan: best 170 (@74-1), no match; `goto
-// set_f2b` from status 4: 96; a block-local id for the case-6 end test: 43.
-// 2026-12-23 wave 11 (43 -> 12): pickdiff counts the duplicate copies: each 0xF2 site (case 6 !t, case 6 end,
-// case 8 end) is two source copies (`if (A || B) {..} if (C && D) {..}`), no set_f2a label, no Active accessor,
-// `id` in case 8 a ternary; then `return 0` vs `break` per site fixes the merges. All rr picks in phase. Left:
-// case 8's `if (!target2_14) { SetState(8); return 0; }` cross-jumps into case 7's copy in the original (je
-// 0x4f7), ours keeps its own (4 instructions, under the 20-byte limit). No flip/join of the sites moves it.
-// 2026-12-23 wave 11 (12 -> 5): joint search over return/break/shared exit of all 40 sites (seeds 1..4): state 0xB's
-// SetState(0xf2) leaves by break, status 1/2/5 shares status 3's SetState(2). Left as above: case 8's `!target2_14`
-// copy. Sharing case 7's SetState(8) by label as well shifts the other merges: 55..63, search from there: 11.
-// 2026-12-23 wave 11 (5): annealed joint edits from this body (1593 compiles): nothing below 5.
-WIP_FUNC(0x404850)
+MATCH_FUNC(0x404850)
 char RGE_Action_Gather::Update_404850()
 {
     U403FC0* u;
@@ -534,7 +518,6 @@ char RGE_Action_Gather::Update_404850()
                 SetState_4015F0(3);
                 return 0;
             }
-        set_2:
             SetState_4015F0(2);
             return 0;
         case 1: case 2: case 5:
@@ -548,7 +531,8 @@ char RGE_Action_Gather::Update_404850()
                 SetState_4015F0(1);
                 return 0;
             }
-            goto set_2;
+            SetState_4015F0(2);
+            return 0;
         }
         return 0;
     case 4:
@@ -635,11 +619,10 @@ char RGE_Action_Gather::Update_404850()
         }
         t = ((U403FC0*)target_10);
         if (!t) {
-            if (actor_08->attribute_amount_held_44 > 0.0f) {
+            if (actor_08->attribute_amount_held_44 > 0.0f)
                 SetState_4015F0(8);
-                return 0;
-            }
-            SetState_4015F0(3);
+            else
+                SetState_4015F0(3);
             return 0;
         }
         if (g_game_6645c4->field_9DC)
@@ -692,80 +675,76 @@ char RGE_Action_Gather::Update_404850()
                 timer_2C = 0;
                 SetState_4015F0(8);
             }
-            return 0;
+            break;
         }
         switch (subActions_34->Status_10()) {
-        case 3: case 4:
-            timer_2C = -3.0f;
-            ((U403FC0*)actor_08)->V_2EC();
-            return 0;
-        case 5:
+        case 3: case 4: case 5:
             timer_2C = -3.0f;
             ((U403FC0*)actor_08)->V_2EC();
             return 0;
         case 1: case 2:
-            if (!target2_14) {
-                SetState_4015F0(8);
-                return 0;
-            }
-            if (((U403FC0*)actor_08)->Dist_52B460(((U403FC0*)target2_14)) > 1.0) {
-                timer_2C = -3.0f;
-                ((U403FC0*)actor_08)->V_2EC();
-                return 0;
-            }
-            if (task_30->depositSnd_48)
-                task_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
-            id = task_30->resOut_18 == -1 ? actor_08->attribute_type_held_4c : task_30->resOut_18;
-            ((U403FC0*)actor_08)->owner_0c->V_78(id, actor_08->attribute_amount_held_44, 1);
-            u = ((U403FC0*)actor_08);
-            u->owner_0c->V_58(u->field_04, id, (int)u->field_44);
-            ((U403FC0*)actor_08)->V_88(-1, 0);
-            if (target_10) {
-                SetTarget2_409B50(0);
-                SetState_4015F0(4);
-                return 0;
-            }
-            if (((U403FC0*)actor_08)->AI_52BDA0()) {
-                int r;
-                if (((U403FC0*)actor_08)->AI_52BDA0()->GetA_412C10() != -1)
-                    r = ((U403FC0*)actor_08)->AI_52BDA0()->Pick_BC(((U403FC0*)actor_08)->AI_52BDA0()->GetA_412C10());
-                else if (((U403FC0*)actor_08)->AI_52BDA0()->GetB_412C20() != -1)
-                    r = ((U403FC0*)actor_08)->AI_52BDA0()->Pick_BC(((U403FC0*)actor_08)->AI_52BDA0()->GetB_412C20());
-                else
-                    r = ((U403FC0*)actor_08)->AI_52BDA0()->Pick_BC(field_40);
-                if (r != -1) {
-                    int found;
-                    if (target2_14)
-                        found = ((U403FC0*)actor_08)->AI_52BDA0()->Find_40(r, target2_14->id_04, -1, 0);
-                    else
-                        found = ((U403FC0*)actor_08)->AI_52BDA0()->Find_40(r, -1, -1, 0);
-                    if (found != -1) {
-                        U403FC0* o = ((U403FC0*)actor_08->owner_0c->world_8c->GetObject_5EA420(found));
-                        if (!o)
-                            return 0;
-                        Work_34((RGE_Static_Object*)(o), o->x_38, o->y_3c, o->z_40);
-                        return 0;
-                    }
-                }
-            }
-            if (*(int*)&targetX_20 != (int)0xbf800000 && *(int*)&targetY_24 != (int)0xbf800000) {
-                id = actor_08->master_08->id_10;
-                if (id == 0x103 || id == 0xd6) {
-                    SetState_4015F0(0xf2);
-                    break;
-                }
-                if (id == 0xd && field_40 == 0x31) {
-                    SetState_4015F0(0xf2);
+            if (target2_14) {
+                if (((U403FC0*)actor_08)->Dist_52B460(((U403FC0*)target2_14)) > 1.0) {
+                    timer_2C = -3.0f;
+                    ((U403FC0*)actor_08)->V_2EC();
                     return 0;
                 }
-                SetState_4015F0(0xb);
+                if (task_30->depositSnd_48)
+                    task_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
+                id = task_30->resOut_18 == -1 ? actor_08->attribute_type_held_4c : task_30->resOut_18;
+                ((U403FC0*)actor_08)->owner_0c->V_78(id, actor_08->attribute_amount_held_44, 1);
+                u = ((U403FC0*)actor_08);
+                u->owner_0c->V_58(u->field_04, id, (int)u->field_44);
+                ((U403FC0*)actor_08)->V_88(-1, 0);
+                if (target_10) {
+                    SetTarget2_409B50(0);
+                    SetState_4015F0(4);
+                    return 0;
+                }
+                if (((U403FC0*)actor_08)->AI_52BDA0()) {
+                    int r;
+                    if (((U403FC0*)actor_08)->AI_52BDA0()->GetA_412C10() != -1)
+                        r = ((U403FC0*)actor_08)->AI_52BDA0()->Pick_BC(((U403FC0*)actor_08)->AI_52BDA0()->GetA_412C10());
+                    else if (((U403FC0*)actor_08)->AI_52BDA0()->GetB_412C20() != -1)
+                        r = ((U403FC0*)actor_08)->AI_52BDA0()->Pick_BC(((U403FC0*)actor_08)->AI_52BDA0()->GetB_412C20());
+                    else
+                        r = ((U403FC0*)actor_08)->AI_52BDA0()->Pick_BC(field_40);
+                    if (r != -1) {
+                        int found;
+                        if (target2_14)
+                            found = ((U403FC0*)actor_08)->AI_52BDA0()->Find_40(r, target2_14->id_04, -1, 0);
+                        else
+                            found = ((U403FC0*)actor_08)->AI_52BDA0()->Find_40(r, -1, -1, 0);
+                        if (found != -1) {
+                            U403FC0* o = ((U403FC0*)actor_08->owner_0c->world_8c->GetObject_5EA420(found));
+                            if (!o)
+                                return 0;
+                            Work_34((RGE_Static_Object*)(o), o->x_38, o->y_3c, o->z_40);
+                            return 0;
+                        }
+                    }
+                }
+                if (*(int*)&targetX_20 != (int)0xbf800000 && *(int*)&targetY_24 != (int)0xbf800000) {
+                    id = actor_08->master_08->id_10;
+                    if (id == 0x103 || id == 0xd6) {
+                        SetState_4015F0(0xf2);
+                        break;
+                    }
+                    if (id == 0xd && field_40 == 0x31) {
+                        SetState_4015F0(0xf2);
+                        return 0;
+                    }
+                    SetState_4015F0(0xb);
+                    return 0;
+                }
+                if (actor_08->owner_0c->Get_48F970() == 1) {
+                    SetState_4015F0(1);
+                    return 0;
+                }
+                SetState_4015F0(2);
                 return 0;
             }
-            if (actor_08->owner_0c->Get_48F970() == 1) {
-                SetState_4015F0(1);
-                return 0;
-            }
-            SetState_4015F0(2);
+            SetState_4015F0(8);
             return 0;
         }
         return 0;
