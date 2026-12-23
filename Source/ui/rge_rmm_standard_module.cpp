@@ -224,18 +224,9 @@ void RGE_RMM_Standard_Module::InitTerrain_4CA390()
 // size the per-land objects' spread (+0x2C) by kind.
 struct T4CA540Map { int f_00; int f_04; int w_08; int h_0c; };
 #define RMS_MAP() ((T4CA540Map*)map_0c)
-// WIP (one block): the original keeps separate heads for the two `w / 6`
-// cases of the -2 switch (0x3B/0x42: map ptr in eax, 0x66: in edx, cross-
-// jumped into 0x66's tail); SP5 merges the identical case bodies into one
-// block. Tried: case orders (6), casts/(int*)(map_0c+8)/[0] spellings, a
-// block-local temp; an `unsigned` divide splits them (wrong code).
-// W5-06: the merge survives unsigned/long store or operand casts, `(&x)->`,
-// `*(int*)((char*)&s+0x2c)`, map/width temps, `continue` instead of `break`,
-// an explicit default and a dead-store temp (all 85 lines).
-// wave 6 2026-12-21: jtcmp confirms it: the -2 switch's original dword table has 4 entries (ours 3 + a
-// byte table): 0x3B/0x42 and 0x66 own separate heads. Reading the map or w_08 through an inline
-// accessor or a block local in one arm only (12 variants) still merges the two bodies.
-WIP_FUNC(0x4CA540)
+// 2026-12-23 wave 11: every case of the -2 switch has its own body, in value order; the 0x42 copy is merged
+// into 0x3B's, and its two round-robin picks keep 0x66's head apart from them.
+MATCH_FUNC(0x4CA540)
 void RGE_RMM_Standard_Module::InitObjects_4CA540()
 {
     int i;
@@ -351,11 +342,13 @@ void RGE_RMM_Standard_Module::InitObjects_4CA540()
         } else if (objects_2bb8[i].f_20 == -2) {
             switch (objects_2bb8[i].f_00) {
             case 0x3b:
-            case 0x42:
                 objects_2bb8[i].f_2c = RMS_MAP()->w_08 / 6;
                 break;
             case 0x41:
                 objects_2bb8[i].f_2c = RMS_MAP()->w_08 / 8;
+                break;
+            case 0x42:
+                objects_2bb8[i].f_2c = RMS_MAP()->w_08 / 6;
                 break;
             case 0x66:
                 objects_2bb8[i].f_2c = RMS_MAP()->w_08 / 6;
