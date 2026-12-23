@@ -418,73 +418,64 @@ done2:
 #endif
 
 #ifndef MATCHED_NATIVE
-// W5: logic checked against the asm (complete, correct). Remaining: after
-// `Base_418880(1) == 6` the original returns eax through its own epilogue (no
-// mov eax,6); VC6 here jumps to the final `return 6` block. Tried `k = Base;
-// return k`, reusing param a, a switch; all thread into the final block.
-// W8: jumps.sh: the Base_418880 `return` joins the shared return-6 label (VC6 propagates n == 6
-// even for `n = Base(); if (n == 6) return n;`); likely an SP3/SP5 threading difference. Park.
-// WIP: 14 instructions differ (was 16; permute: parenthesised dx * dx). Left: Base_418880 return joins the shared return-6 block (VC6 jump threading).
-// 2026-12-21 (wave 3): the permuter's `(dx * dx)` parens undone: `dy * dy + dx * dx`
-// gives the original's `fst dy; fmul dy` x87 order (9 -> 5). Left: only the Base_418880
-// arm: the original has its own epilogue without `mov eax,6` (eax still holds the call's
-// 6), ours `je`s to the final return-6 block. `r = Base(); if (r == 6) return r;`, a
-// single-exit `res` variable with gotos, a switch, `6 == Base()`: all 5 or 6.
-// 2026-12-23 wave 11 (5): `if (m > 0.0f) { ..; return 6; } fail: return 5;` gives the Base_418880 arm its own epilogue
-// (blk 2), but the fail block then lands at the end (448 vs 425 bytes), so not applied. All 16 goto fail / return 5
-// flips on both layouts and 27 `return 6` / goto / result-variable flips: no form has both.
-// 2026-12-23 wave 11 round 2 (5): a search hit at 4 scaled m for y before x used it (different result): rejected.
-WIP_FUNC(0x586820)
+// 0x586820 - idle step: heal/convert target search, else step back from the nearest enemy to weapon range.
+// W12 (5 -> MATCH): one `result` variable set in nested if/else arms with a single final return; the two
+// `return 6` inside the last arm are early returns. With constants returned everywhere the Base_418880 arm
+// folds into the last return-6 block.
+MATCH_FUNC(0x586820)
 int TribeMonkUnitAIModule::Update_586820(int a)
 {
-#ifndef MATCHED_NATIVE
-    int n, k, t;
-    S62A1ACObj* o;
-    float dx, dy, d, m;
+    int result;
     if (unit_04->type_8->cls_16 == 0x2b)
-        goto fail;
-    V_20(unit_04->x_38, unit_04->y_3c, 1);
-    if (!unit_04->info_c->Get_48F970()) {
-        float r = 5.0f;
-        int id = V_E4(1, &r);
-        if (id == -1)
-            goto fail;
-        V_6C(id, 0);
-        return 6;
-    }
-    if (Base_418880(1) == 6)
-        return 6;
-    n = g_occ_row_count_77225C;
-    k = 0;
-    if (n > 0)
-        k = rand_5FCA45() % (n * 2);
-    if (n == 0 || k > n) {
-        float r = unit_04->type_8->line_of_sight_2c;
-        int id = V_E4(1, &r);
-        if (id != -1) {
-            V_6C(id, 0);
-            return 6;
+        result = 5;
+    else {
+        V_20(unit_04->x_38, unit_04->y_3c, 1);
+        if (!unit_04->info_c->Get_48F970()) {
+            float range = 5.0f;
+            int id = V_E4(1, &range);
+            if (id != -1) {
+                V_6C(id, 0);
+                result = 6;
+            } else
+                result = 5;
+        } else {
+            if (Base_418880(1) == 6)
+                return 6;
+            int n = g_occ_row_count_77225C;
+            int k = 0;
+            if (n > 0)
+                k = rand_5FCA45() % (n * 2);
+            if (n == 0 || k > n) {
+                float range = unit_04->type_8->line_of_sight_2c;
+                int id = V_E4(1, &range);
+                if (id != -1) {
+                    V_6C(id, 0);
+                    return 6;
+                }
+            }
+            int t = V_3C(-1, 2, -1, -1, -1, 0);
+            if (t != -1) {
+                S62A1ACObj* o = (S62A1ACObj*)unit_04->info_c->world_8c->GetObject_5EA420(t);
+                if (o) {
+                    float dx = o->x_38 - unit_04->x_38;
+                    float dy = o->y_3c - unit_04->y_3c;
+                    float d = (float)sqrt(dy * dy + dx * dx);
+                    float m = unit_04->Range_128() - d;
+                    if (m <= 0.0f)
+                        result = 5;
+                    else {
+                        float ny = -(dy / d * m);
+                        float nx = -(dx / d * m);
+                        V_98(nx + unit_04->x_38, ny + unit_04->y_3c, unit_04->z_40, 1);
+                        result = 6;
+                    }
+                } else
+                    result = 5;
+            } else
+                result = 5;
         }
     }
-    t = V_3C(-1, 2, -1, -1, -1, 0);
-    if (t == -1)
-        goto fail;
-    o = ((S62A1ACObj*)unit_04->info_c->world_8c->GetObject_5EA420(t));
-    if (!o)
-        goto fail;
-    dx = o->x_38 - unit_04->x_38;
-    dy = o->y_3c - unit_04->y_3c;
-    d = (float)sqrt(dy * dy + dx * dx);
-    m = unit_04->Range_128() - d;
-    if (!(m > 0.0f)) {
-    fail:
-        return 5;
-    }
-    float ny = -(dy / d * m);
-    float nx = -(dx / d * m);
-    V_98(nx + unit_04->x_38, ny + unit_04->y_3c, unit_04->z_40, 1);
-#endif
-    return 6;
+    return result;
 }
 #endif
 
