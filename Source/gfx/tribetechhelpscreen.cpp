@@ -2812,19 +2812,36 @@ void TribeTechHelpScreen::M_455930()
 // original. Left: the guard compares an ebp copy of k (`mov ebp,ecx; cmp ebp,eax`), `lea ecx,[edx+eax]`
 // operand order (h base), h/i frame slots swapped, ch reloaded into ebp in the max loop. k0/i guards,
 // do-while (24..67), `t + h`: no gain; declmoveg/initx/swap2/sinkinc/namesub2/argloc: 17.
+// 2026-12-23 wave 11 (17 -> 13): all scalars zeroed at the declaration, then h/group/ch set. A `t = -1`
+// search result without the gotos: 21 at best; a 17-dimension form search (cs.py): 15.
 WIP_FUNC(0x455D00)
 void TribeTechHelpScreen::AlignColumns_455D00()
 {
-    int h = fe48;
-    int group = 1;
+    int h;
+    int group = 0;
+    int ch = 0;
+    int last = 0;
+    int top = 0;
+    int bot = 0;
+    int first = 0;
+    int id = 0;
+    int cur = 0;
+    int ok = 0;
+    int p = 0;
+    int q = 0;
+    int x0 = 0;
+    int d = 0;
+    int kind = 0;
+    h = fe48;
+    group = 1;
     int i;
     int k;
-    int ch = fe50;
+    ch = fe50;
     for (i = 0; i < colCount_7f8; i++) {
         if (cols_7fc[i].f2a0 == 1 && cols_7fc[i].f18 >= 0 && BoxCount_456360(cols_7fc[i].f18) % 2 == 0)
             cols_7fc[i].f290 += (fe4c + 3) / 2;
     }
-    int last = cols_7fc[0].f2e4;
+    last = cols_7fc[0].f2e4;
     for (i = 0; i < colCount_7f8; i++) {
         if (last != cols_7fc[i].f2e4) {
             group++;
@@ -2833,11 +2850,11 @@ void TribeTechHelpScreen::AlignColumns_455D00()
         cols_7fc[i].f2d8 = group;
         rows_804[i].f4050 = group;
     }
-    int top = -1;
-    int bot = -1;
+    top = -1;
+    bot = -1;
     int t;
     int b;
-    int first = cols_7fc[0].id_4;
+    first = cols_7fc[0].id_4;
     for (k = 0; k < colCount_7f8; k++) {
         if (first != cols_7fc[k].id_4)
             break;
@@ -2846,11 +2863,11 @@ void TribeTechHelpScreen::AlignColumns_455D00()
             bot = h + top;
         }
     }
-    int id = first;
+    id = first;
     for (i = 0; i < colCount_7f8; i++) {
-        int cur = cols_7fc[i].id_4;
+        cur = cols_7fc[i].id_4;
         if (id != cur) {
-            int ok = 0;
+            ok = 0;
             k = i;
             if (k >= colCount_7f8)
                 goto none;
@@ -2900,8 +2917,8 @@ none:
         }
         rows_804[i].f4054 = max;
     }
-    int p = -1;
-    int q = -1;
+    p = -1;
+    q = -1;
     for (i = 0; i < colCount_7f8; i++) {
         if (cols_7fc[i].f1c == 0x256)
             p = i;
@@ -2911,8 +2928,8 @@ none:
             break;
     }
     if (p >= 0 && q >= 0) {
-        int x0 = cols_7fc[p].f290;
-        int d = cols_7fc[q].f290 - x0;
+        x0 = cols_7fc[p].f290;
+        d = cols_7fc[q].f290 - x0;
         if (d > 0) {
             for (k = p; k <= q; k++)
                 cols_7fc[k].f290 = x0;
@@ -2920,7 +2937,7 @@ none:
                 cols_7fc[k].f290 -= d;
                 for (int r = 0; r < 5; r++)
                     for (int c = 0; c < 5; c++) {
-                        int kind = rows_804[k].cell[r][c].kind_204;
+                        kind = rows_804[k].cell[r][c].kind_204;
                         if (kind == 4 || kind == 3 || kind == 5)
                             rows_804[k].cell[r][c].f280 -= d;
                     }
@@ -2939,8 +2956,8 @@ none:
             break;
     }
     if (p >= 0 && q >= 0) {
-        int x0 = cols_7fc[p].f290;
-        int d = cols_7fc[q].f290 - x0;
+        x0 = cols_7fc[p].f290;
+        d = cols_7fc[q].f290 - x0;
         if (d > 0) {
             for (k = p; k <= q; k++)
                 cols_7fc[k].f290 = x0;
@@ -2948,7 +2965,7 @@ none:
                 cols_7fc[k].f290 -= d;
                 for (int r = 0; r < 5; r++)
                     for (int c = 0; c < 5; c++) {
-                        int kind = rows_804[k].cell[r][c].kind_204;
+                        kind = rows_804[k].cell[r][c].kind_204;
                         if (kind == 4 || kind == 3 || kind == 5)
                             rows_804[k].cell[r][c].f280 -= d;
                     }
@@ -4472,6 +4489,9 @@ int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 // first def; dropping any of the bw / lines / cx statements moves the entry push the same way. So the open
 // question is why cell's register is saved at entry (the original pushes it right before HitTest).
 // `return (int)popup_1c7c`, a wrapping `if (popup)`, an early `if (!cell)` return, cy/w/h inits: no change.
+// 2026-12-23 wave 11 (25 -> 17): no `cnt` local at all, `cell->b20c` tested each time (the byte slot is C2's
+// own CSE). Left: only the ebx push, before the popup test in ours (the popup `return 0` shares the last
+// epilogue); 40 return/exit spellings: 17..29.
 WIP_FUNC(0x4598F0)
 int TribeTechHelpScreen::M_4598F0(int x, int y)
 {
@@ -4487,7 +4507,6 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
     char* p;
     int bw;
     int lines;
-    unsigned int cnt;
     int ht;
     int cx;
     int cy = 0;
@@ -4531,9 +4550,8 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
     bw = popup_width_e2c;
     lines = cell->b20c > 0;
     lines += ((TribePopUpHelp*)popup_1c7c)->Lines_45AF20();
-    cnt = cell->b20c;
     ht = (((TribePopUpHelp*)popup_1c7c)->lineh_17c + 3) * lines + 0x19;
-    if (cnt > 0)
+    if (cell->b20c > 0)
         ht = (int)((float)ht + h - 30.0f);
     if (ht > parent_height_dbc)
         ht = (int)(float)parent_height_dbc;
@@ -4549,7 +4567,7 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
         cy = cell->f284 - ht - 2;
     if (cy < fdc4)
         cy = fdc4 + 2;
-    if (cnt > 0)
+    if (cell->b20c > 0)
         ((TribePopUpHelp*)popup_1c7c)->SetIcons_45ABD0(cx, cy, bw, ht, (HelpIcons_45ABD0*)&cell->b20c);
     else
         ((TribePopUpHelp*)popup_1c7c)->SetIcons_45ABD0(cx, cy, bw, ht, 0);
