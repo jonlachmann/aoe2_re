@@ -246,15 +246,9 @@ public:
 };
 #include "ui/C_vt620C7C.hpp"   // folded: T546CC0Master
 #include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
-// 2026-12-21 wave 3: the extra store is `v` written to [esp+0x20] (the slot `type` uses later) while v
-// also sits in ebp; reusing u for v or an if(0) arm: no change.
-// 2026-12-22 wave 8 (5): v through inline helpers taking it by reference / const& / pointer (address taken)
-// still folds to ebp only (5); wave 8 sweeps: nothing.
-// 2026-12-22 wave 9 (5): the stored slot [esp+0x20] is type's home; v's store there is a home store at def,
-// so in the original v's web is homed (joined with a memory-resident variable), ours stays register-only.
-// 2026-12-23 wave 10 (5): raforce over v, t, id, x, y, u, type, obj (each -200..300): never below 5, so v's extra
-// home store is not a colour-order effect.
-WIP_FUNC(0x546CC0)
+// MATCH (2026-12-23): the capacity test re-reads actor_08 (no named local) in one `||` with the count test; the
+// `mov ebp,eax; mov [esp+0x20],eax` pair is C2's homed CSE temp of the two reads, not a source variable.
+MATCH_FUNC(0x546CC0)
 char TRIBE_Action_Make_Obj::Finish_546CC0()
 {
     RGE_Action_Object* obj;
@@ -278,12 +272,8 @@ char TRIBE_Action_Make_Obj::Finish_546CC0()
         if (id != -1)
             t = u->owner_0c->world_8c->GetObject_5EA420(id);
         if (t == actor_08) {
-            if (actor_08->AttachedCount_52C6A0() < 10) {
-                obj->Attach_E0(actor_08, 1);
-                return 1;
-            }
-            RGE_Action_Object* v = actor_08;
-            if (v->AttachedCount_52C6A0() < v->master_08->garrison_capacity_30) {
+            if (actor_08->AttachedCount_52C6A0() < 10
+                || actor_08->AttachedCount_52C6A0() < actor_08->master_08->garrison_capacity_30) {
                 obj->Attach_E0(actor_08, 1);
                 return 1;
             }
