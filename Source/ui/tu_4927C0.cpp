@@ -302,14 +302,6 @@ inline float D2N_496480(Node_496480* p, Pt2_496480* g)
 // 2026-12-21 wave 4 (399 -> 379): node->y through an inline accessor in the Line_49BF00 call (accx.py;
 // node->x there 381, both 407; adding the vertex_20 accessor at the goalIdx Find: 373 but flat 414).
 // 2026-12-21 wave 5: took that vertex_20 accessor (379 -> 373).
-static inline float NY496480(Node_496480* p) { return p->y; }
-static inline int NV496480(Node_496480* p) { return p->vertex_20; }
-// 2026-12-21 wave 6 (373 -> 361): accgreedy: n->x at the bounds test, node->x at the goal
-// distance, vertex_20 at the goalObs Find and na->g_18 at the open-list compare through
-// accessors (364); slotcombo: the map Set_49C2F0 call through a slot pointer (361); the Trace
-// out local `unused` at function scope (widen.py: 359).
-static inline float NX496480(Node_496480* p) { return p->x; }
-static inline float NG496480(Node_496480* p) { return p->g_18; }
 #endif // MATCHED_NATIVE
 
 #pragma intrinsic(sqrt)
@@ -2104,13 +2096,18 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id
 // first Add (declmove): 346 -> 343; `int cnt = 0` after Reset_497D40 alone 344, both 351.
 // 2026-12-23 wave 11 (343 -> 303): permuter temporaries undone jointly (cached nHits, `v`, NV helper, tmp2) and `cnt` / `a`
 // declared at their first use. Frame and block order above still open.
+// 2026-12-23 wave 12 (303 -> 254): Prep_494750 runs before both start - goal differences, as in the original; the accessors,
+// the map pointer and the permuter's temporaries are gone; the goal exit is a `break` out of the inner loop with `found`
+// tested after it (C2 folds the test, and the found block lands after the inner loop, before the return groups).
+// Left: radius should hold ebp over the outer loop (p12 does, same priority, better tie), which moves the frame slots;
+// the target exit's place; the tail finishes each squared distance before the next (statement inlines, locals: no change).
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)
 {
-    Map_496480** pp_map = &map;
     int unused;
-    if (!keepBounds) {
+    if (!keepBounds)
+    {
         b0 = -1;
         b4 = -1;
         b8 = -1;
@@ -2123,24 +2120,25 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
         return 4;
     if (!Check_494DE0(gx, gy))
         return 4;
-
     Pt2_496480 start;
     Pt2_496480 goal;
     start.x = sx;
     start.y = sy;
     goal.x = gx;
     goal.y = gy;
-
     Obj_496480* target;
     float distSq;
     if (targetId >= 0)
         target = ((Obj_496480*)g_game_6645c4->world_41C->GetObject_5EA420(targetId));
     else
         target = 0;
-    if (target) {
+    if (target)
+    {
         float d = target->Dist_52B510(start.x, start.y, 0);
         distSq = d * d;
-    } else {
+    }
+    else
+    {
         float dx = start.x - goal.x;
         float dy = start.y - goal.y;
         distSq = dx * dx + dy * dy;
@@ -2148,17 +2146,17 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
     float r = radius + range;
     if (distSq <= r * r)
         return 0;
-
     Clear_494D00(0x100);
     if (radius > g_flt_0_61c584)
-        (*pp_map)->Set_49C2F0(1, g_flt_0_5_621e08 * radius);
+        map->Set_49C2F0(1, g_flt_0_5_621e08 * radius);
     else
         map->Set_49C2F0(0, 0.0f);
     map->Reset_49BCC0();
     map->Set_49C270(ignore_on_88, ignore_ids_94, ignore_count_8c);
-
-    if (mode == 0 || mode == 1) {
-        if (Direct_496100(&start, &goal, p7, targetId, radius, path, p10, p11, p12)) {
+    if (mode == 0 || mode == 1)
+    {
+        if (Direct_496100(&start, &goal, p7, targetId, radius, path, p10, p11, p12))
+        {
             map->Reset_49BCC0();
             map->Set_49C2F0(0, 0.0f);
             return 1;
@@ -2166,21 +2164,27 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
         if (mode == 1)
             return 3;
     }
-
     int iter = 0;
     int expansions = 0;
-    if (!keepBounds || b0 == -1) {
-        if (start.x < goal.x) {
+    if (!keepBounds || b0 == -1)
+    {
+        if (start.x < goal.x)
+        {
             b0 = (int)start.x;
             b8 = (int)goal.x;
-        } else {
+        }
+        else
+        {
             b0 = (int)goal.x;
             b8 = (int)start.x;
         }
-        if (start.y < goal.y) {
+        if (start.y < goal.y)
+        {
             b4 = (int)start.y;
             bc = (int)goal.y;
-        } else {
+        }
+        else
+        {
             b4 = (int)goal.y;
             bc = (int)start.y;
         }
@@ -2198,19 +2202,20 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             bc = map->h - 1;
         keepBounds = 0;
     }
-
-    if (!target) {
+    if (!target)
+    {
         map->Scan_49CF60(goal.x, goal.y, 0.0f, 0.0f, 0x20, &nHits, hits, maxHits, p10, p11, p12);
-        for (int i = 0; i < nHits; i++) {
-            if (hits[i]->obj) {
+        for (int i = 0; i < nHits; i++)
+        {
+            if (hits[i]->obj)
+            {
                 target = hits[i]->obj;
                 break;
             }
         }
     }
-
-    float bdx = start.x - goal.x;
     Prep_494750(0);
+    float bdx = start.x - goal.x;
     float bdy = start.y - goal.y;
     Node_496480* best = 0;
     char flag1a = 0;
@@ -2218,16 +2223,19 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
     char found = 0;
     char flag19 = 0;
     float bestDist = (float)sqrt(bdx * bdx + bdy * bdy);
-
     Node_496480* node;
-
-    while (1) { if (iter >= maxIter) break; if (expansions > 1) break;
-
+    while (1)
+    {
+        if (iter >= maxIter)
+            break;
+        if (expansions > 1)
+            break;
         Step_494970(0);
         if (!keepBounds && expansions == 0)
             Prep_494E40(p7, radius, p10, p11, p12);
         Node_496480* startNode = Add_495AD0(0, 1, 0, &start, &goal, -1, -1, -1, 0);
-        if (!startNode) {
+        if (!startNode)
+        {
             map->Reset_49BCC0();
             map->Set_49C2F0(0, 0.0f);
             return 4;
@@ -2237,19 +2245,23 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
         int i;
         flag19 = 0;
         char ok = 1;
-        if (startObs >= 0) {
-            if (startObs == goalObs) {
+        if (startObs >= 0)
+        {
+            if (startObs == goalObs)
+            {
                 path->count = 0;
                 int res = Trace_497620(obs[startObs], &start, &goal, target, radius, range, p7, 0x40, 0, p10,
-                                       path, 0, 1, &unused, p11, p12, &ok);
-                if (res == 0) {
+                path, 0, 1, &unused, p11, p12, &ok);
+                if (res == 0)
+                {
                     map->Reset_49BCC0();
                     map->Set_49C2F0(0, 0.0f);
                     if (!target || targetId > 0)
                         return 1;
                     return 2;
                 }
-                if (res == 3 || !ok) {
+                if (res == 3 || !ok)
+                {
                     map->Reset_49BCC0();
                     map->Set_49C2F0(0, 0.0f);
                     return 3;
@@ -2261,26 +2273,31 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             Reset_497D40();
             int cnt = 0;
             Trace_497620(obs[startObs], &start, 0, 0, radius, range, p7, 0x40, 1, p10, c0, 0, 4, &cnt, p11, p12, &ok2);
-            if (cnt < 1) {
+            if (cnt < 1)
+            {
                 map->Reset_49BCC0();
                 map->Set_49C2F0(0, 0.0f);
                 return 3;
             }
             Remove_495F80(0, startNode);
-            for (int k = 0; k < cnt; k++) {
+            for (int k = 0; k < cnt; k++)
+            {
                 int n = c0[k].count;
-                if (n >= 2) {
+                if (n >= 2)
+                {
                     Node_496480* nd = startNode;
                     Pt2_496480 tmp;
                     int j;
-                    for (j = 1; j < n - 1; j++) {
+                    for (j = 1; j < n - 1; j++)
+                    {
                         tmp.x = c0[k].pts[j].x;
                         tmp.y = c0[k].pts[j].z;
                         nd = Add_495AD0(0, 0, nd, &tmp, &goal, startObs, -1, -1, 0);
                         if (!nd)
                             break;
                     }
-                    if (nd) {
+                    if (nd)
+                    {
                         tmp.x = c0[k].pts[j].x;
                         tmp.y = c0[k].pts[j].z;
                         Add_495AD0(0, 1, nd, &tmp, &goal, startObs, -1, -1, 0);
@@ -2288,29 +2305,34 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 }
             }
         }
-
         flag1a = 0;
-        if (goalObs >= 0) {
-            Reset_497D60();
-            obs[goalObs]->Reset_493780();
+        if (goalObs >= 0)
+        {
             int arr[4];
             float dist[4];
             int order[4];
-            int cnt2 = 0;
+            int cnt2;
+            Reset_497D60();
+            obs[goalObs]->Reset_493780();
+            cnt2 = 0;
             char ok3;
             if (Trace_497620(obs[goalObs], &goal, 0, 0, radius, range, p7, 0x40, 0, p10, c4, arr, 4, &cnt2, p11, p12, &ok3) == 5)
                 flag1a = 1;
             for (i = 0; i < cnt2; i++)
                 order[i] = i;
-            for (i = 0; i < cnt2; i++) {
+            for (i = 0; i < cnt2; i++)
+            {
                 int v = (arr[i] == 0 ? obs[goalObs]->count : arr[i]) - 1;
                 float ex = c4[i].pts[c4[i].count - 1].x - obs[goalObs]->pts[v].x;
                 float ey = c4[i].pts[c4[i].count - 1].z - obs[goalObs]->pts[v].y;
                 dist[i] = ex * ex + ey * ey;
             }
-            for (i = 0; i < cnt2; i++) {
-                for (int j = i + 1; j < cnt2; j++) {
-                    if (arr[i] > arr[j] || (arr[i] == arr[j] && dist[i] > dist[j])) {
+            for (i = 0; i < cnt2; i++)
+            {
+                for (int j = i + 1; j < cnt2; j++)
+                {
+                    if (arr[i] > arr[j] || (arr[i] == arr[j] && dist[i] > dist[j]))
+                    {
                         int t = arr[i];
                         arr[i] = arr[j];
                         arr[j] = t;
@@ -2324,74 +2346,88 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 }
             }
             int off = 0;
-            for (i = 0; i < cnt2; i++) {
+            for (i = 0; i < cnt2; i++)
+            {
                 int o = order[i];
                 Pt2_496480 gp;
-                gp.x = c4[o].pts[c4[o].count - 1].x;
-                gp.y = c4[o].pts[c4[o].count - 1].z;
+                int m = c4[o].count - 1;
+                gp.x = c4[o].pts[m].x;
+                gp.y = c4[o].pts[m].z;
                 obs[goalObs]->Insert_493710(&gp, off + arr[i], o);
                 if (arr[i] != 0)
                     off++;
             }
         }
-
-        while (1) { if (iter >= maxIter) break;
-
+        while (1)
+        {
+            if (iter >= maxIter)
+                break;
             iter++;
             node = head;
             if (!node)
                 goto done;
             Node_496480* n;
-            for (n = node; n; n = n->next) {
-                if (NX496480(n) < radius || map->w - radius < n->x || n->y < radius || map->h - radius < n->y) {
+            for (n = node; n; n = n->next)
+            {
+                if (n->x < radius || map->w - radius < n->x || n->y < radius || map->h - radius < n->y)
+                {
                     Remove_495F80(0, node);
                     break;
                 }
             }
             if (n)
                 continue;
-            if (radius + b0 > node->x || (b8 + 1) - radius < node->x || b4 + radius > node->y || (bc + 1) - radius < node->y) {
+            if (radius + b0 > node->x || (b8 + 1) - radius < node->x || b4 + radius > node->y || (bc + 1) - radius < node->y)
+            {
                 if (!Expand_495260(2, p7, radius, p10, p11, p12))
                     goto done;
                 expansions++;
                 break;
             }
             Remove_495F80(0, node);
-            if (target) {
-                if (target->Dist_52B510(node->x, node->y, 0) - radius <= g_flt_0_0001_621dd0 + range) {
+            if (target)
+            {
+                if (target->Dist_52B510(node->x, node->y, 0) - radius <= g_flt_0_0001_621dd0 + range)
+                {
                     if (target && targetId >= 0)
                         found = 1;
                     goto finish;
                 }
-            } else {
-                float ex = NX496480(node) - goal.x;
+            }
+            else
+            {
+                float ex = node->x - goal.x;
                 float ey = node->y - goal.y;
-                if (ex * ex + ey * ey <= (radius + range) * (radius + range) + g_flt_0_0001_621dd0) {
+                if (ex * ex + ey * ey <= (radius + range) * (radius + range) + g_flt_0_0001_621dd0)
+                {
                     found = 1;
                     goto finish;
                 }
             }
-            if (node->h_14 < bestDist) {
+            if (node->h_14 < bestDist)
+            {
                 best = node;
-                float tmp1 = node->h_14;
-                bestDist = tmp1;
+                bestDist = node->h_14;
             }
             int hitObs = -1;
             Pt2_496480 pt;
             int hitVert;
             char hasSub = node->vertex_20 >= 0;
-            if (!Walk_496040(!hasSub, node, &goal, &pt, &hitObs, &hitVert)) {
-                map->Line_49BF00(node->x, NY496480(node), goal.x, goal.y, p7);
+            if (!Walk_496040(!hasSub, node, &goal, &pt, &hitObs, &hitVert))
+            {
+                map->Line_49BF00(node->x, node->y, goal.x, goal.y, p7);
                 if (!map->Clear_49C310(node->x, node->y, goal.x, goal.y, 0x40, p10, p11, p12))
                     goto addGoal;
-                if (goalObs >= 0 && goalObs == node->obstacle_1c && hasSub && obs[goalObs]->Find_4937A0(node->vertex_20) >= 0) {
+                if (goalObs >= 0 && goalObs == node->obstacle_1c && hasSub && obs[goalObs]->Find_4937A0(node->vertex_20) >= 0)
+                {
                     goalIdx = obs[goalObs]->Find_4937A0(node->vertex_20);
-                    if (goalIdx < 0) {
-                    addGoal:
+                    if (goalIdx < 0)
+                    {
+                        addGoal:
                         node = Add_495AD0(0, 0, node, &goal, &goal, -1, -1, -1, 0);
                     }
                     found = 1;
-                    goto finish;
+                    break;
                 }
             }
             if (hitObs < 0)
@@ -2400,7 +2436,8 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 continue;
             {
                 Node_496480* nd = Add_495AD0(0, 0, node, &pt, &goal, hitObs, -1, -1, 0);
-                if (nd->h_14 < bestDist) {
+                if (nd->h_14 < bestDist)
+                {
                     best = nd;
                     bestDist = nd->h_14;
                 }
@@ -2412,7 +2449,8 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 int b = hitVert;
                 Node_496480* na = nd;
                 Node_496480* nb = nd;
-                for (int k = half; k > 0; k--) {
+                for (int k = half; k > 0; k--)
+                {
                     if (na)
                         na = Add_495AD0(0, 1, na, &obs[hitObs]->pts[a], &goal, hitObs, a, -1, 0);
                     if (nb)
@@ -2422,24 +2460,30 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                     if (++b >= cnt)
                         b = 0;
                 }
-                if (cnt % 2 == 1) {
-                    if (na && (!nb || NG496480(na) < nb->g_18))
+                if (cnt % 2 == 1)
+                {
+                    if (na && (!nb || na->g_18 < nb->g_18))
                         Add_495AD0(0, 1, na, &obs[hitObs]->pts[a], &goal, hitObs, a, -1, 0);
                     else if (nb)
                         Add_495AD0(0, 1, nb, &obs[hitObs]->pts[b], &goal, hitObs, b, -1, 0);
                 }
             }
         }
+        if (found)
+            goto finish;
     }
-done:
+    done:
     node = best;
-finish:
+    finish:
     int result = 3;
-    if (node || flag19) {
-        if (found || !flag19 || (node && D2P_496480(&path->pts[path->count - 1], &goal) > D2N_496480(node, &goal))) {
+    if (node || flag19)
+    {
+        if (found || !flag19 || (node && D2P_496480(&path->pts[path->count - 1], &goal) > D2N_496480(node, &goal)))
+        {
             path->count = 0;
             Build_497C80(path, node, p7, p10, p11, p12);
-            if (found) {
+            if (found)
+            {
                 result = 1;
                 if (goalIdx < 0)
                     goto cleanup;
@@ -2451,7 +2495,7 @@ finish:
                 int j = path->count - 1;
                 map->Line_49BF00(path->pts[j].x, path->pts[j].z, path->pts[j - 1].x, path->pts[j - 1].z, p7);
                 map->Scan_49CF60(path->pts[j].x, path->pts[j].z, path->pts[j - 1].x, path->pts[j - 1].z, 0x40,
-                                 &nHits, hits, maxHits, p10, p11, p12);
+                &nHits, hits, maxHits, p10, p11, p12);
                 if (!(nHits > 1 || nHits == 1 && hits[0]->id != targetId))
                     goto cleanup;
                 path->Truncate_4A7060(j);
@@ -2462,21 +2506,24 @@ finish:
             Vector3* last = &path->pts[path->count - 1];
             float t = last->x - start.x;
             *(int*)&t &= 0x7fffffff;
-            if (t < g_flt_1em7_61d998) {
+            if (t < g_flt_1em7_61d998)
+            {
                 t = last->z - start.y;
                 *(int*)&t &= 0x7fffffff;
-                if (t < g_flt_1em7_61d998) {
+                if (t < g_flt_1em7_61d998)
+                {
                     path->count = 0;
                     result = 3;
                 }
             }
-            if (D2P_496480(last, &goal) >= (sx - gx) * (sx - gx) + (sy - gy) * (sy - gy)) {
+            if (D2P_496480(last, &goal) >= (sx - gx) * (sx - gx) + (sy - gy) * (sy - gy))
+            {
                 path->count = 0;
                 result = 3;
             }
         }
     }
-cleanup:
+    cleanup:
     map->Reset_49BCC0();
     map->Set_49C2F0(0, 0.0f);
     return result;
