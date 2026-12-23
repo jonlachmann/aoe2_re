@@ -3931,6 +3931,10 @@ void TRIBE_Game::QuitGame_5B8800()
 // off into rep stosd, 51), and direct returns at all exits (47; product of 23 return/goto placements: 47..58, flag
 // and select forms 49..53). Left: the LoadGame call kept from the 928 arm (orig: first arm) and the frame slots:
 // orig {count, names ptr} {nextId, p} {idx, speed}, ours {nextId, names} {count, team} {k, speed}.
+// Later the same day (47 -> 32, cs.py form search): the name choice as a plain else-if chain with a strcpy per
+// arm (no src local, no gotos), an early return when Ptr9A9 is 0, `return 0` / `return ok` at the end. Now
+// only frame slots differ: orig {count, names ptr} 10 {nextId, p} 1C saved 20 {idx, speed} 24 team 28 k 2C
+// colour 30 ptype 34; ours {nextId, names} 10 saved 1C {count, k} 20 p 24 colour 28 team 2C idx 30 ptype 34.
 WIP_FUNC(0x5B88C0)
 int TRIBE_Game::LaunchGame_5B88C0(int a1)
 {
@@ -3995,13 +3999,10 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
         setup.b2a8 = 1;
     else if (Get928_421760())
     {
-        if (Ptr9A9_4217A0())
-        {
-            ((Fn5B88C0Sprintf)sub_5FCE14)(file, g_str_s_scn_654ADC, Ptr9A9_4217A0());
-            setup.file = file;
-        }
-        else
+        if (!Ptr9A9_4217A0())
             return 0;
+        ((Fn5B88C0Sprintf)sub_5FCE14)(file, g_str_s_scn_654ADC, Ptr9A9_4217A0());
+        setup.file = file;
     }
     else
     {
@@ -4141,26 +4142,16 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
                 if (((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0())
                     strcpy(setup.names[s], ((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0());
             }
-            else
+            else if (!Get9D4_421780() && IsZero928_421770() && setup.cflag[s] == 0)
             {
-                char* src;
-                if (!Get9D4_421780() && IsZero928_421770() && setup.cflag[s] == 0)
-                {
-                    if (!((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0())
-                        goto named;
-                    src = ((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0();
-                }
-                else if (Get9D4_421780() || Get928_421760())
-                {
-                    if (!saved->Ref_4CED60(k))
-                        goto named;
-                    src = saved->Ref_4CED60(k);
-                }
-                else
-                    goto named;
-                strcpy(setup.names[s], src);
+                if (((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0())
+                    strcpy(setup.names[s], ((T5B88C0Name*)CV_PTR(0x1c))->Other_464FD0());
             }
-named:
+            else if (Get9D4_421780() || Get928_421760())
+            {
+                if (saved->Ref_4CED60(k))
+                    strcpy(setup.names[s], saved->Ref_4CED60(k));
+            }
             if (setup.names[s][0] == 0)
             {
                 if (setup.cflag[s] == 0)
@@ -4239,7 +4230,9 @@ named:
     }
     for (i = 1; i < 9; i++)
         CV_I32(0x1ab8 + i * 4) = SLOTS_5B88C0->PlayerState_42D580(i);
-    return QuickSave_5B9240() ? ok : 0;
+    if (!QuickSave_5B9240())
+        return 0;
+    return ok;
 }
 #pragma function(memset, strcpy)
 #endif
