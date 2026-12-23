@@ -2701,6 +2701,10 @@ void TRIBE_Screen_Main_Menu::FillServiceList_4F0D70()
                 sel = i;
         }
     }
+#ifdef MATCHED_NATIVE
+    if (count == 0)   // no DirectPlay: "No multiplayer connections are available.", which selects nothing
+        ((T4F0D70List*)service_list_9e8)->SetText_4BCFE0(0x2592, -1);
+#endif
     if (sel != -1)
     {
         ((T4F0D70List*)service_list_9e8)->SetCurLine_4BCEB0(((T4F0D70List*)service_list_9e8)->FindValue_4BD400(sel));

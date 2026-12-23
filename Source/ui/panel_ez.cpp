@@ -165,12 +165,6 @@ public:
 };
 
 // The parent panel: only its +0x18/+0x1C extent is read.
-struct T4A23E0Parent {
-    char pad_00[0x18];
-    int width;   // +0x18
-    int height;  // +0x1C
-};
-
 extern PTRINT __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 extern int __cdecl sub_5FCD56(char* str, char* fmt, ...);
 extern int __cdecl sub_5FDCD4(char* path, int flags);
@@ -796,7 +790,7 @@ int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
     int c1r, c1g, c1b, c2r, c2g, c2b, c3r, c3g, c3b;
     int c4r, c4g, c4b, c5r, c5g, c5b, c6r, c6g, c6b;
     char* buf;
-    T4A23E0Parent* parent = (T4A23E0Parent*)a1;
+    TDrawArea* parent = (TDrawArea*)a1;
 
     info_arg_484 = a10;
     mustFree = -1;
@@ -807,8 +801,8 @@ int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
         a7 = 0;
         if (parent != 0)
         {
-            a8 = parent->width;
-            a9 = parent->height;
+            a8 = parent->Width;
+            a9 = parent->Height;
         }
         else
         {
@@ -819,9 +813,9 @@ int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
     else if (a8 > 0 && a9 > 0 && parent != 0)
     {
         if (a6 == -1)
-            a6 = parent->width / 2 - a8 / 2;
+            a6 = parent->Width / 2 - a8 / 2;
         if (a7 == -1)
-            a7 = parent->height / 2 - a9 / 2;
+            a7 = parent->Height / 2 - a9 / 2;
     }
     if (Setup_4A0460(a1, a2, a6, a7, a8, a9,
                                                   0) == 0)
@@ -891,10 +885,10 @@ int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
     {
         SetInt_4A38F0(1);
         SetInt_4A3900(0);
-        if (*(int*)(((PTRINT)this->render_area_20) + 0x18) >= 0x400 &&
+        if (render_area_20->Width >= 0x400 &&
             strcmpi_5FF460(bg2Pic, "none") != 0)
         {
-            if (*(int*)(((PTRINT)this->render_area_20) + 0x18) < 0x500)
+            if (render_area_20->Width < 0x500)
             {
                 M_4A3430(bg2Pic, bg2PicId);
                 M_4A35A0(bg2Pal, bg2PalId);

@@ -3850,13 +3850,13 @@ void RGE_Base_Game::M_41F7F0(TMousePt41F780* pt)
 MATCH_FUNC(0x41F840)
 T41F840Player* RGE_Base_Game::CurrentPlayer_41F840()
 {
-    PTRINT v1 = ((PTRINT)this->world_41C);
-    if (v1) {
-        short count = *(short*)(v1 + 0x48);
+    RGE_Game_World* w = world_41C;
+    if (w) {
+        short count = w->player_count_48;
         if (count >= 1) {
-            short index = *(short*)(v1 + 0x94);
+            short index = w->curr_player_94;
             if (index < count && index >= 0)
-                return *(T41F840Player**)(*(int*)(v1 + 0x4c) + 4 * index);
+                return (T41F840Player*)w->players_4c[index];
         }
     }
     return 0;

@@ -46,7 +46,7 @@ public:
 class C_scr_vc_51E060 : public B51E060 {
 public:
     virtual void Delete_00(int a1);
-    C_scr_vc_51E060(char* text, char fromGame, int pic);
+    C_scr_vc_51E060(char* text, char fromGame, PTRINT pic);
     TPanel* panel_7e4;        // +0x7E4
     TTextPanel* text_7e8;         // +0x7E8
     TPanel* panel_7ec;        // +0x7EC
@@ -58,7 +58,7 @@ public:
 };
 static inline RGE_Game_World* W51E060() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x51E060)
-C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
+C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, PTRINT pic)
     : B51E060("Mission Dialog")
 {
     char count = 0;
