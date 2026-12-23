@@ -4,12 +4,12 @@
 #pragma once
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_pnl_txt.hpp"
 
 // vtable 0x61F268 (was C_vt61F268)
-class TRIBE_Dialog_Help : public TEasy_Panel {
+class TRIBE_Dialog_Help : public TDialogPanel {
 public:
     // panel_ez slots 78..86 and the 0x6225E0 screen-base slots 87/88
     virtual void MakeList_138(); virtual void slot_79(); virtual void MakeScrollBar_140();
@@ -18,7 +18,6 @@ public:
     virtual void slot_87();
     virtual int SetupFrame_160(void* area, TPanel* parent, int w, int h, char* pic,
                         int pal, int a7);   // +0x160 dialog frame (0x4B0FA0)
-    char pad_484[0x800 - 0x484];
     int topic_800;                // +0x800 help topic (string id)
     char back_804[0x100];         // +0x804 screen to reactivate on close
     TPanel* child_904;        // +0x904

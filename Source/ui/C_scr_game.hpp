@@ -499,11 +499,6 @@ public:
     short SetupButton_4DFF50(int a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, PTRINT a10, PTRINT a11, int a12);
     void M_4E8570();
 
-    char pad_484[0x490 - 0x484];
-    void *f_490;  // +0x490
-    char pad_494_2[0x4];
-    int f_498;  // +0x498
-    char pad_49C[0x348];
     int f_7e4;  // +0x7E4
     int f_7e8;  // +0x7E8
     int f_7ec;  // +0x7EC

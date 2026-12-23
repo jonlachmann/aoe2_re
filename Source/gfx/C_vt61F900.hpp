@@ -4,7 +4,7 @@
 #pragma once
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 #include "ui/C_pnl_btn.hpp"
 
 class TRIBE_Screen_Main_Menu;
@@ -13,9 +13,8 @@ class TEditPanel;
 // The "PlayerName Dialog" (ctor 0x44CBD0) opened by the main menu: mode 0
 // confirms a profile delete, 1 adds a profile, 2 renames one.
 // vtable 0x61F900 (was C_vt61F900)
-class TRIBE_Dialog_Player_Name : public TEasy_Panel {
+class TRIBE_Dialog_Player_Name : public TDialogPanel {
 public:
-    char pad_484[0x800 - 0x484];
     int mode_800;                 // +0x800
     int delete_index_804;                // +0x804 profile index to delete (-1 none)
     TRIBE_Screen_Main_Menu* parent_808;       // +0x808 main menu

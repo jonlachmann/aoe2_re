@@ -19,7 +19,6 @@ public:
 // vtable 0x6242DC (was C_vt6242DC)
 class TRIBE_Screen_Campaign_Editor : public TEasy_Panel {
 public:
-    char pad_484[0x7e4 - 0x484];
     unsigned char modified_7e4;      // +0x7E4 campaign modified
     char pad_7E5[0x3];
     TPanel *panel_7e8;  // +0x7E8 aka field_7e8

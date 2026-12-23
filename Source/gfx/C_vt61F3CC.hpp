@@ -9,15 +9,14 @@
 #include "Function.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_pnl_btn.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 
-class C_vt61F3CC : public TEasy_Panel {
+class C_vt61F3CC : public TDialogPanel {
 public:
     // panel_ez slots 78..80 (0x4A5230 list, 0x4A5480, 0x4A55F0 scroll bar)
     virtual int MakeList_138(TPanel* parent, void* out, int x, int y, int w, int h, int font); // +0x138
     virtual void slot_79();
     virtual int MakeScrollBar_140(void* out, TPanel* owner, int w);   // +0x140
-    char pad_484[0x800 - 0x484];
     TPanel* field_800;        // +0x800
     TListPanel* list_804;         // +0x804 list
     TPanel* field_808;        // +0x808

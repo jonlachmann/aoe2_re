@@ -3,12 +3,11 @@
 #pragma once
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 
 // vtable 0x61EAD8 (was C_vt61EAD8)
-class TRIBE_Dialog_About : public TEasy_Panel {
+class TRIBE_Dialog_About : public TDialogPanel {
 public:
-    char pad_484[0x800 - 0x484];
     TPanel* panels_800[11];   // +0x800 child panels
     TPanel* credits_82c;      // +0x82C "credits" button
     TPanel* ok_830;           // +0x830 close button

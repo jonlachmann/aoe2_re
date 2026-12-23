@@ -14,7 +14,6 @@ class TShape;
 // vtable 0x623F24 (was C_scr_ach)
 class TRIBE_Screen_Achievements : public TEasy_Panel {
 public:
-    char pad_484[0x7E4 - 0x484];
     int end_mode_7e4;                // +0x7E4 scenario-end mode
     int page_7e8;                // +0x7E8 current page (0x4D0D60)
     int exit_kind_7ec;                // +0x7EC exit kind (0x4D2EF0 switch 1..5)

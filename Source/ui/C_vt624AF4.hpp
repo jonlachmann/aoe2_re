@@ -11,7 +11,6 @@
 // vtable 0x624AF4 (was C_vt624AF4)
 class TRIBE_Screen_Campaign_Game : public TEasy_Panel {
 public:
-    char pad_484[0x7e4 - 0x484];
     TPanel* title_7e4;            // +0x7E4
     int f_7e8;                    // +0x7E8
     char pad_7ec[0x7fc - 0x7ec];

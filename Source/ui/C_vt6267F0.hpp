@@ -11,7 +11,6 @@
 // vtable 0x6267F0 (was C_vt6267F0)
 class TRIBE_Screen_Select_Scenario : public TEasy_Panel {
 public:
-    char pad_484[0x7e4 - 0x484];
     TPanel* title_7e4;        // +0x7E4
     TPanel* select_label_7e8;        // +0x7E8
     TPanel* panel_7ec;        // +0x7EC

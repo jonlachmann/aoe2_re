@@ -11,7 +11,6 @@ class TTextPanel;
 // vtable 0x624CD0 (was C_vt624CD0)
 class TRIBE_Dialog_Game_Mission : public TEasy_Panel {
 public:
-    char pad_484[0x7e4 - 0x484];
     int scen_7e4;                 // +0x7E4 selected scenario (1-based)
     int mission_7e8[8];                 // +0x7E8 mission index per button (0x4E9C20)
     int f_808;                    // +0x808

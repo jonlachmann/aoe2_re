@@ -3,13 +3,12 @@
 #pragma once
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 #include "ui/C_pnl_edit.hpp"
 
 // vtable 0x61FEAC (was C_vt61FEAC)
-class TRIBE_Dialog_Send_Quick_Message : public TEasy_Panel {
+class TRIBE_Dialog_Send_Quick_Message : public TDialogPanel {
 public:
-    char pad_484[0x800 - 0x484];
     TEditPanel* edit_800;         // +0x800 message edit box
     TPanel* label_804;        // +0x804 label
     int mode_808;                 // +0x808 0 chat, 1 command

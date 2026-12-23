@@ -9,7 +9,6 @@
 // vtable 0x625340 (was C_vt625340)
 class TRIBE_Screen_Main_Error : public TEasy_Panel {
 public:
-    char pad_484[0x7e4 - 0x484];
     TPanel* text_7e4;        // +0x7E4 full-screen text
     TPanel* ok_btn_7e8;        // +0x7E8 OK button
     TPanel* x_btn_7ec;        // +0x7EC hidden-frame button (id 0x3EA)

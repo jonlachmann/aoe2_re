@@ -37,7 +37,7 @@ struct T501EB0Node {
 // vtable 0x625DA4 (was C_vt625DA4)
 class TRIBE_Screen_Multimedia : public TEasy_Panel {
 public:
-    char pad_484[0x7e8 - 0x484];
+    char pad_7e4[0x7e8 - 0x7e4];
     char name_7e8[0xaf4 - 0x7e8]; // +0x7E8 sequence file name
     unsigned start_time_af4;           // +0xAF4 elapsed / start time
     unsigned elapsed_af8;           // +0xAF8 elapsed time

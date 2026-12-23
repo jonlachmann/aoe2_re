@@ -12,7 +12,6 @@
 // vtable 0x62615C (was C_vt62615C)
 class TRIBE_Screen_Save_Game : public TEasy_Panel {
 public:
-    char pad_484[0x7e4 - 0x484];
     TPanel* title_7e4;        // +0x7E4
     TPanel* name_edit_7e8;        // +0x7E8
     TListPanel* list_7ec;          // +0x7EC file list

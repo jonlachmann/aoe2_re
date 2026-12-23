@@ -242,11 +242,7 @@ class S4A2060;
 // vtable 0x620090 (was C_TribeTechHelpScreen)
 class TribeTechHelpScreen : public TEasy_Panel {
 public:
-    char pad_484_2[0xC];
-    void *f_490;  // +0x490
-    char pad_494_2[0x4];
-    int f_498;  // +0x498
-    char pad_49C[0x35C];
+    char pad_7e4[0x7f8 - 0x7e4];
     int colCount_7f8;             // +0x7F8
     TTechCol* cols_7fc;           // +0x7FC
     int rowCount_800;             // +0x800

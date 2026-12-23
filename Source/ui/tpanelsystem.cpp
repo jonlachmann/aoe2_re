@@ -157,8 +157,8 @@ public:
 // Folded 0x5BE8D0 setter of +0x04. Under VC6 the bodies only have to stay out of line at
 // the call sites (a plain store would be inlined); natively they store the class's own member.
 #ifdef MATCHED_NATIVE
-void T49F650Key::SetIndex_5BE8D0(PTRINT index) { *(int*)&((TPanel*)this)->prev_panel_04 = index; }
-void T49FB00Obj::SetIndex_5BE8D0(PTRINT index) { *(int*)&((TPanel*)this)->prev_panel_04 = index; }
+void T49F650Key::SetIndex_5BE8D0(PTRINT index) { ((TPanel*)this)->prev_panel_04 = (TPanel*)index; }
+void T49FB00Obj::SetIndex_5BE8D0(PTRINT index) { ((TPanel*)this)->prev_panel_04 = (TPanel*)index; }
 void TPanelSystem::SetCapturePanel_5BE8D0(PTRINT index) { capturePanel_04 = index; }
 #else
 void T49F650Key::SetIndex_5BE8D0(PTRINT index)

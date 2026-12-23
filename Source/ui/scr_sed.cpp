@@ -6412,60 +6412,60 @@ void TRIBE_Screen_Sed::Layout_511830()
     if (!panel_908)
         return;
     for (i = 0; i < 5; i++)
-        buttons_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 0 ? 0 : (PTRINT)buttons_918[i - 1], 0, 0, 0);
+        buttons_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 0 ? 0 : buttons_918[i - 1], 0, 0, 0);
     for (i = 5; i < 10; i++)
-        buttons_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 5 ? 0 : (PTRINT)buttons_918[i - 1], (PTRINT)buttons_918[i - 5], 0, 0);
+        buttons_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 5 ? 0 : buttons_918[i - 1], buttons_918[i - 5], 0, 0);
     button_940->SetPositioning_18(9, 2, 5, 3, 3, 58, 58, 20, 40, 0, 0, 0, 0);
     button_944->SetPositioning_18(10, 5, 5, 5, 5, 20, 20, 20, 20, 0, 0, 0, 0);
     panel_90c->SetPositioning_18(10, 0, 2, 0, 2, 230, 230, 135, 135, 0, 0, 0, 0);
-    ctl_parent_914->SetPositioning_18(8, 2, 2, 2, 2, 0, 0, 150, 150, 0, 0, (PTRINT)panel_90c, 0);
-    field_b14[0]->SetPositioning_18(8, 1, 1, 0, 1, 113, 113, 23, 23, 0, 0, 0, (PTRINT)field_b14[2]);
-    field_b14[1]->SetPositioning_18(8, 1, 1, 1, 2, 114, 114, 23, 23, (PTRINT)field_b14[0], 0, 0, (PTRINT)field_b14[2]);
-    field_b14[2]->SetPositioning_18(8, 1, 0, 0, 1, 113, 113, 23, 23, 0, (PTRINT)field_b14[0], 0, (PTRINT)ctl_parent_914);
-    field_b14[3]->SetPositioning_18(8, 1, 0, 1, 2, 114, 114, 23, 23, (PTRINT)field_b14[2], (PTRINT)field_b14[0], 0, (PTRINT)ctl_parent_914);
-    button_d88->SetPositioning_18(8, 1, 0, 1, 3, 225, 225, 22, 22, 0, 0, 0, (PTRINT)ctl_parent_914);
-    button_d80->SetPositioning_18(8, 1, 0, 0, 1, 112, 112, 22, 22, 0, 0, 0, (PTRINT)button_d88);
-    button_d84->SetPositioning_18(8, 1, 0, 0, 1, 112, 112, 22, 22, (PTRINT)button_d80, 0, 0, (PTRINT)button_d88);
+    ctl_parent_914->SetPositioning_18(8, 2, 2, 2, 2, 0, 0, 150, 150, 0, 0, panel_90c, 0);
+    field_b14[0]->SetPositioning_18(8, 1, 1, 0, 1, 113, 113, 23, 23, 0, 0, 0, field_b14[2]);
+    field_b14[1]->SetPositioning_18(8, 1, 1, 1, 2, 114, 114, 23, 23, field_b14[0], 0, 0, field_b14[2]);
+    field_b14[2]->SetPositioning_18(8, 1, 0, 0, 1, 113, 113, 23, 23, 0, field_b14[0], 0, ctl_parent_914);
+    field_b14[3]->SetPositioning_18(8, 1, 0, 1, 2, 114, 114, 23, 23, field_b14[2], field_b14[0], 0, ctl_parent_914);
+    button_d88->SetPositioning_18(8, 1, 0, 1, 3, 225, 225, 22, 22, 0, 0, 0, ctl_parent_914);
+    button_d80->SetPositioning_18(8, 1, 0, 0, 1, 112, 112, 22, 22, 0, 0, 0, button_d88);
+    button_d84->SetPositioning_18(8, 1, 0, 0, 1, 112, 112, 22, 22, button_d80, 0, 0, button_d88);
     below = 0;
     if (tab_8d8 == 4) {
-        list_ad0->SetPositioning_18(7, 0, 6, 0, 0, 250, 250, 0, 0, 0, (PTRINT)button_940, 0, (PTRINT)field_b14[0]);
+        list_ad0->SetPositioning_18(7, 0, 6, 0, 0, 250, 250, 0, 0, 0, button_940, 0, field_b14[0]);
         below = list_ad0;
         vis = ((S4BCE50*)below)->GetVisibleLines_4BCE50();
         if (list_ad0->GetLineCount_4BCE40() > vis) {
-            list_ad0->SetPositioning_18(7, 0, 6, 0, 1, 230, 230, 0, 0, 0, (PTRINT)button_940, 0, (PTRINT)field_b14[0]);
-            panel_ad4->SetPositioning_18(7, 1, 1, 1, 0, 20, 20, 0, 0, (PTRINT)list_ad0, (PTRINT)button_940, 0, (PTRINT)field_b14[0]);
+            list_ad0->SetPositioning_18(7, 0, 6, 0, 1, 230, 230, 0, 0, 0, button_940, 0, field_b14[0]);
+            panel_ad4->SetPositioning_18(7, 1, 1, 1, 0, 20, 20, 0, 0, list_ad0, button_940, 0, field_b14[0]);
             below = panel_ad4;
         }
     } else if (tab_8d8 == 10) {
         h = GetHeight_5C05A0() - 190;
-        panel_d54->SetPositioning_18(7, 0, 10, 2, 0, 225, 225, 22, 22, 0, (PTRINT)button_940, 0, 0);
+        panel_d54->SetPositioning_18(7, 0, 10, 2, 0, 225, 225, 22, 22, 0, button_940, 0, 0);
         below = panel_d54;
-        list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, (h - 66) / 3, 0, (PTRINT)below, 0, 0);
+        list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, (h - 66) / 3, 0, below, 0, 0);
         half = list_d4c->GetHeight_5C05A0();
-        button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, (PTRINT)list_d4c, (PTRINT)panel_d54, 0, (PTRINT)button_d68);
-        button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half / 2, half / 2, (PTRINT)list_d4c, (PTRINT)button_d64, 0, (PTRINT)button_d5c);
+        button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, list_d4c, panel_d54, 0, button_d68);
+        button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half / 2, half / 2, list_d4c, button_d64, 0, button_d5c);
         if (list_d4c->GetLineCount_4BCE40() > ((S4BCE50*)list_d4c)->GetVisibleLines_4BCE50()) {
-            list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, (h - 66) / 3, 0, (PTRINT)panel_d54, 0, 0);
-            panel_d50->SetPositioning_18(7, 1, 0, 1, 0, 20, 20, 100, (h - 66) / 3, (PTRINT)list_d4c, (PTRINT)panel_d54, 0, 0);
-            button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, (PTRINT)panel_d50, (PTRINT)panel_d54, 0, (PTRINT)button_d68);
-            button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half / 2, half / 2, (PTRINT)panel_d50, (PTRINT)button_d64, 0, (PTRINT)button_d5c);
+            list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, (h - 66) / 3, 0, panel_d54, 0, 0);
+            panel_d50->SetPositioning_18(7, 1, 0, 1, 0, 20, 20, 100, (h - 66) / 3, list_d4c, panel_d54, 0, 0);
+            button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, panel_d50, panel_d54, 0, button_d68);
+            button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half / 2, half / 2, panel_d50, button_d64, 0, button_d5c);
         }
-        button_d58->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, 0, (PTRINT)list_d4c, 0, 0);
-        button_d5c->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, (PTRINT)button_d58, (PTRINT)list_d4c, 0, 0);
-        button_d60->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, (PTRINT)button_d5c, (PTRINT)list_d4c, 0, 0);
-        panel_d74->SetPositioning_18(7, 0, 5, 0, 0, 225, 225, 22, 22, 0, (PTRINT)button_d58, 0, 0);
-        list_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (PTRINT)panel_d74, 0, (PTRINT)button_d80);
+        button_d58->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, 0, list_d4c, 0, 0);
+        button_d5c->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, button_d58, list_d4c, 0, 0);
+        button_d60->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, button_d5c, list_d4c, 0, 0);
+        panel_d74->SetPositioning_18(7, 0, 5, 0, 0, 225, 225, 22, 22, 0, button_d58, 0, 0);
+        list_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, panel_d74, 0, button_d80);
         int half2 = list_d6c->GetHeight_5C05A0();
-        button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, (PTRINT)list_d6c, (PTRINT)panel_d74, 0, (PTRINT)button_d7c);
-        button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half2 / 2, half2 / 2, (PTRINT)list_d6c, (PTRINT)button_d78, 0, (PTRINT)button_d80);
+        button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, list_d6c, panel_d74, 0, button_d7c);
+        button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half2 / 2, half2 / 2, list_d6c, button_d78, 0, button_d80);
         if (list_d6c->GetLineCount_4BCE40() > ((S4BCE50*)list_d6c)->GetVisibleLines_4BCE50()) {
-            list_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (PTRINT)panel_d74, 0, (PTRINT)button_d80);
-            panel_d70->SetPositioning_18(7, 1, 0, 1, 1, 20, 20, 100, h, (PTRINT)list_d6c, (PTRINT)panel_d74, 0, (PTRINT)button_d80);
-            button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, (PTRINT)panel_d70, (PTRINT)panel_d74, 0, (PTRINT)button_d7c);
-            button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half2 / 2, half2 / 2, (PTRINT)panel_d70, (PTRINT)button_d78, 0, (PTRINT)button_d80);
+            list_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, panel_d74, 0, button_d80);
+            panel_d70->SetPositioning_18(7, 1, 0, 1, 1, 20, 20, 100, h, list_d6c, panel_d74, 0, button_d80);
+            button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, panel_d70, panel_d74, 0, button_d7c);
+            button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half2 / 2, half2 / 2, panel_d70, button_d78, 0, button_d80);
         }
     }
-    panel_908->SetPositioning_18(7, 1, 6, 0, 3, 0, 0, 0, 0, (PTRINT)below, (PTRINT)button_940, 0, (PTRINT)ctl_parent_914);
+    panel_908->SetPositioning_18(7, 1, 6, 0, 3, 0, 0, 0, 0, below, button_940, 0, ctl_parent_914);
     panel_908->SetRedraw_20(2);
     help_text_910->SetPositioning_18(8, 4, 4, 4, 4, 0, 0, 50, 50, 0, 0, 0, 0);
     panel_960->SetFixedPos_1C(4, 4, 120, 22);

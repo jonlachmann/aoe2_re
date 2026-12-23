@@ -11,7 +11,6 @@ class TButtonPanel;
 // vtable 0x625C48 (was C_vt625C48)
 class TRIBE_Screen_MP_Save_Game : public TEasy_Panel {
 public:
-    char pad_484[0x7e4 - 0x484];
     TPanel* title_7e4;        // +0x7E4 title
     TPanel* name_edit_7e8;        // +0x7E8 name edit
     TListPanel* game_list_7ec;         // +0x7EC saved game list

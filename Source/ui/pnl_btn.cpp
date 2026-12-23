@@ -1147,7 +1147,7 @@ int TButtonPanel::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
     case 0x28:
         if (alt == 0 && ctrl == 0 && tab_stop_74 != 0 && parent_40 != 0)
         {
-            next = (TPanel*)tab_next_64;
+            next = tab_next_64;
             if (next != 0)
                 parent_40->SetCurrChild_4A1DD0(next);
         }
@@ -1155,7 +1155,7 @@ int TButtonPanel::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
     case 0x26:
         if (alt == 0 && ctrl == 0 && tab_stop_74 != 0 && parent_40 != 0)
         {
-            next = (TPanel*)tab_prev_60;
+            next = tab_prev_60;
             if (next != 0)
                 parent_40->SetCurrChild_4A1DD0(next);
         }

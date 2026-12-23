@@ -4,16 +4,15 @@
 #pragma once
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 
 // vtable 0x62AC80 (was C_vt62AC80)
-class TRIBE_Dialog_Objective : public TEasy_Panel {
+class TRIBE_Dialog_Objective : public TDialogPanel {
 public:
     TRIBE_Dialog_Objective* D_58EE40(int flags);   // 0x58EE40 scalar deleting dtor (slot 0)
     int Input_58F200(int a1, unsigned a2, unsigned a3, int a4);   // slot +0x48
     int Action_58F080(TPanel* p, int a2, int a3, int a4);    // slot: panel action
     void M_58EF30(int mode);
-    char pad_484[0x800 - 0x484];
     TPanel* p_800;            // +0x800 title text
     TPanel* p_804;            // +0x804 list
     TPanel* p_808;            // +0x808

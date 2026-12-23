@@ -193,9 +193,6 @@ public:
     virtual int Launch_4F8710();              // +0x16C launch (0x4F8000 returns its result)
     virtual void UpdateControls_4FE3B0(int a1);       // +0x170
 
-    char pad_484_2[0xC];
-    void *f_490;  // +0x490
-    char pad_494[0x350];
     int music_pending_7e4;                // +0x7E4 music pending (0x4F6C50)
     TPanel* notify_who_7e8;        // +0x7E8 deferred notify: who
     int notify_code_7ec;                // +0x7EC deferred notify: code

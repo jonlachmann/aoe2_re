@@ -46,7 +46,7 @@ public:
     virtual void SetPosSize_0C(int x, int y, int w, int h);                // +0x0C set position/size
     virtual void SetColor_10(unsigned char a1);
     virtual void SetActive_14(int active);                                // +0x14 set active (0x4A07A0)
-    virtual void SetPositioning_18(int z0, int a1, PTRINT a2, int z1, int z2, int a3, int a3b, int a4, int a4b, PTRINT z3, PTRINT z4, PTRINT z5, PTRINT z6);
+    virtual void SetPositioning_18(int z0, int a1, PTRINT a2, int z1, int z2, int a3, int a3b, int a4, int a4b, TPanel* left, TPanel* top, TPanel* right, TPanel* bottom);
     virtual void SetFixedPos_1C(int a1, PTRINT a2, int a3, int a4);           // +0x1C (0x4A0890)
     virtual int SetRedraw_20(int v);                                      // +0x20 set redraw
     virtual void RedrawOverlaps_24(TPanel* item, TPanel* skip, int arg); // +0x24 (0x4A0920)
@@ -102,70 +102,7 @@ public:
     virtual void slot_59();
     virtual void QueryPoint_F0();
 
-    PTRINT prev_panel_04;                 // +0x04
-    int prev_modal_08;                 // +0x08
-    int x_0c;                 // +0x0C x
-    int y_10;                 // +0x10 y
-    int width_14;                 // +0x14 width
-    int height_18;                 // +0x18 height
-    char* name_1c;                 // +0x1C name pointer set by 0x4A2070
-    TDrawArea* render_area_20;        // +0x20 draw area
-    int clip_rect_24[4];              // +0x24 panel rect, swapped by 0x4A0AB0
-    int position_mode_34;                 // +0x34
-    int need_redraw_38;                 // +0x38 redraw state (2 = full)
-    TPanel* curr_child_3c;               // +0x3C suspended by 0x4A1EA0
-    TPanel* parent_40;         // +0x40 parent panel
-    PTRINT left_border_44;                 // +0x44
-    PTRINT top_border_48;                 // +0x48
-    PTRINT right_border_4c;                 // +0x4C
-    PTRINT bottom_border_50;                 // +0x50
-    T4A2280Node* node_54;        // +0x54 own node in the parent chain
-    T4A2280Node* first_child_58;        // +0x58 child chain head
-    T4A2280Node* last_child_5c;        // +0x5C child chain tail
-    PTRINT tab_prev_60;                 // +0x60
-    PTRINT tab_next_64;                 // +0x64
-    int mouse_captured_68;                 // +0x68
-    int active_6c;                 // +0x6C active
-    int visible_70;                 // +0x70 visible
-    int tab_stop_74;                 // +0x74
-    int have_focus_78;                 // +0x78
-    int overlap_children_7c;                 // +0x7C
-    int handle_mouse_80;                 // +0x80 mouse enable
-    int just_drawn_84;                 // +0x84
-    int active_88;                 // +0x88 active
-    PTRINT clip_rgn_8c;                 // +0x8C clip region
-    int rect_l_90;                 // +0x90
-    int rect_t_94;                 // +0x94
-    int rect_r_98;                 // +0x98
-    int rect_b_9c;                 // +0x9C
-    int field_a0;                 // +0xA0
-    int field_a4;                 // +0xA4
-    int field_a8;                 // +0xA8
-    int field_ac;                 // +0xAC
-    int field_b0;                 // +0xB0
-    int field_b4;                 // +0xB4
-    int field_b8;                 // +0xB8
-    int field_bc;                 // +0xBC
-    int hold_interval_c0;                 // +0xC0 hold threshold (default 0xFA)
-    int move_tolerance_c4;                 // +0xC4 double-click distance
-    int down_x_c8;                 // +0xC8 mouse-down x
-    int down_y_cc;                 // +0xCC mouse-down y
-    int down_ctrl_d0;                 // +0xD0 mouse-down ctrl
-    int down_shift_d4;                 // +0xD4 mouse-down shift
-    int down_time_d8;                 // +0xD8 mouse-down time
-    int error_dc;                 // +0xDC error flag
-    int z_order_e0;                 // +0xE0 child overlap/z priority (0x4A0920, 0x4A1EA0)
-    int field_e4;                 // +0xE4
-    int help_string_e8;                 // +0xE8 (default -1)
-    int help_page_ec;                 // +0xEC (default -1)
-    unsigned char mouse_action_f0;       // +0xF0 mouse state
-    unsigned char down_button_f1;       // +0xF1 mouse-down button
-    unsigned char panel_type_f2;       // +0xF2 panel kind
-    unsigned char color_f3;       // +0xF3 background colour
-    unsigned char fill_bg_f4;       // +0xF4
-    unsigned char clip_to_parent_f5;       // +0xF5
-    unsigned char draw_rect2_f6;       // +0xF6
-    unsigned char need_restore_f7;       // +0xF7 cleared by 0x4A0C60
+#include "ui/tpanel_fields.inc"
     // sizeof == 0xF8
 
     void Hook_4A0270();           // the base ctor 0x4A0270 called as a plain method
@@ -176,7 +113,7 @@ public:
     void SetColor_4A0780(unsigned char v);
     void SetActive_4A07A0(int v);
     void SetPositioning_4A07E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                  int a8, int a9, int a10, int a11, int a12, int a13);
+                      int a8, int a9, TPanel* left, TPanel* top, TPanel* right, TPanel* bottom);
     void SetFixedPos_4A0890(int a1, int a2, int a3, int a4);
     void Hook_4A08C0(int a1);     // slot 8 body (set redraw)
     void RedrawOverlaps_4A0920(TPanel* item, TPanel* skip, int arg);
@@ -211,7 +148,7 @@ public:
     int Clamp_4A1D80(int* x, int* y);       // 0x4A1D80 clamp inside the +0x24 rect
     void SetCurrChild_4A1DD0(TPanel* child);
     void SetChildOrder_4A1EA0(TPanel* child, unsigned char mode, short pos);
-    void SetTabLinks_4A2040(PTRINT a, PTRINT b);
+    void SetTabLinks_4A2040(TPanel* a, TPanel* b);
     void SetName_4A2070(char* a1);
     int Hook_4A2140(int a1, void* a2, int a3); // string lookup, unresolved callee at 0x4A2140
     char* GetString_4A2180(int id);
@@ -230,70 +167,8 @@ public:
 
 class C_vt621F6C_4A0270 {
 public:
-    int field_00;                  // +0x00 vtable word (raw, no virtual decl)
-    int prev_panel_04;                  // +0x04
-    int prev_modal_08;                  // +0x08
-    int x_0c;                  // +0x0C
-    int y_10;                  // +0x10
-    int width_14;                  // +0x14
-    int height_18;                  // +0x18
-    int name_1c;                  // +0x1C
-    int render_area_20;                  // +0x20
-    char pad_24[0x34 - 0x24];
-    int position_mode_34;                  // +0x34
-    int need_redraw_38;                  // +0x38 default 2
-    TPanel* curr_child_3c;                // +0x3C
-    int parent_40;                  // +0x40
-    int left_border_44;                  // +0x44
-    int top_border_48;                  // +0x48
-    int right_border_4c;                  // +0x4C
-    int bottom_border_50;                  // +0x50
-    int node_54;                  // +0x54
-    int first_child_58;                  // +0x58
-    int last_child_5c;                  // +0x5C
-    int tab_prev_60;                  // +0x60
-    int tab_next_64;                  // +0x64
-    int mouse_captured_68;                  // +0x68
-    int active_6c;                  // +0x6C default 1
-    int visible_70;                  // +0x70
-    int tab_stop_74;                  // +0x74
-    int have_focus_78;                  // +0x78
-    int overlap_children_7c;                  // +0x7C default 1
-    int handle_mouse_80;                  // +0x80 default 1
-    char pad_84[0x88 - 0x84];
-    int active_88;                  // +0x88 default 1
-    int clip_rgn_8c;                  // +0x8C
-    int rect_l_90;                  // +0x90
-    int rect_t_94;                  // +0x94
-    int rect_r_98;                  // +0x98
-    int rect_b_9c;                  // +0x9C
-    int field_a0;                  // +0xA0
-    int field_a4;                  // +0xA4
-    int field_a8;                  // +0xA8
-    int field_ac;                  // +0xAC
-    int field_b0;                  // +0xB0
-    int field_b4;                  // +0xB4
-    int field_b8;                  // +0xB8
-    int field_bc;                  // +0xBC
-    int hold_interval_c0;                  // +0xC0 default 0xFA
-    int move_tolerance_c4;                  // +0xC4
-    int down_x_c8;                  // +0xC8
-    int down_y_cc;                  // +0xCC
-    int down_ctrl_d0;                  // +0xD0
-    int down_shift_d4;                  // +0xD4
-    int down_time_d8;                  // +0xD8
-    int error_dc;                  // +0xDC
-    int z_order_e0;                  // +0xE0
-    int field_e4;                  // +0xE4
-    int help_string_e8;                  // +0xE8 default -1
-    int help_page_ec;                  // +0xEC default -1
-    unsigned char mouse_action_f0;        // +0xF0
-    unsigned char down_button_f1;        // +0xF1
-    unsigned char panel_type_f2;        // +0xF2
-    unsigned char color_f3;        // +0xF3
-    unsigned char fill_bg_f4;        // +0xF4
-    unsigned char clip_to_parent_f5;        // +0xF5
-    unsigned char draw_rect2_f6;        // +0xF6
+    PTRINT field_00;               // +0x00 vtable word (raw, no virtual decl)
+#include "ui/tpanel_fields.inc"
 
     C_vt621F6C_4A0270();
 };
@@ -369,71 +244,8 @@ public:
 // that this ctor initializes, and the a1 name passed to M_4A2070.
 class C_vt621F6C_4A00E0 {
 public:
-    int field_00;                  // +0x00 vtable word (raw, no virtual decl)
-    PTRINT prev_panel_04;
-    int prev_modal_08;
-    int x_0c;
-    int y_10;
-    int width_14;
-    int height_18;
-    PTRINT name_1c;                  // name buffer pointer checked at the end
-    PTRINT render_area_20;
-    char pad_24[0x34 - 0x24];
-    int position_mode_34;
-    int need_redraw_38;                  // default 2
-    PTRINT curr_child_3c;
-    PTRINT parent_40;
-    PTRINT left_border_44;
-    PTRINT top_border_48;
-    PTRINT right_border_4c;
-    PTRINT bottom_border_50;
-    PTRINT node_54;
-    PTRINT first_child_58;
-    PTRINT last_child_5c;
-    PTRINT tab_prev_60;
-    PTRINT tab_next_64;
-    int mouse_captured_68;
-    int active_6c;                  // default 1
-    int visible_70;
-    int tab_stop_74;
-    int have_focus_78;
-    int overlap_children_7c;                  // default 1
-    int handle_mouse_80;                  // default 1
-    int just_drawn_84;
-    int active_88;                  // default 1
-    PTRINT clip_rgn_8c;
-    int rect_l_90;
-    int rect_t_94;
-    int rect_r_98;
-    int rect_b_9c;
-    int field_a0;
-    int field_a4;
-    int field_a8;
-    int field_ac;
-    int field_b0;
-    int field_b4;
-    int field_b8;
-    int field_bc;
-    int hold_interval_c0;                  // default 0xFA
-    int move_tolerance_c4;
-    int down_x_c8;
-    int down_y_cc;
-    int down_ctrl_d0;
-    int down_shift_d4;
-    int down_time_d8;
-    int error_dc;
-    int z_order_e0;
-    int field_e4;
-    int help_string_e8;                  // default -1
-    int help_page_ec;                  // default -1
-    unsigned char mouse_action_f0;
-    unsigned char down_button_f1;
-    unsigned char panel_type_f2;
-    unsigned char color_f3;
-    unsigned char fill_bg_f4;
-    unsigned char clip_to_parent_f5;
-    unsigned char draw_rect2_f6;
-    unsigned char need_restore_f7;
+    PTRINT field_00;               // +0x00 vtable word (raw, no virtual decl)
+#include "ui/tpanel_fields.inc"
 
     C_vt621F6C_4A00E0(char* a1);
     ~C_vt621F6C_4A00E0();          // declared so derived ctors emit base-unwind EH
@@ -445,8 +257,13 @@ public:
 // +0 and runs the 0x4A2AC0 setup. The reconstruction class is non-virtual so the
 // vtable install stays a literal store, and carries the ctor address for the
 // VC6 constructor mangling.
+class TShape;
+class T4A2F90Shape;
+class T4A3A50Shape;
 class C_vt622060_4A2370 : public C_vt621F6C_4A00E0 {
 public:
+#include "ui/teasy_panel_fields.inc"
+
     C_vt622060_4A2370(char* a1);
 };
 

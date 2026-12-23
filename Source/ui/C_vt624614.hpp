@@ -10,7 +10,6 @@
 class TRIBE_Screen_Credits : public TEasy_Panel {
 public:
     TRIBE_Screen_Credits();                 // 0x4D6120
-    char pad_484[0x7e4 - 0x484];
     TPanel* credits_7e4;        // +0x7E4 credits list (TRIBE_Panel_Credits)
     int field_7e8;                // +0x7E8
     int field_7ec;                // +0x7EC

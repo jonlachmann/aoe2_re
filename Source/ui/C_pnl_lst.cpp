@@ -996,7 +996,7 @@ PTRINT TDropDownPanel::M_4B27A0()
 MATCH_FUNC(0x4B27C0)
 void TDropDownPanel::SetTabLinks_4B27C0(TPanel* prev, TPanel* next)
 {
-    SetTabLinks_4A2040((PTRINT)prev, (PTRINT)next);
+    SetTabLinks_4A2040(prev, next);
     if (text_f8 != 0)
         text_f8->SetTabLinks_D4(0, 0);
 }

@@ -10,7 +10,6 @@
 // vtable 0x6225E0 (was C_vt6225E0)
 class TDialogPanel : public TEasy_Panel {
 public:
-    char pad_484[0x7e4 - 0x484];
     int field_7e4;                // +0x7E4
     TPanel* prev_focus_7e8;        // +0x7E8 panel focused before this screen
     TPanel* owner_7ec;        // +0x7EC owner panel the screen is centred on

@@ -4,7 +4,7 @@
 #pragma once
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 #include "ui/C_pnl_btn.hpp"
 
 class TRIBE_Screen_Sed;
@@ -12,9 +12,8 @@ class TRIBE_Screen_Sed;
 // The scenario editor's "Scenario Menu Dialog" (ctor 0x44D1B0): seven
 // buttons; it also owns the "Open Dialog" / "New Dialog" popups.
 // vtable 0x61FB64 (was C_vt61FB64)
-class TRIBE_Dialog_Scenario_Menu : public TEasy_Panel {
+class TRIBE_Dialog_Scenario_Menu : public TDialogPanel {
 public:
-    char pad_484[0x800 - 0x484];
     TRIBE_Screen_Sed* editor_800;        // +0x800 scenario editor screen
     void* field_804;              // +0x804
     TButtonPanel* buttons_808[7];    // +0x808

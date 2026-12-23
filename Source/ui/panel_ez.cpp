@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x4A68A0, 0x4A68C0.
 
 // ---- from Source/ui/C_vt621F6C.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt621F6C.hpp"
 #include "crt/crt_callees.hpp"
@@ -12,7 +13,6 @@
 #include "C_cluster_49F630.hpp"
 #include "C_cluster_4A3BB0.hpp"
 #include "ui/S4AGetBulk.hpp"
-#include "ui/S4ASetBulk.hpp"
 
 // 0x4A0250 — panel base deleting dtor: dtor 0x4A03B0, free when flags & 1.
 
@@ -324,26 +324,7 @@ public:
     char* Get_4A2060();
 };
 
-// Layout/vtables used by 0x4A6570: the +0x498 hot-spot panels (slot +0xCC hit
-// test), their +0x5B0 help-string ids and +0x6C8 sound ids, the +0x490 help
-// panel (+0x14 show, +0xFC set text, +0x104 set string id, +0x6C visible).
-class T4A6570Spot {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
-    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
-    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
-    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
-    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
-    virtual void s48(); virtual void s49(); virtual void s50();
-    virtual int HitTest_CC(int x, int y);   // +0xCC
-};
+// The text slots 0x4A6570 calls on the +0x490 help panel (+0xFC set text, +0x104 set string id).
 class T4A6570Help {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -369,16 +350,6 @@ public:
     virtual void SetStringId_104(int id, int a2, int a3);  // +0x104
     char pad_04[0x6c - 4];
     int field_6c;                 // +0x6C
-};
-struct T4A6570Self {
-    char pad_00[0x48c];
-    int field_48c;                // +0x48C keep help visible
-    T4A6570Help* field_490;       // +0x490 help panel
-    int field_494;                // +0x494 hot-spot count
-    T4A6570Spot* field_498[(0x5b0 - 0x498) / 4];  // +0x498
-    int field_5b0[(0x6c8 - 0x5b0) / 4];           // +0x5B0 help string ids
-    int field_6c8[(0x7e0 - 0x6c8) / 4];           // +0x6C8 sound ids
-    T4A6570Spot* field_7e0;       // +0x7E0 current hot spot
 };
 
 // pnl_txt setter view (bodies 0x4BBA00..0x4BBAC0 in ui/C_pnl_txt.cpp), kept
@@ -814,7 +785,7 @@ MATCH_FUNC(0x4A2370)
 C_vt622060_4A2370::C_vt622060_4A2370(char* a1)
     : C_vt621F6C_4A00E0(a1)
 {
-    this->field_00 = 0x622060;
+    SET_VTABLE(this, 622060);
     ((TEasy_Panel*)this)->Init_4A2AC0();
 }
 
@@ -855,7 +826,7 @@ int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
     char* buf;
     T4A23E0Parent* parent = (T4A23E0Parent*)a1;
 
-    *(int*)((char*)this + 0x484) = a10;
+    info_arg_484 = a10;
     mustFree = -1;
     SetBackground_4A33C0(a3, a4);
     if (a5 != 0)
@@ -1036,13 +1007,13 @@ void TEasy_Panel::Init_4A2AC0()
     this->field_474 = 0;
     this->edit_color_478 = 0;
     this->edit_color2_47C = 0;
-    *(int*)((char*)this + 0x464) = 0;
+    shade_id_464 = 0;
     this->bg_shape_480 = 0;
-    *(int*)((char*)this + 0x488) = 0;
-    *(int*)((char*)this + 0x490) = 0;
-    *(int*)((char*)this + 0x494) = 0;
-    *(int*)((char*)this + 0x7e0) = 0;
-    *(int*)((char*)this + 0x48c) = 0;
+    saved_hot_rect_488 = 0;
+    help_panel_490 = 0;
+    help_count_494 = 0;
+    help_current_7e0 = 0;
+    f_48c = 0;
 }
 
 MATCH_FUNC(0x4A2C00)
@@ -1434,13 +1405,13 @@ int TEasy_Panel::M_4A3760(char* String1, int Delimiter)
         return 1;
     PTRINT v = ((TPanelSystem*)0x66ea48)->GetPalette_49FB60(String1, Delimiter, 1);
     this->palette_210 = v;
-    if (v != 0 && *(int*)((char*)this + 0x464) > 0)
+    if (v != 0 && shade_id_464 > 0)
     {
         if (g_iat_GetPaletteEntries_61C05C((void*)v, 0, 0x100, pPalEntries) != 0)
         {
             T4233E0_4233E0* obj =
                 new T4233E0_4233E0(((PTRINT)this->render_area_20),
-                                   *(int*)((char*)this + 0x464), 0,
+                                   shade_id_464, 0,
                                    (char*)pPalEntries);
             *(void**)&this->bg_remap_460 = obj;
         }
@@ -2519,7 +2490,7 @@ void TEasy_Panel::BusyOn_4A61E0()
     *((unsigned char*)this + 0x470) = 1;
     g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f8b));
     g_game_6645c4->SetCursor_41FAA0(6);
-    *(int*)((char*)this + 0x488) = g_game_6645c4->mousePtr_1E8->GetHotRect_48A860();
+    saved_hot_rect_488 = g_game_6645c4->mousePtr_1E8->GetHotRect_48A860();
     g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(0);
 }
 #endif
@@ -2531,7 +2502,7 @@ void TEasy_Panel::BusyOff_4A6240()
     *((unsigned char*)this + 0x470) = 0;
     g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f00));
     g_game_6645c4->SetCursor_41FAA0(0);
-    g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(*(int*)((char*)this + 0x488));
+    g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(saved_hot_rect_488);
 }
 #endif
 
@@ -2552,7 +2523,7 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
         g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f00));
         g_game_6645c4->SetCursor_41FAA0(0);
         (*(T4A62901E8**)((char*)g_game_6645c4 + 0x1e8))
-            ->SetInt_48A850(*(int*)((char*)this + 0x488));
+            ->SetInt_48A850(saved_hot_rect_488);
         if (a1 == 1) {
             if (this->HelpAt_DC(&p, &n, a2, a3))
                 M_4A6160((PTRINT)this->name_1c, buf, n, a2, a3);
@@ -2591,32 +2562,31 @@ int TEasy_Panel::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
 MATCH_FUNC(0x4A64F0)
 void TEasy_Panel::Set_4A64F0()
 {
-    *(int*)((char*)this + 0x494) = 0x0;
+    help_count_494 = 0;
 }
 
 MATCH_FUNC(0x4A6500)
-void S4ASetBulk::SetInt_4A6500(int v)
+void TEasy_Panel::SetHelpPanel_4A6500(TPanel* p)
 {
-    *(int*)((char*)this + 0x490) = v;
+    help_panel_490 = p;
 }
 
 MATCH_FUNC(0x4A6510)
-void S4ASetBulk::SetInt_4A6510(int v)
+void TEasy_Panel::SetInt_4A6510(int v)
 {
-    *(int*)((char*)this + 0x48c) = v;
+    f_48c = v;
 }
 
 // 0x4A6520 — append one triple into the three +0x498/+0x5B0/+0x6C8 tables.
 MATCH_FUNC(0x4A6520)
 void TEasy_Panel::SetHelp_4A6520(TPanel* child, int a2, int a3)
 {
-    int& field_494 = *(int*)((char*)this + 0x494);   // next index, cap 0x46
-    if (field_494 == 0x46)
+    if (help_count_494 == 70)
         return;
-    *(TPanel**)((char*)this + field_494 * 4 + 0x498) = child;
-    *(int*)((char*)this + field_494 * 4 + 0x5b0) = a2;
-    *(int*)((char*)this + field_494 * 4 + 0x6c8) = a3;
-    field_494++;
+    help_child_498[help_count_494] = child;
+    help_text_5b0[help_count_494] = a2;
+    help_sound_6c8[help_count_494] = a3;
+    help_count_494++;
 }
 
 // 0x4A6570 — mouse-move (slot +0x74): find the first +0x498 hot spot whose
@@ -2627,30 +2597,29 @@ void TEasy_Panel::SetHelp_4A6520(TPanel* child, int a2, int a3)
 MATCH_FUNC(0x4A6570)
 int TEasy_Panel::M_4A6570(int a1, int a2, int a3, int a4)
 {
-    T4A6570Self* s = (T4A6570Self*)this;
-    if (s->field_494 > 0) {
+    if (help_count_494 > 0) {
         int i;
-        for (i = 0; i < s->field_494; i++) {
-            if (s->field_498[i]->HitTest_CC(a1, a2)) {
-                if (s->field_7e0 && s->field_7e0 == s->field_498[i])
+        for (i = 0; i < help_count_494; i++) {
+            if (help_child_498[i]->Contains_CC(a1, a2)) {
+                if (help_current_7e0 && help_current_7e0 == help_child_498[i])
                     break;
-                s->field_7e0 = s->field_498[i];
-                if (s->field_6c8[i] != -1)
-                    g_game_6645c4->PlaySound_4222C0(s->field_6c8[i], 0, 0);
-                if (s->field_490 && s->field_5b0[i] != -1) {
-                    s->field_490->SetStringId_104(s->field_5b0[i], 0, 0);
-                    if (s->field_490->field_6c == 0)
-                        s->field_490->Show_14(1);
+                help_current_7e0 = help_child_498[i];
+                if (help_sound_6c8[i] != -1)
+                    g_game_6645c4->PlaySound_4222C0(help_sound_6c8[i], 0, 0);
+                if (help_panel_490 && help_text_5b0[i] != -1) {
+                    ((T4A6570Help*)help_panel_490)->SetStringId_104(help_text_5b0[i], 0, 0);
+                    if (help_panel_490->active_6c == 0)
+                        help_panel_490->SetActive_14(1);
                 }
                 break;
             }
         }
-        if (i == s->field_494 && s->field_7e0) {
-            s->field_7e0 = 0;
-            if (s->field_490) {
-                s->field_490->SetText_FC(g_str_empty_662BE0, 0);
-                if (s->field_48c == 0)
-                    s->field_490->Show_14(0);
+        if (i == help_count_494 && help_current_7e0) {
+            help_current_7e0 = 0;
+            if (help_panel_490) {
+                ((T4A6570Help*)help_panel_490)->SetText_FC(g_str_empty_662BE0, 0);
+                if (f_48c == 0)
+                    help_panel_490->SetActive_14(0);
             }
         }
     }

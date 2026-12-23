@@ -9,7 +9,6 @@
 // vtable 0x624100 (was C_vt624100)
 class TRIBE_Screen_Aftermath : public TEasy_Panel {
 public:
-    char pad_484[0x7e4 - 0x484];
     TPanel* title_7e4;        // +0x7E4 title
     TPanel* text_7e8;        // +0x7E8 aftermath text
     TPanel* scrollbar_7ec;        // +0x7EC its scroll bar

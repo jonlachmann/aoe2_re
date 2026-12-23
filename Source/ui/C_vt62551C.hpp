@@ -13,7 +13,6 @@
 // vtable 0x62551C (was C_vt62551C)
 class TRIBE_Screen_Load_MP_Saved_Game : public TEasy_Panel {
 public:
-    char pad_484_2[0x360];
     TPanel *panel_7e4;  // +0x7E4
     TPanel *panel_7e8;  // +0x7E8
     TPanel *panel_7ec;  // +0x7EC

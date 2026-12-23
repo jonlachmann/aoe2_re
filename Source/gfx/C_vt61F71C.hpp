@@ -4,12 +4,11 @@
 #pragma once
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 #include "ui/C_pnl_btn.hpp"
 
-class C_vt61F71C : public TEasy_Panel {
+class C_vt61F71C : public TDialogPanel {
 public:
-    char pad_484[0x800 - 0x484];
     unsigned char button_set_800;      // +0x800 button set (0..4)
     char pad_801[3];
     TPanel* text_804;        // +0x804 message text

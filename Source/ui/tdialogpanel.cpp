@@ -6,6 +6,7 @@
 //   +0x7E4, +0x7E8 (panel focused before this screen), +0x7EC (0x5C07A0
 //   object), +0x7F0/+0x7F4/+0x7F8 (default 11), +0x7FC.
 // Guest-only: the ctor/dtor carry the guest layout (vptr shadow bases).
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -19,10 +20,9 @@
 // 0x6225E0 vtable word. The class name carries the address for the ctor symbol.
 class C_vt6225E0_4B0F30 : public C_vt622060_4A2370 {
 public:
-    char pad_f8[0x7e4 - 0xf8];
     int field_7e4;                // +0x7E4
-    int prev_focus_7e8;                // +0x7E8
-    int owner_7ec;                // +0x7EC
+    TPanel* prev_focus_7e8;                // +0x7E8
+    TPanel* owner_7ec;                // +0x7EC
     int field_7f0;                // +0x7F0
     int field_7f4;                // +0x7F4
     int field_7f8;                // +0x7F8
@@ -41,7 +41,7 @@ C_vt6225E0_4B0F30::C_vt6225E0_4B0F30(char* a1)
     field_7f4 = 11;
     field_7f8 = 11;
     field_7fc = 0;
-    this->field_00 = 0x6225E0;
+    SET_VTABLE(this, 6225E0);
 }
 
 // 0x4B11A0 — destructor body: reinstall the 0x6225E0 vtable, clear the panel

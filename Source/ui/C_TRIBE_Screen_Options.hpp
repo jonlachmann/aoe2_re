@@ -20,7 +20,6 @@ class TRIBE_Screen_Options : public TEasy_Panel {
 public:
     // Own fields (ctor 0x5038A0, dtor 0x503E00); the panel_ez part ends
     // below +0x7E4.
-    char pad_484[0x7e4 - 0x484];
     int mode_7e4;                // +0x7E4 mode (1: return to the 0x64E3BC screen)
     unsigned char waitingForKey_7e8;      // +0x7E8 caret blink enabled
     char pad_7E9[0x3];

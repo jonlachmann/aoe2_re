@@ -10,7 +10,6 @@
 // vtable 0x624E2C (was C_vt624E2C)
 class TRIBE_Screen_History : public TEasy_Panel {
 public:
-    char pad_484[0x7e4 - 0x484];
     TPanel* topic_list_7e4;            // +0x7E4 list
     TPanel* panel_7e8;            // +0x7E8
     TPanel* text_7ec;            // +0x7EC

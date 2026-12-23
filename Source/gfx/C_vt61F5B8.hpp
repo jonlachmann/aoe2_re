@@ -4,15 +4,14 @@
 #pragma once
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 #include "ui/C_pnl_btn.hpp"
 
 // The in-game "Menu Dialog" (screen base 0x6225E0, ctor 0x44BD30): up to
 // eleven 220x30 buttons at +0x800; 0x44C1E0 acts on the pressed button id.
 // vtable 0x61F5B8 (was C_vt61F5B8)
-class TRIBE_Dialog_Menu : public TEasy_Panel {
+class TRIBE_Dialog_Menu : public TDialogPanel {
 public:
-    char pad_484[0x800 - 0x484];
     TButtonPanel* buttons_800[11];   // +0x800
     char pad_82c[0x830 - 0x82c];  // +0x82C: sizeof 0x830 (new(0x830) before the ctor 0x44BD30 in 0x4E36B0)
 

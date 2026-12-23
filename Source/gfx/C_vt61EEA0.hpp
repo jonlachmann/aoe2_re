@@ -5,14 +5,13 @@
 #pragma once
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
 // vtable 0x61EEA0 (was C_vt61EEA0)
-class TRIBE_Dialog_Config : public TEasy_Panel {
+class TRIBE_Dialog_Config : public TDialogPanel {
 public:
-    char pad_484[0x800 - 0x484];
     int from_main_menu_800;                // +0x800 opened from the main menu
     void* title_804;              // +0x804
     void* text_808[4];            // +0x808 game speed label + 3 captions

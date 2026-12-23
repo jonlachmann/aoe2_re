@@ -5,7 +5,7 @@
 #include "ptrint.h"
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_pnl_txt.hpp"
 
@@ -15,11 +15,8 @@ public:
 };
 
 // vtable 0x61F084 (was C_vt61F084)
-class TRIBE_Dialog_Diplomacy : public TEasy_Panel {
+class TRIBE_Dialog_Diplomacy : public TDialogPanel {
 public:
-    char pad_484_2[0xC];
-    void *f_490;  // +0x490
-    char pad_494[0x36C];
     TTextPanel* text_800[11];      // +0x800 title and column labels
     TTextPanel* name_82c[8];       // +0x82C per-player name (player i+1)
     TTextPanel* text_84c[8];       // +0x84C

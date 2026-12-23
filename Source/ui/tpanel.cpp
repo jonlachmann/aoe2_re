@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_cluster_4A2140.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_vt621F6C.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt621F6C.hpp"
 #include "crt/crt_callees.hpp"
@@ -11,7 +12,6 @@
 #include "C_cluster_49F630.hpp"
 #include "C_cluster_4A3BB0.hpp"
 #include "ui/S4AGetBulk.hpp"
-#include "ui/S4ASetBulk.hpp"
 
 // 0x4A0250 — panel base deleting dtor: dtor 0x4A03B0, free when flags & 1.
 class Td4a03b0 {
@@ -737,7 +737,7 @@ C_vt621F6C_4A00E0::C_vt621F6C_4A00E0(char* a1)
     fill_bg_f4 = 0;
     clip_to_parent_f5 = 0;
     draw_rect2_f6 = 0;
-    field_00 = 0x621f6c;
+    SET_VTABLE(this, 621F6C);
     rect_l_90 = 0;
     rect_t_94 = 0;
     rect_r_98 = 0;
@@ -746,7 +746,7 @@ C_vt621F6C_4A00E0::C_vt621F6C_4A00E0(char* a1)
     help_string_e8 = -1;
     help_page_ec = -1;
     need_restore_f7 = 0;
-    if (name_1c != 0 && *(char*)name_1c != 0)
+    if (name_1c != 0 && *name_1c != 0)
         ((TPanelSystem*)0x66ea48)->AddPanel_49F650((T49F650Key*)this, 0, 0);
 }
 
@@ -826,7 +826,7 @@ C_vt621F6C_4A0270::C_vt621F6C_4A0270()
     rect_r_98 = 0;
     rect_b_9c = 0;
     hold_interval_c0 = 0xfa;
-    field_00 = 0x621f6c;
+    SET_VTABLE(this, 621F6C);
     help_string_e8 = -1;
     help_page_ec = -1;
 }
@@ -835,7 +835,7 @@ MATCH_FUNC(0x4A03B0)
 C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
 {
     TPanel* p = (TPanel*)this;
-    field_00 = 0x621f6c;
+    SET_VTABLE(this, 621F6C);
     p->Hook_4A1CD0();
     if (p->name_1c != 0 && g_panel_system_66ea48.HasPanel_49F9C0((T49F650Key*)p) != 0)
         g_panel_system_66ea48.UnlinkPanel_49F6E0((const char*)p->Get_4A2060());
@@ -1061,8 +1061,8 @@ void TPanel::SetActive_4A07A0(int v)
 // zeros), and notify slot +0x20 with 2 when +0x6C is set.
 MATCH_FUNC(0x4A07E0)
 void TPanel::SetPositioning_4A07E0(int a1, int a2, int a3, int a4, int a5,
-                                     int a6, int a7, int a8, int a9, int a10,
-                                     int a11, int a12, int a13)
+                                     int a6, int a7, int a8, int a9, TPanel* left,
+                                     TPanel* top, TPanel* right, TPanel* bottom)
 {
     position_mode_34 = a1;
     field_a0 = a2;
@@ -1073,10 +1073,10 @@ void TPanel::SetPositioning_4A07E0(int a1, int a2, int a3, int a4, int a5,
     field_b4 = a7;
     field_b8 = a8;
     field_bc = a9;
-    left_border_44 = a10;
-    top_border_48 = a11;
-    right_border_4c = a12;
-    bottom_border_50 = a13;
+    left_border_44 = left;
+    top_border_48 = top;
+    right_border_4c = right;
+    bottom_border_50 = bottom;
     if (render_area_20 != 0)
         Resize_50(render_area_20->Width, render_area_20->Height);
     else
@@ -1412,22 +1412,22 @@ int TPanel::Resize_4A11F0(int w, int h)
     else
     {
         TPanel* q;
-        q = (TPanel*)left_border_44;
+        q = left_border_44;
         if (q && q->active_6c)
             x0 = q->rect_r_98 + field_a0 + 1;
         else
             x0 = field_a0 + pl;
-        q = (TPanel*)top_border_48;
+        q = top_border_48;
         if (q && q->active_6c)
             y0 = q->rect_b_9c + field_a4 + 1;
         else
             y0 = field_a4 + pt;
-        q = (TPanel*)right_border_4c;
+        q = right_border_4c;
         if (q && q->active_6c)
             x1 = q->rect_l_90 - field_a8 - 1;
         else
             x1 = pr - field_a8;
-        q = (TPanel*)bottom_border_50;
+        q = bottom_border_50;
         if (q && q->active_6c)
             y1 = q->rect_t_94 - field_ac - 1;
         else
@@ -1539,11 +1539,11 @@ int TPanel::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
     if (!alt && !ctrl && a4 == 9 && tab_stop_74 && parent_40) {
         if (shift) {
             if (tab_prev_60) {
-                parent_40->SetCurrChild_4A1DD0((TPanel*)tab_prev_60);
+                parent_40->SetCurrChild_4A1DD0(tab_prev_60);
                 return 1;
             }
         } else if (tab_next_64) {
-            parent_40->SetCurrChild_4A1DD0((TPanel*)tab_next_64);
+            parent_40->SetCurrChild_4A1DD0(tab_next_64);
             return 1;
         }
     }
@@ -2012,7 +2012,7 @@ void __stdcall sub_4A1FF0(TPanel** list, short n)
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 MATCH_FUNC(0x4A2040)
-void TPanel::SetTabLinks_4A2040(PTRINT a, PTRINT b)
+void TPanel::SetTabLinks_4A2040(TPanel* a, TPanel* b)
 {
     tab_prev_60 = a;
     tab_next_64 = b;

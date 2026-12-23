@@ -5,7 +5,7 @@
 #include "ptrint.h"
 
 #include "Function.hpp"
-#include "ui/C_vt622060.hpp"
+#include "ui/C_vt6225E0.hpp"   // TDialogPanel
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_pnl_edit.hpp"
@@ -20,9 +20,8 @@ public:
 };
 
 // vtable 0x61FD48 (was C_vt61FD48)
-class TRIBE_Dialog_Send_Message : public TEasy_Panel {
+class TRIBE_Dialog_Send_Message : public TDialogPanel {
 public:
-    char pad_484_2[0x37C];
     void *title_800;  // +0x800
     TPanel* col_804[8];       // +0x804 per-row name text
     TPanel* col_824[8];       // +0x824 per-row second column
