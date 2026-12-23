@@ -2376,22 +2376,13 @@ int TRIBE_Building_Object::Scan_5362A0(TRIBE_Building_Object* from, int x, int y
     return 0;
 }
 
-// 0x536450 — line of sight from this to `from` when this is not higher:
+// 0x536450 - line of sight from this to `from` when this is not higher:
 // step the segment in half-tile increments and, on each new tile, ask slot
 // +0x364 (0x5362A0) about that tile and, failing that, its two neighbours
 // across the major axis; true when the signed wall count ends positive.
-// WIP: only the fild temp of steps differs: ours reuses the loop counter's
-// slot [esp+0x44], the original the ay/angle slot [esp+0x28] (tried float temp,
-// steps/n reuse, loop forms, decl orders, permute 6x40).
-// W7-6: SymPad scan 0..63, fs/(float) casts, an int copy of steps, explicit
-// counter forms (steps..0, 1..steps, function-scope i): no change.
-// 2026-12-22 wave 9 (2): listing: ours fild's from steps' own home (-4, stored at its def); the original
-// stores ecx to a conversion temp in the ay/angle slot (-32) and writes steps' home only in the loop
-// preheader ([esp+0x50]): steps stays a register range there (same 'home store at def' as 0x575F30).
-// angle block-scoped with the loop: 4.
-// 2026-12-23 wave 11 (2, unchanged): joint grids of about 10000 whole bodies (loop forms, declaration orders, the
-// uses of steps written out one by one, inline getters/int-to-float/divide helpers, long/unsigned steps): 2.
-WIP_FUNC(0x536450)
+// W12 (2 -> MATCH): `steps` is computed whole in each arm of the axis test. The arms merge, but their references
+// put the fild slot of steps ahead of the trip counter's in the frame packing, so it shares ay's slot.
+MATCH_FUNC(0x536450)
 int TRIBE_Building_Object::LineOfSight_536450(TRIBE_Building_Object* from)
 {
     if (world_z_40 > from->world_z_40)
@@ -2404,8 +2395,11 @@ int TRIBE_Building_Object::LineOfSight_536450(TRIBE_Building_Object* from)
     float dy = y1 - y0;
     if (dx == 0.0f && dy == 0.0f)
         return 0;
-    int n = (int)(fabs(dy) > fabs(dx) ? dy : dx);
-    int steps = abs(n) * 2;
+    int steps;
+    if (fabs(dy) > fabs(dx))
+        steps = abs((int)dy) * 2;
+    else
+        steps = abs((int)dx) * 2;
     float sx = dx / steps;
     float sy = dy / steps;
     float ax = sx;
