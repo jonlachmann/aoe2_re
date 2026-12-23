@@ -207,6 +207,9 @@ Tests without a hand on the mouse:
 
 - `AOE_INPUT="3 move X,Y; 6 click X,Y; 7 key 27; 8 text Anna; 9 shot /abs/FILE.bmp"`: timed input, seconds first.
 - `AOE_TEST_WORLD=SECONDS` starts a random map without the menus (`AOE_TEST_MAP`, `AOE_TEST_SIZE`, `AOE_TEST_PLAYERS`).
+- `AOE_BOT=1` with it lets a simple bot (`Source/host/bot.cpp`) play the human side through the game's own command queue, so a run also
+  tests orders, building, training, research and combat of player 1. With `AOE_TEST_SEED=N AOE_TEST_STEP=50` nothing is paced: an hour of
+  game clock takes about 12 seconds. `AOE_BOT_LOG=1` prints every order. Run several seeds side by side, each in its own copy of the run folder.
 
 The disc check (`CheckCD_41F0C0`) answers yes natively: the installed files stand for the disc. Keep that guard.
 

@@ -175,8 +175,11 @@ if [ -f "${AOE_BIN:-$R/reference/AOE2.EXE}" ] && "$R/venv/bin/python" -c "import
 fi
 
 # The world test (AOE_TEST_WORLD) uses the matched classes.
-"$CC" -x c++ -std=c++98 -w -O1 -g $SEM -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
-    -I"$R/Source" -c "$R/Source/host/world_test.cpp" -o "$B/world_test.o" || echo "world test: FAILED"
+# bot.cpp plays its human player (AOE_BOT=1).
+for t in world_test bot; do
+  "$CC" -x c++ -std=c++98 -w -O1 -g $SEM -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
+      -I"$R/Source" -c "$R/Source/host/$t.cpp" -o "$B/$t.o" || echo "$t: FAILED"
+done
 
 # Standard matched objects only (exclude generated glue/extra probes).
 OBJ=""

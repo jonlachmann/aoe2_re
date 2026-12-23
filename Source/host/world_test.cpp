@@ -5,6 +5,8 @@
 // AOE_TEST_VIEW=2 only its map view and minimap, on a screen without the panels.
 // AOE_TEST_SEED=N makes the run repeatable: the clock only moves with the updates (and a little with each
 // reading of it), so N decides the map and all random numbers. AOE_TEST_SPEED multiplies the game speed.
+// AOE_TEST_STEP is the time between two updates in a run with a seed, in ms: a longer step is a faster test.
+// AOE_BOT=1 lets a simple bot play the human player (bot.cpp); the run ends when the game is won or lost.
 // AOE_TEST_UNITS=N lists the units of the computer players every N seconds with their actions.
 // AOE_TEST_SPOT=x,y draws the objects around a tile at the end.
 // AOE_TEST_STOP=N stops in the debugger after N seconds.
@@ -45,6 +47,10 @@ static int Env(const char* name, int none)
 extern unsigned (*g_test_clock)();   // matched_win32.cpp
 static unsigned g_clock_10us;
 static unsigned TestClock() { return ++g_clock_10us / 100; }
+
+void BotUpdate(RGE_Game_World* w);   // bot.cpp
+bool BotDone(RGE_Game_World* w);
+void BotReport(RGE_Game_World* w);
 
 static void PrintData(RGE_Game_World* w)
 {
@@ -262,9 +268,15 @@ static void Run()
     if (g->Hook_41F660(1))   // the game screen ends the start pause
         g->M_41F710();
     w->game_speed_24 *= Env("AOE_TEST_SPEED", 1);
+    int step = Env("AOE_TEST_STEP", 5), bot = Env("AOE_BOT", 0);
     int n = 0, units = Env("AOE_TEST_UNITS", 0), next = 0, stop = Env("AOE_TEST_STOP", 0);
     for (t = timeGetTime(); timeGetTime() - t < (unsigned)seconds * 1000; n++) {
         w->Update_0d0();
+        if (bot) {
+            BotUpdate(w);
+            if (BotDone(w))
+                break;
+        }
         if (stop && timeGetTime() - t >= (unsigned)stop * 1000) {
             stop = 0;
             raise(SIGTRAP);
@@ -274,7 +286,7 @@ static void Run()
             next += units;
         }
         if (g_test_clock)
-            g_clock_10us += 500;
+            g_clock_10us += step * 100;
         else
             usleep(5000);
     }
@@ -283,6 +295,8 @@ static void Run()
     if (getenv("AOE_TEST_SPOT") && sscanf(getenv("AOE_TEST_SPOT"), "%d,%d", &x, &y) == 2)
         PrintSpot(w, x, y);
     PrintPlayers(w);
+    if (bot)
+        BotReport(w);
     fflush(stdout);
     _Exit(0);
 }
