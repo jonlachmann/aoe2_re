@@ -1199,6 +1199,7 @@ void RGE_Victory_Conditions::UpdateCat1_5D1AC0(ScoreItem5C30C0* it)
 // return / if-else swap / goto / duplicated update tail in the zero arms: no gain.
 // W10: ralog -l confirms delta pick at cursor 1 (needs 2); `off + attrs` in q: no change.
 // pickwhatif 2026-12-17: only rr cursor +1 just before the total delta temp (pick 7) matches: one rr pick more after the player loop (pure count), as in 0x5D1C80.
+// 2026-12-23 wave 11, 5: inline update helpers, flag and goto forms, loop-guard flips: no gain.
 WIP_FUNC(0x5D1B90)
 void RGE_Victory_Conditions::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
 {

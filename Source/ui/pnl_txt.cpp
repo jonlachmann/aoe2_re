@@ -1290,6 +1290,7 @@ void __cdecl Append_4BAF80(char** out, char* s)
 // 2026-12-22 wave 7 (138): retshape's 127 turns a style-switch `break` into `return 0` (logic): rejected.
 // 2026-12-22 wave 9 (138 -> 97): the "i" tag arm second (`else if (mbsicmp(tag, "i") != 0) <unknown tag>; else
 // {..; goto addRun;}`, D8 armswap). Then armswap/ifswap/contwrap again: no further step.
+// 2026-12-23 wave 11, 97: `||`/`&&` splits, case-body copies, loop-guard flips: no gain. Left: o threaded in ours (see above), so slots and tag tails differ.
 WIP_FUNC(0x4BAFB0)
 int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {
@@ -2171,6 +2172,7 @@ void TTextPanel::DrawBorder_4BC560()
 // pass, not rr (pickwhatif finds no single shift).
 // wave 6 2026-12-21 (blk 112 -> 108): the character-skip loop with its exit test at the top of an
 // endless `while (1)` (A5 loopx.py; `for (;;)` with the same test stays at 112).
+// 2026-12-23 wave 11, 108: single-x, flag and loop variants, `||`/`&&` splits, loop-guard flips: best 108.
 WIP_FUNC(0x4BC750)
 void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
 {

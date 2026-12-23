@@ -1789,6 +1789,7 @@ int* RGE_Unit_Group::Count_46C750(int i)
 // return 0 where the original falls into dupB copies (58); only the Far(d, st) param form gives the copies.
 // 2026-12-22 wave 8: prioscan: `this` 29 -> 22 (under t) gives 21, no match; Dist/IsIdle/GetMaxRange
 // inline wrappers leave every priority as it is.
+// 2026-12-23 wave 11, 40: about 120 forms of the no-target arm 40..128. Left: that arm needs d in its home and its own copies of `return 0`.
 WIP_FUNC(0x46C770)
 int RGE_Unit_Group::InRange_46C770(int id, int targetId)
 {
@@ -3578,6 +3579,7 @@ int RGE_Unit_Group::Step_470EA0(int* done)
 // puts B first (as written) or, inverted, A then B falling into the tail. A copy of the tail per arm
 // gives the original's RPO (A, T_A, B, T_B), but cross-jumping keeps T_B (the then-arm's return jump is
 // created first, so it is the jumper): 48..66 for inverted/dup/goto/label/no-else forms.
+// 2026-12-23 wave 11, 20: zero-initialised t/e with plain ifs gives 29 blk but 52 flat (vs 20/63); all if/else/goto/do-while tail copies 29..166.
 WIP_FUNC(0x4712D0)
 int RGE_Unit_Group::AttackStep_4712D0(int* done)
 {

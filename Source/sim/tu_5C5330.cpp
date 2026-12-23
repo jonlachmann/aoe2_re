@@ -158,7 +158,6 @@ extern int g_game_sound_id_740680;
 // still cross-jump into more copies than the original's three; 0x64's Pick failure as an else arm.
 static inline float X_5C56B0(RGE_Action_Object* o) { return o->world_x_38; }
 static inline float Y_5C56B0(RGE_Action_Object* o) { return o->world_y_3c; }
-static inline G62C7CCWorld* World_5C56B0(C_vt62C7CC* t) { return t->world_10c; }
 #endif
 
 // 0x5C66F0 — slot 41 (double click): on screen 0, pick an own unit or building
@@ -756,6 +755,8 @@ int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
 // PlaySound(3) block's slot_004 tail in the original; ours keeps it inline (jumps.sh: L1102 merges n=1, the
 // copies' registers differ); the guard written first (`if (!obj && Pick(..) != 0x33) {slot_004; return 1;}`)
 // is normalised (same bytes).
+// 2026-12-23 wave 11 (85 -> 76): Find_130's world argument read plainly (accessor dropped). Copies of case 0x64's
+// fail path, status/nested forms of case 0x6f, direct x/y reads: 91 and up. Left: one more rr pick on the 0x64 fail path.
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
@@ -1041,7 +1042,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 if (!obj && alt1)
                     obj = Find_130(x, y, &hit, -1, 0, alt1, world_10c->f1a4, 1);
                 if (!obj && alt2)
-                    obj = Find_130(x, y, &hit, -1, 0, alt2, World_5C56B0(this)->f1a4, 1);
+                    obj = Find_130(x, y, &hit, -1, 0, alt2, world_10c->f1a4, 1);
                 if (!obj) {
                     int cnt = Hits_114(x, y, 10, 0x1e, 0xf, 4, 1);
                     if (cnt > 0) {

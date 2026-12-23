@@ -99,6 +99,7 @@ char RGE_RMM_Cliff_Generator::Generate_4C0330()
 // `this` (prio 90 here, 130 with the reversed order) loses ebx to h3, so ok goes to bl and the band/tile/rx
 // registers rotate, plus `lea eax,[edx-1]` for w3 - 1. Store-first with a cell or row pointer, cell[-1]/[1],
 // self-> at every this read, namesub2/unname/argloc/accx/swapadj/swapcmp sweeps: 60..80.
+// 2026-12-23 wave 11, 60: `||`/`&&` splits, loop-guard flips: no gain. Left: this/h3 priority.
 WIP_FUNC(0x4C0380)
 void RGE_RMM_Cliff_Generator::BuildGrid_4C0380()
 {

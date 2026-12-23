@@ -240,6 +240,7 @@ public:
 // &text_824 / mouse_834 / y spellings, self->, an m/t pointer local, != loop test: all 2.
 // 2026-12-22 wave 9 (2): address spellings of &text_824[i + 1] / &mouse_834[i], a `j` counter, a `k = i * 0x23`
 // local: 2; a y IV (`y = 0x73; .. y += 0x23`) puts `mov edi,0x73` above `xor ebp,ebp` (3); do-while 30.
+// 2026-12-23 wave 11, 2: local/pointer order permutations, `||`/`&&` splits, loop-guard flips: no gain. Left: the IV init order.
 WIP_FUNC(0x447E00)
 C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     : B447E00_4B0F30("Config Dialog"), field_800(a1)

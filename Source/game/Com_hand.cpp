@@ -2714,6 +2714,7 @@ int TCommunications_Handler::FastSend_427550(int to, char* buf, int size, int a4
 // 2026-12-22 wave 9 (6): ralog: h.size's web 2 (L-size tests, pass-0 prio 12) takes edx, h.data's web 2 has pass-0
 // prio -16 and is recoloured to ebx afterwards; the original has data edx / size ebx (data coloured first).
 // `new char[h.size]`, `0x20c <= h.size` (6), flipped second test (7), data/sz locals, &h.data[0x20c]: 6; prioscan: no.
+// 2026-12-23 wave 11, 6: helper/reference/struct-copy forms, `||`/`&&` splits, loop-guard flips, accessor removal: no gain.
 WIP_FUNC(0x427600)
 int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf, int from, int to, int a5)
 {
@@ -3584,6 +3585,7 @@ void TCommunications_Handler::LogChat_429A10(int player, char* msg)
 #ifndef MATCHED_NATIVE
 // 2026-12-22 wave 9 (50): a3 assigned after the first if (52), FastSend(a3) (195), comma in the condition (50),
 // inline programState / msg->id accessors (51 / 50), slot pointer for a3 (51); armswap/ifswap: no.
+// 2026-12-23 wave 11, 50: reject/FastSend block copies, state locals, plain log_160c 50..115. Left: +0x1E38 is loaded (eax) before the id (ecx), one more rr pick.
 WIP_FUNC(0x429A50) // 2724 B, size/layout/frame match; 120 B of scratch-register rotation, all in case 3 (CREATEPLAYERORGROUP): ours stores a3 = msg->id (eax) before loading +0x1E38, the orig loads +0x1E38 into eax, id into ecx and stores after the cmp, so eax/ecx/edx rotate one step through case 3. Tried a local/block-scoped id (lands in a new slot), the store after the reject test, comma/inline forms, a +0x1E38 local
 void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to)
 {
@@ -7099,6 +7101,7 @@ int TCommunications_Handler::HandleFileAck_430F40(char* msg, int from, int a3)
 // `ok = 1;` after the send, `return ok;`), but the send arm then ends `mov esi,1; mov eax,esi` instead of
 // cross-jumping into arm 1's `mov eax,1` tail (32); ok for the whole function (20), `return fh + 1` (18).
 // The esi it uses is arm 2's registered zero constant (the `push esi` / `mov [..],esi` zeros).
+// 2026-12-23 wave 11, 18: status/result-variable forms and per-site send argument locals 18..32, splits, loop-guard flips: no gain.
 WIP_FUNC(0x4312B0)
 int TCommunications_Handler::SendFileAnnounce_4312B0(int player, char* name, int kind)
 {
@@ -7318,6 +7321,7 @@ void TCommunications_Handler::SendNextFilePacket_4317A0(int player, int a2)
 // 2026-12-23 wave 10 (11): the original's zero-trip `jb` lands past the shared epilogue's `mov eax,1` (0x35D): its #1
 // web is eax and carries the final `return 1` (the other exits enter at the reload); ours colours #1 edi (p's copy
 // hint) and the return is a fresh immediate. An unsigned return type: 11.
+// 2026-12-23 wave 11, 11: status/result-variable forms 10..21 (none kept), splits, loop-guard flips: no gain.
 WIP_FUNC(0x431960)
 int C66451C_431960::FileTransferTick_431960()
 {
