@@ -4478,121 +4478,93 @@ int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 // its name (split before "(<cost>"), the link caption when it has link icons,
 // size it to the text and icons and place it next to the item, clamped to the
 // screen. 1 while an item is shown, 0 otherwise.
-// WIP: ~98 diff lines. The original keeps cnt (cell->b20c re-read after
-// Lines_45AF20) in its own dword slot; ours reloads it through the cell, so
-// the frame packs differently: the volatile read below is a WIP stand-in
-// (132 lines without it). Also the original shrink-wraps the ebx save past
-// the popup null test (separate esi/edi-only exit); ours merges that return 0
-// with the fe1c = 0 exit. Tried: cnt as char/int-init/HelpIcons count, moving
-// the cnt read, named maxh/minh clamps, goto exits.
-// W11: (left = original) the original pushes ebx after the popup test. An early
-// `if (!cell) { fe1c = 0; return 0; }` gives the popup return its own epilogue but
-// ebx stays an entry push and the exit layout moves (101).
-// blk-near 2026-12-18: 4 tries + guided_search (no improvement), best blk 38 (baseline), no drop.
-// Tried explicit else arm for cell null (38), positive outer popup if with trailing return0 (38),
-// full if/else popup arms (38), declare/init cell at HitTest after popup check (38); guided_search 38 -> 38.
-// 2026-12-21 wave 6 (38): a slot pointer to cnt (`unsigned char* pc = &cnt;` at the def, either test or
-// both) is copy-propagated like the plain local (69); the volatile stand-in stays.
-// wave 7 2026-12-22 (38 -> 25, volatile removed): `unsigned int cnt = cell->b20c;` is not re-read through the
-// cell (the zero-extension makes it its own web) and lands in the original's [esp+0x28] slot (unsigned: the
-// original's jbe); `int cy = 0;` (cy's first reference before ht's) gives `lea ebx,[ht + cy]` like the
-// original. Left: the original stores cnt as a byte (`mov byte [esp+0x28],cl; test cl,cl`, ours a dword
-// via xor/mov; unsigned short/char types: 57..71) and pushes ebx after the popup test (exit shapes: 25..31).
-// 2026-12-22 wave 8 (25): the register that holds `cell` is the one saved at entry: with bw made a
-// constant (scratch) cell lands in ebp, ebp is pushed at entry and ebx (then p) is shrink-wrapped to its
-// first def; dropping any of the bw / lines / cx statements moves the entry push the same way. So the open
-// question is why cell's register is saved at entry (the original pushes it right before HitTest).
-// `return (int)popup_1c7c`, a wrapping `if (popup)`, an early `if (!cell)` return, cy/w/h inits: no change.
-// 2026-12-23 wave 11 (25 -> 17): no `cnt` local at all, `cell->b20c` tested each time (the byte slot is C2's
-// own CSE). Left: only the ebx push, before the popup test in ours (the popup `return 0` shares the last
-// epilogue); 40 return/exit spellings: 17..29.
-// 2026-12-23 wave 11 round 3 (17 -> 16): one common end, `return fe1c`. The popup `return 0` now has its own epilogue
-// like the original. Left: ebx is pushed at entry (original: right before HitTest), and the end returns 1 and 0 as
-// constants in the original. 100 combinations of exit form and declaration place do not move the push.
-WIP_FUNC(0x4598F0)
+// Matched 2026-12-23 wave 12 (16 -> 0), clean rewrite: everything after the popup test runs to ONE exit (`result` set
+// in every arm). VC6 shrink-wraps ebx past the early return only when the wrapped region has a single exit; any second
+// `return` inside it pushed ebx at entry. `cy` is declared (= 0) before ht's first use: the `lea ebx,[ht + cy]` operand order.
+MATCH_FUNC(0x4598F0)
 int TribeTechHelpScreen::M_4598F0(int x, int y)
 {
     int w = 0;
     int h = 0;
-    TTechCell* cell;
-    int hgt;
+    int cy = 0;
+    int result;
     char title[0x80];
     char text[0x800];
     char full[0x800];
     char a[0x800];
     char b[0x800];
-    char* p;
-    int bw;
-    int lines;
-    int ht;
-    int cx;
-    int cy = 0;
     if (popup_1c7c == 0)
         return 0;
-    cell = (TTechCell*)HitTest_4596A0(x, y);
+    TTechCell* cell = (TTechCell*)HitTest_4596A0(x, y);
     if (cell != 0) {
-    if (cell->kind_204 == 1)
-        hgt = fe48;
-    else
-        hgt = fe50;
-    if (fe1c == 1 && (int)cell == hovered_item_e18)
-        return 1;
-    text[0] = 0;
-    a[0] = 0;
-    b[0] = 0;
-    if (cell->kind_204 == 4)
-        M_4A2140(cell->f270 + 0x5208, text, 0x800);
-    else
-        M_4A2140(cell->f270 + 0x5208, text, 0x800);
-    p = strstr(text, "(<cost>");
-    if (p) {
-        int n = p - text;
-        strncpy(a, text, n);
-        a[n] = 0;
-        strncpy(b, p, 0x800 - n);
-        text[0] = 0;
-        ((TSprintf44)sub_5FCE14)(text, "%s\n%s", a, b);
-    }
-    title[0] = 0;
-    full[0] = 0;
-    if (cell->b20c > 0)
-        M_4A2140(0x697b, title, 0x80);
-    ((TSprintf44)sub_5FCE14)(full, "%s%s", text, title);
-    if (cell->id_8 == 0x26d)
-        ((TribePopUpHelp*)popup_1c7c)->SetMarkupText_45AEF0((int)full, 0x6d, cell->kind_204 == 4);
-    else
-        ((TribePopUpHelp*)popup_1c7c)->SetMarkupText_45AEF0((int)full, cell->id_8, cell->kind_204 == 4);
-    if (cell->b20c > 0)
-        ((TribePopUpHelp*)popup_1c7c)->Compute_45AB10(0x40, 0x40, cell->b20c, &w, &h);
-    bw = popup_width_e2c;
-    lines = cell->b20c > 0;
-    lines += ((TribePopUpHelp*)popup_1c7c)->Lines_45AF20();
-    ht = (((TribePopUpHelp*)popup_1c7c)->lineh_17c + 3) * lines + 0x19;
-    if (cell->b20c > 0)
-        ht = (int)((float)ht + h - 30.0f);
-    if (ht > parent_height_dbc)
-        ht = (int)(float)parent_height_dbc;
-    if (ht < popup_height_e30)
-        ht = (int)(float)popup_height_e30;
-    cx = fee4 + cell->f280 - bw + fdc0 - 2;
-    cy = fee8 + cell->f284 + fdc4 + hgt + 2;
-    if (cx + bw > parent_width_db8 + fdc0)
-        cx = parent_width_db8 + fdc0 - bw;
-    if (cx < fdc0)
-        cx = fdc0;
-    if (cy + ht > parent_height_dbc + fdc4)
-        cy = cell->f284 - ht - 2;
-    if (cy < fdc4)
-        cy = fdc4 + 2;
-    if (cell->b20c > 0)
-        ((TribePopUpHelp*)popup_1c7c)->SetIcons_45ABD0(cx, cy, bw, ht, (HelpIcons_45ABD0*)&cell->b20c);
-    else
-        ((TribePopUpHelp*)popup_1c7c)->SetIcons_45ABD0(cx, cy, bw, ht, 0);
-    hovered_item_e18 = (int)cell;
-    fe1c = 1;
-    } else
+        int hgt;
+        if (cell->kind_204 == 1)
+            hgt = fe48;
+        else
+            hgt = fe50;
+        if (fe1c == 1 && (int)cell == hovered_item_e18) {
+            result = 1;
+        } else {
+            text[0] = 0;
+            a[0] = 0;
+            b[0] = 0;
+            if (cell->kind_204 == 4)
+                M_4A2140(cell->f270 + 0x5208, text, 0x800);
+            else
+                M_4A2140(cell->f270 + 0x5208, text, 0x800);
+            char* p = strstr(text, "(<cost>");
+            if (p) {
+                int n = p - text;
+                strncpy(a, text, n);
+                a[n] = 0;
+                strncpy(b, p, 0x800 - n);
+                text[0] = 0;
+                ((TSprintf44)sub_5FCE14)(text, "%s\n%s", a, b);
+            }
+            title[0] = 0;
+            full[0] = 0;
+            if (cell->b20c > 0)
+                M_4A2140(0x697b, title, 0x80);
+            ((TSprintf44)sub_5FCE14)(full, "%s%s", text, title);
+            if (cell->id_8 == 0x26d)
+                ((TribePopUpHelp*)popup_1c7c)->SetMarkupText_45AEF0((int)full, 0x6d, cell->kind_204 == 4);
+            else
+                ((TribePopUpHelp*)popup_1c7c)->SetMarkupText_45AEF0((int)full, cell->id_8, cell->kind_204 == 4);
+            if (cell->b20c > 0)
+                ((TribePopUpHelp*)popup_1c7c)->Compute_45AB10(0x40, 0x40, cell->b20c, &w, &h);
+            int bw = popup_width_e2c;
+            int lines = cell->b20c > 0;
+            lines += ((TribePopUpHelp*)popup_1c7c)->Lines_45AF20();
+            int ht = (((TribePopUpHelp*)popup_1c7c)->lineh_17c + 3) * lines + 0x19;
+            if (cell->b20c > 0)
+                ht = (int)((float)ht + h - 30.0f);
+            if (ht > parent_height_dbc)
+                ht = (int)(float)parent_height_dbc;
+            if (ht < popup_height_e30)
+                ht = (int)(float)popup_height_e30;
+            int cx = fee4 + cell->f280 - bw + fdc0 - 2;
+            cy = fee8 + cell->f284 + fdc4 + hgt + 2;
+            if (cx + bw > parent_width_db8 + fdc0)
+                cx = parent_width_db8 + fdc0 - bw;
+            if (cx < fdc0)
+                cx = fdc0;
+            if (cy + ht > parent_height_dbc + fdc4)
+                cy = cell->f284 - ht - 2;
+            if (cy < fdc4)
+                cy = fdc4 + 2;
+            if (cell->b20c > 0)
+                ((TribePopUpHelp*)popup_1c7c)->SetIcons_45ABD0(cx, cy, bw, ht, (HelpIcons_45ABD0*)&cell->b20c);
+            else
+                ((TribePopUpHelp*)popup_1c7c)->SetIcons_45ABD0(cx, cy, bw, ht, 0);
+            hovered_item_e18 = (int)cell;
+            fe1c = 1;
+            result = 1;
+        }
+    } else {
         fe1c = 0;
-    return fe1c;
+        result = 0;
+    }
+    return result;
 }
 #endif
 
