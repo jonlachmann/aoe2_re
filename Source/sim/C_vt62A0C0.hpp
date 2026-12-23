@@ -80,7 +80,7 @@ public:
     char pad_184[0x19c - 0x184];
     void* events_19C;               // +0x19C (UnitAIModule S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
 
-    static int __stdcall M_584F80(char* p);
+    int M_584F80(char* p);
     int M_589AE0(int unused);
     int M_585DC0();
     int Handles_584EF0(int cls);          // slot 9

@@ -1217,7 +1217,7 @@ int TRIBE_Building_Object::Load_533170(int fd, PTRINT a2)
     else
         decayTimer_17C = (short)(owner_0C->res_a8->f[0x104 / 4] * 1000.0f);
     if (g_save_version_6611fc >= 9.61f)
-        sub_4BE980(fd, &field_180, 4);
+        READ_INT(sub_4BE980, fd, field_180);
     else
         field_180 = 0;
     if (g_save_version_6611fc >= 9.65f)
@@ -2192,7 +2192,7 @@ int TRIBE_Building_Object::OrderTrade_535CE0(int id, int a2)
 }
 
 MATCH_FUNC(0x535E70)
-bool __stdcall TRIBE_Building_Object::M_535E70(int id)
+bool TRIBE_Building_Object::M_535E70(int id)
 {
     if (id == 0x32 || id == 0x2d)
         return true;

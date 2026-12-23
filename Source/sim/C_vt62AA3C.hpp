@@ -31,7 +31,7 @@ public:
     RGE_Task** recs_04;            // +0x04
     short count_08;               // +0x08
 
-    static bool __stdcall M_58A5C0(char* p);
+    bool M_58A5C0(char* p);
     void* MakeTask_58A350(short mode, int arg);
     void Dtor_58A150();                                // 0x58A150 base dtor body
     void Load_58A160(int fd, void** a, void** b);   // 0x58A160

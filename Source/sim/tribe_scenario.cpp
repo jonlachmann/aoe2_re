@@ -104,7 +104,6 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 // ---- from Source/sim/C_vt62B214.cpp
 #include "C_vt62B214.hpp"
 
-extern int __stdcall sub_58A5C0(TlTask62B214* t);   // base task lookup delegate
 
 // The skeleton's own free factory for this class: allocate 0xC and run the
 // base init 0x58A130 (vtable 0x62AA3C, +4/+8 cleared), then store the derived
@@ -1207,5 +1206,5 @@ int C_vt62B214::Check_5C3070(TlTask62B214* t)
 {
     if (t->action_type == 0x68)
         return 1;
-    return sub_58A5C0(t);
+    return Base_58A5C0(t);
 }

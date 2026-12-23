@@ -106,7 +106,7 @@ public:
     int IsLocked_52CB60();
     int Diff_531B00();
     int Get_531F00(int index);
-    static bool __stdcall M_535E70(int id);
+    bool M_535E70(int id);
     char Check_535E90(int a2);
     unsigned char IsOther_535EC0();
     int AddConverter_537D50();

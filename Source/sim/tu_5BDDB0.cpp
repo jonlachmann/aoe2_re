@@ -41,7 +41,7 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
     field_70 = 0;
     for (int i = 0; i < 0x17; i++)
         (&aiGoal_0c)[i] = -1;
-    sub_4BE980(fd, &type_4, 4);
+    READ_INT(sub_4BE980, fd, type_4);
     if (g_scenario_version_65dcf8 <= 1.0) {
         sub_4BE980(fd, &aiGoal_0c, 0x40);
     } else {

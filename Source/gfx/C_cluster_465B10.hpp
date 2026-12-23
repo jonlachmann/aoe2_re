@@ -73,7 +73,7 @@ public:
     char pad_11c[PAD(0x130 - 0x11c, 24)];
     C_cluster_469570 path_130;    // +0x130 formation path
     S46A260 ranks_174;            // +0x174 per-rank groups (C_cluster_469D80 nodes)
-    char pad_330[PAD(0x354 - 0x330, 40)];
+    char pad_330[PAD(0x354 - 0x330, 48)];
     Vector3 target_354;           // +0x354 order target point
 
     int Pick_46C1B0(TFormVec* pos, int a2, int a3, int* taken, int ntaken);

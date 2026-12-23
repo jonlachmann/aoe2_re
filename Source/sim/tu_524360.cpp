@@ -217,11 +217,10 @@ PTRINT __stdcall sub_5247E0(PTRINT a1, int a2)
 {
     PTRINT result = a1;
     if (a1) {
-        unsigned char* p = (unsigned char*)(a1 + PAD(0x40, 96));
         if (a2)
-            *p &= 0xEF;
+            ((T524Node*)a1)->flags_40 &= 0xEF;
         else
-            *p |= 0x10;
+            ((T524Node*)a1)->flags_40 |= 0x10;
     }
     return result;
 }

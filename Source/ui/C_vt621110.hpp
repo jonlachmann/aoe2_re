@@ -105,6 +105,6 @@ public:
                                    S47A080Obj* skip, int unused11);
     virtual char Snap_28(float* px, float* py, S47A930Arg* arg, char flag);
     virtual void Damage_2C(); virtual void V30(); virtual void V34();
-    virtual void Outline_38(void* area, short sx, short sy, int color, int a5, int a6, char a7,
-                            char a8);
+    virtual void Outline_38(void* area, short sx, short sy, PTRINT pal, int frame, int a6, int outline,
+                            unsigned char color);
 };

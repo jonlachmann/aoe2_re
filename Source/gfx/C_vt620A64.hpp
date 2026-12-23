@@ -131,7 +131,7 @@ public:
     int count_334;                // +0x334
     int cap_338;                  // +0x338
     int order_33C;                // +0x33C current order (0x2713 = attack-move)
-    int saved_340[3];             // +0x340 TFormSaved {count, ?, recs} filled by 0x43FAC0
+    struct { int count, cap; void* recs; } saved_340;   // +0x340 TFormSaved, filled by 0x43FAC0
     int target_34C;               // +0x34C target object id
     int field_350;                // +0x350
     float pos_354[3];             // +0x354 target point

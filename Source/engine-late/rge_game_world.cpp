@@ -836,11 +836,6 @@ extern int g_664540;
 // TranslateMessageA + DispatchMessageA; idle path drives the +0xD0 slot, the
 // message path the +0xCC slot, and WM_QUIT clears the 0x6645C8 latch. It
 // returns the MSG wParam left in the block.
-// Native/guest behaviour for the +0x1B0 subobject's aliveness probe.
-int T41B0::IsPaused_42D210()
-{
-    return 1;
-}
 
 // 0x41CF70 (slot +0x04) — the menu message pump. The original reads the
 // 0x61C2DC/0x61C2E0 dispatch/translate slots into ebp/edi, keeps a seven-dword
@@ -858,9 +853,6 @@ int T41B0::IsPaused_42D210()
 // host-installed trampoline arrays.
 // MATCH (VC6 branch): real user32 dllimports (VC6 caches Translate/Dispatch in
 // edi/ebp), a typed 7-field MSG, and one natural if / else-if / else loop.
-// NOTE: in a standalone one-function scratch TU this exact body cross-jumps the
-// two Translate/Dispatch tails (240 vs 243 bytes); it only matches in this TU
-// (presumably the in-TU T41B0::M_42D210 body / TU context), so keep it here.
 
 // Host-side pointer helpers used by the WIP bring-up bodies. The native build
 // keeps the 32-bit guest field offsets, so scalar store/gather helpers are

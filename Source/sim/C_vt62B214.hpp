@@ -102,5 +102,6 @@ public:
                               float a4, float a5, float a6, short action, int a8);
     TlTask62B214* GetTask_5C2370(TlUnit62B214* actor, TRIBE_Master_Building_Object* master, TlUnit62B214* target,
                                  float a4, float a5, float a6, short action, int a8);
+    int Base_58A5C0(TlTask62B214* t);   // RGE_Task_List slot 2
     int Check_5C3070(TlTask62B214* t);  // +0x08 slot 2: 1 for type 0x68, else base 58A5C0
 };

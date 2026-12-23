@@ -1906,7 +1906,7 @@ char* TRIBE_Game::Text_5B2F20(int kind, int id, int a3, char* buf, int len)
 // screen object's +0x1064 / +0x1068, in mode 7 the scenario editor's
 // +0x908 / +0x90C; else 0.
 MATCH_FUNC(0x5B4240)
-int TRIBE_Game::Get_5B4240()
+PTRINT TRIBE_Game::Get_5B4240()
 {
     int mode = gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 5) {
@@ -1916,13 +1916,13 @@ int TRIBE_Game::Get_5B4240()
     if (mode == 7) {
         char* p = (char*)g_panel_system_66ea48.FindPanel_49F630("Scenario Editor Screen");
         if (p != 0)
-            return *(int*)(p + 0x908);
+            return *(PTRINT*)(p + OFF(TRIBE_Screen_Sed, 0x908, 2760));
     }
     return 0;
 }
 
 MATCH_FUNC(0x5B4290)
-int TRIBE_Game::Get_5B4290()
+PTRINT TRIBE_Game::Get_5B4290()
 {
     int mode = gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 5) {
@@ -1932,7 +1932,7 @@ int TRIBE_Game::Get_5B4290()
     if (mode == 7) {
         char* p = (char*)g_panel_system_66ea48.FindPanel_49F630("Scenario Editor Screen");
         if (p != 0)
-            return *(int*)(p + 0x90c);
+            return *(PTRINT*)(p + OFF(TRIBE_Screen_Sed, 0x90c, 2768));
     }
     return 0;
 }

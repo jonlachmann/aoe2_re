@@ -1,8 +1,6 @@
 #include "ptrint.h"
 #include "C_vt62B214.hpp"
 
-extern int __stdcall sub_58A5C0(TlTask62B214* t);   // base task lookup delegate
-
 // The skeleton's own free factory for this class: allocate 0xC and run the
 // base init 0x58A130 (vtable 0x62AA3C, +4/+8 cleared), then store the derived
 // literal vtable 0x62B214. No caller in the catalog, no `this` read => free

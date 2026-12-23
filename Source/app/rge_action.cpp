@@ -285,12 +285,12 @@ int RGE_Action::Load_409660(int fd, PTRINT a2)
     this->actor_08 = (RGE_Action_Object*)a2;
     this->subActions_34 = this->MakeActionList_409810(a2);
     sub_4BE980(fd, &this->state_0c, 1);
-    sub_4BE980(fd, &a2, 4);
+    READ_INT(sub_4BE980, fd, a2);
     if (a2 == -1)
         this->target_10 = 0;
     else
         this->target_10 = (RGE_Static_Object*)a2;
-    sub_4BE980(fd, &a2, 4);
+    READ_INT(sub_4BE980, fd, a2);
     if (a2 == -1)
         this->target2_14 = 0;
     else

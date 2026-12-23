@@ -160,7 +160,7 @@ RGE_Task* RGE_Task_List::Find_58A3C0(RGE_Action_Object* who, PTRINT a2, RGE_Acti
 }
 
 MATCH_FUNC(0x58A5C0)
-bool __stdcall RGE_Task_List::M_58A5C0(char* p)
+bool RGE_Task_List::M_58A5C0(char* p)
 {
     return *(short*)(p + 6) == 7;
 }
