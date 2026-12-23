@@ -1339,34 +1339,36 @@ TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
     return this;
 }
 
-// 0x55B520 SIB note: both stores of the +0x1148/+0x1144 clear loop want the
-// table base first; the 0x55AE40 recipe (named field pointers whose symbol ids
-// are 3..7 mod 8, docs/matching.md "SIB base/index order") applies. Not done:
-// this body also has a 4-byte frame and register-role diff in the recs loop.
-// logic-check 2026-12-16: imms 2/2 = codegen: frame size only (sub/add esp 0x12C/0x138 vs ours 0x130/0x13C)
-// Slot wave 2026-12-18 (157 -> 117, frame 0x12C now right): the old-version
-// skip reads one `int d[2]` twice (orig has one 8-byte slot, not d2+d3); the
-// k-loop, slot loop and six list loops each own block-scoped count/value
-// locals (orig slots differ per loop). Left: slot order of the 8-counter/k
-// (orig 0x24, ours 0x28), list n/v/copy (0x18/0x1c/0x20 vs 0x20/?/0x18),
-// track-loop n (orig 0x14, shared with the k-loop count), slot-loop regs.
-// 2026-12-21 wave 6 (117 -> 69): `T_55B520* self = this;` and the count_f14 read target as
-// `&self->count_f14` (B5's accx5 self mode; a greedy self-> pass over the other read targets: no more).
-// 2026-12-22 wave 7 (69 -> 46): frame slots mapped per variable (aligned [esp+X] pairs + the /FAs symbol
-// offsets): the original shares the track-loop n with the k-loop count and len with the list value, and
-// keeps one slot for all list values. `len` and the track-loop `n` block-scoped, one function-scope `lv`
-// for the six list loops (32 scope combinations). Left: the original keeps kv, the skip `d` and the
-// recs_114c inner counter in one slot above j (ours put kv/d/len with the list counts), and has one
-// dword more frame (ours 4 bytes short now).
-// 2026-12-22 wave 7 (46 -> 38): the k-loop count `kn` at function scope (first declaration; scopex.py, a
-// greedy over hoist/sink/wrap declaration edits; the other hoists, sinks and block wraps: 38..).
-// 2026-12-23 wave 11 (38 -> 2): frame slots read off a slot map (our variable -> the original offset): one function-
-// scope ln and lv for the six lists and the name length, kn and the track count block-scoped (the unnamed temps
-// share their slot), the recs_114c counter a local of its own. Left: only the SIB order of the clear loop. The IV id
-// is 0xbba (hash ee80), above any named pointer (max e007): it needs an id at most 0xb7f (mod 0x400). new[]/delete[]
-// in the inlined Grow gives -32, a flattened Contains -18, s-> in the else clear loop -29 (but 20 lines differ);
-// field pointers cp/lp shift the slot loop registers (52).
-WIP_FUNC(0x55B520)
+#ifndef MATCHED_NATIVE
+static inline int Max_55B520(int a, int b) { return a > b ? a : b; }
+static inline void Grow_55B520(List55FA40* l, int n)
+{
+    int nc;
+    if (n < l->cap)
+        nc = n;
+    else
+        nc = Max_55B520(l->cap + 32, n);
+    int* p = (int*)new_5F8F60(nc * 4);
+    if (!p)
+        return;
+    for (int j = 0; j < l->cap && j < nc; j++)
+        p[j] = l->data[j];
+    int* old = l->data;
+    free_5F90B0(old);
+    l->data = p;
+    l->cap = nc;
+}
+static inline void Add_55B520(List55FA40* l, int v)
+{
+    if (l->Contains(v))
+        return;
+    if (l->count > l->cap - 1)
+        Grow_55B520(l, l->count + 1);
+    l->data[l->count] = v;
+    l->count++;
+}
+#endif
+MATCH_FUNC(0x55B520)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 T_55B520::T_55B520(int player, int fd)
@@ -1375,45 +1377,43 @@ T_55B520::T_55B520(int player, int fd)
 {
     T_55B520* self = this;
     int i;
-    int j;
-    int k;
     int lv;
     int ln;
     strcpy(name_120c, g_str_learn_default_uh_659370);
     sub_4BE980(fd, &f104, 4);
     sub_4BE980(fd, &f1a8, 4);
-    for (i = 0; i < 40; i++)
-        sub_4BE980(fd, &a108[i], 4);
-    for (i = 0; i < 8; i++)
-        for (j = 0; j < 4; j++) {
-            sub_4BE980(fd, &a1ac[i][j], 4);
-            sub_4BE980(fd, &a22c[i][j], 4);
+    for (int i1 = 0; i1 < 40; i1++)
+        sub_4BE980(fd, &a108[i1], 4);
+    for (int i2 = 0; i2 < 8; i2++)
+        for (int j1 = 0; j1 < 4; j1++) {
+            sub_4BE980(fd, &a1ac[i2][j1], 4);
+            sub_4BE980(fd, &a22c[i2][j1], 4);
         }
     lists_1144 = (int**)operator new(0x10);
     counts_1148 = (int*)operator new(0x10);
-    for (i = 0; i < 4; i++) {
-        i[counts_1148] = 0;
-        i[lists_1144] = 0;
+    for (int i3 = 0; i3 < 4; i3++) {
+        i3[counts_1148] = 0;
+        i3[lists_1144] = 0;
     }
-    for (i = 0; i < 11; i++)
-        a11e0[i] = 0;
-    for (i = 0; i < 4; i++) {
-        a117c[i] = 0;
-        a118c[i] = 1;
-        a119c[i] = 1;
-        a11ac[i] = 1;
+    for (int i4 = 0; i4 < 11; i4++)
+        a11e0[i4] = 0;
+    for (int i5 = 0; i5 < 4; i5++) {
+        a117c[i5] = 0;
+        a118c[i5] = 1;
+        a119c[i5] = 1;
+        a11ac[i5] = 1;
     }
-    for (i = 0; i < 4; i++) {
-        best_11bc[i] = -1;
-        ids_11cc[i] = -1;
+    for (int i6 = 0; i6 < 4; i6++) {
+        best_11bc[i6] = -1;
+        ids_11cc[i6] = -1;
     }
-    for (k = 0; k < 4; k++) {
+    for (int k1 = 0; k1 < 4; k1++) {
         int kn;
         sub_4BE980(fd, &kn, 4);
-        for (i = 0; i < kn; i++) {
+        for (int i7 = 0; i7 < kn; i7++) {
             int kv;
             sub_4BE980(fd, &kv, 4);
-            Append_566470(k, kv);
+            Append_566470(k1, kv);
         }
     }
     sub_4BE980(fd, &f2ac, 4);
@@ -1455,8 +1455,8 @@ T_55B520::T_55B520(int player, int fd)
         sub_4BE980(fd, &recs_f18[i], 8);
     cur_f1c = 0;
     if (g_save_version_6611fc >= 10.7f) {
-        for (k = 0; k < 2; k++) {
-            Slot55FA40* s = &slots_f20[k];
+        for (int k2 = 0; k2 < 2; k2++) {
+            Slot55FA40* s = &slots_f20[k2];
             int cnt;
             if (g_save_version_6611fc >= 11.22f)
                 sub_4BE980(fd, &s->flag_0, 4);
@@ -1493,8 +1493,8 @@ T_55B520::T_55B520(int player, int fd)
                 s->entries_28 = 0;
             } else {
                 s->entries_28 = new Entry55FA40[cnt];
-                for (j = 0; j < cnt; j++) {
-                    Entry55FA40* e = &slots_f20[k].entries_28[j];
+                for (int j2 = 0; j2 < cnt; j2++) {
+                    Entry55FA40* e = &slots_f20[k2].entries_28[j2];
                     if (g_save_version_6611fc >= 10.78f)
                         sub_4BE980(fd, &e->flag_0, 4);
                     sub_4BE980(fd, &e->f4, 4);
@@ -1519,75 +1519,75 @@ T_55B520::T_55B520(int player, int fd)
                 s->pct_10 = 100 - (s->sum_18 + s->sum_1c) * 100 / s->total_14;
             }
             s->f_c = 0;
-            for (j = 0; j < s->count_4; j++)
-                if (s->entries_28[j].len_c > 3 && s->entries_28[j].flag_0 == 0)
+            for (int j3 = 0; j3 < s->count_4; j3++)
+                if (s->entries_28[j3].len_c > 3 && s->entries_28[j3].flag_0 == 0)
                     s->f_c++;
         }
     } else {
-        for (k = 0; k < 2; k++) {
-            slots_f20[k].flag_0 = 0;
-            slots_f20[k].count_4 = 0;
-            slots_f20[k].value_8 = 0;
-            slots_f20[k].f_c = 0;
-            slots_f20[k].pct_10 = 0;
-            slots_f20[k].total_14 = 0;
-            slots_f20[k].sum_18 = 0;
-            slots_f20[k].sum_1c = 0;
-            slots_f20[k].cur_20 = 0;
-            slots_f20[k].f24 = 0;
-            slots_f20[k].entries_28 = 0;
+        for (int k3 = 0; k3 < 2; k3++) {
+            slots_f20[k3].flag_0 = 0;
+            slots_f20[k3].count_4 = 0;
+            slots_f20[k3].value_8 = 0;
+            slots_f20[k3].f_c = 0;
+            slots_f20[k3].pct_10 = 0;
+            slots_f20[k3].total_14 = 0;
+            slots_f20[k3].sum_18 = 0;
+            slots_f20[k3].sum_1c = 0;
+            slots_f20[k3].cur_20 = 0;
+            slots_f20[k3].f24 = 0;
+            slots_f20[k3].entries_28 = 0;
         }
     }
     sub_4BE980(fd, &count_f78, 4);
     recs_f7c = new RecF7C_55FA40[count_f78];
     if (!recs_f7c)
         return;
-    for (i = 0; i < count_f78; i++)
-        sub_4BE980(fd, &i[recs_f7c], 0x18);
+    for (int i8 = 0; i8 < count_f78; i8++)
+        sub_4BE980(fd, &i8[recs_f7c], 0x18);
     {
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
-            list_2c0.AddInline(lv);
+            Add_55B520(&list_2c0, lv);
         }
     }
     {
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
-            list_2d0.AddInline(lv);
+            Add_55B520(&list_2d0, lv);
         }
     }
     {
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
-            list_2e0.AddInline(lv);
+            Add_55B520(&list_2e0, lv);
         }
     }
     {
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
-            list_2f0.AddInline(lv);
+            Add_55B520(&list_2f0, lv);
         }
     }
     {
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
-            list_338.AddInline(lv);
+            Add_55B520(&list_338, lv);
         }
     }
     {
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
             sub_4BE980(fd, &lv, 4);
-            list_328.AddInline(lv);
+            Add_55B520(&list_328, lv);
         }
     }
-    for (i = 0; i < 750; i++)
-        sub_4BE980(fd, &counts_348[i], 4);
+    for (int i9 = 0; i9 < 750; i9++)
+        sub_4BE980(fd, &counts_348[i9], 4);
     sub_4BE980(fd, &count_f00, 4);
     grid_300.Load_4735E0(fd);
     sub_4BE980(fd, f04, 8);
@@ -1596,7 +1596,7 @@ T_55B520::T_55B520(int player, int fd)
         int dummy;
         int d[2];
         sub_4BE980(fd, &dummy, 4);
-        for (i = 0; i < 4; i++) {
+        for (int i10 = 0; i10 < 4; i10++) {
             sub_4BE980(fd, d, 8);
             sub_4BE980(fd, d, 8);
         }
@@ -1614,30 +1614,30 @@ T_55B520::T_55B520(int player, int fd)
     sub_4BE980(fd, cells_1084, 0xc0);
     sub_4BE980(fd, caps_116c, 0x10);
     sub_4BE980(fd, counts_115c, 0x10);
-    for (k = 0; k < 4; k++) {
-        if (caps_116c[k]) {
-            recs_114c[k] = new Rec18_55FA40[caps_116c[k]];
+    for (int k4 = 0; k4 < 4; k4++) {
+        if (caps_116c[k4]) {
+            recs_114c[k4] = new Rec18_55FA40[caps_116c[k4]];
             if (g_save_version_6611fc < 10.91f)
-                sub_4BE980(fd, recs_114c[k], caps_116c[k] * 0x14);
-            for (int m = 0; m < caps_116c[k]; m++) {
+                sub_4BE980(fd, recs_114c[k4], caps_116c[k4] * 0x14);
+            for (int m = 0; m < caps_116c[k4]; m++) {
                 if (g_save_version_6611fc > 10.9f) {
-                    sub_4BE980(fd, &recs_114c[k][m].id_0, 4);
-                    sub_4BE980(fd, &recs_114c[k][m].x_4, 1);
-                    sub_4BE980(fd, &recs_114c[k][m].y_5, 1);
-                    sub_4BE980(fd, &recs_114c[k][m].b_6, 1);
-                    sub_4BE980(fd, &recs_114c[k][m].f8, 4);
-                    sub_4BE980(fd, &recs_114c[k][m].b_c, 1);
-                    sub_4BE980(fd, &recs_114c[k][m].b_d, 1);
-                    sub_4BE980(fd, &recs_114c[k][m].f_e, 1);
-                    sub_4BE980(fd, &recs_114c[k][m].kind_f, 1);
-                    sub_4BE980(fd, &recs_114c[k][m].id_10, 4);
-                    sub_4BE980(fd, &recs_114c[k][m].f14, 4);
+                    sub_4BE980(fd, &recs_114c[k4][m].id_0, 4);
+                    sub_4BE980(fd, &recs_114c[k4][m].x_4, 1);
+                    sub_4BE980(fd, &recs_114c[k4][m].y_5, 1);
+                    sub_4BE980(fd, &recs_114c[k4][m].b_6, 1);
+                    sub_4BE980(fd, &recs_114c[k4][m].f8, 4);
+                    sub_4BE980(fd, &recs_114c[k4][m].b_c, 1);
+                    sub_4BE980(fd, &recs_114c[k4][m].b_d, 1);
+                    sub_4BE980(fd, &recs_114c[k4][m].f_e, 1);
+                    sub_4BE980(fd, &recs_114c[k4][m].kind_f, 1);
+                    sub_4BE980(fd, &recs_114c[k4][m].id_10, 4);
+                    sub_4BE980(fd, &recs_114c[k4][m].f14, 4);
                 } else {
-                    recs_114c[k][m].f14 = -1;
+                    recs_114c[k4][m].f14 = -1;
                 }
             }
         } else {
-            recs_114c[k] = 0;
+            recs_114c[k4] = 0;
         }
     }
     sub_4BE980(fd, a117c, 0x40);
