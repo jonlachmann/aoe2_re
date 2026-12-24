@@ -1645,7 +1645,7 @@ void TRIBE_Building_Object::SetOwner_534580(Owner531120* p)
 MATCH_FUNC(0x534700)
 float TRIBE_Building_Object::TravelFactor_534700(TRIBE_Building_Object* a1)
 {
-    REGFLOAT v = 1.0f;
+    FPREG v = 1.0f;
     if (this->LineOfSight_368(a1))
         v = 1.25f;
     else if (world_z_40 < a1->world_z_40)
@@ -2706,7 +2706,7 @@ void TRIBE_Building_Object::UpdatePileFacet_537150()
 MATCH_FUNC(0x5371A0)
 float TRIBE_Building_Object::GatherRate_5371A0()
 {
-    REGFLOAT r = g_flt_0_61c584;
+    FPREG r = g_flt_0_61c584;
     TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
     if ((m->reload_time_140 > g_flt_0_61c584 && m->max_range_134 > g_flt_1_61c598) || m->cls_16 == 4) {
         int id = m->secondary_projectile_1a8;
@@ -2929,9 +2929,9 @@ bool TRIBE_Building_Object::M_537790(unsigned char id, void* a2)
         return 0;
     if (id == 3 && a2) {
         RGE_Static_Object* o = (RGE_Static_Object*)a2;
-        REGFLOAT dx = o->world_x_38 - world_x_38;
-        REGFLOAT dy = o->world_y_3c - world_y_3c;
-        REGFLOAT d = (REGFLOAT)sqrt((REGFLOAT)(dx * dx + dy * dy));
+        FPREG dx = o->world_x_38 - world_x_38;
+        FPREG dy = o->world_y_3c - world_y_3c;
+        FPREG d = (FPREG)sqrt((FPREG)(dx * dx + dy * dy));
         d -= m->radius_x_34;
         d -= o->master_08->radius_x_34;
         if (d < g_flt_2_61d23c)

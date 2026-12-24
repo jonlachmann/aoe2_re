@@ -374,10 +374,10 @@ void C_cluster_524360::Place_524C10(T524Node* n)
 {
     int ix = (int)n->x_1c;
     int iy = (int)n->y_20;
-    REGFLOAT fx = n->x_1c - ix;
-    REGFLOAT fy = n->y_20 - iy;
-    REGFLOAT v = 0;
-    REGFLOAT dz = 0;
+    FPREG fx = n->x_1c - ix;
+    FPREG fy = n->y_20 - iy;
+    FPREG v = 0;
+    FPREG dz = 0;
     if (n->owner_2c) {
         T524Node** pp = &n->owner_2c->list_18;
         while (*pp) {
@@ -456,12 +456,12 @@ void C_cluster_524360::Place_524C10(T524Node* n)
         v = 1.0f;
         break;
     }
-    REGFLOAT z = tile->elev_06 + dz;
+    FPREG z = tile->elev_06 + dz;
     if (z > Height524C10(n))
         Height524C10(n) = z;
     RGE_Map* map = world_100->map_34;
     n->x_00 = (short)((fy + fx) * map->halfTileX_8eb4);
-    REGFLOAT a = v + fy + 1.0f - fx;
+    FPREG a = v + fy + 1.0f - fx;
     n->field_04 = (short)((a - Height524C10(n)) * world_100->map_34->halfTileY_8eb2);
 }
 
@@ -477,10 +477,10 @@ void C_cluster_524360::Play_524F30(T524Node* n)
 {
     if ((n->flags_40 & 8) == 8) {
         RGE_Game_World* v = world_100;
-        REGFLOAT vx = v->view_x_98;
-        REGFLOAT dx = n->x_1c - vx;
-        REGFLOAT vy = v->view_y_9c;
-        REGFLOAT dy = n->y_20 - vy;
+        FPREG vx = v->view_x_98;
+        FPREG dx = n->x_1c - vx;
+        FPREG vy = v->view_y_9c;
+        FPREG dy = n->y_20 - vy;
         int pan = (int)((dy + dx) * v->tile_scale_a0);
         int d = (int)(n->field_04 * g_flt_2000_626f8c / g_game_6645c4->drawSystem_68->width_2c + (dy - dx) * v->tile_scale_a0);
         int c;

@@ -33,7 +33,7 @@ public:
     float SegDist_5CFDF0(const Vector3& a, const Vector3& b, int* inside) const; // 0x5CFDF0 distance to segment a-b
     friend Vector3 operator*(float s, const Vector3& v);  // 0x5CFB60 (cdecl)
     float Magnitude() const { return (float)sqrt(x * x + y * y + z * z); }
-    void Normalize() { REGFLOAT m = Magnitude(); x /= m; y /= m; z /= m; }
+    void Normalize() { FPREG m = Magnitude(); x /= m; y /= m; z /= m; }
     Vector3& operator+=(const Vector3& o) { x += o.x; y += o.y; z += o.z; return *this; }
 };
 

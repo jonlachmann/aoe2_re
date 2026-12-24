@@ -415,7 +415,7 @@ int RGE_Action_Enter::Complete_403490()
                 type = 0;
             if (type == 0 || type == 1 || type == 2 || type == 3 || type == 0x38)
             {
-            u->attribute_amount_held_44 = (REGFLOAT)(int)(u->attribute_amount_held_44 + 0.5f);
+            u->attribute_amount_held_44 = (FPREG)(int)(u->attribute_amount_held_44 + 0.5f);
             actor_08->owner_0c->AddAttr_4AC310(type, actor_08->attribute_amount_held_44, 1);
             u = ((RGE_Static_Object*)actor_08);
             u->owner_0c->AddSN_4AA5D0(u->id_04, type, (int)u->attribute_amount_held_44);
@@ -500,8 +500,8 @@ int RGE_Action_Enter::TargetPoint_403740(float* x, float* y)
                 target_10->ActionState_408B90() != 0xb && target_10->ActionState_408B90() != 4 &&
                 target_10->ActionState_408B90() != 3)
             {
-                *x = (REGFLOAT)floor(actor_08->world_x_38) + 0.5f;
-                *y = (REGFLOAT)floor(actor_08->world_y_3c) + 0.5f;
+                *x = (FPREG)floor(actor_08->world_x_38) + 0.5f;
+                *y = (FPREG)floor(actor_08->world_y_3c) + 0.5f;
                 return 1;
             }
             *x = target_10->world_x_38;

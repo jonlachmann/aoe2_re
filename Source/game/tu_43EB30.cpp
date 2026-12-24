@@ -388,7 +388,7 @@ void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable
                 b = W43ECC0()->GetObject_5EA420(list[j]);
                 Vector3 d;
                 d = a->Position_407CB0() - b->Position_407CB0();
-                if ((REGFLOAT)sqrt(Z43F460(d) * Z43F460(d) + d.x * d.x) <= radius
+                if ((FPREG)sqrt(Z43F460(d) * Z43F460(d) + d.x * d.x) <= radius
                     && a->Sound_52BDB0((int)b->world_x_38, (int)b->world_y_3c) == a->Sound_52BEA0())
                     cnt++;
             }
@@ -413,7 +413,7 @@ void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable
             b = W43ECC0()->GetObject_5EA420(list[i]);
             Vector3 d;
             d = a->Position_407CB0() - b->Position_407CB0();
-            if ((REGFLOAT)sqrt(Z43F460(d) * Z43F460(d) + d.x * d.x) <= radius
+            if ((FPREG)sqrt(Z43F460(d) * Z43F460(d) + d.x * d.x) <= radius
                 && (unsigned char)b->Sound_52BEA0() == bestZone) {
                 list[i] = -1;
                 group[cnt] = b->id_04;

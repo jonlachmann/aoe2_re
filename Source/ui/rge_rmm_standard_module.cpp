@@ -149,7 +149,7 @@ void RGE_RMM_Standard_Module::InitLands_4CA070(int a1)
         }
     }
     if (map_type_3c == 5 || map_type_3c == 8) {
-        int total = (int)((REGFLOAT)((right_14 - 0x28) * (h_18 - 0x14)) * 0.7f);
+        int total = (int)((FPREG)((right_14 - 0x28) * (h_18 - 0x14)) * 0.7f);
         for (i = 0; i < land_count_1460; i++)
             land_44[i].size_00 = total / land_count_1460;
     }
@@ -255,7 +255,7 @@ void RGE_RMM_Standard_Module::InitObjects_4CA540()
         land_44[0].f_04 = 1;
         land_44[0].f_14 = 7;
         land_44[0].f_10 = 2;
-        land_44[0].size_00 = (int)((REGFLOAT)((h_18 - third * 2) * (right_14 - third * 2)) * 0.7f);
+        land_44[0].size_00 = (int)((FPREG)((h_18 - third * 2) * (right_14 - third * 2)) * 0.7f);
         land_44[0].f_1c = 10;
         land_44[0].x_08 = RMS_MAP()->w_08 / 2;
         land_44[0].y_0c = RMS_MAP()->h_0c / 2;
@@ -365,11 +365,11 @@ MATCH_FUNC(0x4CAC30)
 void RGE_RMM_Standard_Module::InitElevation_4CAC30()
 {
     InitElevation_4C2360();
-    REGFLOAT scale = ((REGFLOAT)rand_5FCA45() * 0.001831110566854477f + 70.0f) * 0.01f;
+    FPREG scale = ((FPREG)rand_5FCA45() * 0.001831110566854477f + 70.0f) * 0.01f;
     if (map_type_3c == 7)
         scale *= 5.0f;
     for (int i = 0; i < elev_count_50e0; i++)
-        elev_4798[i].f_00 = (int)((REGFLOAT)elev_4798[i].f_00 * scale);
+        elev_4798[i].f_00 = (int)((FPREG)elev_4798[i].f_00 * scale);
     sub_4378C0(g_debug_log_669558, "Random Map elevation initilization, rand: %d", rand_5FCA45());
 }
 

@@ -635,7 +635,7 @@ Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r, No
 MATCH_FUNC(0x484880)
 void C_cluster_483790::Mark_484880(float x, float y, float r1, float r2, char set)
 {
-    REGFLOAT R = r1 + r2;
+    FPREG R = r1 + r2;
     int x0 = (int)(x - R);
     int y0 = (int)(y - R);
     int x1 = (int)(R + x);

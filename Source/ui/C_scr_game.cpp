@@ -2220,7 +2220,7 @@ void TRIBE_Screen_Game::Tick_4DB890()
             if (!g_game_6645c4->Get_41C8E0() || (b = g_game_6645c4->M_41C880(1) / g_game_6645c4->Get_41C8E0()) == 0)
                 b = 1;
             unsigned v = g_comm_handler_664520->turnTiming_15f8->playerFrame_1bc[g_comm_handler_664520->GetMe_42D470()];
-            if (g_6542C4 != 0 && v >= 0x43 && v <= 0x7d && (REGFLOAT)b / (REGFLOAT)a <= 2.0f)
+            if (g_6542C4 != 0 && v >= 0x43 && v <= 0x7d && (FPREG)b / (FPREG)a <= 2.0f)
                 count = 2;
             else
                 count = 1;

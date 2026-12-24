@@ -1487,7 +1487,7 @@ float UnitAIModule::F_414AD0_414AD0()
     } else if (n == 4) {
         pct = 50;
     }
-    REGFLOAT r = pct * unit_04->master_08->line_of_sight_2c * 0.01f;
+    FPREG r = pct * unit_04->master_08->line_of_sight_2c * 0.01f;
     if (r < 1.0f)
         return 1.0f;
     return r;
@@ -2300,7 +2300,7 @@ int UnitAIModule::Flee_416610(int a, int id)
     float r = unit_04->GetSpeed_48E2D0() * 2.0f;
     if (unit_04->owner_0c->Get_48F970() == 1 && unit_04->master_08->cls_16 == 0x14)
         r = 10.0f;
-    REGFLOAT len = (REGFLOAT)sqrt(sx * sx + sy * sy);
+    FPREG len = (FPREG)sqrt(sx * sx + sy * sy);
     if (len < 1e-7f) {
         sx = rand_5FCA45() * 6.1037019e-05f - 1.0f;
         sy = rand_5FCA45() * 6.1037019e-05f - 1.0f;
@@ -3795,7 +3795,7 @@ int UnitAIModule::BackAway_419B20(int id, float r, int f)
             }
         }
     }
-    REGFLOAT len = (REGFLOAT)sqrt(dx * dx + dy * dy);
+    FPREG len = (FPREG)sqrt(dx * dx + dy * dy);
     float nx = -(dx / len * d);
     nx += unit_04->world_x_38;
     float ny = -(dy / len * d);

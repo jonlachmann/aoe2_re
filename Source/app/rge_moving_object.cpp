@@ -646,7 +646,7 @@ void RGE_Moving_Object::Init_48C240(PTRINT a1, PTRINT a2, float a3, float a4, fl
     Init_41A1D0(a1, a2, a3, a4, a5);
     C_vt621A28_Sprite** ps = &sprite_10;
     if (sprite_10 && (sprite_10->flags_70 & 2) && sprite_10->facets_60 > 1) {
-        REGFLOAT a = RandFacing_48C240(*ps);
+        FPREG a = RandFacing_48C240(*ps);
         angle_b8 = a;
         if (a < 0.0f) {
             angle_b8 = a + 6.2831855f;
@@ -665,7 +665,7 @@ int RGE_Action_Object::Init_48C330(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
     byte_4e = 0x1e;
     RGE_Sprite* g = sprite_10;
     if (g && (g->sequence_type_70 & 2) && g->count_60 > 1) {
-        angle_B8 = (REGFLOAT)((rand_5FCA45() * sprite_10->count_60 / 0x7fff) * (g_dbl_two_pi_621d30 / sprite_10->count_60));
+        angle_B8 = (FPREG)((rand_5FCA45() * sprite_10->count_60 / 0x7fff) * (g_dbl_two_pi_621d30 / sprite_10->count_60));
         if (angle_B8 < g_flt_0_61c584)
             angle_B8 += g_flt_two_pi_62117c;
         else if (angle_B8 > g_flt_two_pi_62117c)
@@ -876,8 +876,8 @@ MATCH_FUNC(0x48CBC0)
 float RGE_Action_Object::Diff_48CBC0(RGE_Action_Object* t, float x, float y)
 {
     int n;
-    REGFLOAT dx, dy;
-    REGFLOAT a;
+    FPREG dx, dy;
+    FPREG a;
     if (sprite_10 != 0)
     {
         n = sprite_10->count_60;
@@ -899,7 +899,7 @@ float RGE_Action_Object::Diff_48CBC0(RGE_Action_Object* t, float x, float y)
         dy = y;
     }
     dy -= world_y_alias_3c;
-    a = (REGFLOAT)atan2(dy, dx);
+    a = (FPREG)atan2(dy, dx);
     if (a < g_flt_0_61c584)
         a += g_flt_two_pi_62117c;
     a -= angle_B8;
@@ -1351,8 +1351,8 @@ int RGE_Action_Object::Line_48DCD0(int a1, float* x, float* y, void* pts)
     while (i < p->count_0c) {
         int out[2];
         if (Line_48E120(p0, p1, out, a1, a1, 1) == 1) {
-            *x = (REGFLOAT)out[0] + 0.5f;
-            *y = (REGFLOAT)out[1] + 0.5f;
+            *x = (FPREG)out[0] + 0.5f;
+            *y = (FPREG)out[1] + 0.5f;
             return 1;
         }
         p0[0] = p1[0];
@@ -1751,7 +1751,7 @@ int RGE_Action_Object::SetPath_48EAE0(int a1, float x, float y, float z, float a
         Vector3 d;
         d = position_E4 - pendingPath_10C->pts_10->GetAt_4A6EE0(0);
         double dz = d.z;
-        if ((REGFLOAT)sqrt(d.x * d.x + dz * dz) > 1.0000000e-7f)
+        if ((FPREG)sqrt(d.x * d.x + dz * dz) > 1.0000000e-7f)
             p->PushFront_4A6F50(position_E4);
         for (int i = 0; i < pendingPath_10C->pts_10->count_0c; i++)
             p->Append_4A6FF0(pendingPath_10C->pts_10->GetAt_4A6EE0(i));
@@ -1786,7 +1786,7 @@ int RGE_Action_Object::SetPath_48EAE0(int a1, float x, float y, float z, float a
             Vector3 d;
             int k = p->count_0c - 1;
             d = goal - p->GetAt_4A6EE0(k);
-            if ((REGFLOAT)sqrt(Z_48EAE0(d) * Z_48EAE0(d) + d.x * d.x) > 1.0000000e-7f)
+            if ((FPREG)sqrt(Z_48EAE0(d) * Z_48EAE0(d) + d.x * d.x) > 1.0000000e-7f)
                 p->Append_4A6FF0(goal);
         }
         path_108->Set_4A6AC0(p, a5, a1);
@@ -2670,7 +2670,7 @@ int RGE_Action_Object::FollowPath_48F990()
     }
     Vector3 fwd = *(Vector3*)&forward_F0;
     if (IsMode_52C620(3) || IsMode_52C620(4)) {
-        REGFLOAT m = (REGFLOAT)sqrt(fwd.x * fwd.x + fwd.z * fwd.z);
+        FPREG m = (FPREG)sqrt(fwd.x * fwd.x + fwd.z * fwd.z);
         fwd.x /= m;
         fwd.y = 0.0f / m;
         fwd.z /= m;
@@ -2918,7 +2918,7 @@ Vector3 RGE_Action_Object::Project_492040(Vector3* dir, float t)
         return position_E4;
     Vector3 p;
     p = ((TPath492040*)mover_110)->pos + t * ((TPath492040*)mover_110)->vel;
-    REGFLOAT h = Get_4919A0(((TMap492040*)owner_0c->world_8c->map_34)->rows[(int)position_E4.z][(int)position_E4.x].f5);
+    FPREG h = Get_4919A0(((TMap492040*)owner_0c->world_8c->map_34)->rows[(int)position_E4.z][(int)position_E4.x].f5);
     if (p.z > h || p.z <= 0.0f)
         p.z = h;
     Vector3 r;

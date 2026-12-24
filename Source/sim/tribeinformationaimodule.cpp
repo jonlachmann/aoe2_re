@@ -2300,9 +2300,9 @@ int C_cluster_55FA40::Pick_55EB60(int k, RGE_Static_Object* o, float* x, float* 
         if ((((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 5 || ((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 0x1f || ((TRIBE_Master_Combat_Object*)t->master_08)->cls_16 == 0x21) && t->worker_num_4f > 5)
             continue;
         int score = recs_114c[k][i].f8 * 10;
-        REGFLOAT dx = o->world_x_38 - t->world_x_38;
-        REGFLOAT dy = o->world_y_3c - t->world_y_3c;
-        REGFLOAT d = (REGFLOAT)sqrt(dy * dy + dx * dx);
+        FPREG dx = o->world_x_38 - t->world_x_38;
+        FPREG dy = o->world_y_3c - t->world_y_3c;
+        FPREG d = (FPREG)sqrt(dy * dy + dx * dx);
         if (d <= 2.0f)
             score -= 40;
         else if (d > 4.0f)
@@ -5560,7 +5560,7 @@ float C_cluster_55FA40::Explored_567BF0()
             if (v == 0xff || v == 2)
                 n++;
         }
-    return (REGFLOAT)n / (w * h);
+    return (FPREG)n / (w * h);
 }
 
 #pragma intrinsic(strcpy)

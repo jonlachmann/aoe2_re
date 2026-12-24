@@ -215,6 +215,8 @@ void* openfile_602809(const char* name, const char* mode, int, void*)
     if (stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode))
         return 0;
     FILE* f = fopen(path.c_str(), m);
+    if (!f && strcasestr(name, "data\\load"))   // the computer player's scripts: without them it only sits there
+        fprintf(stderr, "native: cannot open %s (%s): %s\n", path.c_str(), mode, strerror(errno));
     return f && text && m[0] == 'r' && !plus ? TextFile(f) : f;
 }
 

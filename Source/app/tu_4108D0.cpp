@@ -296,7 +296,7 @@ RGE_Action_Object* C_vt61D5A8::Best_4111E0(int t16, int t10, int all)
         if (o->type_4e == 0x50 && ((TRIBE_Building_Object*)o)->host_1c4) o = ((TRIBE_Building_Object*)o)->host_1c4;
         if (!all && o->Get_52BC80()) continue;
         if (o->master_08->cls_16 != t16) continue;
-        if (!((REGFLOAT)o->master_08->hit_points_2a > o->hp_30)) continue;
+        if (!((FPREG)o->master_08->hit_points_2a > o->hp_30)) continue;
         if (o->CanAffordRepair_407B40() != 1) continue;
         if (t10 != -1 && t10 != o->master_08->id_10) continue;
         if (o->field_68) continue;

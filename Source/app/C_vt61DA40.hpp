@@ -31,7 +31,7 @@ public:
     V3_52C470(float a, float b, float c) { x = a; y = b; z = c; }
     V3_52C470 Cross(const V3_52C470& o) const;   // 0x5CFCF0
     float Magnitude() const { return (float)sqrt(x * x + y * y + z * z); }
-    void Normalize() { REGFLOAT m = Magnitude(); x /= m; y /= m; z /= m; }
+    void Normalize() { FPREG m = Magnitude(); x /= m; y /= m; z /= m; }
     float Dot(const V3_52C470& o) const { return x * o.x + y * o.y + z * o.z; }
 };
 

@@ -180,8 +180,7 @@ fi
 # The world test (AOE_TEST_WORLD) uses the matched classes.
 # bot.cpp plays its human player (AOE_BOT=1).
 for t in world_test bot; do
-  "$CC" -x c++ -std=c++98 -w -O1 -g $SEM -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
-      -I"$R/Source" -c "$R/Source/host/$t.cpp" -o "$B/$t.o" || echo "$t: FAILED"
+  host_obj "$R/Source/host/$t.cpp" "$B/$t.o" || echo "$t: FAILED"
 done
 
 # Standard matched objects only (exclude generated glue/extra probes).
@@ -339,8 +338,8 @@ done
 # shellcheck disable=SC2086
 EXTRA4=$(probe_extra "$R/Scripts/matched_probe_globals.cpp" gexec --globals $GEXEC)
 # shellcheck disable=SC2086
-if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
-    "$B/matched_globals.o" "$B/matched_guest_image.o" $GEXEC $EXTRA4 "$R/Scripts/matched_probe_globals.cpp" \
+if host_obj "$R/Scripts/matched_probe_globals.cpp" "$B/probe_globals_main.o" 2>"$B/link_globals_exec.err" && "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
+    "$B/matched_globals.o" "$B/matched_guest_image.o" $GEXEC $EXTRA4 "$B/probe_globals_main.o" \
     -o "$B/probe_globals_exec" 2>"$B/link_globals_exec.err"; then
   "$B/probe_globals_exec"
   echo "globals exec probe: OK ($(echo "$GEXEC" | wc -w | tr -d ' ') objects)"
@@ -369,7 +368,7 @@ done
 # shellcheck disable=SC2086
 if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -Wl,-no_pie -I"$R/Source" \
     $ALLOBJ \
-    "$R/Scripts/matched_probe_globals.cpp" -lz $SDL_LIBS -o "$B/probe_all" 2>"$B/link_all.err"; then
+    "$B/probe_globals_main.o" -lz $SDL_LIBS -o "$B/probe_all" 2>"$B/link_all.err"; then
   "$B/probe_all"
   echo "all matched objects linked: $(echo "$ALLOBJ" | wc -w | tr -d ' '); probe_all: OK"
 else

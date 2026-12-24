@@ -2921,16 +2921,16 @@ void TRIBE_World::RateDown_5CE3F0(unsigned char kind)
 MATCH_FUNC(0x5CE560)
 int TRIBE_World::Step_5CE560(int n, float t, float* t_out, float* step_out)
 {
-    REGFLOAT k;
+    FPREG k;
     if (g_flt_100_61d990 * g_flt_0_5_62c9a0 > t)
         k = g_flt_0_03_62c9a8;
     else if ((g_flt_0_2_62c9a4 + g_flt_0_5_62c9a0) * g_flt_100_61d990 > t)
         k = g_flt_0_03_62c9ac;
     else
         k = g_flt_0_03_62c9b0;
-    REGFLOAT nt = k * g_flt_100_61d990 + t;
+    FPREG nt = k * g_flt_100_61d990 + t;
     *t_out = nt;
-    REGFLOAT d = nt - t;
+    FPREG d = nt - t;
     if (d < g_flt_0_61c584)
         d *= g_flt_neg1_61c5a8;
     *step_out = (int)d * g_flt_0_01_61d9a0;

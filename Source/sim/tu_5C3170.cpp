@@ -553,12 +553,12 @@ void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char col
     short n = (x < y) ? x : y;
     short off;
     if (row->step_20 < 1.0f) {
-        REGFLOAT v = (REGFLOAT)n * row->step_20;
+        FPREG v = (FPREG)n * row->step_20;
         off = (short)(int)v;
-        if (!(v - (REGFLOAT)off < row->step_20))
+        if (!(v - (FPREG)off < row->step_20))
             return;
     } else {
-        off = (short)(int)((REGFLOAT)n * row->scale_18);
+        off = (short)(int)((FPREG)n * row->scale_18);
     }
     int px = cols_12c[row->line_00].x_02 + off;
     int py = top_138 + row->line_00;

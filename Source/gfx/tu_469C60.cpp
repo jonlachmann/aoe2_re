@@ -54,7 +54,7 @@ int C_cluster_469D80::Add_469CE0(int id)
         if (!Grow_46A100(capacity_10 * 2))
             return 0;
     }
-    REGFLOAT r = sub_465860((S465770Unit*)u);
+    FPREG r = sub_465860((S465770Unit*)u);
     r += r;
     if (r > speed_20)
         speed_20 = r;

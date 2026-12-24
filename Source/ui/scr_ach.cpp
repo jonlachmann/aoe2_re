@@ -929,7 +929,7 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
                 unsigned r = ((C_cluster_5942E0*)pl->obj_16c0)->Count_595A20();
                 int pct;
                 if (r > 0)
-                    pct = (int)((REGFLOAT)v / (REGFLOAT)r * 100.0f);
+                    pct = (int)((FPREG)v / (FPREG)r * 100.0f);
                 else
                     pct = 0;
                 itoa_6087FE(pct, numbuf, 10);

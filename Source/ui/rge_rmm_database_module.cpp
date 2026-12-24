@@ -776,7 +776,7 @@ void RGE_RMM_Database_Module::InitTerrain_4C2050()
     terr_count_2580 = m->n_30;
     int i;
     for (i = 0; i < m->n_30; i++) {
-        terr_147c[i].f_00 = (int)((REGFLOAT)((*pp)[i].f_00 * area) * 0.01f);
+        terr_147c[i].f_00 = (int)((FPREG)((*pp)[i].f_00 * area) * 0.01f);
         terr_147c[i].type_08 = (*pp)[i].f_04;
         terr_147c[i].f_0c = (*pp)[i].f_08;
         terr_147c[i].f_14 = (*pp)[i].f_10;

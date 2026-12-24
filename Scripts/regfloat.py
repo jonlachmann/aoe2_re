@@ -3,7 +3,7 @@
 
 VC6 keeps float locals in x87 registers with a double's 53 bits and rounds only when it stores them. For every MATCH_FUNC the
 original's code tells: no `fstp dword [stack]` means no local was ever rounded. In those functions `float x` and `(float)` become
-REGFLOAT (ptrint.h: float for VC6, double natively). Functions that do store to the stack are listed for a look by hand:
+FPREG (ptrint.h: float for VC6, double natively). Functions that do store to the stack are listed for a look by hand:
 an argument or a struct member is rounded natively too, a spilled local must stay float."""
 import os, re, subprocess, sys
 import pefile
@@ -50,8 +50,8 @@ def convert(t):
         names += re.findall(r"(?:^|,)\s*([A-Za-z_]\w*)\s*(?==|,|$)", re.sub(r"\([^()]*\)", "", t[m.end():t.index(";", m.end())]))
     if any(re.search(r"(?<!&)&\s*%s\b" % n, t) for n in names):   # its address is taken: a memory variable
         return None
-    t = decl.sub(lambda m: m.group(1) + "REGFLOAT" + m.group(2), t)
-    return re.sub(r"\(float\)", "(REGFLOAT)", t)
+    t = decl.sub(lambda m: m.group(1) + "FPREG" + m.group(2), t)
+    return re.sub(r"\(float\)", "(FPREG)", t)
 
 
 if __name__ == "__main__":

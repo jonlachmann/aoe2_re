@@ -1242,7 +1242,7 @@ int RGE_Unit_Group::Update_46B270()
                 e = 5.0f * dir_10 + *(Vector3*)pos_04;
                 g_object_manager_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], e.x, e.z, g_color_fill_65e3c8, 6);
             }
-            if ((REGFLOAT)fabs((&dir_10)->Angle(dir)) > g_flt_quarter_pi_620b10) {
+            if ((FPREG)fabs((&dir_10)->Angle(dir)) > g_flt_quarter_pi_620b10) {
                 path_130.Clear_469AB0();
                 M_46D7B0(100.0f);
                 M_46C980(-1);
@@ -1372,7 +1372,7 @@ if (g_scan_count_66e3f4 <= 0) {
             u->UseC8_4921D0();
             Vector3 d;
             d = u->Position_407CB0() - *(Vector3*)&recs_DC[i].c_24;
-            recs_DC[i].b_18.z -= (REGFLOAT)sqrt(d.x * d.x + Z46B270(d) * Z46B270(d));
+            recs_DC[i].b_18.z -= (FPREG)sqrt(d.x * d.x + Z46B270(d) * Z46B270(d));
             *(Vector3*)&recs_DC[i].c_24 = u->Position_407CB0();
         }
     }
@@ -1453,7 +1453,7 @@ int RGE_Unit_Group::Add_46BCE0(int id, PTRINT a2)
     recs_DC[count_D0].Reset();
     count_D0++;
     ranks_174.Add_46A300(id, a2);
-    REGFLOAT s = sub_465860(u) * 2;
+    FPREG s = sub_465860(u) * 2;
     if (s > *(float*)&field_118)
         *(float*)&field_118 = s;
     flags_FC |= g_group_bit_masks_620958[1];
@@ -2394,7 +2394,7 @@ int RGE_Unit_Group::M_46E2D0(RGE_Action_Object* t, float x, float z)
             FillInf_472A70();
             if (pending_F4 == 0)
                 HandOver_472380(u);
-            REGFLOAT r;
+            FPREG r;
             if (pending_F4 == 0)
                 r = attack_range_11C;
             else
@@ -2407,7 +2407,7 @@ int RGE_Unit_Group::M_46E2D0(RGE_Action_Object* t, float x, float z)
                 field_350 = res;
                 ((TUGRec46E2D0*)&target_34C)->Set(u->Position_407CB0(), r);
                 RGE_Master_Static_Object* m = u->master_08;
-                target_radius_364 = (REGFLOAT)sqrt(m->radius_x_34 * m->radius_x_34 + m->radius_y_38 * m->radius_y_38);
+                target_radius_364 = (FPREG)sqrt(m->radius_x_34 * m->radius_x_34 + m->radius_y_38 * m->radius_y_38);
                 order_33C = 9;
                 { unsigned int* f = &flags_FC; *f &= ~g_group_flag_bit3_620964; }
                 flags_FC |= g_group_flag_bit4_620968;
@@ -2493,9 +2493,9 @@ int RGE_Unit_Group::Order_46E6D0(int order, RGE_Action_Object* target, float x, 
         o->pos_08 = target->Position_407CB0();
         o->range_14 = range + 2.0f;
         RGE_Master_Static_Object* m = target->master_08;
-        REGFLOAT b = m->radius_y_38;
-        REGFLOAT a = m->radius_x_34;
-        target_radius_364 = (REGFLOAT)sqrt(a * a + b * b);
+        FPREG b = m->radius_y_38;
+        FPREG a = m->radius_x_34;
+        target_radius_364 = (FPREG)sqrt(a * a + b * b);
     }
     order_33C = order;
     return 1;

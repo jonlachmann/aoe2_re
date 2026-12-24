@@ -2320,7 +2320,7 @@ void RGE_Static_Object::Unplace_529DB0()
 MATCH_FUNC(0x529E50)
 float RGE_Static_Object::SetLocation_529E50(float x, float y, float z)
 {
-    REGFLOAT dz = 0.0f;
+    FPREG dz = 0.0f;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     if (inside_obj_20)
         return 0.0f;
@@ -2586,7 +2586,7 @@ void RGE_Static_Object::AddHp_52A680(float v, unsigned char mode)
         }
         break;
     case 0: {
-        REGFLOAT m = (REGFLOAT)master_08->hit_points_2a;
+        FPREG m = (FPREG)master_08->hit_points_2a;
         hp_30 = (short)((m + v) * hp_30 / m);
         break;
     }
@@ -2604,7 +2604,7 @@ void RGE_Static_Object::MulHp_52A710(float v, unsigned char mode)
         }
         break;
     case 0:
-        { REGFLOAT t = hp_30; t *= v; hp_30 = (short)(t + 0.5f); }
+        { FPREG t = hp_30; t *= v; hp_30 = (short)(t + 0.5f); }
         break;
     }
 }
@@ -2965,7 +2965,7 @@ void RGE_Static_Object::Damage_52B220(int n, T52B2C0Pair* p, float scale, PTRINT
 MATCH_FUNC(0x52B2C0)
 float RGE_Static_Object::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, PTRINT a4, PTRINT a5)
 {
-    REGFLOAT sum = g_flt_0_61c584;
+    FPREG sum = g_flt_0_61c584;
     if (p && n > 0)
     {
         for (int i = 0; i < n; i++)
@@ -3005,7 +3005,7 @@ void RGE_Static_Object::SetAttr_52B350(float v, char add, char clamp)
     else
         attribute_amount_held_44 = v;
     if (clamp) {
-        REGFLOAT m = (REGFLOAT)master_08->resource_capacity_84;
+        FPREG m = (FPREG)master_08->resource_capacity_84;
         if (m < attribute_amount_held_44)
             attribute_amount_held_44 = m;
     }
@@ -3019,7 +3019,7 @@ char RGE_Static_Object::Heal_52B3A0(float v)
     hp_30 += v;
     if (v < g_flt_0_61c584 && hp_30 < g_flt_1_61c598)
         hp_30 = 1.0f;
-    REGFLOAT hp = master_08->hit_points_2a;
+    FPREG hp = master_08->hit_points_2a;
     if (hp <= hp_30)
     {
         hp_30 = hp;
@@ -3071,7 +3071,7 @@ float RGE_Static_Object::Dist_52B480(RGE_Static_Object* o, float x, float y)
         dx = 0.0f;
     if (dy < 0.0f)
         dy = 0.0f;
-    REGFLOAT d = (REGFLOAT)sqrt(dy * dy + dx * dx);
+    FPREG d = (FPREG)sqrt(dy * dy + dx * dx);
     if (d <= 0.0f)
         d = 0.0f;
     return d;
@@ -3088,7 +3088,7 @@ float RGE_Static_Object::Dist_52B510(float x, float y, float z)
         dx = 0.0f;
     if (dy < 0.0f)
         dy = 0.0f;
-    REGFLOAT d = (REGFLOAT)sqrt(dy * dy + dx * dx);
+    FPREG d = (FPREG)sqrt(dy * dy + dx * dx);
     if (d <= 0.0f)
         d = 0.0f;
     return d;
@@ -3530,10 +3530,10 @@ char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
     unsigned char c = ((VisGrid*)p->visible_88)->Get_5DDB50(tx, ty);
     if (c == 0xf || (c == 0x80 && !owner_0c->world_8c->map_34->no_fog_8ece) ||
         (c == 0 && owner_0c->world_8c->map_34->all_visible_8ecd && !owner_0c->world_8c->map_34->no_fog_8ece)) {
-        REGFLOAT px = p->view_x_168;
-        REGFLOAT dx = world_x_38 - px;
-        REGFLOAT py = p->view_y_16c;
-        REGFLOAT dy = world_y_3c - py;
+        FPREG px = p->view_x_168;
+        FPREG dx = world_x_38 - px;
+        FPREG py = p->view_y_16c;
+        FPREG dy = world_y_3c - py;
         *x = (int)((dy + dx) * owner_0c->world_8c->tile_scale_a0);
         int d = (int)(screen_y_offset_2a * g_flt_2000_626f8c / g_game_6645c4->drawSystem_68->width_2c +
                       (dy - dx) * owner_0c->world_8c->tile_scale_a0);

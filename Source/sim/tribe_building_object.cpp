@@ -2588,7 +2588,7 @@ void TRIBE_Building_Object::StatusCheck_531120()
     }
     field_1ED = 0;
     if (acts_1E8->f8 == 0) {
-        REGFLOAT r = owner_0C->Sum_5A5AD0(*id_1DC);
+        FPREG r = owner_0C->Sum_5A5AD0(*id_1DC);
         Res531120* res = owner_0C->res_a8;
         short mode;
         if (res->f[0x2c / 4] + res->f[0x144 / 4] + r > res->f[0x80 / 4])
@@ -2648,7 +2648,7 @@ int TRIBE_Building_Object::M_531380(short* b, short* c)
 MATCH_FUNC(0x531400)
 float TRIBE_Building_Object::TravelFactor_531400(TRIBE_Building_Object* a1)
 {
-    REGFLOAT t = this->TravelFactor_534700(a1);
+    FPREG t = this->TravelFactor_534700(a1);
     if (field_1F4 > 0)
         t *= g_flt_1_2_623e70;
     else if (field_1F0 > 0)
@@ -2698,8 +2698,8 @@ void TRIBE_Building_Object::M_531550(char terrain)
 {
     Map531550* map = ((Map531550*)((RGE_Game_World*)owner_0C->map_8c)->map_34);
     TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
-    REGFLOAT rx = m->alt_radius_x_64;
-    REGFLOAT ry = m->alt_radius_y_68;
+    FPREG rx = m->alt_radius_x_64;
+    FPREG ry = m->alt_radius_y_68;
     int x0 = (int)(world_x_38 - rx);
     PTRINT y0 = (int)(world_y_3c - ry);
     int x1 = (int)(world_x_38 + rx - g_dbl_0_001_61deb0);
@@ -3003,7 +3003,7 @@ float TRIBE_Building_Object::Cost_531F60(float x, float y, float a3, float a4)
         dx = 0.0f;
     if (dy < 0.0f)
         dy = 0.0f;
-    REGFLOAT d = (REGFLOAT)sqrt(dy * dy + dx * dx);
+    FPREG d = (FPREG)sqrt(dy * dy + dx * dx);
     if (d < 0.1f)
         d = 0.1f;
     return (d / (float)((RGE_Game_World*)owner_0C->map_8c)->map_34->width + 0.3f) * d * a3 * 2.0f / a4;

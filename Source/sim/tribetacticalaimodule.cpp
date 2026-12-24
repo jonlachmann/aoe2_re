@@ -1855,7 +1855,7 @@ void TribeTacticalAIModule::Plan_575F30()
     int pct = (int)(player_f4->info_f0->ratio_88->Ratio_5DDCF0() * 100.0f);
     int sites = player_f4->sites_1658.Count_55F0E0(-1, list_c98.At(0));
     if (Count_575F30(&list_f8) >= 3) {
-        list_108.limit = (int)ceil((REGFLOAT)Sn(0) * Count_575F30(&list_f8) * 0.01f);
+        list_108.limit = (int)ceil((FPREG)Sn(0) * Count_575F30(&list_f8) * 0.01f);
         int e = M_5795E0();
         if (list_108.limit + e > Sn(18))
             list_108.limit = Sn(18) - e;

@@ -1739,12 +1739,12 @@ void TRIBE_Panel_Timeline::Rebuild_5B0530()
         max_1b0 = 1;
         enabled_1c0 = 0;
     }
-    scale_1a4 = (REGFLOAT)w / (REGFLOAT)max_1b0;
+    scale_1a4 = (FPREG)w / (FPREG)max_1b0;
     if (scale_1a4 < 1.0f) {
         scale_1a4 = 1.0f;
         steps_1ac = w;
         skip_1d0 = max_1b0 - w;
-        skip_1d4 = (REGFLOAT)max_1b0 / (REGFLOAT)skip_1d0;
+        skip_1d4 = (FPREG)max_1b0 / (FPREG)skip_1d0;
     } else {
         steps_1ac = max_1b0;
         skip_1d0 = 0;

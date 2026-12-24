@@ -647,7 +647,7 @@ void RGE_Victory_Conditions::Attr_5D0FD0(ScoreNode5C30C0* n)
                 v += pl[i]->attrs[n->amount_1c];
         }
     }
-    if (v >= (REGFLOAT)n->amount_20)
+    if (v >= (FPREG)n->amount_20)
         n->kind_2e = 2;
     else
         n->kind_2e = 0;
@@ -668,7 +668,7 @@ void RGE_Victory_Conditions::Explored_5D1080(ScoreNode5C30C0* n)
             if ((((unsigned char*)owner_C->diplomacy)[i] == 0 && ((unsigned char*)pl[i]->diplomacy)[owner_C->player_id] == 0
                  && pl[i]->b154)
                 || i == owner_C->player_id) {
-                if (((VisGrid*)pl[i]->visible_88)->Ratio_5DDCF0() * 100.0f >= (REGFLOAT)n->amount_20) {
+                if (((VisGrid*)pl[i]->visible_88)->Ratio_5DDCF0() * 100.0f >= (FPREG)n->amount_20) {
                     n->kind_2e = 2;
                     return;
                 }
@@ -676,7 +676,7 @@ void RGE_Victory_Conditions::Explored_5D1080(ScoreNode5C30C0* n)
         }
         return;
     }
-    if (((VisGrid*)owner_C->visible_88)->Ratio_5DDCF0() * 100.0f >= (REGFLOAT)n->amount_20)
+    if (((VisGrid*)owner_C->visible_88)->Ratio_5DDCF0() * 100.0f >= (FPREG)n->amount_20)
         n->kind_2e = 2;
 }
 
@@ -1279,10 +1279,10 @@ MATCH_FUNC(0x5D1E60)
 void RGE_Victory_Conditions::UpdateRatio_5D1E60(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        float f = (REGFLOAT)(int)owner_C->attrs[it->attr];
+        float f = (FPREG)(int)owner_C->attrs[it->attr];
         if (f > it->best)
             it->best = f;
-        int s = (int)(it->best / (REGFLOAT)it->divisor) * it->points;
+        int s = (int)(it->best / (FPREG)it->divisor) * it->points;
         if (s != it->value) {
             total_1C += s - it->value;
             it->value = s;

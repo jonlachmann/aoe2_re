@@ -187,7 +187,7 @@ T_403DE0::T_403DE0(U403DE0* unit, RGE_Task* a2, O403DE0* target)
     this->field_51 = 0;
     if (this->field_30 != 0 && this->field_40 == 0x31)
     {
-        REGFLOAT f = 1.0f;
+        FPREG f = 1.0f;
         this->field_44 = 4;
         this->field_45 = 0;
         if (this->field_30->resMult_16 != -1)
