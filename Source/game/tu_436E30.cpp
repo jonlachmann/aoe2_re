@@ -108,6 +108,13 @@ void C_cluster_436E30::Refresh_437030()
     S437030Ent* e = ents_c;
     for (int i = 0; i < count_8; i++, e++) {
         unsigned int bits;
+#ifdef MATCHED_NATIVE
+        // On map row 0 the exe reads row -1, which is the grid object's own memory (the pointer
+        // before the row table). Row 0 has no row above it: leave it out.
+        if (block_10[i] && e->y <= 0) {
+            bits = g_vis_rows_77227c[0][e->x] | (e->x > 0 ? g_vis_rows_77227c[0][e->x - 1] : 0);
+        } else
+#endif
         if (block_10[i]) {
             bits = g_vis_rows_77227c[e->y - 1][e->x - 1] | g_vis_rows_77227c[e->y - 1][e->x]
                  | g_vis_rows_77227c[e->y][e->x - 1] | g_vis_rows_77227c[e->y][e->x];

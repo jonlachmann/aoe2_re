@@ -125,7 +125,7 @@ public:
     void LoadMask_443B50(char* pic, int id);
     char pad_00[PAD(0xdc, 292)];
     int error_dc;
-    char pad_e0[PAD(0x154 - 0xe0, 116)];
+    char pad_e0[PAD(0x154 - 0xe0, 136)];
     T505C60Map* field_154;        // +0x154 map view
     char pad_158[PAD(0x228 - 0x158, 264)];
     void SetMap(T505C60Map* m) { field_154 = m; }
@@ -1728,7 +1728,7 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
     ((Sprintf_505C60)sub_5FCE14)(buf, "default%d.scn", G505C60->M_409A10());
     if (name && !strcmp(name, buf))
         unsaved_900 = 1;
-    int dd = G505C60->field_6c;
+    PTRINT dd = G505C60->field_6c;
     if (!M_4B9B60(dd, "scr5", 0xc387, 1))
     {
         error_dc = 1;
@@ -1753,7 +1753,7 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
         error_dc = 1;
         return;
     }
-    int pal = G505C60->field_10a0;
+    PTRINT pal = G505C60->field_10a0;
     if (!panel_90c->M_443B00(render_area_20, this, 0, 0, 0, 0, 0xa1, 0, pal))
     {
         error_dc = 1;

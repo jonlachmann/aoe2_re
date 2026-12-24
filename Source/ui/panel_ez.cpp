@@ -88,7 +88,7 @@ struct T4A2D50Sys {
     void* pad_00[10];             // the TDrawSystem handles and pointers
     int flags_28;                 // +0x28
 };
-typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
+typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, PTRINT a1);
 
 // 0x4A2F30 — thiscall forwarder to 0x4A0C10.
 

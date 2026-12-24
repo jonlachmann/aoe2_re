@@ -486,7 +486,7 @@ class T5E7060Obj58 { public: virtual void v00(); virtual void Save_004(int fd); 
 // position, id, master id, +0x48, hit points, the master's attribute and
 // the +0x20 link, then the players' second blocks (slot +0x68).
 #include "ui/C_vt621200.hpp"   // folded: S599Type, T5E7330Master, TWorldTileMaster
-class T5E7330Attr { public: virtual void v00(); virtual short Get_004(int a); };
+class T5E7330Attr { public: virtual void v00(); virtual short Get_004(PTRINT a); };
 struct T5E7330Link { PTRINT field_0; int id_4; };
 struct T5E7330Obj {
     char pad_00[PAD(4, 8)];
