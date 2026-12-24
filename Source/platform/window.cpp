@@ -488,7 +488,7 @@ static void Key(const SDL_KeyboardEvent& e)
     int vk = VirtualKey(e);
     if (!vk)
         return;
-    bool was = g_keys[vk] < 0, alt = g_keys[0x12] < 0 || vk == 0x12;
+    bool was = g_keys[vk] < 0, alt = g_keys[0x12] < 0 || vk == 0x12 || vk == 0x79;   // F10 is a system key on Windows even without Alt
     // repeat count 1; the "scan code" is the virtual key; bit 29 Alt, 30 was down, 31 released
     int lp = 1 | vk << 16 | (alt ? 1 << 29 : 0) | (was ? 1 << 30 : 0) | (e.down ? 0 : (int)0x80000000);
     // what the game reads with GetKeyState while it handles this message
@@ -604,7 +604,7 @@ static void Script()
         if (!strcmp(verb, "shot")) {
             PlatformShot(arg);
         } else if (!strcmp(verb, "key")) {
-            Post(KeyWindow(), WM_KEYDOWN, x, 1 | x << 16);
+            Post(KeyWindow(), x == 0x79 ? WM_SYSKEYDOWN : WM_KEYDOWN, x, 1 | x << 16);
             if (x == 8 || x == 9 || x == 13 || x == 27 || x == 32 || (x >= '0' && x <= 'Z'))
                 Post(KeyWindow(), WM_CHAR, x, 1 | x << 16);
             Post(KeyWindow(), WM_KEYUP, x, 1 | x << 16 | (int)0xc0000000);

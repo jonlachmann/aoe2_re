@@ -3,6 +3,7 @@
 // for that class; data/folded.json says which view means which class (Scripts/native_bind.py).
 #include "ptrint.h"
 #include "ui/C_vt621F6C.hpp"          // TPanel
+#include "game/C_cluster_422460.hpp"      // TCampaignFile
 #include "game/C_cluster_422A40.hpp"      // TChatLog
 #include "ui/C_cluster_4BF6B0.hpp"       // RGE_RANDOM_MAP_MODULE
 #include "ui/C_vt6213C0.hpp"          // RGE_Map
@@ -26,6 +27,7 @@
     class Fold_##cls##_##addr { public: void Set_##addr(type v); };             \
     void Fold_##cls##_##addr::Set_##addr(type v) { ((cls*)this)->field = (ftype)v; }
 
+FOLD_GET(TCampaignFile, 5AC760, int, count_104)
 FOLD_GET(TPanel, 47DA00, int, x_0c)
 FOLD_GET(TPanel, 49F620, int, y_10)
 FOLD_GET(TPanel, 460650, PTRINT, render_area_20)
