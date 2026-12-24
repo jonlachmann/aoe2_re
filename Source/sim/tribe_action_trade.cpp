@@ -488,7 +488,7 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
                 dx = 0.0f;
             if (dy < 0.0f)
                 dy = 0.0f;
-            float d = (float)sqrt(dy * dy + dx * dx);
+            REGFLOAT d = (REGFLOAT)sqrt(dy * dy + dx * dx);
             if (d < 0.1f)
                 d = 0.1f;
             float v = (d / u->owner_0c->world_8c->map_34->width + 0.3f) * ((RGE_Master_Action_Object*)u->master_08)->work_rate_104 * d * 2.0f / ((RGE_Master_Action_Object*)u->master_08)->speed;

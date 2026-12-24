@@ -5017,7 +5017,7 @@ int TRIBE_Player::Cost_5A4A70(TB5Obj* o)
             dx = 0.0f;
         if (dy < 0.0f)
             dy = 0.0f;
-        float d = (float)sqrt(dx * dx + dy * dy);
+        REGFLOAT d = (REGFLOAT)sqrt(dx * dx + dy * dy);
         cost = (int)((d / world_8c->map_34->width + 0.3f) * d * 0.46f + 0.5f);
     }
     return cost;

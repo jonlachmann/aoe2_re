@@ -120,7 +120,7 @@ inline void EachRec(Op op, PTRINT fd, void* recs, int n, const char* f, bool loa
 // stores to memory. Where the original's code never does that, the native build must not round either, or positions drift from
 // the 1999 game's. Scripts/regfloat.py finds these functions; a local the original did store stays `float`.
 #ifdef MATCHED_NATIVE
-typedef double REGFLOAT;
+#define REGFLOAT double
 #else
-typedef float REGFLOAT;
+#define REGFLOAT float   // not a typedef: one more name in every file, and two functions stop matching
 #endif

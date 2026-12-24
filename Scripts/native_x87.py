@@ -10,8 +10,8 @@ Inline functions (no address in their name) never round: VC6 has them inside the
 import re, sys
 
 # declared float, and the original leaves an unrounded value in st(0) at a return
-UNROUNDED = """414AD0 436BA0 436CC0 436CF0 436D20 465860 488000 48CBC0 48E2D0 48E6A0 48E710 491CA0 4C2A00 4CB3A0 52B2C0 52B460
-531400 531F60 534700 5371A0 537D90 566A50 567BF0 5AFDB0 5CFF30 5DDCF0""".split()
+UNROUNDED = """414AD0 4356F0 436B50 436BA0 465860 48CBC0 48E2D0 48F860 491CA0 4C2A00 4CB3A0 52B2C0 52B460 52B480 52B510 531400
+531F60 534700 5371A0 537D90 566A50 567BF0 5AFDB0 5CFF30 5DDCF0 5EE9F0""".split()
 
 GAME = re.compile(r'^@"?(_Z|\w*_[0-9A-F]{6})')   # not libm's C functions, not llvm's
 STD = re.compile(r"^@_ZN?K?St")   # the C++ library's inline sin(float) etc.: under a name of their own, other files keep the old

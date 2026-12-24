@@ -200,7 +200,7 @@ int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
                 }
             }
         }
-        float len = (float)sqrt(dy * dy + dx * dx);
+        REGFLOAT len = (REGFLOAT)sqrt(dy * dy + dx * dx);
         float ax = -(dx / len * gap);
         float nx = ax + U_585060->x_38;
         float ay = -(dy / len * gap);
@@ -459,7 +459,7 @@ int TribeCivilianUnitAIModule::Board_585C50(int a)
         if (o) {
             float dx = o->world_x_38 - unit_04->world_x_38;
             float dy = o->world_y_3c - ((RGE_Action_Object*)unit_04)->world_y_3c;
-            float d = (float)sqrt(dy * dy + dx * dx);
+            REGFLOAT d = (REGFLOAT)sqrt(dy * dy + dx * dx);
             if (d < best)
                 pick = o;
         }

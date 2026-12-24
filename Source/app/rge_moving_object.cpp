@@ -2670,7 +2670,7 @@ int RGE_Action_Object::FollowPath_48F990()
     }
     Vector3 fwd = *(Vector3*)&forward_F0;
     if (IsMode_52C620(3) || IsMode_52C620(4)) {
-        float m = (float)sqrt(fwd.x * fwd.x + fwd.z * fwd.z);
+        REGFLOAT m = (REGFLOAT)sqrt(fwd.x * fwd.x + fwd.z * fwd.z);
         fwd.x /= m;
         fwd.y = 0.0f / m;
         fwd.z /= m;
@@ -2918,7 +2918,7 @@ Vector3 RGE_Action_Object::Project_492040(Vector3* dir, float t)
         return position_E4;
     Vector3 p;
     p = ((TPath492040*)mover_110)->pos + t * ((TPath492040*)mover_110)->vel;
-    float h = Get_4919A0(((TMap492040*)owner_0c->world_8c->map_34)->rows[(int)position_E4.z][(int)position_E4.x].f5);
+    REGFLOAT h = Get_4919A0(((TMap492040*)owner_0c->world_8c->map_34)->rows[(int)position_E4.z][(int)position_E4.x].f5);
     if (p.z > h || p.z <= 0.0f)
         p.z = h;
     Vector3 r;

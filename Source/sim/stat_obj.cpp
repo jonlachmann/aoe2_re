@@ -2320,7 +2320,7 @@ void RGE_Static_Object::Unplace_529DB0()
 MATCH_FUNC(0x529E50)
 float RGE_Static_Object::SetLocation_529E50(float x, float y, float z)
 {
-    float dz = 0.0f;
+    REGFLOAT dz = 0.0f;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     if (inside_obj_20)
         return 0.0f;
@@ -3071,7 +3071,7 @@ float RGE_Static_Object::Dist_52B480(RGE_Static_Object* o, float x, float y)
         dx = 0.0f;
     if (dy < 0.0f)
         dy = 0.0f;
-    float d = (float)sqrt(dy * dy + dx * dx);
+    REGFLOAT d = (REGFLOAT)sqrt(dy * dy + dx * dx);
     if (d <= 0.0f)
         d = 0.0f;
     return d;
@@ -3088,7 +3088,7 @@ float RGE_Static_Object::Dist_52B510(float x, float y, float z)
         dx = 0.0f;
     if (dy < 0.0f)
         dy = 0.0f;
-    float d = (float)sqrt(dy * dy + dx * dx);
+    REGFLOAT d = (REGFLOAT)sqrt(dy * dy + dx * dx);
     if (d <= 0.0f)
         d = 0.0f;
     return d;

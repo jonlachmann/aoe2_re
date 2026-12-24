@@ -223,8 +223,8 @@ def forward(name, view, body_name, body, xtor=False, method=False, member=False)
 
 
 def class_vtables(exe, named):
-    """class -> address of its vtable in the exe: the `// vtable 0x...` comment above the class, the
-    table its constructor or destructor stores, or the address in its name"""
+    """class -> address of its vtable in the exe: the table its constructor or destructor stores, the
+    `// vtable 0x...` comment above the class, or the address in its name"""
     import capstone
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     word = lambda va: int.from_bytes(exe.get_data(va - 0x400000, 4), "little")
@@ -268,7 +268,7 @@ def class_vtables(exe, named):
             for m in re.finditer(r"^// vtable 0x([0-9A-F]{6})\b[^\n]*\n(?:(?://|#)[^\n]*\n|\n)*(?:class|struct) (\w+)[^;{]*\{",
                                  open(p, encoding="latin1").read(), re.M):
                 if table(int(m.group(1), 16)):
-                    out[m.group(2)] = int(m.group(1), 16)
+                    out.setdefault(m.group(2), int(m.group(1), 16))   # what the constructor stores is surer: a comment may name the base
     return out, table
 
 

@@ -3003,7 +3003,7 @@ float TRIBE_Building_Object::Cost_531F60(float x, float y, float a3, float a4)
         dx = 0.0f;
     if (dy < 0.0f)
         dy = 0.0f;
-    float d = (float)sqrt(dy * dy + dx * dx);
+    REGFLOAT d = (REGFLOAT)sqrt(dy * dy + dx * dx);
     if (d < 0.1f)
         d = 0.1f;
     return (d / (float)((RGE_Game_World*)owner_0C->map_8c)->map_34->width + 0.3f) * d * a3 * 2.0f / a4;

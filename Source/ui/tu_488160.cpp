@@ -1230,7 +1230,7 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
     {
         h = dir_10;
         h.y = 0.0f;
-        float m = h.Magnitude();
+        REGFLOAT m = h.Magnitude();
         h.x /= m;
         h.y /= m;
         h.z /= m;
