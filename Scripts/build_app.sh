@@ -42,6 +42,7 @@ cat > "$C/Info.plist" <<P
   <key>LSMinimumSystemVersion</key><string>$MIN</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.strategy-games</string>
   <key>NSHighResolutionCapable</key><true/>
+  <key>NSLocalNetworkUsageDescription</key><string>Multiplayer looks for games on your network and connects to the other players' computers.</string>
 </dict></plist>
 P
 for f in "$C/Frameworks/"*; do codesign -f -s - "$f" 2>/dev/null; done

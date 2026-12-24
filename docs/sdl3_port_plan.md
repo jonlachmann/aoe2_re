@@ -182,7 +182,7 @@ Add a small `Source/platform/` interface under the engine's platform classes. Un
 - `video.cpp`: small DirectDraw objects behind the game's existing calls, with surfaces in memory and the 8-bit primary shown through its palette. **This departs from D2:** `TDrawSystem` stays as it is, since its original code works and only a few DirectDraw calls are under it. 
 - `text.cpp`: device contexts, fonts and text, rasterised by FreeType one bit per pixel, with heights computed as GDI does (D3). `AOE_FONTS` points at another font folder.
 - `audio.cpp`: sound buffers and the music stream. `edit.cpp`: the text input control.
-- `net.cpp`: the network seam. The communications object, its command queue, speed control, sync checker and lobby handler are the matched code; the game reaches DirectPlay, COM and Winsock only through the functions in this file, which report "no service" for now. A DirectPlay over sockets returns objects with the interfaces of `game/dplay.hpp` from here.
+- `net.cpp`: DirectPlay 4 over TCP/IP, in the wire format of Microsoft's published specification [MC-DPL4CS] (D4), behind the interfaces of `game/dplay.hpp`. The communications object, its command queue, speed control, sync checker and lobby handler above it are the matched code. See "Multiplayer" below.
 - `Scripts/platform_test.cpp` checks events, messages and blits on SDL's dummy display in every build. `AOE_SHOT=FILE.bmp` saves the frame once a second and `AOE_QUIT_AFTER=SECONDS` presses the close button. Screenshots hold game content: never commit them.
 - `Scripts/native_varargs.pl` corrects variadic calls made through fixed-argument casts, which arm64 passes differently.
 - A vtable slot whose function has no native body now reports itself as `stub: 0xADDR (through a table)`.
@@ -194,7 +194,8 @@ Add a small `Source/platform/` interface under the engine's platform classes. Un
 | | State |
 |---|---|
 | Main menu, single player settings, campaigns, saved games, options, hotkeys, history, custom scenario | Work by clicking; frames looked at |
-| Multiplayer, zone and editor lists | Open and work; no network service behind them |
+| Zone and editor lists | Open and work |
+| Multiplayer | Two and three Macs play, see "Multiplayer" below |
 | Credits, in-game menu, about, save game | Draw correctly when opened by force |
 | Achievements, diplomacy, chat | Tried only with a made-up world |
 | Technology tree | Frame is black: needs civilisation data |
@@ -210,6 +211,21 @@ Tests without a hand on the mouse:
 - `AOE_BOT=1` with it lets a simple bot (`Source/host/bot.cpp`) play the human side through the game's own command queue, so a run also
   tests orders, building, training, research and combat of player 1. With `AOE_TEST_SEED=N AOE_TEST_STEP=50` nothing is paced: an hour of
   game clock takes about 12 seconds. `AOE_BOT_LOG=1` prints every order. Run several seeds side by side, each in its own copy of the run folder.
+
+**Multiplayer (2026-12-24).** Two and three copies of the native build play together, found on the LAN or by address.
+
+- A host listens on UDP and TCP 47624 for searches; every copy uses one port from 2300 to 2400 on both. A host behind a router must forward
+  47624 and 2300-2400, UDP and TCP, and so must the players who join: DirectPlay opens connections in both directions.
+- The game's own layer orders, repeats and checks its messages, so the transport only has to deliver most datagrams.
+- Checked with bots on every side and `AOE_TEST_SYNC=FILE`, which writes the random number and a hash over all objects and players for
+  every world time; `Scripts/sync_test.py FILE FILE` compares the machines. Same on all sides: a LAN game, 10% loss with 80 ms delay, three
+  players, going on after the host left (a vote, then a new host), a computer player, a saved game restored by both.
+- `Scripts/net_test.sh` checks the transport alone, under the thread and the address sanitizer. `Scripts/net_game.sh` plays whole games through
+  the menus. `AOE_NET_LOG=1` prints the protocol, `AOE_NET_PORT` moves the search port so that sets of games can run side by side,
+  `AOE_NET_LOSS=PERCENT` and `AOE_NET_DELAY=MS` make the line worse.
+- The clock starts anew in every run: the game compares milliseconds as signed numbers, which fails on a computer that has been on for 25 days.
+- Open: play against the 1999 game (whether player datagrams go without a header there is from memory, not from the specification), the
+  same game on Intel and Apple processors, hour-long games.
 
 The disc check (`CheckCD_41F0C0`) answers yes natively: the installed files stand for the disc. Keep that guard.
 
