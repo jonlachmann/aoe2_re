@@ -10,7 +10,7 @@
 class C_vt6239A8 {
 public:
     virtual void slot_000();  // slot +0x000: sub_4C5620 [matched] — Source/ui/rge_rmm_script_module.cpp
-    virtual void slot_001();  // slot +0x004: sub_4C56B0 [wip] — Source/ui/rge_rmm_script_module.cpp
+    virtual void slot_001();  // slot +0x004: sub_4C56B0 [matched] — Source/ui/rge_rmm_script_module.cpp
     virtual void slot_002();  // slot +0x008: sub_4C6240 [matched] — Source/ui/rge_rmm_script_module.cpp
     virtual void slot_003();  // slot +0x00C: sub_4C65B0 [matched] — Source/ui/rge_rmm_script_module.cpp
     virtual void slot_004();  // slot +0x010: sub_4C82B0 [matched] — Source/ui/rge_rmm_script_module.cpp

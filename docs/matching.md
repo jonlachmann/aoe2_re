@@ -4491,8 +4491,22 @@ All in `build/mirror/`, which is git-ignored. "vlib" = needs the 40-line `vlib.p
 - `U12/{patch5,extra_ra,ralog5,split5,prio5,sl5,fc,scan}.py`: C2 logs and forcing for VC5. 0x5F5C60; paths hardcoded. `M12/{patch5,ev,ids}.py`: score by exact prefix and symbol numbers. 0x5F1F20.
 - `U12/chk.py`: links one XAudio function at its address, compares all bytes, then runs the original and ours on random state. Needs `E12/t`.
 
-### Open functions (details in the WIP notes)
-- 0x48F990 (blk 149, agent UU on it): only the priority of `target` in the garrison loops is wrong. 0x496480 (188, agent VV on it): order of colouring
-  before a joint split, and `radius` ties with four parameters.
-- 0x5AF320 (4) and 0x58C420 (3) match only with a redundant test (`y ? y : y`, `count == 0 ? 0 : count`): C2 drops it after the temp took a register pick.
-  Nothing in the binary shows such a test, so it is not used. About 3000 and 9000 random sets of other edits gave nothing.
+### The last three (0x48F990, 0x58C420, 0x496480; commits 126377ae, ee11d650, d4910294)
+- **Blk 0 under a forced priority does not prove the structure.** 0x48F990 had been exact with `target` forced; the cause was the arm order of one if/else
+  far from the wrong registers (failure exits first, the use of the path in the `else`). Same code either way, other pieces of the live range. 0x496480 looked like a
+  tie of `radius` with four parameters; it was one variable too many (`node` beside `best`) and a wrong exit test (`stop || found`).
+- **Find the region with a probe:** `if (x) S; else S;` around single statements folds away, but changes the pieces of `x` where it matters. Then
+  `if (cond) ; else {...}` on every guard, then arm swaps in the region that reacts. Never keep the probe.
+- **Vanishing probe for one missing pick:** wrap one value in many rewrites that keep it (`+0`, struct field, helper, address taken, `?:`), see which
+  ones flip the pick, then look for the natural code with that property (`WW12/probe.py`, 250 bodies in 3 s).
+- **A local record with two or more fields, set and read, is not copied through early.** Two globals passed through one gave the pick in 0x58C420 that
+  otherwise needed a redundant test (guess). It does not work for a copy of a local (0x5AF320).
+- **Frame before registers.** The slot map (which locals share a slot) named the wrong variables of 0x496480. A local whose address is taken is live at
+  every call in its scope: `cnt` had to open later, so two `if (startObs >= 0)` in a row.
+- **A `dec` in one arm of a wrap-around only** is an inline with two returns: `if (v == 0) return n - 1; return v - 1;`.
+- **Repeat single edits after every new best.** The decisive ones did nothing on the older bodies. blk alone misleads: 4 blk had 14 wrong instructions, 12 had 3.
+- **A logic check with random numbers must sample the boundaries,** or off-by-one bodies pass.
+
+### Open function (details in the WIP note)
+- 0x5AF320 (4) matches only with a redundant test (`y ? y : y`) or a constant that cancels in a local record (`top = y + 1; bottom = top + hi - 1`).
+  Nothing in the binary shows either, so neither is used.

@@ -1,34 +1,16 @@
 # 6_match_idle
 
-880 functions called (0 first seen in this phase): 798 matched, 21 left to match (18 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+880 functions called (0 first seen in this phase): 816 matched, 3 left to match (0 of them WIP), 61 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (21)
+## Left to match (3)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
 | 44 | `sub_426EED` | 6007 |  | 5_start_game_to_match |  |
-| 117 | `sub_5D9B00` | 6007 | WIP | 5_start_game_to_match | RGE_View::Hits_5D9B00 |
-| 129 | `sub_5A2800` | 6007 | WIP | 5_start_game_to_match | TRIBE_Player::GetHelp_5A2800 |
-| 151 | `sub_595FC0` | 120 | WIP | 5_start_game_to_match | C_vt62B024::Update_595FC0 |
-| 197 | `sub_48F990` | 2294 | WIP | 5_start_game_to_match | RGE_Action_Object::FollowPath_48F990 |
-| 271 | `sub_49D7E0` | 855 | WIP | 5_start_game_to_match | RGE_Object_Manager::Hit_49D7E0 |
-| 294 | `sub_496480` | 24 | WIP | 5_start_game_to_match | Path_496480_Sys::Find_496480 |
-| 341 | `sub_401930` | 4 | WIP | 5_start_game_to_match | RGE_Action_Attack::Update_401930 |
-| 353 | `sub_536450` | 1 | WIP | 5_start_game_to_match | TRIBE_Building_Object::LineOfSight_536450 |
 | 378 | `sub_534547` | 1 |  | 5_start_game_to_match |  |
-| 420 | `sub_417A40` | 13 | WIP | 5_start_game_to_match | UnitAIModule::Notify_417A40 |
-| 502 | `sub_47A080` | 669 | WIP | 5_start_game_to_match | RGE_Master_Moving_Object::CheckPlacement_47A080 |
 | 552 | `sub_54494D` | 4 |  | 5_start_game_to_match |  |
-| 595 | `sub_495AD0` | 393 | WIP | 5_start_game_to_match | Path_496480_Sys::Add_495AD0 |
-| 621 | `sub_492890` | 329 | WIP | 5_start_game_to_match | SegIsect_492890 |
-| 645 | `sub_48CC70` | 2 | WIP | 5_start_game_to_match | RGE_Action_Object::Turn_48CC70 |
-| 649 | `sub_566500` | 35 | WIP | 5_start_game_to_match | C_cluster_55FA40::RecordBuilding_566500 |
-| 726 | `sub_492F80` | 57 | WIP | 5_start_game_to_match | Obs_496480::AddPts_492F80 |
-| 733 | `sub_56E5E0` | 12 | WIP | 5_start_game_to_match | TribeStrategyAIModule::Update_56E5E0 |
-| 849 | `sub_4851C0` | 2 | WIP | 5_start_game_to_match | C_cluster_483790::Corner_4851C0 |
-| 852 | `sub_5806B0` | 1 | WIP | 5_start_game_to_match | TribeTacticalAIModule::Locate_5806B0 |
 
-## Matched (798)
+## Matched (816)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -74,7 +56,7 @@
 | 39 | `sub_42D210` | 660718 | MATCH | 1_boot_to_menu | TCommunications_Handler::IsPaused_42D210 |
 | 40 | `sub_5CE600` | 6007 | MATCH | 5_start_game_to_match | TRIBE_World::Update_5CE600 |
 | 41 | `sub_5E5CF0` | 6007 | MATCH | 5_start_game_to_match | RGE_Game_World::Update_5E5CF0 |
-| 43 | `sub_426740` | 6007 | MATCH | 5_start_game_to_match | S426740::StartTurn_426740 |
+| 43 | `sub_426740` | 6007 | MATCH | 5_start_game_to_match | TCommunications_Handler::StartTurn_426740 |
 | 45 | `sub_5E5C70` | 6007 | MATCH | 5_start_game_to_match | RGE_Game_World::SyncA_5E5C70 |
 | 46 | `sub_51FEB0` | 6007 | MATCH | 5_start_game_to_match | RGE_Sound::Release_51FEB0 |
 | 47 | `sub_5E5CB0` | 6007 | MATCH | 5_start_game_to_match | RGE_Game_World::SyncB_5E5CB0 |
@@ -87,8 +69,8 @@
 | 54 | `sub_41F8A0` | 6007 | MATCH | 5_start_game_to_match | RGE_Base_Game::M_41F8A0 |
 | 55 | `sub_41D670` | 6127 | MATCH | 1_boot_to_menu | sub_41D670 |
 | 56 | `sub_5BB240` | 6127 | MATCH | 1_boot_to_menu | sub_5BB240 |
-| 57 | `sub_41FAC0` | 6127 | MATCH | 1_boot_to_menu |  |
-| 58 | `sub_4998B0` | 6127 | MATCH | 1_boot_to_menu | C_cluster_498F00::HandleMessage_4998B0 |
+| 57 | `sub_41FAC0` | 6127 | MATCH | 1_boot_to_menu | sub_41FAC0 |
+| 58 | `sub_4998B0` | 6127 | MATCH | 1_boot_to_menu | TMusic_System::HandleMessage_4998B0 |
 | 59 | `sub_4DC1E0` | 6127 | MATCH | 5_start_game_to_match | TRIBE_Screen_Game::HandleInput_4DC1E0 |
 | 60 | `sub_4A0CD0` | 588192 | MATCH | 1_boot_to_menu | TPanel::HandleMessage_4A0CD0 |
 | 61 | `sub_4B0AE0` | 226699 | MATCH | 1_boot_to_menu | TButtonPanel::HandleInput_4B0AE0 |
@@ -96,7 +78,7 @@
 | 63 | `sub_41F470` | 6007 | MATCH | 1_boot_to_menu | RGE_Base_Game::M_41F470 |
 | 64 | `sub_45E930` | 6007 | MATCH | 1_boot_to_menu | TDrawSystem::Restore_45E930 |
 | 65 | `sub_45FC30` | 402469 | MATCH | 1_boot_to_menu | TDrawArea::Restore_45FC30 |
-| 66 | `sub_5204C0` | 6007 | MATCH | 1_boot_to_menu | TSound_Driver::M_5204C0 |
+| 66 | `sub_5204C0` | 6007 | MATCH | 1_boot_to_menu | TSoundMixer::M_5204C0 |
 | 67 | `sub_520500` | 6007 | MATCH | 1_boot_to_menu | TSoundMixer::Set_520500 |
 | 68 | `sub_48B300` | 6007 | MATCH | 5_start_game_to_match | TMousePointer::Erase_48B300 |
 | 69 | `sub_4DB5A0` | 6007 | MATCH | 5_start_game_to_match | TRIBE_Screen_Game::Draw_4DB5A0 |
@@ -109,7 +91,7 @@
 | 76 | `sub_523060` | 36186 | MATCH | 1_boot_to_menu | TClipSpan::Begin_523060 |
 | 77 | `sub_522E90` | 36186 | MATCH | 1_boot_to_menu | C_cluster_522D20::M_522E90 |
 | 78 | `sub_5D4DC0` | 6007 | MATCH | 5_start_game_to_match | RGE_View::Sub_5D4DC0 |
-| 79 | `sub_4A0C10` | 6079 | MATCH | 1_boot_to_menu | S4A0C10::M_4A0C10 |
+| 79 | `sub_4A0C10` | 6079 | MATCH | 1_boot_to_menu | TPanel::BeginDraw_4A0C10 |
 | 80 | `sub_460660` | 12158 | MATCH | 1_boot_to_menu | TDrawArea::SetClipRect_460660 |
 | 81 | `sub_460740` | 12158 | MATCH | 1_boot_to_menu | TDrawArea::SetClipBounds_460740 |
 | 82 | `sub_522FF0` | 24172 | MATCH | 1_boot_to_menu | TClipSpan::SetRect_522FF0 |
@@ -147,6 +129,7 @@
 | 114 | `sub_5D9990` | 12014 | MATCH | 5_start_game_to_match | RGE_View::Bounds_5D9990 |
 | 115 | `sub_5E1A50` | 12014 | MATCH | 5_start_game_to_match | RGE_View::Pick_5E1A50 |
 | 116 | `sub_5C7A00` | 6007 | MATCH | 5_start_game_to_match | C_vt62C7CC::Hits_5C7A00 |
+| 117 | `sub_5D9B00` | 6007 | MATCH | 5_start_game_to_match | RGE_View::Hits_5D9B00 |
 | 118 | `sub_5C7AB0` | 6007 | MATCH | 5_start_game_to_match | C_vt62C7CC::FindNear_5C7AB0 |
 | 119 | `sub_5D5BD0` | 6007 | MATCH | 5_start_game_to_match | RGE_View::Pick_5D5BD0 |
 | 120 | `sub_5D6140` | 6007 | MATCH | 5_start_game_to_match | RGE_View::Pick_5D6140 |
@@ -158,6 +141,7 @@
 | 126 | `sub_5DA280` | 6007 | MATCH | 5_start_game_to_match | RGE_View::Frame_5DA280 |
 | 127 | `sub_481410` | 6007 | MATCH | 5_start_game_to_match | RGE_Map::Project_481410 |
 | 128 | `sub_5DA140` | 6007 | MATCH | 5_start_game_to_match | RGE_View::Find_5DA140 |
+| 129 | `sub_5A2800` | 6007 | MATCH | 5_start_game_to_match | TRIBE_Player::GetHelp_5A2800 |
 | 130 | `sub_48B420` | 6007 | MATCH | 1_boot_to_menu | TMousePointer::SelectAltRow_48B420 |
 | 131 | `sub_5239A0` | 6007 | MATCH | 5_start_game_to_match | TClipSpan::Union_5239A0 |
 | 132 | `sub_5D8340` | 72084 | MATCH | 5_start_game_to_match | RGE_View::Dirty_5D8340 |
@@ -179,6 +163,7 @@
 | 148 | `sub_426420` | 121 | MATCH | 5_start_game_to_match | TCommunications_Handler::CheckSettings_426420 |
 | 149 | `sub_437760` | 121 | MATCH | 5_start_game_to_match | TCommandQueue::NextPending_437760 |
 | 150 | `sub_4CEDE0` | 120 | MATCH | 5_start_game_to_match | C_cluster_4CED80::M_4CEDE0 |
+| 151 | `sub_595FC0` | 120 | MATCH | 5_start_game_to_match | C_vt62B024::Update_595FC0 |
 | 152 | `sub_5EAF70` | 120 | MATCH | 5_start_game_to_match | RGE_Game_World::UpdateViews_5EAF70 |
 | 153 | `sub_43A440` | 480 | MATCH | 5_start_game_to_match | RGE_Command::ResetBatch_43A440 |
 | 154 | `sub_5A46A0` | 120 | MATCH | 5_start_game_to_match | TRIBE_Gaia::Update_5A46A0 |
@@ -224,6 +209,7 @@
 | 194 | `sub_52A340` | 2304 | MATCH | 5_start_game_to_match | RGE_Static_Object::SetZ_52A340 |
 | 195 | `sub_407650` | 2326 | MATCH | 5_start_game_to_match | RGE_Action_Move_To::Update_407650 |
 | 196 | `sub_48F980` | 2294 | MATCH | 5_start_game_to_match | RGE_Action_Object::Follow_48F980 |
+| 197 | `sub_48F990` | 2294 | MATCH | 5_start_game_to_match | RGE_Action_Object::FollowPath_48F990 |
 | 198 | `sub_52C620` | 9206 | MATCH | 5_start_game_to_match | RGE_Static_Object::IsMode_52C620 |
 | 199 | `sub_4A6A30` | 2033 | MATCH | 5_start_game_to_match | C_cluster_4A6990::LastNode_4A6A30 |
 | 200 | `sub_4A6EE0` | 16523 | MATCH | 5_start_game_to_match | TPtList_4A6E60::GetAt_4A6EE0 |
@@ -281,13 +267,14 @@
 | 268 | `sub_48CE80` | 43 | MATCH | 5_start_game_to_match | RGE_Action_Object::SyncFacing_48CE80 |
 | 269 | `sub_41AAC0` | 77 | MATCH | 5_start_game_to_match | RGE_Active_Sprite_List::M_41AAC0 |
 | 270 | `sub_49E290` | 87 | MATCH | 5_start_game_to_match | RGE_Object_Manager::HitBox_49E290 |
+| 271 | `sub_49D7E0` | 855 | MATCH | 5_start_game_to_match | RGE_Object_Manager::Hit_49D7E0 |
 | 272 | `sub_49D690` | 708 | MATCH | 5_start_game_to_match | Ccw_49D690 |
 | 273 | `sub_5EA420` | 31367 | MATCH | 5_start_game_to_match | RGE_Game_World::GetObject_5EA420 |
 | 274 | `sub_48BF10` | 193 | MATCH | 5_start_game_to_match | sub_48BF10 |
 | 275 | `sub_4A7240` | 188 | MATCH | 5_start_game_to_match | TPtList_4A6E60::FindIndex_4A7240 |
 | 276 | `sub_407CF0` | 56 | MATCH | 5_start_game_to_match | RGE_Action_Object::MoveTime_407CF0 |
 | 277 | `sub_4915B0` | 94 | MATCH | 5_start_game_to_match | RGE_Action_Object::Avoid_4915B0 |
-| 278 | `sub_4A6980` | 33 | MATCH | 5_start_game_to_match | sub_4A6980 |
+| 278 | `sub_4A6980` | 33 | MATCH | 5_start_game_to_match | C_cluster_4A6990::Dtor_4A6980 |
 | 279 | `sub_4A6990` | 57 | MATCH | 5_start_game_to_match | C_cluster_4A6990::Reset_4A6990 |
 | 280 | `sub_4A6DD0` | 94 | MATCH | 5_start_game_to_match | C_cluster_4A6990::ReleaseEntry_4A6DD0 |
 | 281 | `sub_5EAD90` | 50 | MATCH | 5_start_game_to_match | RGE_Game_World::RemovePath_5EAD90 |
@@ -303,6 +290,7 @@
 | 291 | `sub_4A7720` | 24 | MATCH | 5_start_game_to_match | sub_4A7720 |
 | 292 | `sub_494A80` | 24 | MATCH | 5_start_game_to_match | Path_496480_Sys::Ignore_494A80 |
 | 293 | `sub_494BF0` | 41 | MATCH | 5_start_game_to_match | Path_496480_Sys::AddIgnore_494BF0 |
+| 294 | `sub_496480` | 24 | MATCH | 5_start_game_to_match | Path_496480_Sys::Find_496480 |
 | 295 | `sub_494DA0` | 24 | MATCH | 5_start_game_to_match | Path_496480_Sys::Radius_494DA0 |
 | 296 | `sub_494DE0` | 61 | MATCH | 5_start_game_to_match | Path_496480_Sys::Check_494DE0 |
 | 297 | `sub_494D00` | 24 | MATCH | 5_start_game_to_match | Path_496480_Sys::Clear_494D00 |
@@ -349,17 +337,19 @@
 | 338 | `sub_5EA3A0` | 252 | MATCH | 5_start_game_to_match | RGE_Game_World::Get194_5EA3A0 |
 | 339 | `sub_589AE0` | 39 | MATCH | 5_start_game_to_match | TribeCivilianUnitAIModule::M_589AE0 |
 | 340 | `sub_543ED0` | 480 | MATCH | 5_start_game_to_match | C_vt6288B8_543ED0::Update_543ED0 |
+| 341 | `sub_401930` | 4 | MATCH | 5_start_game_to_match | RGE_Action_Attack::Update_401930 |
 | 342 | `sub_41AAF0` | 1 | MATCH | 5_start_game_to_match | RGE_Active_Sprite_List::M_41AAF0 |
 | 343 | `sub_41B630` | 1 | MATCH | 5_start_game_to_match | RGE_Active_Animated_Sprite::M_41B630 |
 | 344 | `sub_402850` | 1 | MATCH | 5_start_game_to_match | RGE_Action_Attack::M_402850 |
 | 345 | `sub_534940` | 1 | MATCH | 5_start_game_to_match | TRIBE_Building_Object::LaunchProjectile_534940 |
 | 346 | `sub_434FB0` | 1 | MATCH | 5_start_game_to_match | TRIBE_Building_Object::LaunchProjectile_434FB0 |
 | 347 | `sub_534E10` | 1 | MATCH | 5_start_game_to_match | TRIBE_Building_Object::HitTarget_534E10 |
-| 348 | `sub_4354E0` | 1 | MATCH | 5_start_game_to_match |  |
+| 348 | `sub_4354E0` | 1 | MATCH | 5_start_game_to_match | RGE_Combat_Object::HitTarget_4354E0 |
 | 349 | `sub_435E30` | 30 | MATCH | 5_start_game_to_match | RGE_Combat_Object::Notify_435E30 |
 | 350 | `sub_413450` | 19 | MATCH | 5_start_game_to_match | UnitAIModule::F_413450_413450 |
 | 351 | `sub_4195E0` | 13 | MATCH | 5_start_game_to_match | UnitAIModule::AddNote_4195E0 |
 | 352 | `sub_534700` | 1 | MATCH | 5_start_game_to_match | TRIBE_Building_Object::TravelFactor_534700 |
+| 353 | `sub_536450` | 1 | MATCH | 5_start_game_to_match | TRIBE_Building_Object::LineOfSight_536450 |
 | 354 | `sub_533FF0` | 1 | MATCH | 5_start_game_to_match | TRIBE_Building_Object::Damage_533FF0 |
 | 355 | `sub_4355E0` | 1 | MATCH | 5_start_game_to_match | RGE_Combat_Object::Damage_4355E0 |
 | 356 | `sub_4356F0` | 1 | MATCH | 5_start_game_to_match | RGE_Combat_Object::Armor_4356F0 |
@@ -425,6 +415,7 @@
 | 417 | `sub_4089C0` | 1890 | MATCH | 5_start_game_to_match | RGE_Action_Object::HasAction_4089C0 |
 | 418 | `sub_419790` | 210 | MATCH | 5_start_game_to_match | UnitAIModule::Lookup_419790 |
 | 419 | `sub_585060` | 1 | MATCH | 5_start_game_to_match | TribeCivilianUnitAIModule::Notify_585060 |
+| 420 | `sub_417A40` | 13 | MATCH | 5_start_game_to_match | UnitAIModule::Notify_417A40 |
 | 421 | `sub_585DC0` | 270 | MATCH | 5_start_game_to_match | TribeCivilianUnitAIModule::M_585DC0 |
 | 422 | `sub_52B460` | 665 | MATCH | 5_start_game_to_match | RGE_Static_Object::Dist_52B460 |
 | 423 | `sub_52B480` | 665 | MATCH | 5_start_game_to_match | RGE_Static_Object::Dist_52B480 |
@@ -435,7 +426,7 @@
 | 428 | `sub_41AA30` | 240 | MATCH | 5_start_game_to_match | RGE_Active_Sprite_List::Get_41AA30 |
 | 429 | `sub_41B5F0` | 240 | MATCH | 5_start_game_to_match | RGE_Active_Sprite::GetFrame_41B5F0 |
 | 430 | `sub_416E90` | 537 | MATCH | 5_start_game_to_match | UnitAIModule::F_416E90_416E90 |
-| 431 | `sub_42D490` | 240 | MATCH | 5_start_game_to_match | S42D490::IsHost_42D490 |
+| 431 | `sub_42D490` | 240 | MATCH | 5_start_game_to_match | TCommunications_Handler::IsHost_42D490 |
 | 432 | `sub_42F5F0` | 240 | MATCH | 5_start_game_to_match | TCommunications_Handler::M_42F5F0 |
 | 433 | `sub_56B130` | 240 | MATCH | 5_start_game_to_match | TribeMainDecisionAIModule::Update_56B130 |
 | 434 | `sub_55D580` | 240 | MATCH | 5_start_game_to_match | V55D580::Update_55D580 |
@@ -466,7 +457,7 @@
 | 460 | `sub_575F30` | 240 | MATCH | 5_start_game_to_match | TribeTacticalAIModule::Plan_575F30 |
 | 461 | `sub_5DDCF0` | 987 | MATCH | 5_start_game_to_match | VisGrid::Ratio_5DDCF0 |
 | 462 | `sub_55F0E0` | 240 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Count_55F0E0 |
-| 463 | `sub_5795E0` | 240 | MATCH | 5_start_game_to_match | sub_5795E0 |
+| 463 | `sub_5795E0` | 240 | MATCH | 5_start_game_to_match | TribeTacticalAIModule::M_5795E0 |
 | 464 | `sub_580140` | 240 | MATCH | 5_start_game_to_match | TribeTacticalAIModule::SumGroupUnits_580140 |
 | 465 | `sub_4378C0` | 240 | MATCH | 1_boot_to_menu | TEditPanel::M_4378C0 |
 | 466 | `sub_57BAC0` | 960 | MATCH | 5_start_game_to_match | S57BAC0::Step_57BAC0 |
@@ -505,6 +496,7 @@
 | 499 | `sub_550B60` | 231 | MATCH | 5_start_game_to_match | T6296A0List::Line_550B60 |
 | 500 | `sub_597230` | 669 | MATCH | 5_start_game_to_match | TRIBE_Master_Building_Object::Check_597230 |
 | 501 | `sub_598B10` | 669 | MATCH | 5_start_game_to_match | TRIBE_Master_Combat_Object::Check_598B10 |
+| 502 | `sub_47A080` | 669 | MATCH | 5_start_game_to_match | RGE_Master_Moving_Object::CheckPlacement_47A080 |
 | 503 | `sub_5EA290` | 240 | MATCH | 5_start_game_to_match | RGE_Game_World::SubMs_5EA290 |
 | 504 | `sub_5EA1F0` | 240 | MATCH | 5_start_game_to_match | RGE_Game_World::NextPlayer_5EA1F0 |
 | 505 | `sub_52B350` | 916 | MATCH | 5_start_game_to_match | RGE_Static_Object::SetAttr_52B350 |
@@ -596,6 +588,7 @@
 | 592 | `sub_407B40` | 51 | MATCH | 5_start_game_to_match | RGE_Action_Object::CanAffordRepair_407B40 |
 | 593 | `sub_495100` | 11 | MATCH | 5_start_game_to_match | Path_496480_Sys::Ring_495100 |
 | 594 | `sub_4956A0` | 876 | MATCH | 5_start_game_to_match | Path_496480_Sys::BlockIf_4956A0 |
+| 595 | `sub_495AD0` | 393 | MATCH | 5_start_game_to_match | Path_496480_Sys::Add_495AD0 |
 | 596 | `sub_4934B0` | 268 | MATCH | 5_start_game_to_match | Obs_496480::Contains_4934B0 |
 | 597 | `sub_497D40` | 3 | MATCH | 5_start_game_to_match | Path_496480_Sys::Reset_497D40 |
 | 598 | `sub_497620` | 14 | MATCH | 5_start_game_to_match | Path_496480_Sys::Trace_497620 |
@@ -621,6 +614,7 @@
 | 618 | `sub_493710` | 15 | MATCH | 5_start_game_to_match | Obs_496480::Insert_493710 |
 | 619 | `sub_496040` | 28 | MATCH | 5_start_game_to_match | Path_496480_Sys::Walk_496040 |
 | 620 | `sub_493580` | 56 | MATCH | 5_start_game_to_match | Obs_496480::Cross_493580 |
+| 621 | `sub_492890` | 329 | MATCH | 5_start_game_to_match | SegIsect_492890 |
 | 622 | `sub_41AA60` | 18 | MATCH | 5_start_game_to_match | RGE_Active_Sprite_List::Get_41AA60 |
 | 623 | `sub_41B610` | 18 | MATCH | 5_start_game_to_match | RGE_Active_Animated_Sprite::Check_41B610 |
 | 624 | `sub_4079B0` | 14 | MATCH | 5_start_game_to_match | RGE_Action_Object::M_4079B0 |
@@ -637,9 +631,11 @@
 | 642 | `sub_474800` | 50 | MATCH | 5_start_game_to_match | RGE_Action_Object::GetReloadTime_474800 |
 | 643 | `sub_52C430` | 74 | MATCH | 5_start_game_to_match | RGE_Animated_Object::Copy_52C430 |
 | 644 | `sub_45F8A0` | 24 | MATCH | 1_boot_to_menu | TDrawSystem::SetPaletteEntries_45F8A0 |
+| 645 | `sub_48CC70` | 2 | MATCH | 5_start_game_to_match | RGE_Action_Object::Turn_48CC70 |
 | 646 | `sub_48CBC0` | 2 | MATCH | 5_start_game_to_match | RGE_Action_Object::Diff_48CBC0 |
 | 647 | `sub_416EE0` | 36 | MATCH | 5_start_game_to_match | UnitAIModule::F_416EE0_416EE0 |
 | 648 | `sub_560520` | 97 | MATCH | 5_start_game_to_match | C_cluster_55FA40::IsType_560520 |
+| 649 | `sub_566500` | 35 | MATCH | 5_start_game_to_match | C_cluster_55FA40::RecordBuilding_566500 |
 | 650 | `sub_566A50` | 35 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Nearest_566A50 |
 | 651 | `sub_52BEA0` | 37 | MATCH | 5_start_game_to_match | RGE_Static_Object::Sound_52BEA0 |
 | 652 | `sub_5EC6E0` | 64 | MATCH | 5_start_game_to_match | TZoneMapList::Get_5EC6E0 |
@@ -684,12 +680,14 @@
 | 718 | `sub_584300` | 50 | MATCH | 5_start_game_to_match | TribePreyUnitAIModule::Update_584300 |
 | 724 | `sub_49BD80` | 29 | MATCH | 5_start_game_to_match | RGE_Object_Manager::Mark_49BD80 |
 | 725 | `sub_49F410` | 29 | MATCH | 5_start_game_to_match | TObPool::Alloc_49F410 |
+| 726 | `sub_492F80` | 57 | MATCH | 5_start_game_to_match | Obs_496480::AddPts_492F80 |
 | 727 | `sub_492DC0` | 29 | MATCH | 5_start_game_to_match | Obs_496480::Overlaps_492DC0 |
 | 728 | `sub_493460` | 1 | MATCH | 5_start_game_to_match | Obs_496480::Merge_493460 |
 | 729 | `sub_49DEC0` | 47 | MATCH | 5_start_game_to_match | RGE_Object_Manager::HitSegmentAny_49DEC0 |
 | 730 | `sub_49C210` | 29 | MATCH | 5_start_game_to_match | RGE_Object_Manager::Unlink_49C210 |
 | 731 | `sub_49F480` | 29 | MATCH | 5_start_game_to_match | TObPool::Insert_49F480 |
 | 732 | `sub_4A68A0` | 4 | MATCH | 5_start_game_to_match | C_vt621A28_Mover::Init_4A68A0 |
+| 733 | `sub_56E5E0` | 12 | MATCH | 5_start_game_to_match | TribeStrategyAIModule::Update_56E5E0 |
 | 734 | `sub_5D17B0` | 12 | MATCH | 5_start_game_to_match | RGE_Victory_Conditions::Node_5D17B0 |
 | 735 | `sub_56CB60` | 444 | MATCH | 5_start_game_to_match | C_vt629B70::Check_56CB60 |
 | 736 | `sub_55A060` | 12 | MATCH | 5_start_game_to_match | SetPlayer_55A060 |
@@ -801,8 +799,10 @@
 | 846 | `sub_484430` | 2 | MATCH | 5_start_game_to_match | C_cluster_483790::Search_484430 |
 | 847 | `sub_484DE0` | 5 | MATCH | 5_start_game_to_match | C_cluster_483790::NewNode_484DE0 |
 | 848 | `sub_484D80` | 11 | MATCH | 5_start_game_to_match | C_cluster_483790::Insert_484D80 |
+| 849 | `sub_4851C0` | 2 | MATCH | 5_start_game_to_match | C_cluster_483790::Corner_4851C0 |
 | 850 | `sub_484E70` | 3 | MATCH | 5_start_game_to_match | C_cluster_483790::Line_484E70 |
 | 851 | `sub_57D3D0` | 1 | MATCH | 5_start_game_to_match | TribeTacticalAIModule::Mark_57D3D0 |
+| 852 | `sub_5806B0` | 1 | MATCH | 5_start_game_to_match | TribeTacticalAIModule::Locate_5806B0 |
 | 853 | `sub_55F910` | 24 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Get_55F910 |
 | 854 | `sub_55F940` | 24 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Get_55F940 |
 | 855 | `sub_55EAD0` | 24 | MATCH | 5_start_game_to_match | C_cluster_55FA40::IsSet_55EAD0 |

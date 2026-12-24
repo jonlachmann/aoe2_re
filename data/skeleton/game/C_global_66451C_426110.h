@@ -25,7 +25,7 @@ public:
     void method_016();  // sub_431680 [matched] — Source/game/Com_hand.cpp
     void method_017();  // sub_4316A0 [matched] — Source/game/Com_hand.cpp
     void method_018();  // sub_431710 [matched] — Source/game/Com_hand.cpp
-    void method_019();  // sub_431960 [wip] — Source/game/Com_hand.cpp
+    void method_019();  // sub_431960 [matched] — Source/game/Com_hand.cpp
     void method_020();  // sub_432B30 [matched] — Source/game/Com_hand.cpp
     void method_021();  // sub_432C50 [matched] — Source/game/Com_hand.cpp
     void method_022();  // sub_432CC0 [matched] — Source/game/Com_hand.cpp

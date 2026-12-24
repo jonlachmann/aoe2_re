@@ -15,7 +15,7 @@ public:
     virtual void slot_003();  // slot +0x00C: sub_47EAC0 [matched] — Source/ui/rge_map.cpp
     virtual void slot_004();  // slot +0x010: sub_47EB50 [matched] — Source/ui/rge_map.cpp
     virtual void slot_005();  // slot +0x014: sub_47ECA0 [matched] — Source/ui/rge_map.cpp
-    virtual void slot_006();  // slot +0x018: sub_47ED40 [wip] — Source/ui/rge_map.cpp
+    virtual void slot_006();  // slot +0x018: sub_47ED40 [matched] — Source/ui/rge_map.cpp
     virtual void slot_007();  // slot +0x01C: sub_47EED0 [matched] — Source/ui/rge_map.cpp
     virtual void slot_008();  // slot +0x020: sub_47EEE0 [matched] — Source/ui/rge_map.cpp
     virtual void slot_009();  // slot +0x024: sub_47F030 [matched] — Source/ui/rge_map.cpp

@@ -7,5 +7,5 @@
 class C_cluster_455930 {
 public:
     void method_000();  // sub_455930 [matched] — Source/gfx/tribetechhelpscreen.cpp
-    void method_001();  // sub_456840 [wip] — Source/gfx/tribetechhelpscreen.cpp
+    void method_001();  // sub_456840 [matched] — Source/gfx/tribetechhelpscreen.cpp
 };

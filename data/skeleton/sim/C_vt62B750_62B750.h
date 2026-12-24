@@ -53,7 +53,7 @@ public:
     virtual void slot_041();  // slot +0x0A4: sub_59E600 [matched] — Source/sim/tribe_player.cpp
     virtual void slot_042();  // slot +0x0A8: sub_4ADD70 [matched] — Source/ui/rge_player.cpp
     virtual void slot_043();  // slot +0x0AC: sub_5A2640 [matched] — Source/sim/tribe_player.cpp
-    virtual void slot_044();  // slot +0x0B0: sub_5A2800 [wip] — Source/sim/tribe_player.cpp
+    virtual void slot_044();  // slot +0x0B0: sub_5A2800 [matched] — Source/sim/tribe_player.cpp
     virtual void slot_045();  // slot +0x0B4: sub_4ADFB0 [matched] — Source/ui/rge_player.cpp
     virtual void slot_046();  // slot +0x0B8: sub_4AE030 [matched] — Source/ui/rge_player.cpp
     virtual void slot_047();  // slot +0x0BC: sub_59EC80 [matched] — Source/sim/tribe_player.cpp

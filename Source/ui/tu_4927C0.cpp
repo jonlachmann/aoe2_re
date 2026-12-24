@@ -275,12 +275,20 @@ static inline void SetCost_497620(Path_496480* q, float c)
 extern Pt2_496480 g_trace_dirs_653270[16];
 extern Pt2_496480 g_trace_offsets_621de8[4];
 
-inline float D2P_496480(Vector3* p, Pt2_496480* g)
+// the vertex before v on a closed polygon
+inline int PrevVertex_496480(Obs_496480* o, int v)
 {
-    float dx = p->x - g->x;
-    float dy = p->z - g->y;
+    if (v == 0)
+        return o->count - 1;
+    return v - 1;
+}
+inline float DistSq_496480(float ax, float ay, float bx, float by)
+{
+    float dx = ax - bx;
+    float dy = ay - by;
     return dx * dx + dy * dy;
 }
+inline float Sqr_496480(float v) { return v * v; }
 inline float D2N_496480(Node_496480* p, Pt2_496480* g)
 {
     float dx = p->x - g->x;
@@ -2003,36 +2011,20 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, PTRINT
     return 0;
 }
 
-// 2026-12-23 wave 12, agent FF (234 -> 188). With radius forced into ebp (raforce) 7 instructions are left, slots masked. What did it:
-// - the inner loop has its own node (`cur`); the finish block works on `node`: a goal exit leaves the loop and sets
-//   `node = cur;`, every other exit runs `node = best;` at `done:` (0x49734D loads best, 0x497351 is where an exit that already
-//   has the node comes in). One variable for both takes edi too early and moves radius's load out of the loop head (0x4968D0);
-// - function-level dx, dy, d reused by the later distances; `d = dx * dx; d += dy * dy;` keeps the path end's distance on the
-//   x87 stack as a value of its own (the `fstp st(2)` / `fxch, fcompp` patterns, no helper with an optional result needed);
-// - `cnt = 0` in front of Reset_497D40; order[i] and arr[] indexed directly.
-// Left, two allocator decisions:
-// 1. radius ties with p7, p10, p11 and p12 over the outer loop (prio 42 each) and loses on the tie, p12 gets ebp;
-// 2. goalObs should stay in edi up to the distance loop (0x496C95): our range is cut before the loop that fills order[], so it
-//    is reloaded and `v - 1` folds into the address (0x496CC6 has a `dec edi`).
-// Differential runs against the original (NaN inputs included) find no difference.
-// 2026-12-23 wave 12, agent OO (188, code unchanged). Two direct reads of `obs[goalObs]->pts[v]` (.x and .y) instead of the
-// pointer passed to D2P give the separate `dec edi`; with radius forced one instruction is then left with registers masked,
-// but v takes eax before the c4 pointer. With v's priority lowered too, only the reload of goalObs is left: C2 gives the use at
-// 0x496C95 a live range of its own when both `obs[goalObs]` and its `pts` are hoisted from the loop. Unforced that body is not
-// better, so it is not used. Written out exits, arms and references (376 bodies) never give radius ebp.
-// 2026-12-23 wave 12, agent TT (188, code unchanged). Measured with forced priorities:
-// - decisions 2 and v's register have one cause, the colouring order. The byte pointer into c4, m, e and v must all be coloured
-//   before the start arm's `i * 0x34` temp (prio 208), whose colouring triggers the second joint split. Forced that way, goalObs
-//   keeps edi up to 0x496C95 and the distance loop is right, but the frame is 4 bytes too big and goalObs's reload is doubled (41
-//   instructions). The order alone is not enough: with the temp forced to 191, just under v, one body still reloads goalObs.
-//   Our v has 192 here, 256 with two direct reads (above m, so it takes eax);
-// - a local `Obs*` in the loop gives v 208 and keeps goalObs in edi unforced, but then `pts` is not hoisted. v set in both arms
-//   (`v = x - 1`) with a do/while start loop gives the whole distance loop unforced, but breaks the start arm (258 instructions);
-// - radius: equal priority with p7, p10, p11, p12, decided by the live range id. No source form found that changes it. That the
-//   same ids explain the reload order at 0x496BD2 (radius, then goalObs) is a guess.
-// About 2600 random bodies scored unforced (goal arm and start arm forms): none below 188. About 4750 more were scored only with
-// radius forced (goal arm, helpers, declarations): none has the whole distance loop right.
-WIP_FUNC(0x496480)
+// 2026-12-24 wave 12, agent VV (188 -> 0, MATCH), from a body written again from the disassembly. Nothing is forced.
+// What the bytes show:
+// - `best` is also the node the finish works on. The goal exit does not set `stop`, so the test after the inner loop reads both;
+// - the start arm is two tests of startObs: cnt's scope opens after the startObs == goalObs trace (its slot is shared with na);
+// - the wrap-around in the goal arm is an inline with two returns (0x496CC6 `dec edi` in one arm only). Forms with one return or
+//   returning the point give other code. This fixes goalObs, v and the distance loop together;
+// - the start test has two temporaries, t and t2; target's distance and the goal's are read as below (x first at 0x4965BC);
+// - the exit without a target jumps to the target exit's `found = 1` (0x496F84 to 0x4972A1), not to the goal exit's copy.
+// Guesses, other source can give the same bytes:
+// - that this jump is a goto. Two exits written out merge into the goal exit's copy in every form tried (about 1500 bodies);
+// - `result = 1` in both arms: result shares best's slot, which needs one more write of it than the bytes keep;
+// - whether PrevVertex is a member of the obstacle class, the helper names, and Sqr around radius + range;
+// - the separate squares in the first distance (xx, yy), and the order of `stop` and bestDist in the initialisation.
+MATCH_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, PTRINT targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, PTRINT p11, int p12, int mode)
 {
@@ -2071,7 +2063,11 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
     }
     else
     {
-        distSq = (start.x - goal.x) * (start.x - goal.x) + (start.y - goal.y) * (start.y - goal.y);
+        float ex = start.x - goal.x;
+        float ey = start.y - goal.y;
+        float xx = ex * ex;
+        float yy = ey * ey;
+        distSq = xx + yy;
     }
     float r = radius + range;
     if (distSq <= r * r)
@@ -2145,16 +2141,15 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
         }
     }
     Prep_494750(0);
-    float bdx = start.x - goal.x;
-    float bdy = start.y - goal.y;
+    dx = start.x - goal.x;
+    dy = start.y - goal.y;
     Node_496480* best = 0;
-    char flag1a = 0;
-    int goalIdx = -1;
     char found = 0;
-    char flag19 = 0;
+    int goalIdx = -1;
+    float bestDist = (float)sqrt(dx * dx + dy * dy);
     int stop = 0;
-    float bestDist = (float)sqrt(bdx * bdx + bdy * bdy);
-    Node_496480* node;
+    char flag19 = 0;
+    char flag1a = 0;
     Node_496480* cur;
     while (1)
     {
@@ -2201,6 +2196,9 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 if (res == 1)
                     flag19 = 1;
             }
+        }
+        if (startObs >= 0)
+        {
             char ok2;
             int cnt = 0;
             Reset_497D40();
@@ -2212,9 +2210,9 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 return 3;
             }
             Remove_495F80(0, startNode);
-            for (i = 0; i < cnt; i++)
+            for (int k = 0; k < cnt; k++)
             {
-                int n = c0[i].count;
+                int n = c0[k].count;
                 if (n >= 2)
                 {
                     Node_496480* nd = startNode;
@@ -2222,16 +2220,16 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                     int j;
                     for (j = 1; j < n - 1; j++)
                     {
-                        tmp.x = c0[i].pts[j].x;
-                        tmp.y = c0[i].pts[j].z;
+                        tmp.x = c0[k].pts[j].x;
+                        tmp.y = c0[k].pts[j].z;
                         nd = Add_495AD0(0, 0, nd, &tmp, &goal, startObs, -1, -1, 0);
                         if (!nd)
                             break;
                     }
                     if (nd)
                     {
-                        tmp.x = c0[i].pts[j].x;
-                        tmp.y = c0[i].pts[j].z;
+                        tmp.x = c0[k].pts[j].x;
+                        tmp.y = c0[k].pts[j].z;
                         Add_495AD0(0, 1, nd, &tmp, &goal, startObs, -1, -1, 0);
                     }
                 }
@@ -2244,6 +2242,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             float dist[4];
             int order[4];
             int cnt2;
+            int i;
             Reset_497D60();
             obs[goalObs]->Reset_493780();
             cnt2 = 0;
@@ -2254,13 +2253,10 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 order[i] = i;
             for (int m = 0; m < cnt2; m++)
             {
-                int v = arr[m];
-                if (v == 0)
-                    v = obs[goalObs]->count;
-                v--;
+                int v = PrevVertex_496480(obs[goalObs], arr[m]);
                 int l = c4[m].count - 1;
                 Vector3* e = &c4[m].pts[l];
-                dist[m] = D2P_496480(e, &obs[goalObs]->pts[v]);
+                dist[m] = DistSq_496480(e->x, e->z, obs[goalObs]->pts[v].x, obs[goalObs]->pts[v].y);
             }
             for (i = 0; i < cnt2; i++)
             {
@@ -2284,10 +2280,11 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             for (i = 0; i < cnt2; i++)
             {
                 Pt2_496480 gp;
-                int m = c4[order[i]].count - 1;
-                gp.x = c4[order[i]].pts[m].x;
-                gp.y = c4[order[i]].pts[m].z;
-                obs[goalObs]->Insert_493710(&gp, off + arr[i], order[i]);
+                int o = order[i];
+                int m = c4[o].count - 1;
+                gp.x = c4[o].pts[m].x;
+                gp.y = c4[o].pts[m].z;
+                obs[goalObs]->Insert_493710(&gp, arr[i] + off, order[i]);
                 if (arr[i] != 0)
                     off++;
             }
@@ -2311,7 +2308,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             }
             if (n)
                 continue;
-            if (radius + b0 > cur->x || (b8 + 1) - radius < cur->x || b4 + radius > cur->y || (bc + 1) - radius < cur->y)
+            if (b0 + radius > cur->x || (b8 + 1) - radius < cur->x || b4 + radius > cur->y || (bc + 1) - radius < cur->y)
             {
                 if (!Expand_495260(2, p7, radius, p10, p11, p12))
                     goto done;
@@ -2321,10 +2318,13 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             Remove_495F80(0, cur);
             if (target)
             {
-                float dist = target->Dist_52B510(cur->x, cur->y, 0) - radius;
+                float dist;
+                dist = target->Dist_52B510(cur->x, cur->y, 0) - radius;
                 if (dist <= g_flt_0_0001_621dd0 + range)
                 {
+                    best = cur;
                     if (target && targetId >= 0)
+                    reached:
                         found = 1;
                     stop = 1;
                     break;
@@ -2334,11 +2334,10 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             {
                 dx = cur->x - goal.x;
                 dy = cur->y - goal.y;
-                if (dx * dx + dy * dy <= (radius + range) * (radius + range) + g_flt_0_0001_621dd0)
+                if (dx * dx + dy * dy <= Sqr_496480(radius + range) + g_flt_0_0001_621dd0)
                 {
-                    found = 1;
-                    stop = 1;
-                    break;
+                    best = cur;
+                    goto reached;
                 }
             }
             if (cur->h_14 < bestDist)
@@ -2358,10 +2357,12 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 if (goalObs >= 0 && goalObs == cur->obstacle_1c && hasSub && obs[goalObs]->Find_4937A0(cur->vertex_20) >= 0)
                 {
                     goalIdx = obs[goalObs]->Find_4937A0(cur->vertex_20);
-                    if (goalIdx < 0)
+                    if (goalIdx >= 0)
+                        best = cur;
+                    else
                     {
                         addGoal:
-                        cur = Add_495AD0(0, 0, cur, &goal, &goal, -1, -1, -1, 0);
+                        best = Add_495AD0(0, 0, cur, &goal, &goal, -1, -1, -1, 0);
                     }
                     found = 1;
                     break;
@@ -2407,27 +2408,22 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             }
         }
         if (stop || found)
-        {
-            node = cur;
-            goto finish;
-        }
+            break;
     }
     done:
-    node = best;
-    finish:
     int result = 3;
-    if (node || flag19)
+    if (best || flag19)
     {
         if (!found && flag19)
         {
-            if (!node)
+            if (!best)
                 goto keep;
             dx = path->pts[path->count - 1].x - goal.x;
             dy = path->pts[path->count - 1].z - goal.y;
             d = dx * dx;
             d += dy * dy;
-            dx = node->x - goal.x;
-            dy = node->y - goal.y;
+            dx = best->x - goal.x;
+            dy = best->y - goal.y;
             float d2 = dx * dx;
             d2 += dy * dy;
             if (d <= d2)
@@ -2435,12 +2431,15 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
         }
         {
             path->count = 0;
-            Build_497C80(path, node, p7, p10, p11, p12);
+            Build_497C80(path, best, p7, p10, p11, p12);
             if (found)
             {
-                result = 1;
                 if (goalIdx < 0)
+                {
+                    result = 1;
                     goto cleanup;
+                }
+                result = 1;
                 Path_496480* gpath = &c4[goalIdx];
                 for (int i = gpath->count - 2; i >= 0; i--)
                     path->Append_4A6FF0(&gpath->pts[i]);
@@ -2463,9 +2462,9 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             *(int*)&t &= 0x7fffffff;
             if (t < g_flt_1em7_61d998)
             {
-                t = path->pts[last].z - start.y;
-                *(int*)&t &= 0x7fffffff;
-                if (t < g_flt_1em7_61d998)
+                float t2 = path->pts[last].z - start.y;
+                *(int*)&t2 &= 0x7fffffff;
+                if (t2 < g_flt_1em7_61d998)
                 {
                     path->count = 0;
                     result = 3;

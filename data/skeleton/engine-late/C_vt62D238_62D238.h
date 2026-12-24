@@ -73,7 +73,7 @@ public:
     virtual void slot_061();  // slot +0x0F4: sub_5E7250 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_062();  // slot +0x0F8: sub_5E7060 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_063();  // slot +0x0FC: sub_5E7290 [matched] — Source/engine-late/rge_game_world.cpp
-    virtual void slot_064();  // slot +0x100: sub_5E7330 [wip] — Source/engine-late/rge_game_world.cpp
+    virtual void slot_064();  // slot +0x100: sub_5E7330 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_065();  // slot +0x104: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_066();  // slot +0x108: sub_5E30D0 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_067();  // slot +0x10C: sub_5E4250 [matched] — Source/engine-late/rge_game_world.cpp

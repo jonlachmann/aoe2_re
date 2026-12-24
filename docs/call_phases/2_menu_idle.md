@@ -35,8 +35,8 @@
 | 21 | `sub_415750` | 120 | MATCH | 1_boot_to_menu | UnitAIModule::M_415750 |
 | 22 | `sub_41D670` | 120 | MATCH | 1_boot_to_menu | sub_41D670 |
 | 23 | `sub_5BB240` | 120 | MATCH | 1_boot_to_menu | sub_5BB240 |
-| 24 | `sub_41FAC0` | 120 | MATCH | 1_boot_to_menu |  |
-| 25 | `sub_4998B0` | 120 | MATCH | 1_boot_to_menu | C_cluster_498F00::HandleMessage_4998B0 |
+| 24 | `sub_41FAC0` | 120 | MATCH | 1_boot_to_menu | sub_41FAC0 |
+| 25 | `sub_4998B0` | 120 | MATCH | 1_boot_to_menu | TMusic_System::HandleMessage_4998B0 |
 | 26 | `sub_4A0CD0` | 12480 | MATCH | 1_boot_to_menu | TPanel::HandleMessage_4A0CD0 |
 | 27 | `sub_4B0AE0` | 5040 | MATCH | 1_boot_to_menu | TButtonPanel::HandleInput_4B0AE0 |
 | 28 | `sub_4364F0` | 2640 | MATCH | 1_boot_to_menu | TRIBE_Screen_Options::Nop_4364F0 |
