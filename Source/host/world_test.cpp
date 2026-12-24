@@ -303,6 +303,8 @@ static void Run()
 
 void SetupWorldTest()
 {
-    if (getenv("AOE_TEST_WORLD"))
+    if (getenv("AOE_TEST_WORLD")) {
+        setvbuf(stdout, 0, _IOLBF, 0);   // a stopped run keeps its output
         g_on_idle = Run;
+    }
 }
