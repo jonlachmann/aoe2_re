@@ -31,7 +31,7 @@ public:
     virtual void slot_020();  // slot +0x050: sub_445660 [matched] — Source/gfx/diam_map.cpp
     virtual void slot_021();  // slot +0x054: sub_4A1440 [matched] — Source/ui/tpanel.cpp
     virtual void slot_022();  // slot +0x058: sub_4A1500 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
+    virtual void slot_023();  // slot +0x05C: sub_4A15B0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_025();  // slot +0x064: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_026();  // slot +0x068: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp

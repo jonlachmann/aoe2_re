@@ -122,7 +122,7 @@
   "size": 142,
   "is_thunk": false,
   "module": "app",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/app/P401930.hpp",
    "Source/app/S401930.hpp",
@@ -556,7 +556,7 @@
   "size": 2550,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/rge_action_gather.cpp"
   ],
@@ -6221,7 +6221,7 @@
   "size": 656,
   "is_thunk": false,
   "module": "app",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/app/unitaimodule.cpp"
   ],
@@ -6849,7 +6849,7 @@
   "size": 1927,
   "is_thunk": false,
   "module": "app",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/app/S417A40Obj.hpp",
    "Source/app/unitaimodule.cpp"
@@ -11909,10 +11909,9 @@
   "names": [],
   "size": 2322,
   "is_thunk": false,
-  "module": "app",
+  "module": "game",
   "state": "matched",
   "files": [
-   "Source/app/T425750.hpp",
    "Source/game/Com_hand.cpp"
   ],
   "ncalls_out": 0,
@@ -12236,7 +12235,7 @@
   "size": 1024,
   "is_thunk": false,
   "module": "game",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/game/Com_hand.cpp"
   ],
@@ -14010,7 +14009,7 @@
   "size": 872,
   "is_thunk": false,
   "module": "game",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/game/Com_hand.cpp"
   ],
@@ -15566,7 +15565,6 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/C_cluster_437410.hpp",
    "Source/game/tcommandqueue.cpp"
   ],
   "ncalls_out": 0,
@@ -16345,7 +16343,6 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/S438C00.hpp",
    "Source/game/tcommspeedcontrol.cpp"
   ],
   "ncalls_out": 0,
@@ -16398,7 +16395,6 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/C_cluster_438ED0.hpp",
    "Source/game/tcommspeedcontrol.cpp"
   ],
   "ncalls_out": 0,
@@ -16583,7 +16579,6 @@
   "module": "game",
   "state": "matched",
   "files": [
-   "Source/game/C_cluster_439840.hpp",
    "Source/game/tcommspeedcontrol.cpp"
   ],
   "ncalls_out": 2,
@@ -17176,7 +17171,7 @@
   "size": 707,
   "is_thunk": false,
   "module": "game",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/game/rge_command.cpp"
   ],
@@ -17254,7 +17249,7 @@
   "size": 700,
   "is_thunk": false,
   "module": "game",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/game/rge_command.cpp"
   ],
@@ -17748,7 +17743,7 @@
   "size": 654,
   "is_thunk": false,
   "module": "game",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/game/rge_command.cpp"
   ],
@@ -19685,7 +19680,7 @@
   "size": 752,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/tribe_dialog_config.cpp"
   ],
@@ -20701,7 +20696,7 @@
   "size": 1540,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/tribetechhelpscreen.cpp"
   ],
@@ -20887,7 +20882,7 @@
   "size": 305,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/tribetechhelpscreen.cpp"
   ],
@@ -21050,7 +21045,7 @@
   "size": 2110,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/tribetechhelpscreen.cpp"
   ],
@@ -21065,7 +21060,7 @@
   "size": 1388,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/tribetechhelpscreen.cpp"
   ],
@@ -21117,7 +21112,7 @@
   "size": 588,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/tribetechhelpscreen.cpp"
   ],
@@ -21539,7 +21534,7 @@
   "size": 290,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/tribe_dialog_vote.cpp"
   ],
@@ -24195,7 +24190,7 @@
   "size": 1066,
   "is_thunk": false,
   "module": "gfx",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/gfx/tu_465490.cpp"
   ],
@@ -28471,7 +28466,7 @@
   "size": 2184,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/rge_master_static_object.cpp"
   ],
@@ -29006,7 +29001,7 @@
   "size": 1364,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/rge_map.cpp"
   ],
@@ -29072,7 +29067,7 @@
   "size": 397,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/rge_map.cpp"
   ],
@@ -29320,7 +29315,7 @@
   "size": 807,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/C_cluster_480C20.hpp",
    "Source/ui/rge_map.cpp"
@@ -29973,7 +29968,7 @@
   "size": 726,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/tu_4834F0.cpp"
   ],
@@ -30803,7 +30798,7 @@
   "size": 4878,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/tu_488160.cpp"
   ],
@@ -31558,7 +31553,7 @@
   "size": 517,
   "is_thunk": false,
   "module": "app",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/app/rge_moving_object.cpp"
   ],
@@ -32280,7 +32275,7 @@
   "size": 7162,
   "is_thunk": false,
   "module": "app",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/app/rge_moving_object.cpp"
   ],
@@ -32543,7 +32538,7 @@
   "size": 293,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/tu_4927C0.cpp"
   ],
@@ -32634,7 +32629,7 @@
   "size": 1246,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/tu_4927C0.cpp"
   ],
@@ -33171,7 +33166,7 @@
   "size": 1188,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/tu_4927C0.cpp"
   ],
@@ -33223,7 +33218,7 @@
   "size": 4505,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/Obs_496480.hpp",
    "Source/ui/Path_496480.hpp",
@@ -33541,7 +33536,6 @@
   "module": "ui",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_498F00.hpp",
    "Source/ui/tmusic_system.cpp"
   ],
   "ncalls_out": 0,
@@ -34562,7 +34556,7 @@
   "size": 811,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/rge_object_manager.cpp"
   ],
@@ -34666,7 +34660,7 @@
   "size": 128,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/rge_object_manager.cpp"
   ],
@@ -35482,7 +35476,6 @@
   "module": "ui",
   "state": "matched",
   "files": [
-   "Source/ui/S4A0C10.hpp",
    "Source/ui/tpanel.cpp"
   ],
   "ncalls_out": 2,
@@ -35585,7 +35578,7 @@
   "size": 77,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/tpanel.cpp"
   ],
@@ -37713,7 +37706,7 @@
   "size": 489,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/rge_path_finder.cpp"
   ],
@@ -39511,7 +39504,6 @@
   "module": "ui",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_4AF360.hpp",
    "Source/ui/pnl_btn.cpp"
   ],
   "ncalls_out": 0,
@@ -39709,7 +39701,6 @@
   "module": "ui",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_4AF870.hpp",
    "Source/ui/pnl_btn.cpp"
   ],
   "ncalls_out": 0,
@@ -42229,7 +42220,6 @@
   "module": "ui",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_4B8B20.hpp",
    "Source/ui/pnl_scbr.cpp"
   ],
   "ncalls_out": 3,
@@ -42307,7 +42297,7 @@
   "size": 936,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/pnl_scbr.cpp"
   ],
@@ -42833,7 +42823,7 @@
   "size": 1461,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/pnl_txt.cpp"
   ],
@@ -42861,7 +42851,6 @@
   "module": "ui",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_4BAE20.hpp",
    "Source/ui/pnl_txt.cpp"
   ],
   "ncalls_out": 0,
@@ -42925,7 +42914,7 @@
   "size": 496,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/pnl_txt.cpp"
   ],
@@ -43234,7 +43223,7 @@
   "size": 1101,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/pnl_txt.cpp"
   ],
@@ -43526,7 +43515,6 @@
   "module": "ui",
   "state": "matched",
   "files": [
-   "Source/ui/S4BD400.hpp",
    "Source/ui/pnl_txt.cpp",
    "data/autopilot/auto_4bd400.c"
   ],
@@ -43606,8 +43594,6 @@
   "module": "ui",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_4BD5A0.hpp",
-   "Source/ui/S4BD5A0.hpp",
    "Source/ui/pnl_txt.cpp"
   ],
   "ncalls_out": 0,
@@ -43635,8 +43621,7 @@
   "module": "ui",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_4BD5A0.cpp",
-   "Source/ui/S4BD5E0.hpp"
+   "Source/ui/C_cluster_4BD5A0.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -45105,7 +45090,7 @@
   "size": 473,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/rge_rmm_land_generator.cpp"
   ],
@@ -45405,7 +45390,7 @@
   "size": 915,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/rge_rmm_script_module.cpp"
   ],
@@ -47865,7 +47850,7 @@
   "size": 10799,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/C_scr_game.cpp"
   ],
@@ -48190,7 +48175,7 @@
   "size": 2228,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/C_scr_game.cpp"
   ],
@@ -48203,7 +48188,7 @@
   "size": 3676,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/C_scr_game.cpp"
   ],
@@ -49222,7 +49207,7 @@
   "size": 4341,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/C_scr_game.cpp"
   ],
@@ -49456,7 +49441,7 @@
   "size": 3088,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/C_scr_game.cpp"
   ],
@@ -50256,7 +50241,6 @@
   "module": "ui",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_4ED280.hpp",
    "Source/ui/tribe_screen_main_menu.cpp"
   ],
   "ncalls_out": 1,
@@ -50387,7 +50371,6 @@
   "module": "ui",
   "state": "matched",
   "files": [
-   "Source/ui/C_cluster_4EE210.hpp",
    "Source/ui/tribe_screen_main_menu.cpp"
   ],
   "ncalls_out": 3,
@@ -50958,7 +50941,7 @@
   "size": 542,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/tribe_screen_mp_setup.cpp"
   ],
@@ -52581,7 +52564,7 @@
   "size": 2549,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/scr_sed.cpp"
   ],
@@ -54272,7 +54255,6 @@
   "module": "sim",
   "state": "matched",
   "files": [
-   "Source/sim/C_cluster_520170.hpp",
    "Source/sim/tsound_driver.cpp"
   ],
   "ncalls_out": 2,
@@ -54458,7 +54440,6 @@
   "module": "sim",
   "state": "matched",
   "files": [
-   "Source/sim/C_cluster_5207B0.hpp",
    "Source/sim/tsound_driver.cpp"
   ],
   "ncalls_out": 2,
@@ -56214,7 +56195,7 @@
   "size": 740,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/stat_obj.cpp"
   ],
@@ -56244,7 +56225,7 @@
   "size": 636,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/stat_obj.cpp"
   ],
@@ -58924,7 +58905,7 @@
   "size": 726,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribe_combat_object.cpp"
   ],
@@ -59923,7 +59904,6 @@
   "module": "sim",
   "state": "matched",
   "files": [
-   "Source/sim/tribe_action_auto_convert.cpp",
    "Source/sim/tribe_action_auto_convert.cpp"
   ],
   "ncalls_out": 6,
@@ -66342,7 +66322,7 @@
   "size": 3526,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribeinformationaimodule.cpp"
   ],
@@ -66556,7 +66536,7 @@
   "size": 6539,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribeinformationaimodule.cpp"
   ],
@@ -66831,7 +66811,7 @@
   "size": 1360,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribeinformationaimodule.cpp"
   ],
@@ -67958,7 +67938,7 @@
   "size": 2197,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribestrategyaimodule.cpp"
   ],
@@ -68794,7 +68774,7 @@
   "size": 2222,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribetacticalaimodule.cpp"
   ],
@@ -69650,7 +69630,7 @@
   "size": 590,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribetacticalaimodule_5795F0.cpp"
   ],
@@ -70595,7 +70575,7 @@
   "size": 425,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribemonkunitaimodule.cpp"
   ],
@@ -71593,7 +71573,7 @@
   "size": 1207,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribe_command.cpp"
   ],
@@ -73595,7 +73575,7 @@
   "size": 341,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tu_595C20.cpp"
   ],
@@ -75828,7 +75808,7 @@
   "size": 703,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribe_player.cpp"
   ],
@@ -78456,7 +78436,6 @@
   "module": "sim",
   "state": "matched",
   "files": [
-   "Source/sim/C_cluster_5B4530.hpp",
    "Source/sim/tribe_game.cpp",
    "data/autopilot/auto_5b4530.c"
   ],
@@ -78471,7 +78450,6 @@
   "module": "sim",
   "state": "matched",
   "files": [
-   "Source/sim/C_cluster_5B4540.hpp",
    "Source/sim/tribe_game.cpp"
   ],
   "ncalls_out": 0,
@@ -78724,7 +78702,6 @@
    "Source/app/T5B5D00List.hpp",
    "Source/app/T5B5D00Player.hpp",
    "Source/app/T5B5D00Scr.hpp",
-   "Source/app/T5B5D00Set.hpp",
    "Source/sim/tribe_game.cpp"
   ],
   "ncalls_out": 65,
@@ -79645,10 +79622,9 @@
   "names": [],
   "size": 1034,
   "is_thunk": false,
-  "module": "app",
+  "module": "sim",
   "state": "matched",
   "files": [
-   "Source/app/T5BB930Lobby.hpp",
    "Source/sim/tribe_game.cpp"
   ],
   "ncalls_out": 9,
@@ -81818,7 +81794,7 @@
   "size": 3166,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribe_scenario.cpp"
   ],
@@ -82263,7 +82239,7 @@
   "size": 3793,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tu_5C5330.cpp"
   ],
@@ -83118,7 +83094,7 @@
   "size": 1225,
   "is_thunk": false,
   "module": "engine-late",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/engine-late/tribe_world_5CE750.cpp",
    "Source/engine-late/tribe_world_tribe_world_5CE750_shared.hpp"
@@ -84762,7 +84738,7 @@
   "size": 2176,
   "is_thunk": false,
   "module": "engine-late",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/engine-late/view.cpp"
   ],
@@ -84827,7 +84803,7 @@
   "size": 1051,
   "is_thunk": false,
   "module": "engine-late",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/engine-late/view.cpp"
   ],
@@ -84918,7 +84894,7 @@
   "size": 1664,
   "is_thunk": false,
   "module": "engine-late",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/engine-late/view.cpp"
   ],
@@ -85959,7 +85935,7 @@
   "size": 990,
   "is_thunk": false,
   "module": "engine-late",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/engine-late/tribe_main_view.cpp"
   ],
@@ -87111,7 +87087,7 @@
   "size": 987,
   "is_thunk": false,
   "module": "engine-late",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/engine-late/rge_game_world.cpp"
   ],
@@ -90501,7 +90477,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_imdct.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -90514,7 +90490,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_imdct.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -90527,7 +90503,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_imdct.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -90540,7 +90516,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_imdct.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -90553,7 +90529,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_imdct.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -90566,7 +90542,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_imdct.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -90577,7 +90553,7 @@
   "size": 2168,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/lib/xaudio/xaudio_imdct.cpp"
   ],
@@ -90590,7 +90566,7 @@
   "size": 1660,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/lib/xaudio/xaudio_imdct.cpp"
   ],
@@ -90605,7 +90581,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_imdct.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -90618,7 +90594,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_dsp.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -90631,7 +90607,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_dsp.cpp"
   ],
   "ncalls_out": 2,
   "imports": []
@@ -90642,9 +90618,9 @@
   "size": 3423,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "promoted",
+  "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio_imdct.cpp"
+   "Source/lib/xaudio/xaudio_dsp.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -90655,7 +90631,7 @@
   "size": 1189,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/lib/xaudio/xaudio_dsp.cpp"
   ],
@@ -90670,7 +90646,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_dsp.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91051,7 +91027,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91064,7 +91040,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91077,7 +91053,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp",
+   "Source/lib/xaudio/xaudio_layer3.cpp",
    "data/autopilot/auto_5f4730.c"
   ],
   "ncalls_out": 0,
@@ -91091,7 +91067,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91104,7 +91080,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -91117,7 +91093,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91130,7 +91106,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 5,
   "imports": []
@@ -91143,7 +91119,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 6,
   "imports": []
@@ -91156,7 +91132,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 3,
   "imports": []
@@ -91169,7 +91145,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91182,7 +91158,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio_kernels.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 3,
   "imports": []
@@ -91193,9 +91169,9 @@
   "size": 563,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "promoted",
+  "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio_kernels.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 3,
   "imports": []
@@ -91206,9 +91182,9 @@
   "size": 4337,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "promoted",
+  "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio_kernels.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 57,
   "imports": []
@@ -91221,7 +91197,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91232,9 +91208,9 @@
   "size": 603,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "promoted",
+  "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -91247,7 +91223,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 1,
   "imports": []
@@ -91260,7 +91236,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer3.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91377,7 +91353,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer1.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91390,7 +91366,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer1.cpp"
   ],
   "ncalls_out": 0,
   "imports": []
@@ -91403,7 +91379,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp",
+   "Source/lib/xaudio/xaudio_layer1.cpp",
    "data/autopilot/auto_5f87b0.c"
   ],
   "ncalls_out": 0,
@@ -91417,7 +91393,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer1.cpp"
   ],
   "ncalls_out": 6,
   "imports": []
@@ -91430,7 +91406,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer1.cpp"
   ],
   "ncalls_out": 8,
   "imports": []
@@ -91441,9 +91417,9 @@
   "size": 683,
   "is_thunk": false,
   "module": "xaudio",
-  "state": "promoted",
+  "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer1.cpp"
   ],
   "ncalls_out": 7,
   "imports": []
@@ -91456,7 +91432,7 @@
   "module": "xaudio",
   "state": "matched",
   "files": [
-   "Source/lib/xaudio/xaudio.cpp"
+   "Source/lib/xaudio/xaudio_layer1.cpp"
   ],
   "ncalls_out": 2,
   "imports": []

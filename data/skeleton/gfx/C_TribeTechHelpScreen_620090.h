@@ -33,7 +33,7 @@ public:
     virtual void slot_020();  // slot +0x050: sub_4A11F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_021();  // slot +0x054: sub_4B9BA0 [matched] — Source/ui/tscreenpanel.cpp
     virtual void slot_022();  // slot +0x058: sub_4A1500 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
+    virtual void slot_023();  // slot +0x05C: sub_4A15B0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_025();  // slot +0x064: sub_45B540 [matched] — Source/gfx/tribetechhelpscreen.cpp
     virtual void slot_026();  // slot +0x068: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
@@ -99,7 +99,7 @@ public:
     virtual void slot_086();  // slot +0x158: sub_4A5BB0 [matched] — Source/ui/panel_ez.cpp
     void method_000();  // sub_4511A0 [matched]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp
     void method_001();  // sub_4598F0 [matched]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp
-    void method_002();  // sub_4596A0 [wip]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp
+    void method_002();  // sub_4596A0 [matched]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp
     void method_003();  // sub_451BA0 [matched]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp
     void method_004();  // sub_459400 [matched]: same object, connected by this-edge call sites — Source/gfx/tribetechhelpscreen.cpp
 };

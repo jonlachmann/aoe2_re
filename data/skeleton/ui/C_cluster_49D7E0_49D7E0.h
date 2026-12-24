@@ -6,7 +6,7 @@
 
 class C_cluster_49D7E0 {
 public:
-    void method_000();  // sub_49D7E0 [wip] — Source/ui/rge_object_manager.cpp
+    void method_000();  // sub_49D7E0 [matched] — Source/ui/rge_object_manager.cpp
     void method_001();  // sub_49DB10 [matched] — Source/ui/rge_object_manager.cpp
     void method_002();  // sub_49DEC0 [matched] — Source/ui/rge_object_manager.cpp
     void method_003();  // sub_49E290 [matched] — Source/ui/rge_object_manager.cpp

@@ -33,7 +33,7 @@ public:
     virtual void slot_020();  // slot +0x050: sub_4A11F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_021();  // slot +0x054: sub_4A1440 [matched] — Source/ui/tpanel.cpp
     virtual void slot_022();  // slot +0x058: sub_4A1500 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
+    virtual void slot_023();  // slot +0x05C: sub_4A15B0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_025();  // slot +0x064: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_026();  // slot +0x068: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
@@ -74,12 +74,12 @@ public:
     virtual void slot_061();  // slot +0x0F4: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_062();  // slot +0x0F8: sub_5D5F30 [matched] — Source/engine-late/view.cpp
     virtual void slot_063();  // slot +0x0FC: sub_5DA620 [matched] — Source/engine-late/view.cpp
-    virtual void slot_064();  // slot +0x100: sub_5DA7F0 [wip] — Source/engine-late/view.cpp
+    virtual void slot_064();  // slot +0x100: sub_5DA7F0 [matched] — Source/engine-late/view.cpp
     virtual void slot_065();  // slot +0x104: sub_5DAE90 [matched] — Source/engine-late/view.cpp
     virtual void slot_066();  // slot +0x108: sub_5DAFC0 [matched] — Source/engine-late/view.cpp
     virtual void slot_067();  // slot +0x10C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
     virtual void slot_068();  // slot +0x110: sub_5D5210 [matched] — Source/engine-late/view.cpp
-    virtual void slot_069();  // slot +0x114: sub_5D9B00 [wip] — Source/engine-late/view.cpp
+    virtual void slot_069();  // slot +0x114: sub_5D9B00 [matched] — Source/engine-late/view.cpp
     virtual void slot_070();  // slot +0x118: sub_5D9F20 [matched] — Source/engine-late/view.cpp
     void method_000();  // sub_5D5BD0 [matched]: same object, connected by this-edge call sites — Source/engine-late/view.cpp
     void method_001();  // sub_5D6140 [matched]: same object, connected by this-edge call sites — Source/engine-late/view.cpp

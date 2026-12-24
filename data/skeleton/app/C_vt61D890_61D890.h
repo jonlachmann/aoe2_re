@@ -25,7 +25,7 @@ public:
     virtual void slot_013();  // slot +0x034: sub_414CA0 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_014();  // slot +0x038: sub_414D30 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_015();  // slot +0x03C: sub_414F00 [matched] — Source/app/unitaimodule.cpp
-    virtual void slot_016();  // slot +0x040: sub_415160 [wip] — Source/app/unitaimodule.cpp
+    virtual void slot_016();  // slot +0x040: sub_415160 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_017();  // slot +0x044: sub_4153F0 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_018();  // slot +0x048: sub_4197C0 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_019();  // slot +0x04C: sub_415750 [matched] — Source/app/unitaimodule.cpp
@@ -62,7 +62,7 @@ public:
     virtual void slot_050();  // slot +0x0C8: sub_4175E0 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_051();  // slot +0x0CC: sub_407BA0 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_052();  // slot +0x0D0: sub_417690 [matched] — Source/app/unitaimodule.cpp
-    virtual void slot_053();  // slot +0x0D4: sub_417A40 [wip] — Source/app/unitaimodule.cpp
+    virtual void slot_053();  // slot +0x0D4: sub_417A40 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_054();  // slot +0x0D8: sub_418880 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_055();  // slot +0x0DC: sub_418930 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_056();  // slot +0x0E0: sub_419120 [matched] — Source/app/unitaimodule.cpp

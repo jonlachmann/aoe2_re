@@ -6,7 +6,7 @@
 
 class C_cluster_480C20 {
 public:
-    void method_000();  // sub_480C20 [wip] — Source/ui/rge_map.cpp
+    void method_000();  // sub_480C20 [matched] — Source/ui/rge_map.cpp
     void method_001();  // sub_480F50 [matched] — Source/ui/rge_map.cpp
     void method_002();  // sub_481740 [matched] — Source/ui/rge_map.cpp
 };

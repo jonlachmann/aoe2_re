@@ -31,7 +31,7 @@ public:
     virtual void slot_020();  // slot +0x050: sub_4A11F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_021();  // slot +0x054: sub_4A1440 [matched] — Source/ui/tpanel.cpp
     virtual void slot_022();  // slot +0x058: sub_4A1500 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
+    virtual void slot_023();  // slot +0x05C: sub_4A15B0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_025();  // slot +0x064: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_026();  // slot +0x068: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
@@ -77,7 +77,7 @@ public:
     virtual void slot_066();  // slot +0x108: sub_4BAE80 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_067();  // slot +0x10C: sub_4BBC20 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_068();  // slot +0x110: sub_4B4600 [matched] — Source/ui/pnl_inp.cpp
-    virtual void slot_069();  // slot +0x114: sub_4BC750 [wip] — Source/ui/pnl_txt.cpp
+    virtual void slot_069();  // slot +0x114: sub_4BC750 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_070();  // slot +0x118: sub_4BD030 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_071();  // slot +0x11C: sub_4BD4B0 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_072();  // slot +0x120: sub_4BD5F0 [matched] — Source/ui/C_pnl_inp.cpp

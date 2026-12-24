@@ -1,15 +1,13 @@
 # 1_boot_to_menu
 
-815 functions called (815 first seen in this phase): 615 matched, 2 left to match (2 of them WIP), 198 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+815 functions called (815 first seen in this phase): 617 matched, 0 left to match (0 of them WIP), 198 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (2)
+## Left to match (0)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
-| 606 | `sub_4BA810` | 18 | WIP | 1_boot_to_menu | TInputPanel::WordWrapAppend_4BA810 |
-| 752 | `sub_4BC750` | 26 | WIP | 1_boot_to_menu | TInputPanel::DrawRow_4BC750 |
 
-## Matched (615)
+## Matched (617)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -157,7 +155,7 @@
 | 222 | `sub_41D6A0` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::CreateMainWindow_41D6A0 |
 | 223 | `sub_41D670` | 645 | MATCH | 1_boot_to_menu | sub_41D670 |
 | 224 | `sub_5BB240` | 645 | MATCH | 1_boot_to_menu | sub_5BB240 |
-| 225 | `sub_41FAC0` | 645 | MATCH | 1_boot_to_menu |  |
+| 225 | `sub_41FAC0` | 645 | MATCH | 1_boot_to_menu | sub_41FAC0 |
 | 226 | `sub_49F620` | 2146118 | MATCH | 1_boot_to_menu | TPanelSystem::GetCurrentPanel_49F620 |
 | 227 | `sub_420D10` | 3 | MATCH | 1_boot_to_menu | RGE_Base_Game::OnSize_420D10 |
 | 228 | `sub_41BC20` | 4 | MATCH | 1_boot_to_menu | RGE_Base_Game::M_41BC20 |
@@ -215,7 +213,7 @@
 | 291 | `sub_5FD067` | 3142 | MATCH | 1_boot_to_menu | atoi_5FD067 |
 | 292 | `sub_45EF10` | 9 | MATCH | 1_boot_to_menu | TDrawSystem::Present_45EF10 |
 | 293 | `sub_49FF20` | 1 | MATCH | 1_boot_to_menu | TPanelSystem::M_49FF20 |
-| 294 | `sub_5B1EA0` | 1 | MATCH | 1_boot_to_menu | sub_5B1EA0 |
+| 294 | `sub_5B1EA0` | 1 | MATCH | 1_boot_to_menu | TGame5B1EA0::SetupPalette_5B1EA0 |
 | 295 | `sub_41DA70` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::SetupPalette_41DA70 |
 | 296 | `sub_41E4A0` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::LoadShapes_41E4A0 |
 | 297 | `sub_51E7F0` | 9 | MATCH | 1_boot_to_menu | TShape::Init_51E7F0 |
@@ -241,11 +239,11 @@
 | 389 | `sub_5200F0` | 1 | MATCH | 1_boot_to_menu | TSoundMixer::M_5200F0 |
 | 390 | `sub_520130` | 1 | MATCH | 1_boot_to_menu | TSoundMixer::Reset_520130 |
 | 391 | `sub_520170` | 1 | MATCH | 1_boot_to_menu | TSoundMixer::Hook_520170 |
-| 392 | `sub_5203C0` | 1 | MATCH | 1_boot_to_menu | C_cluster_520170::SetName_5203C0 |
+| 392 | `sub_5203C0` | 1 | MATCH | 1_boot_to_menu | TSoundMixer::SetName_5203C0 |
 | 393 | `sub_5ECE56` | 1 | MATCH | 1_boot_to_menu | sub_5ECE56 |
 | 394 | `sub_520510` | 1 | MATCH | 1_boot_to_menu | TSoundMixer::M_520510 |
 | 395 | `sub_520400` | 1 | MATCH | 1_boot_to_menu | TSoundMixer::Get_520400 |
-| 396 | `sub_520410` | 1 | MATCH | 1_boot_to_menu | S520410::M_520410 |
+| 396 | `sub_520410` | 1 | MATCH | 1_boot_to_menu | TSoundMixer::M_520410 |
 | 397 | `sub_41E2D0` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::SetupMusic_41E2D0 |
 | 398 | `sub_498700` | 1 | MATCH | 1_boot_to_menu | TMusic_System::Init_498700 |
 | 399 | `sub_4BE010` | 6 | MATCH | 1_boot_to_menu | TRegistry::ReadString_4BE010 |
@@ -269,14 +267,14 @@
 | 420 | `sub_58A9D0` | 1 | MATCH | 1_boot_to_menu | S58A780::M_58A9D0 |
 | 421 | `sub_520720` | 53 | MATCH | 1_boot_to_menu | C_cluster_520720::M_520720 |
 | 422 | `sub_520750` | 53 | MATCH | 1_boot_to_menu | C_cluster_520720::Init_520750 |
-| 423 | `sub_58A7F0` | 1 | MATCH | 1_boot_to_menu | S58SetBulk::SetInt_58A7F0 |
+| 423 | `sub_58A7F0` | 1 | MATCH | 1_boot_to_menu | S58A780::M_58A7F0 |
 | 424 | `sub_422D50` | 10 | MATCH | 1_boot_to_menu | TChatLog::SetChatTo_422D50 |
 | 425 | `sub_41DE50` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::SetupComm_41DE50 |
-| 426 | `sub_425750` | 1 | MATCH | 1_boot_to_menu | S47C4Screen::Init_425750 |
+| 426 | `sub_425750` | 1 | MATCH | 1_boot_to_menu | TCommunications_Handler::Init_425750 |
 | 427 | `sub_43E740` | 1 | MATCH | 1_boot_to_menu | C_vt61E8C0::M_43E740 |
 | 428 | `sub_437100` | 1 | MATCH | 1_boot_to_menu | TCommandQueue::Init_437100 |
 | 429 | `sub_437210` | 1 | MATCH | 1_boot_to_menu | TCommandQueue::Resize_437210 |
-| 431 | `sub_4373F0` | 2001 | MATCH | 1_boot_to_menu | TCommandQueue::Init_4373F0 |
+| 431 | `sub_4373F0` | 2001 | MATCH | 1_boot_to_menu | R437490Row::Init_4373F0 |
 | 433 | `sub_426070` | 502 | MATCH | 1_boot_to_menu | S42AF60Row::Init_426070 |
 | 434 | `sub_4260C0` | 502 | MATCH | 1_boot_to_menu | R42AE50Row18::Clear_4260C0 |
 | 435 | `sub_430A70` | 1 | MATCH | 1_boot_to_menu | sub_430A70 |
@@ -293,12 +291,12 @@
 | 446 | `sub_42FD20` | 1 | MATCH | 1_boot_to_menu | TCommunications_Handler::ResetRecv_42FD20 |
 | 447 | `sub_4308C0` | 2 | MATCH | 1_boot_to_menu | TCommunications_Handler::ClearRecvWindow_4308C0 |
 | 448 | `sub_42D1D0` | 1 | MATCH | 1_boot_to_menu | TCommunications_Handler::ResetPingTimes_42D1D0 |
-| 449 | `sub_437410` | 1 | MATCH | 1_boot_to_menu | sub_437410 |
-| 450 | `sub_437420` | 1 | MATCH | 1_boot_to_menu | C_cluster_437410::M_437420 |
+| 449 | `sub_437410` | 1 | MATCH | 1_boot_to_menu | TCommandQueue::M_437410 |
+| 450 | `sub_437420` | 1 | MATCH | 1_boot_to_menu | TCommandQueue::M_437420 |
 | 451 | `sub_423A70` | 1 | MATCH | 1_boot_to_menu | S423A70::Init_423A70 |
 | 452 | `sub_408650` | 3 | MATCH | 1_boot_to_menu | RGE_Action_Object::M_408650 |
-| 453 | `sub_438ED0` | 1 | MATCH | 1_boot_to_menu | C_cluster_438ED0::M_438ED0 |
-| 454 | `sub_439950` | 1 | MATCH | 1_boot_to_menu | C_cluster_438ED0::M_439950 |
+| 453 | `sub_438ED0` | 1 | MATCH | 1_boot_to_menu | TSavedGameList::Init_438ED0 |
+| 454 | `sub_439950` | 1 | MATCH | 1_boot_to_menu | TSavedGameList::Setup_439950 |
 | 455 | `sub_439030` | 1 | MATCH | 1_boot_to_menu | TSavedGameList::Scan_439030 |
 | 456 | `sub_438F10` | 1 | MATCH | 1_boot_to_menu | TSavedGameList::M_438F10 |
 | 457 | `sub_421730` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::GetB44_421730 |
@@ -355,14 +353,14 @@
 | 513 | `sub_45F5C0` | 2 | MATCH | 1_boot_to_menu | TDrawSystem::SetPalette_45F5C0 |
 | 514 | `sub_4B9BA0` | 4 | MATCH | 1_boot_to_menu | TScreenPanel::M_4B9BA0 |
 | 515 | `sub_4A1440` | 210 | MATCH | 1_boot_to_menu | TribePopUpHelp::M_4A1440 |
-| 516 | `sub_4B9B90` | 24 | MATCH | 1_boot_to_menu | sub_4B9B90 |
+| 516 | `sub_4B9B90` | 24 | MATCH | 1_boot_to_menu | TScreenPanel::Draw_4B9B90 |
 | 517 | `sub_4A2F40` | 24 | MATCH | 1_boot_to_menu | TEasy_Panel::Draw_4A2F40 |
 | 518 | `sub_4A2F90` | 24 | MATCH | 1_boot_to_menu | TEasy_Panel::DrawBackground_4A2F90 |
 | 519 | `sub_4A2F30` | 24 | MATCH | 1_boot_to_menu | TEasy_Panel::M_4A2F30 |
-| 520 | `sub_4A0C10` | 64 | MATCH | 1_boot_to_menu | S4A0C10::M_4A0C10 |
+| 520 | `sub_4A0C10` | 64 | MATCH | 1_boot_to_menu | TPanel::BeginDraw_4A0C10 |
 | 521 | `sub_4A0C60` | 64 | MATCH | 1_boot_to_menu | TPanel::EndDraw_4A0C60 |
 | 522 | `sub_5C6880` | 2145464 | MATCH | 1_boot_to_menu | TButtonPanel::RightDblClick_5C6880 |
-| 523 | `sub_4998B0` | 632 | MATCH | 1_boot_to_menu | C_cluster_498F00::HandleMessage_4998B0 |
+| 523 | `sub_4998B0` | 632 | MATCH | 1_boot_to_menu | TMusic_System::HandleMessage_4998B0 |
 | 524 | `sub_4A0CD0` | 65110 | MATCH | 1_boot_to_menu | TPanel::HandleMessage_4A0CD0 |
 | 525 | `sub_422420` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::Mark_422420 |
 | 526 | `sub_4A00B0` | 1 | MATCH | 1_boot_to_menu | TPanelSystem::Mark_4A00B0 |
@@ -375,17 +373,17 @@
 | 533 | `sub_5FDFA4` | 1 | MATCH | 1_boot_to_menu | tell_5FDFA4 |
 | 534 | `sub_4BE980` | 131 | MATCH | 1_boot_to_menu | sub_4BE980 |
 | 535 | `sub_5ED915` | 1 | MATCH | 1_boot_to_menu | M_5ED915 |
-| 536 | `sub_463320` | 1 | MATCH | 1_boot_to_menu | TPlayerProfile::Init_463320 |
+| 536 | `sub_463320` | 1 | MATCH | 1_boot_to_menu |  |
 | 537 | `sub_4BE860` | 1 | MATCH | 1_boot_to_menu | sub_4BE860 |
-| 540 | `sub_4CFAC0` | 1 | MATCH | 1_boot_to_menu | S4CGetBulk::M_4CFAC0 |
+| 540 | `sub_4CFAC0` | 1 | MATCH | 1_boot_to_menu | S4CFAC0::M_4CFAC0 |
 | 541 | `sub_5ECE38` | 1 | MATCH | 1_boot_to_menu | sub_5ECE38 |
 | 542 | `sub_5B4590` | 3 | MATCH | 1_boot_to_menu | TRIBE_Game::StartMovie_5B4590 |
-| 543 | `sub_5B4540` | 6 | MATCH | 1_boot_to_menu | C_cluster_5B4540::Get_5B4540 |
+| 543 | `sub_5B4540` | 6 | MATCH | 1_boot_to_menu | TRIBE_Game::Get_5B4540 |
 | 544 | `sub_5B4B10` | 3 | MATCH | 1_boot_to_menu | TRIBE_Game::Hook_5B4B10 |
 | 545 | `sub_5B50D0` | 1 | MATCH | 1_boot_to_menu | TRIBE_Game::OpenEditor_5B50D0 |
 | 546 | `sub_45E930` | 2 | MATCH | 1_boot_to_menu | TDrawSystem::Restore_45E930 |
 | 547 | `sub_45FC30` | 44 | MATCH | 1_boot_to_menu | TDrawArea::Restore_45FC30 |
-| 548 | `sub_5204C0` | 2 | MATCH | 1_boot_to_menu | TSound_Driver::M_5204C0 |
+| 548 | `sub_5204C0` | 2 | MATCH | 1_boot_to_menu | TSoundMixer::M_5204C0 |
 | 549 | `sub_520500` | 2 | MATCH | 1_boot_to_menu | TSoundMixer::Set_520500 |
 | 550 | `sub_420FA0` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::M_420FA0 |
 | 551 | `sub_5B5AB0` | 1 | MATCH | 1_boot_to_menu | TRIBE_Game::TimingStats_5B5AB0 |
@@ -404,7 +402,7 @@
 | 569 | `sub_4A3900` | 2 | MATCH | 1_boot_to_menu | TEasy_Panel::SetInt_4A3900 |
 | 570 | `sub_4A3430` | 1 | MATCH | 1_boot_to_menu | TEasy_Panel::M_4A3430 |
 | 572 | `sub_4A35A0` | 1 | MATCH | 1_boot_to_menu | TEasy_Panel::M_4A35A0 |
-| 573 | `sub_4A3BB0` | 1 | MATCH | 1_boot_to_menu | C_cluster_4A3BB0::SetCount_4A3BB0 |
+| 573 | `sub_4A3BB0` | 1 | MATCH | 1_boot_to_menu | TEasy_Panel::SetShade_4A3BB0 |
 | 574 | `sub_4A3760` | 1 | MATCH | 1_boot_to_menu | TEasy_Panel::M_4A3760 |
 | 575 | `sub_4233E0` | 1 | MATCH | 1_boot_to_menu | RGE_Color_Table::Init_4233E0 |
 | 576 | `sub_4A38A0` | 1 | MATCH | 1_boot_to_menu | TEasy_Panel::SetAltBackground_4A38A0 |
@@ -430,59 +428,60 @@
 | 596 | `sub_4BA190` | 50 | MATCH | 1_boot_to_menu | TListPanel::Setup16_4BA190 |
 | 597 | `sub_4BA410` | 67 | MATCH | 1_boot_to_menu | TInputPanel::SetPosition_4BA410 |
 | 598 | `sub_4BBD30` | 328 | MATCH | 1_boot_to_menu | TListPanel::UpdateScroll_4BBD30 |
-| 599 | `sub_4A0530` | 116 | MATCH | 1_boot_to_menu | TPanel::M_4A0530 |
+| 599 | `sub_4A0530` | 116 | MATCH | 1_boot_to_menu | TPanel::Insert_4A0530 |
 | 600 | `sub_4BA5C0` | 108 | MATCH | 1_boot_to_menu | TInputPanel::SetTextLines_4BA5C0 |
 | 601 | `sub_4BD5F0` | 112 | MATCH | 1_boot_to_menu | TInputPanel::ClearLines_4BD5F0 |
 | 602 | `sub_4BB990` | 53 | MATCH | 1_boot_to_menu | TTextPanel::SetFont_4BB990 |
-| 603 | `sub_4BB9E0` | 103 | MATCH | 1_boot_to_menu | S4BB9E0::SetAlign_4BB9E0 |
+| 603 | `sub_4BB9E0` | 103 | MATCH | 1_boot_to_menu | TTextPanel::SetAlign_4BB9E0 |
 | 604 | `sub_4BBAE0` | 53 | MATCH | 1_boot_to_menu | TListPanel::SetBackgroundShape_4BBAE0 |
-| 605 | `sub_4BBA20` | 50 | MATCH | 1_boot_to_menu | S4BBA00::M_4BBA20 |
+| 605 | `sub_4BBA20` | 50 | MATCH | 1_boot_to_menu | TTextPanel::M_4BBA20 |
+| 606 | `sub_4BA810` | 18 | MATCH | 1_boot_to_menu | TInputPanel::WordWrapAppend_4BA810 |
 | 608 | `sub_5FF5E6` | 4343 | MATCH | 1_boot_to_menu | mbsinc_5FF5E6 |
 | 611 | `sub_4BA6E0` | 46 | MATCH | 1_boot_to_menu | TInputPanel::SliceStyleRuns_4BA6E0 |
-| 612 | `sub_4BCF90` | 89 | MATCH | 1_boot_to_menu | C_cluster_4BAE20::AddLine_4BCF90 |
-| 613 | `sub_4BD000` | 89 | MATCH | 1_boot_to_menu | C_cluster_4BAE20::InsertLineText_4BD000 |
+| 612 | `sub_4BCF90` | 89 | MATCH | 1_boot_to_menu | TListPanel::AddLine_4BCF90 |
+| 613 | `sub_4BD000` | 89 | MATCH | 1_boot_to_menu | TListPanel::InsertLineText_4BD000 |
 | 614 | `sub_4BD030` | 89 | MATCH | 1_boot_to_menu | TInputPanel::InsertLine_4BD030 |
 | 615 | `sub_5FD7A5` | 28 | MATCH | 1_boot_to_menu | mbsninc_5FD7A5 |
-| 617 | `sub_4BBA80` | 98 | MATCH | 1_boot_to_menu | S4BBA00::SetTextColors_4BBA80 |
-| 618 | `sub_4BBA40` | 63 | MATCH | 1_boot_to_menu | S4BBA00::M_4BBA40 |
+| 617 | `sub_4BBA80` | 98 | MATCH | 1_boot_to_menu | TTextPanel::SetTextColors_4BBA80 |
+| 618 | `sub_4BBA40` | 63 | MATCH | 1_boot_to_menu | TTextPanel::M_4BBA40 |
 | 619 | `sub_4BBAA0` | 53 | MATCH | 1_boot_to_menu | TTextPanel::M_4BBAA0 |
 | 620 | `sub_4A66F0` | 13 | MATCH | 1_boot_to_menu | TEasy_Panel::Redraw_4A66F0 |
-| 621 | `sub_4BBA60` | 13 | MATCH | 1_boot_to_menu | S4BBA00::M_4BBA60 |
+| 621 | `sub_4BBA60` | 13 | MATCH | 1_boot_to_menu | TTextPanel::M_4BBA60 |
 | 622 | `sub_4ECF00` | 1 | MATCH | 1_boot_to_menu | TRIBE_Screen_Main_Menu::M_4ECF00 |
 | 623 | `sub_4A4010` | 3 | MATCH | 1_boot_to_menu | TEasy_Panel::CreateShapeButton_4A4010 |
 | 624 | `sub_4AF0E0` | 42 | MATCH | 1_boot_to_menu | C_pnl_btn_4AF0E0::C_pnl_btn_4AF0E0 |
 | 625 | `sub_41F6E0` | 74 | MATCH | 1_boot_to_menu | RGE_Base_Game::Sound_41F6E0 |
-| 626 | `sub_4AF2E0` | 42 | MATCH | 1_boot_to_menu | S4AF2E0::Setup_4AF2E0 |
+| 626 | `sub_4AF2E0` | 42 | MATCH | 1_boot_to_menu | TButtonPanel::Setup_4AF2E0 |
 | 627 | `sub_4AF9D0` | 52 | MATCH | 1_boot_to_menu | TButtonPanel::SetPosition_4AF9D0 |
 | 628 | `sub_4AF860` | 51 | MATCH | 1_boot_to_menu | TButtonPanel::SetSound_4AF860 |
-| 629 | `sub_4AF4B0` | 387 | MATCH | 1_boot_to_menu | S4AF4B0::SetNotifyIds_4AF4B0 |
-| 630 | `sub_4B0EA0` | 42 | MATCH | 1_boot_to_menu | THotkeyTable::M_4B0EA0 |
-| 631 | `sub_4AF490` | 3 | MATCH | 1_boot_to_menu | C_cluster_4AF360::SetMultiState_4AF490 |
-| 632 | `sub_4AF3A0` | 27 | MATCH | 1_boot_to_menu | S4AF3A0::Setup_4AF3A0 |
-| 633 | `sub_4AF3E0` | 27 | MATCH | 1_boot_to_menu | S4AF3E0::SetTextPos_4AF3E0 |
+| 629 | `sub_4AF4B0` | 387 | MATCH | 1_boot_to_menu | TButtonPanel::SetNotifyIds_4AF4B0 |
+| 630 | `sub_4B0EA0` | 42 | MATCH | 1_boot_to_menu | TButtonPanel::Sound_4B0EA0 |
+| 631 | `sub_4AF490` | 3 | MATCH | 1_boot_to_menu | TButtonPanel::SetMultiState_4AF490 |
+| 632 | `sub_4AF3A0` | 27 | MATCH | 1_boot_to_menu | TButtonPanel::Setup_4AF3A0 |
+| 633 | `sub_4AF3E0` | 27 | MATCH | 1_boot_to_menu | TButtonPanel::SetTextPos_4AF3E0 |
 | 634 | `sub_4AF510` | 32 | MATCH | 1_boot_to_menu |  |
-| 635 | `sub_4AF7D0` | 36 | MATCH | 1_boot_to_menu | S4AF7D0::SetFont_4AF7D0 |
+| 635 | `sub_4AF7D0` | 36 | MATCH | 1_boot_to_menu | TButtonPanel::SetFont_4AF7D0 |
 | 636 | `sub_5AED50` | 12 | MATCH | 1_boot_to_menu | TRIBE_Panel_Timeline::SetInt_5AED50 |
-| 637 | `sub_4AF4D0` | 18 | MATCH | 1_boot_to_menu | C_cluster_4AF360::SetShape_4AF4D0 |
+| 637 | `sub_4AF4D0` | 18 | MATCH | 1_boot_to_menu | TButtonPanel::SetShape_4AF4D0 |
 | 638 | `sub_4AF930` | 33 | MATCH | 1_boot_to_menu | TButtonPanel::SetBevel_4AF930 |
 | 639 | `sub_4AF800` | 258 | MATCH | 1_boot_to_menu | TButtonPanel::SetTextColors_4AF800 |
 | 640 | `sub_4AF830` | 258 | MATCH | 1_boot_to_menu | TButtonPanel::SetHiTextColors_4AF830 |
 | 641 | `sub_4A4570` | 25 | MATCH | 1_boot_to_menu | TEasy_Panel::M_4A4570 |
 | 644 | `sub_4AF8D0` | 16 | MATCH | 1_boot_to_menu | TButtonPanel::SetState_4AF8D0 |
-| 645 | `sub_4ED000` | 1 | MATCH | 1_boot_to_menu | T4ED280Self::BuildResolutionPanel_4ED000 |
+| 645 | `sub_4ED000` | 1 | MATCH | 1_boot_to_menu | TRIBE_Screen_Main_Menu::BuildResolutionPanel_4ED000 |
 | 647 | `sub_4A4270` | 6 | MATCH | 1_boot_to_menu | TEasy_Panel::CreateShapeButton_4A4270 |
-| 648 | `sub_4AF400` | 6 | MATCH | 1_boot_to_menu | S4AF400::SetRadioGroup_4AF400 |
-| 649 | `sub_4AF870` | 2 | MATCH | 1_boot_to_menu | C_cluster_4AF870::SelectRadio_4AF870 |
-| 650 | `sub_4ED180` | 1 | MATCH | 1_boot_to_menu | T4ED280Self::BuildPanel948_4ED180 |
+| 648 | `sub_4AF400` | 6 | MATCH | 1_boot_to_menu | TButtonPanel::SetRadioGroup_4AF400 |
+| 649 | `sub_4AF870` | 2 | MATCH | 1_boot_to_menu | TButtonPanel::SelectRadio_4AF870 |
+| 650 | `sub_4ED180` | 1 | MATCH | 1_boot_to_menu | TRIBE_Screen_Main_Menu::BuildPanel948_4ED180 |
 | 651 | `sub_421FB0` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::Get_421FB0 |
 | 652 | `sub_4ECF80` | 1 | MATCH | 1_boot_to_menu | TRIBE_Screen_Main_Menu::M_4ECF80 |
-| 653 | `sub_4ED280` | 1 | MATCH | 1_boot_to_menu | T4ED280Self::BuildOptions_4ED280 |
+| 653 | `sub_4ED280` | 1 | MATCH | 1_boot_to_menu | TRIBE_Screen_Main_Menu::BuildOptions_4ED280 |
 | 654 | `sub_422A70` | 1 | MATCH | 1_boot_to_menu | TChatLog::GetDisplay_422A70 |
-| 655 | `sub_58A800` | 1 | MATCH | 1_boot_to_menu | T4ED280Bulk::M_58A800 |
+| 655 | `sub_58A800` | 1 | MATCH | 1_boot_to_menu | S58A780::Muted_58A800 |
 | 656 | `sub_4BBC20` | 7 | MATCH | 1_boot_to_menu | TInputPanel::SetBevel_4BBC20 |
-| 657 | `sub_4A1E50` | 13 | MATCH | 1_boot_to_menu | S4A1E50::M_4A1E50 |
+| 657 | `sub_4A1E50` | 13 | MATCH | 1_boot_to_menu | TPanel::M_4A1E50 |
 | 658 | `sub_4A1EA0` | 13 | MATCH | 1_boot_to_menu | TPanel::SetChildOrder_4A1EA0 |
-| 659 | `sub_4A05D0` | 13 | MATCH | 1_boot_to_menu | TPanel::M_4A05D0 |
+| 659 | `sub_4A05D0` | 13 | MATCH | 1_boot_to_menu | TPanel::Unlink_4A05D0 |
 | 660 | `sub_4BBCE0` | 44 | MATCH | 1_boot_to_menu | TInputPanel::SetActive_4BBCE0 |
 | 661 | `sub_4A07A0` | 91 | MATCH | 1_boot_to_menu | TPanel::SetActive_4A07A0 |
 | 662 | `sub_4A1CD0` | 82 | MATCH | 1_boot_to_menu | TPanel::Hook_4A1CD0 |
@@ -495,9 +494,9 @@
 | 669 | `sub_5A67B0` | 9 | MATCH | 1_boot_to_menu | TRIBE_Panel_Button::M_5A67B0 |
 | 670 | `sub_5A67A0` | 9 | MATCH | 1_boot_to_menu | TRIBE_Panel_Button::M_5A67A0 |
 | 671 | `sub_4BADD0` | 8 | MATCH | 1_boot_to_menu | TInputPanel::SetTextLinesId_4BADD0 |
-| 672 | `sub_4BBAC0` | 9 | MATCH | 1_boot_to_menu | S4BBA00::SetBackground_4BBAC0 |
+| 672 | `sub_4BBAC0` | 9 | MATCH | 1_boot_to_menu | TTextPanel::SetBackground_4BBAC0 |
 | 673 | `sub_4A5230` | 3 | MATCH | 1_boot_to_menu | TEasy_Panel::CreateList_4A5230 |
-| 674 | `sub_4B5950` | 3 | MATCH | 1_boot_to_menu | C_cluster_443970::Ctor_4B5950 |
+| 674 | `sub_4B5950` | 3 | MATCH | 1_boot_to_menu | TListPanel::Ctor_4B5950 |
 | 675 | `sub_4BA390` | 3 | MATCH | 1_boot_to_menu | TListPanel::SetupColor17_4BA390 |
 | 676 | `sub_4BA250` | 3 | MATCH | 1_boot_to_menu | TListPanel::Setup17_4BA250 |
 | 677 | `sub_4BAE20` | 3 | MATCH | 1_boot_to_menu | TListPanel::SetTextArray_4BAE20 |
@@ -506,15 +505,15 @@
 | 680 | `sub_4A55F0` | 3 | MATCH | 1_boot_to_menu | TEasy_Panel::M_4A55F0 |
 | 681 | `sub_4A5480` | 3 | MATCH | 1_boot_to_menu | TEasy_Panel::CreateScrollbar_4A5480 |
 | 682 | `sub_4B8730` | 6 | MATCH | 1_boot_to_menu | TScrollBarPanel::Init_4B8730 |
-| 683 | `sub_4B88B0` | 6 | MATCH | 1_boot_to_menu | TPicturePanel::Setup_4B88B0 |
-| 684 | `sub_4B8910` | 9 | MATCH | 1_boot_to_menu | C_vt6230B0::Layout_4B8910 |
-| 685 | `sub_4B8A80` | 16 | MATCH | 1_boot_to_menu | TPicturePanel::UpdateGeometry_4B8A80 |
+| 683 | `sub_4B88B0` | 6 | MATCH | 1_boot_to_menu | TScrollBarPanel::Setup_4B88B0 |
+| 684 | `sub_4B8910` | 9 | MATCH | 1_boot_to_menu | TScrollBarPanel::Layout_4B8910 |
+| 685 | `sub_4B8A80` | 16 | MATCH | 1_boot_to_menu | TScrollBarPanel::UpdateGeometry_4B8A80 |
 | 686 | `sub_4BA530` | 6 | MATCH | 1_boot_to_menu | TTextPanel::SetScrollbar_4BA530 |
 | 687 | `sub_5C07A0` | 7 | MATCH | 1_boot_to_menu | S5C07A0::Get_5C07A0 |
-| 688 | `sub_4B8C10` | 7 | MATCH | 1_boot_to_menu | C_cluster_4B8B20::SetRange_4B8C10 |
-| 689 | `sub_4B8B20` | 7 | MATCH | 1_boot_to_menu | C_cluster_4B8B20::SetPos_4B8B20 |
-| 690 | `sub_4B8C30` | 6 | MATCH | 1_boot_to_menu | S4B8C30::SetFrames_4B8C30 |
-| 691 | `sub_4B8C70` | 6 | MATCH | 1_boot_to_menu | C_cluster_4B8B20::SetBevel_4B8C70 |
+| 688 | `sub_4B8C10` | 7 | MATCH | 1_boot_to_menu | TScrollBarPanel::SetRange_4B8C10 |
+| 689 | `sub_4B8B20` | 7 | MATCH | 1_boot_to_menu | TScrollBarPanel::SetPos_4B8B20 |
+| 690 | `sub_4B8C30` | 6 | MATCH | 1_boot_to_menu | TScrollBarPanel::SetFrames_4B8C30 |
+| 691 | `sub_4B8C70` | 6 | MATCH | 1_boot_to_menu | TScrollBarPanel::SetBevel_4B8C70 |
 | 692 | `sub_47DA00` | 4 | MATCH | 1_boot_to_menu | C_cluster_47DA00::GetX_47DA00 |
 | 693 | `sub_41CE60` | 2 | MATCH | 1_boot_to_menu | RGE_Base_Game::M_41CE60 |
 | 694 | `sub_464FD0` | 2 | MATCH | 1_boot_to_menu | RGE_Game_Info::Other_464FD0 |
@@ -524,7 +523,7 @@
 | 698 | `sub_4B2F60` | 1 | MATCH | 1_boot_to_menu | TEditPanel::Setup_4B2F60 |
 | 699 | `sub_4B3580` | 2 | MATCH | 1_boot_to_menu | TEditPanel::SetPosition_4B3580 |
 | 700 | `sub_4B3690` | 8 | MATCH | 1_boot_to_menu | TEditPanel::Hide_4B3690 |
-| 701 | `sub_4B3160` | 1 | MATCH | 1_boot_to_menu | TInputPanel::SetText_4B3160 |
+| 701 | `sub_4B3160` | 1 | MATCH | 1_boot_to_menu | TEditPanel::SetText_4B3160 |
 | 702 | `sub_4B3120` | 12 | MATCH | 1_boot_to_menu | sub_4B3120 |
 | 703 | `sub_4B3950` | 12 | MATCH | 1_boot_to_menu | TEditPanel::WndProc_4B3950 |
 | 704 | `sub_4364F0` | 13751 | MATCH | 1_boot_to_menu | TRIBE_Screen_Options::Nop_4364F0 |
@@ -538,11 +537,11 @@
 | 712 | `sub_4B32F0` | 1 | MATCH | 1_boot_to_menu | TEditPanel::SetActive_4B32F0 |
 | 713 | `sub_4A5640` | 3 | MATCH | 1_boot_to_menu | TEasy_Panel::CreateScrollbar_4A5640 |
 | 714 | `sub_4B9D20` | 3 | MATCH | 1_boot_to_menu | C_vt6230B0::Init_4B9D20 |
-| 715 | `sub_4B9D80` | 3 | MATCH | 1_boot_to_menu | TPicturePanel::Setup14_4B9D80 |
+| 715 | `sub_4B9D80` | 3 | MATCH | 1_boot_to_menu | C_vt6230B0::Setup14_4B9D80 |
 | 716 | `sub_4B9E00` | 3 | MATCH | 1_boot_to_menu | C_vt6230B0::SetPos_4B9E00 |
 | 717 | `sub_4ED360` | 1 | MATCH | 1_boot_to_menu | TRIBE_Screen_Main_Menu::ShowAll_4ED360 |
 | 718 | `sub_4F0D70` | 1 | MATCH | 1_boot_to_menu | TRIBE_Screen_Main_Menu::FillServiceList_4F0D70 |
-| 719 | `sub_4BD5E0` | 1 | MATCH | 1_boot_to_menu | S4BD5E0::Clear_4BD5E0 |
+| 719 | `sub_4BD5E0` | 1 | MATCH | 1_boot_to_menu | TListPanel::Clear_4BD5E0 |
 | 720 | `sub_437950` | 1 | MATCH | 1_boot_to_menu | TServiceProviderList::GetCount_437950 |
 | 721 | `sub_4218A0` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::M_4218A0 |
 | 722 | `sub_421880` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::Get_421880 |
@@ -553,9 +552,9 @@
 | 727 | `sub_4B8040` | 1 | MATCH | 1_boot_to_menu | T6251Pic::Setup_4B8040 |
 | 728 | `sub_4B81C0` | 1 | MATCH | 1_boot_to_menu | TPicturePanel::LoadPicture_4B81C0 |
 | 729 | `sub_4B83D0` | 1 | MATCH | 1_boot_to_menu | TPicturePanel::FreePicture_4B83D0 |
-| 730 | `sub_4ED630` | 1 | MATCH | 1_boot_to_menu | T4ED280Self::ActivateButtons_4ED630 |
+| 730 | `sub_4ED630` | 1 | MATCH | 1_boot_to_menu | TRIBE_Screen_Main_Menu::ActivateButtons_4ED630 |
 | 731 | `sub_4329B0` | 1 | MATCH | 1_boot_to_menu | TCommunications_Handler::Set1C68_4329B0 |
-| 732 | `sub_4A6500` | 1 | MATCH | 1_boot_to_menu | S4ASetBulk::SetInt_4A6500 |
+| 732 | `sub_4A6500` | 1 | MATCH | 1_boot_to_menu | TEasy_Panel::SetHelpPanel_4A6500 |
 | 733 | `sub_4A64F0` | 1 | MATCH | 1_boot_to_menu | TEasy_Panel::Set_4A64F0 |
 | 734 | `sub_4A6520` | 9 | MATCH | 1_boot_to_menu | TEasy_Panel::SetHelp_4A6520 |
 | 735 | `sub_421B60` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::Set9D0_421B60 |
@@ -570,13 +569,14 @@
 | 744 | `sub_5219E0` | 4289666 | MATCH | 1_boot_to_menu | TSound_Driver::Find_5219E0 |
 | 745 | `sub_5215F0` | 2144833 | MATCH | 1_boot_to_menu | TSound_Driver::Play_5215F0 |
 | 746 | `sub_4EDC60` | 1 | MATCH | 1_boot_to_menu | TRIBE_Screen_Main_Menu::M_4EDC60 |
-| 747 | `sub_4EDC50` | 2 | MATCH | 1_boot_to_menu | sub_4EDC50 |
+| 747 | `sub_4EDC50` | 2 | MATCH | 1_boot_to_menu | TRIBE_Screen_Main_Menu::M_4EDC50 |
 | 748 | `sub_51EB90` | 22 | MATCH | 1_boot_to_menu | TShape::FrameRect_51EB90 |
 | 749 | `sub_4A0920` | 40 | MATCH | 1_boot_to_menu | TPanel::RedrawOverlaps_4A0920 |
 | 750 | `sub_4BC260` | 20 | MATCH | 1_boot_to_menu | TTextPanel::draw_4BC260 |
 | 751 | `sub_4BC360` | 20 | MATCH | 1_boot_to_menu | TTextPanel::DrawBackground_4BC360 |
+| 752 | `sub_4BC750` | 26 | MATCH | 1_boot_to_menu | TInputPanel::DrawRow_4BC750 |
 | 753 | `sub_4BD4E0` | 26 | MATCH | 1_boot_to_menu | TInputPanel::GetLineInfo_4BD4E0 |
-| 754 | `sub_4BD560` | 26 | MATCH | 1_boot_to_menu | C_cluster_4BD5A0::GetLineText2_4BD560 |
+| 754 | `sub_4BD560` | 26 | MATCH | 1_boot_to_menu | TListPanel::GetLineText2_4BD560 |
 | 755 | `sub_4BC560` | 20 | MATCH | 1_boot_to_menu | TTextPanel::DrawBorder_4BC560 |
 | 756 | `sub_4AFAC0` | 2 | MATCH | 1_boot_to_menu | TButtonPanel::draw_4AFAC0 |
 | 757 | `sub_4A0BB0` | 2 | MATCH | 1_boot_to_menu | TPanel::DrawBackground_4A0BB0 |
