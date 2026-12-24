@@ -165,7 +165,7 @@ int TRIBE_Action_Housing::Stop_544FD0()
 {
     SetState_4015F0(1);
     C544FD0* c = ((C544FD0*)((RGE_Static_Object*)actor_08)->owner_0c->attrs);
-    float t = c->field_4;
+    REGFLOAT t = c->field_4;
     t += g_flt_50_6289f8;
     c->field_4 = t;
     return 1;
@@ -183,6 +183,6 @@ void TRIBE_Action_Housing::Progress_545000(short* pct)
     char* a = (char*)actor_08;
     char* b = *(char**)(a + OFF(RGE_Static_Object, 0xc, 24));
     char* c = *(char**)(b + OFF(RGE_Player, 0xa8, 216));
-    float t = *(float*)(c + 0xf8);
+    REGFLOAT t = *(float*)(c + 0xf8);
     *pct = (short)((t - timer_2C) / t * 100.0f);
 }

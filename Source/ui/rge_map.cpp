@@ -2266,14 +2266,14 @@ char RGE_Map::Rotate_47F7A0(char cw)
         float x = COPY_8EF8->objs[i].x;
         float y = COPY_8EF8->objs[i].y;
         if (cw) {
-            COPY_8EF8->objs[i].y = (float)COPY_8EF8->w - x;
+            COPY_8EF8->objs[i].y = (REGFLOAT)COPY_8EF8->w - x;
             COPY_8EF8->objs[i].x = y;
             COPY_8EF8->objs[i].angle -= 1.5707964f;
             if (COPY_8EF8->objs[i].angle < 0.0f)
                 COPY_8EF8->objs[i].angle += 6.2831855f;
         } else {
             COPY_8EF8->objs[i].y = x;
-            COPY_8EF8->objs[i].x = (float)COPY_8EF8->h - y;
+            COPY_8EF8->objs[i].x = (REGFLOAT)COPY_8EF8->h - y;
             COPY_8EF8->objs[i].angle += 1.5707964f;
             if (COPY_8EF8->objs[i].angle > 6.2831855f)
                 COPY_8EF8->objs[i].angle -= 6.2831855f;
@@ -2909,9 +2909,9 @@ void RGE_Map::Project_481410(short px, short py, S481410Tile* tile, float* outX,
         break;
     }
     double x2 = x * 2.0;
-    float r = (float)((y * 2.0 - 1.0 + x2 + h) * 0.5);
+    REGFLOAT r = (REGFLOAT)((y * 2.0 - 1.0 + x2 + h) * 0.5);
     *outY = r;
-    *outX = (float)(x2 - r);
+    *outX = (REGFLOAT)(x2 - r);
 }
 
 // 0x481740 — terrain id of tile (x, y); 0 when above 0x20 or disabled with no alias.

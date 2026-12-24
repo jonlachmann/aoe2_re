@@ -12,7 +12,7 @@ Inputs: B/*.o and the IR signatures B/*.ll (build_matched.sh writes both).
 Outputs: B/matched_bind.ll, B/bind.json (every decision), B/abi.txt (see abi_report),
 B/stubs.txt (what is left and why).
 """
-import argparse, collections, glob, json, os, re, subprocess, sys
+import argparse, collections, ctypes, glob, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, "build", "matched")
@@ -21,6 +21,7 @@ from stub_map import demangle, split_name  # noqa: E402
 import match  # noqa: E402
 import native_data  # noqa: E402
 
+WINSOCK = ("gethostbyname",)   # the game means the Windows one
 GENERATED = ("matched_globals", "matched_stubs", "matched_bind", "matched_guest_sync", "va_", "probe")
 ATTR = re.compile(r"\b(noundef|nonnull|noalias|nocapture|returned|readonly|nest|inreg|align \d+|"
                   r"dereferenceable(_or_null)?\(\d+\))")
@@ -451,6 +452,10 @@ def main():
     data_ir = globs.finish()
     bodies = {result[s]["symbol"] for s in need if result[s]["body"] and result[s]["symbol"]} | {f for f in globs.funcs if not f.startswith("native_unbound_")}
     stubs = [s for s in need if not result[s]["body"]]
+    # a stub named like a function of the system hides it, and answers 0 (acos did)
+    system = [s for s in stubs if re.fullmatch(r"[a-z_][a-z0-9_]*", s) and s not in WINSOCK and hasattr(ctypes.CDLL(None), s)]
+    if system:
+        sys.exit("native_bind.py: system functions that would become stubs: %s (Scripts/host_symbols.txt)" % " ".join(system))
     decl = ['declare i32 @"%s"()' % i for i in sorted(imports) if i not in need]
     for d in sorted(bodies):
         g = next(g for g in sigs[d].values() if g[0])

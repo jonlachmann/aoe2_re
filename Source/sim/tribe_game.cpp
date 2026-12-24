@@ -5974,31 +5974,31 @@ TRIBE_Game* TRIBE_Game::Other_5BD400()
     for (i = 0, p = (float*)this + 0x2000; i < 4096; i++, p++)
     {
         double a = (double)i * 0.001533980788;
-        p[-0x2000] = (float)sin(a);
-        p[-0x1000] = (float)cos(a);
+        p[-0x2000] = (REGFLOAT)sin(a);
+        p[-0x1000] = (REGFLOAT)cos(a);
         if (i == 1024 || i == 3072)
             *p = 0.0f;
         else
-            *p = (float)tan(a);
+            *p = (REGFLOAT)tan(a);
         if (i == 0 || i == 2048)
             p[0x1000] = 0.0f;
         else
-            p[0x1000] = (float)atan(a);
+            p[0x1000] = (REGFLOAT)atan(a);
     }
     p = (float*)this + 17104;
     for (i = 0; i < 360; i++, p++)
     {
         double a = (double)i * 0.01745329252;
-        p[-720] = (float)sin(a);
-        p[-360] = (float)cos(a);
+        p[-720] = (REGFLOAT)sin(a);
+        p[-360] = (REGFLOAT)cos(a);
         if (i == 90 || i == 270)
             *p = 0.0f;
         else
-            *p = (float)tan(a);
+            *p = (REGFLOAT)tan(a);
         if (i == 0 || i == 180)
             p[360] = 0.0f;
         else
-            p[360] = (float)atan(a);
+            p[360] = (REGFLOAT)atan(a);
     }
     return this;
 }

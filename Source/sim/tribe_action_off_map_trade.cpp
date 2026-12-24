@@ -212,11 +212,11 @@ void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
                 SetState_4015F0(3);
                 return;
             }
-            timer_2C = (float)((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Time_5A54A0(site_id_44);
-            float j = ((float)rand() * timer_2C) * g_flt_0_1_61E0D4 * g_flt_inv_32767_61cca0;
+            timer_2C = (REGFLOAT)((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Time_5A54A0(site_id_44);
+            REGFLOAT j = ((REGFLOAT)rand() * timer_2C) * g_flt_0_1_61E0D4 * g_flt_inv_32767_61cca0;
             timer_2C = j + timer_2C;
         } else
-            timer_2C = (float)((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Time_5A54A0(f40);
+            timer_2C = (REGFLOAT)((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Time_5A54A0(f40);
         targetX_20 = actor_08->world_x_38;
         targetY_24 = ((RGE_Static_Object*)actor_08)->world_y_3c;
         targetZ_28 = actor_08->world_z_40;

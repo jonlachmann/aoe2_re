@@ -1433,10 +1433,10 @@ PTRINT Path_496480_Sys::Radius_494DA0(float r)
 {
     lo_c8 = r;
     Map_496480* m = map;
-    float v = (float)m->w;
+    REGFLOAT v = (REGFLOAT)m->w;
     lo_cc = r;
     hi_d0 = v - r;
-    float v2 = (float)m->h;
+    REGFLOAT v2 = (REGFLOAT)m->h;
     hi_d4 = v2 - r;
     return (PTRINT)m;
 }

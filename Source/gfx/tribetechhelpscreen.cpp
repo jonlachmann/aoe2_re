@@ -1694,7 +1694,7 @@ int TribeTechHelpScreen::Scroll_451BA0()
         unsigned long now = timeGetTime();
         unsigned long el = now - last_scroll_time_de8;
         if (!scroll_key_held_de4 || el >= 0x1b) {
-            int step = (int)((float)el / scroll_time_unit_dfc * scroll_speed_df8);
+            int step = (int)((REGFLOAT)el / scroll_time_unit_dfc * scroll_speed_df8);
             if (step > 0x80)
                 step = 0x80;
             if (!scroll_key_held_de4)
@@ -2709,7 +2709,7 @@ void TribeTechHelpScreen::M_455930()
     for (i = 0; i < colCount_7f8; i++) {
         if (cols_7fc[i].f2a0 == 1) {
             int c = ColumnOf_456B10((int*)tech_80c->Find_595380(cols_7fc[i].f8));
-            cols_7fc[i].f294 = (int)(((c < 0 ? g_flt_0_61c584 : (float)((cols_7fc[i].f204 - 1) * (fe48 + 8))) + g_flt_6_61e690) * res_scale_dd8 + feec[c]);
+            cols_7fc[i].f294 = (int)(((c < 0 ? g_flt_0_61c584 : (REGFLOAT)((cols_7fc[i].f204 - 1) * (fe48 + 8))) + g_flt_6_61e690) * res_scale_dd8 + feec[c]);
         }
     }
     for (i = 0; i < rowCount_800; i++) {
@@ -2725,7 +2725,7 @@ void TribeTechHelpScreen::M_455930()
                 int kind = rows_804[i].cell[r][k_s1].kind_204;
                 if (kind == 4 || kind == 3 || kind == 5) {
                     int c2 = ColumnOf_456B10((int*)tech_80c->Find_595380(rows_804[i].cell[r][k_s1].f1f8));
-                    rows_804[i].cell[r][k_s1].f284 = (int)(((c2 < 0 ? g_flt_0_61c584 : (float)((rows_804[i].cell[r][k_s1].f1f4 - 1) * (fe50 + 8)) + off) + g_flt_6_61e690) * Scale455930(this) + feec[c2]);
+                    rows_804[i].cell[r][k_s1].f284 = (int)(((c2 < 0 ? g_flt_0_61c584 : (REGFLOAT)((rows_804[i].cell[r][k_s1].f1f4 - 1) * (fe50 + 8)) + off) + g_flt_6_61e690) * Scale455930(this) + feec[c2]);
                 }
             }
             k = k_s1;
@@ -4295,7 +4295,7 @@ int TribeTechHelpScreen::EdgeScroll_459400()
         unsigned long now = timeGetTime();
         unsigned long el = now - fdec;
         if (!fdf0 || el >= 0x1b) {
-            int step = (int)((float)el / scroll_time_unit_dfc * scroll_speed_df8);
+            int step = (int)((REGFLOAT)el / scroll_time_unit_dfc * scroll_speed_df8);
             if (step > 0x80)
                 step = 0x80;
             moved = 1;
@@ -4453,11 +4453,11 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
             lines += ((TribePopUpHelp*)popup_1c7c)->Lines_45AF20();
             int ht = (((TribePopUpHelp*)popup_1c7c)->lineh_17c + 3) * lines + 0x19;
             if (cell->b20c > 0)
-                ht = (int)((float)ht + h - 30.0f);
+                ht = (int)((REGFLOAT)ht + h - 30.0f);
             if (ht > parent_height_dbc)
-                ht = (int)(float)parent_height_dbc;
+                ht = (int)(REGFLOAT)parent_height_dbc;
             if (ht < popup_height_e30)
-                ht = (int)(float)popup_height_e30;
+                ht = (int)(REGFLOAT)popup_height_e30;
             int cx = fee4 + cell->f280 - bw + fdc0 - 2;
             cy = fee8 + cell->f284 + fdc4 + hgt + 2;
             if (cx + bw > parent_width_db8 + fdc0)

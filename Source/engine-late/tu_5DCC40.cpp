@@ -224,7 +224,7 @@ void VisGrid::ExploreAll_5DDC60()
 MATCH_FUNC(0x5DDCF0)
 float VisGrid::Ratio_5DDCF0()
 {
-    return (float)this->explored_1c / this->size_20;
+    return (REGFLOAT)this->explored_1c / this->size_20;
 }
 
 // 0x5DDD00 — span table for radius r (clamped 0..20): square or circle.

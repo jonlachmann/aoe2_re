@@ -512,7 +512,7 @@ void RGE_Active_Animated_Sprite::Update_41B2C0(float dt, float spd)
         if (frame_14 >= g->frames)
             frame_14 = g->frames - 1;
         if (g->flags & 1) {
-            float acc = accum_1c += dt;
+            REGFLOAT acc = accum_1c += dt;
             if (speed_28 != spd) {
                 if (g->f64 != 0.0 && spd != 0.0)
                     rate_18 = g->frame_time * g->f64 / spd;

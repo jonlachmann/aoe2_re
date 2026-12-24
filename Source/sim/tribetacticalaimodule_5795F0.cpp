@@ -673,11 +673,11 @@ void TribeTacticalAIModule::SetSn_579660(int i, int v)
         && (i == 0x10 || i == 0x1a || i == 0x3b || i == 0x3c || i == 0x24 || i == 0x3a
             || i == 0x68 || i == 0x13 || i == 0x14 || i == 0xe3 || i == 0xe4)
         && Sn(0xe5) != 1) {
-        float fa = 1.0f;          // 0x24, 0x3A
-        float fb = 1.0f;          // 0x10, 0x1A, 0x3B, 0x3C
-        float fc = 1.0f;          // 0x13, 0x14
+        REGFLOAT fa = 1.0f;          // 0x24, 0x3A
+        REGFLOAT fb = 1.0f;          // 0x10, 0x1A, 0x3B, 0x3C
+        REGFLOAT fc = 1.0f;          // 0x13, 0x14
         int add = 0;              // 0x68
-        float fd = 1.0f;          // 0xE3, 0xE4
+        REGFLOAT fd = 1.0f;          // 0xE3, 0xE4
         switch (player_f4->info_f0->clock_8c->Get194_5EA3A0()) {
         case 1:
             if (g_game_6645c4->Get928_421760() == 1) {
@@ -710,17 +710,17 @@ void TribeTacticalAIModule::SetSn_579660(int i, int v)
         }
         switch (i) {
         case 0x24: case 0x3a:
-            Sn(i) = (int)((float)Sn(i) * fa);
+            Sn(i) = (int)((REGFLOAT)Sn(i) * fa);
             if (Sn(i) == 0)
                 Sn(i) = 1;
             break;
         case 0x10: case 0x1a: case 0x3b: case 0x3c:
-            Sn(i) = (int)((float)Sn(i) * fb);
+            Sn(i) = (int)((REGFLOAT)Sn(i) * fb);
             if (Sn(i) == 0)
                 Sn(i) = 1;
             break;
         case 0x13: case 0x14:
-            Sn(i) = (int)((float)Sn(i) * fc);
+            Sn(i) = (int)((REGFLOAT)Sn(i) * fc);
             if (Sn(i) == 0)
                 Sn(i) = 1;
             break;
@@ -728,7 +728,7 @@ void TribeTacticalAIModule::SetSn_579660(int i, int v)
             Sn(i) += add;
             break;
         case 0xe3: case 0xe4:
-            Sn(i) = (int)((float)Sn(i) * fd);
+            Sn(i) = (int)((REGFLOAT)Sn(i) * fd);
             if (Sn(i) == 0)
                 Sn(i) = 1;
             break;

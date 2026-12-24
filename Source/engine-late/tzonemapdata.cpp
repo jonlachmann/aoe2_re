@@ -352,7 +352,7 @@ int TZoneMapData::Find_5EC0F0(unsigned char zone, ZonePt p, float r, int* out)
         int dx = x - i;
         for (int j = lo.y; j <= hi.y; j++) {
             int dy = y - j;
-            if ((float)sqrt((double)(dx * dx + dy * dy)) <= r) {
+            if ((REGFLOAT)sqrt((double)(dx * dx + dy * dy)) <= r) {
                 if (rows_408[j][i] == zone) {
                     if (out) {
                         out[0] = i;

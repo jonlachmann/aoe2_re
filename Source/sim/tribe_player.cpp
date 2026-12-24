@@ -2931,7 +2931,7 @@ char TRIBE_Player::Can_59F980(int id, float f, int b)
         {
             int idx = *(short*)(c - 4);
             if (idx >= 0 && *(unsigned char*)c)
-                attrs[idx] = attrs[idx] - (float)*(short*)(c - 2) * f;
+                attrs[idx] = attrs[idx] - (REGFLOAT)*(short*)(c - 2) * f;
             c += 6;
         } while (--n);
         return 1;
@@ -4416,7 +4416,7 @@ void TRIBE_Player::Add_5A3760(int index, float value)
 {
     unsigned idx = index & 0xff;
     float* p = (float*)((char*)this + OFF(TRIBE_Player, 0x40, 68) + idx * 4);
-    float t = value;
+    REGFLOAT t = value;
     t += *p;
     *p = t;
 }
@@ -4453,10 +4453,10 @@ void TRIBE_Player::SubCosts_5A3830(int id, int tech)
     int c2 = 0;
     int c3 = 0;
     Costs_5A3600(id, tech, (short*)&c0, (short*)&c1, (short*)&c2, (short*)&c3);
-    field_40[0] -= (float)(short)c0;
-    field_40[1] -= (float)(short)c1;
-    field_40[2] -= (float)(short)c2;
-    field_40[3] -= (float)(short)c3;
+    field_40[0] -= (REGFLOAT)(short)c0;
+    field_40[1] -= (REGFLOAT)(short)c1;
+    field_40[2] -= (REGFLOAT)(short)c2;
+    field_40[3] -= (REGFLOAT)(short)c3;
 }
 
 // 0x5A38C0 — town bell around object id (type 0x6D): every type 0x6D /
@@ -5535,7 +5535,7 @@ int TRIBE_Player::Resign_5A5890()
 MATCH_FUNC(0x5A5AD0)
 double TRIBE_Player::Sum_5A5AD0(int a2)
 {
-    float result = 0.0;
+    REGFLOAT result = 0.0;
     RGE_Master_Static_Object* v3 = ((RGE_Master_Static_Object**)this->masters_74)[a2];
     if (v3) {
         float* v4 = v3->resource_amount_78;

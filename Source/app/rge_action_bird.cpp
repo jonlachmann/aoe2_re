@@ -121,17 +121,17 @@ char RGE_Action_Bird::Update_402AF0()
     case 3:
     {
         RGE_Map* map = actor_08->owner_0c->world_8c->map_34;
-        targetX_20 = (float)(rand_5FCA45() * map->width / 32767);
-        targetY_24 = (float)(rand_5FCA45() * map->height / 32767);
+        targetX_20 = (REGFLOAT)(rand_5FCA45() * map->width / 32767);
+        targetY_24 = (REGFLOAT)(rand_5FCA45() * map->height / 32767);
         targetZ_28 = actor_08->world_z_40;
         if (targetX_20 <= 0.0f)
             targetX_20 = 1.0f;
-        if (targetX_20 > (float)(map->width - 1))
-            targetX_20 = (float)(map->width - 1);
+        if (targetX_20 > (REGFLOAT)(map->width - 1))
+            targetX_20 = (REGFLOAT)(map->width - 1);
         if (targetY_24 <= 0.0f)
             targetY_24 = 1.0f;
-        if (targetY_24 > (float)(map->height - 1))
-            targetY_24 = (float)(map->height - 1);
+        if (targetY_24 > (REGFLOAT)(map->height - 1))
+            targetY_24 = (REGFLOAT)(map->height - 1);
         T402AF0Move* m = new T402AF0Move(((T402AF0Unit*)actor_08), targetX_20, targetY_24, targetZ_28, task_30->workRange_24, ((T402AF0Unit*)actor_08)->field_10);
         if (m == 0)
         {

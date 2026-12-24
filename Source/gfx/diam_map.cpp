@@ -689,7 +689,7 @@ void RGE_Diamond_Map::DrawTile_4447D0(short x, short y, int direct, unsigned cha
     else
         pos = y;
     if (line->step_20 < 1.0f) {
-        float f = pos * line->step_20;
+        REGFLOAT f = pos * line->step_20;
         pos = (short)f;
         if (f - pos >= line->step_20)
             return;

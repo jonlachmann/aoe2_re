@@ -125,7 +125,7 @@ void S5BFCC0::Save_5BFF00(int fd)
 MATCH_FUNC(0x5BFF90)
 void S5BFCC0::Tick_5BFF90()
 {
-    float t = owner_00->rate_a8 + accum_20;
+    REGFLOAT t = owner_00->rate_a8 + accum_20;
     accum_20 = t;
     if (t > 1.0f) {
         int n = (int)t;

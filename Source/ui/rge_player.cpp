@@ -2890,17 +2890,17 @@ void RGE_Player::ScrollTo_4AED80(float x, float y)
     scroll_end_x_17c = x;
     if (x < 0.0f)
         scroll_end_x_17c = 0;
-    if ((float)world_8c->map_34->width <= scroll_end_x_17c)
-        scroll_end_x_17c = (float)world_8c->map_34->width - 0.05f;
+    if ((REGFLOAT)world_8c->map_34->width <= scroll_end_x_17c)
+        scroll_end_x_17c = (REGFLOAT)world_8c->map_34->width - 0.05f;
     scroll_end_y_180 = y;
     if (y < 0.0f)
         scroll_end_y_180 = 0;
-    if ((float)world_8c->map_34->height <= scroll_end_y_180)
-        scroll_end_y_180 = (float)world_8c->map_34->height - 0.05f;
+    if ((REGFLOAT)world_8c->map_34->height <= scroll_end_y_180)
+        scroll_end_y_180 = (REGFLOAT)world_8c->map_34->height - 0.05f;
     scroll_elapsed_190 = 0;
-    float dx = scroll_dx_174 = scroll_end_x_17c - view_x_168;
-    float dy = scroll_dy_178 = scroll_end_y_180 - view_y_16c;
-    scroll_time_18c = (float)sqrt(dx * dx + dy * dy);
+    REGFLOAT dx = scroll_dx_174 = scroll_end_x_17c - view_x_168;
+    REGFLOAT dy = scroll_dy_178 = scroll_end_y_180 - view_y_16c;
+    scroll_time_18c = (REGFLOAT)sqrt(dx * dx + dy * dy);
 }
 
 #pragma intrinsic(memcpy)

@@ -239,7 +239,7 @@ RGE_Path_Finder* RGE_Path_Finder::Hook_4A8240(int a1, int a2, int a3, PTRINT a4,
     field_ce844 = -1;
     for (int i = 0; i < 0x100; i++)
         // written 16 * 1.4142: VC6 emits the 1.4142 (0x6222D0) multiply first, as the original (check_calls)
-        g_path_cost_table_66f64c[i] = (int)((float)i * g_flt_16_6201EC
+        g_path_cost_table_66f64c[i] = (int)((REGFLOAT)i * g_flt_16_6201EC
             * g_flt_1_4142_6222D0 + g_flt_0_5_61C588);
     return this;
 }

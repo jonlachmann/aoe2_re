@@ -744,8 +744,8 @@ void RGE_Master_Combat_Object::Mul_476090(float v, int id)
             for (i = 0; i < armor_count_122; i++) {
                 if (armors_124[i].cls == cls) {
                     short* p = &armors_124[i].amount;
-                    float pct = (iv & 0xff) * 0.01f;
-                    float fb = *p;
+                    REGFLOAT pct = (iv & 0xff) * 0.01f;
+                    REGFLOAT fb = *p;
                     *p = (short)(pct * fb + 0.5f);
                     return;
                 }
@@ -760,8 +760,8 @@ void RGE_Master_Combat_Object::Mul_476090(float v, int id)
             for (i = 0; i < attack_count_128; i++) {
                 if (attacks_12c[i].cls == cls) {
                     short* p = &attacks_12c[i].amount;
-                    float pct = (iv & 0xff) * 0.01f;
-                    float fb = *p;
+                    REGFLOAT pct = (iv & 0xff) * 0.01f;
+                    REGFLOAT fb = *p;
                     *p = (short)(pct * fb + 0.5f);
                     return;
                 }
@@ -869,7 +869,7 @@ void RGE_Master_Combat_Object::Save_476450(int fd)
 MATCH_FUNC(0x476620)
 int RGE_Master_Combat_Object::Damage_476620(RGE_Master_Combat_Object* att)
 {
-    float total = 0.0f;
+    REGFLOAT total = 0.0f;
     int n = att->attack_count_128;
     TMasterAttack* atk = att->attacks_12c;
     if (atk && 0 < n) {
@@ -882,7 +882,7 @@ int RGE_Master_Combat_Object::Damage_476620(RGE_Master_Combat_Object* att)
                         armour = armors_124[j].amount;
                 }
             }
-            float d = (float)atk[i].amount - armour;
+            float d = (REGFLOAT)atk[i].amount - armour;
             if (d > 0.0)
                 total += d;
         }

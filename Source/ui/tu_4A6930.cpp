@@ -472,7 +472,7 @@ void TPtList_4A6E60::ComputeLength_4A70C0()
         double y = d.y;
         double z = d.z;
         double sq = z * z + y * y;
-        length_18 += (float)sqrt(sq + d.x * d.x);
+        length_18 += (REGFLOAT)sqrt(sq + d.x * d.x);
     }
 }
 

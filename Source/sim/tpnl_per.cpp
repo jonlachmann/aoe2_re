@@ -63,7 +63,7 @@ void TRIBE_Panel_Percent::SetPct_5AC1C0(int pct)
     if (pct == 0)
         w = full_width_fc;
     else
-        w = (int)((float)full_width_fc * pct * 0.01);
+        w = (int)((REGFLOAT)full_width_fc * pct * 0.01);
     SetPosSize_0C(x_0c, y_10, w, height_18);
     SetRedraw_20(2);
 }

@@ -243,7 +243,7 @@ char TRIBE_Action_Pack::Update_548490()
 {
     switch (state_0c) {
     case 6: {
-        float rate;
+        REGFLOAT rate;
         if (g_game_6645c4->field_9DC)
             rate = 1000.0f;
         else

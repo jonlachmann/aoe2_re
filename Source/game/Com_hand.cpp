@@ -3460,7 +3460,7 @@ int TCommunications_Handler::ResendOldest_42B3F0()
     unsigned int dt = now - last;
     if (!dt)
         return 0;
-    if ((float)f_46ec / dt > 0.4f)
+    if ((REGFLOAT)f_46ec / dt > 0.4f)
         return 0;
     f_46ec = 0;
     last = now;
@@ -6262,7 +6262,7 @@ int TCommunications_Handler::RecvPercent_431760()
 {
     if (recvFile_17e4 == -1)
         return -1;
-    return (int)(recvPos_17f8 / (float)recvSize_17e8 * 100.0);
+    return (int)(recvPos_17f8 / (REGFLOAT)recvSize_17e8 * 100.0);
 }
 
 // 0x4317A0 — send `player` the next (at most 0x200-byte) block of the open

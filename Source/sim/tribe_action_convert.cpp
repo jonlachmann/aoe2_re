@@ -694,11 +694,11 @@ int TRIBE_Action_Convert::Update_540580()
     }
     if (actor_08->Dist_52B460(target_10) <= range_44)
         return 1;
-    float d = 0.0f;
+    REGFLOAT d = 0.0f;
     if (vis != 0xf) {
-        float dx = seen_x_54 - target_10->world_x_38;
-        float dy = seen_y_58 - target_10->world_y_3c;
-        d = (float)sqrt(dy * dy + dx * dx);
+        REGFLOAT dx = seen_x_54 - target_10->world_x_38;
+        REGFLOAT dy = seen_y_58 - target_10->world_y_3c;
+        d = (REGFLOAT)sqrt(dy * dy + dx * dx);
         if (d > actor_08->master_08->line_of_sight_2c) {
             targetX_20 = seen_x_54;
             targetY_24 = seen_y_58;

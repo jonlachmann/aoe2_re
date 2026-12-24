@@ -1540,14 +1540,14 @@ int S47GetBulk::Get_47ADA0()
 MATCH_FUNC(0x47ADB0)
 int RGE_Master_Moving_Object::Damage_47ADB0(S47ADB0Arg* arg)
 {
-    float total = g_flt_0_61c584;
+    REGFLOAT total = g_flt_0_61c584;
     int count = arg->field_128;
     int* values = arg->field_12C;
     if (values && count > 0) {
         int* q = (int*)((char*)values + 2);
         do {
             int v = *(short*)q;
-            float f = (float)v;
+            REGFLOAT f = (REGFLOAT)v;
             if (f > g_dbl_0_61c690)
                 total += f;
             q = (int*)((char*)q + 4);

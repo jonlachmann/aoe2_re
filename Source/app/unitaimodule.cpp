@@ -1487,7 +1487,7 @@ float UnitAIModule::F_414AD0_414AD0()
     } else if (n == 4) {
         pct = 50;
     }
-    float r = pct * unit_04->master_08->line_of_sight_2c * 0.01f;
+    REGFLOAT r = pct * unit_04->master_08->line_of_sight_2c * 0.01f;
     if (r < 1.0f)
         return 1.0f;
     return r;

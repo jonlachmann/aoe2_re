@@ -39,7 +39,7 @@ done
 # (which would also change simulation results between CPUs), float expressions in double as the
 # x87 at 53 bits did (Scripts/fp_compare.py checks that). Same in Scripts/stub_map.py.
 SEM="-fno-strict-aliasing -fwrapv -ffp-contract=off -ffp-eval-method=double"
-KEY="$SEM $(cksum < "$R/Scripts/native_varargs.pl")"   # changed flags or fixups: compile everything
+KEY="$SEM $(cat "$R/Scripts/native_varargs.pl" "$R/Scripts/native_x87.py" | cksum)"   # changed flags or fixups: compile everything
 [ "$(cat "$B/flags" 2>/dev/null)" = "$KEY" ] || rm -f "$B"/Source_*.o
 echo "$KEY" > "$B/flags"
 
@@ -53,7 +53,16 @@ ir() {
     -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
     -I"$R/Source/engine-late" \
     ${SDL3:+-I"$SDL3/include" -I"$SDL3/include/freetype2"} \
-    -S -emit-llvm -Xclang -disable-llvm-passes "$1" -o "$2"
+    -S -emit-llvm -Xclang -disable-llvm-passes "$1" -o "$2" && python3 "$R/Scripts/native_x87.py" "$2"
+}
+# host_obj FILE OUT.o: a host file with bodies of game functions, through the same steps as the matched ones
+host_obj() {
+  "$CC" -x c++ -std=c++98 -w -O2 $SEM -DMATCHED_NATIVE \
+    -fms-extensions -Wno-cast-pointer-to-smaller-type -Wno-address-of-temporary -fno-stack-protector \
+    -I"$R/Source" -I"$R/Source/lifted" -I"$R/Source/host" -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
+    -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" -I"$R/Source/engine-late" \
+    -S -emit-llvm -Xclang -disable-llvm-passes "$1" -o "$2.host" &&
+  python3 "$R/Scripts/native_x87.py" "$2.host" && "$CC" -w -O2 -ffp-contract=off -x ir -c "$2.host" -o "$2"
 }
 SH
 cat > "$B/compile_one.sh" <<'SH'
@@ -81,6 +90,7 @@ if "$CC" -x c++ -MMD -MF "$out.d" -MT "$out" -std=c++98 -w $OPT $SEM -DMATCHED_N
     -I"$R/Source/engine-late" \
     -S -emit-llvm -Xclang -disable-llvm-passes "$R/$f" -o "$ll" 2>"${out%.o}.err" &&
    perl -pi "$R/Scripts/native_varargs.pl" "$ll" 2>>"${out%.o}.err" &&
+   python3 "$R/Scripts/native_x87.py" "$ll" 2>>"${out%.o}.err" &&
    "$CC" -w $OPT -ffp-contract=off -c "$ll" -o "$out" 2>>"${out%.o}.err"; then
   echo ok
 else
@@ -97,13 +107,8 @@ echo "matched TUs compiled: $ok ok, $bad failed (objects in $B)"
 # function-map owner list). It defines the binary's mangled class/method names
 # by calling the equivalent byte-exact matched code, so callers bind to real
 # code instead of host stubs.
-if "$CC" -x c++ -std=c++98 -w -O2 \
-    -fms-extensions -Wno-cast-pointer-to-smaller-type -Wno-address-of-temporary -fno-stack-protector \
-    -I"$R/Source" -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
-    -I"$R/Source/sim" -I"$R/Source/app" -I"$R/Source/crt" \
-    -I"$R/Source/engine-late" \
-    -c "$R/Source/host/matched_pe_aliases.cpp" -o "$B/matched_pe_aliases.o" \
-    2>"$B/matched_pe_aliases.err"; then
+. "$B/ir.sh"
+if host_obj "$R/Source/host/matched_pe_aliases.cpp" "$B/matched_pe_aliases.o" 2>"$B/matched_pe_aliases.err"; then
   echo "PE alias TU compiled"
 else
   echo "PE alias TU: FAILED (see $B/matched_pe_aliases.err)"
@@ -112,9 +117,7 @@ fi
 # The statically linked CRT functions the game calls by address name, on the host's libc,
 # and its file functions on POSIX (zlib stands in for the x86 inflater).
 # matched_folded: accessors the original linker folded, one body per class.
-INC=""; for d in "" /lifted /host /ui /game /gfx /sim /app /crt /engine-late; do INC="$INC -I$R/Source$d"; done
-"$CC" -x c++ -std=c++98 -w -O2 $SEM -DMATCHED_NATIVE -fms-extensions $INC \
-    -c "$R/Source/host/matched_folded.cpp" -o "$B/matched_folded.o" || echo "native matched_folded: FAILED"
+host_obj "$R/Source/host/matched_folded.cpp" "$B/matched_folded.o" || echo "native matched_folded: FAILED"
 for n in matched_crt matched_files matched_win32; do
   if "$CC" -std=c++98 -w -O2 $SEM -I"$R/Source" \
       -c "$R/Source/host/$n.cpp" -o "$B/$n.o" 2>"$B/$n.err"; then

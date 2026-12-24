@@ -2919,11 +2919,11 @@ int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* 
                 if (Hit_5DA370(tile, sx, tsy, tx, ty, (int*)pt)) {
                     if (tile != 0) {
                         this->map->Sub_481410((short)(pt->x - sx), (short)(pt->y - tsy), tile, out_x, out_y);
-                        *out_x += (float)tx;
-                        *out_y += (float)ty;
+                        *out_x += (REGFLOAT)tx;
+                        *out_y += (REGFLOAT)ty;
                     } else {
-                        *out_x = (float)tx;
-                        *out_y = (float)ty;
+                        *out_x = (REGFLOAT)tx;
+                        *out_y = (REGFLOAT)ty;
                     }
                     *out_sx = sx;
                     *out_sy = tsy;
@@ -2932,8 +2932,8 @@ int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* 
                 }
             } else if (this->mode == 0x3c) {
                 if (tx == (short)tgt_x && ty == (short)tgt_y) {
-                    *out_x = (float)tx;
-                    *out_y = (float)ty;
+                    *out_x = (REGFLOAT)tx;
+                    *out_y = (REGFLOAT)ty;
                     *out_sx = sx;
                     *out_sy = tsy;
                     *out_obj = tile;

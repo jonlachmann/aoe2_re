@@ -5108,10 +5108,10 @@ void RGE_Game_World::UpdateViews_5EAF70()
                     T5E5CF0Effect* o = FindEffect_5EB0F0(ids[k]);
                     if (o != 0 && o->field_f4 != 1) {
                         if (players_4c[e->owner_c8]->field_3c != 1
-                            || (float)fabs(e->field_b0 - o->field_b0) <= g_flt_0_2_651144) {
+                            || (REGFLOAT)fabs(e->field_b0 - o->field_b0) <= g_flt_0_2_651144) {
                             Vector3 d;
                             d = e->Pos_004() - o->Pos_004();
-                            if ((float)sqrt(d.x * d.x + Z_5EAF70(d) * Z_5EAF70(d)) < g_flt_3_61cda0) {
+                            if ((REGFLOAT)sqrt(d.x * d.x + Z_5EAF70(d) * Z_5EAF70(d)) < g_flt_3_61cda0) {
                                 while (o->count_d0 > 0)
                                     e->Add_46BCE0(o->list_d8[0], -1);
                                 e->Vote_46B080();

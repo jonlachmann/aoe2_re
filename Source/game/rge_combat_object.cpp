@@ -1694,13 +1694,13 @@ float RGE_Combat_Object::GetReloadTime_436B40()
 MATCH_FUNC(0x436B50)
 float RGE_Combat_Object::Sum_436B50()
 {
-    float r = g_flt_0_61c584;
+    REGFLOAT r = g_flt_0_61c584;
     TRIBE_Master_Combat_Object* t = master_08;
     TMasterAttack* e = t->attacks_12c;
     int n;
     if (e && (n = t->attack_count_128) > 0) {
         for (int i = 0; i < n; i++) {
-            float v = (float)e[i].amount;
+            float v = (REGFLOAT)e[i].amount;
             if (v > g_flt_0_61c584)
                 r += v;
         }

@@ -345,15 +345,15 @@ char RGE_Object_Manager::Init_49B1D0(RGE_Game_World* w)
     world_4 = w;
     width_8 = w->map_34->width;
     height_C = w->map_34->height;
-    fwidth_10 = (float)width_8;
-    fheight_14 = (float)height_C;
+    fwidth_10 = (REGFLOAT)width_8;
+    fheight_14 = (REGFLOAT)height_C;
     tiles_18 = (int*)new_5F8F60(height_C * width_8 * 4);
     rows_1C = (int**)new_5F8F60(height_C * sizeof(void*));
     int i;
     for (i = 0; i < height_C; i++)
         rows_1C[i] = &tiles_18[width_8 * i];
     memset(tiles_18, 0, height_C * width_8 * sizeof(*tiles_18));
-    int n = (int)((float)(height_C * width_8) * 0.25f);
+    int n = (int)((REGFLOAT)(height_C * width_8) * 0.25f);
     pool_1C4 = new TObPool(n, n / 2);
     int m = width_8;
     if (m < height_C)

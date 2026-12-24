@@ -352,10 +352,10 @@ void __cdecl sub_4655B0(float* p)
         p[0] = 0.0f;
     if (p[2] < 0.0f)
         p[2] = 0.0f;
-    if ((float)m->width <= p[0])
-        p[0] = (float)m->width - 0.1f;
-    if ((float)m->height <= p[2])
-        p[2] = (float)m->width - 0.1f;
+    if ((REGFLOAT)m->width <= p[0])
+        p[0] = (REGFLOAT)m->width - 0.1f;
+    if ((REGFLOAT)m->height <= p[2])
+        p[2] = (REGFLOAT)m->width - 0.1f;
 }
 
 MATCH_FUNC(0x465630)
@@ -1298,12 +1298,12 @@ void C_cluster_465B10::Normalize_4676F0(float len)
 {
     for (int i = 0; i < count_04; i++) {
         TFormVec* v = &slots_0c[i].dir_04;
-        float z = v->z;
-        float y = v->y;
-        float x = v->x;
-        float m = (float)sqrt(x * x + y * y + z * z);
+        REGFLOAT z = v->z;
+        REGFLOAT y = v->y;
+        REGFLOAT x = v->x;
+        REGFLOAT m = (REGFLOAT)sqrt(x * x + y * y + z * z);
         if (m > len) {
-            float f = len / m;
+            REGFLOAT f = len / m;
             v->x *= f;
             v->y *= f;
             v->z *= f;
@@ -1315,7 +1315,7 @@ void C_cluster_465B10::Normalize_4676F0(float len)
 MATCH_FUNC(0x467760)
 void C_cluster_465B10::M_467760(float pad)
 {
-    float m = 0.0f;
+    REGFLOAT m = 0.0f;
     int i;
     for (i = 0; i < count_04; i++) {
         if (m < slots_0c[i].dir_04.x)
