@@ -30,7 +30,7 @@ C_cluster_469570* C_cluster_469570::Init_469570()
     *(int*)(p + 0x28) = zero;
     *(int*)(p + 0x2c) = zero;
     *(void**)(p + 0x30) = p;
-    *(void**)(p + 0x34) = p;
+    *(void**)(p + OFF(TPathNode, 0x34, 56)) = p;
     *(int*)&this->len_3c = zero;
     *(int*)&this->max_40 = zero;
     *(void**)((char*)this + OFF(C_cluster_469570, 0x34, 56)) = p;

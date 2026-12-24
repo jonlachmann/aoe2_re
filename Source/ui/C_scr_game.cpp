@@ -6882,7 +6882,7 @@ MATCH_FUNC(0x4E8270)
 int TRIBE_Screen_Game::Get_4E8270(int index)
 {
     PTRINT* p = ((PTRINT *)game_1200->objs_4c);
-    return *(short*)((char*)p[index] + 0x4f8);
+    return ((RGE_Player*)p[index])->type_count_2d0[276];   // wonders
 }
 
 MATCH_FUNC(0x4E8290)

@@ -17,6 +17,7 @@
 #include "game/C_global_6645C4.hpp"   // THotkeyTable
 
 #include "sim/S5BFCC0.hpp"
+#include "sim/S5BE940.hpp"
 #include "sim/C_vt627094.hpp"         // RGE_Static_Object
 #include "engine-late/C_cluster_5C30C0.hpp"   // RGE_Victory_Conditions
 
@@ -37,6 +38,7 @@ FOLD_GET(TPanel, 40B630, int, have_focus_78)
 FOLD_SET(TPanel, 5BFB20, PTRINT, prev_modal_08, TPanel*)
 FOLD_GET(RGE_Map, 47D9F0, int, width)
 FOLD_GET(RGE_Map, 47DA00, int, height)
+FOLD_GET(S5BE940, 47D9F0, int, field_8)   // conditions (S5BDBD0) have the same layout
 FOLD_GET(S5BFCC0, 47D9F0, PTRINT, names_08)
 FOLD_GET(S5BFCC0, 47DA00, PTRINT, names_0c)
 FOLD_GET(S5BFCC0, 5C05A0, int, count_18)

@@ -409,10 +409,9 @@ int S5BFCC0::Move_5C07B0(int from, int to)
 MATCH_FUNC(0x5C0840)
 void S5BFCC0::Restart_5C0840()
 {
-    int* f = (int*)this;
-    f[0x2c / 4] = 999999;
-    f[0x24 / 4] = 0;
-    f[0x28 / 4] = 0;
+    next_2c = 999999;
+    cur_24 = 0;
+    pos_28 = 0;
 }
 
 // 0x5C0850 — next active kind-1/2 item in time order: returns its string

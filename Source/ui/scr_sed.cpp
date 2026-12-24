@@ -397,6 +397,14 @@ public:
     void AddUnit_5BEA60(int id);
     int Effs_5BF820();             // 0x5BF820 effect count
 };
+// A condition or effect of a trigger: the same view, but natively its folded +0x08 getter reads
+// another field. A macro, since one more class name in this file changes 0x51A2E0 under VC6.
+#ifdef MATCHED_NATIVE
+class TSedPart { public: int Get_47D9F0(); };
+#define SEDPART(p) ((TSedPart*)(p))
+#else
+#define SEDPART(p) (p)
+#endif
 class TSedTrigList { public: TSedTrig* Get_5C06B0(int i); void Del_5C06D0(int i); int Count_5C05A0(); };
 struct T514World { char pad_00[PAD(0x34, 64)]; TSedMap* map_34; char pad_38[PAD(0x48 - 0x38, 32)]; short player_count_48; char pad_4a[2]; class TSedPlayer** players_4c; short entry_count_50; char pad_52[PAD(0x6c - 0x52, 54)]; T514Scn* scn_6c;
                    char pad_70[PAD(0x298 - 0x70, 672)]; TSedTrigList* trig_298; };
@@ -4602,7 +4610,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                 }
                 if (W50A8A0()->trig_298 && (o = W50A8A0()->trig_298->Get_5C06B0(t)) != 0)
                 {
-                    M_5181C0(t, 2, o->Cond_5BF570(0)->Get_47D9F0());
+                    M_5181C0(t, 2, SEDPART(o->Cond_5BF570(0))->Get_47D9F0());
                     cond_sel_8a8 = SEDCTL(list_d6c)->M_4BD3E0();
                 }
                 SEDCTL(list_d6c)->SetInt_4B67D0(1);
@@ -4619,7 +4627,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                 }
                 if (W50A8A0()->trig_298 && (o = W50A8A0()->trig_298->Get_5C06B0(t)) != 0)
                 {
-                    M_5181C0(t, 1, o->Eff_5BF830(0)->Get_47D9F0());
+                    M_5181C0(t, 1, SEDPART(o->Eff_5BF830(0))->Get_47D9F0());
                     cond_sel_8a8 = SEDCTL(list_d6c)->M_4BD3E0();
                 }
                 SEDCTL(list_d6c)->SetInt_4B67D0(1);
@@ -4854,7 +4862,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                         pick_area_828 = -1;
                         pick_x_82c = -1;
                         pick_y_830 = -1;
-                        M_516DB0(e->GetId_48F970(), e->Get_47D9F0(),
+                        M_516DB0(e->GetId_48F970(), SEDPART(e)->Get_47D9F0(),
                                  SEDCTL(list_d4c)->M_4BD5B0(SEDCTL(list_d4c)->M_4BD3E0()));
                     }
                 }
@@ -4883,7 +4891,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                         pick_area_828 = -1;
                         pick_x_82c = -1;
                         pick_y_830 = -1;
-                        M_516E20(e->GetId_48F970(), e->Get_47D9F0(),
+                        M_516E20(e->GetId_48F970(), SEDPART(e)->Get_47D9F0(),
                                  SEDCTL(list_d4c)->M_4BD5B0(SEDCTL(list_d4c)->M_4BD3E0()));
                     }
                 }

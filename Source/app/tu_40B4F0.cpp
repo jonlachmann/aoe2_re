@@ -126,9 +126,8 @@ void C_vt61D380::Inc_40B670()
 MATCH_FUNC(0x40B680)
 void C_vt61D380::M_40B680()
 {
-    int* f = (int*)this;
-    if (--f[0x7c / 4] < 0)
-        f[0x7c / 4] = 0;
+    if (--field_7c < 0)
+        field_7c = 0;
 }
 
 MATCH_FUNC(0x40B6A0)

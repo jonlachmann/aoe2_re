@@ -376,7 +376,7 @@ bool S5BE940::SetField_5BE8E0(int index, int v)
         || index == 0x10 || index == 0x11 || index == 0x12 || index == 0x13 || index == 0xb
         || index == 0xa)
         return false;
-    ((int*)this)[(0xc / 4) + index] = v;
+    (&aiGoal_0c)[index] = v;
     return true;
 }
 
@@ -471,7 +471,7 @@ bool S5BE940::Read_5BEB10(int index, int* out)
     S5BEItem* item = array_0[type_4];
     if (((unsigned char*)item)[index] == 0)
         return false;
-    *out = ((int*)this)[(0xc / 4) + index];
+    *out = (&aiGoal_0c)[index];
     return true;
 }
 

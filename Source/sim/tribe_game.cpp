@@ -1484,7 +1484,7 @@ void TRIBE_Game::SetViewPlayer_5B2D00(short player)
     SelectPlayer_41F630(player);
     int i;
     for (i = 0; i < 7; i++) {
-        ((unsigned char*)this)[0x1c68 + i] = 0;
+        ((unsigned char*)keyHeld_1C68)[i] = 0;
         this->keyTime_1C70[i] = 0;
     }
     T5B2D00Player* p = ((T5B2D00Player**)world_41C->players_4c)[player];
@@ -1503,14 +1503,14 @@ void TRIBE_Game::SetViewPlayer_5B2D00(short player)
                 case 56: k = 6; break;
                 default: continue;
                 }
-                ((unsigned char*)this)[0x1c68 + k]++;
+                ((unsigned char*)keyHeld_1C68)[k]++;
                 this->keyTime_1C70[k] = timeGetTime();
             }
         }
     }
     if (g_inventory_panel_75fc5c) {
         for (i = 0; i < 7; i++) {
-            if (((unsigned char*)this)[0x1c68 + i] > 0)
+            if (((unsigned char*)keyHeld_1C68)[i] > 0)
                 g_inventory_panel_75fc5c->SetRowFlag_5A72E0(i, 1);
             else
                 g_inventory_panel_75fc5c->SetRowFlag_5A72E0(i, 0);
@@ -3167,7 +3167,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, PTRINT a3, PTRINT a4, int a5
         default: return;
         }
         if (msg == 0x7c) {
-            c = ((unsigned char*)this)[0x1c68 + k];
+            c = ((unsigned char*)keyHeld_1C68)[k];
             if (!c) {
                 if (k == 0 || k == 1)
                     PlaySound_4222C0(0x24, 0, 0);
@@ -3180,13 +3180,13 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, PTRINT a3, PTRINT a4, int a5
                         g_inventory_panel_75fc5c->SetRowFlag_5A72E0(k, 1);
                 }
             }
-            ((unsigned char*)this)[0x1c68 + k]++;
+            ((unsigned char*)keyHeld_1C68)[k]++;
             this->keyTime_1C70[k] = timeGetTime();
         } else {
-            c = ((unsigned char*)this)[0x1c68 + k];
+            c = ((unsigned char*)keyHeld_1C68)[k];
             if (c > 0) {
                 c--;
-                ((unsigned char*)this)[0x1c68 + k] = c;
+                ((unsigned char*)keyHeld_1C68)[k] = c;
                 if (c == 0 && g_inventory_panel_75fc5c)
                     g_inventory_panel_75fc5c->SetRowFlag_5A72E0(k, 0);
             }
@@ -4019,7 +4019,7 @@ int TRIBE_Game::M_5B9430()
         Hook_421E60();
     slot_004(0, 0);
     for (int i = 0; i < 7; i++) {
-        ((unsigned char*)this)[0x1c68 + i] = 0;
+        ((unsigned char*)keyHeld_1C68)[i] = 0;
         this->keyTime_1C70[i] = 0;
     }
     g_66bda4 = 0;

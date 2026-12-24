@@ -225,7 +225,7 @@ void S5BDBD0::Init_5BDBD0()
 {
     field_4 = 0;
     for (int i = 0; i < 0x10; ++i)
-        ((int*)this)[3 + i] = -1;
+        field_0c[i] = -1;
 }
 
 // 0x5BDBF0 — store field a2 when the current type uses it.

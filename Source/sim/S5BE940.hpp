@@ -31,7 +31,7 @@ public:
 class S5BE940 {
 public:
     S5BEItem** array_0;
-    PTRINT type_4;
+    int type_4;
     int field_8;                // +0x08
     int aiGoal_0c;               // +0x0C AI goal (type 10)
     int amount_10;               // +0x10 tribute amount (type 5)

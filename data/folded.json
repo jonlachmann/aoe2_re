@@ -58,6 +58,9 @@
   ],
   "THotkeyTable": [
    "THotkeyTable"
+  ],
+  "S5BE940": [
+   "TSedPart"
   ]
  },
  "40B630": {
@@ -105,7 +108,8 @@
  },
  "40A430": {
   "RGE_Master_Static_Object": [
-   "T59E910Proto"
+   "T59E910Proto",
+   "E5E2Kind"
   ]
  },
  "4A2060": {
@@ -115,19 +119,22 @@
    "Fg5CCScore",
    "O5AADPc",
    "SGScore",
-   "TB5Obj84"
+   "TB5Obj84",
+   "R61D460"
   ]
  },
  "5AED50": {
   "TButtonPanel": [
    "TButtonPanel",
    "G4D70Pnl",
-   "T4A3DE0Button"
+   "T4A3DE0Button",
+   "T58EA60Btn"
   ]
  },
  "48A850": {
   "TButtonPanel": [
-   "TRIBE_Panel_Button"
+   "TRIBE_Panel_Button",
+   "S48SetBulk"
   ]
  },
  "41ADB0": {

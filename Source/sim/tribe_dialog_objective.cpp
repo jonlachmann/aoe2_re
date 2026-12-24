@@ -15,6 +15,7 @@
 #include "sim/S5BFCC0.hpp"
 #include "vtable.h"
 #include "ui/T51E7F0Entry.hpp"
+#include "ui/C_pnl_txt.hpp"
 
 // 0x58EA60 — "Objective Dialog" constructor (vtable 0x62AC80): dlg_obj
 // background, objtabs.slp tab shapes (+0x818), title, objectives text with
@@ -273,17 +274,17 @@ void TRIBE_Dialog_Objective::M_58EF30(int mode)
         if (tr) {
             tr->flag_04 = 0;
             tr->Restart_5C0840();
-            int st[3];
-            st[0] = 0;
-            st[2] = 0;
+            TTextRun st;
+            st.end_0 = 0;
+            st.next_8 = 0;
             char* s;
             do {
                 s = tr->Next_5C0850(&is2);
-                st[1] = is2 != 0;
+                st.font_4 = is2 != 0;
                 if (s) {
-                    ((T58EF30Txt*)p_804)->Hook_4BA810(s, st, 1);
-                    st[1] = 0;
-                    ((T58EF30Txt*)p_804)->Hook_4BA810((void*)" ", st, 1);
+                    ((T58EF30Txt*)p_804)->Hook_4BA810(s, &st, 1);
+                    st.font_4 = 0;
+                    ((T58EF30Txt*)p_804)->Hook_4BA810((void*)" ", &st, 1);
                     any = 1;
                 }
             } while (s);
