@@ -13,9 +13,9 @@
 #include "ui/C_vt621F6C_views.hpp"
 #include <string.h>
 #include "sim/S5BFCC0.hpp"
+#include "vtable.h"
+#include "ui/T51E7F0Entry.hpp"
 
-
-#ifndef MATCHED_NATIVE
 // 0x58EA60 — "Objective Dialog" constructor (vtable 0x62AC80): dlg_obj
 // background, objtabs.slp tab shapes (+0x818), title, objectives text with
 // scroll bar, the two tab buttons (+0x810/+0x814, hidden without a second
@@ -25,7 +25,7 @@ class T58EA60Aux {                // 0x1C bytes: shape file (ctor 0x51E7F0, dtor
 public:
     T58EA60Aux(char* name, int id);
     ~T58EA60Aux();
-    char pad_00[0x14];
+    char pad_00[PAD(0x14, 32)];
     unsigned char valid_14;       // +0x14
     char pad_15[0x1c - 0x15];
 };
@@ -33,7 +33,7 @@ class T58EA60Btn {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C(); virtual void V10();
     virtual void Show_14(int on);   // +0x14
-    char pad_04[0x2a8 - 4];
+    char pad_04[PAD(0x2a8 - 4, 868)];
     int f_2a8;                    // +0x2A8
     int f_2ac;                    // +0x2AC
     int f_2b0;                    // +0x2B0
@@ -46,9 +46,9 @@ public:
 };
 class T58EA60List {
 public:
-    char pad_00[0x138];
-    int f_138;                    // +0x138
-    int f_13c;                    // +0x13C
+    PTRINT field_00;
+#include "ui/tpanel_fields.inc"
+#include "ui/ttext_panel_fields.inc"
     void SetTextColors_4BBA80(int color, int a2);
     void M_4BBA40(int v);
     void M_4BBA60(int v);
@@ -61,7 +61,10 @@ class B58EA60_4B0F30 {
 public:
     B58EA60_4B0F30(char* name);   // 0x4B0F30
     ~B58EA60_4B0F30();            // 0x4B11A0
-    char pad_00[0x800];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt62AC80_58EA60 : public B58EA60_4B0F30 {
 public:
@@ -96,7 +99,7 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(TPanel* parent)
 {
     int colors[4];
     void* tabs[3];
-    *(int*)this = 0x62ac80;
+    SET_VTABLE(this, 62AC80);
     p_800 = 0;
     p_80c = 0;
     p_810 = 0;
@@ -117,7 +120,7 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(TPanel* parent)
         return;
     if (!Scroll_4A55F0(&p_808, p_804, 0x14))
         return;
-    p_804->SetTextColors_4BBA80(p_804->f_138, p_804->f_13c);
+    p_804->SetTextColors_4BBA80(p_804->textColor_138, p_804->shadowColor_13c);
     p_804->M_4BBA40(0);
     p_804->SetTextColors_4BBA80(0, 0);
     p_804->M_4BBA60(0);
@@ -165,7 +168,6 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(TPanel* parent)
     SetCurrChild_4A1DD0(p_80c);
     SetInt_4A38F0(0);
 }
-#endif
 
 class Td58ee60 {
 public:
@@ -180,16 +182,18 @@ TRIBE_Dialog_Objective* TRIBE_Dialog_Objective::D_58EE40(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x58EE60 — destructor body: delete the six child panels (+0x800..+0x814,
 // virtual deleting dtors) and the +0x818 helper (dtor 0x51EAE0), then the
 // screen base dtor 0x4B11A0.
-class T58EE60Panel { public: virtual ~T58EE60Panel(); };
+class T58EE60Panel { public: VDTOR(T58EE60Panel); };
 class T58EE60Aux { public: ~T58EE60Aux(); };   // 0x51EAE0
 class B58EE60 {
 public:
-    virtual ~B58EE60();           // 0x4B11A0
-    char pad_04[0x800 - 4];
+    virtual void vslot_00();
+    ~B58EE60();                   // 0x4B11A0
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt62AC80_58EE60 : public B58EE60 {
 public:
@@ -200,29 +204,30 @@ public:
     T58EE60Panel* p_810;          // +0x810
     T58EE60Panel* p_814;          // +0x814
     T58EE60Aux* aux_818;          // +0x818
+    virtual void vslot_00();
     ~C_vt62AC80_58EE60();
 };
 MATCH_FUNC(0x58EE60)
 C_vt62AC80_58EE60::~C_vt62AC80_58EE60()
 {
+    DTOR_VTABLE(this, 62AC80);
     if (p_800)
-        delete p_800;
+        VDEL(p_800);
     if (p_804)
-        delete p_804;
+        VDEL(p_804);
     if (p_808)
-        delete p_808;
+        VDEL(p_808);
     if (p_80c)
-        delete p_80c;
+        VDEL(p_80c);
     if (p_810)
-        delete p_810;
+        VDEL(p_810);
     if (p_814)
-        delete p_814;
+        VDEL(p_814);
     if (aux_818) {
         delete aux_818;
         aux_818 = 0;
     }
 }
-#endif
 
 // 0x58EF30 — fill the objectives list: mode 1 shows the scenario
 // instructions (title 0x2AA0, string 0x2A9F, history text 1); mode 0 lists
@@ -253,11 +258,10 @@ static inline RGE_Game_World* W_58EF30() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x58EF30)
 void TRIBE_Dialog_Objective::M_58EF30(int mode)
 {
-#ifndef MATCHED_NATIVE
     if (mode == 1) {
         ((T58EF30Txt*)p_800)->SetTitle_F8(0x2aa0);
         ((T58EF30Txt*)p_804)->Clear_4BD5E0();
-        ((T58EF30Txt*)p_804)->Hook_4BA810(" ", 0, 0);
+        ((T58EF30Txt*)p_804)->Hook_4BA810((void*)" ", 0, 0);
         ((T58EF30Txt*)p_804)->WordWrapAppendId_4BA7C0(0x2a9f, 0, 0);
         ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30Hist*)W_58EF30()->obj_6c)->GetStr_4CFA00(1), 0, 0);
     } else {
@@ -279,17 +283,16 @@ void TRIBE_Dialog_Objective::M_58EF30(int mode)
                 if (s) {
                     ((T58EF30Txt*)p_804)->Hook_4BA810(s, st, 1);
                     st[1] = 0;
-                    ((T58EF30Txt*)p_804)->Hook_4BA810(" ", st, 1);
+                    ((T58EF30Txt*)p_804)->Hook_4BA810((void*)" ", st, 1);
                     any = 1;
                 }
             } while (s);
             if (any)
                 return;
         }
-        ((T58EF30Txt*)p_804)->Hook_4BA810(" ", 0, 0);
+        ((T58EF30Txt*)p_804)->Hook_4BA810((void*)" ", 0, 0);
         ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30Hist*)W_58EF30()->obj_6c)->GetStr_4CFA00(0), 0, 0);
     }
-#endif
 }
 
 // 0x58F080 — panel action: the "CloseProgramDialog" answer (stop sounds;
@@ -300,7 +303,6 @@ void TRIBE_Dialog_Objective::M_58EF30(int mode)
 MATCH_FUNC(0x58F080)
 int TRIBE_Dialog_Objective::Action_58F080(TPanel* p, int a2, int a3, int a4)
 {
-#ifndef MATCHED_NATIVE
     if (p->Get_4A2060() && !strcmp((char*)p->Get_4A2060(), "CloseProgramDialog")) {
         if (g_game_6645c4->soundManager_90)
             g_game_6645c4->soundManager_90->StopAll_520F10();
@@ -329,9 +331,6 @@ int TRIBE_Dialog_Objective::Action_58F080(TPanel* p, int a2, int a3, int a4)
             M_58EF30(0);
     }
     return M_4A6360((T4A6360Panel*)p, a2, a3, a4);
-#else
-    return 0;
-#endif
 }
 
 // 0x58F200 — slot +0x48 (input): key 0x10 opens the "CloseProgramDialog"

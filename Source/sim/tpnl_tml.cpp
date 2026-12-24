@@ -1195,7 +1195,7 @@ int TRIBE_Panel_Timeline::BuildLegend_5AF540()
         }
     }
     count_1e4 = total;
-    items_1e8 = (S5B0870**)new_5F8F60(total * 4);
+    items_1e8 = (S5B0870**)new_5F8F60(total * sizeof(S5B0870*));
     for (int i = 0; i < count_1e4; i++)
         items_1e8[i] = 0;
     int idx = 0;
@@ -1753,7 +1753,7 @@ void TRIBE_Panel_Timeline::Rebuild_5B0530()
     cols_1d8 = steps_1ac;
     count_1dc = (lastPlayer_1c8 - 1) * steps_1ac;
     cols_1cc = cols_1d8;
-    items_1e0 = (S5B0910**)new_5F8F60(count_1dc * 4);
+    items_1e0 = (S5B0910**)new_5F8F60(count_1dc * sizeof(S5B0910*));
     for (int m = 0; m < count_1dc; m++)
         items_1e0[m] = new S5B0910;
     FillColumns_5AEE00();
@@ -1899,8 +1899,8 @@ int S5B0910::Add_5B09E0(S5B0800* src)
     else
         r = 0;
     if (count_28 >= cap_24) {
-        S5B0800** n = (S5B0800**)new_5F8F60((cap_24 + 10) * 4);
-        memcpy(n, items_2c, cap_24 * 4);
+        S5B0800** n = (S5B0800**)new_5F8F60((cap_24 + 10) * sizeof(S5B0800*));
+        memcpy(n, items_2c, cap_24 * sizeof(S5B0800*));
         free_5F90B0(items_2c);
         items_2c = n;
         cap_24 += 10;

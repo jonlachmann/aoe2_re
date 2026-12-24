@@ -2173,7 +2173,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         if (g_movie_75ff3c != 0)
         {
             g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
-            delete g_movie_75ff3c;
+            VDEL(g_movie_75ff3c);
             g_movie_75ff3c = 0;
         }
         if (Get_5B4560() == 8 && Get_5B4580() == 1 && g_movie_8_1_played_75ff40 == 0)

@@ -25,7 +25,6 @@ extern int (__stdcall *g_pfn_61c0d0)(char a1);
 
 #include "ui/C_pnl_inp_views.hpp"   // T4BD6A0Registry / TPnlInpParent49F620
 
-#ifndef MATCHED_NATIVE
 // 0x4B4570 — pnl_inp constructor: pnl_txt ctor 0x4B9F70, caret blink time,
 // empty text state, then the 0x622A28 vtable word, panel kind 7 and +0x124 = 5.
 // The class name carries the address for the ctor symbol.
@@ -47,7 +46,6 @@ public:
     short caret_1d4;              // +0x1D4
     C_pnl_inp_4B4570();
 };
-#endif
 
 // 0x4B4630 — pnl_inp destructor: reinstall the 0x622A28 vtable, free both text
 // buffers (+0x1C4/+0x1C8), clear the current-buffer pointer, re-enable the
@@ -178,7 +176,6 @@ extern int g_wrap_time_73F35C;
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B4570)
 C_pnl_inp_4B4570::C_pnl_inp_4B4570()
 {
@@ -200,7 +197,6 @@ C_pnl_inp_4B4570::C_pnl_inp_4B4570()
     panel_type_f2 = 7;
     field_124 = 5;
 }
-#endif
 
 MATCH_FUNC(0x4B4600)
 void TInputPanel::SetInt_4B4600(int v)
@@ -217,7 +213,6 @@ TInputPanel* TInputPanel::D_4B4610(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B4630)
 C_pnl_inp_4B4630::~C_pnl_inp_4B4630()
 {
@@ -237,7 +232,6 @@ C_pnl_inp_4B4630::~C_pnl_inp_4B4630()
     text_1c0 = 0;
     handle_mouse_80 = 1;
 }
-#endif
 
 // 0x4B46C0 — set the input panel up: the pnl_txt setup 0x4BA310 (a1..a14, the
 // line count is 0 in mode 7, else maxlen), then record the a15 flag and mode,

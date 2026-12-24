@@ -3,20 +3,22 @@
 #include "C_vt61F3CC.hpp"
 #include "crt/crt_callees.hpp"
 
-#ifndef MATCHED_NATIVE
 // 0x44B980 — constructor: screen base 0x4B0F30(name), +0x814 = 0xFFFF, the
 // child pointers and +0x818 cleared, then the 0x61F3CC vtable word.
 class B44B980_4B0F30 {
 public:
     B44B980_4B0F30(char* name);   // 0x4B0F30
     ~B44B980_4B0F30();            // 0x4B11A0
-    char pad_00[0x800];
+    PTRINT field_00;              // +0x00 vtable word
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61F3CC_44B980 : public B44B980_4B0F30 {
 public:
-    int field_800, field_804, field_808, field_80c, field_810;
+    PTRINT field_800, field_804, field_808, field_80c, field_810;
     unsigned short field_814;
-    int field_818;
+    PTRINT field_818;
     C_vt61F3CC_44B980(char* name);
 };
 MATCH_FUNC(0x44B980)
@@ -32,7 +34,6 @@ C_vt61F3CC_44B980::C_vt61F3CC_44B980(char* name)
     field_818 = 0;
     SET_VTABLE(this, 61F3CC);
 }
-#endif
 
 MATCH_FUNC(0x44B9D0)
 unsigned short C_vt61F3CC::Get_44B9D0()
@@ -62,18 +63,19 @@ C_vt61F3CC* C_vt61F3CC::D_44B9F0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x44BA10 — destructor body: delete the five child panels, then the screen
 // base dtor 0x4B11A0.
 class T44BA10Child {
 public:
-    virtual ~T44BA10Child();
+    VDTOR(T44BA10Child);
 };
 class B44BA10_4B11A0 {
 public:
     virtual void vslot_00();
     ~B44BA10_4B11A0();            // 0x4B11A0
-    char pad_04[0x800 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61F3CC_44BA10 : public B44BA10_4B11A0 {
 public:
@@ -88,13 +90,13 @@ public:
 MATCH_FUNC(0x44BA10)
 C_vt61F3CC_44BA10::~C_vt61F3CC_44BA10()
 {
-    delete field_800;
-    delete field_804;
-    delete field_808;
-    delete field_80c;
-    delete field_810;
+    DTOR_VTABLE(this, 61F3CC);
+    VDEL(field_800);
+    VDEL(field_804);
+    VDEL(field_808);
+    VDEL(field_80c);
+    VDEL(field_810);
 }
-#endif
 
 // 0x44BAB0 — setup: the dialog frame (0x4B0FA0), an optional title text
 // (+0x800), the list (+0x804, font 11) with its scroll bar (+0x808), the

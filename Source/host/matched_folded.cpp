@@ -21,6 +21,7 @@
 #include "engine-late/C_cluster_5C30C0.hpp"   // RGE_Victory_Conditions
 
 #define FOLD_GET(cls, addr, type, field)                                        \
+    _Static_assert(sizeof(type) >= sizeof(((cls*)0)->field), #cls "::" #field " does not fit " #type);  \
     class Fold_##cls##_##addr { public: type Get_##addr(); };                   \
     type Fold_##cls##_##addr::Get_##addr() { return (type)((cls*)this)->field; }
 #define FOLD_SET(cls, addr, type, field, ftype)                                 \
@@ -37,13 +38,12 @@ FOLD_SET(TPanel, 5BFB20, PTRINT, prev_modal_08, TPanel*)
 FOLD_GET(RGE_Map, 47D9F0, int, width)
 FOLD_GET(RGE_Map, 47DA00, int, height)
 FOLD_GET(S5BFCC0, 47D9F0, PTRINT, names_08)
-FOLD_GET(S5BFCC0, 47DA00, int, names_0c)
+FOLD_GET(S5BFCC0, 47DA00, PTRINT, names_0c)
 FOLD_GET(S5BFCC0, 5C05A0, int, count_18)
 FOLD_GET(C_vt61D324, 47D9F0, int, field_08)
 FOLD_GET(C_vt61D324, 47ADA0, int, field_a8)
 FOLD_SET(C_vt61D324, 5BFB20, PTRINT, field_08, int)
 FOLD_GET(THotkeyTable, 47D9F0, int, rowCount_8)
-FOLD_GET(THotkeyTable, 4CF6F0, char, rows_c)
 FOLD_GET(UnitAIModule, 5BF820, int, action_30)
 FOLD_GET(UnitAIModule, 5BFA50, int, field_2c)
 FOLD_GET(UnitAIModule, 49F620, int, norders_10)

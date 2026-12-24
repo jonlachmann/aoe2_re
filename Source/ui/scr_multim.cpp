@@ -551,7 +551,7 @@ void TRIBE_Screen_Multimedia::Reset_5018A0()
 MATCH_FUNC(0x501950)
 int S50GetBulk::Get_501950()
 {
-    return *(int*)((char*)this + 0xafc);
+    return ((TRIBE_Screen_Multimedia*)this)->done_afc;
 }
 
 MATCH_FUNC(0x501960)
@@ -956,11 +956,11 @@ MATCH_FUNC(0x5027B0)
 void T5027B0::Add_5027B0(T501B10Data* src)
 {
     if (!HEAD5027B0) {
-        HEAD5027B0 = (T5027B0Node*)new_5F8F60(0xc);
+        HEAD5027B0 = (T5027B0Node*)new_5F8F60(sizeof(T5027B0Node));
         HEAD5027B0->prev = 0;
         HEAD5027B0->next = 0;
-        HEAD5027B0->d = (T501B10Data*)new_5F8F60(0x3c);
-        memset(HEAD5027B0->d, 0, 0x3c);
+        HEAD5027B0->d = (T501B10Data*)new_5F8F60(sizeof(T501B10Data));
+        memset(HEAD5027B0->d, 0, sizeof(T501B10Data));
         if (!HEAD5027B0->d)
             return;
         HEAD5027B0->d->id_00 = src->id_00;
@@ -1011,13 +1011,13 @@ void T5027B0::Add_5027B0(T501B10Data* src)
         last = p;
         p = p->next;
     }
-    T5027B0Node* n = (T5027B0Node*)new_5F8F60(0xc);
+    T5027B0Node* n = (T5027B0Node*)new_5F8F60(sizeof(T5027B0Node));
     n->prev = 0;
     n->next = 0;
     n->d = 0;
     if (n) {
-        n->d = (T501B10Data*)new_5F8F60(0x3c);
-        memset(n->d, 0, 0x3c);
+        n->d = (T501B10Data*)new_5F8F60(sizeof(T501B10Data));
+        memset(n->d, 0, sizeof(T501B10Data));
         if (n->d) {
             n->d->id_00 = src->id_00;
             n->d->kind_04 = src->kind_04;
@@ -1346,3 +1346,14 @@ void TRIBE_Screen_Multimedia::Focus_503320(int on)
     else
         g_game_6645c4->M_41F8B0();
 }
+
+#ifdef MATCHED_NATIVE
+// the constructors' and destructor's views above agree with the class in a 64-bit build
+#define SAME(view, f) _Static_assert(__builtin_offsetof(view, f) == __builtin_offsetof(TRIBE_Screen_Multimedia, f), #view " " #f)
+SAME(C_vt625DA4_500940, done_afc); SAME(C_vt625DA4_500940, first_tick_b0c); SAME(C_vt625DA4_500940, seq_res_id_b10);
+SAME(C_vt625DA4_500940, shape_b28); SAME(C_vt625DA4_500940, fade_mode_b70); SAME(C_vt625DA4_500940, back_area_b78);
+SAME(C_vt625DA4_501120, done_afc); SAME(C_vt625DA4_501120, first_tick_b0c); SAME(C_vt625DA4_501120, seq_res_id_b10);
+SAME(C_vt625DA4_501120, shape_b28); SAME(C_vt625DA4_501120, fade_mode_b70); SAME(C_vt625DA4_501120, back_area_b78);
+SAME(C_vt625DA4_501790, shape_b28); SAME(C_vt625DA4_501790, field_b38); SAME(C_vt625DA4_501790, back_area_b78);
+#undef SAME
+#endif

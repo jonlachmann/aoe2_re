@@ -389,13 +389,13 @@ int TRIBE_Panel_Unit_Info::Lookup_524320()
     int* v1 = (int*)this->type_968;
     if (!v1)
         return 0;
-    if (*(unsigned char*)((char*)v1 + 4) != 70)
+    if (*(unsigned char*)((char*)v1 + OFF(RGE_Master_Combat_Object, 0x4, 8)) != 70)
         return 0;
-    __int16 v3 = *(__int16*)((char*)v1 + 290);
+    __int16 v3 = *(__int16*)((char*)v1 + OFF(RGE_Master_Combat_Object, 0x122, 386));
     int count = v3;
     int result = 0;
     if (count > 0) {
-        __int16* v4 = *(__int16**)((char*)v1 + 292);
+        __int16* v4 = *(__int16**)((char*)v1 + OFF(RGE_Master_Combat_Object, 0x124, 392));
         do {
             if (*v4 == 3)
                 result = v4[1];

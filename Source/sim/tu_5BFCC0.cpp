@@ -141,8 +141,8 @@ void S5BFCC0::Tick_5BFF90()
 MATCH_FUNC(0x5C0000)
 void S5BFCC0::Init_5C0000()
 {
-    names_08 = (unsigned char**)operator new(0x50);
-    names_0c = (unsigned char**)operator new(0x60);
+    names_08 = (unsigned char**)operator new(20 * sizeof(unsigned char*));
+    names_0c = (unsigned char**)operator new(24 * sizeof(unsigned char*));
     int i;
     int j;
     for (i = 0; i < 20; i++) {
