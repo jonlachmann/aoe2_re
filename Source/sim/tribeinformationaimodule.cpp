@@ -728,7 +728,7 @@ public:
     virtual int CanStand_134(float x, float y);                                   // +0x134
     virtual void s4e(); virtual void s4f(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s5a(); virtual void s5b(); virtual void s5c(); virtual void s5d(); virtual void s5e(); virtual void s5f(); virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63(); virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67(); virtual void s68(); virtual void s69(); virtual void s6a(); virtual void s6b(); virtual void s6c(); virtual void s6d(); virtual void s6e(); virtual void s6f(); virtual void s70(); virtual void s71(); virtual void s72(); virtual void s73(); virtual void s74(); virtual void s75();
     virtual int Path_1D8(int* from, int* to, float range, int* res, int a5);   // +0x1D8
-    int Spot_52BFB0(int x, int y, int* out, int a4, int a5, int a6);
+    int Spot_52BFB0(XY55FA40 at, int* out, int a4, int a5, int a6);
     char Zone_52BEA0();
     char ZoneAt_52BDB0(int x, int y);
 };
@@ -4865,7 +4865,7 @@ int C_cluster_55FA40::Land_565E30(XY55FA40 at, int* out, int id, int r, int unit
     int p[2];
     p[0] = at.x;
     p[1] = at.y;
-    u->Spot_52BFB0(at.x, at.y, p, 2, 0, 4);
+    u->Spot_52BFB0(at, p, 2, 0, 4);
     char zu = u->ZoneAt_52BDB0(p[0], p[1]);
     char zt = t->Zone_52BEA0();
     int m1 = Paint_5662B0(rec->b_b, rec->x_8, rec->y_9);

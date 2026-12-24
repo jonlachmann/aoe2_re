@@ -1211,7 +1211,7 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
                 continue;
             unsigned char m = b;
             int p = 0;
-            for (int off = 8; off < 0x48; off += 8) {
+            for (int off = sizeof(C_cluster_483790_Res); off < 9 * (int)sizeof(C_cluster_483790_Res); off += sizeof(C_cluster_483790_Res)) {
                 if ((m & 1) == 1) {
                     int cx = x;
                     int cy = y;

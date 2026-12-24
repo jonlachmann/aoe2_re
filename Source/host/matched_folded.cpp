@@ -3,6 +3,7 @@
 // for that class; data/folded.json says which view means which class (Scripts/native_bind.py).
 #include "ptrint.h"
 #include "ui/C_vt621F6C.hpp"          // TPanel
+#include "game/C_cluster_422A40.hpp"      // TChatLog
 #include "ui/C_cluster_4BF6B0.hpp"       // RGE_RANDOM_MAP_MODULE
 #include "ui/C_vt6213C0.hpp"          // RGE_Map
 #include "ui/C_vt621200.hpp"          // RGE_Master_Static_Object
@@ -45,6 +46,7 @@ FOLD_GET(UnitAIModule, 5BF820, int, action_30)
 FOLD_GET(UnitAIModule, 5BFA50, int, field_2c)
 FOLD_GET(UnitAIModule, 49F620, int, norders_10)
 FOLD_GET(RGE_Master_Static_Object, 40A430, int, lang_help_a4)
+FOLD_GET(TChatLog, 438680, int, lineIndex_124)
 FOLD_GET(RGE_RANDOM_MAP_MODULE, 409DF0, float, field_24)
 FOLD_GET(RGE_Victory_Conditions, 4A2060, PTRINT, total_1C)
 FOLD_SET(C_vt61D320, 5BE8D0, PTRINT, field_04, int)
