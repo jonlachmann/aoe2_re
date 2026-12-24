@@ -203,7 +203,7 @@ class T6258Dialog { public: virtual void Destroy_00(int flags); };
 // block after the 0x25C3 block. Tried: continue/goto/inverted arm, inline
 // helper for the civ loop, no shared few: label (layout unchanged).
 #include "ui/C_pnl_lst.hpp"
-typedef int (__cdecl *Sprintf3_4F8000)(char*, char*, int);
+typedef int (__cdecl *Sprintf3_4F8000)(char*, char*, PTRINT);
 
 // 0x4F8D70 — when the colour drop-down offers enough colours, give every
 // human (state 2/4) a random free colour (first free one as fallback).
