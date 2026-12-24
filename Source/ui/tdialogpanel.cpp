@@ -146,6 +146,14 @@ C_vt6225E0_4B11A0::~C_vt6225E0_4B11A0()
     if (parent_40)
     {
         parent_40->SetRedraw_20(2);
+#ifdef MATCHED_NATIVE
+        // the parent is going away and the control that had the focus is already gone (the program ends with a dialog open)
+        T4A2280Node* n = parent_40->first_child_58;
+        while (n && n->panel_0 != prev_focus_7e8)
+            n = n->next_8;
+        if (!n)
+            prev_focus_7e8 = 0;
+#endif
         parent_40->SetCurrChild_4A1DD0(prev_focus_7e8);
     }
 }

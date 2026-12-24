@@ -51,74 +51,74 @@ struct DPLCONNECTION {
 // IUnknown
 class IDPUnknown {
 public:
-    virtual int __stdcall QueryInterface(void* iid, void* out);     // +0x00
-    virtual int __stdcall AddRef();                                 // +0x04
-    virtual int __stdcall Release();                                // +0x08
+    virtual int __stdcall QueryInterface(void* iid, void* out) = 0;     // +0x00
+    virtual int __stdcall AddRef() = 0;                                 // +0x04
+    virtual int __stdcall Release() = 0;                                // +0x08
 };
 
 // IDirectPlay, the first version (IID 0x62E3E8)
 class IDirectPlay1 : public IDPUnknown {
 public:
-    virtual void __stdcall s0c(); virtual void __stdcall s10(); virtual void __stdcall s14();
-    virtual void __stdcall s18(); virtual void __stdcall s1c(); virtual void __stdcall s20();
-    virtual void __stdcall s24();
-    virtual int __stdcall EnableNewPlayers(int enable);             // +0x28
+    virtual void __stdcall s0c() = 0; virtual void __stdcall s10() = 0; virtual void __stdcall s14() = 0;
+    virtual void __stdcall s18() = 0; virtual void __stdcall s1c() = 0; virtual void __stdcall s20() = 0;
+    virtual void __stdcall s24() = 0;
+    virtual int __stdcall EnableNewPlayers(int enable) = 0;             // +0x28
 };
 
 // IDirectPlay4A (IID 0x62E378)
 class IDirectPlay4A : public IDPUnknown {
 public:
-    virtual void __stdcall s0c();
-    virtual int __stdcall Close();                                  // +0x10
-    virtual void __stdcall s14();
+    virtual void __stdcall s0c() = 0;
+    virtual int __stdcall Close() = 0;                                  // +0x10
+    virtual void __stdcall s14() = 0;
     virtual int __stdcall CreatePlayer(int* id, DPNAME* name, void* event, void* data,
-                                       unsigned int size, unsigned int flags);   // +0x18
-    virtual void __stdcall s1c(); virtual void __stdcall s20();
-    virtual int __stdcall DestroyPlayer(int id);                    // +0x24
-    virtual void __stdcall s28(); virtual void __stdcall s2c();
-    virtual int __stdcall EnumPlayers(void* session, void* callback, void* context, int flags);   // +0x30
+                                       unsigned int size, unsigned int flags) = 0;   // +0x18
+    virtual void __stdcall s1c() = 0; virtual void __stdcall s20() = 0;
+    virtual int __stdcall DestroyPlayer(int id) = 0;                    // +0x24
+    virtual void __stdcall s28() = 0; virtual void __stdcall s2c() = 0;
+    virtual int __stdcall EnumPlayers(void* session, void* callback, void* context, int flags) = 0;   // +0x30
     virtual int __stdcall EnumSessions(DPSESSIONDESC2* desc, unsigned int timeout, void* callback,
-                                       void* context, unsigned int flags);       // +0x34
-    virtual int __stdcall GetCaps(void* caps, int flags);           // +0x38
-    virtual void __stdcall s3c(); virtual void __stdcall s40();
-    virtual int __stdcall GetMessageCount(int id, unsigned int* count);          // +0x44
-    virtual void __stdcall s48();
-    virtual int __stdcall GetPlayerCaps(int id, void* caps, int flags);          // +0x4C
-    virtual void __stdcall s50();
-    virtual int __stdcall GetPlayerName(int id, void* name, unsigned int* size); // +0x54
-    virtual int __stdcall GetSessionDesc(void* desc, unsigned int* size);        // +0x58
-    virtual void __stdcall s5c();
-    virtual int __stdcall Open(DPSESSIONDESC2* desc, unsigned int flags);        // +0x60
-    virtual int __stdcall Receive(int* from, int* to, unsigned int flags, void* data, unsigned int* size); // +0x64
-    virtual int __stdcall Send(int from, int to, unsigned int flags, void* data, unsigned int size);       // +0x68
-    virtual void __stdcall s6c(); virtual void __stdcall s70(); virtual void __stdcall s74();
-    virtual void __stdcall s78(); virtual void __stdcall s7c(); virtual void __stdcall s80();
-    virtual void __stdcall s84(); virtual void __stdcall s88(); virtual void __stdcall s8c();
-    virtual void __stdcall s90(); virtual void __stdcall s94();
-    virtual int __stdcall InitializeConnection(void* address, unsigned int flags);   // +0x98
-    virtual void __stdcall s9c(); virtual void __stdcall sa0(); virtual void __stdcall sa4();
-    virtual void __stdcall sa8(); virtual void __stdcall sac(); virtual void __stdcall sb0();
-    virtual void __stdcall sb4(); virtual void __stdcall sb8(); virtual void __stdcall sbc();
-    virtual void __stdcall sc0(); virtual void __stdcall sc4(); virtual void __stdcall sc8();
-    virtual int __stdcall CancelMessage(int id, int flags);         // +0xCC
+                                       void* context, unsigned int flags) = 0;       // +0x34
+    virtual int __stdcall GetCaps(void* caps, int flags) = 0;           // +0x38
+    virtual void __stdcall s3c() = 0; virtual void __stdcall s40() = 0;
+    virtual int __stdcall GetMessageCount(int id, unsigned int* count) = 0;          // +0x44
+    virtual void __stdcall s48() = 0;
+    virtual int __stdcall GetPlayerCaps(int id, void* caps, int flags) = 0;          // +0x4C
+    virtual void __stdcall s50() = 0;
+    virtual int __stdcall GetPlayerName(int id, void* name, unsigned int* size) = 0; // +0x54
+    virtual int __stdcall GetSessionDesc(void* desc, unsigned int* size) = 0;        // +0x58
+    virtual void __stdcall s5c() = 0;
+    virtual int __stdcall Open(DPSESSIONDESC2* desc, unsigned int flags) = 0;        // +0x60
+    virtual int __stdcall Receive(int* from, int* to, unsigned int flags, void* data, unsigned int* size) = 0; // +0x64
+    virtual int __stdcall Send(int from, int to, unsigned int flags, void* data, unsigned int size) = 0;       // +0x68
+    virtual void __stdcall s6c() = 0; virtual void __stdcall s70() = 0; virtual void __stdcall s74() = 0;
+    virtual void __stdcall s78() = 0; virtual void __stdcall s7c() = 0; virtual void __stdcall s80() = 0;
+    virtual void __stdcall s84() = 0; virtual void __stdcall s88() = 0; virtual void __stdcall s8c() = 0;
+    virtual void __stdcall s90() = 0; virtual void __stdcall s94() = 0;
+    virtual int __stdcall InitializeConnection(void* address, unsigned int flags) = 0;   // +0x98
+    virtual void __stdcall s9c() = 0; virtual void __stdcall sa0() = 0; virtual void __stdcall sa4() = 0;
+    virtual void __stdcall sa8() = 0; virtual void __stdcall sac() = 0; virtual void __stdcall sb0() = 0;
+    virtual void __stdcall sb4() = 0; virtual void __stdcall sb8() = 0; virtual void __stdcall sbc() = 0;
+    virtual void __stdcall sc0() = 0; virtual void __stdcall sc4() = 0; virtual void __stdcall sc8() = 0;
+    virtual int __stdcall CancelMessage(int id, int flags) = 0;         // +0xCC
 };
 
 // IDirectPlayLobby2A (IID 0x62E428) and IDirectPlayLobby3A (IID 0x62E448)
 class IDirectPlayLobby3A : public IDPUnknown {
 public:
-    virtual int __stdcall Connect(int flags, void* dp, void* outer);             // +0x0C
+    virtual int __stdcall Connect(int flags, void* dp, void* outer) = 0;             // +0x0C
     virtual int __stdcall CreateAddress(void* provider, void* type, void* data, unsigned int size,
-                                        void* address, unsigned int* addressSize);   // +0x10
-    virtual void __stdcall s14(); virtual void __stdcall s18(); virtual void __stdcall s1c();
-    virtual int __stdcall GetConnectionSettings(int app, void* data, unsigned int* size);          // +0x20
+                                        void* address, unsigned int* addressSize) = 0;   // +0x10
+    virtual void __stdcall s14() = 0; virtual void __stdcall s18() = 0; virtual void __stdcall s1c() = 0;
+    virtual int __stdcall GetConnectionSettings(int app, void* data, unsigned int* size) = 0;          // +0x20
     virtual int __stdcall ReceiveLobbyMessage(int flags, int app, unsigned int* msgFlags,
-                                              void* data, unsigned int* size);       // +0x24
-    virtual void __stdcall s28();
-    virtual int __stdcall SendLobbyMessage(int flags, int app, void* data, int size);              // +0x2C
-    virtual int __stdcall SetConnectionSettings(int flags, int app, DPLCONNECTION* conn);          // +0x30
-    virtual void __stdcall s34(); virtual void __stdcall s38(); virtual void __stdcall s3c();
-    virtual void __stdcall s40(); virtual void __stdcall s44();
-    virtual int __stdcall WaitForConnectionSettings(int flags);     // +0x48
+                                              void* data, unsigned int* size) = 0;       // +0x24
+    virtual void __stdcall s28() = 0;
+    virtual int __stdcall SendLobbyMessage(int flags, int app, void* data, int size) = 0;              // +0x2C
+    virtual int __stdcall SetConnectionSettings(int flags, int app, DPLCONNECTION* conn) = 0;          // +0x30
+    virtual void __stdcall s34() = 0; virtual void __stdcall s38() = 0; virtual void __stdcall s3c() = 0;
+    virtual void __stdcall s40() = 0; virtual void __stdcall s44() = 0;
+    virtual int __stdcall WaitForConnectionSettings(int flags) = 0;     // +0x48
 };
 
 // The dplayx.dll import thunks.

@@ -73,7 +73,7 @@ public:
 };
 class S4FFDE0 {
 public:
-    char pad_00[0x7e4];
+    char pad_00[PAD(0x7e4, 2424)];
     T4FFDE0* text_7e4;
     void SetText_4FFDE0(PTRINT v);
 };
@@ -146,7 +146,7 @@ public:
 };
 class S4FFE00 {
 public:
-    char pad_00[0x7e4];
+    char pad_00[PAD(0x7e4, 2424)];
     T4FFE00* text_7e4;
     void SetTextId_4FFE00(int v);
 };

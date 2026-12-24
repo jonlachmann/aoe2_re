@@ -13,7 +13,7 @@
 
 #include "crt/win32_imports.hpp"
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
-typedef int (__cdecl *Sprintf3Fn_4F6850)(char*, int, int);
+typedef int (__cdecl *Sprintf3Fn_4F6850)(char*, const char*, int);
 
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/S438120.hpp"

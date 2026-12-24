@@ -325,7 +325,7 @@ static inline int Get4FE070(T4FF020Settings* s)
 #include "globals.hpp"
 #include "C_pnl_btn.hpp"
 
-typedef int (__cdecl *Sprintf3Fn_4F6850)(char*, int, int);
+typedef int (__cdecl *Sprintf3Fn_4F6850)(char*, const char*, int);
 
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/S438120.hpp"
@@ -1059,7 +1059,7 @@ int TRIBE_Screen_MP_Setup_Load::Idle_4F6850()
                     if (lat >= 0 && i != g_comm_handler_664520->GetMe_42D470() - 1) {
                         if (latency_time_d68[i] == 0)
                             latency_time_d68[i] = now;
-                        ((Sprintf3Fn_4F6850)sub_5FCE14)(buf, 0x64daf4, lat);
+                        ((Sprintf3Fn_4F6850)sub_5FCE14)(buf, g_str_d_64DAF4, lat);
                         ai_list_860[i]->SetActive_14(1);
                     } else {
                         latency_time_d68[i] = 0;
@@ -2985,10 +2985,17 @@ reload:
     summary_a1c[n]->SetTextLines_FC(line, 0);
     n++;
     if (g_game_6645c4->Get9AA_4217C0()) {
+#ifdef MATCHED_NATIVE
+        // the text is "Game Speed: %s": the original hands it the number, which it prints as "(null)"
+        float speed = g_game_6645c4->Get9CC_421D20();
+        Hook_4A2140(speed == 1.0f ? 0x332d : speed == 1.5f ? 0x332e : 0x332f, text, 0x208);
+        sub_5FCE14(line, GetString_4A2180(g_game_6645c4->GetC9_421D50() ? 0x2643 : 0x2644), text);
+#else
         if (g_game_6645c4->GetC9_421D50())
             sub_5FCE14(line, GetString_4A2180(0x2643), (double)g_game_6645c4->Get9CC_421D20());
         else
             sub_5FCE14(line, GetString_4A2180(0x2644), (double)g_game_6645c4->Get9CC_421D20());
+#endif
         summary_a1c[n]->SetTextLines_FC(line, 0);
         n++;
         if (g_game_6645c4->GetCA_421D60())

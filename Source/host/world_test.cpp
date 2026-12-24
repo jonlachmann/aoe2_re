@@ -95,7 +95,8 @@ static void WriteState(RGE_Game_World* w, int n)
     static FILE* f;
     static int from, to;
     if (!f) {
-        if (!getenv("AOE_TEST_STATE") || !(f = fopen(getenv("AOE_TEST_STATE"), "w")))
+        const char* name = getenv("AOE_TEST_STATE") ? getenv("AOE_TEST_STATE") : getenv("AOE_TEST_SYNC");
+        if (!name || !(f = fopen(name, "w")))
             return;
         from = Env("AOE_TEST_FROM", -1);
         to = Env("AOE_TEST_TO", from);
@@ -415,8 +416,28 @@ static void Run()
     _Exit(0);
 }
 
+// AOE_TEST_SYNC=FILE: the state lines of AOE_TEST_STATE for a game that is played through the screens, one for every
+// world time, from each machine of a network game: the files must agree line by line (Scripts/sync_test.sh).
+// AOE_BOT=1 with it plays this machine's own player.
+static void Watch()
+{
+    static unsigned last = (unsigned)-1;
+    static bool bot = Env("AOE_BOT", 0) != 0;
+    RGE_Game_World* w = g_game_6645c4 ? (RGE_Game_World*)g_game_6645c4->world_41C : 0;
+    if (!w || !w->players_4c || g_game_6645c4->gameMode_1D8 != 4 || w->world_time_10 == last)
+        return;
+    last = w->world_time_10;
+    WriteState(w, 0);
+    if (bot)
+        BotUpdate(w);
+}
+
 void SetupWorldTest()
 {
+    if (getenv("AOE_TEST_SYNC")) {
+        setvbuf(stdout, 0, _IOLBF, 0);
+        g_on_idle = Watch;
+    }
     if (getenv("AOE_TEST_WORLD")) {
         setvbuf(stdout, 0, _IOLBF, 0);   // a stopped run keeps its output
         g_on_idle = Run;

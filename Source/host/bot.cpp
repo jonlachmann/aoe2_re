@@ -1,4 +1,4 @@
-// AOE_BOT=1: a simple player for test games. It sits in player 1's seat of the world test and plays through the
+// AOE_BOT=1: a simple player for test games. It sits in this machine's own seat of the world test (or of a network game, AOE_TEST_SYNC) and plays through the
 // game's own command queue (the packets a human's clicks send), so a game also tests orders, building, training,
 // research and combat for the human side. One look at the world every game second.
 //
@@ -26,7 +26,8 @@
 #include "globals.hpp"
 
 enum { FOOD, WOOD, STONE, GOLD };
-enum { ME = 1, MAX = 400 };
+enum { MAX = 400 };
+static int ME = 1;   // in a network game: whoever sits at this machine
 typedef RGE_Action_Object Obj;
 
 static RGE_Game_World* g_w;
@@ -375,6 +376,7 @@ void BotUpdate(RGE_Game_World* w)
     if (g_log < 0)
         g_log = getenv("AOE_BOT_LOG") != 0;
     g_w = w;
+    ME = w->curr_player_94;
     g_me = (TRIBE_Player*)w->players_4c[ME];
     if (w->world_time_10 < next)
         return;

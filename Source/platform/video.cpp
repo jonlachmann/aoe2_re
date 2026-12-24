@@ -331,6 +331,7 @@ int Hook_5ECE5C(int, long out, int)
     d[0x20 / 4] = (void*)EnumDisplayModes;
     d[0x2c / 4] = (void*)GetCaps;
     d[0x30 / 4] = (void*)GetDisplayMode;
+    d[0x28 / 4] = (void*)Ok1;   // FlipToGDISurface
     d[0x4c / 4] = (void*)Ok1;   // RestoreDisplayMode
     d[0x50 / 4] = (void*)SetCooperativeLevel;
     d[0x54 / 4] = (void*)SetDisplayMode;

@@ -32,7 +32,11 @@ extern "C" unsigned long timeGetTime()
         return g_test_clock();
     timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
-    return (unsigned)(t.tv_sec * 1000ull + t.tv_nsec / 1000000);   // wraps at 32 bits, as there
+    // The game compares these as signed numbers, which goes wrong (chat lines vanish) on a computer that has been on for
+    // 25 days. So the clock is that of this run, from somewhere in the first three days: maps are seeded with it.
+    unsigned long long now = t.tv_sec * 1000ull + t.tv_nsec / 1000000;
+    static const unsigned long long start = now - 60000 - (unsigned long long)time(0) * 7919 % (1u << 28);
+    return (unsigned)(now - start);
 }
 extern "C" unsigned long GetTickCount() { return timeGetTime(); }
 
@@ -386,3 +390,44 @@ extern "C" int SetRect(int* r, int l, int t, int rt, int b)
     r[3] = b;
     return 1;
 }
+
+// ---- dates and times as text, for the names of saved and recorded games: the local time in a picture of letters
+static int Picture(const char* fmt, char* out, int len)
+{
+    time_t now = time(0);
+    tm t;
+    localtime_r(&now, &t);
+    std::string s;
+    for (const char* p = fmt; *p;) {
+        if (*p == '\'') {   // text in quotes; two quotes in it are one
+            for (p++; *p && (*p != '\'' || p[1] == '\''); p++) {
+                if (*p == '\'')
+                    p++;
+                s += *p;
+            }
+            if (*p)
+                p++;
+            continue;
+        }
+        int n = 1;
+        while (p[n] == *p)
+            n++;
+        const char* f = *p == 'd' ? (n == 4 ? "%A" : n == 3 ? "%a" : n == 2 ? "%d" : "%e") : *p == 'M' ? (n == 4 ? "%B" : n == 3 ? "%b" : "%m")
+            : *p == 'y' ? (n > 2 ? "%Y" : "%y") : *p == 'H' ? "%H" : *p == 'h' ? "%I" : *p == 'm' ? "%M" : *p == 's' ? "%S" : *p == 't' ? "%p" : 0;
+        char text[64];
+        if (f) {
+            strftime(text, sizeof text, f, &t);
+            s += *text == ' ' || (n == 1 && *text == '0' && text[1]) ? text + 1 : text;
+        } else
+            s.append(p, n);
+        p += n;
+    }
+    if (!len)
+        return (int)s.size() + 1;
+    if ((int)s.size() >= len)
+        return 0;
+    strcpy(out, s.c_str());
+    return (int)s.size() + 1;
+}
+extern "C" int GetDateFormatA(unsigned long, unsigned long, const void*, const char* fmt, char* out, int len) { return Picture(fmt, out, len); }
+extern "C" int GetTimeFormatA(unsigned long, unsigned long, const void*, const char* fmt, char* out, int len) { return Picture(fmt, out, len); }
