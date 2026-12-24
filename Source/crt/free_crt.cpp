@@ -51,6 +51,10 @@ extern int g_rand_seed_661c14;
 
 extern int g_77279c;
 
+#ifdef MATCHED_NATIVE
+extern void (*g_rand_trace)(void* caller, int value);   // host/world_test.cpp
+#endif
+
 // 0x5FCA45 — LCG rand: seed state kept in g_rand_seed_661C14.
 LIBRARY_FUNC(0x5FCA45)
 int __cdecl rand_5FCA45()
@@ -58,6 +62,10 @@ int __cdecl rand_5FCA45()
     int s = g_rand_seed_661c14;
     s = s * 214013 + 2531011;
     g_rand_seed_661c14 = s;
+#ifdef MATCHED_NATIVE
+    if (g_rand_trace)
+        g_rand_trace(__builtin_return_address(0), (s >> 16) & 0x7fff);
+#endif
     return (s >> 16) & 0x7fff;
 }
 
@@ -310,6 +318,10 @@ void Init_5FC8EC()
 MATCH_FUNC(0x5FCA3B)
 void srand_5FCA3B(unsigned int v)
 {
+#ifdef MATCHED_NATIVE
+    if (g_rand_trace)
+        g_rand_trace(__builtin_return_address(0), -1);
+#endif
     g_rand_seed_661c14 = v;
 }
 

@@ -72,7 +72,7 @@ public:
     int h;                      // +0x18
     char pad1c[PAD(0x2c - 0x1c, 24)];
     unsigned char** grid;       // +0x2C, grid[y][x] zone ids
-    char pad30[0x4c - 0x30];
+    char pad30[PAD(0x4c - 0x30, 36)];
     RmZone_4C3110 zones[1];     // +0x4C, stride 0x34
     unsigned char Check_4C3110(unsigned char a0, unsigned char idx, int x, int y);
 };

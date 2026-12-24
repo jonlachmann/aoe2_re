@@ -97,7 +97,7 @@ public:
 // distinct zero registers of the original are the enregistered fields of the
 // zeroed return struct.
 struct S599FD0Inner {
-    char pad_0[0x10];
+    char pad_0[PAD(0x10, 28)];
     short word_10;
 };
 struct S599FD0Item {

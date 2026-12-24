@@ -3,8 +3,7 @@
 // would, starts it, runs world updates for that long, prints what can be checked and exits.
 // AOE_TEST_VIEW=1 shows the game screen instead of running the updates and ending the program,
 // AOE_TEST_VIEW=2 only its map view and minimap, on a screen without the panels.
-// AOE_TEST_SEED=N makes the run repeatable: the clock only moves with the updates (and a little with each
-// reading of it), so N decides the map and all random numbers. AOE_TEST_SPEED multiplies the game speed.
+// AOE_TEST_SEED=N makes the run repeatable: the clock only moves with the updates, so N decides the map and all random numbers. AOE_TEST_SPEED multiplies the game speed.
 // AOE_TEST_STEP is the time between two updates in a run with a seed, in ms: a longer step is a faster test.
 // AOE_BOT=1 lets a simple bot play the human player (bot.cpp); the run ends when the game is won or lost.
 // AOE_TEST_UNITS=N lists the units of the computer players every N seconds with their actions.
@@ -12,11 +11,14 @@
 // AOE_TEST_STOP=N stops in the debugger after N seconds.
 // AOE_TEST_LEVEL is the difficulty: 0 hardest, 2 moderate, 4 easiest.
 // AOE_TEST_MAP, AOE_TEST_SIZE and AOE_TEST_PLAYERS change the map type, its size and the player count.
+#ifndef AOE_ORIGINAL   // Scripts/orig: this file and bot.cpp also run inside the 1999 exe
 #include <signal.h>
+#include <unistd.h>
+#endif
 #include <math.h>
+#include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 #include "vtable.h"
 #include "ptrint.h"
 #include "sim/C_vt62C1E0.hpp"
@@ -45,8 +47,98 @@ static int Env(const char* name, int none)
 }
 
 extern unsigned (*g_test_clock)();   // matched_win32.cpp
-static unsigned g_clock_10us;
-static unsigned TestClock() { return ++g_clock_10us / 100; }
+static unsigned g_clock_ms, g_clock_reads, g_clock_wait;
+// moves only with the updates, so that two builds see the same times, and once in so many readings for loops that wait
+static unsigned TestClock()
+{
+    if (++g_clock_reads > g_clock_wait) {
+        g_clock_reads = 0;
+        g_clock_ms++;
+    }
+    return g_clock_ms;
+}
+
+// AOE_TEST_STATE=FILE: one line for every update: its number, world time, the random number generator and a hash over all
+// objects and players. Updates AOE_TEST_FROM to AOE_TEST_TO are also written out in full. Scripts/orig/compare.py reads it.
+static unsigned g_hash;
+static void Mix(unsigned v) { g_hash = (g_hash ^ v) * 16777619u; g_hash ^= g_hash >> 15; }
+static unsigned Word(float f) { unsigned u; memcpy(&u, &f, 4); Mix(u); return u; }
+static unsigned Word(int i) { Mix(i); return i; }
+extern int g_rand_seed_661c14;
+
+// AOE_TEST_RAND=FILE: who took every random number, from the start of the map: pairs of caller and number (-1: a new seed).
+// Scripts/orig/rand.py names the callers of both builds and shows the first that differs.
+void (*g_rand_trace)(void* caller, int value);
+static FILE* g_rand_file;
+#ifndef AOE_ORIGINAL
+extern "C" const char _mh_execute_header;
+#endif
+static void TraceRand(void* caller, int value)
+{
+#ifdef AOE_ORIGINAL
+    unsigned r[2] = { (unsigned)caller, (unsigned)value };
+#else
+    unsigned r[2] = { (unsigned)((const char*)caller - &_mh_execute_header), (unsigned)value };
+#endif
+    fwrite(r, sizeof r, 1, g_rand_file);
+}
+
+static int Owner(RGE_Game_World* w, RGE_Static_Object* o)
+{
+    for (int i = 0; i < w->player_count_48; i++)
+        if (w->players_4c[i] == o->owner_0c)
+            return i;
+    return -1;
+}
+static void WriteState(RGE_Game_World* w, int n)
+{
+    static FILE* f;
+    static int from, to;
+    if (!f) {
+        if (!getenv("AOE_TEST_STATE") || !(f = fopen(getenv("AOE_TEST_STATE"), "w")))
+            return;
+        from = Env("AOE_TEST_FROM", -1);
+        to = Env("AOE_TEST_TO", from);
+    }
+    bool full = n >= from && n <= to;
+    int objects = 0;
+    g_hash = 2166136261u;
+    for (int i = 0; i < w->player_count_48; i++) {
+        RGE_Player* p = w->players_4c[i];
+        for (int k = 0; k < p->attr_count; k++) {
+            unsigned v = Word(p->attrs[k]);
+            if (full)
+                fprintf(f, "%d player %d attribute %d %08x %g\n", n, i, k, v, p->attrs[k]);
+        }
+    }
+    for (int i = 0; i < w->id_count_b4; i++) {
+        RGE_Static_Object* o = (RGE_Static_Object*)w->ids_ac[i];
+        if (!o)
+            continue;
+        objects++;
+        int type = o->master_08->id_10, owner = Owner(w, o), state = o->object_state_48, kind = o->attribute_type_held_4c;
+        Word(i);
+        Word(type);
+        Word(owner);
+        Word(state);
+        Word(kind);
+        unsigned x = Word(o->world_x_38), y = Word(o->world_y_3c), z = Word(o->world_z_40), hp = Word(o->hp_30),
+                 held = Word(o->attribute_amount_held_44);
+        if (full)
+            fprintf(f, "%d object %d type %d owner %d state %d at %08x %08x %08x hp %08x holds %08x of %d (%.4f %.4f)", n, i, type, owner,
+                    state, x, y, z, hp, held, kind, o->world_x_38, o->world_y_3c);
+        RGE_Action_List* l = o->master_08->type_04 >= 0x28 ? (RGE_Action_List*)((RGE_Action_Object*)o)->actions_130 : 0;
+        for (RGE_Action* a = l ? (RGE_Action*)l->CurrentAction_406170() : 0; a; a = a->subActions_34 ? (RGE_Action*)a->subActions_34->CurrentAction_406170() : 0) {
+            int kind = Word((int)a->actionType_04), state = Word((int)a->state_0c), target = Word(a->target_10 ? a->target_10->id_04 : -1);
+            if (full)
+                fprintf(f, " %d:%d(%d)", kind, state, target);
+        }
+        if (full)
+            fprintf(f, "\n");
+    }
+    fprintf(f, "%d time %u random %08x objects %d hash %08x\n", n, w->world_time_10, (unsigned)g_rand_seed_661c14, objects, g_hash);
+    fflush(f);
+}
 
 void BotUpdate(RGE_Game_World* w);   // bot.cpp
 bool BotDone(RGE_Game_World* w);
@@ -154,6 +246,7 @@ static void PrintSpot(RGE_Game_World* w, int x0, int y0)
         printf("world test: %3d %.41s\n", y0 - 20 + k, map[k]);
 }
 
+#ifndef AOE_ORIGINAL
 // the two views as the game screen makes them (0x4D70C0) and places them at 800 x 600 (0x4DA9A0)
 class G4D70View {
 public:
@@ -191,6 +284,8 @@ static void ShowViews(TRIBE_Game* g)
     g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
     g_panel_system_66ea48.DestroyPanel_49F960(g_str_main_menu_652338);
 }
+
+#endif
 
 static void Run()
 {
@@ -232,8 +327,13 @@ static void Run()
     g->SetInt_5BAD60(0);
 
     if (getenv("AOE_TEST_SEED")) {
-        g_clock_10us = 1000000 + Env("AOE_TEST_SEED", 0) * 1700;
+        g_clock_ms = 10000 + Env("AOE_TEST_SEED", 0) * 17;
+        g_clock_wait = 100000;
         g_test_clock = TestClock;
+        g->seed_48 = 1000 + Env("AOE_TEST_SEED", 0);   // of the map; -1: any
+        g_rand_seed_661c14 = g->seed_48;
+        if (getenv("AOE_TEST_RAND") && (g_rand_file = fopen(getenv("AOE_TEST_RAND"), "wb")))
+            g_rand_trace = TraceRand;
     }
     unsigned t = timeGetTime();
     if (!g->CreateWorld_5B57F0()) {
@@ -249,18 +349,23 @@ static void Run()
         _Exit(1);
     }
     printf("world test: map and players made in %u ms\n", timeGetTime() - t);
+    printf("world test: map seed %d, random %08x\n", g->seed_50, (unsigned)g_rand_seed_661c14);
+    WriteState(w, -1);   // before the first update
     PrintPlayers(w);
     PrintMap(w);
+#ifndef AOE_ORIGINAL
     if (Env("AOE_TEST_VIEW", 0) == 2) {   // go on with the map view and the minimap alone
         ShowViews(g);
         fflush(stdout);
         return;
     }
+#endif
     if (getenv("AOE_TEST_VIEW")) {   // go on with the game's own screen and message loop
         printf("world test: game screen %d\n", g->M_5B9430());
         fflush(stdout);
         return;
     }
+    g_clock_wait = 2;   // the screen fades in
     if (!g->M_5B9430()) {   // lost units and messages are reported to the game screen
         printf("world test: no game screen\n");
         _Exit(1);
@@ -270,7 +375,14 @@ static void Run()
     w->game_speed_24 *= Env("AOE_TEST_SPEED", 1);
     int step = Env("AOE_TEST_STEP", 5), bot = Env("AOE_BOT", 0);
     int n = 0, units = Env("AOE_TEST_UNITS", 0), next = 0, stop = Env("AOE_TEST_STOP", 0);
+    if (g_test_clock) {   // loading and the screens may have waited; from here on only the updates move it
+        g_clock_ms = 1000000 + Env("AOE_TEST_SEED", 0) * 17;
+        g_clock_reads = 0;
+        g_clock_wait = 100000;
+        g_rand_seed_661c14 = g->seed_48;   // the screens used a few
+    }
     for (t = timeGetTime(); timeGetTime() - t < (unsigned)seconds * 1000; n++) {
+        WriteState(w, n);
         w->Update_0d0();
         if (bot) {
             BotUpdate(w);
@@ -286,10 +398,12 @@ static void Run()
             next += units;
         }
         if (g_test_clock)
-            g_clock_10us += step * 100;
+            g_clock_ms += step, g_clock_reads = 0;
         else
             usleep(5000);
     }
+    if (g_rand_file)
+        fflush(g_rand_file);
     printf("world test: %d updates in %d s\n", n, seconds);
     int x, y;
     if (getenv("AOE_TEST_SPOT") && sscanf(getenv("AOE_TEST_SPOT"), "%d,%d", &x, &y) == 2)

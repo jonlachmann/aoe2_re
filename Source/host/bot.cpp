@@ -41,7 +41,7 @@ static TRIBE_Command* Cmd() { return (TRIBE_Command*)g_w->sim_68; }
 static int Bits(float f) { int i; memcpy(&i, &f, 4); return i; }
 static int Type(Obj* o) { return o->master_08->id_10; }
 static int Class(Obj* o) { return o->master_08->cls_16; }
-static float Dist(Obj* o, float x, float y) { return hypotf(o->world_x_38 - x, o->world_y_3c - y); }
+static float Dist(Obj* o, float x, float y) { double a = o->world_x_38 - x, b = o->world_y_3c - y; return (float)sqrt(a * a + b * b); }
 static float Has(int k) { return g_me->attrs[k]; }
 static void Log(const char* what, int a, float x, float y)
 {
@@ -261,15 +261,15 @@ static void Look()
     bool started = false;
     if (Has(4) < 3 + age * 2 && Has(11) < 195 && now >= g_house_at && Build(70, cx, cy, 3, builder, nb))
         started = true, g_house_at = now + 30000;
-    Obj* near;
-    if (!started && nv >= 7 && !Count(LUMBER, false) && (near = Nearest(WOOD, cx, cy, cx, cy)))
-        started = Build(562, near->world_x_38, near->world_y_3c, 0, builder, nb);
-    if (!started && nv >= 9 && !Count(MILL, false) && (near = Nearest(FOOD, cx, cy, cx, cy)))
-        started = Build(68, near->world_x_38, near->world_y_3c, 0, builder, nb);
+    Obj* close;
+    if (!started && nv >= 7 && !Count(LUMBER, false) && (close = Nearest(WOOD, cx, cy, cx, cy)))
+        started = Build(562, close->world_x_38, close->world_y_3c, 0, builder, nb);
+    if (!started && nv >= 9 && !Count(MILL, false) && (close = Nearest(FOOD, cx, cy, cx, cy)))
+        started = Build(68, close->world_x_38, close->world_y_3c, 0, builder, nb);
     if (!started && nv >= 14 && Count(BARRACKS, false) < 1 + (age > 0))
         started = Build(12, cx, cy, 6, builder, nb);
-    if (!started && nv >= 16 && !Count(MINING, false) && (near = Nearest(GOLD, cx, cy, cx, cy)))
-        started = Build(584, near->world_x_38, near->world_y_3c, 0, builder, nb);
+    if (!started && nv >= 16 && !Count(MINING, false) && (close = Nearest(GOLD, cx, cy, cx, cy)))
+        started = Build(584, close->world_x_38, close->world_y_3c, 0, builder, nb);
     if (!started && age >= 1 && !Count(RANGE, false))
         started = Build(87, cx, cy, 7, builder, nb);
     if (!started && age >= 1 && !Count(STABLE, false))
@@ -302,8 +302,8 @@ static void Look()
         int nc = Mine(camp, drop, true);
         if (nc)
             dx = camp[nc - 1]->world_x_38, dy = camp[nc - 1]->world_y_3c;
-        near = Nearest(res, dx, dy, idle[i]->world_x_38, idle[i]->world_y_3c);
-        if (res == FOOD && (!near || Dist(near, cx, cy) > 18)) {   // no more wild food: a farm of its own
+        close = Nearest(res, dx, dy, idle[i]->world_x_38, idle[i]->world_y_3c);
+        if (res == FOOD && (!close || Dist(close, cx, cy) > 18)) {   // no more wild food: a farm of its own
             Obj* one[1] = { idle[i] };
             if (Build(50, cx, cy, 2, one, 1)) {
                 g_place_at[50] = now + 1500;
@@ -313,18 +313,18 @@ static void Look()
                 busy[FOOD]++;
                 continue;
             }
-            near = Nearest(res = WOOD, cx, cy, idle[i]->world_x_38, idle[i]->world_y_3c);
+            close = Nearest(res = WOOD, cx, cy, idle[i]->world_x_38, idle[i]->world_y_3c);
         }
-        if (!near)
+        if (!close)
             continue;
-        Order(idle + i, 1, near, near->world_x_38, near->world_y_3c);
+        Order(idle + i, 1, close, close->world_x_38, close->world_y_3c);
         g_job[idle[i]->id_04 & 4095].id = idle[i]->id_04;
         g_job[job].res = res;
-        g_job[job].target = near->id_04;
+        g_job[job].target = close->id_04;
         g_job[job].since = now;
         g_job[job].until = now + 5000;
         busy[res]++;
-        Log(res == FOOD ? "gather food" : res == WOOD ? "gather wood" : res == GOLD ? "gather gold" : "gather stone", idle[i]->id_04, near->world_x_38, near->world_y_3c);
+        Log(res == FOOD ? "gather food" : res == WOOD ? "gather wood" : res == GOLD ? "gather gold" : "gather stone", idle[i]->id_04, close->world_x_38, close->world_y_3c);
     }
 
     // the town centre: the next age from 22 villagers on, villagers before
