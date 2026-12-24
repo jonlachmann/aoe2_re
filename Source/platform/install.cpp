@@ -1,6 +1,7 @@
 // The Mac app's first start. The app holds no game files: it asks for the folder of a 1999 installation, checks it, and
 // copies it to ~/Library/Application Support/Age of Empires II Native, where the game then runs (saves and settings
 // live there too). For tests: AOE_DATA_DIR replaces that place, AOE_GAME_FOLDER answers the question.
+#include <limits.h>
 #include <SDL3/SDL.h>
 #include <copyfile.h>
 #include <removefile.h>
@@ -114,7 +115,12 @@ static bool Copy(const std::string& from, const std::string& to)
     std::string part = to + ".part";
     removefile_state_t none = 0;
     removefile(part.c_str(), none, REMOVEFILE_RECURSIVE);
-    if (copyfile(from.c_str(), part.c_str(), 0, COPYFILE_ALL | COPYFILE_RECURSIVE | COPYFILE_CLONE) || rename(part.c_str(), to.c_str())) {
+    char real[PATH_MAX];   // of a link copyfile would copy only the link: the game would then play in, and change, the original
+    if (!realpath(from.c_str(), real)) {
+        fprintf(stderr, "install: %s\n", strerror(errno));
+        return false;
+    }
+    if (copyfile(real, part.c_str(), 0, COPYFILE_ALL | COPYFILE_RECURSIVE | COPYFILE_CLONE) || rename(part.c_str(), to.c_str())) {
         fprintf(stderr, "install: %s\n", strerror(errno));
         return false;
     }
@@ -162,6 +168,7 @@ const char* PlatformAppFolder()
         return 0;
     if (!isatty(2)) {   // started from the Finder: messages and crash reports go to a file there
         freopen("native.log", "w", stderr);
+        setvbuf(stderr, 0, _IONBF, 0);   // a crash must not lose the lines before it
         dup2(2, 1);
     }
     exe = Entry(game, EXE);

@@ -173,24 +173,25 @@ char* getdrive_5FF0A3() { return (char*)3; }   // an int in truth: 3 is C:
 // ---- streams. fopen_5FCE01 is matched code: getstream, then openfile.
 void* getstream_602979() { return (void*)1; }
 
+// the file as VC6 reads it in text mode: without the CR of a CR LF, up to a ctrl-Z. In memory: a
+// game start reads some 80 scripts this way.
 static FILE* TextFile(FILE* raw)
 {
-    FILE* t = tmpfile();
+    std::string all;
+    char buf[4096];
+    size_t got;
+    while ((got = fread(buf, 1, sizeof buf, raw)) > 0)
+        all.append(buf, got);
+    fclose(raw);
+    std::string text;
+    for (size_t i = 0; i < all.size() && all[i] != 0x1a; i++)
+        if (all[i] != '\r' || i + 1 >= all.size() || all[i + 1] != '\n')
+            text += all[i];
+    FILE* t = fmemopen(0, text.size() + 1, "w+b");
     if (t) {
-        int c;
-        while ((c = getc(raw)) != EOF && c != 0x1a)
-            if (c == '\r') {
-                int next = getc(raw);
-                if (next != '\n')
-                    putc('\r', t);
-                if (next == EOF)
-                    break;
-                ungetc(next, raw);
-            } else
-                putc(c, t);
+        fwrite(text.data(), 1, text.size(), t);
         rewind(t);
     }
-    fclose(raw);
     return t;
 }
 
@@ -215,9 +216,15 @@ void* openfile_602809(const char* name, const char* mode, int, void*)
     if (stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode))
         return 0;
     FILE* f = fopen(path.c_str(), m);
+    for (int again = 0; !f && errno != ENOENT && again < 5; again++) {
+        usleep(2000);
+        f = fopen(path.c_str(), m);
+    }
     if (!f && strcasestr(name, "data\\load"))   // the computer player's scripts: without them it only sits there
         fprintf(stderr, "native: cannot open %s (%s): %s\n", path.c_str(), mode, strerror(errno));
-    return f && text && m[0] == 'r' && !plus ? TextFile(f) : f;
+    if (f && text && m[0] == 'r' && !plus && !(f = TextFile(f)))
+        fprintf(stderr, "native: cannot read %s: %s\n", path.c_str(), strerror(errno));
+    return f;
 }
 
 extern "C" void* sub_5FCE01_fopen(const char* name, const char* mode) { return fopen_5FCE01(name, mode); }
