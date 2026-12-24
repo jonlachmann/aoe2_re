@@ -14,7 +14,7 @@ _setjmp __setjmp _longjmp _strdup _lrint
 # Source/platform/net.cpp
 _arc4random_buf _freeifaddrs _getifaddrs _gethostname
 # Source/host/world_test.cpp (the compiler turns some printf calls into puts and putchar)
-_printf _puts _putchar _usleep _raise
+_printf _puts _putchar _usleep _raise _setvbuf
 __mh_execute_header ___chkstk_darwin ___sincos_stret ___sincosf_stret
 # C++ runtime: allocation and exceptions must never be a stub
 __Znwm __Znwj __Znam __Znaj __ZdlPv __ZdlPvm __ZdaPv __ZdaPvm
